@@ -1,0 +1,15 @@
+set shell := ["zsh", "-cu"]
+
+build:
+    zig build
+    cp zig-out/bin/fft-biquad-dsp.wasm out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf zig-out .zig-cache out.wasm
+
+info:
+    @cat meta.json
+    @ls -lh out.wasm 2>/dev/null || echo "out.wasm not built"

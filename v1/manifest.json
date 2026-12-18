@@ -1,0 +1,177 @@
+{
+  "schema": 2,
+  "wasm_version": "1.0",
+  "mvp_validated": true,
+  "generated_at": "2026-12-18T22:22:37.938Z",
+  "count": 5,
+  "total_bytes": 67236,
+  "categories": [
+    "compression",
+    "crypto",
+    "emulators",
+    "graphs",
+    "parsing"
+  ],
+  "workloads": [
+    {
+      "id": "compression/lz4-block-codec",
+      "name": "lz4-block-codec",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Complete LZ4 block compressor and decompressor with 4096-entry hash table, literal/match encoding, round-trip verification, and CRC32+FNV1a digests over structured telemetry logs.",
+      "language": "C",
+      "compiler": "clang 22.1.8 (--target=wasm32 -O3 -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/lz4-block-codec/out.wasm",
+      "source": "workloads/compression/lz4-block-codec/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2456285583455009453"
+      ],
+      "license": "MIT",
+      "bytes": 8668,
+      "sha256": "37aa4ff5455738332e3ac199bdf452acd10803c219ec25b2b103544a92aed3f8"
+    },
+    {
+      "id": "crypto/chacha20-poly1305-aead",
+      "name": "chacha20-poly1305-aead",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "RFC 8439 ChaCha20-Poly1305 AEAD encrypting, authenticating, decrypting, and verifying multiple variable-length packets with AAD, including RFC 8439 vector self-check and tamper rejection.",
+      "language": "Rust",
+      "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/chacha20-poly1305-aead/out.wasm",
+      "source": "workloads/crypto/chacha20-poly1305-aead/src/lib.rs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2329693486822615451"
+      ],
+      "license": "MIT",
+      "bytes": 10168,
+      "sha256": "dd70004815623201d4007a29eace38a2ee53087ffa0951a270607721fcad5ed5"
+    },
+    {
+      "id": "emulators/chip8-vm",
+      "name": "chip8-vm",
+      "family": "emulators",
+      "kind": "workload",
+      "category": "CPU & Hardware Emulators",
+      "description": "Full Chip-8 virtual machine with 4KB RAM, 16 V registers, 64x32 framebuffer, XOR sprite blitting with VF collision detection, nested subroutines, BCD/memory/ALU opcodes, executing an embedded multi-subroutine ROM and hashing framebuffer and register state.",
+      "language": "AssemblyScript",
+      "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub, MVP)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/emulators/chip8-vm/out.wasm",
+      "source": "workloads/emulators/chip8-vm/src/index.ts",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3268655038855710661"
+      ],
+      "license": "MIT",
+      "bytes": 4642,
+      "sha256": "a1c28d0e5154c70763a0fb3c8eebd0c47a60c8f36253be33204deaae9d2defa4"
+    },
+    {
+      "id": "graphs/tarjan-scc-toposort",
+      "name": "tarjan-scc-toposort",
+      "family": "graphs",
+      "kind": "workload",
+      "category": "Graph Algorithms & Network Flow",
+      "description": "Iterative Tarjan strongly connected components, condensation DAG construction, Kahn topological sort, and longest weighted path DP over procedurally generated 256-node directed dependency graphs.",
+      "language": "Go (TinyGo)",
+      "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphs/tarjan-scc-toposort/out.wasm",
+      "source": "workloads/graphs/tarjan-scc-toposort/src/main.go",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7738414602158029559"
+      ],
+      "license": "MIT",
+      "bytes": 5886,
+      "sha256": "fe52f5fdef247a489ad070d88960c95b6c3458fae258bf1dc0c7dff6fece2c9d"
+    },
+    {
+      "id": "parsing/sql-lexer-ast",
+      "name": "sql-lexer-ast",
+      "family": "parsing",
+      "kind": "workload",
+      "category": "Text, Parsing & Lexing",
+      "description": "Complete SQL lexer, recursive-descent statement parser, Pratt expression parser, and AST evaluator/hasher parsing multi-statement SELECT/JOIN/WHERE/GROUP BY/HAVING/ORDER BY/CTE queries.",
+      "language": "Zig",
+      "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/parsing/sql-lexer-ast/out.wasm",
+      "source": "workloads/parsing/sql-lexer-ast/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8266051441630380246"
+      ],
+      "license": "MIT",
+      "bytes": 37872,
+      "sha256": "256c37bf9da0becc73073e8e8e87dacf899c657618d8a2d8ebe4f0683248bc79"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "tailcall-forth-vm",
+  "category": "Scripting & Bytecode VMs",
+  "description": "Threaded Forth/stack bytecode VM in freestanding C++20 using [[clang::musttail]] (return_call / return_call_indirect) dispatch, executing Sieve of Eratosthenes, recursive Quicksort, 12x12 matrix multiplication, and dynamic dictionary lookup.",
+  "language": "C++",
+  "compiler": "clang++ 22 (wasm32, -std=c++20 -O3 -mtail-call)",
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/vm.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3416952899"
+  ],
+  "license": "MIT"
+}

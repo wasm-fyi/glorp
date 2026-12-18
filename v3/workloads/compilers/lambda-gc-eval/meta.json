@@ -1,0 +1,23 @@
+{
+  "name": "lambda-gc-eval",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Call-by-value lambda calculus and mini-ML ADT evaluator (closures, recursion, pattern matching, lists, pairs) compiled from MoonBit to native Wasm 3.0 GC structs and casts.",
+  "language": "MoonBit",
+  "compiler": "moon (wasm-gc)",
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/eval.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3797889868"
+  ],
+  "license": "MIT"
+}

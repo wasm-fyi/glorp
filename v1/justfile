@@ -1,0 +1,16 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build jobs="8":
+    node ../scripts/build-all.mjs build . -j {{jobs}}
+
+verify jobs="8":
+    node ../scripts/verify.mjs . -j {{jobs}}
+
+coverage *args:
+    node ../scripts/coverage-report.mjs v1 {{args}}
+
+clean jobs="8":
+    node ../scripts/build-all.mjs clean . -j {{jobs}}

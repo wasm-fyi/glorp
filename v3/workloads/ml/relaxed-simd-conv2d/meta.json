@@ -1,0 +1,26 @@
+{
+  "name": "relaxed-simd-conv2d",
+  "category": "Machine Learning Inference",
+  "description": "Quantized 3x3 2D convolution, Q15 depthwise-separable convolution, and exact-dyadic FMA pointwise residual neural network block using Wasm 3.0 Relaxed SIMD intrinsics.",
+  "language": "C",
+  "compiler": "clang 22 (wasm32, -O3 -msimd128 -mrelaxed-simd)",
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/conv2d.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3220223897"
+  ],
+  "license": "MIT"
+}

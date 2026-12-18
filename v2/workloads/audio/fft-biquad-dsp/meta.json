@@ -1,0 +1,26 @@
+{
+  "name": "fft-biquad-dsp",
+  "category": "Audio Synthesis & DSP",
+  "description": "4-channel SIMD128 audio DSP pipeline: cascaded 4-band parametric biquad EQ, 256-point radix-2 FFT spectral analysis with dynamic soft-knee gating, and 50% overlap-add ISTFT synthesis",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128)",
+  "source": "src/main.zig",
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2279438625"
+  ],
+  "license": "MIT"
+}

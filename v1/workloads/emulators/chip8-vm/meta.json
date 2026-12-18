@@ -1,0 +1,25 @@
+{
+  "description": "Full Chip-8 virtual machine with 4KB RAM, 16 V registers, 64x32 framebuffer, XOR sprite blitting with VF collision detection, nested subroutines, BCD/memory/ALU opcodes, executing an embedded multi-subroutine ROM and hashing framebuffer and register state.",
+  "category": "CPU & Hardware Emulators",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub, MVP)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3268655038855710661"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "bptree-mem64",
+  "category": "Databases & Query Engines",
+  "description": "Full 64-bit address-space B+Tree index (node splitting, doubly-linked leaf chaining, updates, range scans, point lookups, and borrow/merge deletions) compiled from Zig to Wasm 3.0 memory64.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd",
+    "relaxed-simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14585495133368981551"
+  ],
+  "license": "MIT"
+}

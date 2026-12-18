@@ -1,0 +1,29 @@
+{
+  "name": "gc-exn-multimem-v3",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 recursive-descent expression parser, GC AST evaluator, exception-based syntax/runtime error recovery, and multi-memory symbol arena combining GC, typed funcrefs, tail calls, try_table/exnref, multi-memory, extended-const, and branch hinting.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse",
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "multi-memory",
+    "extended-const",
+    "branch-hinting",
+    "bulk-memory",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2165569381"
+  ],
+  "license": "MIT"
+}

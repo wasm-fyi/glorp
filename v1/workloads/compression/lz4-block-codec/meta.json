@@ -1,0 +1,25 @@
+{
+  "description": "Complete LZ4 block compressor and decompressor with 4096-entry hash table, literal/match encoding, round-trip verification, and CRC32+FNV1a digests over structured telemetry logs.",
+  "category": "Compression & Archiving",
+  "language": "C",
+  "compiler": "clang 22.1.8 (--target=wasm32 -O3 -mcpu=mvp)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2456285583455009453"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,37 @@
+# NOTICE — Third-Party Attribution & Credits
+
+**glorp** is licensed under the MIT License (see [LICENSE](LICENSE)).
+Individual workloads inside `v1/workloads/`, `v2/workloads/`, and `v3/workloads/` include
+either original implementations written specifically for `glorp` or ports/adaptations of
+well-known algorithms, specifications, and open-source projects. Every workload's `meta.json`
+records its exact `upstream` attribution and SPDX `license`.
+
+## Ecosystem & Tooling Credits
+
+- **wasm.fyi** (`wasm-fyi/wasm.fyi`) — Schema 2 manifest/catalog specification, corpus design conventions, and benchmarking harness ecosystem.
+- **Bytecode Alliance** — `wasmtime` (reference execution oracle) and `wasm-tools` (specification validation and disassembly).
+- **V8 Project** — `d8` / V8 WebAssembly engine (dual-reference execution oracle).
+- **WebAssembly Community Group** — WebAssembly 1.0 (MVP), 2.0, and 3.0 specifications.
+- **Compiler & Language Toolchains** — LLVM / Clang (`clang`, `clang++`, `wasm-ld`), Rust (`rustc`, `cargo`), Zig (`zig`), AssemblyScript (`asc`, Binaryen), MoonBit (`moon`), TinyGo (`tinygo`, Go), Odin (`odin`), C3 (`c3c`), Nim (`nim`), LDC (`ldc2`), and WABT (`wat2wasm`).
+
+## Standards, Algorithms & Upstream Credits
+
+Many workloads implement published open standards, RFCs, academic algorithms, or clean-room
+ports inspired by classic open-source software. Credits and upstream references are tracked
+both in each workload's `meta.json` and summarized below (updated continuously as upstream
+libraries or ports are added):
+
+- **Compression & Archiving:** LZ4 (Yann Collet, BSD-2-Clause format specification), Zstandard / RFC 8878 (Yann Collet / Meta), DEFLATE / RFC 1951 (Phil Katz / L. Peter Deutsch), Brotli / RFC 7932, Burrows-Wheeler Transform (Burrows & Wheeler, 1994), Asymmetric Numeral Systems / rANS (Jarek Duda, 2009), QOI (Dominic Szablewski, MIT format specification).
+- **Cryptography & Hashing:** ChaCha20-Poly1305 / RFC 8439 (Daniel J. Bernstein), SHA-2 / FIPS 180-4, SHA-3 / Keccak / FIPS 202 (Bertoni, Daemen, Peeters, Van Assche), BLAKE2 / RFC 7693 & BLAKE3 (O'Connor, Aumasson, Neves, Wilcox-O'Hearn), AES-GCM / FIPS 197 & NIST SP 800-38D, Curve25519 / Ed25519 / RFC 8032 & RFC 7748 (Daniel J. Bernstein), Argon2 / RFC 9106 (Biryukov, Dinu, Khovratovich), xxHash (Yann Collet), SipHash (Aumasson & Bernstein), MurmurHash3 (Austin Appleby).
+- **Serialization & Networking:** JSON / RFC 8259, CBOR / RFC 8949, MessagePack (Sadayuki Furuhashi), Protocol Buffers wire format (Google), HTTP/1.1 / RFC 9110 & HTTP/2 / RFC 9113, HPACK / RFC 7541, DNS / RFC 1035, URL / WHATWG, JWT / RFC 7519.
+- **Text, Parsing & VMs:** Myers diff (Eugene W. Myers, 1986), PikeVM regular expressions (Rob Pike / Russ Cox), Earley parser (Jay Earley, 1970), Pratt parsing (Vaughan Pratt, 1973), Knuth-Plass line breaking (Donald E. Knuth & Michael F. Plass, 1981), CHIP-8 architecture (Joseph Weisbecker, 1977), RISC-V RV32IM ISA (RISC-V International), MOS 6502 ISA, Forth (Charles H. Moore).
+- **Databases, Indexing & Graphs:** Roaring Bitmaps (Daniel Lemire et al.), B+Trees (Comer, 1979), LSM-Trees (O'Neil et al., 1996), HNSW (Malkov & Yashunin, 2018), HyperLogLog (Flajolet et al., 2007), Cuckoo Filters (Fan et al., 2014), Tarjan SCC (Robert Tarjan, 1972), Dinic Max-Flow (Yefim Dinitz, 1970), PageRank (Brin & Page, 1998), Raft consensus (Ongaro & Ousterhout, 2014).
+- **Graphics, DSP, Physics & Scientific:** Cooley-Tukey FFT (1965), Audio EQ Cookbook biquads (Robert Bristow-Johnson), BVH SAH ray tracing (Wald et al.), Earcut polygon triangulation (Mapbox / Held), GJK/EPA collision detection (Gilbert, Johnson, Keerthi), Barnes-Hut N-body (1986), Lattice Boltzmann D2Q9, CDCL SAT (Silva & Sakallah / MiniSat), Dancing Links / DLX (Donald E. Knuth, 2000), Smith-Waterman (1981), SA-IS suffix array (Nong, Zhang, Chan, 2009), Black-Scholes-Merton (1973).
+
+## Vendored Open-Source Projects
+
+Any vendored third-party open-source library or upstream codebase included in `glorp` is
+listed below with its exact upstream version, repository, copyright notice, and license
+(full license texts stored in `LICENSES/` when applicable):
+
+- *(No vendored third-party source trees yet; this section is updated automatically whenever a vendored upstream project is added.)*

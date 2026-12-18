@@ -1,0 +1,565 @@
+{
+  "schema": 2,
+  "wasm_version": "1.0+2.0+3.0",
+  "mvp_validated": false,
+  "generated_at": "2026-12-18T22:22:37.938Z",
+  "count": 15,
+  "total_bytes": 184865,
+  "categories": [
+    "audio",
+    "compilers",
+    "compression",
+    "crypto",
+    "databases",
+    "emulators",
+    "graphs",
+    "image",
+    "ml",
+    "parsing",
+    "vm",
+    "wasm-runtime"
+  ],
+  "workloads": [
+    {
+      "id": "v1/compression/lz4-block-codec",
+      "name": "lz4-block-codec",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Complete LZ4 block compressor and decompressor with 4096-entry hash table, literal/match encoding, round-trip verification, and CRC32+FNV1a digests over structured telemetry logs.",
+      "language": "C",
+      "compiler": "clang 22.1.8 (--target=wasm32 -O3 -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/compression/lz4-block-codec/out.wasm",
+      "source": "v1/workloads/compression/lz4-block-codec/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2456285583455009453"
+      ],
+      "license": "MIT",
+      "bytes": 8668,
+      "sha256": "37aa4ff5455738332e3ac199bdf452acd10803c219ec25b2b103544a92aed3f8"
+    },
+    {
+      "id": "v1/crypto/chacha20-poly1305-aead",
+      "name": "chacha20-poly1305-aead",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "RFC 8439 ChaCha20-Poly1305 AEAD encrypting, authenticating, decrypting, and verifying multiple variable-length packets with AAD, including RFC 8439 vector self-check and tamper rejection.",
+      "language": "Rust",
+      "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/crypto/chacha20-poly1305-aead/out.wasm",
+      "source": "v1/workloads/crypto/chacha20-poly1305-aead/src/lib.rs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2329693486822615451"
+      ],
+      "license": "MIT",
+      "bytes": 10168,
+      "sha256": "dd70004815623201d4007a29eace38a2ee53087ffa0951a270607721fcad5ed5"
+    },
+    {
+      "id": "v1/emulators/chip8-vm",
+      "name": "chip8-vm",
+      "family": "emulators",
+      "kind": "workload",
+      "category": "CPU & Hardware Emulators",
+      "description": "Full Chip-8 virtual machine with 4KB RAM, 16 V registers, 64x32 framebuffer, XOR sprite blitting with VF collision detection, nested subroutines, BCD/memory/ALU opcodes, executing an embedded multi-subroutine ROM and hashing framebuffer and register state.",
+      "language": "AssemblyScript",
+      "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub, MVP)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/emulators/chip8-vm/out.wasm",
+      "source": "v1/workloads/emulators/chip8-vm/src/index.ts",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3268655038855710661"
+      ],
+      "license": "MIT",
+      "bytes": 4642,
+      "sha256": "a1c28d0e5154c70763a0fb3c8eebd0c47a60c8f36253be33204deaae9d2defa4"
+    },
+    {
+      "id": "v1/graphs/tarjan-scc-toposort",
+      "name": "tarjan-scc-toposort",
+      "family": "graphs",
+      "kind": "workload",
+      "category": "Graph Algorithms & Network Flow",
+      "description": "Iterative Tarjan strongly connected components, condensation DAG construction, Kahn topological sort, and longest weighted path DP over procedurally generated 256-node directed dependency graphs.",
+      "language": "Go (TinyGo)",
+      "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/graphs/tarjan-scc-toposort/out.wasm",
+      "source": "v1/workloads/graphs/tarjan-scc-toposort/src/main.go",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7738414602158029559"
+      ],
+      "license": "MIT",
+      "bytes": 5886,
+      "sha256": "fe52f5fdef247a489ad070d88960c95b6c3458fae258bf1dc0c7dff6fece2c9d"
+    },
+    {
+      "id": "v1/parsing/sql-lexer-ast",
+      "name": "sql-lexer-ast",
+      "family": "parsing",
+      "kind": "workload",
+      "category": "Text, Parsing & Lexing",
+      "description": "Complete SQL lexer, recursive-descent statement parser, Pratt expression parser, and AST evaluator/hasher parsing multi-statement SELECT/JOIN/WHERE/GROUP BY/HAVING/ORDER BY/CTE queries.",
+      "language": "Zig",
+      "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/parsing/sql-lexer-ast/out.wasm",
+      "source": "v1/workloads/parsing/sql-lexer-ast/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8266051441630380246"
+      ],
+      "license": "MIT",
+      "bytes": 37872,
+      "sha256": "256c37bf9da0becc73073e8e8e87dacf899c657618d8a2d8ebe4f0683248bc79"
+    },
+    {
+      "id": "v2/audio/fft-biquad-dsp",
+      "name": "fft-biquad-dsp",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "4-channel SIMD128 audio DSP pipeline: cascaded 4-band parametric biquad EQ, 256-point radix-2 FFT spectral analysis with dynamic soft-knee gating, and 50% overlap-add ISTFT synthesis",
+      "language": "Zig",
+      "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "simd",
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint",
+        "multivalue",
+        "reference-types",
+        "mutable-globals"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/audio/fft-biquad-dsp/out.wasm",
+      "source": "v2/workloads/audio/fft-biquad-dsp/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2279438625"
+      ],
+      "license": "MIT",
+      "bytes": 6010,
+      "sha256": "d47e7bd0627c1746e05c034f7dd1fcf4e699f70412d2b05c1f7526b4bc9ccb3e"
+    },
+    {
+      "id": "v2/databases/roaring-bitmap-ops",
+      "name": "roaring-bitmap-ops",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases & Query Engines",
+      "description": "Roaring Bitmap analytical index engine with Array, 64-bit Bitset, and Run containers supporting run-optimization, union, intersection, difference, rank, and select queries",
+      "language": "MoonBit",
+      "compiler": "moon 0.1.20261207 (--release --target wasm)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint",
+        "multivalue",
+        "reference-types",
+        "mutable-globals"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/databases/roaring-bitmap-ops/out.wasm",
+      "source": "v2/workloads/databases/roaring-bitmap-ops/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3507188817"
+      ],
+      "license": "MIT",
+      "bytes": 26655,
+      "sha256": "aecacac8249056548eec15a762adaf35a00b23ec9d4af12deb2221912ac09c06"
+    },
+    {
+      "id": "v2/image/sobel-bilateral-simd",
+      "name": "sobel-bilateral-simd",
+      "family": "image",
+      "kind": "workload",
+      "category": "Image Codecs & Processing",
+      "description": "SIMD128 image processing pipeline: procedural HDR RGBA synthesis, 5x5 separable Gaussian blur, 3x3 edge-preserving bilateral filter, Sobel gradient magnitude, and saturating tone-map to RGBA8",
+      "language": "Rust",
+      "compiler": "rustc 1.99 (wasm32-unknown-unknown release +simd128)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "simd",
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint",
+        "multivalue",
+        "reference-types",
+        "mutable-globals"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/image/sobel-bilateral-simd/out.wasm",
+      "source": "v2/workloads/image/sobel-bilateral-simd/src/lib.rs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2344577648"
+      ],
+      "license": "MIT",
+      "bytes": 3699,
+      "sha256": "298f4aeccba02c355970c129f43594455cc0f66a87f3660d8ed7c385887a47dc"
+    },
+    {
+      "id": "v2/ml/int8-gemm-quantized",
+      "name": "int8-gemm-quantized",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning Inference",
+      "description": "3-layer quantized int8 MLP inference with SIMD128 i32x4.dot_i16x8_s GEMM, residual skip connections, ReLU6 clamping, and fixed-point requantization",
+      "language": "C++",
+      "compiler": "clang++ 22 (LLVM wasm32 -O3 -msimd128)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "simd",
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint",
+        "multivalue",
+        "reference-types",
+        "mutable-globals"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/ml/int8-gemm-quantized/out.wasm",
+      "source": "v2/workloads/ml/int8-gemm-quantized/src/main.cpp",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3959039033"
+      ],
+      "license": "MIT",
+      "bytes": 2676,
+      "sha256": "c7dbc64919e322de7100003930755891c9341aa4ee95793412da8a362a6f4c0c"
+    },
+    {
+      "id": "v2/wasm-runtime/simd-ref-dispatch-v2",
+      "name": "simd-ref-dispatch-v2",
+      "family": "wasm-runtime",
+      "kind": "workload",
+      "category": "Wasm-Native, GC & Runtime Stress",
+      "description": "Handcrafted Wasm 2.0 packet-processing pipeline exercising reference types (table.grow/fill/get/set/size, ref.func/null/is_null, typed select), bulk memory & tables (memory.init/copy/fill, data.drop, table.init/copy, elem.drop), multi-value returns, all 5 sign-extension ops, all 8 saturating float-to-int ops, and SIMD128 (swizzle, shuffle, q15mulr_sat_s, popcnt, dot_i16x8_s)",
+      "language": "WAT",
+      "compiler": "wasm-tools 1.260.0 (parse)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "simd",
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint",
+        "multivalue",
+        "reference-types",
+        "mutable-globals"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/wasm-runtime/simd-ref-dispatch-v2/out.wasm",
+      "source": "v2/workloads/wasm-runtime/simd-ref-dispatch-v2/src/main.wat",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2876758550"
+      ],
+      "license": "MIT",
+      "bytes": 2672,
+      "sha256": "b005b7d82e7923551c4f42b876584599acc438256c0866a2bdd59d943669a47b"
+    },
+    {
+      "id": "v3/compilers/lambda-gc-eval",
+      "name": "lambda-gc-eval",
+      "family": "compilers",
+      "kind": "workload",
+      "category": "Compilers, IR & Analyzers",
+      "description": "Call-by-value lambda calculus and mini-ML ADT evaluator (closures, recursion, pattern matching, lists, pairs) compiled from MoonBit to native Wasm 3.0 GC structs and casts.",
+      "language": "MoonBit",
+      "compiler": "moon (wasm-gc)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "typed-function-references",
+        "reference-types",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v3/workloads/compilers/lambda-gc-eval/out.wasm",
+      "source": "v3/workloads/compilers/lambda-gc-eval/src/eval.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3797889868"
+      ],
+      "license": "MIT",
+      "bytes": 7026,
+      "sha256": "2005e9a3d18841a15ed94a5352457aea7311edd9a9e8fb5a94e799c34475812f"
+    },
+    {
+      "id": "v3/databases/bptree-mem64",
+      "name": "bptree-mem64",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases & Query Engines",
+      "description": "Full 64-bit address-space B+Tree index (node splitting, doubly-linked leaf chaining, updates, range scans, point lookups, and borrow/merge deletions) compiled from Zig to Wasm 3.0 memory64.",
+      "language": "Zig",
+      "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64",
+        "simd",
+        "relaxed-simd",
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint",
+        "mutable-globals",
+        "multi-value",
+        "reference-types",
+        "tail-call",
+        "extended-const",
+        "multi-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v3/workloads/databases/bptree-mem64/out.wasm",
+      "source": "v3/workloads/databases/bptree-mem64/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14585495133368981551"
+      ],
+      "license": "MIT",
+      "bytes": 44467,
+      "sha256": "889c0f2c128df4cf4a9db7a2bb1fcd667bd8f6642b6704ee97a8eefbf8c2b4fc"
+    },
+    {
+      "id": "v3/ml/relaxed-simd-conv2d",
+      "name": "relaxed-simd-conv2d",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning Inference",
+      "description": "Quantized 3x3 2D convolution, Q15 depthwise-separable convolution, and exact-dyadic FMA pointwise residual neural network block using Wasm 3.0 Relaxed SIMD intrinsics.",
+      "language": "C",
+      "compiler": "clang 22 (wasm32, -O3 -msimd128 -mrelaxed-simd)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "relaxed-simd",
+        "simd",
+        "tail-call",
+        "extended-const",
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v3/workloads/ml/relaxed-simd-conv2d/out.wasm",
+      "source": "v3/workloads/ml/relaxed-simd-conv2d/src/conv2d.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3220223897"
+      ],
+      "license": "MIT",
+      "bytes": 7481,
+      "sha256": "ba41479f7e013da2e9ebf19f3dd5d8227c0b78c0b9971c2a6430146def97e540"
+    },
+    {
+      "id": "v3/vm/tailcall-forth-vm",
+      "name": "tailcall-forth-vm",
+      "family": "vm",
+      "kind": "workload",
+      "category": "Scripting & Bytecode VMs",
+      "description": "Threaded Forth/stack bytecode VM in freestanding C++20 using [[clang::musttail]] (return_call / return_call_indirect) dispatch, executing Sieve of Eratosthenes, recursive Quicksort, 12x12 matrix multiplication, and dynamic dictionary lookup.",
+      "language": "C++",
+      "compiler": "clang++ 22 (wasm32, -std=c++20 -O3 -mtail-call)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "tail-call",
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v3/workloads/vm/tailcall-forth-vm/out.wasm",
+      "source": "v3/workloads/vm/tailcall-forth-vm/src/vm.cpp",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3416952899"
+      ],
+      "license": "MIT",
+      "bytes": 12489,
+      "sha256": "720b5bc4c1e5e16e8d0823115d1150dad97b85e68415c6ee79819e2ca60c200a"
+    },
+    {
+      "id": "v3/wasm-runtime/gc-exn-multimem-v3",
+      "name": "gc-exn-multimem-v3",
+      "family": "wasm-runtime",
+      "kind": "workload",
+      "category": "Wasm-Native, GC & Runtime Stress",
+      "description": "Handcrafted Wasm 3.0 recursive-descent expression parser, GC AST evaluator, exception-based syntax/runtime error recovery, and multi-memory symbol arena combining GC, typed funcrefs, tail calls, try_table/exnref, multi-memory, extended-const, and branch hinting.",
+      "language": "WAT",
+      "compiler": "wasm-tools parse",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "typed-function-references",
+        "tail-call",
+        "exceptions",
+        "multi-memory",
+        "extended-const",
+        "branch-hinting",
+        "bulk-memory",
+        "reference-types",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v3/workloads/wasm-runtime/gc-exn-multimem-v3/out.wasm",
+      "source": "v3/workloads/wasm-runtime/gc-exn-multimem-v3/src/main.wat",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2165569381"
+      ],
+      "license": "MIT",
+      "bytes": 4454,
+      "sha256": "bad72b656557322a96ad61aacccbd6ae09bb3fc8a90fc213badf2ff1f559e03f"
+    }
+  ]
+}

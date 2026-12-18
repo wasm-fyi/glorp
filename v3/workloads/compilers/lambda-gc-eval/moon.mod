@@ -1,0 +1,5 @@
+name = "glorp/lambda_gc_eval"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Call-by-value lambda calculus and mini-ML ADT evaluator targeting Wasm 3.0 GC"

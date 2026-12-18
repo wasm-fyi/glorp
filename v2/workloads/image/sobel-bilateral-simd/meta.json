@@ -1,0 +1,26 @@
+{
+  "name": "sobel-bilateral-simd",
+  "category": "Image Codecs & Processing",
+  "description": "SIMD128 image processing pipeline: procedural HDR RGBA synthesis, 5x5 separable Gaussian blur, 3x3 edge-preserving bilateral filter, Sobel gradient magnitude, and saturating tone-map to RGBA8",
+  "language": "Rust",
+  "compiler": "rustc 1.99 (wasm32-unknown-unknown release +simd128)",
+  "source": "src/lib.rs",
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2344577648"
+  ],
+  "license": "MIT"
+}

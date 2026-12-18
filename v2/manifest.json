@@ -1,0 +1,206 @@
+{
+  "schema": 2,
+  "wasm_version": "2.0",
+  "mvp_validated": false,
+  "generated_at": "2026-12-18T22:22:37.938Z",
+  "count": 5,
+  "total_bytes": 41712,
+  "categories": [
+    "audio",
+    "databases",
+    "image",
+    "ml",
+    "wasm-runtime"
+  ],
+  "workloads": [
+    {
+      "id": "audio/fft-biquad-dsp",
+      "name": "fft-biquad-dsp",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "4-channel SIMD128 audio DSP pipeline: cascaded 4-band parametric biquad EQ, 256-point radix-2 FFT spectral analysis with dynamic soft-knee gating, and 50% overlap-add ISTFT synthesis",
+      "language": "Zig",
+      "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "simd",
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint",
+        "multivalue",
+        "reference-types",
+        "mutable-globals"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/fft-biquad-dsp/out.wasm",
+      "source": "workloads/audio/fft-biquad-dsp/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2279438625"
+      ],
+      "license": "MIT",
+      "bytes": 6010,
+      "sha256": "d47e7bd0627c1746e05c034f7dd1fcf4e699f70412d2b05c1f7526b4bc9ccb3e"
+    },
+    {
+      "id": "databases/roaring-bitmap-ops",
+      "name": "roaring-bitmap-ops",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases & Query Engines",
+      "description": "Roaring Bitmap analytical index engine with Array, 64-bit Bitset, and Run containers supporting run-optimization, union, intersection, difference, rank, and select queries",
+      "language": "MoonBit",
+      "compiler": "moon 0.1.20261207 (--release --target wasm)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint",
+        "multivalue",
+        "reference-types",
+        "mutable-globals"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/roaring-bitmap-ops/out.wasm",
+      "source": "workloads/databases/roaring-bitmap-ops/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3507188817"
+      ],
+      "license": "MIT",
+      "bytes": 26655,
+      "sha256": "aecacac8249056548eec15a762adaf35a00b23ec9d4af12deb2221912ac09c06"
+    },
+    {
+      "id": "image/sobel-bilateral-simd",
+      "name": "sobel-bilateral-simd",
+      "family": "image",
+      "kind": "workload",
+      "category": "Image Codecs & Processing",
+      "description": "SIMD128 image processing pipeline: procedural HDR RGBA synthesis, 5x5 separable Gaussian blur, 3x3 edge-preserving bilateral filter, Sobel gradient magnitude, and saturating tone-map to RGBA8",
+      "language": "Rust",
+      "compiler": "rustc 1.99 (wasm32-unknown-unknown release +simd128)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "simd",
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint",
+        "multivalue",
+        "reference-types",
+        "mutable-globals"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/image/sobel-bilateral-simd/out.wasm",
+      "source": "workloads/image/sobel-bilateral-simd/src/lib.rs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2344577648"
+      ],
+      "license": "MIT",
+      "bytes": 3699,
+      "sha256": "298f4aeccba02c355970c129f43594455cc0f66a87f3660d8ed7c385887a47dc"
+    },
+    {
+      "id": "ml/int8-gemm-quantized",
+      "name": "int8-gemm-quantized",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning Inference",
+      "description": "3-layer quantized int8 MLP inference with SIMD128 i32x4.dot_i16x8_s GEMM, residual skip connections, ReLU6 clamping, and fixed-point requantization",
+      "language": "C++",
+      "compiler": "clang++ 22 (LLVM wasm32 -O3 -msimd128)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "simd",
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint",
+        "multivalue",
+        "reference-types",
+        "mutable-globals"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ml/int8-gemm-quantized/out.wasm",
+      "source": "workloads/ml/int8-gemm-quantized/src/main.cpp",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3959039033"
+      ],
+      "license": "MIT",
+      "bytes": 2676,
+      "sha256": "c7dbc64919e322de7100003930755891c9341aa4ee95793412da8a362a6f4c0c"
+    },
+    {
+      "id": "wasm-runtime/simd-ref-dispatch-v2",
+      "name": "simd-ref-dispatch-v2",
+      "family": "wasm-runtime",
+      "kind": "workload",
+      "category": "Wasm-Native, GC & Runtime Stress",
+      "description": "Handcrafted Wasm 2.0 packet-processing pipeline exercising reference types (table.grow/fill/get/set/size, ref.func/null/is_null, typed select), bulk memory & tables (memory.init/copy/fill, data.drop, table.init/copy, elem.drop), multi-value returns, all 5 sign-extension ops, all 8 saturating float-to-int ops, and SIMD128 (swizzle, shuffle, q15mulr_sat_s, popcnt, dot_i16x8_s)",
+      "language": "WAT",
+      "compiler": "wasm-tools 1.260.0 (parse)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "simd",
+        "bulk-memory",
+        "sign-ext",
+        "nontrapping-fptoint",
+        "multivalue",
+        "reference-types",
+        "mutable-globals"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/wasm-runtime/simd-ref-dispatch-v2/out.wasm",
+      "source": "workloads/wasm-runtime/simd-ref-dispatch-v2/src/main.wat",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2876758550"
+      ],
+      "license": "MIT",
+      "bytes": 2672,
+      "sha256": "b005b7d82e7923551c4f42b876584599acc438256c0866a2bdd59d943669a47b"
+    }
+  ]
+}

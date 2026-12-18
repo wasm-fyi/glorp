@@ -1,0 +1,26 @@
+{
+  "name": "simd-ref-dispatch-v2",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 2.0 packet-processing pipeline exercising reference types (table.grow/fill/get/set/size, ref.func/null/is_null, typed select), bulk memory & tables (memory.init/copy/fill, data.drop, table.init/copy, elem.drop), multi-value returns, all 5 sign-extension ops, all 8 saturating float-to-int ops, and SIMD128 (swizzle, shuffle, q15mulr_sat_s, popcnt, dot_i16x8_s)",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "source": "src/main.wat",
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2876758550"
+  ],
+  "license": "MIT"
+}
