@@ -1,0 +1,25 @@
+{
+  "description": "RFC 7693 BLAKE2s 32-bit-optimized cryptographic hash with 8-word 32-bit state vector, 10-round sigma LUT, keyed MAC, salt, and personalization support using purely 32-bit Wasm1.0 scalar operations.",
+  "category": "Cryptography & Hashing",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23 (--target=wasm32 -O3 -mcpu=mvp)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3616584255"
+  ],
+  "license": "MIT"
+}

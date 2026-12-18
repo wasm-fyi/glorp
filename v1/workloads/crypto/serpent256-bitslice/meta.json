@@ -1,0 +1,28 @@
+{
+  "name": "serpent256-bitslice",
+  "description": "Implements Serpent-256 using pure boolean bitsliced S-boxes free of cache-timing table lookups in CTR mode.",
+  "category": "Cryptography & Hashing",
+  "language": "C++",
+  "compiler": "clang++ 20.1.8 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp)",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5955423045988353898"
+  ],
+  "license": "MIT"
+}

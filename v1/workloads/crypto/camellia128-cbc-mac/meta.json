@@ -1,0 +1,25 @@
+{
+  "description": "RFC 3713 18-round Camellia-128 Feistel block cipher with FL/FL^-1 layers, CBC encryption/decryption round-trip verification, and ISO/IEC 9797-1 Method 2 CBC-MAC and EMAC tag generation.",
+  "category": "Cryptography & Hashing",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12654409565661364156"
+  ],
+  "license": "MIT"
+}

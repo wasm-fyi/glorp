@@ -1,0 +1,28 @@
+{
+  "name": "reed-solomon-gf256",
+  "description": "Encodes data blocks with 32 parity bytes and corrects up to 16 arbitrary symbol erasures/errors via Berlekamp-Massey.",
+  "category": "Cryptography & Hashing",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "40185268675628951"
+  ],
+  "license": "MIT"
+}

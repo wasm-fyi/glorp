@@ -1,0 +1,28 @@
+{
+  "name": "shannon-fano-elias-coder",
+  "description": "Shannon-Fano-Elias cumulative-midpoint prefix coding with sorted CDF table construction, Kraft-inequality and prefix-free trie validation, bit-level encoding/decoding, and exact round-trip verification.",
+  "category": "Compression & Archiving",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:speed -no-entry-point)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15497795420056455909"
+  ],
+  "license": "MIT"
+}

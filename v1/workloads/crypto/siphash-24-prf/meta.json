@@ -1,0 +1,28 @@
+{
+  "name": "siphash-24-prf",
+  "description": "Computes 64-bit and 128-bit SipHash-2-4 keyed pseudorandom tags for hash-table flood protection and short packets.",
+  "category": "Cryptography & Hashing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "788445915373844985"
+  ],
+  "license": "MIT"
+}

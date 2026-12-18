@@ -1,0 +1,25 @@
+{
+  "description": "Models 16-bit PCM audio subframes using Levinson-Durbin linear prediction and encodes prediction residuals with partitioned Rice codes.",
+  "category": "Compression & Archiving",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O3)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7624230101073023491"
+  ],
+  "license": "MIT"
+}

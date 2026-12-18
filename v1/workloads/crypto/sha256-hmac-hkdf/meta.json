@@ -1,0 +1,28 @@
+{
+  "name": "sha256-hmac-hkdf",
+  "description": "Computes SHA-256 digests, HMAC-SHA256 tags, and HKDF-Extract/Expand key material against NIST CAVP and RFC 5869 vectors.",
+  "category": "Cryptography & Hashing",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseSmall -mcpu=mvp)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17899596021969873873"
+  ],
+  "license": "MIT"
+}

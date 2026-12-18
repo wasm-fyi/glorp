@@ -1,0 +1,25 @@
+{
+  "description": "IMA/DVI 4-bit adaptive differential PCM audio codec using an 89-entry step-size LUT and 16-entry step-index delta table, encoding and decoding mono and stereo PCM streams with decoder clamp and state-sync verification.",
+  "category": "Compression & Archiving",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast, LLVM)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14474480676357469668"
+  ],
+  "license": "MIT"
+}

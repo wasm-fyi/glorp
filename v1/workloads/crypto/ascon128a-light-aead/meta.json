@@ -1,0 +1,25 @@
+{
+  "description": "NIST SP 800-232 Ascon-AEAD128 (12/8-round bitsliced Ascon-320 sponge) and Ascon-Hash256 (12-round sponge) with official KAT self-verification and multi-packet authenticated encryption.",
+  "category": "Cryptography & Hashing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3, non-lto)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13747061990139756916"
+  ],
+  "license": "MIT"
+}

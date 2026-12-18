@@ -1,0 +1,28 @@
+{
+  "name": "speck128-simon-arx",
+  "description": "NSA lightweight Speck-128/128 (32-round ARX) and Simon-128/128 (68-round Feistel) block ciphers with key expansion, ECB/CTR encryption and decryption, and official IACR 2013/404 test vector validation.",
+  "category": "Cryptography & Hashing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3, LLVM 23.1.2)",
+  "opt_profile": "llvm-23",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9483432535372748022"
+  ],
+  "license": "MIT"
+}

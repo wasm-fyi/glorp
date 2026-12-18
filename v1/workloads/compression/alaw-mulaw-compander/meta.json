@@ -1,0 +1,25 @@
+{
+  "description": "Compresses 16-bit linear audio samples to 8-bit ITU-T G.711 A-law and mu-law logarithmic codewords using constexpr segment-mantissa lookup tables, cross-law transcoding, and round-trip quantization SNR measurement.",
+  "category": "Compression & Archiving",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1882084606994268628"
+  ],
+  "license": "MIT"
+}

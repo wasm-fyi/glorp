@@ -1,0 +1,28 @@
+{
+  "name": "sha3-keccak-sponge",
+  "description": "Implements the 24-round Keccak-f[1600] permutation supporting domain-separated SHA3-256, SHA3-512, and SHAKE128/256 XOF.",
+  "category": "Cryptography & Hashing",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=s -scheduler=none -gc=leaking)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5968350543073749554"
+  ],
+  "license": "MIT"
+}

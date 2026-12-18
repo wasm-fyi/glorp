@@ -1,0 +1,25 @@
+{
+  "description": "LibLZF ultra-lightweight hash-indexed LZ77 codec with an 8192-entry offset hash table, 5-bit literal/backreference tokens, 8KB window lookback, overlapping match copy, and early bailout on incompressible blocks.",
+  "category": "Compression & Archiving",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -mcpu=mvp)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6601248329292781162"
+  ],
+  "license": "MIT"
+}

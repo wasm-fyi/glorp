@@ -1,0 +1,25 @@
+{
+  "description": "RFC 7693 BLAKE2b 64-bit hash and variable-length keyed MAC with 12-round sigma schedule, 128-byte block buffer, salt, and personalization parameter blocks.",
+  "category": "Cryptography & Hashing",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-entry-point, ReleaseSafe)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7427400810390918737"
+  ],
+  "license": "MIT"
+}

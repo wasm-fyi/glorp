@@ -1,0 +1,26 @@
+{
+  "name": "deflate-rfc1951-codec",
+  "description": "Implements full RFC 1951 Deflate compression and decompression with lazy LZ77 matching, 32KB sliding window hash chains, dynamic and fixed Huffman tree emission, preset dictionary support, and CRC32 verification.",
+  "category": "Compression & Archiving",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp)",
+  "upstream": {
+    "name": "zlib",
+    "version": "v1.3.1",
+    "repository": "https://github.com/madler/zlib",
+    "license": "Zlib"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14687931286820729823"
+  ],
+  "license": "MIT"
+}

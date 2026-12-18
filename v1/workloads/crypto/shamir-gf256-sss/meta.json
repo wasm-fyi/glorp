@@ -1,0 +1,28 @@
+{
+  "name": "shamir-gf256-sss",
+  "description": "Splits secret keys into n shares with threshold k using random GF(2^8) polynomials and recovers secrets via Lagrange interpolation.",
+  "category": "Cryptography & Hashing",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12343823920582090454"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,25 @@
+{
+  "description": "AES-128-GCM authenticated encryption using constant-time Boyar-Peralta 4-block bitsliced AES S-boxes, expanded 176-byte round-key schedule, and 16-entry GF(2^128) Shoup M0 lookup table GHASH over multi-chunk AAD packets.",
+  "category": "Cryptography & Hashing",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point, ReleaseFast)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7720816738894025824"
+  ],
+  "license": "MIT"
+}

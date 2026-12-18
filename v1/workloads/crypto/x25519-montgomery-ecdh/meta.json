@@ -1,0 +1,28 @@
+{
+  "name": "x25519-montgomery-ecdh",
+  "description": "RFC 7748 Curve25519 constant-time Montgomery ladder ECDH key agreement using 10-limb radix-2^25.5 field arithmetic mod 2^255-19, branchless conditional swap, Fermat inversion, low-order point checks, and multi-party Noise-style triple-DH ratcheting.",
+  "category": "Cryptography & Hashing",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23 (--target=wasm32 -Os -mcpu=mvp)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3542411486377335271"
+  ],
+  "license": "MIT"
+}

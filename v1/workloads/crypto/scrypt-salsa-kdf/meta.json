@@ -1,0 +1,28 @@
+{
+  "name": "scrypt-salsa-kdf",
+  "description": "Derives cryptographic keys via PBKDF2-HMAC-SHA256 followed by Salsa20/8 BlockMix and sequential/random ROMix lookups.",
+  "category": "Cryptography & Hashing",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp)",
+  "opt_profile": "lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7291762416987687439"
+  ],
+  "license": "MIT"
+}

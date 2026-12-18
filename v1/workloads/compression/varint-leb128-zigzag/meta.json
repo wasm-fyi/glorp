@@ -1,0 +1,28 @@
+{
+  "name": "varint-leb128-zigzag",
+  "description": "Unsigned/signed LEB128 and ZigZag integer bit-packing with delta-encoded sequence compression, 64-bit boundary vector checks, and exact round-trip verification.",
+  "category": "Compression & Archiving",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp)",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14103363741725667878"
+  ],
+  "license": "MIT"
+}

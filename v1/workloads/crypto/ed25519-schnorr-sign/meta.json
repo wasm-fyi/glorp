@@ -1,0 +1,25 @@
+{
+  "description": "RFC 8032 Ed25519 EdDSA signing and verification over twisted Edwards Curve25519 in extended projective (X:Y:Z:T) coordinates with SHA-512, 32x8 basepoint comb LUT, canonical S < L validation, and RFC 8032 vector self-check.",
+  "category": "Cryptography & Hashing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8001198226076127565"
+  ],
+  "license": "MIT"
+}

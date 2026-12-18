@@ -1,0 +1,25 @@
+{
+  "description": "Patched Frame-of-Reference (PForDelta) 128-integer block codec selecting per-block bit-widths ignoring top-10% outliers and patching exception values via linked offset slots.",
+  "category": "Compression & Archiving",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (--target wasm32 --use-stdlib=no -O5 -> clang -mcpu=mvp, ReleaseFast)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10995420261259909770"
+  ],
+  "license": "MIT"
+}

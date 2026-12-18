@@ -1,0 +1,25 @@
+{
+  "description": "Transforms integers into non-adjacent Fibonacci sums terminated by an `11` bit-sync delimiter for self-synchronizing streams.",
+  "category": "Compression & Archiving",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (--target wasm32 -O1 --safe=yes -> clang 23.1.7 -mcpu=mvp)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17346954683790739423"
+  ],
+  "license": "MIT"
+}

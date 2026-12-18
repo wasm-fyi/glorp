@@ -1,0 +1,25 @@
+{
+  "description": "Encodes time-series IEEE-754 floats by XORing consecutive values and reusing prior meaningful-bit windows.",
+  "category": "Compression & Archiving",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -Os)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4644902093660430360"
+  ],
+  "license": "MIT"
+}

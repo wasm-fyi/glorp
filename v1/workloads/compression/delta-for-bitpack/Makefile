@@ -1,0 +1,19 @@
+NIM := nim
+CC := /opt/homebrew/opt/llvm/bin/clang
+NIM_LIB := $(shell nim dump 2>&1 | grep '/lib$$' | head -n1)
+CFLAGS := --target=wasm32 -O2 -mcpu=mvp -fno-builtin -nostdlib -I"$(NIM_LIB)" -I../../../../shared/wasm_shim/include
+LDFLAGS := -Wl,--no-entry -Wl,--export=benchmark
+
+TARGET := out.wasm
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): src/main.nim src/for_codec.nim src/bitpack.nim src/panicoverride.nim src/wasm_rt.c
+	$(NIM) c --cpu:wasm32 --os:standalone --mm:none --noMain --compileOnly --nimcache:.nimcache -d:release src/main.nim
+	$(CC) $(CFLAGS) $(LDFLAGS) .nimcache/*.c src/wasm_rt.c -o $(TARGET)
+	rm -rf .nimcache
+
+clean:
+	rm -rf .nimcache $(TARGET)

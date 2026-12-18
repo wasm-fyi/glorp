@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "1.0",
   "mvp_validated": true,
-  "generated_at": "2026-12-18T22:22:37.938Z",
-  "count": 5,
-  "total_bytes": 67236,
+  "generated_at": "2026-12-18T22:59:46.692Z",
+  "count": 73,
+  "total_bytes": 1432555,
   "categories": [
     "compression",
     "crypto",
@@ -13,6 +13,550 @@
     "parsing"
   ],
   "workloads": [
+    {
+      "id": "compression/adaptive-huffman-vitter",
+      "name": "adaptive-huffman-vitter",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Vitter FGK dynamic adaptive Huffman coding using a sibling-property implicit node array and weight-block leader pointers, performing single-pass encoding, tree sliding/swapping, sibling-property verification, and bit-exact decoding across multi-regime corpora.",
+      "language": "Nim",
+      "compiler": "nim 2.4.4 -> clang 18.1.8 (--target=wasm32 -O3 -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/adaptive-huffman-vitter/out.wasm",
+      "source": "workloads/compression/adaptive-huffman-vitter/src/main.nim",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3385338468058178720"
+      ],
+      "license": "MIT",
+      "bytes": 7275,
+      "sha256": "eec32ed47453f419e05b85d1da901e7244fe519580730724a832e47a20383f5d"
+    },
+    {
+      "id": "compression/alaw-mulaw-compander",
+      "name": "alaw-mulaw-compander",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Compresses 16-bit linear audio samples to 8-bit ITU-T G.711 A-law and mu-law logarithmic codewords using constexpr segment-mantissa lookup tables, cross-law transcoding, and round-trip quantization SNR measurement.",
+      "language": "C++",
+      "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/alaw-mulaw-compander/out.wasm",
+      "source": "workloads/compression/alaw-mulaw-compander/src/main.cpp",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1882084606994268628"
+      ],
+      "license": "MIT",
+      "bytes": 7244,
+      "sha256": "7a4358d534092312f52d092d4b42117b26969cd11096d17f5bbbd55854167147"
+    },
+    {
+      "id": "compression/arithmetic-16bit-coder",
+      "name": "arithmetic-16bit-coder",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Moffat-Neal-Witten 16-bit integer arithmetic coding with O(log N) cumulative frequency Fenwick trees, E1/E2/E3 underflow scaling, and both Order-0 and 16-context Order-1 adaptive models with bit-exact EOF-terminated decoding.",
+      "language": "Odin",
+      "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:size -no-entry-point)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/arithmetic-16bit-coder/out.wasm",
+      "source": "workloads/compression/arithmetic-16bit-coder/src/main.odin",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "834600444714240955"
+      ],
+      "license": "MIT",
+      "bytes": 7355,
+      "sha256": "0fd867aebbb72a017c00c4f2f8dfe9402fc7679742f9723efb8b1f7d8ae6f899"
+    },
+    {
+      "id": "compression/burrows-wheeler-sais",
+      "name": "burrows-wheeler-sais",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "SA-IS linear-time O(n) suffix array Burrows-Wheeler Transform, Move-To-Front (MTF) + bijective RLE0 pipeline, and O(n) 256-entry C-count LF-mapping inverse BWT with full round-trip verification across Fibonacci/Thue-Morse, XML, and periodic binary blocks.",
+      "language": "C3",
+      "compiler": "c3c 0.8.7 -> clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/burrows-wheeler-sais/out.wasm",
+      "source": "workloads/compression/burrows-wheeler-sais/src/main.c3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7704513577944058559"
+      ],
+      "license": "MIT",
+      "bytes": 24941,
+      "sha256": "0504c233f12b349e43a8c97e4511c9df3728705b6ce019df2e737c834f02350f"
+    },
+    {
+      "id": "compression/bzip2-bwt-pipeline",
+      "name": "bzip2-bwt-pipeline",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Executes the full bzip2 block compression pipeline using BWT, Move-to-Front, RLE-90/zero-run encoding, and 50-symbol multi-table Huffman coding across multi-domain corpora with streaming and multi-block round-trip verification.",
+      "language": "C++",
+      "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O2 -mcpu=mvp)",
+      "upstream": {
+        "name": "bzip2",
+        "version": "bzip2-1.0.8",
+        "repository": "https://gitlab.com/bzip2/bzip2",
+        "license": "bzip2-1.0.6"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/bzip2-bwt-pipeline/out.wasm",
+      "source": "workloads/compression/bzip2-bwt-pipeline/src/main.cpp",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9279609495143745164"
+      ],
+      "license": "MIT",
+      "bytes": 80528,
+      "sha256": "1fb0ffba542795756e24d56d4045d7d741fbe9fe4ed3e00568905a8d4bda469f"
+    },
+    {
+      "id": "compression/deflate-rfc1951-codec",
+      "name": "deflate-rfc1951-codec",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Implements full RFC 1951 Deflate compression and decompression with lazy LZ77 matching, 32KB sliding window hash chains, dynamic and fixed Huffman tree emission, preset dictionary support, and CRC32 verification.",
+      "language": "C",
+      "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp)",
+      "upstream": {
+        "name": "zlib",
+        "version": "v1.3.1",
+        "repository": "https://github.com/madler/zlib",
+        "license": "Zlib"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/deflate-rfc1951-codec/out.wasm",
+      "source": "workloads/compression/deflate-rfc1951-codec/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14687931286820729823"
+      ],
+      "license": "MIT",
+      "bytes": 69636,
+      "sha256": "e2c2fcba7ccdb1f7217dcf2433d0177e2ea56be425aebe84923c7e572358f67e"
+    },
+    {
+      "id": "compression/delta-for-bitpack",
+      "name": "delta-for-bitpack",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Frame-of-Reference (FOR) min-base delta bit-packing over 64-integer frames with tight bit-aligned 64-bit word accumulation, O(1) random-access element decoding, and delta+FOR inverted-index docID round-trip verification.",
+      "language": "Nim",
+      "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/delta-for-bitpack/out.wasm",
+      "source": "workloads/compression/delta-for-bitpack/src/main.nim",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14134788578551428041"
+      ],
+      "license": "MIT",
+      "bytes": 2786,
+      "sha256": "dbc276d2d29355eb45cab86c44a6af5d32fb6e631ba3f1e33afb7e56c28e166c"
+    },
+    {
+      "id": "compression/dmc-markov-coder",
+      "name": "dmc-markov-coder",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Dynamic Markov Compression (DMC) bit-level cloning automaton with an 8-bit prefix tree seed, proportional transition-count state splitting, and 16-bit binary arithmetic coder/decoder with exact round-trip verification.",
+      "language": "AssemblyScript",
+      "compiler": "asc 0.28.21 (--optimizeLevel 3 --converge --noAssert --runtime stub, MVP)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/dmc-markov-coder/out.wasm",
+      "source": "workloads/compression/dmc-markov-coder/src/index.ts",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "722864813072187286"
+      ],
+      "license": "MIT",
+      "bytes": 2922,
+      "sha256": "ca60bcc9e3460e5a86243b1987b67c5dec6100d614136b02df6ba4cfcf891e70"
+    },
+    {
+      "id": "compression/elias-gamma-delta-pack",
+      "name": "elias-gamma-delta-pack",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Encodes and decodes positive integer gap sequences across four posting-list distributions using Elias Gamma and Elias Delta universal prefix-free bitstreams with bit-exact round-trip verification.",
+      "language": "WAT",
+      "compiler": "wasm-tools 1.260.0 (parse)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/elias-gamma-delta-pack/out.wasm",
+      "source": "workloads/compression/elias-gamma-delta-pack/src/main.wat",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13307978954283103225"
+      ],
+      "license": "MIT",
+      "bytes": 2366,
+      "sha256": "d189b06e89342b3c0ff3cde8d93944abfb4d019e5399d05901a251f53c6eae02"
+    },
+    {
+      "id": "compression/exp-golomb-h264",
+      "name": "exp-golomb-h264",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Encodes and decodes H.264/HEVC syntax elements using signed and unsigned 0th-order Exponential-Golomb codes.",
+      "language": "Rust",
+      "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/exp-golomb-h264/out.wasm",
+      "source": "workloads/compression/exp-golomb-h264/src/lib.rs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12731280169804477071"
+      ],
+      "license": "MIT",
+      "bytes": 9695,
+      "sha256": "228276c494e064aff11e69009d0f2b0faab5e44f601893d831ccfb0b33efd089"
+    },
+    {
+      "id": "compression/fibonacci-zeckendorf-coder",
+      "name": "fibonacci-zeckendorf-coder",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Transforms integers into non-adjacent Fibonacci sums terminated by an `11` bit-sync delimiter for self-synchronizing streams.",
+      "language": "C3",
+      "compiler": "c3c 0.8.7 (--target wasm32 -O1 --safe=yes -> clang 23.1.7 -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/fibonacci-zeckendorf-coder/out.wasm",
+      "source": "workloads/compression/fibonacci-zeckendorf-coder/src/main.c3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "17346954683790739423"
+      ],
+      "license": "MIT",
+      "bytes": 4591,
+      "sha256": "ab67b00fc7a965539f8b8075c6676c977b6024cabff40fa8b4012e77ecbc14bf"
+    },
+    {
+      "id": "compression/flac-lpc-residual",
+      "name": "flac-lpc-residual",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Models 16-bit PCM audio subframes using Levinson-Durbin linear prediction and encodes prediction residuals with partitioned Rice codes.",
+      "language": "D",
+      "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O3)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/flac-lpc-residual/out.wasm",
+      "source": "workloads/compression/flac-lpc-residual/src/main.d",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7624230101073023491"
+      ],
+      "license": "MIT",
+      "bytes": 30810,
+      "sha256": "f0aa0dae84470a9762d540e43a2716bd7ad448c570b23aa834c98c534b05f650"
+    },
+    {
+      "id": "compression/fpc-double-predictor",
+      "name": "fpc-double-predictor",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Predicts IEEE-754 doubles using competing fcm and dfcm hash predictors and packs XOR residual leading-zero counts.",
+      "language": "C",
+      "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/fpc-double-predictor/out.wasm",
+      "source": "workloads/compression/fpc-double-predictor/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1536930931539162984"
+      ],
+      "license": "MIT",
+      "bytes": 9649,
+      "sha256": "e4b852c66f359f39b9c8111c38e9c4068df3cd509a82f690c98c44414e9401a6"
+    },
+    {
+      "id": "compression/golomb-rice-bitstream",
+      "name": "golomb-rice-bitstream",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Compresses geometrically distributed residuals by unary-coding quotients and fixed-k binary-coding remainders.",
+      "language": "Odin",
+      "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:size -no-entry-point)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/golomb-rice-bitstream/out.wasm",
+      "source": "workloads/compression/golomb-rice-bitstream/src/main.odin",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12480285737609449515"
+      ],
+      "license": "MIT",
+      "bytes": 4418,
+      "sha256": "31a26b9da0d6a128832bd94406ed8eef666dd9696f8fecbdc53c7a1b0f91e8e9"
+    },
+    {
+      "id": "compression/gorilla-xor-float",
+      "name": "gorilla-xor-float",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Encodes time-series IEEE-754 floats by XORing consecutive values and reusing prior meaningful-bit windows.",
+      "language": "D",
+      "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -Os)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/gorilla-xor-float/out.wasm",
+      "source": "workloads/compression/gorilla-xor-float/src/main.d",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4644902093660430360"
+      ],
+      "license": "MIT",
+      "bytes": 8603,
+      "sha256": "e74bf7adf66a97a0f7d5fa45b52cc2c426031ecfddca6112d8920b0b73594c51"
+    },
+    {
+      "id": "compression/huffman-canonical-coder",
+      "name": "huffman-canonical-coder",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Generates length-limited canonical Huffman codes from symbol histograms using Package-Merge and a min-heap frequency tree, and decodes bitstreams via 15-bit length-limited lookup and prefix-length tables.",
+      "language": "AssemblyScript",
+      "compiler": "asc 0.28.21 (-Oz --converge --noAssert --runtime stub, MVP)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/huffman-canonical-coder/out.wasm",
+      "source": "workloads/compression/huffman-canonical-coder/src/index.ts",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16045481073160749056"
+      ],
+      "license": "MIT",
+      "bytes": 5352,
+      "sha256": "0aed8a298674ad72f2e84512f1d5830c16872d161a66582503005eeb4dfb9aa3"
+    },
+    {
+      "id": "compression/ima-adpcm-audio",
+      "name": "ima-adpcm-audio",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "IMA/DVI 4-bit adaptive differential PCM audio codec using an 89-entry step-size LUT and 16-entry step-index delta table, encoding and decoding mono and stereo PCM streams with decoder clamp and state-sync verification.",
+      "language": "Zig",
+      "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast, LLVM)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/ima-adpcm-audio/out.wasm",
+      "source": "workloads/compression/ima-adpcm-audio/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14474480676357469668"
+      ],
+      "license": "MIT",
+      "bytes": 9691,
+      "sha256": "f0474262a11f020bcc01e9670b3f3b3c7e56d1a644cf2650498d28d6f35f21b8"
+    },
     {
       "id": "compression/lz4-block-codec",
       "name": "lz4-block-codec",
@@ -46,6 +590,806 @@
       "sha256": "37aa4ff5455738332e3ac199bdf452acd10803c219ec25b2b103544a92aed3f8"
     },
     {
+      "id": "compression/lz78-trie-codec",
+      "name": "lz78-trie-codec",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Lempel-Ziv 1978 explicit prefix-trie phrase codec using an array-backed child-sibling trie mapping (parent_index, byte) pairs to bit-packed phrase IDs with incremental dictionary resets and lossless round-trip decoding.",
+      "language": "Zig",
+      "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast, LLVM)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/lz78-trie-codec/out.wasm",
+      "source": "workloads/compression/lz78-trie-codec/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7831960819777653374"
+      ],
+      "license": "MIT",
+      "bytes": 5151,
+      "sha256": "a4299e42b4fc4488f6d5d02c633e49ccc7fef9d64a23b4eafb6a20e7aed11de7"
+    },
+    {
+      "id": "compression/lzf-hash-codec",
+      "name": "lzf-hash-codec",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "LibLZF ultra-lightweight hash-indexed LZ77 codec with an 8192-entry offset hash table, 5-bit literal/backreference tokens, 8KB window lookback, overlapping match copy, and early bailout on incompressible blocks.",
+      "language": "C++",
+      "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/lzf-hash-codec/out.wasm",
+      "source": "workloads/compression/lzf-hash-codec/src/main.cpp",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6601248329292781162"
+      ],
+      "license": "MIT",
+      "bytes": 5899,
+      "sha256": "86f18d4ed07f7a86c2528c5f873c41649f353d08519444948a7c54dc85bb63b6"
+    },
+    {
+      "id": "compression/lzjb-zfs-block",
+      "name": "lzjb-zfs-block",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "ZFS LZJB kernel-style fast block compression over 4KB storage blocks using a 1024-entry hash table, 64-byte bitmap headers, and 6-bit length (3..66 bytes) / 10-bit offset (1..1023 bytes) match tokens with incompressible fallback.",
+      "language": "C",
+      "compiler": "clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/lzjb-zfs-block/out.wasm",
+      "source": "workloads/compression/lzjb-zfs-block/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6546158661450036826"
+      ],
+      "license": "MIT",
+      "bytes": 2037,
+      "sha256": "6746e864e997a8925a7fed00f9fb00a7331566aa8700aff39522ec8a342630de"
+    },
+    {
+      "id": "compression/lzma-range-encoder",
+      "name": "lzma-range-encoder",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Encodes and decodes LZMA streams using literal context modeling, 4-slot repeat-distance tracking, HC4 sliding-window matchfinding, 12-state context FSM, and 32-bit normalized range coding.",
+      "language": "Rust",
+      "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -Os -C target-cpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/lzma-range-encoder/out.wasm",
+      "source": "workloads/compression/lzma-range-encoder/src/lib.rs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6002141310860595391"
+      ],
+      "license": "MIT",
+      "bytes": 27944,
+      "sha256": "701a7beeea506ae96106d80c2d4285471f654a9f14e2d58b907e35fbb7c962d8"
+    },
+    {
+      "id": "compression/lzo1x-fast-codec",
+      "name": "lzo1x-fast-codec",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "LZO1X-1 real-time dictionary compression and branch-optimized decompression with a 16384-entry pointer hash table, multi-range M1-M4 match opcodes, and overlapping match-copy semantics.",
+      "language": "Rust",
+      "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp, LTO)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/lzo1x-fast-codec/out.wasm",
+      "source": "workloads/compression/lzo1x-fast-codec/src/lib.rs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11817402638336506923"
+      ],
+      "license": "MIT",
+      "bytes": 8333,
+      "sha256": "784c88e901d819983fd77bab57459f018a928b3dabccce50a5ab4725f0b9d261"
+    },
+    {
+      "id": "compression/lzp-context-predictor",
+      "name": "lzp-context-predictor",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Order-3 Lempel-Ziv Prediction (LZP) compressor and decompressor using a 32K-entry rolling context hash table and 8-bit match-flag masks over structured text payloads.",
+      "language": "Rust",
+      "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp, non-lto)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/lzp-context-predictor/out.wasm",
+      "source": "workloads/compression/lzp-context-predictor/src/lib.rs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10694755859965978809"
+      ],
+      "license": "MIT",
+      "bytes": 140367,
+      "sha256": "c3ddc0591652b9fb8f4a0e0216513293a47d4d065fdedd3dbcc17df81da1b56c"
+    },
+    {
+      "id": "compression/lzss-ringbuf-codec",
+      "name": "lzss-ringbuf-codec",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Okumura LZSS sliding-window compressor and decompressor with a 4096-byte ring buffer, binary search tree matchfinder, 12-bit offset / 4-bit length tokens, and flag-byte grouping across multi-profile corpora.",
+      "language": "Zig",
+      "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast, llvm-23)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/lzss-ringbuf-codec/out.wasm",
+      "source": "workloads/compression/lzss-ringbuf-codec/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4989998604877977466"
+      ],
+      "license": "MIT",
+      "bytes": 12473,
+      "sha256": "b4a4ffe5719f43a3137e22df916f18d28da05de584206fe0ebafa423f27920bd"
+    },
+    {
+      "id": "compression/lzw-12bit-dictionary",
+      "name": "lzw-12bit-dictionary",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Welch variable-width 9-to-12-bit LZW compressor and decompressor with an 8192-slot open-addressing string-prefix hash table, CLEAR/EOI dictionary reset handling, and KwKwK reconstruction.",
+      "language": "AssemblyScript",
+      "compiler": "asc 0.28.21 (-O2 --noAssert --runtime stub, MVP)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/lzw-12bit-dictionary/out.wasm",
+      "source": "workloads/compression/lzw-12bit-dictionary/src/index.ts",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15486745534931731471"
+      ],
+      "license": "MIT",
+      "bytes": 3012,
+      "sha256": "2bc484aa2668d22aeff7273707e8f3fef2a3e9f59464e949c7535ebf165fd63c"
+    },
+    {
+      "id": "compression/mtf-inverse-transform",
+      "name": "mtf-inverse-transform",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Move-to-Front (MTF) 256-byte recency-ordered symbol permutation transform and inverse reconstruction with locality statistics and CRC32+FNV1a checksum verification.",
+      "language": "C",
+      "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp, non-lto)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/mtf-inverse-transform/out.wasm",
+      "source": "workloads/compression/mtf-inverse-transform/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11578335345803729275"
+      ],
+      "license": "MIT",
+      "bytes": 2406,
+      "sha256": "244a261d24bd069de7b39fb2daea3983c48e5a30ac191b34bf04ef0fc93f4c03"
+    },
+    {
+      "id": "compression/packbits-tiff-rle",
+      "name": "packbits-tiff-rle",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Apple/TIFF 6.0 PackBits byte-run-length compressor and decompressor with a 128-byte literal/run lookahead buffer, signed control bytes, NOP handling, and strict buffer-bound checks.",
+      "language": "D",
+      "compiler": "ldc2 1.43.0 (-betterC -mcpu=mvp -O3 -flto=full)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/packbits-tiff-rle/out.wasm",
+      "source": "workloads/compression/packbits-tiff-rle/src/main.d",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5096881986301342524"
+      ],
+      "license": "MIT",
+      "bytes": 6428,
+      "sha256": "bc603f74faa001b77df509bfbe33f788cca4279e3a901048625875ba715e70af"
+    },
+    {
+      "id": "compression/pfordelta-exception-pack",
+      "name": "pfordelta-exception-pack",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Patched Frame-of-Reference (PForDelta) 128-integer block codec selecting per-block bit-widths ignoring top-10% outliers and patching exception values via linked offset slots.",
+      "language": "C3",
+      "compiler": "c3c 0.8.7 (--target wasm32 --use-stdlib=no -O5 -> clang -mcpu=mvp, ReleaseFast)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/pfordelta-exception-pack/out.wasm",
+      "source": "workloads/compression/pfordelta-exception-pack/src/main.c3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10995420261259909770"
+      ],
+      "license": "MIT",
+      "bytes": 7844,
+      "sha256": "e789c5a213ef0c462f3180b7bbc928665883f2caf737368d7025b8d7f87d2af2"
+    },
+    {
+      "id": "compression/ppm-order2-model",
+      "name": "ppm-order2-model",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Prediction by Partial Matching (PPM-C) order-2 context modeling with exclusion bitmasks, periodic frequency rescaling, and 32-bit exact integer arithmetic coding across structured telemetry, prose, bytecode, and sensor corpora.",
+      "language": "Go (TinyGo)",
+      "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=s -scheduler=none -gc=leaking)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/ppm-order2-model/out.wasm",
+      "source": "workloads/compression/ppm-order2-model/src/main.go",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10109138297902489934"
+      ],
+      "license": "MIT",
+      "bytes": 9362,
+      "sha256": "a9e97cb30d16a0e1bfdae3d5967b739650bbe30f98eced41c5d8de2e9eb80bf7"
+    },
+    {
+      "id": "compression/rangecoder-subbotin",
+      "name": "rangecoder-subbotin",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Subbotin carryless byte-renormalized range coder with 256-symbol adaptive bucketed frequency tables, periodic frequency rescaling, and multi-stream round-trip verification.",
+      "language": "Go (TinyGo)",
+      "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/rangecoder-subbotin/out.wasm",
+      "source": "workloads/compression/rangecoder-subbotin/src/main.go",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10644251901338108126"
+      ],
+      "license": "MIT",
+      "bytes": 6986,
+      "sha256": "cdec7b4d30be86d8c47e360a8a1d7795958774422c82f2d70d579c157d5aa673"
+    },
+    {
+      "id": "compression/shannon-fano-elias-coder",
+      "name": "shannon-fano-elias-coder",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Shannon-Fano-Elias cumulative-midpoint prefix coding with sorted CDF table construction, Kraft-inequality and prefix-free trie validation, bit-level encoding/decoding, and exact round-trip verification.",
+      "language": "Odin",
+      "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:speed -no-entry-point)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/shannon-fano-elias-coder/out.wasm",
+      "source": "workloads/compression/shannon-fano-elias-coder/src/main.odin",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15497795420056455909"
+      ],
+      "license": "MIT",
+      "bytes": 5233,
+      "sha256": "31b5f4cc7807a06dd43e2674c40c837a72e98a62b6b9b842844fcb9713c91e01"
+    },
+    {
+      "id": "compression/snappy-frame-codec",
+      "name": "snappy-frame-codec",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Snappy LZ77 block and framing codec powered by upstream google/snappy 1.2.1 with Snappy framing chunks (stream identifier, compressed, uncompressed fallback, padding) and Castagnoli masked CRC32C checksum verification.",
+      "language": "C++",
+      "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib)",
+      "upstream": {
+        "name": "snappy",
+        "version": "1.2.1",
+        "repository": "https://github.com/google/snappy",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/snappy-frame-codec/out.wasm",
+      "source": "workloads/compression/snappy-frame-codec/src/main.cpp",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9330842958807788548"
+      ],
+      "license": "BSD-3-Clause",
+      "bytes": 14759,
+      "sha256": "a2b90f1e65179ca730a74054d569696956ab82c23733a63f4fa53e39a7a6cd66"
+    },
+    {
+      "id": "compression/tunstall-fixed-to-var",
+      "name": "tunstall-fixed-to-var",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Tunstall variable-to-fixed dictionary coding using a max-heap priority queue to iteratively expand the highest-probability leaf into fixed-width K-bit codewords, with greedy trie encoding, O(1) phrase decoding, and exact round-trip verification.",
+      "language": "Go (TinyGo)",
+      "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking) + wasm-opt --mvp-features -O3",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/tunstall-fixed-to-var/out.wasm",
+      "source": "workloads/compression/tunstall-fixed-to-var/src/main.go",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8773979214741671325"
+      ],
+      "license": "MIT",
+      "bytes": 8011,
+      "sha256": "64275997a5847b333acdfad6cdab6f941769020226a641c4984f6512084b581b"
+    },
+    {
+      "id": "compression/varint-leb128-zigzag",
+      "name": "varint-leb128-zigzag",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression & Archiving",
+      "description": "Unsigned/signed LEB128 and ZigZag integer bit-packing with delta-encoded sequence compression, 64-bit boundary vector checks, and exact round-trip verification.",
+      "language": "Nim",
+      "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/varint-leb128-zigzag/out.wasm",
+      "source": "workloads/compression/varint-leb128-zigzag/src/main.nim",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14103363741725667878"
+      ],
+      "license": "MIT",
+      "bytes": 2470,
+      "sha256": "e72289885b813be2d7f37972092c0fcce11490cd3f37769648389022c23972ae"
+    },
+    {
+      "id": "crypto/aes-cmac-siv-rfc5297",
+      "name": "aes-cmac-siv-rfc5297",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "RFC 4493 AES-CMAC and RFC 5297 AES-SIV deterministic AEAD with GF(2^128) subkey doubling, S2V PRF chain, and CTR ciphertext mixer, self-checking RFC vectors and multi-AD packets.",
+      "language": "C3",
+      "compiler": "c3c 0.8.7 + clang 23 (--target=wasm32 -O2 -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/aes-cmac-siv-rfc5297/out.wasm",
+      "source": "workloads/crypto/aes-cmac-siv-rfc5297/src/main.c3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "17305941005823477709"
+      ],
+      "license": "MIT",
+      "bytes": 52162,
+      "sha256": "ba659167cc81313f7b06f48083dbc2e4e4e898640ca82f90b1ccdeb311f071b1"
+    },
+    {
+      "id": "crypto/aes128-gcm-ghash",
+      "name": "aes128-gcm-ghash",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "AES-128-GCM authenticated encryption using constant-time Boyar-Peralta 4-block bitsliced AES S-boxes, expanded 176-byte round-key schedule, and 16-entry GF(2^128) Shoup M0 lookup table GHASH over multi-chunk AAD packets.",
+      "language": "Odin",
+      "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point, ReleaseFast)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/aes128-gcm-ghash/out.wasm",
+      "source": "workloads/crypto/aes128-gcm-ghash/src/main.odin",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7720816738894025824"
+      ],
+      "license": "MIT",
+      "bytes": 18164,
+      "sha256": "618688a1bf26c6cb4c56fc70820b66e2814965e34067058a5ebae4d8efbee92b"
+    },
+    {
+      "id": "crypto/argon2id-memory-kdf",
+      "name": "argon2id-memory-kdf",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "RFC 9106 Argon2id hybrid memory-hard password key derivation combining data-independent Argon2i and data-dependent Argon2d passes over 1024-byte blocks across 4-slice segments with BlaMka compression and BLAKE2b H' long hash.",
+      "language": "D",
+      "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -Oz)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/argon2id-memory-kdf/out.wasm",
+      "source": "workloads/crypto/argon2id-memory-kdf/src/main.d",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "17272354277700429076"
+      ],
+      "license": "MIT",
+      "bytes": 11593,
+      "sha256": "1a92df02f63a6e108fe7232fad3c85f4979335b485daf8bfb0f975d5fff80289"
+    },
+    {
+      "id": "crypto/ascon128a-light-aead",
+      "name": "ascon128a-light-aead",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "NIST SP 800-232 Ascon-AEAD128 (12/8-round bitsliced Ascon-320 sponge) and Ascon-Hash256 (12-round sponge) with official KAT self-verification and multi-packet authenticated encryption.",
+      "language": "D",
+      "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3, non-lto)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/ascon128a-light-aead/out.wasm",
+      "source": "workloads/crypto/ascon128a-light-aead/src/main.d",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13747061990139756916"
+      ],
+      "license": "MIT",
+      "bytes": 10395,
+      "sha256": "31998eb5ea7b4eb2da7745111bf246c135969b7458a57840e63bdb514c8d7b77"
+    },
+    {
+      "id": "crypto/blake2b-keyed-mac",
+      "name": "blake2b-keyed-mac",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "RFC 7693 BLAKE2b 64-bit hash and variable-length keyed MAC with 12-round sigma schedule, 128-byte block buffer, salt, and personalization parameter blocks.",
+      "language": "Odin",
+      "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-entry-point, ReleaseSafe)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/blake2b-keyed-mac/out.wasm",
+      "source": "workloads/crypto/blake2b-keyed-mac/src/main.odin",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7427400810390918737"
+      ],
+      "license": "MIT",
+      "bytes": 7205,
+      "sha256": "43ab02e93b7f0dbba1b16e49b433304ef6de815c32ea36942ceafc93d0d7c908"
+    },
+    {
+      "id": "crypto/blake2s-32bit-hash",
+      "name": "blake2s-32bit-hash",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "RFC 7693 BLAKE2s 32-bit-optimized cryptographic hash with 8-word 32-bit state vector, 10-round sigma LUT, keyed MAC, salt, and personalization support using purely 32-bit Wasm1.0 scalar operations.",
+      "language": "C3",
+      "compiler": "c3c 0.8.7 + clang 23 (--target=wasm32 -O3 -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/blake2s-32bit-hash/out.wasm",
+      "source": "workloads/crypto/blake2s-32bit-hash/src/main.c3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3616584255"
+      ],
+      "license": "MIT",
+      "bytes": 28941,
+      "sha256": "ddb1471497be5054dd49ffdef58814bc03795bfc3ed21fe5169bb20d565746b7"
+    },
+    {
+      "id": "crypto/blake3-merkle-hash",
+      "name": "blake3-merkle-hash",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "BLAKE3 1KB-chunk binary Merkle tree cryptographic hash, keyed MAC, KDF, arbitrary-length XOF seeking, and chunk inclusion-proof verification over multi-chunk streams up to 64 KiB.",
+      "language": "Rust",
+      "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C target-cpu=mvp)",
+      "upstream": {
+        "name": "blake3",
+        "version": "1.8.9",
+        "repository": "https://github.com/BLAKE3-team/BLAKE3",
+        "license": "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/blake3-merkle-hash/out.wasm",
+      "source": "workloads/crypto/blake3-merkle-hash/src/lib.rs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9732607045228629161"
+      ],
+      "license": "MIT",
+      "bytes": 38726,
+      "sha256": "7023dab52809569229bb7cbd35bd726d3bd6deb8c9daea32c1e2ad20e48ae649"
+    },
+    {
+      "id": "crypto/camellia128-cbc-mac",
+      "name": "camellia128-cbc-mac",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "RFC 3713 18-round Camellia-128 Feistel block cipher with FL/FL^-1 layers, CBC encryption/decryption round-trip verification, and ISO/IEC 9797-1 Method 2 CBC-MAC and EMAC tag generation.",
+      "language": "C",
+      "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/camellia128-cbc-mac/out.wasm",
+      "source": "workloads/crypto/camellia128-cbc-mac/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12654409565661364156"
+      ],
+      "license": "MIT",
+      "bytes": 8083,
+      "sha256": "9df20abcacaf2a3642f94929807861fcc277bf6043ac10e886ead256bf501a3b"
+    },
+    {
       "id": "crypto/chacha20-poly1305-aead",
       "name": "chacha20-poly1305-aead",
       "family": "crypto",
@@ -76,6 +1420,838 @@
       "license": "MIT",
       "bytes": 10168,
       "sha256": "dd70004815623201d4007a29eace38a2ee53087ffa0951a270607721fcad5ed5"
+    },
+    {
+      "id": "crypto/crc32c-castagnoli-slicing",
+      "name": "crc32c-castagnoli-slicing",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Slicing-by-8 Castagnoli CRC32C and CRC64-ECMA-182 integrity verification using 8x256 precomputed comptime polynomial reduction tables across all byte alignments.",
+      "language": "Zig",
+      "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseSmall -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/crc32c-castagnoli-slicing/out.wasm",
+      "source": "workloads/crypto/crc32c-castagnoli-slicing/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14944099354682178599"
+      ],
+      "license": "MIT",
+      "bytes": 26492,
+      "sha256": "d313037a5483f2f8e4df9db5ee3eacc5db7e9aee78ae7bc7cfcd536850870b72"
+    },
+    {
+      "id": "crypto/ctr-drbg-csprng",
+      "name": "ctr-drbg-csprng",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "NIST SP 800-90A AES-128 CTR_DRBG deterministic CSPRNG with Block_Cipher_df derivation function, reseeding, additional input mixing, and backtracking-resistant state updates using tiny-AES-c.",
+      "language": "C++",
+      "compiler": "clang++ 18.1.8 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp)",
+      "upstream": {
+        "name": "tiny-AES-c",
+        "version": "master",
+        "repository": "https://github.com/kokke/tiny-AES-c",
+        "license": "Unlicense"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/ctr-drbg-csprng/out.wasm",
+      "source": "workloads/crypto/ctr-drbg-csprng/src/main.cpp",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3601351607059866849"
+      ],
+      "license": "MIT",
+      "bytes": 9357,
+      "sha256": "f7a50bd562033a16103caf98be0bc9b6aa41a995712c10337505a2ab39472cc8"
+    },
+    {
+      "id": "crypto/ecdsa-p256-signer",
+      "name": "ecdsa-p256-signer",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Executes constant-time NIST P-256 Jacobian-coordinate scalar multiplication with precomputed comb base-point tables, 8-limb Montgomery field and scalar arithmetic, RFC 6979 HMAC-DRBG deterministic nonce generation, ECDSA signing, and signature verification.",
+      "language": "Go (TinyGo)",
+      "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking, non-lto)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/ecdsa-p256-signer/out.wasm",
+      "source": "workloads/crypto/ecdsa-p256-signer/src/main.go",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3216602446482777768"
+      ],
+      "license": "MIT",
+      "bytes": 60920,
+      "sha256": "fa00fa3f77b9fb8f2e56a2ec22249d035b00a31384c2928c803e04125729e95d"
+    },
+    {
+      "id": "crypto/ed25519-schnorr-sign",
+      "name": "ed25519-schnorr-sign",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "RFC 8032 Ed25519 EdDSA signing and verification over twisted Edwards Curve25519 in extended projective (X:Y:Z:T) coordinates with SHA-512, 32x8 basepoint comb LUT, canonical S < L validation, and RFC 8032 vector self-check.",
+      "language": "Nim",
+      "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/ed25519-schnorr-sign/out.wasm",
+      "source": "workloads/crypto/ed25519-schnorr-sign/src/main.nim",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8001198226076127565"
+      ],
+      "license": "MIT",
+      "bytes": 23362,
+      "sha256": "2c2b7f0453c6c00d4419f9f6fd373ddff27b5d65f002975400f4955a08124126"
+    },
+    {
+      "id": "crypto/hotp-totp-rfc6238",
+      "name": "hotp-totp-rfc6238",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "RFC 4226 HOTP and RFC 6238 TOTP one-time password engine with HMAC-SHA1/SHA256/SHA512, 31-bit dynamic truncation, look-ahead counter resynchronization, and skew-window replay protection.",
+      "language": "Rust",
+      "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C target-cpu=mvp)",
+      "upstream": {
+        "name": "RustCrypto hmac / sha1 / sha2",
+        "version": "hmac 0.12.1, sha1 0.10.7, sha2 0.10.9",
+        "repository": "https://github.com/RustCrypto/MACs",
+        "license": "MIT OR Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/hotp-totp-rfc6238/out.wasm",
+      "source": "workloads/crypto/hotp-totp-rfc6238/src/lib.rs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11357815648522991609"
+      ],
+      "license": "MIT",
+      "bytes": 34546,
+      "sha256": "2691239f8ab54140f12311621f9cadc54340da857a2f75ff5deeda06bc419169"
+    },
+    {
+      "id": "crypto/murmurhash3-cityhash",
+      "name": "murmurhash3-cityhash",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Hashes variable-length keys with MurmurHash3 128-bit and CityHash64 mixing functions for hash-index workloads.",
+      "language": "Go (TinyGo)",
+      "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking) + wasm-opt --mvp-features -O3",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/murmurhash3-cityhash/out.wasm",
+      "source": "workloads/crypto/murmurhash3-cityhash/src/main.go",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4677318349536862977"
+      ],
+      "license": "MIT",
+      "bytes": 5116,
+      "sha256": "c9c91aa7e56a5c2dcf4512af6c2a2381769a358e2b88193896a9cfb8a553259a"
+    },
+    {
+      "id": "crypto/present80-bitslice",
+      "name": "present80-bitslice",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Runs 31 rounds of PRESENT-80 substitution-permutation and bit-transposition verified against ISO test vectors.",
+      "language": "C",
+      "compiler": "clang 20.1.8 (--target=wasm32 -O3 -mcpu=mvp, non-lto)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/present80-bitslice/out.wasm",
+      "source": "workloads/crypto/present80-bitslice/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5856259129964352460"
+      ],
+      "license": "MIT",
+      "bytes": 3596,
+      "sha256": "1e617fe8fc8e3bb4a00c59a046b9524c5de896c6b0a6572928259a5836a128b4"
+    },
+    {
+      "id": "crypto/reed-solomon-gf256",
+      "name": "reed-solomon-gf256",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Encodes data blocks with 32 parity bytes and corrects up to 16 arbitrary symbol erasures/errors via Berlekamp-Massey.",
+      "language": "C++",
+      "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp, non-lto)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/reed-solomon-gf256/out.wasm",
+      "source": "workloads/crypto/reed-solomon-gf256/src/main.cpp",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "40185268675628951"
+      ],
+      "license": "MIT",
+      "bytes": 9325,
+      "sha256": "e4c346b3d69dcf9d9c16f3fbe7bcf8045bced982231dcd206ad65dd581d840dd"
+    },
+    {
+      "id": "crypto/ripemd160-btc-hash",
+      "name": "ripemd160-btc-hash",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Executes parallel left/right RIPEMD-160 compression rounds commonly used in Hash160 address fingerprint derivation.",
+      "language": "AssemblyScript",
+      "compiler": "asc 0.28.21 (-Oz --converge --noAssert --runtime stub, ReleaseSmall, MVP)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/ripemd160-btc-hash/out.wasm",
+      "source": "workloads/crypto/ripemd160-btc-hash/src/index.ts",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7424309856278178342"
+      ],
+      "license": "MIT",
+      "bytes": 3461,
+      "sha256": "07be4bae66902f084f67f63153e31ce6d6348b36e5451267ac060e1825b7d535"
+    },
+    {
+      "id": "crypto/rsa-2048-pss-oaep",
+      "name": "rsa-2048-pss-oaep",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Performs constant-time 2048-bit Montgomery CRT modular exponentiation over 64-limb and 32-limb bigints for PKCS#1 v2.1 RSA-OAEP encryption/decryption and RSA-PSS signing/verification with MGF1-SHA256.",
+      "language": "AssemblyScript",
+      "compiler": "asc 0.28.21 (--optimize --optimizeLevel 3 --converge --noAssert --runtime stub, lto, MVP)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/rsa-2048-pss-oaep/out.wasm",
+      "source": "workloads/crypto/rsa-2048-pss-oaep/src/index.ts",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3998666645062278164"
+      ],
+      "license": "MIT",
+      "bytes": 11801,
+      "sha256": "60ec195e4fcea699a6e4bc582ea4bbee0178048e75cc2c77cdd485abfe1d6917"
+    },
+    {
+      "id": "crypto/salsa20-xsalsa-stream",
+      "name": "salsa20-xsalsa-stream",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Generates XSalsa20 keystreams via HSalsa20 subkey mixing over 192-bit nonces and verifies stream XOR involution.",
+      "language": "Nim",
+      "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp) + wasm-opt --mvp-features -O3",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/salsa20-xsalsa-stream/out.wasm",
+      "source": "workloads/crypto/salsa20-xsalsa-stream/src/main.nim",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "275381666211554719"
+      ],
+      "license": "MIT",
+      "bytes": 6103,
+      "sha256": "5d1e3311e035a871aa0852d090ac9fcd9d7623ffab99778e611820e668b14734"
+    },
+    {
+      "id": "crypto/scrypt-salsa-kdf",
+      "name": "scrypt-salsa-kdf",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Derives cryptographic keys via PBKDF2-HMAC-SHA256 followed by Salsa20/8 BlockMix and sequential/random ROMix lookups.",
+      "language": "C",
+      "compiler": "clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasmfyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/scrypt-salsa-kdf/out.wasm",
+      "source": "workloads/crypto/scrypt-salsa-kdf/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7291762416987687439"
+      ],
+      "license": "MIT",
+      "bytes": 10282,
+      "sha256": "15564bb930c66c1ffdf4ff106f99c0628e40f526748b83ff3d269aa2e7cc58fd"
+    },
+    {
+      "id": "crypto/serpent256-bitslice",
+      "name": "serpent256-bitslice",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Implements Serpent-256 using pure boolean bitsliced S-boxes free of cache-timing table lookups in CTR mode.",
+      "language": "C++",
+      "compiler": "clang++ 20.1.8 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/serpent256-bitslice/out.wasm",
+      "source": "workloads/crypto/serpent256-bitslice/src/main.cpp",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5955423045988353898"
+      ],
+      "license": "MIT",
+      "bytes": 9670,
+      "sha256": "8deb20999ecc4150bd917a195d23441373c4c9284a98ac959ff7066c7d5f8c57"
+    },
+    {
+      "id": "crypto/sha256-hmac-hkdf",
+      "name": "sha256-hmac-hkdf",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Computes SHA-256 digests, HMAC-SHA256 tags, and HKDF-Extract/Expand key material against NIST CAVP and RFC 5869 vectors.",
+      "language": "Zig",
+      "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseSmall -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/sha256-hmac-hkdf/out.wasm",
+      "source": "workloads/crypto/sha256-hmac-hkdf/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "17899596021969873873"
+      ],
+      "license": "MIT",
+      "bytes": 11073,
+      "sha256": "cb0c7f0680009e0040099479a3369f83e0f904bd1aa6af1e0d0c79ce2532fe48"
+    },
+    {
+      "id": "crypto/sha3-keccak-sponge",
+      "name": "sha3-keccak-sponge",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Implements the 24-round Keccak-f[1600] permutation supporting domain-separated SHA3-256, SHA3-512, and SHAKE128/256 XOF.",
+      "language": "Go (TinyGo)",
+      "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=s -scheduler=none -gc=leaking)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/sha3-keccak-sponge/out.wasm",
+      "source": "workloads/crypto/sha3-keccak-sponge/src/main.go",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5968350543073749554"
+      ],
+      "license": "MIT",
+      "bytes": 7605,
+      "sha256": "404f61529781a91556ac848e7a66c2c4789d8e1cc9a7c170626e0635bd515da5"
+    },
+    {
+      "id": "crypto/sha512-hmac-pbkdf2",
+      "name": "sha512-hmac-pbkdf2",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Hashes streams with 64-bit SHA-512 and runs multi-thousand-iteration PBKDF2-HMAC-SHA512 password key stretching.",
+      "language": "AssemblyScript",
+      "compiler": "asc 0.28.21 (--optimize --optimizeLevel 3 --converge --noAssert --runtime stub, ReleaseFast, MVP)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/sha512-hmac-pbkdf2/out.wasm",
+      "source": "workloads/crypto/sha512-hmac-pbkdf2/src/index.ts",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1565794693454661781"
+      ],
+      "license": "MIT",
+      "bytes": 5889,
+      "sha256": "3e8ea494537506a7620d542648fc26e249c0479d8ac2b9fac17f8f1b578d8a98"
+    },
+    {
+      "id": "crypto/shamir-gf256-sss",
+      "name": "shamir-gf256-sss",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Splits secret keys into n shares with threshold k using random GF(2^8) polynomials and recovers secrets via Lagrange interpolation.",
+      "language": "Odin",
+      "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/shamir-gf256-sss/out.wasm",
+      "source": "workloads/crypto/shamir-gf256-sss/src/main.odin",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12343823920582090454"
+      ],
+      "license": "MIT",
+      "bytes": 6426,
+      "sha256": "a1bcbe6f38cdf3f7672619749489f5e263535bb72b67e0c91b0544f5808f1437"
+    },
+    {
+      "id": "crypto/siphash-24-prf",
+      "name": "siphash-24-prf",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Computes 64-bit and 128-bit SipHash-2-4 keyed pseudorandom tags for hash-table flood protection and short packets.",
+      "language": "Nim",
+      "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp, non-lto)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/siphash-24-prf/out.wasm",
+      "source": "workloads/crypto/siphash-24-prf/src/main.nim",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "788445915373844985"
+      ],
+      "license": "MIT",
+      "bytes": 3287,
+      "sha256": "740dd6c1cf1e9334202e16a1858f3155c39e9d08ca9856213041b66e912529c4"
+    },
+    {
+      "id": "crypto/sm4-sm3-chinese-suite",
+      "name": "sm4-sm3-chinese-suite",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "GB/T 32907 SM4-128 block cipher (ECB, CBC, CTR) paired with GB/T 32905 SM3 256-bit cryptographic hash and HMAC-SM3, verified against Chinese national standard test vectors and running multi-message authenticated encryption pipelines.",
+      "language": "Zig",
+      "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseSmall)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/sm4-sm3-chinese-suite/out.wasm",
+      "source": "workloads/crypto/sm4-sm3-chinese-suite/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4462411533929588963"
+      ],
+      "license": "MIT",
+      "bytes": 6163,
+      "sha256": "d7fea188e75bbcdd47d8af2eeddfd5730b1e723be8bba7937dab735763375357"
+    },
+    {
+      "id": "crypto/speck128-simon-arx",
+      "name": "speck128-simon-arx",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "NSA lightweight Speck-128/128 (32-round ARX) and Simon-128/128 (68-round Feistel) block ciphers with key expansion, ECB/CTR encryption and decryption, and official IACR 2013/404 test vector validation.",
+      "language": "D",
+      "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3, LLVM 23.1.2)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/speck128-simon-arx/out.wasm",
+      "source": "workloads/crypto/speck128-simon-arx/src/main.d",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9483432535372748022"
+      ],
+      "license": "MIT",
+      "bytes": 4642,
+      "sha256": "cce47f128cd7206bb585799a46ce9fd0936735685347044b35dab0b202981c08"
+    },
+    {
+      "id": "crypto/tls13-handshake-engine",
+      "name": "tls13-handshake-engine",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "RFC 8446 TLS 1.3 handshake key schedule and record state machine simulating full 1-RTT client/server handshakes, HelloRetryRequest, mutual Ed25519 certificate authentication, PSK-DHE session resumption, KeyUpdate epoch rotation, and AEAD record protection using Zig std.crypto (X25519, HKDF-SHA256, AES-128/256-GCM, ChaCha20-Poly1305, Ed25519).",
+      "language": "Zig",
+      "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/tls13-handshake-engine/out.wasm",
+      "source": "workloads/crypto/tls13-handshake-engine/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9982537602401174262"
+      ],
+      "license": "MIT",
+      "bytes": 312913,
+      "sha256": "e0ec29aae1abfeb5c16d5fbc92430fe3a992c68b1624be76d1ffe14bd030bf73"
+    },
+    {
+      "id": "crypto/twofish256-mds-cipher",
+      "name": "twofish256-mds-cipher",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Twofish-256 block cipher deriving 4x256 key-dependent S-boxes via GF(2^8) Reed-Solomon matrix multiplication, MDS column tables, and 16-round PHT Feistel network with CBC, CTR, and CBC-MAC modes verified against Schneier KAT vectors.",
+      "language": "Rust",
+      "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C target-cpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/twofish256-mds-cipher/out.wasm",
+      "source": "workloads/crypto/twofish256-mds-cipher/src/lib.rs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16045481060275847169"
+      ],
+      "license": "MIT",
+      "bytes": 15533,
+      "sha256": "1daca1a242aa395e6abcf68fe0b7a142535d89470d222f9da7b38e2bab8d12ae"
+    },
+    {
+      "id": "crypto/whirlpool-512-hash",
+      "name": "whirlpool-512-hash",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "ISO/IEC 10118-3 Whirlpool 512-bit cryptographic hash in Miyaguchi-Preneel mode using 8x8 byte state matrix, 8x256 GF(2^8) circulant MDS T-tables, HMAC-Whirlpool, and Merkle hashing verified against ISO/OpenSSL test vectors.",
+      "language": "Go (TinyGo)",
+      "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/whirlpool-512-hash/out.wasm",
+      "source": "workloads/crypto/whirlpool-512-hash/src/main.go",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7365056170097435800"
+      ],
+      "license": "MIT",
+      "bytes": 25496,
+      "sha256": "19c6247413f7711d690d78120eb8813e4b2920835cdd9d60b056ddd3736badf9"
+    },
+    {
+      "id": "crypto/x25519-montgomery-ecdh",
+      "name": "x25519-montgomery-ecdh",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "RFC 7748 Curve25519 constant-time Montgomery ladder ECDH key agreement using 10-limb radix-2^25.5 field arithmetic mod 2^255-19, branchless conditional swap, Fermat inversion, low-order point checks, and multi-party Noise-style triple-DH ratcheting.",
+      "language": "C3",
+      "compiler": "c3c 0.8.7 + clang 23 (--target=wasm32 -Os -mcpu=mvp)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/x25519-montgomery-ecdh/out.wasm",
+      "source": "workloads/crypto/x25519-montgomery-ecdh/src/main.c3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3542411486377335271"
+      ],
+      "license": "MIT",
+      "bytes": 7976,
+      "sha256": "41c663751377ff06c08f6641db389dcceb7f9489bdfc5ba1c1da847c303d764c"
+    },
+    {
+      "id": "crypto/xtea-xxtea-feistel",
+      "name": "xtea-xxtea-feistel",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "64-round XTEA (ECB/CBC/CTR) and variable-block XXTEA (Corrected Block TEA) Feistel ciphers with MX mixer verified against reference test vectors.",
+      "language": "Odin",
+      "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/xtea-xxtea-feistel/out.wasm",
+      "source": "workloads/crypto/xtea-xxtea-feistel/src/main.odin",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5512424697735367204"
+      ],
+      "license": "MIT",
+      "bytes": 4549,
+      "sha256": "f62a7e95cd35e804b4d5675176656d7a202c3aabdc47f472c0f08b616d1ab121"
+    },
+    {
+      "id": "crypto/xxhash64-xxh3-digest",
+      "name": "xxhash64-xxh3-digest",
+      "family": "crypto",
+      "kind": "workload",
+      "category": "Cryptography & Hashing",
+      "description": "Computes 64-bit xxHash64 and XXH3 hashes with full SMHasher avalanche verification across small and striped inputs.",
+      "language": "AssemblyScript",
+      "compiler": "asc 0.28.21 (--optimize --optimizeLevel 2 --converge --noAssert --runtime stub, MVP)",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/crypto/xxhash64-xxh3-digest/out.wasm",
+      "source": "workloads/crypto/xxhash64-xxh3-digest/src/index.ts",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1146915132065190820"
+      ],
+      "license": "MIT",
+      "bytes": 7890,
+      "sha256": "95449d33edf27282e027fcac9551bc47f8d47eb7c2103f269fd9fcae5707bdc0"
     },
     {
       "id": "emulators/chip8-vm",
