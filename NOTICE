@@ -2,9 +2,10 @@
 
 **glorp** is licensed under the MIT License (see [LICENSE](LICENSE)).
 Individual workloads inside `v1/workloads/`, `v2/workloads/`, and `v3/workloads/` include
-either original implementations written specifically for `glorp` or ports/adaptations of
-well-known algorithms, specifications, and open-source projects. Every workload's `meta.json`
-records its exact `upstream` attribution and SPDX `license`.
+original implementations written for `glorp`, ports of published open standards and academic
+algorithms, and builds of third-party open-source libraries, Rust crates, Go modules,
+Zig packages, MoonBit packages, and vendored C/C++ libraries. Every workload records its
+exact `upstream` attribution and SPDX `license` in `meta.json`.
 
 ## Ecosystem & Tooling Credits
 
@@ -14,24 +15,56 @@ records its exact `upstream` attribution and SPDX `license`.
 - **WebAssembly Community Group** — WebAssembly 1.0 (MVP), 2.0, and 3.0 specifications.
 - **Compiler & Language Toolchains** — LLVM / Clang (`clang`, `clang++`, `wasm-ld`), Rust (`rustc`, `cargo`), Zig (`zig`), AssemblyScript (`asc`, Binaryen), MoonBit (`moon`), TinyGo (`tinygo`, Go), Odin (`odin`), C3 (`c3c`), Nim (`nim`), LDC (`ldc2`), and WABT (`wat2wasm`).
 
-## Standards, Algorithms & Upstream Credits
+## Vendored Open-Source C/C++ Libraries (`vendor/`)
 
-Many workloads implement published open standards, RFCs, academic algorithms, or clean-room
-ports inspired by classic open-source software. Credits and upstream references are tracked
-both in each workload's `meta.json` and summarized below (updated continuously as upstream
-libraries or ports are added):
+| Library | Version | License | Upstream Repository |
+|---|---|---|---|
+| **zlib** | `v1.3.1` | `Zlib` | https://github.com/madler/zlib |
+| **lz4** | `v1.10.0` | `BSD-2-Clause` | https://github.com/lz4/lz4 |
+| **miniz** | `3.0.2` | `MIT` | https://github.com/richgel999/miniz |
+| **heatshrink** | `v0.4.1` | `ISC` | https://github.com/atomicobject/heatshrink |
+| **cJSON** | `v1.7.18` | `MIT` | https://github.com/DaveGamble/cJSON |
+| **yyjson** | `0.10.0` | `MIT` | https://github.com/ibireme/yyjson |
+| **cmark** | `0.31.1` | `BSD-2-Clause` | https://github.com/commonmark/cmark |
+| **md4c** | `release-0.5.2` | `MIT` | https://github.com/mity/md4c |
+| **pugixml** | `v1.14` | `MIT` | https://github.com/zeux/pugixml |
+| **tinyxml2** | `10.0.0` | `Zlib` | https://github.com/leethomason/tinyxml2 |
+| **mpack** | `v1.1.1` | `MIT` | https://github.com/ludocode/mpack |
+| **stb** | `master` | `MIT OR Unlicense` | https://github.com/nothings/stb |
+| **lodepng** | `master` | `Zlib` | https://github.com/lvandeve/lodepng |
+| **qoi** | `master` | `MIT` | https://github.com/phoboslab/qoi |
+| **dr_libs** | `master` | `MIT-0 OR Unlicense` | https://github.com/mackron/dr_libs |
+| **kissfft** | `131.1.0` | `BSD-3-Clause` | https://github.com/mborgerding/kissfft |
+| **monocypher** | `4.0.2` | `BSD-2-Clause OR CC0-1.0` | https://github.com/LoupVaillant/Monocypher |
+| **BLAKE3** | `1.5.5` | `Apache-2.0 OR CC0-1.0` | https://github.com/BLAKE3-team/BLAKE3 |
+| **xxHash** | `v0.8.2` | `BSD-2-Clause` | https://github.com/Cyan4973/xxHash |
+| **tiny-AES-c** | `master` | `Unlicense` | https://github.com/kokke/tiny-AES-c |
+| **libtommath** | `v1.3.0` | `Unlicense` | https://github.com/libtom/libtommath |
+| **earcut.hpp** | `v2.2.4` | `ISC` | https://github.com/mapbox/earcut.hpp |
+| **meshoptimizer** | `v0.21` | `MIT` | https://github.com/zeux/meshoptimizer |
+| **tinyexpr** | `master` | `Zlib` | https://github.com/codeplea/tinyexpr |
+| **picohttpparser** | `master` | `MIT` | https://github.com/h2o/picohttpparser |
+| **lua** | `v5.4.7` | `MIT` | https://github.com/lua/lua |
+| **wren** | `0.4.0` | `MIT` | https://github.com/wren-lang/wren |
+| **zstd** | `v1.5.7` | `BSD-3-Clause` | https://github.com/facebook/zstd |
+| **brotli** | `v1.1.0` | `MIT` | https://github.com/google/brotli |
+| **snappy** | `1.2.1` | `BSD-3-Clause` | https://github.com/google/snappy |
+| **simdjson** | `v3.11.6` | `Apache-2.0` | https://github.com/simdjson/simdjson |
+| **CRoaring** | `v4.2.1` | `Apache-2.0` | https://github.com/RoaringBitmap/CRoaring |
+| **libdeflate** | `v1.22` | `MIT` | https://github.com/ebiggers/libdeflate |
+| **quickjs-ng** | `v0.8.0` | `MIT` | https://github.com/quickjs-ng/quickjs |
+| **kissat** | `rel-4.0.1` | `MIT` | https://github.com/arminbiere/kissat |
+| **tomlc99** | `master` | `MIT` | https://github.com/cktan/tomlc99 |
+| **tiny-regex-c** | `master` | `Unlicense` | https://github.com/kokke/tiny-regex-c |
+| **bzip2** | `bzip2-1.0.8` | `bzip2-1.0.6` | https://gitlab.com/bzip2/bzip2 |
+| **sqlite3** | `3.49.1` | `blessing (Public Domain)` | https://www.sqlite.org/2025/sqlite-amalgamation-3490100.zip |
 
-- **Compression & Archiving:** LZ4 (Yann Collet, BSD-2-Clause format specification), Zstandard / RFC 8878 (Yann Collet / Meta), DEFLATE / RFC 1951 (Phil Katz / L. Peter Deutsch), Brotli / RFC 7932, Burrows-Wheeler Transform (Burrows & Wheeler, 1994), Asymmetric Numeral Systems / rANS (Jarek Duda, 2009), QOI (Dominic Szablewski, MIT format specification).
-- **Cryptography & Hashing:** ChaCha20-Poly1305 / RFC 8439 (Daniel J. Bernstein), SHA-2 / FIPS 180-4, SHA-3 / Keccak / FIPS 202 (Bertoni, Daemen, Peeters, Van Assche), BLAKE2 / RFC 7693 & BLAKE3 (O'Connor, Aumasson, Neves, Wilcox-O'Hearn), AES-GCM / FIPS 197 & NIST SP 800-38D, Curve25519 / Ed25519 / RFC 8032 & RFC 7748 (Daniel J. Bernstein), Argon2 / RFC 9106 (Biryukov, Dinu, Khovratovich), xxHash (Yann Collet), SipHash (Aumasson & Bernstein), MurmurHash3 (Austin Appleby).
-- **Serialization & Networking:** JSON / RFC 8259, CBOR / RFC 8949, MessagePack (Sadayuki Furuhashi), Protocol Buffers wire format (Google), HTTP/1.1 / RFC 9110 & HTTP/2 / RFC 9113, HPACK / RFC 7541, DNS / RFC 1035, URL / WHATWG, JWT / RFC 7519.
-- **Text, Parsing & VMs:** Myers diff (Eugene W. Myers, 1986), PikeVM regular expressions (Rob Pike / Russ Cox), Earley parser (Jay Earley, 1970), Pratt parsing (Vaughan Pratt, 1973), Knuth-Plass line breaking (Donald E. Knuth & Michael F. Plass, 1981), CHIP-8 architecture (Joseph Weisbecker, 1977), RISC-V RV32IM ISA (RISC-V International), MOS 6502 ISA, Forth (Charles H. Moore).
-- **Databases, Indexing & Graphs:** Roaring Bitmaps (Daniel Lemire et al.), B+Trees (Comer, 1979), LSM-Trees (O'Neil et al., 1996), HNSW (Malkov & Yashunin, 2018), HyperLogLog (Flajolet et al., 2007), Cuckoo Filters (Fan et al., 2014), Tarjan SCC (Robert Tarjan, 1972), Dinic Max-Flow (Yefim Dinitz, 1970), PageRank (Brin & Page, 1998), Raft consensus (Ongaro & Ousterhout, 2014).
-- **Graphics, DSP, Physics & Scientific:** Cooley-Tukey FFT (1965), Audio EQ Cookbook biquads (Robert Bristow-Johnson), BVH SAH ray tracing (Wald et al.), Earcut polygon triangulation (Mapbox / Held), GJK/EPA collision detection (Gilbert, Johnson, Keerthi), Barnes-Hut N-body (1986), Lattice Boltzmann D2Q9, CDCL SAT (Silva & Sakallah / MiniSat), Dancing Links / DLX (Donald E. Knuth, 2000), Smith-Waterman (1981), SA-IS suffix array (Nong, Zhang, Chan, 2009), Black-Scholes-Merton (1973).
+## Third-Party Libraries, Crates, Packages & Upstream Credits
 
-## Vendored Open-Source Projects
+- *(Populated automatically as third-party library/crate workloads are added.)*
 
-Any vendored third-party open-source library or upstream codebase included in `glorp` is
-listed below with its exact upstream version, repository, copyright notice, and license
-(full license texts stored in `LICENSES/` when applicable):
+## Standards & Published Algorithms
 
-- *(No vendored third-party source trees yet; this section is updated automatically whenever a vendored upstream project is added.)*
+Original clean-room implementations in `glorp` also implement published open standards, RFCs, and classic computer science algorithms including LZ4, Zstandard (RFC 8878), DEFLATE (RFC 1951), Brotli (RFC 7932), ChaCha20-Poly1305 (RFC 8439), SHA-2/3, BLAKE2/3, AES-GCM, Curve25519/Ed25519 (RFC 7748/8032), Argon2 (RFC 9106), JSON (RFC 8259), CBOR (RFC 8949), HTTP/1.1 & HTTP/2 (RFC 9110/9113), HPACK (RFC 7541), DNS (RFC 1035), JWT (RFC 7519), Myers diff, PikeVM, Earley, Pratt, Knuth-Plass, CHIP-8, RV32IM, MOS 6502, Roaring Bitmaps, B+Trees, LSM-Trees, HNSW, HyperLogLog, Tarjan SCC, Dinic Max-Flow, Raft, Cooley-Tukey FFT, BVH SAH, GJK/EPA, Barnes-Hut, LBM D2Q9, CDCL SAT, Dancing Links (DLX), Smith-Waterman, SA-IS, and Black-Scholes-Merton.
+
+Full third-party license texts for vendored libraries are preserved in `LICENSES/`.
