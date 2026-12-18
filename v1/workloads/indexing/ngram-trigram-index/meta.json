@@ -1,0 +1,28 @@
+{
+  "name": "ngram-trigram-index",
+  "description": "Positional character trigram inverted index accelerating arbitrary regex and substring prefiltering before exact verification.",
+  "category": "Indexing & Full-Text Search",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=z -C target-cpu=mvp)",
+  "opt_profile": "release-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "roaring + regex-lite + rustc-hash",
+    "version": "0.10.12 / 0.1.9 / 2.1.5",
+    "repository": "https://github.com/RoaringBitmap/roaring-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7420661354074105185"
+  ],
+  "license": "MIT"
+}

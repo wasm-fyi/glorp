@@ -1,0 +1,25 @@
+{
+  "description": "x86-64 dynamic machine-code assembler supporting REX prefixes, ModRM/SIB addressing edge cases (RSP/R12, RBP/R13, scaled index, RIP-relative), label fixup backpatching, ISA golden byte verification, and full instruction boundary decoding.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=s -scheduler=none -gc=leaking, ReleaseSmall)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18003542473861916958"
+  ],
+  "license": "MIT"
+}

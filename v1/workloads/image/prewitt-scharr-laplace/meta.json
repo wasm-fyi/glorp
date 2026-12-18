@@ -1,0 +1,28 @@
+{
+  "name": "prewitt-scharr-laplace",
+  "description": "Scharr rotationally symmetric derivative filter combined with 5x5 Laplacian-of-Gaussian (LoG) sub-pixel zero-crossing edge detection.",
+  "category": "image",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --threads:off --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt -Os",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11476789585681500670"
+  ],
+  "license": "MIT"
+}

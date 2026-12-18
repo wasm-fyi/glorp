@@ -1,0 +1,28 @@
+{
+  "name": "json-cjson-emitter",
+  "description": "Serializes nested records and arrays to compact or pretty-printed RFC 8259 JSON with full string escaping and round-trip checks.",
+  "category": "Serialization & Data Formats",
+  "language": "C++",
+  "compiler": "clang++ 23 (--target=wasm32 -O3 -mcpu=mvp)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "cJSON",
+    "version": "v1.7.18",
+    "repository": "https://github.com/DaveGamble/cJSON",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12864990474820926065"
+  ],
+  "license": "MIT"
+}

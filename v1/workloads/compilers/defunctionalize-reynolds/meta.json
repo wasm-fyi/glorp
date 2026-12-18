@@ -1,0 +1,28 @@
+{
+  "name": "defunctionalize-reynolds",
+  "description": "Reynolds whole-program defunctionalization pass converting higher-order closures, CPS continuations, and curried combinators into tagged closure constructors and specialized first-order `apply` switch dispatchers, verified via dual HO/FO semantic equivalence.",
+  "category": "Compilers & Static Analysis",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1928731733312529878"
+  ],
+  "license": "MIT"
+}

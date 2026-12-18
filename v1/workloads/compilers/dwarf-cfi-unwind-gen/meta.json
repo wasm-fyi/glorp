@@ -1,0 +1,28 @@
+{
+  "name": "dwarf-cfi-unwind-gen",
+  "description": "Generates compact DWARF .eh_frame CIE and FDE bytecode sequences (ULEB128/SLEB128, DW_CFA_def_cfa, callee-saved offsets, remember/restore state) across x86_64 and AArch64 frame archetypes and verifies them with a CFI unwind-table interpreter.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse) + wasm-opt 130 (--mvp-features -Oz)",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2545447697308585790"
+  ],
+  "license": "MIT"
+}

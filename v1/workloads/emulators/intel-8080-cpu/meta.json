@@ -1,0 +1,28 @@
+{
+  "name": "intel-8080-cpu",
+  "description": "Intel 8080 CPU emulator implementing full 8080 instruction set, parity/auxiliary-carry flags, stack-based RST interrupts, and IN/OUT port dispatch.",
+  "category": "CPU & Hardware Emulators",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14284949040117628521"
+  ],
+  "license": "MIT"
+}

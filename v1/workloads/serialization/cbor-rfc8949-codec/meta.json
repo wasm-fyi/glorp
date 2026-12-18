@@ -1,0 +1,28 @@
+{
+  "name": "cbor-rfc8949-codec",
+  "description": "Encodes and decodes RFC 8949 Concise Binary Object Representation (CBOR) definite and indefinite containers, half/single/double-precision floats with shortest-width canonicalization, semantic tags, and deterministic map key ordering.",
+  "category": "Serialization & Data Formats",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp)",
+  "opt_profile": "llvm-23",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7804403754488646697"
+  ],
+  "license": "MIT"
+}

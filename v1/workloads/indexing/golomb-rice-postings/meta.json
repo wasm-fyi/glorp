@@ -1,0 +1,28 @@
+{
+  "name": "golomb-rice-postings",
+  "description": "Golomb-Rice compressed inverted posting-list codec choosing optimal power-of-two modulus M and intersecting lists via exponential galloping.",
+  "category": "Indexing & Full-Text Search",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 --mm:arc -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "26236186127374027"
+  ],
+  "license": "MIT"
+}

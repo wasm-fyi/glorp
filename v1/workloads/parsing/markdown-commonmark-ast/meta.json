@@ -1,0 +1,28 @@
+{
+  "name": "markdown-commonmark-ast",
+  "description": "Implements CommonMark spec phase-1 block parsing (ATX/Setext, fenced code, nested lists) and phase-2 flanking emphasis matching.",
+  "category": "Text, Parsing & Lexing",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:size)",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "82119890551732614"
+  ],
+  "license": "MIT"
+}

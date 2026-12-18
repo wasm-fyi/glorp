@@ -1,0 +1,28 @@
+{
+  "name": "bitmap-index-wah",
+  "description": "Word-Aligned Hybrid (WAH) compressed bitmap index executing bitwise AND/OR/XOR queries directly on compressed fill and literal words.",
+  "category": "Databases & Query Engines",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5115116510326598830"
+  ],
+  "license": "MIT"
+}

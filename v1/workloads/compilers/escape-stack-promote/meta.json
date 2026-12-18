@@ -1,0 +1,28 @@
+{
+  "name": "escape-stack-promote",
+  "description": "Flow-insensitive Choi connection-graph escape analysis classifying allocation sites as NoEscape, ArgEscape, or GlobalEscape and promoting or scalar-replacing non-escaping allocations.",
+  "category": "Compilers & Static Analysis",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp)",
+  "opt_profile": "llvm-23",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8732869216107085774"
+  ],
+  "license": "MIT"
+}

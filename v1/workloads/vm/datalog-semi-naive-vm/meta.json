@@ -1,0 +1,28 @@
+{
+  "name": "datalog-semi-naive-vm",
+  "description": "Bottom-up semi-naive Datalog relational fixpoint evaluation VM with B-tree indexed full/delta/inverted relations, Tarjan SCC stratification analyzer, stratified negation, multi-way indexed joins, and points-to/same-generation/triangle suites.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking) + wasm-opt --mvp-features -O3",
+  "opt_profile": "lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17445358963944284691"
+  ],
+  "license": "MIT"
+}

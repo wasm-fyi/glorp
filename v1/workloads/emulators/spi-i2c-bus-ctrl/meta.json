@@ -1,0 +1,28 @@
+{
+  "name": "spi-i2c-bus-ctrl",
+  "description": "Dual-protocol SPI (modes 0-3, full-duplex master/slave shift registers, NOR flash & ADC slaves) and I2C multi-master bus controller simulator handling wired-AND START/STOP conditions, 7-bit addressing, ACK/NACK, multi-master arbitration, and slave clock stretching.",
+  "category": "CPU & Hardware Emulators",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 1 --converge --noAssert --runtime stub, MVP)",
+  "opt_profile": "asc-O3s-stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10408567645115378862"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "mvcc-snapshot-tx",
+  "description": "Multi-Version Concurrency Control (MVCC) transaction engine resolving snapshot visibility over tuple version chains and reclaiming dead versions.",
+  "category": "Databases & Storage",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp -fno-builtin -nostdlib)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17034705300518572511"
+  ],
+  "license": "MIT"
+}

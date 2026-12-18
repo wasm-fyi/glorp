@@ -1,0 +1,21 @@
+DC := ldc2
+CC := /opt/homebrew/opt/llvm/bin/clang
+DFLAGS := -mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O3 -release -boundscheck=off
+CFLAGS := --target=wasm32 -O3 -mcpu=mvp -fno-builtin -nostdlib
+LD := wasm-ld
+LDFLAGS := --no-entry --export=benchmark --strip-all
+SRCS := src/main.d src/index.d src/bm25.d
+TARGET := out.wasm
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS) src/wasm_rt.c Makefile
+	$(DC) $(DFLAGS) -c -of=bench.o $(SRCS)
+	$(CC) $(CFLAGS) -c src/wasm_rt.c -o wasm_rt.o
+	$(LD) $(LDFLAGS) -o $(TARGET) bench.o wasm_rt.o
+	rm -f bench.o wasm_rt.o
+
+clean:
+	rm -f bench.o wasm_rt.o $(TARGET)

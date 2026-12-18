@@ -1,0 +1,28 @@
+{
+  "name": "superchip-vm",
+  "description": "Super-CHIP 1.1 virtual machine with 8KB RAM, 128x64 hi-res bitplane framebuffer, 4-pixel horizontal/vertical scrolling (00CN/00FB/00FC), 16x16 sprites (DXY0), 8x10 hi-res hex font (FX30), and persistent RPL user flag storage (FX75/FX85) across warm resets.",
+  "category": "CPU & Hardware Emulators",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O2 -mcpu=mvp)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10602532855145241185"
+  ],
+  "license": "MIT"
+}

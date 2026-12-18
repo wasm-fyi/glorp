@@ -1,0 +1,28 @@
+{
+  "name": "pcx-planar-rle",
+  "description": "ZSoft PCX image decoder unpacking 0xC0-flagged RLE runs and recombining planar 1/4/8-bit scanlines into RGBA8.",
+  "category": "image",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -Os) + wasm-opt --mvp-features -Os",
+  "opt_profile": "ldc2-Os-betterC",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18111358049290705870"
+  ],
+  "license": "MIT"
+}

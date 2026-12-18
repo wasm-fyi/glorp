@@ -1,0 +1,28 @@
+{
+  "name": "ccl-two-pass-union",
+  "description": "Two-pass 8-connected component labeler with path-compressed Union-Find equivalence resolution and per-region area/centroid extraction.",
+  "category": "Image Codecs & Processing",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseFast -mcpu=mvp)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7188043479800684391"
+  ],
+  "license": "MIT"
+}

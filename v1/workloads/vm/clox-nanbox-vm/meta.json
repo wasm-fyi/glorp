@@ -1,0 +1,28 @@
+{
+  "name": "clox-nanbox-vm",
+  "description": "Crafting Interpreters clox single-pass Pratt bytecode compiler and NaN-boxed 64-bit Value VM featuring IEEE-754 quiet-NaN tagging, string interning, open/closed lexical upvalues, OOP class inheritance with super-invoke fast paths, and tri-state mark-sweep GC.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-Oz --converge --noAssert --runtime stub, MVP)",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9403828116518313639"
+  ],
+  "license": "MIT"
+}

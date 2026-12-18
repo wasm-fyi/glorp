@@ -1,0 +1,25 @@
+{
+  "description": "Intel 8259A programmable interrupt controller emulator supporting fixed/rotating priority, specific/non-specific EOI, and edge/level triggering.",
+  "category": "CPU & Hardware Emulators",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13561670579648927461"
+  ],
+  "license": "MIT"
+}

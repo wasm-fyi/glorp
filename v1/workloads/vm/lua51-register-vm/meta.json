@@ -1,0 +1,28 @@
+{
+  "name": "lua51-register-vm",
+  "description": "Lua 5.1 32-bit register-based bytecode VM featuring .luac binary chunk dump/undump, open-addressing hybrid array/hash tables with Brent-style main-position chaining, metatables (__index/__newindex/__add/__mul/__call), open/closed lexical upvalues, and incremental tri-color mark-and-sweep GC with write barriers.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=z -scheduler=none -gc=leaking) + wasm-opt --mvp-features -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4704276600712921090"
+  ],
+  "license": "MIT"
+}

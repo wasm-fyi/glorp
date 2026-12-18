@@ -1,0 +1,28 @@
+{
+  "name": "anf-cps-conversion",
+  "description": "Lowers nested functional expressions into flat A-Normal Form and tail-recursive Continuation-Passing Style without redundant redexes.",
+  "category": "Compilers",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp) + wasm-opt -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5667537911689676397"
+  ],
+  "license": "MIT"
+}

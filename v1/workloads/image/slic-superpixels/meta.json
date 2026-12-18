@@ -1,0 +1,28 @@
+{
+  "name": "slic-superpixels",
+  "description": "Simple Linear Iterative Clustering (SLIC) superpixel segmentation clustering 5D CIELABXY pixels within bounded 2S x 2S search windows.",
+  "category": "Image & Media Processing",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "stb_perlin + xxHash",
+    "version": "v0.6 / v0.8.2",
+    "repository": "https://github.com/nothings/stb",
+    "license": "MIT OR Unlicense"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6559341287889304240"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "decimal-bc-stack-vm",
+  "description": "Arbitrary-precision base-100 BCD arithmetic stack VM (`bc`/`dc` style) executing `+`, `-`, `*`, `/`, `sqrt`, and `^` with exact `scale` tracking on base-100 digits.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --optimizeLevel 3 --converge --noAssert --runtime stub, lto, MVP)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11967005364761808090"
+  ],
+  "license": "MIT"
+}

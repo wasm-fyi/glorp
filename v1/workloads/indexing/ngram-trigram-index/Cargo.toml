@@ -1,0 +1,20 @@
+[package]
+name = "ngram-trigram-index"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+regex-lite = "0.1.9"
+roaring = "0.10.12"
+rustc-hash = "2.1.4"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

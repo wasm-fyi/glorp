@@ -1,0 +1,28 @@
+{
+  "name": "json-rfc8259-dom",
+  "description": "Parses RFC 8259 JSON documents validating UTF-8 strings, `\\uXXXX` surrogate pairs, and strict number grammar into a compact DOM.",
+  "category": "Text, Parsing & Lexing",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6701946629574401411"
+  ],
+  "license": "MIT"
+}

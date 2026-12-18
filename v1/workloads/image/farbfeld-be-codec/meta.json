@@ -1,0 +1,28 @@
+{
+  "name": "farbfeld-be-codec",
+  "description": "Suckless farbfeld 16-bit-per-channel RGBA big-endian image encoder, alpha-premultiplier, and downsampler.",
+  "category": "Image Processing",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "tinygo-opt-z",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11100613156288896533"
+  ],
+  "license": "MIT"
+}

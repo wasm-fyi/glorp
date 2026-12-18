@@ -1,0 +1,28 @@
+{
+  "name": "lalr1-shift-reduce",
+  "description": "Drives deterministic LALR(1) shift-reduce parsing tables over typed arithmetic/statement grammars with panic-mode error recovery.",
+  "category": "Text, Parsing & Lexing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 20.1.8 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt -O3",
+  "opt_profile": "llvm-20",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16223658301620276204"
+  ],
+  "license": "MIT"
+}

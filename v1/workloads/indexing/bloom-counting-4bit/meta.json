@@ -1,0 +1,28 @@
+{
+  "name": "bloom-counting-4bit",
+  "description": "4-bit Counting Bloom Filter supporting dynamic insertions and deletions while auditing counter saturation and false-positive rates.",
+  "category": "Indexing",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseFast -mcpu=mvp)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "license": "MIT",
+  "expected": [
+    "12488744580879020395"
+  ]
+}

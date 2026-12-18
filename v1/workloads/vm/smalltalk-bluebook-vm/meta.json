@@ -1,0 +1,28 @@
+{
+  "name": "smalltalk-bluebook-vm",
+  "description": "Smalltalk-80 Bluebook object-table bytecode VM featuring 31-bit tagged SmallIntegers, mark-and-sweep object-table GC, MethodContext/BlockContext activation frames with non-local block returns, doesNotUnderstand: forwarding, and a 1024-entry inline method lookup cache.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast, llvm-23)",
+  "opt_profile": "llvm-23",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "324571704955666883"
+  ],
+  "license": "MIT"
+}

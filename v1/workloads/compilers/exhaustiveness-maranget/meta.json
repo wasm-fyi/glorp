@@ -1,0 +1,28 @@
+{
+  "name": "exhaustiveness-maranget",
+  "description": "Maranget usefulness-matrix U(P, q) pattern-matching exhaustiveness and redundancy checker over nested algebraic sum types, or-patterns, and open integer literals with minimal missing-witness counterexample synthesis.",
+  "category": "Compilers & Static Analysis",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -Oz)",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4329106514136740815"
+  ],
+  "license": "MIT"
+}

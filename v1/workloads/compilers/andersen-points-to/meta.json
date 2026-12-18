@@ -1,0 +1,28 @@
+{
+  "name": "andersen-points-to",
+  "description": "Solves inclusion-based pts(p) >= pts(q) field-sensitive pointer constraints with online strongly-connected-component cycle elimination.",
+  "category": "Compilers",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4587415080068929370"
+  ],
+  "license": "MIT"
+}

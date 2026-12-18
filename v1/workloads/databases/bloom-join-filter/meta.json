@@ -1,0 +1,28 @@
+{
+  "name": "bloom-join-filter",
+  "description": "Runtime semi-join Bloom filter built on the hash-join build side and pushed down into the table scan to reject non-matching probe rows early.",
+  "category": "Databases & Query Engines",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxhash-rust",
+    "version": "0.8.21",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8735520255293141529"
+  ],
+  "license": "MIT"
+}

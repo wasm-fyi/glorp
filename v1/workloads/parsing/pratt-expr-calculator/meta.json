@@ -1,0 +1,28 @@
+{
+  "name": "pratt-expr-calculator",
+  "description": "Parses complex operator-precedence expressions (`? :`, `**`, function calls, array indexing) using a clean Pratt table.",
+  "category": "Text, Parsing & Lexing",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-ld",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12587163924719703738"
+  ],
+  "license": "MIT"
+}

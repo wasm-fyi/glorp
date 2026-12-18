@@ -1,0 +1,20 @@
+[package]
+name = "bson-mongodb-codec"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+byteorder = { version = "1.5.1", default-features = false }
+serde = { version = "1.0", default-features = false, features = ["alloc", "derive"] }
+xxhash-rust = { version = "0.8.21", features = ["xxh3"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

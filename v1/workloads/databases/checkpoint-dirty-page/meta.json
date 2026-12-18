@@ -1,0 +1,28 @@
+{
+  "name": "checkpoint-dirty-page",
+  "description": "Fuzzy database checkpointing coordinator computing minimum recovery LSN watermarks and flushing dirty buffer frames without halting concurrent writes.",
+  "category": "Databases & Query Engines",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5377685003042380532"
+  ],
+  "license": "MIT"
+}

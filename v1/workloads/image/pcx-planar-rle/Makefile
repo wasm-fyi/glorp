@@ -1,0 +1,23 @@
+LDC := ldc2
+CC := /opt/homebrew/opt/llvm/bin/clang
+LD := wasm-ld
+WASM_OPT := wasm-opt
+SHIM_DIR := ../../../../shared/wasm_shim
+DFLAGS := -mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -Os
+CFLAGS := --target=wasm32 -Os -mcpu=mvp -mno-sign-ext -mno-bulk-memory -mno-nontrapping-fptoint -fno-builtin -nostdlib -I$(SHIM_DIR) -I$(SHIM_DIR)/include
+SRCS := src/pcx.d src/main.d
+TARGET := out.wasm
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS)
+	$(LDC) $(DFLAGS) -c -of=bench.o $(SRCS)
+	$(CC) $(CFLAGS) -c $(SHIM_DIR)/glorp_shim.c -o shim.o
+	$(LD) --no-entry --export=benchmark --gc-sections --strip-all -o $(TARGET) bench.o shim.o
+	$(WASM_OPT) --mvp-features --disable-sign-ext --disable-bulk-memory --disable-nontrapping-float-to-int --disable-mutable-globals --disable-multivalue --disable-simd --disable-reference-types -Os $(TARGET) -o $(TARGET)
+	rm -f bench.o shim.o
+
+clean:
+	rm -f $(TARGET) bench.o shim.o

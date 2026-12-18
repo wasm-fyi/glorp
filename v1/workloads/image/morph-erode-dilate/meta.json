@@ -1,0 +1,28 @@
+{
+  "name": "morph-erode-dilate",
+  "description": "Van Herk / Gil-Werman linear-time grayscale morphological erosion, dilation, opening, closing, and white top-hat filtering.",
+  "category": "Image & Media Processing",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-entry-point)",
+  "opt_profile": "odin-o2-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16440738356252920435"
+  ],
+  "license": "MIT"
+}

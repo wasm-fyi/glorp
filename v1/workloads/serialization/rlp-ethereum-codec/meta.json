@@ -1,0 +1,28 @@
+{
+  "name": "rlp-ethereum-codec",
+  "description": "Serializes transactions and byte-strings in Ethereum RLP format while validating canonical non-redundant length encodings.",
+  "category": "Serialization & Wire Formats",
+  "language": "C",
+  "compiler": "clang 20.1.8 (--target=wasm32 -O3 -mcpu=mvp, llvm-20)",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11085307584204699571"
+  ],
+  "license": "MIT"
+}

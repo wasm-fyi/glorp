@@ -1,0 +1,28 @@
+{
+  "name": "varint-prefix-tuple",
+  "description": "Encodes composite (string, int64, float64, bytes) keys into byte strings whose lexicographical order matches logical sort order.",
+  "category": "Serialization & Data Formats",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=2 -C lto=true -C target-cpu=mvp)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "smallvec + xxhash-rust",
+    "version": "1.16.6 / 0.8.21",
+    "repository": "https://github.com/servo/rust-smallvec",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9852297348239849253"
+  ],
+  "license": "MIT"
+}

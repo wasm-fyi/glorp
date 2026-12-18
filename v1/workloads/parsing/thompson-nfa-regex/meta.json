@@ -1,0 +1,28 @@
+{
+  "name": "thompson-nfa-regex",
+  "description": "Compiles regular expressions into Thompson NFAs and matches inputs in O(mn) without exponential backtracking.",
+  "category": "Text, Parsing & Lexing",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=s -C target-cpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "fixedbitset + smallvec + xxhash-rust",
+    "version": "0.5.9 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/petgraph/fixedbitset",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3795205250992965584"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "peg-packrat-memo",
+  "description": "Guarantees linear-time backtracking PEG parsing with syntactic lookahead predicates (`&`/`!`) via Packrat memoization.",
+  "category": "Text, Parsing & Lexing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-betterC -mcpu=mvp -O3) + lld 18.1.8",
+  "opt_profile": "llvm-18",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7585634377359059348"
+  ],
+  "license": "MIT"
+}

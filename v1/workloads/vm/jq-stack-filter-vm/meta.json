@@ -1,0 +1,28 @@
+{
+  "name": "jq-stack-filter-vm",
+  "description": "Stack-based jq JSON transformation bytecode VM with FORK/BACKTRACK choice points, nondeterministic `.[]` and `range` generators, sub-expression array collection `[...]`, `reduce`, and recursive descent over yyjson-parsed documents.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -mcpu=mvp, lto) + wasm-opt -O3",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "yyjson",
+    "version": "0.10.0",
+    "repository": "https://github.com/ibireme/yyjson",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5226373119748691373"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "dead-code-adce",
+  "description": "Aggressive Dead Code Elimination (ADCE) over SSA CFGs using reverse-CFG Cooper-Harvey-Kennedy post-dominators, Cytron-Ferrante control-dependence frontiers, live-instruction bitset propagation, and dead branch elimination.",
+  "category": "Compilers & Static Analysis",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (--safe=yes --panic-msg=no -O1) -> clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15427664705140818869"
+  ],
+  "license": "MIT"
+}

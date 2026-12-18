@@ -1,0 +1,28 @@
+{
+  "name": "intel-8253-pit",
+  "description": "Intel 8253 programmable interval timer emulator modeling modes 0 through 5, two-byte read/write latching, and BCD countdown arithmetic.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "tinygo-opt-z",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15353297606693728082"
+  ],
+  "license": "MIT"
+}

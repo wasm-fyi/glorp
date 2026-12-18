@@ -1,0 +1,28 @@
+{
+  "name": "tar-ustar-pax-header",
+  "description": "Formats and verifies POSIX ustar checksummed 512-byte headers alongside PAX extended attribute records for long paths.",
+  "category": "Serialization & Wire Formats",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp, llvm-23) + wasm-opt --mvp-features -O3",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18031624049464705653"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "jbig2-halftone-decode",
+  "description": "Serpentine Floyd-Steinberg and Atkinson error-diffusion halftoning pipeline converting grayscale images to 1-bit bilevel bitmaps.",
+  "category": "Image Processing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --threads:off --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt -Os",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18132754325206773770"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "slip-rfc1055-frame",
+  "description": "Frames serial datagrams using RFC 1055 END/ESC escape sequences with malformed-escape rejection.",
+  "category": "Serialization & Wire Formats",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:size -no-entry-point)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12855542405144791946"
+  ],
+  "license": "MIT"
+}

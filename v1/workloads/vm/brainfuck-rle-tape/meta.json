@@ -1,0 +1,28 @@
+{
+  "name": "brainfuck-rle-tape",
+  "description": "Optimizing RLE and jump-table Brainfuck bytecode VM folding consecutive +-<> runs, clear-cell idioms, and precomputed bracket jump targets over a 30KB wrapping cell tape, executing Mandelbrot fractal rendering, prime sieve, ROT13, and squares tests.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown -C opt-level=3 -C target-cpu=mvp, llvm-23) + wasm-opt --mvp-features -O3",
+  "opt_profile": "llvm-23",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxhash-rust",
+    "version": "0.8.21",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8174419801539071085"
+  ],
+  "license": "MIT"
+}

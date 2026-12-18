@@ -1,0 +1,28 @@
+{
+  "name": "cek-continuations-vm",
+  "description": "Felleisen-Friedman CEK abstract machine evaluating functional lambda-calculus expressions with lexical environments, letrec closures, heap-allocated continuation frames, and first-class call/cc capture and non-local reinstatement.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15131939955902556889"
+  ],
+  "license": "MIT"
+}

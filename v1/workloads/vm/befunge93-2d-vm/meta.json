@@ -1,0 +1,28 @@
+{
+  "name": "befunge93-2d-vm",
+  "description": "Befunge-93 2D toroidal 80x25 grid stack VM navigating directional arrows, stringmode, trampoline skips, deterministic random walks, and g/p playfield self-modification.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --optimizeLevel 2 --shrinkLevel 0 --noAssert --runtime stub, non-lto, MVP)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3879318060565496171"
+  ],
+  "license": "MIT"
+}

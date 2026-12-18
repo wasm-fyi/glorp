@@ -1,0 +1,28 @@
+{
+  "name": "canny-edge-detector",
+  "description": "Full Canny edge detector implementing Gaussian smoothing, Sobel magnitude/orientation, 4-direction non-maximum suppression, and hysteresis linking.",
+  "category": "Image Codecs & Processing",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "tinygo-opt-2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10250509203686487923"
+  ],
+  "license": "MIT"
+}

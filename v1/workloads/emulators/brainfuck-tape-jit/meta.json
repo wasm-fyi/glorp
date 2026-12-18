@@ -1,0 +1,28 @@
+{
+  "name": "brainfuck-tape-jit",
+  "description": "Optimizing Brainfuck engine with peephole IR compaction (folding +/-/>/< runs, [-]/[+] clears, [>/<] scan loops, and multiply-add loops) plus precomputed bracket jump tables over a 30KB cyclic tape.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 --mm:arc -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10635942738903392715"
+  ],
+  "license": "MIT"
+}

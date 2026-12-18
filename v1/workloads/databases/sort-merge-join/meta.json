@@ -1,0 +1,28 @@
+{
+  "name": "sort-merge-join",
+  "description": "Sort-Merge Join engine sorting both relations into bounded runs and streaming equijoin matches with duplicate-key mark/restore backtracking.",
+  "category": "Databases & Storage",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3)",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15007020117864432429"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "tga-rle-image",
+  "description": "Truevision TGA Type-2 uncompressed and Type-10 RLE-compressed image encoder/decoder supporting top/bottom origin flipping.",
+  "category": "Image & Media Processing",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3389066116991162441"
+  ],
+  "license": "MIT"
+}

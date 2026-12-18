@@ -1,0 +1,28 @@
+{
+  "name": "msgpack-binary-codec",
+  "description": "Serializes dynamic maps, arrays, binary blobs, and timestamp extensions into minimal MessagePack encodings with round-trip checks.",
+  "category": "Serialization & Data Formats",
+  "language": "C++",
+  "compiler": "clang++ 20 (--target=wasm32 -O3 -mcpu=mvp)",
+  "opt_profile": "llvm-20",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "mpack",
+    "version": "v1.1.1",
+    "repository": "https://github.com/ludocode/mpack",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7431243220084032680"
+  ],
+  "license": "MIT"
+}

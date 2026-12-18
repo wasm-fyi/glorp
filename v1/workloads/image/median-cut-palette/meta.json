@@ -1,0 +1,28 @@
+{
+  "name": "median-cut-palette",
+  "description": "Heckbert Median-Cut color quantizer recursively splitting highest-range RGB bounding boxes to build an optimal 256-color palette.",
+  "category": "Image & Media Processing",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=true -C target-cpu=mvp)",
+  "opt_profile": "release-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "qoi + rand_chacha + xxhash-rust",
+    "version": "0.4.1 / 0.3.1 / 0.8.21",
+    "repository": "https://github.com/aldanor/qoi-rust",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12804675275369832604"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "lua-54-lexer-ast",
+  "description": "Lexes Lua 5.4 arbitrary-level long-bracket literals and builds statement/closure ASTs with `goto`/`::label::` tracking.",
+  "category": "Text, Parsing & Lexing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-betterC -mcpu=mvp -O3) + wasm-ld",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12536576158573140574"
+  ],
+  "license": "MIT"
+}

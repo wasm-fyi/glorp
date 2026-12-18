@@ -1,0 +1,25 @@
+{
+  "description": "Little Computer 3 (LC-3) 16-bit educational CPU executing LD/LDI/LDR/LEA, conditional branches, JSR subroutines, and OS TRAP vector routines.",
+  "category": "CPU & Hardware Emulators",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8433594205278297368"
+  ],
+  "license": "MIT"
+}

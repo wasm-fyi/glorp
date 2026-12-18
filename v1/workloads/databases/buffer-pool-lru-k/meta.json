@@ -1,0 +1,28 @@
+{
+  "name": "buffer-pool-lru-k",
+  "description": "LRU-K (K=2) buffer pool replacement policy preventing sequential-scan cache pollution by tracking penultimate page reference timestamps.",
+  "category": "Databases & Query Engines",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10946275399286748335"
+  ],
+  "license": "MIT"
+}

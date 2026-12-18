@@ -1,0 +1,28 @@
+{
+  "name": "http11-request-fsm",
+  "description": "Parses pipelined HTTP/1.1 requests and chunked transfer encodings while rejecting obs-fold and request-smuggling anomalies.",
+  "category": "Text, Parsing & Lexing",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23.1.7 llvm-link/opt/llc/wasm-ld (-O3 lto -mcpu=mvp)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4886854613678605445"
+  ],
+  "license": "MIT"
+}

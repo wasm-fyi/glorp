@@ -1,0 +1,25 @@
+{
+  "description": "RDF Triple Store indexing SPO, POS, and OSP permutations to execute multi-way merge joins for arbitrary subject-predicate-object queries.",
+  "category": "Databases & Storage",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --mm:none) -> clang 23 (--target=wasm32 -O3 -mcpu=mvp)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15771290179850110380"
+  ],
+  "license": "MIT"
+}

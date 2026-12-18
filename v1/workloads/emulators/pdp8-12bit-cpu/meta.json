@@ -1,0 +1,25 @@
+{
+  "description": "DEC PDP-8 12-bit minicomputer emulator supporting page-zero/current-page indirect addressing, auto-index locations 010-017, and Group 1/2/3 OPR microinstructions.",
+  "category": "CPU & Hardware Emulators",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14180239841055736291"
+  ],
+  "license": "MIT"
+}

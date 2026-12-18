@@ -1,0 +1,28 @@
+{
+  "name": "dict-encoded-column",
+  "description": "Dictionary-encoded database string column supporting order-preserving code assignment, range predicate rewriting, and late materialization.",
+  "category": "Databases & Storage Engines",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O3)",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11263416092893776312"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+CC := /opt/homebrew/opt/llvm/bin/clang
+CFLAGS := --target=wasm32 -Oz -mcpu=mvp -fno-builtin -nostdlib -Wall -Wextra -Werror
+LDFLAGS := -Wl,--no-entry -Wl,--export=benchmark -Wl,--strip-all
+
+SRCS := src/main.c src/lc3.c src/prog.c
+OBJS := main.o lc3.o prog.o
+TARGET := out.wasm
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+main.o: src/main.c src/lc3.h
+	$(CC) $(CFLAGS) -c src/main.c -o main.o
+
+lc3.o: src/lc3.c src/lc3.h
+	$(CC) $(CFLAGS) -c src/lc3.c -o lc3.o
+
+prog.o: src/prog.c src/lc3.h
+	$(CC) $(CFLAGS) -c src/prog.c -o prog.o
+
+$(TARGET): $(OBJS)
+	$(CC) --target=wasm32 -mcpu=mvp -nostdlib $(LDFLAGS) $(OBJS) -o $(TARGET)
+	rm -f $(OBJS)
+
+clean:
+	rm -f $(TARGET) $(OBJS)

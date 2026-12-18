@@ -1,0 +1,28 @@
+{
+  "name": "semver-200-parser",
+  "description": "Parses SemVer 2.0.0 versions and `^`/`~`/`>=` comparator expressions, evaluating precedence and range satisfaction.",
+  "category": "Text, Parsing & Lexing",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 opt/llc/wasm-ld (-O3 -mcpu=mvp)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17253634327559099943"
+  ],
+  "license": "MIT"
+}

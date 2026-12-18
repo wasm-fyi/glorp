@@ -1,0 +1,28 @@
+{
+  "name": "secd-closure-machine",
+  "description": "Landin SECD (Stack, Environment, Control, Dump) functional abstract machine with 4-register cons-cell lists, mark-and-sweep GC, and LD/LDF/AP/RTN/DUM/RAP/SEL/JOIN instructions evaluating curried higher-order functions and recursive letrec bindings.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-entry-point, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1775460116224868919"
+  ],
+  "license": "MIT"
+}

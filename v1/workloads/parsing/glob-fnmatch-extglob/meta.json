@@ -1,0 +1,28 @@
+{
+  "name": "glob-fnmatch-extglob",
+  "description": "Matches file paths against `.gitignore` rules supporting `**` recursive globs, character ranges, and `!` negation.",
+  "category": "Text, Parsing & Lexing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -Os)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4801593056199022373"
+  ],
+  "license": "MIT"
+}

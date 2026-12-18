@@ -1,0 +1,28 @@
+{
+  "name": "earley-cfg-chart",
+  "description": "Parses arbitrary context-free grammars including left-recursive, nullable-epsilon, and ambiguous productions via Aycock-Horspool Earley predict/scan/complete and SPPF forest counting.",
+  "category": "Text, Parsing & Lexing",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp) + wasm-opt --mvp-features -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14182073189841101186"
+  ],
+  "license": "MIT"
+}

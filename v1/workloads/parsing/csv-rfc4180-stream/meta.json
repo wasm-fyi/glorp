@@ -1,0 +1,28 @@
+{
+  "name": "csv-rfc4180-stream",
+  "description": "Parses streaming CSV chunks across arbitrary buffer boundaries handling doubled \"\" quotes and embedded CRLF fields using csv-core's finite-state RFC 4180 parser.",
+  "category": "Text, Parsing & Lexing",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=z -C target-cpu=mvp) + wasm-opt --mvp-features -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "csv-core / xxhash-rust",
+    "version": "csv-core 0.1.13, xxhash-rust 0.8.21",
+    "repository": "https://github.com/BurntSushi/rust-csv",
+    "license": "(Unlicense OR MIT) AND BSL-1.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1856381108045450202"
+  ],
+  "license": "MIT"
+}

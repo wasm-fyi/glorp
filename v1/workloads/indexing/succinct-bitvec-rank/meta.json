@@ -1,0 +1,28 @@
+{
+  "name": "succinct-bitvec-rank",
+  "description": "Succinct bitvector index answering O(1) rank1/rank0 and O(log N) binary-searched select1 queries with under 25% space overhead.",
+  "category": "Search, Indexing & Data Structures",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -Os --release --boundscheck=off) + wasm-opt --mvp-features -Os",
+  "opt_profile": "ldc2-Os-betterC",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1584334269730217951"
+  ],
+  "license": "MIT"
+}

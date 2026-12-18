@@ -1,0 +1,28 @@
+{
+  "name": "lanczos3-resample",
+  "description": "High-quality Lanczos-3 windowed-sinc 2-pass separable image scaler with anti-ringing clamping and exact normalization.",
+  "category": "Image & Media Processing",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 -> clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp)",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7856843760007813719"
+  ],
+  "license": "MIT"
+}

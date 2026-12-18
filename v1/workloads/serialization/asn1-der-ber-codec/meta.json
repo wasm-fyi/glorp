@@ -1,0 +1,28 @@
+{
+  "name": "asn1-der-ber-codec",
+  "description": "ITU-T X.690 ASN.1 BER/DER TLV encoder, strict canonical DER validator (rejecting non-minimal lengths/tags/integers, dirty BIT STRING pad bits, invalid UTCTime/GeneralizedTime, unsorted SET OF), and BER-to-DER canonicalizer over X.509v3 certificates and CMS envelopes.",
+  "category": "Serialization & Wire Formats",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "lto",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5463673521057796978"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "bson-mongodb-codec",
+  "description": "Writes and parses length-prefixed MongoDB BSON documents using a backpatching 32-bit length stack, CString key index, nested subdocuments, ObjectIds, Decimal128 values, and typed binary subtypes with strict bounds validation.",
+  "category": "Serialization & Data Formats",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C target-cpu=mvp)",
+  "opt_profile": "llvm-18",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "serde",
+    "version": "1.0.230",
+    "repository": "https://github.com/serde-rs/serde",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17240068779478477421"
+  ],
+  "license": "MIT"
+}

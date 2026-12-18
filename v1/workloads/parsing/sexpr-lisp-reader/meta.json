@@ -1,0 +1,28 @@
+{
+  "name": "sexpr-lisp-reader",
+  "description": "Reads nested S-expressions, dotted pairs, 'quote, `quasiquote, ,unquote, and #(...) vectors into interned ASTs.",
+  "category": "Text, Parsing & Lexing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 18.1.8 (--target=wasm32 -O3 -mcpu=mvp)",
+  "opt_profile": "llvm-18",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16530761306341786419"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "minhash-lsh-jaccard",
+  "description": "MinHash + Locality-Sensitive Hashing (LSH) pipeline clustering near-duplicate document shingle sets by estimated Jaccard similarity.",
+  "category": "Indexing & Full-Text Search",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12734453229856249683"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "toml-v1-parser",
+  "description": "Parses full TOML v1.0 documents enforcing key-redefinition rules, inline-table immutability, and multiline string trimming, cross-checked with tomlc99.",
+  "category": "Text, Parsing & Lexing",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O2 -mcpu=mvp)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "tomlc99",
+    "version": "master",
+    "repository": "https://github.com/cktan/tomlc99",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7971754549462808685"
+  ],
+  "license": "MIT"
+}

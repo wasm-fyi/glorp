@@ -1,0 +1,28 @@
+{
+  "name": "refcount-bacon-cycle",
+  "description": "Deterministic reference-counting heap VM with Bacon-Rajan synchronous 3-phase trial-deletion cycle collector (purple-root candidate buffer, mark_gray, scan/scan_black, collect_white) reclaiming cyclic closures, rings, and back-edged DAGs.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11196425002554901427"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "peephole-cisc-opt",
+  "description": "Simplifies 3-address IR sequences (x*1->x, x*8->x<<3, redundant load-after-store, jump-to-next) in a linear 4-instruction sliding pass with semantic equivalence verification.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4956387905785891852"
+  ],
+  "license": "MIT"
+}

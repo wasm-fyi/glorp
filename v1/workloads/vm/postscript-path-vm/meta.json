@@ -1,0 +1,28 @@
+{
+  "name": "postscript-path-vm",
+  "description": "Subset PostScript operand/dictionary/execution stack interpreter with 2D affine CTM matrix stack (gsave/grestore/translate/scale/rotate), path accumulator, and De Casteljau cubic Bezier flattening computing exact vector bounding boxes.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking, non-lto) + wasm-opt --mvp-features --signext-lowering --llvm-nontrapping-fptoint-lowering -O2",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7145144034003254419"
+  ],
+  "license": "MIT"
+}

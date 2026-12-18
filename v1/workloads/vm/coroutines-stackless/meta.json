@@ -1,0 +1,28 @@
+{
+  "name": "coroutines-stackless",
+  "description": "Stackless asymmetric coroutine state-machine frame scheduler multiplexing dozens of cooperative generator, prime-sieve filter, producer-consumer, and ring-handoff coroutines across intrusive ready/await wait queues and bounded/unbuffered rendezvous channels.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12186226736111469292"
+  ],
+  "license": "MIT"
+}

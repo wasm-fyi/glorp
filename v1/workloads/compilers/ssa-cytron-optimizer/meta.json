@@ -1,0 +1,28 @@
+{
+  "name": "ssa-cytron-optimizer",
+  "description": "Cytron minimal pruned SSA construction using Lengauer-Tarjan dominators and dominance frontiers, Wegman-Zadeck Sparse Conditional Constant Propagation (SCCP), copy/phi simplification, mark-sweep DCE, critical-edge splitting and cycle-breaking SSA deconstruction, with before/after CFG semantic equivalence verification.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib)",
+  "opt_profile": "lto",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8619741704247852318"
+  ],
+  "license": "MIT"
+}

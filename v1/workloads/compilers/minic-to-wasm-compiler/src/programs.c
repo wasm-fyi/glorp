@@ -1,0 +1,247 @@
+#include "compiler.h"
+
+/* Program 1: Recursive Quicksort with pointer swap (&a[i]) and sortedness checksum */
+static const char PROG_QUICKSORT[] =
+"void swap(int *a, int *b) {\n"
+"    int t = *a;\n"
+"    *a = *b;\n"
+"    *b = t;\n"
+"}\n"
+"int partition(int *arr, int lo, int hi) {\n"
+"    int pivot = arr[hi];\n"
+"    int i = lo - 1;\n"
+"    for (int j = lo; j < hi; j++) {\n"
+"        if (arr[j] <= pivot) {\n"
+"            i++;\n"
+"            swap(&arr[i], &arr[j]);\n"
+"        }\n"
+"    }\n"
+"    swap(&arr[i + 1], &arr[hi]);\n"
+"    return i + 1;\n"
+"}\n"
+"void qsort(int *arr, int lo, int hi) {\n"
+"    if (lo < hi) {\n"
+"        int p = partition(arr, lo, hi);\n"
+"        qsort(arr, lo, p - 1);\n"
+"        qsort(arr, p + 1, hi);\n"
+"    }\n"
+"}\n"
+"int main(int n) {\n"
+"    int buf[48];\n"
+"    int x = 1234567;\n"
+"    for (int i = 0; i < n; i++) {\n"
+"        x = (x * 1103515245 + 12345) & 0x7fffffff;\n"
+"        buf[i] = (x >> 8) % 997 - 400;\n"
+"    }\n"
+"    qsort(buf, 0, n - 1);\n"
+"    int h = 0;\n"
+"    for (int i = 0; i < n; i++) {\n"
+"        if (i > 0 && buf[i - 1] > buf[i]) return -1;\n"
+"        h = h * 31 + buf[i] + i;\n"
+"    }\n"
+"    return h;\n"
+"}\n";
+
+/* Program 2: Sieve of Eratosthenes using local char array & pointer traversal */
+static const char PROG_SIEVE[] =
+"int main(int limit) {\n"
+"    char composite[256];\n"
+"    for (int i = 0; i <= limit; i++) composite[i] = 0;\n"
+"    for (int p = 2; p * p <= limit; p++) {\n"
+"        if (!composite[p]) {\n"
+"            for (int m = p * p; m <= limit; m += p) {\n"
+"                composite[m] = 1;\n"
+"            }\n"
+"        }\n"
+"    }\n"
+"    int sum = 0;\n"
+"    int cnt = 0;\n"
+"    char *ptr = composite;\n"
+"    for (int i = 2; i <= limit; i++) {\n"
+"        if (*(ptr + i) == 0) {\n"
+"            cnt++;\n"
+"            sum += i * cnt;\n"
+"        }\n"
+"    }\n"
+"    return sum ^ (cnt << 16);\n"
+"}\n";
+
+/* Program 3: Matrix multiplication (6x6) using global initialized arrays + pointer arithmetic */
+static const char PROG_MATMUL[] =
+"int g_seed[6] = { 3, -5, 7, 11, -13, 17 };\n"
+"int dot(int *row, int *col, int n, int stride) {\n"
+"    int acc = 0;\n"
+"    for (int k = 0; k < n; k++) {\n"
+"        acc += (*row) * (*col);\n"
+"        row += 1;\n"
+"        col += stride;\n"
+"    }\n"
+"    return acc;\n"
+"}\n"
+"int main(int n) {\n"
+"    int A[36];\n"
+"    int B[36];\n"
+"    int C[36];\n"
+"    for (int i = 0; i < n; i++) {\n"
+"        for (int j = 0; j < n; j++) {\n"
+"            A[i * n + j] = g_seed[(i + j) % 6] + i - j;\n"
+"            B[i * n + j] = g_seed[(i * 2 + j) % 6] * 2 - i;\n"
+"        }\n"
+"    }\n"
+"    int trace = 0;\n"
+"    int total = 0;\n"
+"    for (int i = 0; i < n; i++) {\n"
+"        for (int j = 0; j < n; j++) {\n"
+"            int v = dot(&A[i * n], &B[j], n, n);\n"
+"            C[i * n + j] = v;\n"
+"            if (i == j) trace += v;\n"
+"            total = total * 13 + v;\n"
+"        }\n"
+"    }\n"
+"    return total ^ (trace * 17) ^ sizeof(A);\n"
+"}\n";
+
+/* Program 4: Memoized Fibonacci + Recursive Euclidean GCD + Forward Prototype */
+static const char PROG_FIB_GCD[] =
+"int g_memo[32];\n"
+"int gcd(int a, int b);\n"
+"int fib(int n) {\n"
+"    if (n <= 1) return n;\n"
+"    if (g_memo[n] != 0) return g_memo[n];\n"
+"    int v = fib(n - 1) + fib(n - 2);\n"
+"    g_memo[n] = v;\n"
+"    return v;\n"
+"}\n"
+"int gcd(int a, int b) {\n"
+"    return b == 0 ? a : gcd(b, a % b);\n"
+"}\n"
+"int main(int n) {\n"
+"    for (int i = 0; i < 32; i++) g_memo[i] = 0;\n"
+"    int acc = 0;\n"
+"    for (int i = 2; i <= n; i++) {\n"
+"        int f1 = fib(i);\n"
+"        int f2 = fib(i - 1);\n"
+"        acc = acc * 7 + gcd(f1, f2 + (i & 3)) + (f1 & 0xfff);\n"
+"    }\n"
+"    return acc;\n"
+"}\n";
+
+/* Program 5: Insertion Sort + Binary Search with pointer subtraction */
+static const char PROG_BSEARCH[] =
+"int *bsearch_ptr(int *lo, int *hi, int key) {\n"
+"    while (lo < hi) {\n"
+"        int *mid = lo + ((hi - lo) >> 1);\n"
+"        if (*mid == key) return mid;\n"
+"        if (*mid < key) lo = mid + 1;\n"
+"        else hi = mid;\n"
+"    }\n"
+"    return 0;\n"
+"}\n"
+"int main(int n) {\n"
+"    int a[40];\n"
+"    for (int i = 0; i < n; i++) {\n"
+"        a[i] = ((i * 29 + 13) % n) * 3;\n"
+"    }\n"
+"    for (int i = 1; i < n; i++) {\n"
+"        int key = a[i];\n"
+"        int j = i - 1;\n"
+"        while (j >= 0 && a[j] > key) {\n"
+"            a[j + 1] = a[j];\n"
+"            j--;\n"
+"        }\n"
+"        a[j + 1] = key;\n"
+"    }\n"
+"    int found_sum = 0;\n"
+"    for (int q = 0; q < n * 3; q++) {\n"
+"        int *p = bsearch_ptr(a, a + n, q);\n"
+"        if (p != 0) {\n"
+"            found_sum += (p - a) * 5 + *p;\n"
+"        }\n"
+"    }\n"
+"    return found_sum;\n"
+"}\n";
+
+/* Program 6: Bitwise CRC-32 (IEEE 802.3 polynomial) over synthesized char buffer */
+static const char PROG_CRC32[] =
+"int crc32_buf(char *data, int len) {\n"
+"    int crc = -1;\n"
+"    for (int i = 0; i < len; i++) {\n"
+"        int b = data[i] & 0xff;\n"
+"        crc ^= b;\n"
+"        for (int bit = 0; bit < 8; bit++) {\n"
+"            int mask = -(crc & 1);\n"
+"            crc = ((crc >> 1) & 0x7fffffff) ^ (0xedb88320 & mask);\n"
+"        }\n"
+"    }\n"
+"    return ~crc;\n"
+"}\n"
+"int main(int len) {\n"
+"    char msg[64];\n"
+"    for (int i = 0; i < len; i++) {\n"
+"        msg[i] = (i * 19 + 41) ^ (i >> 2);\n"
+"    }\n"
+"    return crc32_buf(msg, len);\n"
+"}\n";
+
+/* Program 7: Control-flow torture test: do-while, for+continue, break, nested blocks & shadowing */
+static const char PROG_CTRLFLOW[] =
+"int main(int rounds) {\n"
+"    int total = 17;\n"
+"    int r = 0;\n"
+"    do {\n"
+"        int local_sum = 0;\n"
+"        for (int i = 0; i < 40; i++) {\n"
+"            if ((i & 3) == 1) continue;\n"
+"            if (i > 28 && (r & 1)) break;\n"
+"            {\n"
+"                int total = i * (r + 1); /* shadowed variable */\n"
+"                local_sum += (total & 1) ? (total ^ 0x55) : (total + 3);\n"
+"            }\n"
+"        }\n"
+"        total = (total * 9 + local_sum) ^ (r << 4);\n"
+"        r++;\n"
+"    } while (r < rounds);\n"
+"    return total;\n"
+"}\n";
+
+/* Program 8: Address-taken parameters, double pointers (int **), and shadow-stack recursion */
+static const char PROG_DOUBLE_PTR[] =
+"void advance_and_add(int **pp, int *acc, int k) {\n"
+"    *acc += (**pp) * k;\n"
+"    *pp += 1;\n"
+"}\n"
+"int sum_via_escape(int x, int y, int depth) {\n"
+"    int *px = &x;\n"
+"    int *py = &y;\n"
+"    if (depth <= 0) return *px * 3 + *py * 5;\n"
+"    *px += depth;\n"
+"    *py ^= (*px << 1);\n"
+"    return sum_via_escape(*px, *py, depth - 1) + (*px - *py);\n"
+"}\n"
+"int main(int n) {\n"
+"    int vals[16];\n"
+"    for (int i = 0; i < 16; i++) vals[i] = i * i + 7;\n"
+"    int *p = vals;\n"
+"    int acc = 0;\n"
+"    for (int i = 1; i <= n; i++) {\n"
+"        advance_and_add(&p, &acc, i);\n"
+"    }\n"
+"    int esc = sum_via_escape(n, acc & 0xff, 6);\n"
+"    return acc ^ esc ^ ((p - vals) << 20);\n"
+"}\n";
+
+static const MiniCProgram PROGRAMS[] = {
+    { "quicksort",   PROG_QUICKSORT,  { 36, 0, 0, 0 }, 1, -1976929418 },
+    { "sieve",       PROG_SIEVE,      { 200, 0, 0, 0 }, 1, 2889554 },
+    { "matmul",      PROG_MATMUL,     { 6, 0, 0, 0 }, 1, -427702837 },
+    { "fib_gcd",     PROG_FIB_GCD,    { 26, 0, 0, 0 }, 1, 1526809382 },
+    { "bsearch",     PROG_BSEARCH,    { 36, 0, 0, 0 }, 1, 5040 },
+    { "crc32",       PROG_CRC32,      { 64, 0, 0, 0 }, 1, 476346582 },
+    { "ctrlflow",    PROG_CTRLFLOW,   { 12, 0, 0, 0 }, 1, -1725675697 },
+    { "double_ptr",  PROG_DOUBLE_PTR, { 12, 0, 0, 0 }, 1, 12588516 },
+};
+
+uint32_t mc_get_programs(const MiniCProgram **out_list) {
+    *out_list = PROGRAMS;
+    return (uint32_t)(sizeof(PROGRAMS) / sizeof(PROGRAMS[0]));
+}

@@ -1,0 +1,28 @@
+{
+  "name": "wavelet-tree-rank",
+  "description": "Binary Wavelet Tree supporting O(log sigma) rank, select, and range-quantile queries over arbitrary integer/byte sequences.",
+  "category": "Search, Indexing & Data Structures",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -std=c11 -O3 -mcpu=mvp, non-lto)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2487222076016349919"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "risc-v-rv32im-asm",
+  "description": "RISC-V RV32IM two-pass symbolic assembler supporting R/I/S/B/U/J formats, open-addressed symbol hash table, %hi/%lo splitter, pseudo-ops, and 32-bit little-endian instruction packing.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3522020172438850085"
+  ],
+  "license": "MIT"
+}

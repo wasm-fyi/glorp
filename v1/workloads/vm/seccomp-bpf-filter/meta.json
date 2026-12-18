@@ -1,0 +1,28 @@
+{
+  "name": "seccomp-bpf-filter",
+  "description": "Linux classic seccomp-BPF 32-bit accumulator syscall sandbox VM with forward-only CFG & scratch-initialization static verifier, 48-byte seccomp_data packet evaluation, A/X registers, and 16-word scratch memory.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (--safe=yes --panic-msg=no -O1) -> clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10424893838374397405"
+  ],
+  "license": "MIT"
+}

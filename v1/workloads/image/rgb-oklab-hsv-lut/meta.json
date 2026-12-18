@@ -1,0 +1,28 @@
+{
+  "name": "rgb-oklab-hsv-lut",
+  "description": "Full perceptual color space pipeline converting sRGB pixels through Linear RGB, CIEXYZ, CIELAB, Oklab, and HSV with chroma clamping.",
+  "category": "image",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8945736887888634097"
+  ],
+  "license": "MIT"
+}

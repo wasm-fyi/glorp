@@ -1,0 +1,28 @@
+{
+  "name": "bilinear-bicubic-scale",
+  "description": "Separable 2-pass bicubic image resampler supporting Catmull-Rom and Mitchell-Netravali kernels with premultiplied-alpha edge clamping.",
+  "category": "Image Codecs & Processing",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -mcpu=mvp)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "stb",
+    "version": "master",
+    "repository": "https://github.com/nothings/stb",
+    "license": "MIT OR Unlicense"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4128941545413387037"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "monomorphize-generics",
+  "description": "Parametric polymorphism monomorphization collector and instantiator specializing generic functions and structs with XXH64 structural type interning, layout lowering, and polymorphic recursion cycle detection.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp, LLVM 23)",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10116272799195714999"
+  ],
+  "license": "MIT"
+}

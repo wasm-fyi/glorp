@@ -1,0 +1,25 @@
+{
+  "description": "Relooper / Stackifier structured-control-flow recovery for WebAssembly transforming arbitrary irreducible and reducible CFGs into structured block/loop/br_if nesting with DFS spanning tree, Cooper-Harvey-Kennedy dominators, irreducible SCC dispatcher splitting, Wasm MVP bytecode emission, and dual-execution equivalence verification.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-entry-point, ReleaseFast)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16468600659341823445"
+  ],
+  "license": "MIT"
+}

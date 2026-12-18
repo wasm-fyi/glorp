@@ -1,0 +1,28 @@
+{
+  "name": "ay3-8910-psg",
+  "description": "General Instrument AY-3-8910 programmable sound generator emulator mixing 3 12-bit square-wave tone dividers, a 17-bit LFSR white-noise generator, 16 hardware envelope shapes, and logarithmic DAC output.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseFast -mcpu=mvp)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3863583737883254675"
+  ],
+  "license": "MIT"
+}

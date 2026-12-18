@@ -1,0 +1,28 @@
+{
+  "name": "sqlite-vdbe-tuple-vm",
+  "description": "SQLite VDBE-inspired register-based database cursor bytecode VM running relational opcodes (OpenRead, SeekGE, Next, IdxRowid, SorterSort, Compare, AggStep) across B-tree tables, secondary indexes, tuple sorters, and aggregate accumulators.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O2) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12584234953267795043"
+  ],
+  "license": "MIT"
+}

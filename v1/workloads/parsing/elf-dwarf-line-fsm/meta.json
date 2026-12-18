@@ -1,0 +1,28 @@
+{
+  "name": "elf-dwarf-line-fsm",
+  "description": "Executes DWARF .debug_line standard, extended, and special opcodes to reconstruct program-counter source-line tables.",
+  "category": "Text, Parsing & Lexing",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --optimizeLevel 3 --converge --noAssert --runtime stub, MVP) + wasm-opt --mvp-features -O3",
+  "opt_profile": "lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14280232446118371602"
+  ],
+  "license": "MIT"
+}

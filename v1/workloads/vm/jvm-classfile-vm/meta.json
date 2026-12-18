@@ -1,0 +1,28 @@
+{
+  "name": "jvm-classfile-vm",
+  "description": "JVM binary classfile parser, constant-pool resolver, vtable linker, exact mark-and-sweep garbage collector, and stack-frame bytecode interpreter executing polymorphic invokevirtual dispatch, getfield/putfield, arrays, tableswitch, and multi-frame athrow exception tables.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features -O3",
+  "opt_profile": "lto",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15430038885497886926"
+  ],
+  "license": "MIT"
+}

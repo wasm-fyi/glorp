@@ -1,0 +1,26 @@
+{
+  "targets": {
+    "release": {
+      "outFile": "out.wasm",
+      "optimizeLevel": 2,
+      "shrinkLevel": 0,
+      "converge": false,
+      "noAssert": true
+    }
+  },
+  "options": {
+    "runtime": "stub",
+    "use": [
+      "abort=src/abort/abort"
+    ],
+    "disable": [
+      "sign-extension",
+      "mutable-globals",
+      "nontrapping-f2i",
+      "bulk-memory",
+      "simd",
+      "reference-types",
+      "multi-value"
+    ]
+  }
+}

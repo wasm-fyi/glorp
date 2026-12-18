@@ -1,0 +1,28 @@
+{
+  "name": "inverted-index-vb",
+  "description": "Full-text inverted index encoding document IDs via VByte delta gaps and executing WAND threshold pruning across multi-term queries.",
+  "category": "Indexing & Full-Text Search",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1945969569670432328"
+  ],
+  "license": "MIT"
+}

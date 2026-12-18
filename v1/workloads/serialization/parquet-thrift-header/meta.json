@@ -1,0 +1,28 @@
+{
+  "name": "parquet-thrift-header",
+  "description": "Encodes and decodes Apache Parquet Thrift Compact Protocol FileMetaData footers, Dremel schema trees, RowGroup/ColumnChunk metadata with min-max statistics, DataPage/DataPageV2/DictionaryPage headers, and OffsetIndex structures with bit-exact round-trip verification and predicate pushdown pruning.",
+  "category": "Serialization & Wire Formats",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1460262811339208580"
+  ],
+  "license": "MIT"
+}

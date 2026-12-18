@@ -1,0 +1,28 @@
+{
+  "name": "ubjson-universal-codec",
+  "description": "Serializes structured objects and $+$# strongly-typed UBJSON numeric arrays avoiding redundant per-element type markers.",
+  "category": "Serialization & Data Formats",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16689804881067409416"
+  ],
+  "license": "MIT"
+}

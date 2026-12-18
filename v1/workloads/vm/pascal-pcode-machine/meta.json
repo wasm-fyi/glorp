@@ -1,0 +1,28 @@
+{
+  "name": "pascal-pcode-machine",
+  "description": "Wirth Pascal P-code stack machine interpreting `LIT`, `OPR`, `LOD`, `STO`, `CAL`, `INT`, `JMP`, `JPC`, `LDA`/`LDI`/`STI`, and `LDX`/`STX` with static-link chain resolution cross-checked against a lexical display pointer table.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -Os)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18435046512745583413"
+  ],
+  "license": "MIT"
+}

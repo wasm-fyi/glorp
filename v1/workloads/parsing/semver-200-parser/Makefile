@@ -1,0 +1,22 @@
+C3C := c3c
+OPT := /opt/homebrew/opt/llvm/bin/opt
+LLC := /opt/homebrew/opt/llvm/bin/llc
+WASM_LD := /opt/homebrew/bin/wasm-ld
+C3FLAGS := compile-only --target wasm32 --use-stdlib=no --single-module=yes --emit-llvm -O3
+SRCS := src/mem.c3 src/semver.c3 src/range.c3 src/main.c3
+TARGET := out.wasm
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS)
+	rm -rf obj llvm
+	$(C3C) $(C3FLAGS) $(SRCS)
+	$(OPT) -O3 -mtriple=wasm32-unknown-unknown -mcpu=mvp llvm/wasm32/*.ll -o llvm/opt.bc
+	$(LLC) -O3 -mtriple=wasm32-unknown-unknown -mcpu=mvp -filetype=obj llvm/opt.bc -o llvm/out.o
+	$(WASM_LD) --no-entry --export=benchmark --gc-sections --strip-all -o $(TARGET) llvm/out.o
+	rm -rf obj llvm
+
+clean:
+	rm -rf $(TARGET) obj llvm

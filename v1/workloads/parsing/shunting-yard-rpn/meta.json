@@ -1,0 +1,28 @@
+{
+  "name": "shunting-yard-rpn",
+  "description": "Converts infix arithmetic/boolean formulas with unary minus and function-arg counts into RPN bytecode and evaluates them, cross-checked against tinyexpr.",
+  "category": "Text, Parsing & Lexing",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "tinyexpr",
+    "version": "master",
+    "repository": "https://github.com/codeplea/tinyexpr",
+    "license": "Zlib"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16583399244007729500"
+  ],
+  "license": "MIT"
+}

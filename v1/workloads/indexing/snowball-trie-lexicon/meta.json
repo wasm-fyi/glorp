@@ -1,0 +1,28 @@
+{
+  "name": "snowball-trie-lexicon",
+  "description": "Autocomplete search lexicon filtering stopwords and returning top-K frequency-weighted completions via bounded trie traversal.",
+  "category": "Indexing & Search",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:size -no-entry-point)",
+  "opt_profile": "odin-size-freestanding",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4638756898047720348"
+  ],
+  "license": "MIT"
+}

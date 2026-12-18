@@ -1,0 +1,28 @@
+{
+  "name": "wasm-mvp-interpreter",
+  "description": "Self-hosted WebAssembly 1.0 MVP binary module decoder, structured control-flow validator, and stack-machine interpreter enforcing block typing, linear-memory bounds, and call_indirect table signature checks.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2946838506029261419"
+  ],
+  "license": "MIT"
+}

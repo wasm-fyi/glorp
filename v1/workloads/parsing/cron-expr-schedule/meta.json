@@ -1,0 +1,28 @@
+{
+  "name": "cron-expr-schedule",
+  "description": "Parses Cron schedule strings with steps (*/15), named months/weekdays, and L/W/# modifiers, and computes the next matching timestamp.",
+  "category": "Text, Parsing & Lexing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8006535563683198294"
+  ],
+  "license": "MIT"
+}

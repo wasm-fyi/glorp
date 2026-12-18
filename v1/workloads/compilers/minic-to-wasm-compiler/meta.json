@@ -1,0 +1,28 @@
+{
+  "name": "minic-to-wasm-compiler",
+  "description": "End-to-end Mini-C compiler (lexer, recursive-descent/Pratt parser, scoped semantic & escape analyzer, shadow-stack structured CFG stackifier, LEB128 Wasm 1.0 MVP binary emitter) with an embedded Wasm 1.0 binary validator and stack-machine interpreter verifying 8 compiled Mini-C programs.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp -nostdlib) + wasm-opt 130 (-Oz)",
+  "opt_profile": "-Oz",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14492170805321927305"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "sed-stream-edit-vm",
+  "description": "Line-oriented pattern/hold-space sed stream-editing instruction VM supporting BRE regexes with capture backreferences (s///g/p), hold/pattern transfers (h/H/g/G/x), multi-line sliding windows (N/D/P/n), transliteration (y///), range addresses, and conditional branching (b/t/T).",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast, llvm-23)",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4057980645541738818"
+  ],
+  "license": "MIT"
+}

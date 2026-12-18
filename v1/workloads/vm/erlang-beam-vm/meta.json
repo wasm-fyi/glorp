@@ -1,0 +1,28 @@
+{
+  "name": "erlang-beam-vm",
+  "description": "BEAM X/Y-register reduction-counted actor VM with binary bit-syntax, private process heaps with Cheney copying GC, selective mailbox receives, and cooperative preemption.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib) + wasm-opt -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3842660822549434347"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "regex-pikevm-thread",
+  "description": "Russ Cox PikeVM linear-time NFA regex bytecode compiler and lock-step thread-simulation VM supporting CHAR/ANY/CLASS/SPLIT/JMP/SAVE/BOL/EOL/MATCH opcodes, dual active/next thread queues, generation-ID visited bitset, and submatch capture slots.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp) + wasm-opt --mvp-features -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2196439776986121631"
+  ],
+  "license": "MIT"
+}

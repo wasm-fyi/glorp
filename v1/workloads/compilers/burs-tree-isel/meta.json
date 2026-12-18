@@ -1,0 +1,28 @@
+{
+  "name": "burs-tree-isel",
+  "description": "Selects minimal-cost target machine instruction tiles over expression IR trees using two-pass BURS dynamic programming.",
+  "category": "Compilers",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2257412393"
+  ],
+  "license": "MIT"
+}

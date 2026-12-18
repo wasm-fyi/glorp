@@ -1,0 +1,28 @@
+{
+  "name": "bm25-scorer-postings",
+  "description": "Okapi BM25 full-text scoring engine combining inverse document frequency, k1/b length normalization, and top-K min-heap collection.",
+  "category": "Indexing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O3)",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "license": "MIT",
+  "expected": [
+    "10112817610806044868"
+  ]
+}

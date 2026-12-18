@@ -1,0 +1,28 @@
+{
+  "name": "pixel-art-hqx-scale",
+  "description": "HQ2x / Scale2x pixel-art upscaling filter classifying 3x3 YUV color-similarity neighborhoods to reconstruct smooth diagonal edges.",
+  "category": "image",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9055850932313365091"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "cobs-serial-framing",
+  "description": "Encodes arbitrary binary packets free of 0x00 bytes using Consistent Overhead Byte Stuffing (COBS) 254-byte lookahead block distance pointers, zero-delimiter serial stream framing, and exact unstuffing.",
+  "category": "Serialization & Data Formats",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13464076295434828161"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,25 @@
+{
+  "description": "Microchip PIC16F84 microcontroller emulator implementing W accumulator ops, bit-test-skip instructions, and banked STATUS/PCLATH addressing.",
+  "category": "CPU & Hardware Emulators",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13557689308805826002"
+  ],
+  "license": "MIT"
+}

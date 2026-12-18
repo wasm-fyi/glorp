@@ -1,0 +1,28 @@
+{
+  "name": "python-ceval-frame-vm",
+  "description": "CPython-style stack-based bytecode VM with dynamic refcounted PyFrame objects, bidirectional generator YIELD_VALUE suspension and send() pipelines, PyCell lexical closures, CPython perturbation-probed PyDict and dynamic PyList builtins, exception blocks, and strict zero-leak reference-counting deallocation.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (--single-module=no) + LLVM 23 opt/llc/wasm-ld (-O2 -mcpu=mvp, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16045481068865781979"
+  ],
+  "license": "MIT"
+}

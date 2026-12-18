@@ -1,0 +1,28 @@
+{
+  "name": "hdlc-ppp-bitstuff",
+  "description": "Encapsulates telemetry frames with HDLC 0x7E flags, 0x7D byte-stuffing, and 16-bit FCS-CCITT error detection.",
+  "category": "Serialization & Data Formats",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23 (--target=wasm32 -Oz -mcpu=mvp)",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16278771272233233542"
+  ],
+  "license": "MIT"
+}

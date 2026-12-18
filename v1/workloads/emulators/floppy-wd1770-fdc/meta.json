@@ -1,0 +1,28 @@
+{
+  "name": "floppy-wd1770-fdc",
+  "description": "Western Digital WD1770 floppy controller emulator simulating seek/step pulses, MFM address-mark framing, DRQ byte pacing, and CRC-16 verification.",
+  "category": "CPU & Hardware Emulators",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6129820915144474612"
+  ],
+  "license": "MIT"
+}

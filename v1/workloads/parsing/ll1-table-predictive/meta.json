@@ -1,0 +1,28 @@
+{
+  "name": "ll1-table-predictive",
+  "description": "Computes FIRST and FOLLOW fixed-point bitsets from CFG productions, constructs an LL(1) table, and parses token streams.",
+  "category": "Text, Parsing & Lexing",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm-unknown -opt=s) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2422069573201639788"
+  ],
+  "license": "MIT"
+}

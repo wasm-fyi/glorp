@@ -1,0 +1,28 @@
+{
+  "name": "ini-cfg-tokenizer",
+  "description": "Tokenizes INI and .gitconfig files with [section \"subsection\"] headers, backslash line continuations, inline #/; comments, typed scalars (bool, int/hex/size-suffix, string), and last-wins section/key span lookup.",
+  "category": "Text, Parsing & Lexing",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse) + wasm-opt 130 (--mvp-features -O2)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4922520661998912511"
+  ],
+  "license": "MIT"
+}

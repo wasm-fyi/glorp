@@ -1,0 +1,28 @@
+{
+  "name": "buffer-pool-clock",
+  "description": "Database Buffer Pool Manager indexing disk pages into pinned memory frames using hash-table lookup and second-chance clock-sweep eviction.",
+  "category": "Databases & Query Engines",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp)",
+  "opt_profile": "release-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "crc32fast + xxhash-rust",
+    "version": "1.5.6 + 0.8.21",
+    "repository": "https://github.com/srijs/rust-crc32fast",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9631138422283016059"
+  ],
+  "license": "MIT"
+}

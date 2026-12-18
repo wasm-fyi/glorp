@@ -1,0 +1,28 @@
+{
+  "name": "awk-pattern-action-vm",
+  "description": "Runs AWK BEGIN/pattern { action }/END bytecode over multi-line log records with dynamic string/float coercion.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=off -C target-cpu=mvp)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "regex-automata + hashbrown + xxhash-rust",
+    "version": "0.4.19 / 0.15.5 / 0.8.21",
+    "repository": "https://github.com/rust-lang/regex",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6383313898147440614"
+  ],
+  "license": "MIT"
+}
