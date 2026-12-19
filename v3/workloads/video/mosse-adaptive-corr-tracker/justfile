@@ -1,0 +1,23 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    RUSTC="$(rustup which rustc)" "$(rustup which cargo)" build --release --target wasm32-unknown-unknown
+    wasm-tools parse src/mosse_hints.wat -o mosse_hints.wasm
+    wasm-merge target/wasm32-unknown-unknown/release/mosse_adaptive_corr_tracker.wasm env mosse_hints.wasm env \
+        --all-features -o out.wasm
+    rm -rf target mosse_hints.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    "$(rustup which cargo)" clean
+    rm -f mosse_hints.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm3 out.wasm && echo "wasm3: valid"; fi

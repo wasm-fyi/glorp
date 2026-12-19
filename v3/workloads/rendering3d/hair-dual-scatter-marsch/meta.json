@@ -1,0 +1,35 @@
+{
+  "name": "hair-dual-scatter-marsch",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Physically based Chiang hair BSDF paired with Zinke dual-scattering forward/backward attenuation for realistic multi-bounce fur rendering.",
+  "algorithm": "Chiang hair BSDF + Zinke dual-scattering fur",
+  "data_structure": "Longitudinal M / azimuthal N lobes + shadow opacity",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (math, buffer)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3572120463006105004"
+  ],
+  "license": "MIT"
+}

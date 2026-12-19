@@ -1,0 +1,5 @@
+name = "glorp/nested_dissection_order"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Multilevel nested dissection graph ordering with heavy-edge coarsening, Fiduccia-Mattheyses vertex separators, MMD leaves, and symbolic Cholesky fill-in verification"

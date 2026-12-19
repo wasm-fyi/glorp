@@ -1,0 +1,34 @@
+{
+  "name": "polypic-polynomial-pic",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Eliminates energy loss across FLIP/PIC transfers by projecting higher-order polynomial velocity modes per particle.",
+  "algorithm": "PolyPIC generalized polynomial velocity-mode transfer",
+  "data_structure": "Memory64 9/27-mode polynomial particle state and MAC grid",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64, +relaxed-simd)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+relaxed_simd",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "simd128",
+    "bulk-memory",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "406019226724686776"
+  ],
+  "license": "MIT"
+}

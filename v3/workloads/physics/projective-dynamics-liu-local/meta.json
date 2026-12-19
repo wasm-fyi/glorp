@@ -1,0 +1,41 @@
+{
+  "name": "projective-dynamics-liu-local",
+  "category": "Physics & Simulation",
+  "description": "Simulates real-time nonlinear elastic meshes at huge timesteps by alternating local projections and back-substitution.",
+  "algorithm": "Liu local-global Projective Dynamics solver",
+  "data_structure": "Prefactored sparse Cholesky system + relaxed-simd local",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast +simd128 +relaxed_simd +extended_const +multimemory)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+multi_memory",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "extended-const",
+    "relaxed-simd",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2728354498226743930"
+  ],
+  "license": "MIT"
+}

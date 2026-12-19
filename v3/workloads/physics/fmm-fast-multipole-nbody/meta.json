@@ -1,0 +1,41 @@
+{
+  "name": "fmm-fast-multipole-nbody",
+  "category": "Physics & Rigid/Soft Body Simulation",
+  "algorithm": "O(N) 3D Fast Multipole Method potential solver",
+  "data_structure": "Memory64 spherical-harmonic M2M/M2L/L2L octree",
+  "description": "Evaluates exact long-range gravitational or Coulomb potentials over million-particle systems in linear O(N) time.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64+multimemory+simd128+relaxed_simd)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+multi_memory",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "simd",
+    "relaxed-simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "tail-call",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9288295278465696617"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "delaunay-3d-tetrahedralization",
+  "category": "Geometry",
+  "description": "Generates massive 3D Delaunay tetrahedralizations in memory64 using exact Shewchuk-style adaptive predicates.",
+  "algorithm": "3D Bowyer-Watson tetrahedral mesh generator",
+  "data_structure": "Memory64 tetrahedron adjacency table and exact orient3d",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+extended_const",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.hash.XxHash64, std.sort.pdq, std.heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12304804142607375450"
+  ],
+  "license": "MIT"
+}

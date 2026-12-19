@@ -1,0 +1,32 @@
+{
+  "name": "warm-started-lcp-lemke",
+  "category": "Physics & Simulation",
+  "algorithm": "Lemke pivoting LCP exact rigid contact solver",
+  "data_structure": "Dense/sparse tableau matrix and complementary basis",
+  "description": "Resolves tightly coupled high-mass-ratio rigid contact networks accurately using complementary Lemke pivoting.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc -d:release --opt:speed) -> clang 23.1.7 (-mrelaxed-simd -mextended-const) + wasm-merge (multi-memory)",
+  "opt_profile": "-d:release --opt:speed -t:-mrelaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "extended-const",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2897977852280276564"
+  ],
+  "license": "MIT"
+}

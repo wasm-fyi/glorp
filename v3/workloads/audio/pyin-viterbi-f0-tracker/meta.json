@@ -1,0 +1,32 @@
+{
+  "name": "pyin-viterbi-f0-tracker",
+  "category": "Audio & DSP",
+  "algorithm": "Probabilistic pYIN HMM Viterbi pitch tracker",
+  "data_structure": "GC pitch-state trellis and multi-threshold YIN lattice",
+  "description": "Eliminates pitch octave jumps and unvoiced glitches via Viterbi dynamic programming over probabilistic YIN candidates.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (release --target wasm-gc) + wasm-opt + wasm-merge (branch-hinting)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10672933611856491309"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/iridescent_thinfilm_soap"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Belcour physically based Airy-summation thin-film interference BRDF simulating iridescent soap bubbles, oil slicks, and anodized coatings"

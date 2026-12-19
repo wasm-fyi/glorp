@@ -1,0 +1,32 @@
+{
+  "name": "bit-star-batch-informed-trees",
+  "category": "Robotics, Control & SLAM",
+  "algorithm": "BIT* Batch Informed Trees anytime graph planner",
+  "data_structure": "GC implicit RGG batch queue and edge-validation heap",
+  "description": "Unifies informed sampling with A*-style anytime graph search to solve hard high-DOF planning problems quickly.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mrelaxed-simd -mtail-call) + wasm-merge (gc, typed-function-references, tail-call)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16477316406713989878"
+  ],
+  "license": "MIT"
+}

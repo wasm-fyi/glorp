@@ -1,0 +1,37 @@
+{
+  "name": "cur-matrix-decomposition",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Leverage-score CUR skeleton decomposition",
+  "data_structure": "Row/column leverage-score sampler and intersection core U",
+  "description": "Factors matrices into interpretable actual columns C and rows R weighted by top singular vector leverage scores.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mtail-call -msimd128 -mrelaxed-simd -mextended-const)",
+  "opt_profile": "-O3 -mtail-call -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6184386110008665381"
+  ],
+  "license": "MIT"
+}

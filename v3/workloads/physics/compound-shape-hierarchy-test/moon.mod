@@ -1,0 +1,5 @@
+name = "glorp/compound_shape_hierarchy_test"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Transform-cached compound rigid-body hierarchy engine with child BVHs and typed-ref shape dispatch on WasmGC"

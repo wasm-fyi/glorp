@@ -1,0 +1,35 @@
+{
+  "name": "level-set-reinit-weno5",
+  "category": "Scientific Computing",
+  "algorithm": "5th-order WENO Hamilton-Jacobi level-set",
+  "data_structure": "2D signed-distance field with Godunov upwind smoothness weights",
+  "description": "Reinitializes signed-distance level-set interfaces accurately via 5th-order WENO spatial derivatives and TVD-RK3 time stepping.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (+simd128 +relaxed-simd +tail-call +extended-const +bulk-memory +multi-value)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +relaxed-simd,+tail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16537647078580853183"
+  ],
+  "license": "MIT"
+}

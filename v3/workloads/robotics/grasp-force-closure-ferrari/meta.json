@@ -1,0 +1,35 @@
+{
+  "name": "grasp-force-closure-ferrari",
+  "category": "Robotics, Control & SLAM",
+  "description": "Scores multi-fingered robotic grasp candidates by computing the largest disturbance wrench sphere inside the hull.",
+  "algorithm": "Ferrari-Canny GWS 3D grasp force-closure metric",
+  "data_structure": "6D wrench-space convex hull QuickHull & origin dist",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "tail-call",
+    "simd128",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4663971631026860069"
+  ],
+  "license": "MIT"
+}

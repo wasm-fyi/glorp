@@ -1,0 +1,32 @@
+{
+  "name": "fire-buoyant-soot-combustion",
+  "category": "Fluid Dynamics & PDEs",
+  "algorithm": "Nguyen-Fedkiw thin-flame level-set combustion",
+  "data_structure": "Memory64 flame-front level set, temperature, and soot",
+  "description": "Simulates realistic turbulent explosions and flickering campfires with expansion jump conditions across flame fronts.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+multi_memory",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "extended-const",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18168143072817891510"
+  ],
+  "license": "MIT"
+}

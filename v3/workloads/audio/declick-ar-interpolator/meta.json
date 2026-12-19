@@ -1,0 +1,31 @@
+{
+  "name": "declick-ar-interpolator",
+  "category": "Audio & DSP",
+  "algorithm": "Burg autoregressive vinyl click/pop restorer",
+  "data_structure": "Forward-backward Burg AR predictor and Cholesky filler",
+  "description": "Detects impulsive vinyl crackles and reconstructs missing sample segments smoothly using bidirectional AR interpolation.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 18.1.8 (-d:release --opt:speed -t:-mrelaxed-simd) + wasm-merge (memory64)",
+  "opt_profile": "-d:release --opt:speed -t:-mrelaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14006868700684456771"
+  ],
+  "license": "MIT"
+}

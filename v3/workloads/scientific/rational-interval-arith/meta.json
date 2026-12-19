@@ -1,0 +1,33 @@
+{
+  "name": "rational-interval-arith",
+  "category": "Scientific Computing",
+  "description": "Performs zero-drift exact rational Gaussian elimination and verified interval arithmetic enclosures for ill-conditioned geometry.",
+  "algorithm": "Exact rational & directed-rounding intervals",
+  "data_structure": "Reduced p/q bigint fractions and lower/upper interval bounds",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1581788429235883734"
+  ],
+  "license": "MIT"
+}

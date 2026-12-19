@@ -1,0 +1,48 @@
+{
+  "name": "wind-tunnel-channel-sdf",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Computes aerodynamic drag coefficients and surface pressure maps around arbitrary CAD vehicle meshes.",
+  "algorithm": "Voxelized SDF wind tunnel pressure-drag solver",
+  "data_structure": "Memory64 3D SDF cut-cell mask and MAC pressure solver",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -mrelaxed-simd -mtail-call)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "stb_perlin",
+      "version": "0.6",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "tail-call",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "extended-const",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14297138402826151656"
+  ],
+  "license": "MIT"
+}

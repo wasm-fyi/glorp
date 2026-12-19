@@ -1,0 +1,5 @@
+name = "glorp/nerf_hashgrid_instant"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Instant-NGP multi-resolution spatial hash-grid MLP NeRF volume raymarcher on WasmGC"

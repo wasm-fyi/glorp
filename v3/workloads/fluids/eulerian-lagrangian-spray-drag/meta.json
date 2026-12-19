@@ -1,0 +1,33 @@
+{
+  "name": "eulerian-lagrangian-spray-drag",
+  "category": "Fluid Dynamics & PDEs",
+  "algorithm": "Two-way momentum-coupled droplet spray solver",
+  "data_structure": "GC parcel tree and Eulerian MAC cell drag accumulators",
+  "description": "Models fuel-injector atomization, evaporative cooling, and aerodynamic droplet breakup in gas streams.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (release --target wasm-gc) + wasm-opt -O3 --enable-gc",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (math, deque, random)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13893353737442098926"
+  ],
+  "license": "MIT"
+}

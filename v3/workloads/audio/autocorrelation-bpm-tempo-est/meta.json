@@ -1,0 +1,32 @@
+{
+  "name": "autocorrelation-bpm-tempo-est",
+  "category": "Audio & DSP",
+  "algorithm": "Comb-filter autocorrelation BPM and beat tracker",
+  "data_structure": "Onset novelty curve and dynamic programming beat trellis",
+  "description": "Estimates global tempo and tracks expressive rubato beat positions across multi-minute music tracks.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (multi-memory, relaxed-simd)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+multi_memory",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18291812193474844860"
+  ],
+  "license": "MIT"
+}

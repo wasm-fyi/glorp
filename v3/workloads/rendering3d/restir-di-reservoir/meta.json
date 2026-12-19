@@ -1,0 +1,34 @@
+{
+  "name": "restir-di-reservoir",
+  "category": "3D Rendering & Ray Tracing",
+  "algorithm": "Bitterli ReSTIR DI spatiotemporal reservoir WRS",
+  "data_structure": "Per-pixel M-weighted reservoir + motion reuse pass",
+  "description": "Bitterli ReSTIR Direct Illumination path tracer using Weighted Reservoir Sampling (WRS), temporal reprojection, and spatial visibility reuse.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, release-O3-lto)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glam + libm + rand_chacha + xxhash-rust",
+    "version": "0.29.3 / 0.2.16 / 0.3.1 / 0.8.21",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11629261557170739590"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "lscm-conformal-uv-unwrap",
+  "category": "Geometry",
+  "description": "Flattens 3D triangle patches into angle-preserving 2D UV charts via relaxed-simd Conjugate Gradient solves.",
+  "algorithm": "Least-Squares Conformal Maps sparse UV solver",
+  "data_structure": "Sparse symmetric normal equations and pinned UV anchors",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0) + wasm-opt -O3 --all-features (130)",
+  "opt_profile": "wasm-tools parse + wasm-opt -O3 --all-features",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14993582208100305607"
+  ],
+  "license": "MIT"
+}

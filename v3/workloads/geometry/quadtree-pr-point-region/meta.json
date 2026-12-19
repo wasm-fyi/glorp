@@ -1,0 +1,36 @@
+{
+  "name": "quadtree-pr-point-region",
+  "category": "Geometry",
+  "description": "Partitions 2D dynamic point sets into adaptive quadrant buckets for fast viewport range and collision queries.",
+  "algorithm": "Point-Region Quadtree spatial range index",
+  "data_structure": "GC recursive 4-child node hierarchy and leaf buckets",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc) + wasm-opt -O3 --enable-gc",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17653253216575530412"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "tube-triode-wdf-waveshaper",
+  "category": "Audio & DSP",
+  "algorithm": "Wave Digital Filter nonlinear 12AX7 triode stage",
+  "data_structure": "WDF R-type scattering matrix and Lambert-W/Newton solver",
+  "description": "Models asymmetric vacuum-tube grid current and Miller capacitance coloration with unconditional WDF passivity.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -O3 -mrelaxed-simd + wasm-merge exceptions/typed-function-references)",
+  "opt_profile": "-O3 -mmemory64 -mrelaxed-simd",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "kissfft",
+      "version": "131.1.0",
+      "repository": "https://github.com/mborgerding/kissfft",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "exceptions",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5118108945953675527"
+  ],
+  "license": "MIT"
+}

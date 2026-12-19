@@ -1,0 +1,31 @@
+{
+  "name": "heat-method-geodesic-distance",
+  "category": "Geometry",
+  "description": "Computes smooth geodesic distances across million-triangle meshes in two sparse linear solves via heat diffusion.",
+  "algorithm": "Crane Heat Method all-vertex geodesic solver",
+  "data_structure": "Memory64 sparse Cholesky Laplacian factorization",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 --release -mattr=+simd128,+relaxed-simd)",
+  "opt_profile": "-O3 -release -mattr=+memory64,+relaxed-simd",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3795515712516691649"
+  ],
+  "license": "MIT"
+}

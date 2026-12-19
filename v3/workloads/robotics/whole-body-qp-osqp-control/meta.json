@@ -1,0 +1,37 @@
+{
+  "name": "whole-body-qp-osqp-control",
+  "category": "Robotics, Control & SLAM",
+  "description": "Coordinates bipedal and quadruped whole-body balance, foot contact forces, and arm manipulation in a single QP.",
+  "algorithm": "Centroidal momentum & contact-wrench WBC QP",
+  "data_structure": "Active-set/ADMM QP matrix over torques & contact forces",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -flto -mrelaxed-simd -mtail-call) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "branch-hinting",
+    "relaxed-simd",
+    "simd128",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14666686693585536355"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "vof-plic-interface-track",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Advects sharp two-phase liquid-gas boundaries with machine-precision mass conservation via geometric PLIC clipping.",
+  "algorithm": "Volume-of-Fluid PLIC piecewise-linear interface",
+  "data_structure": "Per-cell plane normal/intercept and split geometric flux",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -O3 -mrelaxed-simd -fwasm-exceptions)",
+  "opt_profile": "-O3 -mrelaxed-simd -fwasm-exceptions",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "extended-const",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8626335856762651677"
+  ],
+  "license": "MIT"
+}

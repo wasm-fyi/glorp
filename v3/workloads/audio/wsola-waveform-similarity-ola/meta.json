@@ -1,0 +1,33 @@
+{
+  "name": "wsola-waveform-similarity-ola",
+  "category": "Audio & DSP",
+  "algorithm": "WSOLA cross-correlation time-scale modifier",
+  "data_structure": "Overlapping search window and normalized correlation",
+  "description": "Time-stretches speech and polyphonic music without phasiness by maximizing local waveform similarity at splice points.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -fwasm-exceptions -mmultivalue -mrelaxed-simd -mtail-call)",
+  "opt_profile": "-O3 -fwasm-exceptions -mmultivalue",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "tail-call",
+    "exceptions",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15003420689577861586"
+  ],
+  "license": "MIT"
+}

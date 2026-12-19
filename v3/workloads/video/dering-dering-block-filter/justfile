@@ -1,0 +1,25 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    asc src/index.ts --config asconfig.json --target release --use abort=src/abort/abort
+    wasm-tools parse src/dering_mem64.wat -o dering_mem64.wasm
+    wasm-merge as_part.wasm env dering_mem64.wasm env \
+        --enable-memory64 --enable-multimemory --enable-gc \
+        --enable-simd --enable-relaxed-simd --enable-bulk-memory --enable-sign-ext \
+        --enable-nontrapping-float-to-int --enable-reference-types \
+        --enable-typed-function-references --enable-multivalue \
+        --enable-mutable-globals -o out.wasm
+    rm -f as_part.wasm dering_mem64.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -f out.wasm as_part.wasm dering_mem64.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm 2>/dev/null || true; fi

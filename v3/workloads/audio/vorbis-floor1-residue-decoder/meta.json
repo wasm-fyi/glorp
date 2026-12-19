@@ -1,0 +1,31 @@
+{
+  "name": "vorbis-floor1-residue-decoder",
+  "category": "Audio & DSP",
+  "algorithm": "Vorbis Floor-1 piecewise curve + residue decoder",
+  "data_structure": "GC Huffman codebook trees and MDCT floor envelope",
+  "description": "Reconstructs Ogg Vorbis spectral envelopes via integer line-segment interpolation and codebook tree walks.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (release --target wasm-gc)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4298597261020894623"
+  ],
+  "license": "MIT"
+}

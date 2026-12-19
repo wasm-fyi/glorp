@@ -1,0 +1,5 @@
+name = "glorp/bentley_ottmann_segment_intersect"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Exact rational Bentley-Ottmann sweep-line planar segment intersection engine"

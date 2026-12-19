@@ -1,0 +1,34 @@
+{
+  "name": "long-range-attachments-tether",
+  "category": "Physics & Simulation",
+  "description": "Eliminates rubbery cloth sagging in high-resolution capes and flags via unilateral geodesic tether limits.",
+  "algorithm": "Geodesic Long-Range Attachment cloth tethers",
+  "data_structure": "GC attachment geodesic tree and unilateral tether clamp",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O3 --enable-gc",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "multi-value",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3909667098306988932"
+  ],
+  "license": "MIT"
+}

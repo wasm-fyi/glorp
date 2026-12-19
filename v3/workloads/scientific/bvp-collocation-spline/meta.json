@@ -1,0 +1,38 @@
+{
+  "name": "bvp-collocation-spline",
+  "category": "Scientific Computing",
+  "description": "Solves nonlinear two-point boundary-value problems with piecewise polynomial collocation at Gauss-Legendre points and ABD LU.",
+  "algorithm": "B-spline Gauss-point BVP collocation solver",
+  "data_structure": "Almost-block-diagonal Jacobian matrix and damped Newton solver",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mtail-call -msimd128 -mrelaxed-simd)",
+  "opt_profile": "-O3 -mtail-call -msimd128",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12289201140971875466"
+  ],
+  "license": "MIT"
+}

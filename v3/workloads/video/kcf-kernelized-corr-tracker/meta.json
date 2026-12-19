@@ -1,0 +1,33 @@
+{
+  "name": "kcf-kernelized-corr-tracker",
+  "category": "Video Codecs & Processing",
+  "algorithm": "Henriques KCF FFT circulant correlation tracker",
+  "data_structure": "2D complex FFT Gaussian kernel ridge regression map",
+  "description": "Tracks arbitrary textured bounding boxes at high FPS by solving ridge regression in the 2D Fourier domain.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm64, -std=c++20 -O3 -flto -mrelaxed-simd -mtail-call)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "kissfft + xxHash",
+    "version": "131.1.0 / v0.8.2",
+    "repository": "https://github.com/mborgerding/kissfft",
+    "license": "BSD-3-Clause / BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "tail-call",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14966179840390750820"
+  ],
+  "license": "MIT"
+}

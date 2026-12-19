@@ -1,0 +1,35 @@
+{
+  "name": "k-epsilon-rans-turbulence",
+  "category": "Fluid Dynamics & PDEs",
+  "algorithm": "Two-equation k-epsilon RANS eddy-viscosity solver",
+  "data_structure": "SIMPLE pressure-velocity coupling + k/eps transport",
+  "description": "Computes time-averaged turbulent drag and boundary separation inside industrial pipe bends and diffusers.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -std=c11 -O3 -fwasm-exceptions -mmultivalue) + wasm-merge (typed-function-references, exceptions)",
+  "opt_profile": "-O3 -fwasm-exceptions -mmultivalue",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "typed-function-references",
+    "multivalue",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12845588782297379198"
+  ],
+  "license": "MIT"
+}

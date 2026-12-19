@@ -1,0 +1,21 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    asc src/index.ts --config asconfig.json --target release --use abort=src/abort/abort
+    wasm-tools parse src/cheb_v3.wat -o cheb_v3.wasm
+    wasm-merge --enable-gc --enable-reference-types --enable-tail-call --enable-multivalue --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals --enable-simd --enable-relaxed-simd --enable-memory64 --enable-multimemory --enable-extended-const as_part.wasm env cheb_v3.wasm env -o out.wasm
+    rm -f as_part.wasm cheb_v3.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -f as_part.wasm cheb_v3.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm 2>/dev/null || true; fi

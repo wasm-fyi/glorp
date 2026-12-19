@@ -1,0 +1,36 @@
+{
+  "name": "conductor-microfacet-multi",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Heitz energy-conserving multi-scattering GGX microfacet BSDF simulating multiple bounces inside rough dielectric and metallic micro-cavities.",
+  "algorithm": "Heitz multi-scattering GGX random-walk microfacet",
+  "data_structure": "Smith height-field stochastic walk + conductor Fresnel",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe, +simd128+relaxed_simd+tail_call+extended_const+multimemory) + wasm-merge",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.hash.Wyhash, std.math)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3484995477760616807"
+  ],
+  "license": "MIT"
+}

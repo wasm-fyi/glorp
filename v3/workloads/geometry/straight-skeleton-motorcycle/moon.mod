@@ -1,0 +1,5 @@
+name = "glorp/straight_skeleton_motorcycle"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Aichholzer wavefront motorcycle straight skeleton builder on WasmGC"

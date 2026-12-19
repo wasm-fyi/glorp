@@ -1,0 +1,40 @@
+{
+  "name": "g722-subband-adpcm-codec",
+  "category": "Audio & DSP",
+  "algorithm": "ITU-T G.722 7kHz QMF split-band ADPCM codec",
+  "data_structure": "24-tap QMF mirror filterbank and dual ADPCM predictors",
+  "description": "Compresses wideband 16kHz speech to 64kbps via QMF subband splitting and backward-adaptive lattice predictors.",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, -C opt-level=3 -C target-feature=+relaxed-simd,+tail-call) + wasm-merge (branch-hinting, tail-call)",
+  "opt_profile": "release -C target-feature=+relaxed-simd,+tail-call",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "branch-hinting",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17455207106883600578"
+  ],
+  "license": "MIT"
+}

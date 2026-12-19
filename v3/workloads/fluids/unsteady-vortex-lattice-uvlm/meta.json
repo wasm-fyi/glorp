@@ -1,0 +1,34 @@
+{
+  "name": "unsteady-vortex-lattice-uvlm",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Models unsteady aerodynamic lift and trailing wake roll-up of flapping bird wings and wind turbine blades.",
+  "algorithm": "3D Unsteady Vortex Lattice flapping-wing solver",
+  "data_structure": "GC shedding wake lattice panels and Biot-Savart ring",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2 + wasm-merge (branch-hinting)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "branch-hinting",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13593605818568090239"
+  ],
+  "license": "MIT"
+}

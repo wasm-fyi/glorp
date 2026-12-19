@@ -1,0 +1,35 @@
+{
+  "name": "lumen-df-mesh-sdf",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Lumen-inspired signed-distance-field global illumination tracer raymarching rigid-mesh SDF instances and sampling pre-lit surface cards.",
+  "algorithm": "Global Mesh-DF & surface-cache card raymarcher",
+  "data_structure": "Per-mesh 3D SDF bricks + surface radiance atlas",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (math, buffer)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7953331429380831138"
+  ],
+  "license": "MIT"
+}

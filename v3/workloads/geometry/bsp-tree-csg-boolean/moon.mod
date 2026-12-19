@@ -1,0 +1,5 @@
+name = "glorp/bsp_tree_csg_boolean"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Thibault-Naylor 3D BSP-tree CSG boolean engine with branch-hinted plane classification"

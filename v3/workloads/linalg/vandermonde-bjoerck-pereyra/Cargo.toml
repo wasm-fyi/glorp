@@ -1,0 +1,21 @@
+[package]
+name = "vandermonde-bjoerck-pereyra"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+libm = { version = "0.2.16", default-features = false }
+smallvec = "1.16.6"
+xxhash-rust = { version = "0.8.21", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

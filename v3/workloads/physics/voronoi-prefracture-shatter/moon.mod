@@ -1,0 +1,5 @@
+name = "glorp/voronoi_prefracture_shatter"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "3D Voronoi cell boolean pre-fracture and GC shard connectivity stress-graph engine on WasmGC"

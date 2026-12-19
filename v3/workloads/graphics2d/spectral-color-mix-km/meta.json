@@ -1,0 +1,48 @@
+{
+  "name": "spectral-color-mix-km",
+  "category": "2D Graphics & Rendering",
+  "description": "Physical Kubelka-Munk 31-band spectral paint mixer accurately predicting realistic blue+yellow->green pigment blends via relaxed-SIMD.",
+  "algorithm": "Kubelka-Munk 31-band spectral pigment mixing",
+  "data_structure": "31-wavelength K/S reflectance LUT + relaxed-SIMD",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -Oz -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const -mtail-call)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "qoi + xxHash",
+    "version": "master / v0.8.2",
+    "repository": "https://github.com/phoboslab/qoi",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "upstream_libraries": [
+    {
+      "name": "qoi",
+      "version": "master",
+      "repository": "https://github.com/phoboslab/qoi",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5134496148710438294"
+  ],
+  "license": "MIT"
+}

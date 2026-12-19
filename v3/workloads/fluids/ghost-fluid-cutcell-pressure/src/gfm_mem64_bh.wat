@@ -1,0 +1,71 @@
+(module
+  ;; Memory64 cut-cell interface archive + branch-hinted wet/cut/air cell classifier
+  (memory $gfm64 i64 4 256)
+
+  (func (export "gfm64_reset")
+    (memory.fill $gfm64 (i64.const 0) (i32.const 0) (i64.const 65536))
+  )
+
+  ;; Store (theta, p_jump) packed as two f32s into Memory64 slot `idx`
+  (func (export "gfm64_record_cutface") (param $idx i64) (param $theta f32) (param $pjump f32)
+    (local $addr i64)
+    (local.set $addr (i64.shl (local.get $idx) (i64.const 3)))
+    (@metadata.code.branch_hint "\01")
+    (if (i64.lt_u (local.get $addr) (i64.const 65528))
+      (then
+        (f32.store $gfm64 (local.get $addr) (local.get $theta))
+        (f32.store $gfm64 (i64.add (local.get $addr) (i64.const 4)) (local.get $pjump))
+      )
+    )
+  )
+
+  ;; Branch-hinted sub-cell fraction theta = |phi0| / (|phi0| + |phi1|) clamped >= 1e-3
+  (func (export "gfm64_compute_theta") (param $phi0 f32) (param $phi1 f32) (result f32)
+    (local $a0 f32)
+    (local $a1 f32)
+    (local $denom f32)
+    (local $theta f32)
+    (local.set $a0 (f32.abs (local.get $phi0)))
+    (local.set $a1 (f32.abs (local.get $phi1)))
+    (local.set $denom (f32.add (local.get $a0) (local.get $a1)))
+    (@metadata.code.branch_hint "\00")
+    (if (f32.lt (local.get $denom) (f32.const 1e-6))
+      (then (return (f32.const 0.5)))
+    )
+    (local.set $theta (f32.div (local.get $a0) (local.get $denom)))
+    (@metadata.code.branch_hint "\00")
+    (if (f32.lt (local.get $theta) (f32.const 0.001))
+      (then (return (f32.const 0.001)))
+    )
+    (local.get $theta)
+  )
+
+  ;; Sum stored |pjump| / theta stress across active cut faces
+  (func (export "gfm64_cutface_stress_sum") (param $count i64) (result f64)
+    (local $i i64)
+    (local $addr i64)
+    (local $th f32)
+    (local $pj f32)
+    (local $acc f64)
+    (local.set $i (i64.const 0))
+    (local.set $acc (f64.const 0.0))
+    (block $done
+      (loop $lp
+        (br_if $done (i64.ge_s (local.get $i) (local.get $count)))
+        (local.set $addr (i64.shl (local.get $i) (i64.const 3)))
+        (@metadata.code.branch_hint "\01")
+        (if (i64.ge_u (local.get $addr) (i64.const 65528))
+          (then (br $done))
+        )
+        (local.set $th (f32.load $gfm64 (local.get $addr)))
+        (local.set $pj (f32.load $gfm64 (i64.add (local.get $addr) (i64.const 4))))
+        (local.set $acc
+          (f64.add (local.get $acc)
+            (f64.promote_f32 (f32.div (f32.abs (local.get $pj)) (f32.max (local.get $th) (f32.const 0.001))))))
+        (local.set $i (i64.add (local.get $i) (i64.const 1)))
+        (br $lp)
+      )
+    )
+    (local.get $acc)
+  )
+)

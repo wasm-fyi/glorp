@@ -1,0 +1,41 @@
+{
+  "name": "spectral-hero-wavelength",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Hero-wavelength spectral Monte Carlo path tracer simulating physically accurate chromatic glass dispersion, fluorescent emission, and CIE XYZ output.",
+  "algorithm": "Hero-wavelength 4-band spectral MC + dispersion",
+  "data_structure": "4-wavelength packet + Sellmeier glass + thin-film",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const -nostdlib)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "qoi",
+      "version": "master",
+      "repository": "https://github.com/phoboslab/qoi",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11680117799896714366"
+  ],
+  "license": "MIT"
+}

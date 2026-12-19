@@ -1,0 +1,32 @@
+{
+  "name": "behavior-tree-tick-engine",
+  "category": "Robotics, Control & SLAM",
+  "description": "Executes modular autonomous mission logic with reactive interrupts, decorators, and typed blackboard refs.",
+  "algorithm": "Reactive Sequence/Fallback robotics BT runtime",
+  "data_structure": "GC heterogeneous BehaviorTree node tree + blackboard",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm64, -O3 -mmemory64 -mextended-const -mtail-call) + wasm-merge (gc, typed-function-references, tail-call)",
+  "opt_profile": "-O3 -mmemory64 -mextended-const",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2924685389366660830"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "vector-quant-trace",
+  "category": "2D Graphics & Rendering",
+  "description": "Potrace-style bitmap-to-vector tracer decomposing bilevel pixel masks into closed paths, optimal minimum-vertex polygons, and smooth cubic Béziers.",
+  "algorithm": "Potrace optimal polygon + Bézier bitmap tracer",
+  "data_structure": "WasmGC boundary path graph + corner-penalty DP",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7644326082347832011"
+  ],
+  "license": "MIT"
+}

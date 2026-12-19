@@ -1,0 +1,5 @@
+name = "glorp/qr_reed_solomon_finder"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "QR 1:1:3:1:1 finder detector, homography rectifier, and GF(256) Reed-Solomon decoder in WasmGC"

@@ -1,0 +1,23 @@
+[package]
+name = "visual-inertial-msckf-odometry"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+bytemuck = "1.25"
+libm = "0.2"
+nalgebra = { version = "0.33", default-features = false, features = ["alloc", "libm"] }
+rand_chacha = { version = "0.3", default-features = false }
+xxhash-rust = { version = "0.8", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

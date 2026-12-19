@@ -1,0 +1,32 @@
+{
+  "name": "voronoi-prefracture-shatter",
+  "category": "Physics & Simulation",
+  "algorithm": "3D Voronoi cell boolean pre-fracture & stress graph",
+  "data_structure": "GC convex shard connectivity graph and impulse threshold",
+  "description": "Splits impact-damaged walls and pillars into physically realistic convex Voronoi shards when joint stress fails.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (release --target wasm-gc) + wasm-opt 130 (-O3 --enable-gc)",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16515678675804077822"
+  ],
+  "license": "MIT"
+}

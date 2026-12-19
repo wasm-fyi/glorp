@@ -1,0 +1,36 @@
+{
+  "name": "corotated-linear-fem-tet",
+  "category": "Physics & Rigid/Soft Body Simulation",
+  "algorithm": "Corotational linear elasticity tetrahedral FEM",
+  "data_structure": "Memory64 tet mesh, 3x3 polar SVD, and relaxed-simd CG",
+  "description": "Simulates large-rotation elastic soft tissues accurately without rest-pose ghost forces via per-tet polar rotation.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 --release -mattr=+simd128,+relaxed-simd,+extended-const) + clang 23 (wasm64, +simd128,+relaxed-simd,+extended-const)",
+  "opt_profile": "-O3 -release -mattr=+memory64,+relaxed-simd",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd",
+    "relaxed-simd",
+    "extended-const",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14155611814533982557"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/unsteady_vortex_lattice_uvlm"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "3D Unsteady Vortex Lattice flapping-wing and wind-turbine wake roll-up solver"

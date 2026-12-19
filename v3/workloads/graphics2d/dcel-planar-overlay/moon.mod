@@ -1,0 +1,5 @@
+name = "glorp/dcel_planar_overlay"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Doubly-Connected Edge List (DCEL) planar overlay and hole containment engine on Wasm 3.0 GC"

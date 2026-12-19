@@ -1,0 +1,27 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    moon build --release --target wasm-gc
+    wasm-opt -O3 --enable-gc --enable-reference-types --enable-tail-call \
+        --enable-multivalue --enable-bulk-memory --enable-sign-ext \
+        --enable-nontrapping-float-to-int --enable-mutable-globals \
+        _build/wasm-gc/release/build/pyin_viterbi_f0_tracker.wasm -o main_opt.wasm
+    wasm-tools parse src/pyin_hints.wat -o pyin_hints.wasm
+    wasm-merge main_opt.wasm glorp/pyin_viterbi_f0_tracker pyin_hints.wasm pyin_hints \
+        --enable-gc --enable-reference-types --enable-tail-call \
+        --enable-multivalue --enable-bulk-memory --enable-sign-ext \
+        --enable-nontrapping-float-to-int --enable-mutable-globals -o out.wasm
+    rm -rf _build main_opt.wasm pyin_hints.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf _build target out.wasm main_opt.wasm pyin_hints.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

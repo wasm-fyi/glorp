@@ -1,0 +1,35 @@
+{
+  "name": "yoshida-4th-symplectic",
+  "category": "Scientific Computing",
+  "description": "Preserves Hamiltonian phase-space volume over long-term N-body integrations using Yoshida's fourth-order symplectic splitting.",
+  "algorithm": "4th-order Yoshida symplectic integrator",
+  "data_structure": "Canonical (q, p) phase vectors and 3-substep drift-kick coefficients",
+  "language": "Rust",
+  "compiler": "rustc (wasm32-unknown-unknown, opt-level=3, +tail-call+simd128+relaxed-simd)",
+  "opt_profile": "opt-level=3 +tail-call,+simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glam + libm + xxhash-rust",
+    "version": "0.29.3 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4929171033828905006"
+  ],
+  "license": "MIT"
+}

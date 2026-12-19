@@ -1,0 +1,5 @@
+name = "glorp/svgf_spatiotemporal_denoise"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Schied SVGF spatiotemporal variance-guided 1-spp path-tracing denoiser on WasmGC"

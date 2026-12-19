@@ -1,0 +1,48 @@
+{
+  "name": "vello-compute-tile-v3",
+  "category": "2D Graphics & Rendering",
+  "description": "Vello-style multi-stage sparse-strip 2D vector compute engine executing path flattening, tile binning, backdrop prefix sum, and fine blending.",
+  "algorithm": "Sparse-strip compute 2D vector pipeline (relaxed)",
+  "data_structure": "Flatten/bin/coarse/fine strip stages + relaxed-SIMD",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O3",
+  "complexity": "mega",
+  "upstream": {
+    "name": "qoi",
+    "version": "master",
+    "repository": "https://github.com/phoboslab/qoi",
+    "license": "MIT"
+  },
+  "upstream_libraries": [
+    {
+      "name": "qoi",
+      "version": "master",
+      "repository": "https://github.com/phoboslab/qoi",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15179463160977450814"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "ideal-mhd-constrained-trans",
+  "category": "Fluid Dynamics & PDEs",
+  "algorithm": "Constrained-Transport div(B)=0 MHD plasma solver",
+  "data_structure": "Staggered face-centered B-field and HLLD Riemann solver",
+  "description": "Simulates solar coronal loops and tokamak plasma instabilities while preserving div(B)=0 to machine precision.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast +relaxed-simd +extended-const)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+extended_const",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15116551986782829797"
+  ],
+  "license": "MIT"
+}

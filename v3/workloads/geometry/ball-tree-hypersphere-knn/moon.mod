@@ -1,0 +1,5 @@
+name = "glorp/ball_tree_hypersphere_knn"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Omohundro Ball-Tree high-dimensional hypersphere spatial index with k-NN search"

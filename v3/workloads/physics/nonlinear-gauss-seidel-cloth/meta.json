@@ -1,0 +1,35 @@
+{
+  "name": "nonlinear-gauss-seidel-cloth",
+  "category": "Physics & Simulation",
+  "description": "Accelerates high-iteration cloth convergence by an order of magnitude using Chebyshev semi-iterative relaxation.",
+  "algorithm": "Chebyshev-accelerated projective cloth solver",
+  "data_structure": "Memory64 vertex spring graph and Chebyshev momentum",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 +simd +relaxed-simd --runtime stub) + wasm-merge (gc, typed-function-references, branch-hinting, memory64)",
+  "opt_profile": "-O3 --enable gc --enable typed-function-references",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting",
+    "gc",
+    "typed-function-references",
+    "memory64",
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16215640916669340688"
+  ],
+  "license": "MIT"
+}

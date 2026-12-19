@@ -1,0 +1,31 @@
+{
+  "name": "rnnoise-gru-spectral-denoise",
+  "category": "Audio Synthesis & DSP",
+  "algorithm": "Bark-band GRU recurrent neural noise suppressor",
+  "data_structure": "Quantized int8/f32 GRU weight matrices and ERB gains",
+  "description": "Suppresses non-stationary background noise in real-time voice streams using recurrent neural ERB gain inference.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0)",
+  "opt_profile": "wasm-tools parse --wat-features=all",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12417103566103633937"
+  ],
+  "license": "MIT"
+}

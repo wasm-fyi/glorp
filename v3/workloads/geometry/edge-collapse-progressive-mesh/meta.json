@@ -1,0 +1,36 @@
+{
+  "name": "edge-collapse-progressive-mesh",
+  "category": "Geometry",
+  "description": "Encodes continuous-LOD meshes as invertible half-edge collapse sequences for instant adaptive resolution streaming.",
+  "algorithm": "Hoppe progressive mesh LOD vertex-split stream",
+  "data_structure": "GC vertex-split record chain and error-ordered heap",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O3 --enable-gc",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types",
+    "tail-call",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8154469061400178683"
+  ],
+  "license": "MIT"
+}

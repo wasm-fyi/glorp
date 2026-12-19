@@ -1,0 +1,35 @@
+{
+  "name": "water-caustic-spectral",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Underwater caustic renderer tracing refracted sun rays through animated wave meshes and splatting energy onto submerged floor lightmaps.",
+  "algorithm": "Refractive water-surface photon caustic splatting",
+  "data_structure": "Heightfield triangle mesh + Beer-Lambert spectral map",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (math)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6395080575275676017"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/webp_vp8l_lossless_transform"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "WebP VP8L lossless image decoder & transform roundtrip in WasmGC with canonical Huffman trees, color cache, and LZ77"

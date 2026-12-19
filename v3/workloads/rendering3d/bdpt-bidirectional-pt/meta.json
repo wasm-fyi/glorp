@@ -1,0 +1,49 @@
+{
+  "name": "bdpt-bidirectional-pt",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Veach Bidirectional Path Tracer connecting arbitrary camera and light subpaths and weighting every (s, t) strategy with balance-heuristic MIS.",
+  "algorithm": "Veach Bidirectional Path Tracing (BDPT) MIS",
+  "data_structure": "Camera/light subpath vertex arenas + s*t MIS matrix",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O3",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "qoi",
+      "version": "master",
+      "repository": "https://github.com/phoboslab/qoi",
+      "license": "MIT"
+    },
+    {
+      "name": "stb",
+      "version": "master",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2549784599327014699"
+  ],
+  "license": "MIT"
+}

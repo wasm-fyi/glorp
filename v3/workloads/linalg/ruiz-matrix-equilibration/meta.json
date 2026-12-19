@@ -1,0 +1,36 @@
+{
+  "name": "ruiz-matrix-equilibration",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Ruiz infinity-norm symmetric equilibration",
+  "data_structure": "Sparse/dense matrix with cumulative diagonal scaling factors",
+  "description": "Preconditions badly scaled optimization matrices by iteratively scaling rows and columns by square roots of row infinity norms.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm) + clang 23 (wasm64) + wasm-merge",
+  "opt_profile": "-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4773744897039651588"
+  ],
+  "license": "MIT"
+}

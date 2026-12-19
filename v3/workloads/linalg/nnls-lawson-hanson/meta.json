@@ -1,0 +1,33 @@
+{
+  "name": "nnls-lawson-hanson",
+  "category": "Linear Algebra & Solvers",
+  "description": "Solves non-negative least squares min ||A*x - b||_2 with x >= 0 via active-set dual-gradient pivoting.",
+  "algorithm": "Lawson-Hanson active-set non-negative least squares",
+  "data_structure": "Passive/active index sets and incremental QR workspace",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable relaxed-simd --enable bulk-memory --runtime stub)",
+  "opt_profile": "--optimize --enable relaxed-simd --enable bulk-memory --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9846884204139132159"
+  ],
+  "license": "MIT"
+}

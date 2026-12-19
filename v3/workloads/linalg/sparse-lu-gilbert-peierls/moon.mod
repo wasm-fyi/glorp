@@ -1,0 +1,5 @@
+name = "glorp/sparse_lu_gilbert_peierls"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Gilbert-Peierls left-looking sparse LU factorization with AMD ordering and threshold partial pivoting on WasmGC"

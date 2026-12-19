@@ -1,0 +1,42 @@
+{
+  "name": "radiative-view-factor-hemicube",
+  "category": "Physics & Simulation",
+  "description": "Computes global diffuse inter-reflection lighting and spacecraft radiative thermal equilibrium across mesh patches.",
+  "algorithm": "Progressive radiosity hemicube thermal solver",
+  "data_structure": "5-face hemicube z-buffer and patch form-factor matrix",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O3 -mrelaxed-simd -mextended-const) + wasm-merge (multi-memory, exceptions)",
+  "opt_profile": "-O3 -mrelaxed-simd -fwasm-exceptions",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "meshoptimizer",
+      "version": "v0.21",
+      "repository": "https://github.com/zeux/meshoptimizer",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "extended-const",
+    "relaxed-simd",
+    "exceptions",
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15914510309376542206"
+  ],
+  "license": "MIT"
+}

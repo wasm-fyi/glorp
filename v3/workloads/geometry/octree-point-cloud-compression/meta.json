@@ -1,0 +1,37 @@
+{
+  "name": "octree-point-cloud-compression",
+  "category": "Geometry",
+  "description": "Compresses multi-million LiDAR point clouds using hierarchical octree occupancy prediction and arithmetic coding.",
+  "algorithm": "Quantized octree 3D point cloud entropy coder",
+  "data_structure": "Memory64 Morton occupancy byte stream and rANS coder",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+relaxed-simd,+multimemory) + clang (wasm64) + wasm-merge",
+  "opt_profile": "-O3 -betterC -mattr=+memory64,+multi-memory",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "multi-memory",
+    "simd128",
+    "extended-const",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5077293827044625170"
+  ],
+  "license": "MIT"
+}

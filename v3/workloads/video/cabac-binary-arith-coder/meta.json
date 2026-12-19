@@ -1,0 +1,32 @@
+{
+  "name": "cabac-binary-arith-coder",
+  "category": "Video Codecs & Processing",
+  "description": "Encodes and decodes context-modeled syntax bins at high throughput using branch-hinted M-coder renormalization.",
+  "algorithm": "H.264/HEVC CABAC M-coder arithmetic engine",
+  "data_structure": "64-state LPS probability LUT and renorm bit-stream",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0) + wasm-opt -O3 --all-features (Binaryen 130)",
+  "opt_profile": "wasm-tools parse + wasm-opt -O3 --all-features",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12667013448857935360"
+  ],
+  "license": "MIT"
+}

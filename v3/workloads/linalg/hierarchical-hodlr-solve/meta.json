@@ -1,0 +1,33 @@
+{
+  "name": "hierarchical-hodlr-solve",
+  "category": "Linear Algebra & Solvers",
+  "description": "Compresses dense boundary-integral kernel matrices into a recursive HODLR binary cluster tree via ACA+ and solves systems in O(n log^2 n) via hierarchical Sherman-Morrison merges.",
+  "algorithm": "HODLR hierarchical off-diagonal low-rank solver",
+  "data_structure": "Binary cluster tree with dense leaves and ACA low-rank blocks",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2239962717976023258"
+  ],
+  "license": "MIT"
+}

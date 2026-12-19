@@ -1,0 +1,36 @@
+{
+  "name": "goto-blas-panel-gemm",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "GotoBLAS-style L1/L2 packed microkernel GEMM",
+  "data_structure": "Contiguous A/B packing panels and 4x4 register microkernel",
+  "description": "Packs L2/L1 matrix panels into contiguous buffers and runs an unrolled outer-product microkernel for high arithmetic intensity.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -std=c++20 -msimd128 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "-O3 -std=c++20 -fno-exceptions -mtail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4800050569606238017"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "miller-rabin-pollard-rho",
+  "category": "Scientific Computing",
+  "description": "Tests 64-bit primality deterministically and factors composite semiprimes using Brent's variant of Pollard's rho algorithm.",
+  "algorithm": "Deterministic Miller-Rabin + Pollard-Rho factor",
+  "data_structure": "64/128-bit Montgomery arithmetic and Brent cycle detector",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0)",
+  "opt_profile": "handwritten-wasm3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "tail-call",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16664549542892209544"
+  ],
+  "license": "MIT"
+}

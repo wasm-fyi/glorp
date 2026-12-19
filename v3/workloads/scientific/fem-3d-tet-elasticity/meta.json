@@ -1,0 +1,35 @@
+{
+  "name": "fem-3d-tet-elasticity",
+  "category": "Scientific Computing",
+  "description": "Computes 3D structural stress, strain, and von Mises yield fields over unstructured tetrahedral solid meshes with 12x12 Voigt element assembly and IC0-PCG solve.",
+  "algorithm": "3D P1 tetrahedral linear elasticity FEM",
+  "data_structure": "Tetrahedral mesh, 12x12 Voigt constitutive stiffness and BSR",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23.1.7 (wasm64) + wasm-ld -mwasm64",
+  "opt_profile": "-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5017073867304000673"
+  ],
+  "license": "MIT"
+}

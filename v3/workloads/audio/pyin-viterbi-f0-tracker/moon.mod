@@ -1,0 +1,5 @@
+name = "glorp/pyin_viterbi_f0_tracker"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Probabilistic pYIN HMM Viterbi pitch tracker in WasmGC"

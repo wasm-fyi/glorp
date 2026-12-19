@@ -1,0 +1,41 @@
+{
+  "name": "level-set-reinit-fastmarch",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Tracks topological merging and pinching liquid interfaces smoothly via high-order signed-distance advection.",
+  "algorithm": "Osher-Sethian signed-distance Level Set + Sussman",
+  "data_structure": "3D phi grid, WENO5 Hamilton-Jacobi, and FMM reinit",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mrelaxed-simd -mmultivalue + wasm-merge multi-memory/exceptions)",
+  "opt_profile": "-O3 -fwasm-exceptions -mmultivalue",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "stb_perlin",
+      "version": "master",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "multi-memory",
+    "exceptions",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11124720927145377044"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "rosenbrock-w-rodas4",
+  "category": "Scientific Computing",
+  "description": "Solves stiff combustion ODEs without nonlinear Newton iterations by linearly-implicit 4-stage RODAS4 matrix solves.",
+  "algorithm": "Linearly-implicit Rosenbrock RODAS4 solver",
+  "data_structure": "4-stage Rosenbrock stage vectors and reused Jacobian LU",
+  "language": "Rust",
+  "compiler": "rustc (wasm32-unknown-unknown, opt-level=3, lto=thin, +relaxed-simd+extended-const)",
+  "opt_profile": "opt-level=3 lto=thin +relaxed-simd,+extended-const",
+  "complexity": "medium",
+  "upstream": {
+    "name": "nalgebra + libm + xxhash-rust",
+    "version": "0.33.3 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11430264833566109906"
+  ],
+  "license": "MIT"
+}

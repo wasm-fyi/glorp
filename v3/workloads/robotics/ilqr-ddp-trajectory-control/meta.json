@@ -1,0 +1,36 @@
+{
+  "name": "ilqr-ddp-trajectory-control",
+  "category": "Robotics, Control & SLAM",
+  "description": "Optimizes nonlinear underactuated swing-up and legged-robot motions via quadratic backward-forward sweeps.",
+  "algorithm": "Iterative LQR / Differential Dynamic Programming",
+  "data_structure": "Backward Riccati value-function sweep + line search",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm64, -O3 -mmemory64 -mrelaxed-simd -mextended-const) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O3 -mmemory64 -mextended-const",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting",
+    "memory64",
+    "extended-const",
+    "simd128",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6858831262361114305"
+  ],
+  "license": "MIT"
+}

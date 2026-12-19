@@ -1,0 +1,46 @@
+{
+  "name": "atmospheric-barotropic-rossby",
+  "category": "Fluid Dynamics & PDEs",
+  "algorithm": "Spherical barotropic vorticity Rossby wave model",
+  "data_structure": "Spherical-harmonic spectral transform & semi-implicit RK",
+  "description": "Simulates planetary Rossby jet-stream meanders and blocking highs on a rotating global atmosphere sphere.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -flto -mrelaxed-simd -mtail-call + wasm-merge multi-memory)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "kissfft",
+      "version": "131.1.0",
+      "repository": "https://github.com/mborgerding/kissfft",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "stb_perlin",
+      "version": "0.6",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "multi-memory",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18363093665266136623"
+  ],
+  "license": "MIT"
+}

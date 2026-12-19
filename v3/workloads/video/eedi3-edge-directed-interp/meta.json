@@ -1,0 +1,36 @@
+{
+  "name": "eedi3-edge-directed-interp",
+  "category": "Video Codecs & Processing",
+  "description": "Interpolates missing scanlines along long diagonal edges cleanly using Viterbi dynamic programming.",
+  "algorithm": "EEDI3 dynamic-programming edge upscaler",
+  "data_structure": "Scanline disparity DP trellis and directional cost table",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64+relaxed_simd+extended_const)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+relaxed_simd",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.hash.Wyhash, std.heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "extended-const",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14164443543291082622"
+  ],
+  "license": "MIT"
+}

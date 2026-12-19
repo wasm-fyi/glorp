@@ -1,0 +1,24 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    asc src/index.ts --config asconfig.json --target release --use abort=src/abort/abort
+    wasm-tools parse src/ssa_tail.wat -o ssa_tail.wasm
+    wasm-merge as_part.wasm env ssa_tail.wasm ssa_tail \
+        --enable-simd --enable-relaxed-simd --enable-bulk-memory --enable-sign-ext \
+        --enable-nontrapping-float-to-int --enable-reference-types --enable-multivalue \
+        --enable-mutable-globals --enable-tail-call --enable-extended-const -o out.wasm
+    rm -f as_part.wasm ssa_tail.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -f out.wasm as_part.wasm ssa_tail.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools objdump out.wasm | head -n 30; fi

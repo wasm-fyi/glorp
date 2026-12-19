@@ -1,0 +1,25 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    zig build
+    wasm-tools parse src/aec_mem.wat -o aec_mem.wasm
+    wasm-merge zig-out/bin/rls-kalman-echo-suppressor.wasm main aec_mem.wasm aec_mem \
+        --enable-memory64 --enable-multimemory --enable-simd --enable-relaxed-simd \
+        --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals --enable-multivalue --enable-reference-types \
+        --enable-tail-call --enable-extended-const -o out.wasm
+    rm -rf .zig-cache zig-out aec_mem.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf .zig-cache zig-out aec_mem.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

@@ -1,0 +1,47 @@
+{
+  "name": "openvdb-nanovdb-trace",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "NanoVDB-style hierarchical 5-4-3 sparse volume raytracer stepping across active bit-masked brick grids using Hierarchical DDA (HDDA).",
+  "algorithm": "NanoVDB 5-4-3 bit-masked sparse volume DDA",
+  "data_structure": "Root->Internal(32^3)->Leaf(8^3) HDDA ray traversal",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const -nostdlib)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "stb",
+      "version": "master",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "qoi",
+      "version": "master",
+      "repository": "https://github.com/phoboslab/qoi",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3058823074824282865"
+  ],
+  "license": "MIT"
+}

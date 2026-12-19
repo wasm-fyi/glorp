@@ -1,0 +1,33 @@
+{
+  "name": "mr3-tridiagonal-eigensolver",
+  "category": "Linear Algebra & Solvers",
+  "description": "Computes selected orthogonal eigenvectors of symmetric tridiagonal matrices in O(n^2) using Multiple Relatively Robust Representations.",
+  "algorithm": "Dhillon-Parlett MRRR O(n^2) eigensolver",
+  "data_structure": "Representation tree of twisted LDL^T factorizations",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (deque)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8556167647361059323"
+  ],
+  "license": "MIT"
+}

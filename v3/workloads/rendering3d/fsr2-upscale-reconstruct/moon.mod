@@ -1,0 +1,5 @@
+name = "glorp/fsr2_upscale_reconstruct"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "FSR2-inspired spatiotemporal upscaler accumulating jittered sub-pixel samples with depth-dilated motion vectors, reactive mask, and Lanczos2 kernels"

@@ -1,0 +1,31 @@
+{
+  "name": "chomp-covariant-traj-opt",
+  "category": "Robotics, Control & SLAM",
+  "algorithm": "CHOMP covariant Hamiltonian trajectory optimizer",
+  "data_structure": "Prefactored smoothness metric A^-1 and 3D SDF grad",
+  "description": "Pulls initial joint-space paths smoothly out of obstacles using covariant gradient descent over precomputed SDFs.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm64, -O3 -mrelaxed-simd -mtail-call)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14855526485756226087"
+  ],
+  "license": "MIT"
+}

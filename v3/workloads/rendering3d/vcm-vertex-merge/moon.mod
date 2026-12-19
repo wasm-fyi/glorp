@@ -1,0 +1,5 @@
+name = "glorp/vcm_vertex_merge"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Georgiev Unified Path Sampling / Vertex Connection and Merging (VCM) light transport engine on WasmGC"

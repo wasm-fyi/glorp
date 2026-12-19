@@ -1,0 +1,33 @@
+{
+  "name": "digital-waveguide-brass-tube",
+  "category": "Audio & DSP",
+  "algorithm": "Kelly-Lochbaum flared waveguide brass synthesizer",
+  "data_structure": "Variable-impedance scattering junctions and lip valve ODE",
+  "description": "Simulates realistic trumpet and trombone embouchure nonlinearities and flared-bell acoustic impedance reflections.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --runtime stub --noAssert --enable relaxed-simd) + wasm-merge (multi-memory, extended-const, tail-call)",
+  "opt_profile": "-O3 --enable relaxed-simd --enable tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "extended-const",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15351879759938287971"
+  ],
+  "license": "MIT"
+}

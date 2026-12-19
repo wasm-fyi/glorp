@@ -1,0 +1,5 @@
+name = "glorp/vorbis_floor1_residue_decoder"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Vorbis Floor-1 piecewise spectral envelope and residue decoder on WasmGC"

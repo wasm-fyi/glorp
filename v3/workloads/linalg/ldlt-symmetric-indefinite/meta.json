@@ -1,0 +1,35 @@
+{
+  "name": "ldlt-symmetric-indefinite",
+  "category": "Linear Algebra & Solvers",
+  "description": "Computes stable Bunch-Kaufman LDL^T decompositions for symmetric indefinite KKT saddle-point systems using 1x1 and 2x2 block pivots.",
+  "algorithm": "Bunch-Kaufman LDL^T factorization",
+  "data_structure": "Symmetric f64 matrix with 1x1 and 2x2 pivot blocks",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (+simd128 +relaxed-simd +tail-call +extended-const +bulk-memory)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +relaxed-simd,+tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6522117755703879970"
+  ],
+  "license": "MIT"
+}

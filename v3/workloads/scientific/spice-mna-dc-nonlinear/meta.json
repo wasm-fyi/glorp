@@ -1,0 +1,37 @@
+{
+  "name": "spice-mna-dc-nonlinear",
+  "category": "Scientific Computing",
+  "description": "Finds DC operating points of nonlinear transistor and diode circuits using Modified Nodal Analysis with damped Newton-Raphson.",
+  "algorithm": "SPICE Modified Nodal Analysis nonlinear DC",
+  "data_structure": "Sparse MNA conductance matrix, diode/MOSFET companion models",
+  "language": "C",
+  "compiler": "clang 23.1.2 (wasm32, -O3 -fwasm-exceptions -mrelaxed-simd) + wasm-merge (multi-memory)",
+  "opt_profile": "-O3 -fwasm-exceptions -mrelaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "cJSON + xxHash",
+    "version": "1.7.18 / 0.8.3",
+    "repository": "https://github.com/DaveGamble/cJSON",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2192634401473755519"
+  ],
+  "license": "MIT"
+}

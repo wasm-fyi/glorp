@@ -1,0 +1,29 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    moon build --release --target wasm-gc
+    wasm-opt -O3 --enable-gc --enable-reference-types --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals \
+        --enable-multivalue --enable-exception-handling --enable-extended-const \
+        _build/wasm-gc/release/build/ball_tree_hypersphere_knn.wasm -o opt_core.wasm
+    wasm-tools parse src/ball_exn.wat -o ball_exn.wasm
+    wasm-merge opt_core.wasm env ball_exn.wasm env \
+        --enable-gc --enable-reference-types --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals \
+        --enable-multivalue --enable-exception-handling --enable-extended-const \
+        -o out.wasm
+    rm -rf _build ball_exn.wasm opt_core.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf _build ball_exn.wasm opt_core.wasm target out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm 2>/dev/null || true; fi

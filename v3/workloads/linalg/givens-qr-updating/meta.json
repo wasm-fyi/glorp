@@ -1,0 +1,33 @@
+{
+  "name": "givens-qr-updating",
+  "category": "Linear Algebra & Solvers",
+  "description": "Updates or downdates an existing QR factorization in O(n^2) after appending, deleting, or rank-1 perturbing columns/rows.",
+  "algorithm": "Rank-1 QR factorization update and downdate",
+  "data_structure": "Upper triangular R, orthogonal Q and hyperbolic/Givens sweep",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0)",
+  "opt_profile": "handwritten-wasm3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3211710115360676813"
+  ],
+  "license": "MIT"
+}

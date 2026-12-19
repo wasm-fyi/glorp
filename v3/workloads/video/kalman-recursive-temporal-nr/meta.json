@@ -1,0 +1,33 @@
+{
+  "name": "kalman-recursive-temporal-nr",
+  "category": "Video Codecs & Processing",
+  "algorithm": "Motion-adaptive pixel-wise Kalman temporal NR",
+  "data_structure": "Per-pixel variance estimate and SAD motion gate",
+  "description": "Smooths static background camera noise in real time with minimal memory using recursive Kalman gain blending.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mrelaxed-simd -mtail-call -mextended-const) + wasm-merge (multi-memory)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "extended-const",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16440380470218733998"
+  ],
+  "license": "MIT"
+}

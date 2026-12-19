@@ -1,0 +1,37 @@
+{
+  "name": "nlmeans-patch-denoiser",
+  "category": "Video Codecs & Processing",
+  "description": "Suppresses Gaussian and film noise while preserving fine textures via non-local weighted patch similarity.",
+  "algorithm": "Integral-image Non-Local Means video denoiser",
+  "data_structure": "Memory64 3D search window and summed-patch distance LUT",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64+extended_const+multimemory)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+extended_const",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.hash.Wyhash, std.Random.Xoshiro256, std.sort, std.heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "extended-const",
+    "relaxed-simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12944118103987553824"
+  ],
+  "license": "MIT"
+}

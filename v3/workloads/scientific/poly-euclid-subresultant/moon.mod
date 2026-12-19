@@ -1,0 +1,5 @@
+name = "glorp/poly_euclid_subresultant"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Subresultant PRS exact integer polynomial GCD engine and Sturm sequence real root counter/isolator"

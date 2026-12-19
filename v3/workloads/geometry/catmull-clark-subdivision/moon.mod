@@ -1,0 +1,5 @@
+name = "glorp/catmull_clark_subdivision"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Catmull-Clark bicubic B-spline quad/ngon subdivision with DeRose-Kass-Truong semi-sharp creases in WasmGC"

@@ -1,0 +1,36 @@
+{
+  "name": "font-autohint-bluezone",
+  "category": "2D Graphics & Rendering",
+  "description": "FreeType-style font autohinter detecting horizontal/vertical glyph stems, calibrating baseline/x-height blue zones, and grid-fitting outlines.",
+  "algorithm": "Blue-zone stem detection & grid-fit autohinter",
+  "data_structure": "Segment/stem alignment graph + blue-zone snap solver",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (multi-memory)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.sort, std.hash.Wyhash)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9893480569203750991"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "rk4-fixed-ode-integrator",
+  "category": "Scientific Computing",
+  "description": "Integrates coupled chaotic Lorenz and stiff Van der Pol nonlinear ODE oscillators with fixed-step classic 4-stage Runge-Kutta.",
+  "algorithm": "4th-order Runge-Kutta (RK4) Lorenz/Van der Pol",
+  "data_structure": "Coupled 6-state ODE phase-space trajectory buffer",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm) + clang 23.1.2 (wasm64) + wasm-ld -mwasm64",
+  "opt_profile": "-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13179582199212514956"
+  ],
+  "license": "MIT"
+}

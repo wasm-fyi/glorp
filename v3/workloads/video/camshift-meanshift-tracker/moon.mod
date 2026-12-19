@@ -1,0 +1,5 @@
+name = "glorp/camshift_meanshift_tracker"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "CAMShift HSV backprojection bounding tracker with 16-bin Hue histogram and 2nd-moment ellipse fitter in WasmGC"

@@ -1,0 +1,32 @@
+{
+  "name": "isam2-bayes-tree-incremental",
+  "category": "Robotics, Control & SLAM",
+  "algorithm": "Kaess iSAM2 Bayes-tree incremental SLAM solver",
+  "data_structure": "GC clique Bayes tree with fluid relinearization cache",
+  "description": "Updates large SLAM factor graphs incrementally in real time by recalculating only Bayes-tree cliques affected by new measurements.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mrelaxed-simd -mtail-call) + wasm-merge (gc, typed-function-references, tail-call)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4036127433404697079"
+  ],
+  "license": "MIT"
+}

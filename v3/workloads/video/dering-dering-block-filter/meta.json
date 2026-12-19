@@ -1,0 +1,32 @@
+{
+  "name": "dering-dering-block-filter",
+  "category": "Video Codecs & Processing",
+  "description": "Eliminates Gibbs ringing artifacts around high-contrast text and line art via thresholded directional smoothing.",
+  "algorithm": "Directional adaptive block deringing filter",
+  "data_structure": "8-angle block gradient histogram and conditional taps",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --runtime stub --noAssert --enable gc --enable relaxed-simd) + wasm-merge (memory64, multi-memory)",
+  "opt_profile": "-O3 --enable gc --enable typed-function-references",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13782762312653583576"
+  ],
+  "license": "MIT"
+}

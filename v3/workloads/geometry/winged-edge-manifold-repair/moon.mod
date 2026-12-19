@@ -1,0 +1,5 @@
+name = "glorp/winged_edge_manifold_repair"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Winged-edge non-manifold stitcher, T-junction splitter, and hole filler on WasmGC"

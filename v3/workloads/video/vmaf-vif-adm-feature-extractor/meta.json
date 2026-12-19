@@ -1,0 +1,33 @@
+{
+  "name": "vmaf-vif-adm-feature-extractor",
+  "category": "Video Codecs & Processing",
+  "algorithm": "VMAF VIF + ADM perceptual quality extractor",
+  "data_structure": "4-scale wavelet pyramid and decoupled detail/artifact maps",
+  "description": "Extracts Visual Information Fidelity and Additive Distortion Metric features to score perceptual streaming quality.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --runtime stub --noAssert --enable relaxed-simd) + wasm-merge (multi-memory, extended-const, tail-call)",
+  "opt_profile": "-O3 --enable relaxed-simd --enable tail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "extended-const",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2522509228135550607"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "watercolor-fluid-2d",
+  "category": "2D Graphics & Rendering",
+  "algorithm": "Curtis shallow-water pigment & paper granulation",
+  "data_structure": "Velocity/pressure fluid grid + 3-layer pigment deposition",
+  "description": "Curtis-style digital watercolor simulator modeling capillary water flow in textured paper fibers, edge-darkening backruns, and glaze drying.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe, +memory64+simd128+relaxed_simd+tail_call+extended_const+multimemory)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.hash.XxHash64, std.heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16736190256907778444"
+  ],
+  "license": "MIT"
+}

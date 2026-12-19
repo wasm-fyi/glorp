@@ -1,0 +1,35 @@
+{
+  "name": "nerf-hashgrid-instant",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Instant-NGP Neural Radiance Field (NeRF) volume raymarcher querying 16-resolution spatial hash encodings and evaluating tiny MLPs via relaxed-SIMD.",
+  "algorithm": "Instant-NGP multi-resolution hash-grid MLP NeRF",
+  "data_structure": "16-level spatial hash table + tiny f16/f32 MLP",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (math, buffer, hashmap)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5605480131778012760"
+  ],
+  "license": "MIT"
+}

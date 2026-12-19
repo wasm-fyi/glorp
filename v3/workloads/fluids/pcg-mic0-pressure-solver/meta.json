@@ -1,0 +1,40 @@
+{
+  "name": "pcg-mic0-pressure-solver",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Converges 3D irregular-obstacle fluid pressure Poisson solves rapidly using MIC(0) preconditioned CG.",
+  "algorithm": "Modified Incomplete Cholesky PCG pressure solver",
+  "data_structure": "Symmetric 7-point stencil preconditioner and CG vectors",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -mrelaxed-simd -mextended-const)",
+  "opt_profile": "-O3 -mmemory64 -mextended-const",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "stb_perlin",
+      "version": "master",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12860622186577846866"
+  ],
+  "license": "MIT"
+}

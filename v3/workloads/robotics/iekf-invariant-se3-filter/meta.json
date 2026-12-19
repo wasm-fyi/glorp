@@ -1,0 +1,35 @@
+{
+  "name": "iekf-invariant-se3-filter",
+  "category": "Robotics, Control & SLAM",
+  "description": "Guarantees trajectory-independent observability and fast convergence for legged-robot and drone VIO.",
+  "algorithm": "Barrau-Bonnabel Right-Invariant EKF on SE_2(3)",
+  "data_structure": "Lie-algebra exponential/log maps and 15x15 covariance",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, -C opt-level=3 -C target-feature=+extended-const,+tail-call) + wasm-merge (branch-hinting)",
+  "opt_profile": "release -C target-feature=+extended-const,+branch-hinting",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "nalgebra + libm + rand_chacha + xxhash-rust",
+    "version": "0.33.3 / 0.2.16 / 0.3.1 / 0.8.21",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "branch-hinting",
+    "extended-const",
+    "simd128",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9169756054844663917"
+  ],
+  "license": "MIT"
+}

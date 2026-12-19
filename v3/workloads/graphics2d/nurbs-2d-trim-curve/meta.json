@@ -1,0 +1,47 @@
+{
+  "name": "nurbs-2d-trim-curve",
+  "category": "2D Graphics & Rendering",
+  "description": "2D Non-Uniform Rational B-Spline (NURBS) evaluator performing Cox-de Boor basis recursion, Boehm knot insertion, and curvature-adaptive subdivision.",
+  "algorithm": "Rational B-Spline (NURBS) Cox-de Boor & Boehm",
+  "data_structure": "Knot vector + homogeneous control net + Boehm insert",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "earcut.hpp + xxHash",
+    "version": "v2.2.4 / v0.8.2",
+    "repository": "https://github.com/mapbox/earcut.hpp",
+    "license": "ISC / BSD-2-Clause"
+  },
+  "upstream_libraries": [
+    {
+      "name": "earcut.hpp",
+      "version": "v2.2.4",
+      "repository": "https://github.com/mapbox/earcut.hpp",
+      "license": "ISC"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14703285744211306179"
+  ],
+  "license": "MIT"
+}

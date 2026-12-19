@@ -1,0 +1,5 @@
+name = "glorp/sqrt3_kobbelt_subdivision"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Kobbelt sqrt(3) adaptive 30-degree triangle mesh subdivision on WasmGC"

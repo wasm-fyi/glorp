@@ -1,0 +1,36 @@
+{
+  "name": "svd-golub-kahan-bidiag",
+  "category": "Linear Algebra & Solvers",
+  "description": "Transforms large dense matrices to bidiagonal form via Householder reflections, computes implicit zero-shift QR SVD, and validates orthogonality and reconstruction residuals.",
+  "algorithm": "Golub-Kahan bidiagonalization + implicit QR SVD",
+  "data_structure": "Bidiagonal super/diagonal arrays and Givens accumulators",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (+simd128 +relaxed-simd +tail-call +extended-const +bulk-memory)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +relaxed-simd,+tail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13667913713876659808"
+  ],
+  "license": "MIT"
+}

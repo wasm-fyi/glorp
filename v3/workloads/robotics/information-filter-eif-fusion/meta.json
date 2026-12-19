@@ -1,0 +1,37 @@
+{
+  "name": "information-filter-eif-fusion",
+  "category": "Robotics, Control & SLAM",
+  "description": "Combines asynchronous multi-robot and multi-camera observations via constant-time additive information updates.",
+  "algorithm": "Sparse Extended Information Filter sensor fusion",
+  "data_structure": "Sparse information matrix Lambda and info vector eta",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mrelaxed-simd -mtail-call) + wasm-merge (WasmGC + typed-function-references)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "cJSON + xxHash",
+    "version": "v1.7.18 / v0.8.2",
+    "repository": "https://github.com/DaveGamble/cJSON",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "relaxed-simd",
+    "simd128",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7548781928575559493"
+  ],
+  "license": "MIT"
+}

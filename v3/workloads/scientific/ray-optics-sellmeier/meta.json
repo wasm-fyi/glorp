@@ -1,0 +1,36 @@
+{
+  "name": "ray-optics-sellmeier",
+  "category": "Scientific Computing",
+  "description": "Traces polychromatic ray bundles through multi-element aspheric lens systems using exact Snell refraction and Sellmeier dispersion.",
+  "algorithm": "Sequential optical ray-tracer with Sellmeier",
+  "data_structure": "Aspheric glass surface stack and wavelength-dependent refraction",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.0 (wasm32 +relaxed-simd +tail-call +branch-hinting)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +relaxed-simd,+tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "775975969902840331"
+  ],
+  "license": "MIT"
+}

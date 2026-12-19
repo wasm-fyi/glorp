@@ -1,0 +1,31 @@
+{
+  "name": "tutte-barycentric-embedding",
+  "category": "Geometry",
+  "algorithm": "Tutte convex-boundary barycentric graph embedder",
+  "data_structure": "Sparse linear system over pinned boundary polygon",
+  "description": "Guarantees crossing-free planar mesh parameterizations by solving uniform/mean-value barycentric equilibrium.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -flto -mrelaxed-simd -mtail-call)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1229230350284686387"
+  ],
+  "license": "MIT"
+}

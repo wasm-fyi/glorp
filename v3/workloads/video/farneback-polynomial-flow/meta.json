@@ -1,0 +1,33 @@
+{
+  "name": "farneback-polynomial-flow",
+  "category": "Video Codecs & Processing",
+  "description": "Estimates dense multi-scale optical flow fields by approximating local neighborhoods with quadratic polynomials.",
+  "algorithm": "Farneback quadratic polynomial dense optical flow",
+  "data_structure": "5-level polynomial expansion tensor pyramids",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 --release -mattr=+simd128,+relaxed-simd,+extended-const) + clang (wasm64) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O3 -release -mattr=+memory64,+relaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "extended-const",
+    "branch-hinting",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9083690039177237217"
+  ],
+  "license": "MIT"
+}

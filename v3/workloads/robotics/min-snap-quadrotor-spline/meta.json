@@ -1,0 +1,36 @@
+{
+  "name": "min-snap-quadrotor-spline",
+  "category": "Robotics, Control & SLAM",
+  "description": "Generates differentially flat minimum-snap quadrotor trajectories for agile flight through narrow gaps.",
+  "algorithm": "Mellinger-Kumar QP minimum-snap drone trajectory",
+  "data_structure": "7th-order piecewise polynomial QP and corridor bounds",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -mrelaxed-simd -fwasm-exceptions) + wasm-merge (Wasm 3.0 try_table/throw + typed-function-references)",
+  "opt_profile": "-O3 -mrelaxed-simd -fwasm-exceptions",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "typed-function-references",
+    "relaxed-simd",
+    "simd128",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17304944412316531453"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "bmfr-blockwise-denoise",
+  "category": "3D Rendering & Raytracing",
+  "algorithm": "BMFR blockwise QR multi-order feature regression",
+  "data_structure": "32x32 block Householder QR least-squares regressor",
+  "description": "Koskela Blockwise Multi-Order Feature Regression (BMFR) denoiser fitting local G-buffer feature planes to noisy radiance via Householder QR.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const -mtail-call) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "qoi + xxHash",
+    "version": "master / v0.8.2",
+    "repository": "https://github.com/phoboslab/qoi",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10577728871688274891"
+  ],
+  "license": "MIT"
+}

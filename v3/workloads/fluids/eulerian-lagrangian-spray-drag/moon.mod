@@ -1,0 +1,5 @@
+name = "glorp/eulerian_lagrangian_spray_drag"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Two-way momentum-coupled Eulerian-Lagrangian droplet spray solver on WasmGC"

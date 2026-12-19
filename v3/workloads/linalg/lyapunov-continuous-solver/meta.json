@@ -1,0 +1,35 @@
+{
+  "name": "lyapunov-continuous-solver",
+  "category": "Linear Algebra & Solvers",
+  "description": "Computes the Cholesky factor of the solution X to A*X + X*A^T + B*B^T = 0 directly without squaring condition numbers.",
+  "algorithm": "Hammarling continuous Lyapunov solver",
+  "data_structure": "Schur factor and Cholesky-factorized upper triangular X",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, opt-level=3, +simd128 +relaxed-simd +tail-call +extended-const +bulk-memory)",
+  "opt_profile": "opt-level=3 +tail-call,+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "nalgebra + libm + xxhash-rust + smallvec",
+    "version": "0.33.3",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14998570900701458764"
+  ],
+  "license": "MIT"
+}

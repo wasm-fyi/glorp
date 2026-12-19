@@ -1,0 +1,32 @@
+{
+  "name": "kirchhoff-love-shell-sheet",
+  "category": "Physics & Simulation",
+  "algorithm": "Thin-shell Kirchhoff-Love bending + membrane sim",
+  "data_structure": "Triangle flap hinge stencil and second fundamental form",
+  "description": "Models crisp buckling and wrinkling in paper, aluminum foil, and thin armor plates via nonlinear shell energy.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --opt:speed --mm:none) -> clang 23.1.7 (-msimd128 -mrelaxed-simd -mtail-call) + wasm-merge (multi-memory)",
+  "opt_profile": "-d:danger --opt:speed -t:-mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "multi-memory",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7543967059480158514"
+  ],
+  "license": "MIT"
+}

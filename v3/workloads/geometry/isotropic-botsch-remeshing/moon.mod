@@ -1,0 +1,5 @@
+name = "glorp/isotropic_botsch_remeshing"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Botsch-Kobbelt uniform target-length isotropic remesher with GC half-edge mesh and BVH surface reprojection"

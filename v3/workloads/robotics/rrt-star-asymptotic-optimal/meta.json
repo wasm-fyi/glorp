@@ -1,0 +1,32 @@
+{
+  "name": "rrt-star-asymptotic-optimal",
+  "category": "Robotics, Control & SLAM",
+  "algorithm": "Karaman-Frazzoli RRT* rewiring optimal planner",
+  "data_structure": "GC spatial k-d-tree node pool and parent-rewire links",
+  "description": "Converges asymptotically toward minimum-cost collision-free robot paths by rewiring local tree neighborhoods.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -mrelaxed-simd -mtail-call + wasm-merge WasmGC)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12408346985198804255"
+  ],
+  "license": "MIT"
+}

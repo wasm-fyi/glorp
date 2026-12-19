@@ -1,0 +1,32 @@
+{
+  "name": "stvk-saint-venant-kirchhoff",
+  "category": "Physics & Simulation",
+  "algorithm": "Saint Venant-Kirchhoff nonlinear Green-strain FEM",
+  "data_structure": "3x3 deformation gradient F and sparse tangent stiffness",
+  "description": "Models moderate-strain structural shells and composite membranes with quadratic Green-Lagrange strain energy.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm64, -std=c++20 -O3 -mrelaxed-simd -mextended-const) + wasm-merge (multi-memory)",
+  "opt_profile": "-O3 -mmemory64 -mrelaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "meshoptimizer + xxHash",
+    "version": "v0.21 / v0.8.2",
+    "repository": "https://github.com/zeux/meshoptimizer",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "multi-memory",
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9948800292934000579"
+  ],
+  "license": "MIT"
+}

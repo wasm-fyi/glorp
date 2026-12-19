@@ -1,0 +1,59 @@
+{
+  "name": "mvt-mapbox-tile-render",
+  "category": "2D Graphics & Rendering",
+  "description": "Mapbox Vector Tile (MVT) protobuf decoder unpacking quantized polygon/linestring layers, resolving label collisions, and rendering street maps.",
+  "algorithm": "Mapbox Vector Tile (MVT) protobuf + label place",
+  "data_structure": "ZigZag varint decoder + greedy label collision grid",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, relaxed-simd, extended-const)",
+  "opt_profile": "release-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "prost + miniz_oxide + glam + xxhash-rust",
+    "version": "0.14.6 / 0.8.9 / 0.29.3 / 0.8.21",
+    "repository": "https://github.com/tokio-rs/prost",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "upstream_libraries": [
+    {
+      "name": "prost",
+      "version": "0.14.6",
+      "repository": "https://github.com/tokio-rs/prost",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "miniz_oxide",
+      "version": "0.8.9",
+      "repository": "https://github.com/Frommi/miniz_oxide",
+      "license": "MIT OR Zlib OR Apache-2.0"
+    },
+    {
+      "name": "glam",
+      "version": "0.29.3",
+      "repository": "https://github.com/bitshifter/glam-rs",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18239349048845462152"
+  ],
+  "license": "MIT"
+}

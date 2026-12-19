@@ -1,0 +1,37 @@
+{
+  "name": "optical-flow-frame-interp",
+  "category": "Video Codecs & Processing",
+  "description": "Synthesizes smooth intermediate 60/120fps frames using splatted bidirectional optical flow and hole inpainting.",
+  "algorithm": "Bidirectional flow-warped frame synthesizer",
+  "data_structure": "Memory64 bidirectional dense flow and occlusion z-buffer",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64+multimemory+relaxed_simd)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+multi_memory",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.hash.Wyhash, std.sort, std.heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "multi-memory",
+    "extended-const",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14260921661864031359"
+  ],
+  "license": "MIT"
+}

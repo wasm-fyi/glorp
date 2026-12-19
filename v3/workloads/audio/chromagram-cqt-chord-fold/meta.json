@@ -1,0 +1,31 @@
+{
+  "name": "chromagram-cqt-chord-fold",
+  "category": "Audio & DSP",
+  "algorithm": "12-bin pitch-class chromagram chord extractor",
+  "data_structure": "CQT-to-chroma folded harmonic template matrix",
+  "description": "Summarizes musical harmony into tuning-normalized 12-semitone pitch-class profiles for chord recognition.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (wasm64, -O3 -mrelaxed-simd)",
+  "opt_profile": "-d:release --opt:speed -t:-mrelaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14904466684613456686"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/halfedge_mesh_euler_operators"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "DCEL half-edge manifold Euler operator kernel on WasmGC references"

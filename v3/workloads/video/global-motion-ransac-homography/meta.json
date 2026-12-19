@@ -1,0 +1,33 @@
+{
+  "name": "global-motion-ransac-homography",
+  "category": "Video Codecs & Processing",
+  "description": "Fits global camera homography warps across video frames while rejecting foreground moving-object outliers via RANSAC.",
+  "algorithm": "RANSAC 8-DOF homography global motion estimator",
+  "data_structure": "FAST/ORB feature matches and 4-point DLT solver",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm64, -std=c++20 -O3 -flto -mrelaxed-simd -mtail-call)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "tail-call",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "359112777853560"
+  ],
+  "license": "MIT"
+}

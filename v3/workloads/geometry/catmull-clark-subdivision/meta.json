@@ -1,0 +1,36 @@
+{
+  "name": "catmull-clark-subdivision",
+  "category": "Geometry",
+  "description": "Refines arbitrary quad/ngon control cages into C2-smooth Catmull-Clark limit surfaces with semi-sharp creases.",
+  "algorithm": "Catmull-Clark bicubic B-spline quad subdivision",
+  "data_structure": "WasmGC half-edge quad topology and crease-weight tags",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O3 --enable-gc",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11972916835037126622"
+  ],
+  "license": "MIT"
+}

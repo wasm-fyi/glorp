@@ -1,0 +1,36 @@
+{
+  "name": "peridynamics-bond-fracture",
+  "category": "Physics & Simulation",
+  "description": "Models spontaneous branching cracks in concrete and glass without remeshing via nonlocal bond-breaking horizons.",
+  "algorithm": "State-based peridynamics nonlocal fracture solver",
+  "data_structure": "Memory64 horizon neighbor-bond graph and damage scalar",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (wasm64-unknown-unknown-wasm -betterC -O3 --release -mattr=+simd128,+relaxed-simd,+bulk-memory,+extended-const)",
+  "opt_profile": "-O3 -release -mattr=+memory64,+relaxed-simd",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "extended-const",
+    "relaxed-simd",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18169959259961585173"
+  ],
+  "license": "MIT"
+}

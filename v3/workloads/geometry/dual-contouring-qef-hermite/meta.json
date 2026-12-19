@@ -1,0 +1,41 @@
+{
+  "name": "dual-contouring-qef-hermite",
+  "category": "Geometry",
+  "description": "Reconstructs sharp edges and corners from Hermite SDF data using Quadratic Error Function minimizers.",
+  "algorithm": "Ju-Losasso Dual Contouring sharp-feature mesher",
+  "data_structure": "Memory64 Hermite octree and 3x3 SVD QEF solver",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (multi-memory, relaxed-simd)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+relaxed_simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.hash.XxHash64, std.sort.pdq, std.heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "relaxed-simd",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "tail-call",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "521718306300065138"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "rdoq-trellis-quantization",
+  "category": "Video Codecs & Processing",
+  "algorithm": "Rate-Distortion Optimized Viterbi trellis quantizer",
+  "data_structure": "64-node coefficient state trellis and lambda cost table",
+  "description": "Selects optimal quantized DCT coefficient levels via Viterbi dynamic programming balancing bitrate and distortion.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:none) -> clang 23.1.7 (-mrelaxed-simd) + wasm-merge (exceptions, typed-function-references)",
+  "opt_profile": "-d:release --opt:speed -t:-mrelaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "typed-function-references",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13161322111259339558"
+  ],
+  "license": "MIT"
+}

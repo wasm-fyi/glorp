@@ -1,0 +1,36 @@
+{
+  "name": "voronoi-skeleton-medial",
+  "category": "2D Graphics & Rendering",
+  "algorithm": "Pruned Voronoi Medial Axis Transform (MAT)",
+  "data_structure": "Delaunay circumcenter graph + lambda-angle pruner",
+  "description": "Medial Axis Transform (MAT) extractor computing Voronoi skeletons of arbitrary polygons and pruning spurious boundary spikes via angle criteria.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.heap.FixedBufferAllocator, std.hash.XxHash64)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6742872748259706558"
+  ],
+  "license": "MIT"
+}

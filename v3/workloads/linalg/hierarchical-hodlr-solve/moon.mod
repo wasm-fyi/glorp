@@ -1,0 +1,5 @@
+name = "glorp/hierarchical_hodlr_solve"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "HODLR hierarchical off-diagonal low-rank solver with ACA+ compression and O(n log^2 n) Woodbury merges"

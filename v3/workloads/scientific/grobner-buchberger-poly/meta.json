@@ -1,0 +1,33 @@
+{
+  "name": "grobner-buchberger-poly",
+  "category": "Scientific Computing",
+  "description": "Computes reduced Groebner bases of multivariate polynomial ideals over GF(p) using Buchberger's criterion and Gebauer-Moller pair pruning.",
+  "algorithm": "Buchberger Groebner basis over GF(p)",
+  "data_structure": "Graded reverse-lex monomial array and S-polynomial queue",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18276133613892855153"
+  ],
+  "license": "MIT"
+}

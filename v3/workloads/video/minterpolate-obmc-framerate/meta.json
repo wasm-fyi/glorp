@@ -1,0 +1,33 @@
+{
+  "name": "minterpolate-obmc-framerate",
+  "category": "Video Codecs & Processing",
+  "algorithm": "Bidirectional OBMC motion frame-rate converter",
+  "data_structure": "Block motion field and raised-cosine occlusion weights",
+  "description": "Doubles or triples video frame rates smoothly by blending bidirectional block-motion predictions at fractional times.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (wasm32, -O3 -mrelaxed-simd -mtail-call) + wasm-merge (exceptions, typed-function-references)",
+  "opt_profile": "-d:danger --opt:speed -t:-mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "typed-function-references",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7005498803997877847"
+  ],
+  "license": "MIT"
+}

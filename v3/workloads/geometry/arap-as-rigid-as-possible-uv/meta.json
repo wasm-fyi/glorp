@@ -1,0 +1,32 @@
+{
+  "name": "arap-as-rigid-as-possible-uv",
+  "category": "Geometry",
+  "description": "Minimizes isometric stretch in UV unwrapping by alternating per-triangle polar rotations and global Poisson solves.",
+  "algorithm": "Liu-Zhang ARAP local-global UV distortion solver",
+  "data_structure": "Memory64 per-triangle 2x2 SVD and prefactored Laplacian",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+relaxed_simd",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.hash.XxHash64, std.sort.pdq, std.heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9524159155091453311"
+  ],
+  "license": "MIT"
+}

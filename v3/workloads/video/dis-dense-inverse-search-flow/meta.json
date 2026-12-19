@@ -1,0 +1,31 @@
+{
+  "name": "dis-dense-inverse-search-flow",
+  "category": "Video Codecs & Processing",
+  "description": "Produces high-accuracy dense optical flow at real-time speeds via inverse compositional patch alignment.",
+  "algorithm": "Kroeger Dense Inverse Search patch optical flow",
+  "data_structure": "Multi-scale 8x8 patch grid and variational refiner",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0)",
+  "opt_profile": "wasm-tools parse --wat-features=all",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1684708852833536404"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/water_caustic_spectral"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Underwater caustic renderer tracing refracted sun rays through animated wave meshes and splatting energy onto submerged floor lightmaps"

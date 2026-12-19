@@ -1,0 +1,31 @@
+{
+  "name": "constant-q-log-spectrum",
+  "category": "Audio & DSP",
+  "algorithm": "Brown-Puckette sparse-kernel Constant-Q Transform",
+  "data_structure": "GC-managed CSR sparse spectral kernel row array",
+  "description": "Maps linear FFT bins to semitone-spaced musical bins across 7 octaves via sparse Hermitian kernel multiplication.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-opt -O3",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12208209251722678575"
+  ],
+  "license": "MIT"
+}

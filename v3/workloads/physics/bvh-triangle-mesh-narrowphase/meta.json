@@ -1,0 +1,32 @@
+{
+  "name": "bvh-triangle-mesh-narrowphase",
+  "category": "Physics & Simulation",
+  "description": "Queries concave environment triangle meshes rapidly against moving convex hulls with tail-call BVH descent.",
+  "algorithm": "Midphase BVH vs convex polytope triangle culler",
+  "data_structure": "GC-traversed static mesh BVH and stackless fallback",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (release --target wasm-gc) + wasm-opt -O3 --enable-gc",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (math, deque)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14413891934767365554"
+  ],
+  "license": "MIT"
+}

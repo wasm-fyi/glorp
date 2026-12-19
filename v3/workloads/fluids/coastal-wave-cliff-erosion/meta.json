@@ -1,0 +1,41 @@
+{
+  "name": "coastal-wave-cliff-erosion",
+  "category": "Fluid Dynamics & PDEs",
+  "algorithm": "Wave-energy cliff undercutting & coastal drift",
+  "data_structure": "2D bathymetry/cliff DEM and longshore sediment flux",
+  "description": "Simulates coastal headland erosion, wave refraction, and barrier-island spit formation over geological timescales.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -std=c11 -O3 -mextended-const -mrelaxed-simd -mtail-call)",
+  "opt_profile": "-O3 -mmemory64 -mextended-const",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "stb_perlin",
+      "version": "0.6",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "extended-const",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5300354429658142330"
+  ],
+  "license": "MIT"
+}

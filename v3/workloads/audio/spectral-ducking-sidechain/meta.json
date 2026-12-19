@@ -1,0 +1,31 @@
+{
+  "name": "spectral-ducking-sidechain",
+  "category": "Audio & DSP",
+  "algorithm": "STFT adaptive sidechain spectral masker/ducker",
+  "data_structure": "Dual-input STFT bin ratios and per-bin release smoother",
+  "description": "Carves space in dense music mixes for dialogue by attenuating only overlapping spectral bins dynamically.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mrelaxed-simd -mtail-call -mmultivalue)",
+  "opt_profile": "-O3 -fwasm-exceptions -mmultivalue",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "kissfft + xxHash",
+    "version": "131.1.0 / v0.8.2",
+    "repository": "https://github.com/mborgerding/kissfft",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7178999583671276677"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "divide-conquer-tridiag-eig",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Cuppen divide-and-conquer tridiagonal eigensolver",
+  "data_structure": "Binary merge tree of secular equation roots and deflation masks",
+  "description": "Splits symmetric tridiagonal eigensystems recursively via rank-1 tearing, merges orthogonal subspaces via rational secular-equation solvers, and checks orthogonality.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (math)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12467385690426769249"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "subspace-iteration-block",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Block subspace iteration with Rayleigh-Ritz",
+  "data_structure": "Tall-skinny block matrix and projected small eigenproblem",
+  "description": "Converges multiple clustered eigenvalues simultaneously by iterating an m-column subspace with periodic Rayleigh-Ritz orthogonal projection.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm) + clang 23 (wasm64)",
+  "opt_profile": "-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "252329850404053507"
+  ],
+  "license": "MIT"
+}

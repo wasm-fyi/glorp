@@ -1,0 +1,35 @@
+{
+  "name": "ddgi-irradiance-probes",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Dynamic Diffuse Global Illumination (DDGI) probe updater raytracing stochastic probe hemispheres into octahedral irradiance and visibility maps.",
+  "algorithm": "Dynamic Diffuse GI (DDGI) octahedral probes",
+  "data_structure": "Octahedral irradiance + Chebyshev depth probe atlases",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (math, buffer)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16526497345033170238"
+  ],
+  "license": "MIT"
+}

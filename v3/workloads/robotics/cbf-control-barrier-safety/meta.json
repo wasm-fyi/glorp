@@ -1,0 +1,31 @@
+{
+  "name": "cbf-control-barrier-safety",
+  "category": "Robotics, Control & SLAM",
+  "algorithm": "QP Control Barrier Function real-time safety filter",
+  "data_structure": "Minimal-intervention 2/3-var active-set QP",
+  "description": "Filters human teleoperation or RL velocity commands minimally in real time to guarantee formal collision safety.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm64, -std=c++20 -O3 -flto -mrelaxed-simd -mtail-call)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13495038578360747622"
+  ],
+  "license": "MIT"
+}

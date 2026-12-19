@@ -1,0 +1,5 @@
+name = "glorp/caustics_manifold_walk"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Specular Manifold Sampling (SMS) caustic path tracer solving Fermat's principle via 2D Newton-Raphson manifold walks on WasmGC"

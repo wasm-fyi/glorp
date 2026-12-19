@@ -1,0 +1,38 @@
+{
+  "name": "matrix-sqrt-denman-beavers",
+  "category": "Linear Algebra & Solvers",
+  "description": "Computes the principal matrix square root A^(1/2) and its inverse via coupled product-scaling Denman-Beavers iterations.",
+  "algorithm": "Scaled Denman-Beavers matrix square root",
+  "data_structure": "Coupled Y_k / Z_k matrix inverse iteration buffers",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64 +simd128 +relaxed-simd +tail-call +extended-const +bulk-memory)",
+  "opt_profile": "wasm64 ReleaseFast +relaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig std",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17014348066037658956"
+  ],
+  "license": "MIT"
+}

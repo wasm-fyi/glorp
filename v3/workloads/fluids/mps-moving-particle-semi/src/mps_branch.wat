@@ -1,0 +1,28 @@
+(module
+  ;; Branch-hinting Wasm 3.0 predicates for MPS free-surface, collision, and Dirichlet BCs
+  ;; Most particles are interior fluid particles (not surface, not colliding, not dummy)
+  (func (export "mps_bh_is_surface") (param $n_star f32) (param $thresh f32) (result i32)
+    (@metadata.code.branch_hint "\00")
+    (if (result i32) (f32.lt (local.get $n_star) (local.get $thresh))
+      (then (i32.const 1))
+      (else (i32.const 0))
+    )
+  )
+
+  (func (export "mps_bh_should_collide") (param $dist2 f32) (param $coll2 f32) (result i32)
+    (@metadata.code.branch_hint "\00")
+    (if (result i32) (f32.lt (local.get $dist2) (local.get $coll2))
+      (then (i32.const 1))
+      (else (i32.const 0))
+    )
+  )
+
+  ;; PT_DUMMY == 2 or is_surf == 1 -> Dirichlet (unlikely for interior/wall)
+  (func (export "mps_bh_is_dirichlet") (param $ptype i32) (param $is_surf i32) (result i32)
+    (@metadata.code.branch_hint "\00")
+    (if (result i32) (i32.or (i32.eq (local.get $ptype) (i32.const 2)) (i32.ne (local.get $is_surf) (i32.const 0)))
+      (then (i32.const 1))
+      (else (i32.const 0))
+    )
+  )
+)

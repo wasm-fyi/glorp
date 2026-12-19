@@ -1,0 +1,33 @@
+{
+  "name": "mosse-adaptive-corr-tracker",
+  "category": "Video Codecs & Processing",
+  "algorithm": "Bolme MOSSE minimum-output correlation tracker",
+  "data_structure": "64x64 2D FFT correlation filter and running numerator",
+  "description": "Adapts online visual object templates per frame via element-wise Fourier correlation updates.",
+  "language": "Rust",
+  "compiler": "rustc (wasm32-unknown-unknown, opt-level=3, +relaxed-simd, +extended-const, +tail-call) + wasm-merge (branch-hinting)",
+  "opt_profile": "release -C target-feature=+extended-const,+branch-hinting",
+  "complexity": "medium",
+  "upstream": {
+    "name": "rustfft + num-complex + libm + xxhash-rust",
+    "version": "6.4.1 / 0.4.6 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/ejmahler/RustFFT",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "719832390450969614"
+  ],
+  "license": "MIT"
+}

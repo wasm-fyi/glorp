@@ -1,0 +1,41 @@
+{
+  "name": "mls-mpm-elastoplastic-snow",
+  "category": "Physics & Rigid/Soft Body Simulation",
+  "algorithm": "Moving Least Squares MPM snow/sand continuum",
+  "data_structure": "Memory64 3D background APIC grid and 100k+ particle pool",
+  "description": "Simulates crunching snowballs, wet mud, and fracturing continuum solids via quadratic B-spline MLS-MPM.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64+relaxed_simd+multimemory)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+relaxed_simd",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "simd",
+    "relaxed-simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "tail-call",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10477962731167218967"
+  ],
+  "license": "MIT"
+}

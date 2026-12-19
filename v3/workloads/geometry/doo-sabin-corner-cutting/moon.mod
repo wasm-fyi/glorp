@@ -1,0 +1,5 @@
+name = "glorp/doo_sabin_corner_cutting"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Doo-Sabin dual biquadratic face-averaging subdivision with cyclic vertex-face incidence lists in WasmGC"

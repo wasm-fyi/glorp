@@ -1,0 +1,5 @@
+name = "glorp/svg_dom_cascade_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Full SVG DOM and CSS specificity selector cascade engine with <use> shadow trees on WasmGC"

@@ -1,0 +1,41 @@
+{
+  "name": "bvh8-compressed-relaxed",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Embree-style 8-wide quantized compressed BVH (BVH8) raytracer compressing child bounds to 8-bit octants and testing 8 boxes via relaxed-SIMD.",
+  "algorithm": "8-wide quantized compressed BVH8 (relaxed-SIMD)",
+  "data_structure": "8-bit quantized child AABBs + 8-lane relaxed ray test",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const -nostdlib)",
+  "opt_profile": "-O2",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "meshoptimizer",
+      "version": "v0.21",
+      "repository": "https://github.com/zeux/meshoptimizer",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7458083643793297222"
+  ],
+  "license": "MIT"
+}

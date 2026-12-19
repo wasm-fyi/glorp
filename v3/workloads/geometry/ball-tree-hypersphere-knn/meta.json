@@ -1,0 +1,34 @@
+{
+  "name": "ball-tree-hypersphere-knn",
+  "category": "Geometry",
+  "description": "Accelerates high-dimensional k-NN queries using tight enclosing hyperspheres that avoid axis-aligned curse-of-dim.",
+  "algorithm": "Omohundro Ball-Tree hypersphere spatial index",
+  "data_structure": "GC nested bounding-ball hierarchy and heap",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O3 --enable-gc + wasm-merge (exceptions)",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17835684771303309076"
+  ],
+  "license": "MIT"
+}

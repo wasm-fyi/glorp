@@ -1,0 +1,35 @@
+{
+  "name": "svo-gigavoxels-mem64",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Lossless Sparse Voxel Directed Acyclic Graph (SVDAG) deduplicating identical subtrees to raycast billion-voxel scenes inside Wasm 3.0 memory64.",
+  "algorithm": "Sparse Voxel DAG (SVDAG) lossless raycast (mem64)",
+  "data_structure": "Memory64 bottom-up hash-consed SVDAG nodes",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23.1.7 (wasm64) + wasm-ld -mwasm64",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17751826599869611632"
+  ],
+  "license": "MIT"
+}

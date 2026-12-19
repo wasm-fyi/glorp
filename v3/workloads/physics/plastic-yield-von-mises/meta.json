@@ -1,0 +1,48 @@
+{
+  "name": "plastic-yield-von-mises",
+  "category": "Physics & Simulation",
+  "description": "Simulates permanently denting sheet metal and bending aluminum beams using multiplicative plastic flow.",
+  "algorithm": "Von Mises yield return-mapping elastoplasticity",
+  "data_structure": "Logarithmic Hencky strain SVD and yield-surface clamp",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, release +simd128 +relaxed-simd) + wasm-merge (exceptions, typed-function-references, memory64)",
+  "opt_profile": "release -C target-feature=+memory64,+relaxed-simd",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "nalgebra",
+      "version": "0.33.3",
+      "repository": "https://github.com/dimforge/nalgebra",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "typed-function-references",
+    "memory64",
+    "relaxed-simd",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6429018212895656024"
+  ],
+  "license": "MIT"
+}

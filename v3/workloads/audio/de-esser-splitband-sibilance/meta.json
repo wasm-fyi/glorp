@@ -1,0 +1,33 @@
+{
+  "name": "de-esser-splitband-sibilance",
+  "category": "Audio & DSP",
+  "algorithm": "Split-band dynamic shelf vocal de-esser",
+  "data_structure": "Sidechain bandpass detector and dynamic high-shelf EQ",
+  "description": "Attenuates harsh 5-9 kHz vocal sibilants transparently without dulling non-sibilant consonant brightness.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, relaxed-simd, tail-call, extended-const) + wasm-merge (multi-memory)",
+  "opt_profile": "release -C target-feature=+relaxed-simd,+tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "libm + xxhash-rust + smallvec",
+    "version": "0.2.16 / 0.8.21 / 1.16.6",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0 / BSL-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "extended-const",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2297102244134800991"
+  ],
+  "license": "MIT"
+}

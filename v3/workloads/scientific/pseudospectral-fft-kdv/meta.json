@@ -1,0 +1,35 @@
+{
+  "name": "pseudospectral-fft-kdv",
+  "category": "Scientific Computing",
+  "description": "Propagates interacting Korteweg-de Vries solitons via FFT linear dispersion and 2/3-dealiased nonlinear advection.",
+  "algorithm": "Fourier pseudospectral split-step KdV soliton",
+  "data_structure": "Periodic complex Fourier grid with 2/3-dealiasing filter",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm)",
+  "opt_profile": "-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6610859671377964128"
+  ],
+  "license": "MIT"
+}

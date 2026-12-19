@@ -1,0 +1,222 @@
+(module
+  (import "main" "memory" (memory $mem0 1))
+
+  (rec
+    ;; Typed function reference for DBoW2 L1-norm TF-IDF word similarity contribution
+    (type $l1_term_fn (func (param f64 f64) (result f64)))
+
+    (type $node_arr (array (mut (ref null $vocab_node))))
+
+    ;; Hierarchical 10-way binary ORB vocabulary tree node (256-bit centroid = 4 x i64)
+    (type $vocab_node (struct
+      (field $node_id i32)
+      (field $word_id i32)
+      (field $idf f64)
+      (field $c0 i64)
+      (field $c1 i64)
+      (field $c2 i64)
+      (field $c3 i64)
+      (field $children (ref null $node_arr))
+    ))
+
+    ;; Inverted index posting linked list node
+    (type $posting (struct
+      (field $kf_id i32)
+      (field $weight f64)
+      (field $next (ref null $posting))
+    ))
+
+    (type $inv_arr (array (mut (ref null $posting))))
+  )
+
+  (elem declare func $l1_min_weight)
+
+  (global $nodes (mut (ref null $node_arr)) (ref.null $node_arr))
+  (global $nodes_cap (mut i32) (i32.const 0))
+  (global $root (mut (ref null $vocab_node)) (ref.null $vocab_node))
+  (global $inv_index (mut (ref null $inv_arr)) (ref.null $inv_arr))
+  (global $num_words (mut i32) (i32.const 0))
+  (global $l1_cb (mut (ref null $l1_term_fn)) (ref.null $l1_term_fn))
+  (global $quant_ops (mut i64) (i64.const 0))
+  (global $posting_ops (mut i64) (i64.const 0))
+
+  ;; L1 similarity contribution for normalized TF-IDF histograms: min(w_q, w_db)
+  (func $l1_min_weight (type $l1_term_fn) (param $a f64) (param $b f64) (result f64)
+    (if (f64.lt (local.get $a) (local.get $b)) (then (return (local.get $a))))
+    (local.get $b)
+  )
+
+  (func $hamming256
+    (param $a0 i64) (param $a1 i64) (param $a2 i64) (param $a3 i64)
+    (param $n (ref $vocab_node))
+    (result i32)
+    (local $d i64)
+    (local.set $d (i64.popcnt (i64.xor (local.get $a0) (struct.get $vocab_node $c0 (local.get $n)))))
+    (local.set $d (i64.add (local.get $d) (i64.popcnt (i64.xor (local.get $a1) (struct.get $vocab_node $c1 (local.get $n))))))
+    (local.set $d (i64.add (local.get $d) (i64.popcnt (i64.xor (local.get $a2) (struct.get $vocab_node $c2 (local.get $n))))))
+    (local.set $d (i64.add (local.get $d) (i64.popcnt (i64.xor (local.get $a3) (struct.get $vocab_node $c3 (local.get $n))))))
+    (i32.wrap_i64 (local.get $d))
+  )
+
+  (func (export "gc_vocab_reset") (param $max_nodes i32) (param $num_words i32)
+    (global.set $nodes (array.new_default $node_arr (local.get $max_nodes)))
+    (global.set $nodes_cap (local.get $max_nodes))
+    (global.set $root (ref.null $vocab_node))
+    (global.set $inv_index (array.new_default $inv_arr (local.get $num_words)))
+    (global.set $num_words (local.get $num_words))
+    (global.set $l1_cb (ref.func $l1_min_weight))
+    (global.set $quant_ops (i64.const 0))
+    (global.set $posting_ops (i64.const 0))
+  )
+
+  (func (export "gc_vocab_create_node")
+    (param $nid i32) (param $word_id i32) (param $idf f64)
+    (param $c0 i64) (param $c1 i64) (param $c2 i64) (param $c3 i64) (param $is_leaf i32)
+    (local $ch (ref null $node_arr))
+    (local $node (ref $vocab_node))
+    (if (i32.ge_s (local.get $nid) (global.get $nodes_cap)) (then (return)))
+    (if (i32.eqz (local.get $is_leaf))
+      (then (local.set $ch (array.new_default $node_arr (i32.const 10))))
+      (else (local.set $ch (ref.null $node_arr)))
+    )
+    (local.set $node (struct.new $vocab_node
+      (local.get $nid) (local.get $word_id) (local.get $idf)
+      (local.get $c0) (local.get $c1) (local.get $c2) (local.get $c3)
+      (local.get $ch)))
+    (array.set $node_arr (ref.as_non_null (global.get $nodes)) (local.get $nid) (local.get $node))
+    (if (i32.eqz (local.get $nid))
+      (then (global.set $root (local.get $node)))
+    )
+  )
+
+  (func (export "gc_vocab_link_child") (param $parent_id i32) (param $slot i32) (param $child_id i32)
+    (local $arr (ref $node_arr))
+    (local $p (ref $vocab_node))
+    (local $c (ref null $vocab_node))
+    (local $ch (ref null $node_arr))
+    (local.set $arr (ref.as_non_null (global.get $nodes)))
+    (local.set $p (ref.as_non_null (array.get $node_arr (local.get $arr) (local.get $parent_id))))
+    (local.set $c (array.get $node_arr (local.get $arr) (local.get $child_id)))
+    (local.set $ch (struct.get $vocab_node $children (local.get $p)))
+    (if (i32.eqz (ref.is_null (local.get $ch)))
+      (then
+        (array.set $node_arr (ref.as_non_null (local.get $ch)) (local.get $slot) (local.get $c))
+      )
+    )
+  )
+
+  ;; Tail-recursive 10-way Hamming tree descent to quantize a 256-bit ORB descriptor
+  (func $quantize_walk
+    (param $cur (ref $vocab_node))
+    (param $d0 i64) (param $d1 i64) (param $d2 i64) (param $d3 i64)
+    (result i32)
+    (local $ch_opt (ref null $node_arr))
+    (local $ch (ref $node_arr))
+    (local $i i32)
+    (local $best_dist i32)
+    (local $best_node (ref null $vocab_node))
+    (local $cand (ref null $vocab_node))
+    (local $cand_nn (ref $vocab_node))
+    (local $dist i32)
+
+    (local.set $ch_opt (struct.get $vocab_node $children (local.get $cur)))
+    (if (ref.is_null (local.get $ch_opt))
+      (then (return (struct.get $vocab_node $word_id (local.get $cur)))))
+    (local.set $ch (ref.as_non_null (local.get $ch_opt)))
+
+    (local.set $best_dist (i32.const 999))
+    (local.set $best_node (ref.null $vocab_node))
+    (local.set $i (i32.const 0))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_s (local.get $i) (i32.const 10)))
+        (local.set $cand (array.get $node_arr (local.get $ch) (local.get $i)))
+        (if (i32.eqz (ref.is_null (local.get $cand)))
+          (then
+            (local.set $cand_nn (ref.as_non_null (local.get $cand)))
+            (local.set $dist (call $hamming256 (local.get $d0) (local.get $d1) (local.get $d2) (local.get $d3) (local.get $cand_nn)))
+            (if (i32.lt_s (local.get $dist) (local.get $best_dist))
+              (then
+                (local.set $best_dist (local.get $dist))
+                (local.set $best_node (local.get $cand_nn))
+              )
+            )
+          )
+        )
+        (local.set $i (i32.add (local.get $i) (i32.const 1)))
+        (br $lp)
+      )
+    )
+    (if (ref.is_null (local.get $best_node))
+      (then (return (struct.get $vocab_node $word_id (local.get $cur)))))
+    (return_call $quantize_walk
+      (ref.as_non_null (local.get $best_node))
+      (local.get $d0) (local.get $d1) (local.get $d2) (local.get $d3))
+  )
+
+  (func (export "gc_vocab_quantize")
+    (param $d0 i64) (param $d1 i64) (param $d2 i64) (param $d3 i64)
+    (result i32)
+    (global.set $quant_ops (i64.add (global.get $quant_ops) (i64.const 1)))
+    (if (ref.is_null (global.get $root)) (then (return (i32.const -1))))
+    (return_call $quantize_walk
+      (ref.as_non_null (global.get $root))
+      (local.get $d0) (local.get $d1) (local.get $d2) (local.get $d3))
+  )
+
+  (func (export "gc_inv_add_posting") (param $word_id i32) (param $kf_id i32) (param $weight f64)
+    (local $inv (ref $inv_arr))
+    (local $head (ref null $posting))
+    (if (i32.lt_s (local.get $word_id) (i32.const 0)) (then (return)))
+    (if (i32.ge_s (local.get $word_id) (global.get $num_words)) (then (return)))
+    (local.set $inv (ref.as_non_null (global.get $inv_index)))
+    (local.set $head (array.get $inv_arr (local.get $inv) (local.get $word_id)))
+    (array.set $inv_arr (local.get $inv) (local.get $word_id)
+      (struct.new $posting (local.get $kf_id) (local.get $weight) (local.get $head)))
+  )
+
+  ;; Tail-recursive inverted posting list scan accumulating L1 TF-IDF score into f64 scores_ptr[kf_id]
+  (func $score_postings_loop
+    (param $cur (ref null $posting)) (param $q_w f64) (param $max_kf i32) (param $scores_ptr i32)
+    (local $p (ref $posting))
+    (local $kf i32)
+    (local $off i32)
+    (local $add_w f64)
+    (if (ref.is_null (local.get $cur)) (then (return)))
+    (local.set $p (ref.as_non_null (local.get $cur)))
+    (global.set $posting_ops (i64.add (global.get $posting_ops) (i64.const 1)))
+    (local.set $kf (struct.get $posting $kf_id (local.get $p)))
+    (if (i32.lt_s (local.get $kf) (local.get $max_kf))
+      (then
+        (local.set $add_w (call_ref $l1_term_fn
+          (local.get $q_w)
+          (struct.get $posting $weight (local.get $p))
+          (ref.as_non_null (global.get $l1_cb))))
+        (local.set $off (i32.add (local.get $scores_ptr) (i32.mul (local.get $kf) (i32.const 8))))
+        (f64.store $mem0 (local.get $off) (f64.add (f64.load $mem0 (local.get $off)) (local.get $add_w)))
+      )
+    )
+    (return_call $score_postings_loop
+      (struct.get $posting $next (local.get $p))
+      (local.get $q_w) (local.get $max_kf) (local.get $scores_ptr))
+  )
+
+  (func (export "gc_inv_score_word") (param $word_id i32) (param $q_w f64) (param $max_kf i32) (param $scores_ptr i32)
+    (local $inv (ref $inv_arr))
+    (if (i32.lt_s (local.get $word_id) (i32.const 0)) (then (return)))
+    (if (i32.ge_s (local.get $word_id) (global.get $num_words)) (then (return)))
+    (local.set $inv (ref.as_non_null (global.get $inv_index)))
+    (return_call $score_postings_loop
+      (array.get $inv_arr (local.get $inv) (local.get $word_id))
+      (local.get $q_w) (local.get $max_kf) (local.get $scores_ptr))
+  )
+
+  (func (export "gc_vocab_digest") (result i64)
+    (local $h i64)
+    (local.set $h (i64.const -3750763034362895579))
+    (local.set $h (i64.mul (i64.xor (local.get $h) (global.get $quant_ops)) (i64.const 1099511628211)))
+    (local.set $h (i64.mul (i64.xor (local.get $h) (global.get $posting_ops)) (i64.const 1099511628211)))
+    (local.set $h (i64.mul (i64.xor (local.get $h) (i64.extend_i32_u (global.get $num_words))) (i64.const 1099511628211)))
+    (local.get $h)
+  )
+)

@@ -1,0 +1,36 @@
+{
+  "name": "clothoid-g2-blend",
+  "category": "2D Graphics & Rendering",
+  "description": "Bertolazzi fast G2 Hermite clothoid curve fitter solving Fresnel-integral boundary conditions for smooth highway/railway CAD transitions.",
+  "algorithm": "Bertolazzi G2 Hermite clothoid Fresnel solver",
+  "data_structure": "Fresnel C/S series + Newton-Raphson arc-length solver",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +simd128+relaxed_simd+tail_call+extended_const+multimemory) + wasm-merge",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3144282395104650805"
+  ],
+  "license": "MIT"
+}

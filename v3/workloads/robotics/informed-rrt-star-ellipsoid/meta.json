@@ -1,0 +1,37 @@
+{
+  "name": "informed-rrt-star-ellipsoid",
+  "category": "Robotics, Control & SLAM",
+  "description": "Accelerates RRT* path cost convergence in high dimensions by restricting samples to shrinking informed ellipsoids.",
+  "algorithm": "Gammell Informed RRT* prolate hyperspheroid sampler",
+  "data_structure": "GC tree + Cholesky ellipsoid-rotation sampler",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, -C opt-level=3 -C target-feature=+extended-const,+tail-call) + wasm-merge (WasmGC + typed-function-references + branch-hinting)",
+  "opt_profile": "release -C target-feature=+extended-const,+branch-hinting",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "nalgebra + libm + ordered-float + rand_chacha + xxhash-rust",
+    "version": "0.33.3 / 0.2.16 / 4.6.0 / 0.3.1 / 0.8.21",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "branch-hinting",
+    "extended-const",
+    "simd128",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17997183318856354073"
+  ],
+  "license": "MIT"
+}

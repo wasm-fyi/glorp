@@ -1,0 +1,38 @@
+{
+  "name": "pentadiagonal-banded-lu",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Banded pentadiagonal Gaussian elimination",
+  "data_structure": "Five-diagonal packed strip storage",
+  "description": "Solves fourth-order beam and biharmonic finite-difference equations stored in compact five-band layout.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (-O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const) + wasm-merge",
+  "opt_profile": "-O3 -msimd128 -mrelaxed-simd",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "exceptions",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3836682497026652549"
+  ],
+  "license": "MIT"
+}

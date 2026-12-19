@@ -1,0 +1,33 @@
+{
+  "name": "poly-euclid-subresultant",
+  "category": "Scientific Computing",
+  "description": "Computes exact polynomial GCDs without coefficient explosion via subresultant pseudo-remainder sequences and counts real roots.",
+  "algorithm": "Subresultant PRS polynomial GCD & Sturm",
+  "data_structure": "Exact integer/rational polynomial terms and Sturm sign sequence",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8254782925426338982"
+  ],
+  "license": "MIT"
+}

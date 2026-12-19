@@ -1,0 +1,32 @@
+{
+  "name": "sqrt3-kobbelt-subdivision",
+  "category": "Geometry",
+  "algorithm": "Kobbelt sqrt(3) adaptive 30-degree subdivision",
+  "data_structure": "Half-edge face-centroid insertion and edge-flip graph",
+  "description": "Increases triangle density by a factor of three per two steps while rotating edges for isotropic adaptive refinement.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O3 --enable-gc",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (hashmap, math)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13138939885902119574"
+  ],
+  "license": "MIT"
+}

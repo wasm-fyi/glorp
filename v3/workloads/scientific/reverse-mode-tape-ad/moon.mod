@@ -1,0 +1,5 @@
+name = "glorp/reverse_mode_tape_ad"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Wengert tape reverse-mode automatic differentiation engine driving Adam optimization, differentiable RK4 ODE fitting, and MLP training"

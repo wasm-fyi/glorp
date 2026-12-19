@@ -1,0 +1,36 @@
+{
+  "name": "rtree-guttman-quadratic-split",
+  "category": "Geometry",
+  "description": "Maintains dynamic 2D/3D bounding-box spatial indices with quadratic node splitting and reinsertion balancing.",
+  "algorithm": "Guttman R-tree dynamic spatial index",
+  "data_structure": "GC-referenced multi-way bounding-box B-tree nodes",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "605574570779182138"
+  ],
+  "license": "MIT"
+}

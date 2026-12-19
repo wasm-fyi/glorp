@@ -1,0 +1,33 @@
+{
+  "name": "pulldown-3-2-telecine-ivtc",
+  "category": "Video Codecs & Processing",
+  "algorithm": "3:2 telecine cadence detector and IVTC recovery",
+  "data_structure": "5-frame field-combing diff history and cadence FSM",
+  "description": "Detects 24fps film telecined into 30i video and reconstructs clean progressive 24p frames without combing.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O3 -flto -mrelaxed-simd -mtail-call) + wasm-merge (multi-memory)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "multi-memory",
+    "tail-call",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8705475005935394422"
+  ],
+  "license": "MIT"
+}

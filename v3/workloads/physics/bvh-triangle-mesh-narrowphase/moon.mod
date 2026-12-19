@@ -1,0 +1,5 @@
+name = "glorp/bvh_triangle_mesh_narrowphase"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Midphase SAH BVH triangle mesh culler with stackless tail-call descent and convex polytope SAT narrowphase on WasmGC"

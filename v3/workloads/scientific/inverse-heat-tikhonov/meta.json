@@ -1,0 +1,36 @@
+{
+  "name": "inverse-heat-tikhonov",
+  "category": "Scientific Computing",
+  "algorithm": "Ill-posed inverse heat conduction with L-curve",
+  "data_structure": "SVD/Tikhonov sensitivity matrix and Morozov discrepancy finder",
+  "description": "Reconstructs unknown surface heat fluxes from noisy interior thermocouple measurements using L-curve Tikhonov regularization.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, relaxed-simd, tail-call, extended-const) + wasm-merge (branch-hinting)",
+  "opt_profile": "opt-level=3 +relaxed-simd,+tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "nalgebra + libm + xxhash-rust",
+    "version": "0.33.3 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0 / MIT OR Apache-2.0 / BSL-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4007707833495964883"
+  ],
+  "license": "MIT"
+}

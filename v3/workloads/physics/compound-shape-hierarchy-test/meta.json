@@ -1,0 +1,32 @@
+{
+  "name": "compound-shape-hierarchy-test",
+  "category": "Physics & Simulation",
+  "description": "Evaluates composite rigid-body assemblies made of nested hulls, capsules, and meshes via typed-ref dispatch.",
+  "algorithm": "Transform-cached compound rigid-body subshapes",
+  "data_structure": "GC recursive shape-variant tree and child BVH",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (release --target wasm-gc)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (math, priority_queue)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8696704947688402854"
+  ],
+  "license": "MIT"
+}

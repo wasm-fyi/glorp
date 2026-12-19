@@ -1,0 +1,32 @@
+{
+  "name": "xpbd-strand-cosserat-rod",
+  "category": "Physics & Simulation",
+  "algorithm": "XPBD Cosserat rod stretch-shear & bend-twist sim",
+  "data_structure": "Quaternion Darboux-vector rod elements and XPBD solver",
+  "description": "Simulates bouncy curly hair strands, surgical sutures, and flexible hoses with coupled bending and torsion.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -fwasm-exceptions -mmultivalue -mrelaxed-simd) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O3 -fwasm-exceptions -mmultivalue",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9082074586312458390"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "modal-bank-resonator-synth",
+  "category": "Audio & DSP",
+  "algorithm": "Parallel 128-mode damped resonator bank",
+  "data_structure": "Packed frequency/decay complex phasor oscillator bank",
+  "description": "Synthesizes metallic bells, marimbas, and bowed plates by driving 128 coupled damped-sinusoid modes via relaxed-simd.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (Wasm 3.0 exceptions, multi-memory, relaxed-simd)",
+  "opt_profile": "wasm-tools parse --wat-features=all",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "multi-memory",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1754857691503888825"
+  ],
+  "license": "MIT"
+}

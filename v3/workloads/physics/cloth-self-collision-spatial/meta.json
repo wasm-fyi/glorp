@@ -1,0 +1,31 @@
+{
+  "name": "cloth-self-collision-spatial",
+  "category": "Physics & Simulation",
+  "algorithm": "Continuous VF/EE cloth self-collision solver",
+  "data_structure": "Memory64 cubic root-finder and dynamic cloth BVH",
+  "description": "Prevents multi-layered garment self-intersection via cubic continuous collision detection and repulsion impulses.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+multi_memory",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.sort, std.math, std.heap, std.crypto.hash.Blake3)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18122552153837075752"
+  ],
+  "license": "MIT"
+}

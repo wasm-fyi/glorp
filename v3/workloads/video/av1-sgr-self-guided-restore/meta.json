@@ -1,0 +1,32 @@
+{
+  "name": "av1-sgr-self-guided-restore",
+  "category": "Video Codecs & Processing",
+  "description": "Preserves edges while suppressing coding noise using fast box-filtered local variance guidance weights.",
+  "algorithm": "Self-Guided box-filter loop restoration filter",
+  "data_structure": "Integral-image variance maps and dual-radius blend",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed) -> clang 23.1.7 (wasm32, -O3 -mrelaxed-simd -mtail-call) + wasm-merge (branch-hinting)",
+  "opt_profile": "-d:release --opt:speed -t:-mrelaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "branch-hinting",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17064359088539293829"
+  ],
+  "license": "MIT"
+}

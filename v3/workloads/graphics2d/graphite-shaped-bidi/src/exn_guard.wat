@@ -1,0 +1,147 @@
+(module
+  ;; ==========================================================================
+  ;; Wasm 3.0 native exception-handling guard module for graphite-shaped-bidi
+  ;; Uses Wasm 3.0 `tag`, `try_table`, `throw`, `catch`, `catch_ref`, `throw_ref`
+  ;; to guard UAX #9 bidi explicit depth (BD2 <= 125), GSUB contextual pass
+  ;; cycle limits, OpenType table bounds, and grapheme cluster budgets.
+  ;; ==========================================================================
+
+  (tag $tag_bidi_depth (param i32 i32))
+  (tag $tag_gsub_cycle (param i32))
+  (tag $tag_otf_oob (param i32 i32))
+  (tag $tag_cluster_limit (param i32))
+
+  (global $exn_bidi_caught (mut i32) (i32.const 0))
+  (global $exn_gsub_caught (mut i32) (i32.const 0))
+  (global $exn_otf_caught (mut i32) (i32.const 0))
+  (global $exn_cluster_caught (mut i32) (i32.const 0))
+  (global $checks_passed (mut i32) (i32.const 0))
+
+  (func (export "exn_reset")
+    (global.set $exn_bidi_caught (i32.const 0))
+    (global.set $exn_gsub_caught (i32.const 0))
+    (global.set $exn_otf_caught (i32.const 0))
+    (global.set $exn_cluster_caught (i32.const 0))
+    (global.set $checks_passed (i32.const 0))
+  )
+
+  ;; Inner UAX #9 BD2 max-depth validator (max_depth = 125)
+  (func $validate_bidi_inner (param $depth i32) (param $max_depth i32) (result i32)
+    (if (i32.gt_s (local.get $depth) (local.get $max_depth))
+      (then
+        (throw $tag_bidi_depth (local.get $depth) (local.get $max_depth))
+      )
+    )
+    (global.set $checks_passed (i32.add (global.get $checks_passed) (i32.const 1)))
+    (local.get $depth)
+  )
+
+  ;; Exported guard catching $tag_bidi_depth via catch_ref + throw_ref rethrow chain
+  (func (export "guard_bidi_depth") (param $depth i32) (param $max_depth i32) (result i32)
+    (local $d i32)
+    (local $m i32)
+    (local $ex exnref)
+    (block $outer_catch (result exnref)
+      (try_table (catch_all_ref $outer_catch)
+        (block $on_depth (result i32 i32 exnref)
+          (try_table (catch_ref $tag_bidi_depth $on_depth)
+            (return (call $validate_bidi_inner (local.get $depth) (local.get $max_depth)))
+          )
+          (unreachable)
+        )
+        (local.set $ex)
+        (local.set $m)
+        (local.set $d)
+        (global.set $exn_bidi_caught (i32.add (global.get $exn_bidi_caught) (i32.const 1)))
+        (throw_ref (local.get $ex))
+      )
+      (unreachable)
+    )
+    (drop)
+    ;; Clamped safe depth fallback
+    (local.get $max_depth)
+  )
+
+  ;; Inner GSUB pass step guard
+  (func $validate_gsub_inner (param $steps i32) (param $limit i32) (result i32)
+    (if (i32.ge_u (local.get $steps) (local.get $limit))
+      (then (throw $tag_gsub_cycle (local.get $steps)))
+    )
+    (global.set $checks_passed (i32.add (global.get $checks_passed) (i32.const 1)))
+    (i32.const 1)
+  )
+
+  ;; Returns 1 if safe to continue GSUB pass, 0 if cycle limit caught
+  (func (export "guard_gsub_step") (param $steps i32) (param $limit i32) (result i32)
+    (local $s i32)
+    (block $on_cycle (result i32)
+      (try_table (catch $tag_gsub_cycle $on_cycle)
+        (return (call $validate_gsub_inner (local.get $steps) (local.get $limit)))
+      )
+      (unreachable)
+    )
+    (local.set $s)
+    (global.set $exn_gsub_caught (i32.add (global.get $exn_gsub_caught) (i32.const 1)))
+    (i32.const 0)
+  )
+
+  ;; Inner OTF table bounds validator
+  (func $validate_otf_inner (param $offset i32) (param $len i32) (param $buf_len i32) (result i32)
+    (if (i32.or
+          (i32.gt_u (local.get $offset) (local.get $buf_len))
+          (i32.gt_u (i32.add (local.get $offset) (local.get $len)) (local.get $buf_len)))
+      (then (throw $tag_otf_oob (local.get $offset) (local.get $buf_len)))
+    )
+    (global.set $checks_passed (i32.add (global.get $checks_passed) (i32.const 1)))
+    (i32.const 1)
+  )
+
+  (func (export "guard_otf_slice") (param $offset i32) (param $len i32) (param $buf_len i32) (result i32)
+    (local $o i32)
+    (local $b i32)
+    (block $on_oob (result i32 i32)
+      (try_table (catch $tag_otf_oob $on_oob)
+        (return (call $validate_otf_inner (local.get $offset) (local.get $len) (local.get $buf_len)))
+      )
+      (unreachable)
+    )
+    (local.set $b)
+    (local.set $o)
+    (global.set $exn_otf_caught (i32.add (global.get $exn_otf_caught) (i32.const 1)))
+    (i32.const 0)
+  )
+
+  ;; Inner grapheme cluster expansion budget check
+  (func $validate_cluster_inner (param $glyphs i32) (param $budget i32) (result i32)
+    (if (i32.gt_u (local.get $glyphs) (local.get $budget))
+      (then (throw $tag_cluster_limit (local.get $glyphs)))
+    )
+    (global.set $checks_passed (i32.add (global.get $checks_passed) (i32.const 1)))
+    (local.get $glyphs)
+  )
+
+  (func (export "guard_cluster_budget") (param $glyphs i32) (param $budget i32) (result i32)
+    (local $g i32)
+    (block $on_limit (result i32)
+      (try_table (catch $tag_cluster_limit $on_limit)
+        (return (call $validate_cluster_inner (local.get $glyphs) (local.get $budget)))
+      )
+      (unreachable)
+    )
+    (local.set $g)
+    (global.set $exn_cluster_caught (i32.add (global.get $exn_cluster_caught) (i32.const 1)))
+    (local.get $budget)
+  )
+
+  ;; Deterministic telemetry digest of exception checks & recoveries
+  (func (export "exn_telemetry_digest") (result i64)
+    (local $h i64)
+    (local.set $h (i64.const 0xcbf29ce484222325))
+    (local.set $h (i64.mul (i64.xor (local.get $h) (i64.extend_i32_u (global.get $checks_passed))) (i64.const 0x100000001b3)))
+    (local.set $h (i64.mul (i64.xor (local.get $h) (i64.extend_i32_u (global.get $exn_bidi_caught))) (i64.const 0x100000001b3)))
+    (local.set $h (i64.mul (i64.xor (local.get $h) (i64.extend_i32_u (global.get $exn_gsub_caught))) (i64.const 0x100000001b3)))
+    (local.set $h (i64.mul (i64.xor (local.get $h) (i64.extend_i32_u (global.get $exn_otf_caught))) (i64.const 0x100000001b3)))
+    (local.set $h (i64.mul (i64.xor (local.get $h) (i64.extend_i32_u (global.get $exn_cluster_caught))) (i64.const 0x100000001b3)))
+    (local.get $h)
+  )
+)

@@ -1,0 +1,31 @@
+{
+  "name": "additive-inverse-fft-synth",
+  "category": "Audio & DSP",
+  "algorithm": "IFFT+OLA 512-partial additive spectral synth",
+  "data_structure": "Blackman-Harris spectral lobe splat buffer and IFFT",
+  "description": "Generates hundreds of arbitrary-frequency partials in O(N log N) by splatting windowed lobes directly into an IFFT frame.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 --release -mattr=+simd128,+relaxed-simd) + clang (wasm64) + wasm-ld -mwasm64",
+  "opt_profile": "-O3 -release -mattr=+memory64,+relaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15880145206083687474"
+  ],
+  "license": "MIT"
+}

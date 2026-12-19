@@ -1,0 +1,48 @@
+{
+  "name": "virtual-texture-megatex",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Sparse Virtual Texture (MegaTexture) engine streaming 128x128 mip-pages across multi-memory slabs with tile feedback analysis.",
+  "algorithm": "UDIM Sparse Virtual Texture (MegaTexture) cache",
+  "data_structure": "Multi-memory indirection table + LRU page cache",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2 -mrelaxed-simd -mextended-const) + wasm-merge (multi-memory, relaxed-simd)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "lz4",
+      "version": "v1.10.0",
+      "repository": "https://github.com/lz4/lz4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "stb",
+      "version": "master",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1892656398433763868"
+  ],
+  "license": "MIT"
+}

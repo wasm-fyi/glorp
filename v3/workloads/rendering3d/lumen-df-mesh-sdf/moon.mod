@@ -1,0 +1,5 @@
+name = "glorp/lumen_df_mesh_sdf"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Lumen-inspired signed-distance-field global illumination tracer raymarching rigid-mesh SDF instances and sampling pre-lit surface cards"

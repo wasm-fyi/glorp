@@ -1,0 +1,38 @@
+{
+  "name": "octomap-3d-logodds-octree",
+  "category": "Robotics, Control & SLAM",
+  "description": "Builds memory-compact 3D probabilistic volumetric occupancy maps for drone exploration using lossless inner-node pruning.",
+  "algorithm": "Probabilistic 3D clamping OctoMap voxel mapper",
+  "data_structure": "GC pruned 8-child occupancy octree + memory64 ray pool",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm64, -O3 -flto -mrelaxed-simd -mtail-call) + wasm-merge (WasmGC + typed-function-references)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "memory64",
+    "relaxed-simd",
+    "simd128",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10417330027922350050"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,25 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    zig build
+    wasm-tools parse src/ir_cache.wat -o ir_cache.wasm
+    wasm-merge zig-out/bin/nonuniform-gardner-convolution.wasm main ir_cache.wasm ir_cache \
+        --enable-memory64 --enable-multimemory --enable-simd \
+        --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals --enable-multivalue --enable-reference-types \
+        --enable-tail-call --enable-extended-const -o out.wasm
+    rm -rf .zig-cache zig-out ir_cache.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf .zig-cache zig-out ir_cache.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

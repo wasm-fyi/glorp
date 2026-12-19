@@ -1,0 +1,35 @@
+{
+  "name": "dcel-planar-overlay",
+  "category": "2D Graphics & Rendering",
+  "description": "Doubly-Connected Edge List (DCEL) planar subdivision engine computing exact map overlays, face cycles, and hole containment trees on WasmGC.",
+  "algorithm": "Doubly-Connected Edge List (DCEL) planar overlay",
+  "data_structure": "WasmGC half-edge/face/vertex records + sweep overlay",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17763639368029917497"
+  ],
+  "license": "MIT"
+}

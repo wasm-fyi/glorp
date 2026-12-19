@@ -1,0 +1,5 @@
+name = "glorp/medial_axis_voronoi_pruning"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Scale-axis pruned 2D/3D Voronoi medial axis extractor with GC pole graph and dual Delaunay chord tree"

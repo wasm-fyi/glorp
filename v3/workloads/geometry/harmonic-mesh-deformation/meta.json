@@ -1,0 +1,36 @@
+{
+  "name": "harmonic-mesh-deformation",
+  "category": "Geometry",
+  "description": "Applies smooth C1-continuous shape edits to 3D meshes by solving clamped bi-harmonic displacement fields.",
+  "algorithm": "Bi-harmonic Laplacian handle-based surface deformer",
+  "data_structure": "Prefactored bi-harmonic stiffness matrix and cage handles",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, relaxed-simd, tail-call, extended-const)",
+  "opt_profile": "release -C target-feature=+extended-const,+branch-hinting",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glam + smallvec + xxhash-rust",
+    "version": "0.29.3 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "tail-call",
+    "extended-const",
+    "simd128",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "244837814042625"
+  ],
+  "license": "MIT"
+}

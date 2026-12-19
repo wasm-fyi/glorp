@@ -1,0 +1,5 @@
+name = "glorp/dynamic_aabb_tree_fat_bvh"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Erin Catto fat-margin dynamic AABB tree with SAH branch-and-bound insertion and AVL-like rotations on Wasm 3.0 GC"

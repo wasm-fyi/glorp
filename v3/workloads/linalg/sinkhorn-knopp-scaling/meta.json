@@ -1,0 +1,33 @@
+{
+  "name": "sinkhorn-knopp-scaling",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Sinkhorn-Knopp doubly-stochastic matrix scaling",
+  "data_structure": "Non-negative matrix with alternating row/col log-scaling vectors",
+  "description": "Balances positive matrices into doubly-stochastic optimal-transport couplings via iterative geometric row/column normalization.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse",
+  "opt_profile": "handwritten-wasm3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "relaxed-simd",
+    "simd128",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11603502101792620301"
+  ],
+  "license": "MIT"
+}

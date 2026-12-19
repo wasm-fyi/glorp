@@ -1,0 +1,36 @@
+{
+  "name": "symmetric-tridiagonal-qr",
+  "category": "Linear Algebra & Solvers",
+  "description": "Extracts all eigenvalues and eigenvectors of symmetric tridiagonal matrices using implicit Wilkinson shifts.",
+  "algorithm": "Implicit Wilkinson-shift tridiagonal QR",
+  "data_structure": "Symmetric tridiagonal alpha/beta arrays and Givens buffers",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (+simd128 +relaxed-simd +tail-call +extended-const +bulk-memory)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +relaxed-simd,+tail-call",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4033669712105127076"
+  ],
+  "license": "MIT"
+}

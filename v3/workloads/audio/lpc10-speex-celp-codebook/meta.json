@@ -1,0 +1,47 @@
+{
+  "name": "lpc10-speex-celp-codebook",
+  "category": "Audio & DSP",
+  "algorithm": "Algebraic ACELP fixed-codebook speech encoder",
+  "data_structure": "Sparse algebraic pulse codebook and perceptual weighting",
+  "description": "Searches sparse multi-pulse excitation codebooks efficiently to synthesize natural speech over narrowband links.",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, -C opt-level=3 -C target-feature=+relaxed-simd,+tail-call) + wasm-merge (memory64, branch-hinting)",
+  "opt_profile": "release -C target-feature=+memory64,+relaxed-simd",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "branch-hinting",
+    "memory64",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "544431069405595587"
+  ],
+  "license": "MIT"
+}

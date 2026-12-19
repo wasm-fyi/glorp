@@ -1,0 +1,35 @@
+{
+  "name": "iridescent-thinfilm-soap",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Belcour physically based thin-film interference BRDF simulating iridescent soap bubbles, oil slicks, and anodized coatings.",
+  "algorithm": "Belcour Airy-summation thin-film interference BRDF",
+  "data_structure": "Spectral Airy phase-shift integral + conductor base",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "moonbitlang/core (math, buffer)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "632782158167671770"
+  ],
+  "license": "MIT"
+}

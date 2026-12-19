@@ -1,0 +1,48 @@
+{
+  "name": "slug-gpu-font-bands",
+  "category": "2D Graphics & Rendering",
+  "description": "Lengyel Slug-algorithm vector glyph evaluator partitioning quadratic contours into horizontal/vertical spatial bands for O(1)-band winding tests.",
+  "algorithm": "Lengyel Slug band-accelerated quadratic winding",
+  "data_structure": "Horizontal/vertical quadratic Bézier band index",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const -mtail-call)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "qoi + xxHash",
+    "version": "master / v0.8.2",
+    "repository": "https://github.com/phoboslab/qoi",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "upstream_libraries": [
+    {
+      "name": "qoi",
+      "version": "master",
+      "repository": "https://github.com/phoboslab/qoi",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15931849561197657095"
+  ],
+  "license": "MIT"
+}

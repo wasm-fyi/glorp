@@ -1,0 +1,5 @@
+name = "glorp/blood_casson_pulsatile_flow"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Windkessel-coupled non-Newtonian Casson arterial hemodynamics on WasmGC"

@@ -1,0 +1,34 @@
+{
+  "name": "arap-2d-mesh-deform",
+  "category": "2D Graphics & Rendering",
+  "description": "As-Rigid-As-Possible (ARAP) 2D interactive mesh deformer alternating local 2x2 SVD rotation fits with global sparse linear solves.",
+  "algorithm": "As-Rigid-As-Possible (ARAP) 2D sprite mesh deform",
+  "data_structure": "Pre-factored Cholesky mesh + local-global SVD step",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O2 -msimd128 -mrelaxed-simd -mtail-call -mbulk-memory -mextended-const)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "earcut.hpp + xxHash",
+    "version": "2.2.2 / v0.8.2",
+    "repository": "https://github.com/mapbox/earcut.hpp",
+    "license": "ISC / BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10391438490795673813"
+  ],
+  "license": "MIT"
+}

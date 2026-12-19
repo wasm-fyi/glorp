@@ -1,0 +1,48 @@
+{
+  "name": "gaussian-splatting-3d",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "3D Gaussian Splatting software renderer projecting 3D anisotropic covariances to 2D ellipses, radix-sorting keys, and alpha-compositing 16x16 tiles.",
+  "algorithm": "3D Gaussian Splatting: covariance + radix + splat",
+  "data_structure": "3D covariance EWA projection + radix sort + 16x16 tile",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mrelaxed-simd -mtail-call -mbulk-memory -mextended-const -nostdlib)",
+  "opt_profile": "-O2",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "stb",
+      "version": "master",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "qoi",
+      "version": "master",
+      "repository": "https://github.com/phoboslab/qoi",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "630131572690181896"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "rls-kalman-echo-suppressor",
+  "category": "Audio & DSP",
+  "algorithm": "Partitioned Frequency-Domain Kalman echo canceller",
+  "data_structure": "MDF spectral blocks and per-bin Kalman step-size gain",
+  "description": "Achieves rapid double-talk-robust acoustic echo cancellation using diagonalized frequency-domain Kalman updates.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (multi-memory, relaxed-simd)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+relaxed_simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.math)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "65575709321223898"
+  ],
+  "license": "MIT"
+}

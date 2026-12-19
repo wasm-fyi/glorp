@@ -1,0 +1,32 @@
+{
+  "name": "deflicker-luma-histogram-eq",
+  "category": "Video Codecs & Processing",
+  "description": "Eliminates timelapse and fluorescent exposure flicker by smoothing frame-level luminance curves over time.",
+  "algorithm": "Temporal moving-average luma deflicker filter",
+  "data_structure": "Rolling 15-frame histogram CDF matching buffer",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, release, +tail-call +extended-const) + wasm-merge (branch-hinting)",
+  "opt_profile": "release -C target-feature=+extended-const,+branch-hinting",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxhash-rust, smallvec, libm",
+    "version": "0.8.21",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "branch-hinting",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11368608854119015561"
+  ],
+  "license": "MIT"
+}

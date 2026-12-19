@@ -1,0 +1,5 @@
+name = "glorp/featherstone_articulated_aba"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Featherstone O(n) Articulated Body Algorithm with 6D spatial algebra, RK4 integration, and WasmGC kinematic trees"

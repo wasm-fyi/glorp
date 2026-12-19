@@ -1,0 +1,32 @@
+{
+  "name": "bluestein-chirp-z-fft",
+  "category": "Audio & DSP",
+  "algorithm": "Bluestein Chirp-Z prime-length DFT transform",
+  "data_structure": "Zero-padded radix-2 convolution buffer and chirp LUT",
+  "description": "Computes exact DFTs of arbitrary non-power-of-two sample lengths by reducing Chirp-Z into padded FFT convolution.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (wasm32, -O3 -mrelaxed-simd -mtail-call) + wasm-merge (branch-hinting)",
+  "opt_profile": "-d:danger --opt:speed -t:-mtail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17162678097668940433"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/ddgi_irradiance_probes"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Dynamic Diffuse Global Illumination (DDGI) probe updater raytracing stochastic probe hemispheres into octahedral irradiance and Chebyshev visibility maps"

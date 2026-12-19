@@ -1,0 +1,34 @@
+{
+  "name": "bsp-tree-csg-boolean",
+  "category": "Geometry",
+  "description": "Evaluates exact 3D CSG union, subtraction, and intersection via recursive polygon splitting over BSP trees.",
+  "algorithm": "Thaylor-Naylor 3D BSP-tree CSG boolean engine",
+  "data_structure": "GC-allocated binary space partitioning polygon nodes",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2 + wasm-merge (branch-hinting)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "branch-hinting",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12488622601525922524"
+  ],
+  "license": "MIT"
+}

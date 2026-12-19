@@ -1,0 +1,26 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo build --release --target wasm32-unknown-unknown
+    wasm-tools parse src/v3_transport.wat -o v3_transport.wasm
+    wasm-merge target/wasm32-unknown-unknown/release/monte_carlo_photon_transport.wasm main v3_transport.wasm v3_tally \
+        --enable-memory64 --enable-multimemory --enable-simd --enable-relaxed-simd \
+        --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-multivalue --enable-extended-const --enable-reference-types \
+        --enable-mutable-globals -o out.wasm
+    rm -rf target v3_transport.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo clean
+    rm -f out.wasm v3_transport.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm 2>/dev/null || true; fi

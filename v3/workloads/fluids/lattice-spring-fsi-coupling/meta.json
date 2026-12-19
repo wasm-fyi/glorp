@@ -1,0 +1,32 @@
+{
+  "name": "lattice-spring-fsi-coupling",
+  "category": "Fluid Dynamics & PDEs",
+  "algorithm": "Immersed-Boundary Peskin delta FSI fluid solver",
+  "data_structure": "Lagrangian membrane mesh + Eulerian MAC delta weights",
+  "description": "Couples deformable heart valves and swimming fish bodies to incompressible fluids using smoothed Peskin delta kernels.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (release --target wasm-gc) + wasm-opt -O3",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (math)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17549650916599433881"
+  ],
+  "license": "MIT"
+}

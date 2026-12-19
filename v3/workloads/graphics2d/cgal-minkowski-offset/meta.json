@@ -1,0 +1,34 @@
+{
+  "name": "cgal-minkowski-offset",
+  "category": "2D Graphics & Rendering",
+  "description": "Exact 2D polygon Minkowski sum engine extracting reduced convolution edge cycles for CAD tool-radius compensation and collision padding.",
+  "algorithm": "Convolution-cycle Minkowski sum & variable offset",
+  "data_structure": "Reduced convolution edge cycles + winding filter",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const) + wasm-merge (exceptions)",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15631636031720320024"
+  ],
+  "license": "MIT"
+}

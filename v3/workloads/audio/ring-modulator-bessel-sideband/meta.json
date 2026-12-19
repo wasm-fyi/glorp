@@ -1,0 +1,31 @@
+{
+  "name": "ring-modulator-bessel-sideband",
+  "category": "Audio & DSP",
+  "algorithm": "4x-oversampled nonlinear carrier ring modulator",
+  "data_structure": "Polyphase half-band upsampler and sine LUT carrier",
+  "description": "Multiplies audio signals with pure or complex carriers while rejecting ultrasonic aliasing foldback.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -O3 -mrelaxed-simd) + wasm-merge (exceptions, typed-function-references)",
+  "opt_profile": "-O3 -mmemory64 -mrelaxed-simd",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17199975323325698235"
+  ],
+  "license": "MIT"
+}

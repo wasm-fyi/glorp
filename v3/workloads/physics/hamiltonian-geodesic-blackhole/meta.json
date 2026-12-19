@@ -1,0 +1,31 @@
+{
+  "name": "hamiltonian-geodesic-blackhole",
+  "category": "Physics & Simulation",
+  "algorithm": "RK4 null-geodesic raytracer in Kerr metric",
+  "data_structure": "Boyer-Lindquist metric tensor and Carter constant check",
+  "description": "Integrates relativistic photon trajectories around rotating Kerr black holes for gravitational lensing visualization.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --opt:speed --mm:none) -> clang 23.1.7 (-mtail-call) + wasm-merge (branch-hinting)",
+  "opt_profile": "-d:danger --opt:speed -t:-mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16974550826372219912"
+  ],
+  "license": "MIT"
+}

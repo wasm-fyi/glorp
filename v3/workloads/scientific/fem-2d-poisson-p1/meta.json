@@ -1,0 +1,36 @@
+{
+  "name": "fem-2d-poisson-p1",
+  "category": "Scientific Computing",
+  "description": "Assembles linear P1 finite-element stiffness matrices over triangular meshes with Dirichlet boundary conditions and solves via PCG.",
+  "algorithm": "2D P1 triangular finite-element Poisson",
+  "data_structure": "Unstructured triangle mesh, local 3x3 element assembly and CSR",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23.1.7 (wasm64) + wasm-merge (memory64, multi-memory)",
+  "opt_profile": "-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12523308396285941594"
+  ],
+  "license": "MIT"
+}

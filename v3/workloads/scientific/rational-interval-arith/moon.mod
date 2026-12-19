@@ -1,0 +1,5 @@
+name = "glorp/rational_interval_arith"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Exact BigInt rational Gaussian elimination and Krawczyk directed-rounding interval enclosures for ill-conditioned linear systems and geometry"

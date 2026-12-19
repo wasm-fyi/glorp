@@ -1,0 +1,42 @@
+{
+  "name": "reduced-order-modal-sound",
+  "category": "Physics & Simulation",
+  "description": "Synthesizes physically grounded clangs, scrapes, and shatters directly from rigid-body contact impulses.",
+  "algorithm": "Precomputed modal vibration audio synthesizer",
+  "data_structure": "Modal displacement bank + IIR damped oscillator matrix",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mrelaxed-simd -mtail-call) + wasm-merge (exceptions, typed-function-references)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "kissfft",
+      "version": "131.1.0",
+      "repository": "https://github.com/mborgerding/kissfft",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "typed-function-references",
+    "relaxed-simd",
+    "tail-call",
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8067809297006172754"
+  ],
+  "license": "MIT"
+}

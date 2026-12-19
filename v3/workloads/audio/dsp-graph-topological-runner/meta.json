@@ -1,0 +1,32 @@
+{
+  "name": "dsp-graph-topological-runner",
+  "category": "Audio & DSP",
+  "algorithm": "Lock-free audio DAG topological node scheduler",
+  "data_structure": "GC directed acyclic node graph and multi-memory arenas",
+  "description": "Compiles and executes modular WebAudio-style DSP graphs without cycles while reusing flat scratch buffers.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc) + wasm-opt 130 (-O3 --enable-gc)",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11800640605167587072"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "prores-rice-dct-frame-codec",
+  "category": "Video Codecs & Processing",
+  "algorithm": "Apple ProRes 10-bit 4:2:2 slice DCT/Rice codec",
+  "data_structure": "Multi-slice DC/AC Rice/Exp-Golomb bitstreams and 8x8 IDCT",
+  "description": "Encodes and decodes broadcast 10-bit 4:2:2 ProRes intra-frames across independent slice bitstreams.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23.1.7 + wasm-merge (memory64, multi-memory, relaxed-simd)",
+  "opt_profile": "-O3 -betterC -mattr=+memory64,+multi-memory",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "multi-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8932015908178890474"
+  ],
+  "license": "MIT"
+}

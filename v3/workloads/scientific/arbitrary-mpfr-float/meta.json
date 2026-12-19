@@ -1,0 +1,36 @@
+{
+  "name": "arbitrary-mpfr-float",
+  "category": "Scientific Computing",
+  "description": "Executes correctly-rounded 256-bit software floating-point arithmetic, Newton reciprocal sqrt, and CORDIC/AGM elementary functions.",
+  "algorithm": "Software arbitrary-precision floating-point",
+  "data_structure": "Variable-limb significand, guard bits and signed exponent struct",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable relaxed-simd --enable bulk-memory --runtime stub) + wasm-merge (tail-call, branch-hinting)",
+  "opt_profile": "--optimize --enable relaxed-simd --enable bulk-memory --runtime stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7600292918452114702"
+  ],
+  "license": "MIT"
+}

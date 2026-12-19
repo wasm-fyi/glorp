@@ -1,0 +1,33 @@
+{
+  "name": "jacobi-gauss-seidel-sor",
+  "category": "Linear Algebra & Solvers",
+  "description": "Benchmarks stationary relaxation sweep convergence rates across damped Jacobi, forward-backward Gauss-Seidel, and Red-Black SOR.",
+  "algorithm": "Weighted Jacobi, Gauss-Seidel & Red-Black SOR",
+  "data_structure": "2D/3D Poisson stencil grid and CSR relaxation buffers",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable relaxed-simd --enable bulk-memory --runtime stub)",
+  "opt_profile": "--optimize --enable relaxed-simd --enable bulk-memory --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1841677701997405653"
+  ],
+  "license": "MIT"
+}

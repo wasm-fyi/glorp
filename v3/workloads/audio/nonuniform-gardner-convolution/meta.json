@@ -1,0 +1,33 @@
+{
+  "name": "nonuniform-gardner-convolution",
+  "category": "Audio & DSP",
+  "algorithm": "Gardner multi-size block-partitioned IR convolver",
+  "data_structure": "Multi-size FDL schedule ring and memory64 IR cache",
+  "description": "Convolves multi-second cathedral impulse responses at zero latency by scheduling progressively larger FFT partitions.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (multi-memory, extended-const)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+extended_const",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.math)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "extended-const",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16825451552381257211"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "lobpcg-eigen-solver",
+  "category": "Linear Algebra & Solvers",
+  "description": "Computes the k smallest eigenpairs of large SPD sparse matrices using Locally Optimal Block Preconditioned Conjugate Gradients.",
+  "algorithm": "LOBPCG block preconditioned eigensolver",
+  "data_structure": "3-block Rayleigh-Ritz workspace (X, W, P) and Cholesky ortho",
+  "language": "C",
+  "compiler": "clang 23.1.7 (-O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const -mbulk-memory) + wasm-merge (exceptions)",
+  "opt_profile": "-O3 -msimd128 -mrelaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18436246537273715557"
+  ],
+  "license": "MIT"
+}

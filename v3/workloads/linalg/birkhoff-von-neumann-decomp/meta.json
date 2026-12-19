@@ -1,0 +1,34 @@
+{
+  "name": "birkhoff-von-neumann-decomp",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Birkhoff-von Neumann convex permutation decomp",
+  "data_structure": "Doubly-stochastic matrix and augmenting-path bipartite matcher",
+  "description": "Expresses doubly-stochastic assignment matrices as sparse convex combinations of permutation matrices via Hopcroft-Karp cycles.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, lto=thin, relaxed-simd, extended-const)",
+  "opt_profile": "opt-level=3 lto=thin +relaxed-simd,+extended-const",
+  "complexity": "medium",
+  "upstream": {
+    "name": "nalgebra + smallvec + rand_chacha",
+    "version": "0.33.3 / 1.16.6 / 0.3.1",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5587741338667645606"
+  ],
+  "license": "MIT"
+}

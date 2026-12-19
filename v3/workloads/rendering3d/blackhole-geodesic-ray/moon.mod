@@ -1,0 +1,5 @@
+name = "glorp/blackhole_geodesic_ray"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "General-relativistic Schwarzschild/Kerr RK4 null-geodesic raytracer with relativistic Doppler accretion disk"

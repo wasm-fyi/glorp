@@ -1,0 +1,5 @@
+name = "glorp/mr3_tridiagonal_eigensolver"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Dhillon-Parlett MRRR O(n^2) symmetric tridiagonal eigensolver using representation tree of twisted LDL^T factorizations in WasmGC"

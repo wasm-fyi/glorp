@@ -1,0 +1,22 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    moon build --release --target wasm-gc
+    wasm-opt --enable-gc --enable-reference-types --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals --enable-multivalue -O2 _build/wasm-gc/release/build/unsteady_vortex_lattice_uvlm.wasm -o opt_core.wasm
+    wasm-tools parse src/uvlm_hints.wat -o uvlm_hints.wasm
+    wasm-merge opt_core.wasm env uvlm_hints.wasm env --enable-gc --enable-reference-types --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals --enable-multivalue -o out.wasm
+    rm -rf _build opt_core.wasm uvlm_hints.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf _build opt_core.wasm uvlm_hints.wasm target out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm 2>/dev/null || true; fi

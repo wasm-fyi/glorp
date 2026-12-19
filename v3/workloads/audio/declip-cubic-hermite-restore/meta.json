@@ -1,0 +1,31 @@
+{
+  "name": "declip-cubic-hermite-restore",
+  "category": "Audio & DSP",
+  "algorithm": "Constrained Hermite clipped-crest reconstructor",
+  "data_structure": "Clipped-run boundary detector and derivative matcher",
+  "description": "Recovers flat-topped digitally clipped audio peaks by fitting C1-continuous constrained cubic Hermite arcs.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --runtime stub --noAssert --enable relaxed-simd) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O3 --enable gc --enable typed-function-references",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "676949775846916594"
+  ],
+  "license": "MIT"
+}

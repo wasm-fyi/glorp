@@ -1,0 +1,31 @@
+{
+  "name": "aac-tns-temporal-noise-shaping",
+  "category": "Audio & DSP",
+  "algorithm": "AAC TNS open-loop MDCT spectral LPC filter",
+  "data_structure": "12-order MDCT reflection filter and Levinson solver",
+  "description": "Shapes quantization noise temporally beneath sharp percussive attacks by filtering across MDCT frequency coefficients.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -fwasm-exceptions -mmultivalue) + wasm-merge (exceptions, typed-function-references)",
+  "opt_profile": "-O3 -fwasm-exceptions -mmultivalue",
+  "complexity": "medium",
+  "upstream": {
+    "name": "kissfft + xxHash",
+    "version": "131.1.0 / v0.8.2",
+    "repository": "https://github.com/mborgerding/kissfft",
+    "license": "BSD-3-Clause / BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14186529821962008905"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "horn-schunck-dense-flow",
+  "category": "Video Codecs & Processing",
+  "description": "Computes smooth dense pixel motion fields globally by minimizing brightness constancy plus gradient smoothness.",
+  "algorithm": "Variational Horn-Schunck dense optical flow",
+  "data_structure": "Ping-pong u/v flow fields and Red-Black SOR solver",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (multi-memory, relaxed-simd)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+multi_memory",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.math, std.heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "relaxed-simd",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4376850121723881813"
+  ],
+  "license": "MIT"
+}

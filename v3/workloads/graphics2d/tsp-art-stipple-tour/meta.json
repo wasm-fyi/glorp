@@ -1,0 +1,34 @@
+{
+  "name": "tsp-art-stipple-tour",
+  "category": "2D Graphics & Rendering",
+  "description": "TSP-Art generator converting portrait density fields into weighted Voronoi stipples connected into a single non-crossing 2-opt tour.",
+  "algorithm": "Weighted Voronoi + 2-opt TSP single-line art",
+  "data_structure": "KD-tree nearest neighbor + 2-opt edge-swap optimizer",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msimd128 -mrelaxed-simd -mtail-call -mextended-const -mbulk-memory)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10664937952538713228"
+  ],
+  "license": "MIT"
+}

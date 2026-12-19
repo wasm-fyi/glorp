@@ -1,0 +1,35 @@
+{
+  "name": "caustics-manifold-walk",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Specular Manifold Sampling (SMS) path tracer solving Fermat's principle via Newton-Raphson manifold walks to render sharp refractive caustics.",
+  "algorithm": "Zeltner Specular Manifold Sampling (SMS) Newton",
+  "data_structure": "Dielectric vertex chain + 2D Newton-Raphson solver",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core (math, hashmap, buffer, priority_queue)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17008949912677223586"
+  ],
+  "license": "MIT"
+}

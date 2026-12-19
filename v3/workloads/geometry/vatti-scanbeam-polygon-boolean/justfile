@@ -1,0 +1,19 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    moon build --release --target wasm-gc
+    wasm-opt -O3 --enable-gc --enable-reference-types --enable-tail-call --enable-exception-handling --enable-multivalue --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals _build/wasm-gc/release/build/vatti_scanbeam_polygon_boolean.wasm -o out.wasm
+    rm -rf _build
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf _build target out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm3 out.wasm && echo "wasm3: valid"; fi

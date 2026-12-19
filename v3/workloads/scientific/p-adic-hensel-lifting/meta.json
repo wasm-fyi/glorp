@@ -1,0 +1,39 @@
+{
+  "name": "p-adic-hensel-lifting",
+  "category": "Scientific Computing",
+  "description": "Solves integer linear systems exactly by solving mod prime p, Hensel-lifting p-adic digits, and rational reconstruction.",
+  "algorithm": "p-adic Dixon Hensel lifting exact solver",
+  "data_structure": "Modular LU inverse mod p and p-adic digit expansion buffer",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast +relaxed-simd)",
+  "opt_profile": "wasm64 ReleaseFast +relaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11689209140875987675"
+  ],
+  "license": "MIT"
+}

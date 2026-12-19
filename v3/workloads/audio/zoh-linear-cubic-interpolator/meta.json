@@ -1,0 +1,32 @@
+{
+  "name": "zoh-linear-cubic-interpolator",
+  "category": "Audio & DSP",
+  "algorithm": "Catmull-Rom 4-tap cubic sample interpolator",
+  "data_structure": "Continuous phase buffer and Horner polynomial weights",
+  "description": "Interpolates pitched sample playback with low high-frequency rolloff and branch-hinted boundary wrap checks.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -O3 -mrelaxed-simd + wasm-merge multi-memory)",
+  "opt_profile": "-O3 -mmemory64 -mrelaxed-simd",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4749307469766583551"
+  ],
+  "license": "MIT"
+}

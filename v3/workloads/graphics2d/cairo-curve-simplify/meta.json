@@ -1,0 +1,33 @@
+{
+  "name": "cairo-curve-simplify",
+  "category": "2D Graphics & Rendering",
+  "description": "Two-stage stroke beautifier simplifying noisy stylus input via Visvalingam-Whyatt effective-area pruning and fitting smooth cubic Béziers.",
+  "algorithm": "Visvalingam-Whyatt + Schneider cubic Bézier fit",
+  "data_structure": "Area min-heap simplifier + Newton-t reparam fitter",
+  "language": "Rust",
+  "compiler": "rustc (wasm32-unknown-unknown, opt-level=z, +simd128+relaxed-simd+bulk-memory+extended-const)",
+  "opt_profile": "release-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glam + ordered-float + smallvec + xxhash-rust",
+    "version": "0.29.3 / 4.6.0 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12179830983847309612"
+  ],
+  "license": "MIT"
+}

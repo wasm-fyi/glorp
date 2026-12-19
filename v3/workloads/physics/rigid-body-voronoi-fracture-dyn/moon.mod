@@ -1,0 +1,5 @@
+name = "glorp/rigid_body_voronoi_fracture_dyn"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Dynamic impulse-threshold Voronoi shatter engine with GC island splitter and runtime 3D convex hull builder"

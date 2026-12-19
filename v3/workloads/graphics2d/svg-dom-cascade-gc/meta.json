@@ -1,0 +1,35 @@
+{
+  "name": "svg-dom-cascade-gc",
+  "category": "2D Graphics & Rendering",
+  "description": "Full SVG DOM and CSS cascade engine resolving selector specificity, inherited stroke/fill/transform properties, and `<use>` shadow trees on WasmGC.",
+  "algorithm": "Full SVG DOM + CSS specificity selector cascade",
+  "data_structure": "WasmGC element/attribute DOM + computed style tree",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3217731379087504224"
+  ],
+  "license": "MIT"
+}

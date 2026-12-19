@@ -1,0 +1,43 @@
+{
+  "name": "sparse-tiled-vdb-fluid-grid",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Simulates massive open-world smoke plumes with zero wasted memory in empty air via sparse 8x8x8 VDB bricks.",
+  "algorithm": "OpenVDB-style 8x8x8 sparse brick fluid grid",
+  "data_structure": "GC hierarchical 5-4-3 bitmask VDB tree + memory64 pool",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -std=c11 -O3 -mrelaxed-simd -mtail-call + wasm-merge WasmGC)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "stb_perlin",
+      "version": "0.6",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "memory64",
+    "relaxed-simd",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3362857941"
+  ],
+  "license": "MIT"
+}

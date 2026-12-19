@@ -1,0 +1,42 @@
+{
+  "name": "octree-adaptive-fluid-amr",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Focuses fluid simulation resolution dynamically near splashing surfaces and solid boundaries using adaptive octrees.",
+  "algorithm": "Losasso-Gibou octree AMR Poisson fluid solver",
+  "data_structure": "GC graded octree mesh and T-junction symmetric stencil",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -mrelaxed-simd -mtail-call + wasm-merge WasmGC)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "stb_perlin",
+      "version": "0.6",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "relaxed-simd",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1896496542"
+  ],
+  "license": "MIT"
+}

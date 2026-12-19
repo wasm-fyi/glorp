@@ -1,0 +1,33 @@
+{
+  "name": "cairo-path-tailcall-vm",
+  "category": "2D Graphics & Rendering",
+  "description": "Zero-stack-growth 2D vector path interpreter implemented in WAT using Wasm 3.0 `return_call_indirect` over stacked move/line/curve/clip opcodes.",
+  "algorithm": "Tail-call dispatched 2D path/clip bytecode VM",
+  "data_structure": "Linear path opcode stream + `return_call` handlers",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (handwritten WAT)",
+  "opt_profile": "wat-handwritten",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "typed-function-references",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16324346824235795050"
+  ],
+  "license": "MIT"
+}

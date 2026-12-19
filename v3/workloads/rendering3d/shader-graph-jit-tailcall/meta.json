@@ -1,0 +1,33 @@
+{
+  "name": "shader-graph-jit-tailcall",
+  "category": "3D Rendering & Ray Tracing",
+  "algorithm": "Node-based PBR shader graph tail-call interpreter",
+  "data_structure": "Flattened SSA shader IR + return_call opcode VM",
+  "description": "Procedural PBR material shader-graph VM implemented in WAT executing noise, mix, Fresnel, and bump ops via Wasm 3.0 return_call_indirect.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (handwritten Wasm 3.0 WAT)",
+  "opt_profile": "wat-handwritten",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "typed-function-references",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3449363620359513442"
+  ],
+  "license": "MIT"
+}

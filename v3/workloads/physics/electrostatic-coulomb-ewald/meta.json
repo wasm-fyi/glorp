@@ -1,0 +1,31 @@
+{
+  "name": "electrostatic-coulomb-ewald",
+  "category": "Physics & Simulation",
+  "algorithm": "Ewald summation long-range electrostatic solver",
+  "data_structure": "Real-space cutoff list + reciprocal k-vector lattice",
+  "description": "Calculates conditionally convergent ionic crystal electrostatic energies accurately via split real/Fourier Ewald sums.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable relaxed-simd --runtime stub) + wasm-merge (tail-call)",
+  "opt_profile": "--optimize --enable relaxed-simd --runtime stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8600012267255513927"
+  ],
+  "license": "MIT"
+}

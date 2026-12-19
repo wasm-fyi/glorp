@@ -1,0 +1,37 @@
+{
+  "name": "loop-triangle-subdivision",
+  "category": "Geometry",
+  "description": "Subdivides closed and open triangle meshes with Loop's 1-to-4 split and boundary-preserving spline stencils.",
+  "algorithm": "Loop quartic box-spline triangle subdivision",
+  "data_structure": "GC-linked half-edge triangle mesh and boundary stencils",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "branch-hinting",
+    "reference-types",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15174030268939446151"
+  ],
+  "license": "MIT"
+}

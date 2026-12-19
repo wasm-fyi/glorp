@@ -1,0 +1,33 @@
+{
+  "name": "alac-adaptive-golomb-codec",
+  "category": "Audio & DSP",
+  "algorithm": "Apple Lossless adaptive FIR + Rice bit-packer",
+  "data_structure": "Inter-channel decorrelator and adaptive Rice bit-stream",
+  "description": "Compresses stereo/multichannel PCM losslessly with adaptive prediction orders and history-tuned Golomb coding.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm64, -std=c++20 -O3 -mrelaxed-simd -mextended-const) + wasm-merge (multi-memory)",
+  "opt_profile": "-O3 -mmemory64 -mrelaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "extended-const",
+    "memory64",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1571864107137532669"
+  ],
+  "license": "MIT"
+}

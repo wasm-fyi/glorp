@@ -1,0 +1,5 @@
+name = "glorp/kron_tucker_einstein_sum"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "General Einstein summation contraction planner with DP/greedy cost-tree optimizer and strided transpose + GEMM engine"

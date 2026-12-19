@@ -1,0 +1,31 @@
+{
+  "name": "wiener-spectral-subtraction",
+  "category": "Audio & DSP",
+  "algorithm": "Ephraim-Malah MMSE STSA spectral denoiser",
+  "data_structure": "Minima-controlled recursive noise PSD and Bessel table",
+  "description": "Reduces broadband hiss without musical-noise artifacts via decision-directed SNR estimation and MMSE gain.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --runtime stub --noAssert --enable relaxed-simd)",
+  "opt_profile": "-O3 --enable relaxed-simd --enable tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3909324354286424387"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "isotropic-botsch-remeshing",
+  "category": "Geometry",
+  "description": "Improves triangle aspect ratios via iterative edge splits, collapses, valence flips, and tangential Laplacian smoothing.",
+  "algorithm": "Botsch-Kobbelt uniform target-length remesher",
+  "data_structure": "GC half-edge mesh and BVH surface reprojection tree",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "branch-hinting",
+    "reference-types",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3014576279587815718"
+  ],
+  "license": "MIT"
+}

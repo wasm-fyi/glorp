@@ -1,0 +1,37 @@
+{
+  "name": "lbm-d3q27-cascaded-clbm",
+  "category": "Fluid Dynamics & PDEs",
+  "algorithm": "D3Q27 central-moment cascaded LBM high-Re solver",
+  "data_structure": "Memory64 27-population SoA volume and Galilean moments",
+  "description": "Achieves superior numerical stability at ultra-low viscosities using 27-velocity central-moment relaxation in memory64.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 +multimemory +simd128 +extended-const)",
+  "opt_profile": "-O3 -betterC -mattr=+memory64,+multi-memory",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13951412593798635163"
+  ],
+  "license": "MIT"
+}

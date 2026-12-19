@@ -1,0 +1,63 @@
+(module
+  (import "env" "memory" (memory $m0 1))
+
+  ;; Auxiliary Memory 1 ($shell_bank): stores rest-state second fundamental form & buckling energy history
+  ;;   0x00000..0x0FFFF : up to 1024 hinge stencil rest records (32 bytes/slot: restEdgeLen, restDualArea, restTheta, restBend)
+  ;;   0x10000..0x1FFFF : up to 1024 step energy snapshots (32 bytes/slot: eMem, eBend, eKin, maxWrinkleZ)
+  ;;   0x20000..0x2003F : counters (hinge_count, snap_count)
+  (memory $shell_bank 8)
+
+  (func (export "shell_bank_reset")
+    (memory.fill $shell_bank (i32.const 0x20000) (i32.const 0) (i32.const 64))
+  )
+
+  (func (export "shell_bank_store_hinge") (param $slot i32) (param $src_ptr i32)
+    (local $dst i32)
+    (if (i32.lt_u (local.get $slot) (i32.const 1024))
+      (then
+        (local.set $dst (i32.shl (local.get $slot) (i32.const 5)))
+        (memory.copy $shell_bank $m0 (local.get $dst) (local.get $src_ptr) (i32.const 32))
+        (i32.store $shell_bank (i32.const 0x20000) (i32.add (local.get $slot) (i32.const 1)))
+      )
+    )
+  )
+
+  (func (export "shell_bank_commit_step") (param $e_mem f64) (param $e_bend f64) (param $e_kin f64) (param $max_z f64)
+    (local $cnt i32)
+    (local $dst i32)
+    (local.set $cnt (i32.load $shell_bank (i32.const 0x20004)))
+    (if (i32.lt_u (local.get $cnt) (i32.const 1024))
+      (then
+        (local.set $dst (i32.add (i32.const 0x10000) (i32.shl (local.get $cnt) (i32.const 5))))
+        (f64.store $shell_bank (local.get $dst) (local.get $e_mem))
+        (f64.store $shell_bank (i32.add (local.get $dst) (i32.const 8)) (local.get $e_bend))
+        (f64.store $shell_bank (i32.add (local.get $dst) (i32.const 16)) (local.get $e_kin))
+        (f64.store $shell_bank (i32.add (local.get $dst) (i32.const 24)) (local.get $max_z))
+        (i32.store $shell_bank (i32.const 0x20004) (i32.add (local.get $cnt) (i32.const 1)))
+      )
+    )
+  )
+
+  (func (export "shell_bank_digest") (result i64)
+    (local $h i64)
+    (local $cnt i32)
+    (local $i i32)
+    (local $off i32)
+    (local.set $h (i64.const 0xcbf29ce484222325))
+    (local.set $cnt (i32.load $shell_bank (i32.const 0x20004)))
+    (local.set $i (i32.const 0))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_u (local.get $i) (local.get $cnt)))
+        (local.set $off (i32.add (i32.const 0x10000) (i32.shl (local.get $i) (i32.const 5))))
+        (local.set $h (i64.mul (i64.xor (local.get $h) (i64.load $shell_bank (local.get $off))) (i64.const 0x100000001b3)))
+        (local.set $h (i64.mul (i64.xor (local.get $h) (i64.load $shell_bank (i32.add (local.get $off) (i32.const 8)))) (i64.const 0x100000001b3)))
+        (local.set $h (i64.mul (i64.xor (local.get $h) (i64.load $shell_bank (i32.add (local.get $off) (i32.const 16)))) (i64.const 0x100000001b3)))
+        (local.set $h (i64.mul (i64.xor (local.get $h) (i64.load $shell_bank (i32.add (local.get $off) (i32.const 24)))) (i64.const 0x100000001b3)))
+        (local.set $i (i32.add (local.get $i) (i32.const 1)))
+        (br $lp)
+      )
+    )
+    (local.get $h)
+  )
+)

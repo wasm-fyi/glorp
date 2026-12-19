@@ -1,0 +1,36 @@
+{
+  "name": "cairo-traps-mem64",
+  "category": "2D Graphics & Rendering",
+  "description": "Bentley-Ottmann exact planar line-segment intersection and monotone trapezoidation storing large CAD tessellation slabs in memory64.",
+  "algorithm": "Bentley-Ottmann tessellation into memory64 traps",
+  "data_structure": "Memory64 event sweep + sorted edge trapezoid slab",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +simd128+relaxed_simd+tail_call+extended_const+multimemory) + wasm-merge",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13298909307885007844"
+  ],
+  "license": "MIT"
+}

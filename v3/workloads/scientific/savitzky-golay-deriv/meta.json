@@ -1,0 +1,35 @@
+{
+  "name": "savitzky-golay-deriv",
+  "category": "Scientific Computing",
+  "description": "Smooths noisy spectroscopic signals while preserving peak heights and computing exact smoothed first/second derivatives.",
+  "algorithm": "Savitzky-Golay polynomial filter & derivs",
+  "data_structure": "Vandermonde least-squares convolution kernel weights",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) + clang 23.1.2 (wasm32, +relaxed-simd+tail-call)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +relaxed-simd,+tail-call",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.3",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2309421280188798440"
+  ],
+  "license": "MIT"
+}

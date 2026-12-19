@@ -1,0 +1,32 @@
+{
+  "name": "fastslam-2-rao-blackwell",
+  "category": "Robotics, Control & SLAM",
+  "algorithm": "FastSLAM 2.0 Rao-Blackwellized particle SLAM",
+  "data_structure": "GC per-particle landmark EKF KD-tree copy-on-write",
+  "description": "Maintains simultaneous pose and landmark maps per particle cleanly using GC structural tree sharing.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mrelaxed-simd -mtail-call) + wasm-merge (gc, typed-function-references, tail-call)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11969678698692675877"
+  ],
+  "license": "MIT"
+}

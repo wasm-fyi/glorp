@@ -1,0 +1,32 @@
+{
+  "name": "umhexagons-asymmetric-me",
+  "category": "Video Codecs & Processing",
+  "algorithm": "Unsymmetrical-cross multi-hexagon motion search",
+  "data_structure": "Multi-stage MV candidate predictor and early-exit tree",
+  "description": "Combines cross, multi-hexagon, and diamond search grids to approach full-search PSNR at a fraction of operations.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --runtime stub --noAssert --enable simd) + wasm-merge (multi-memory, extended-const, typed-function-references)",
+  "opt_profile": "-O3 --enable gc --enable typed-function-references",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "extended-const",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6867593555046042057"
+  ],
+  "license": "MIT"
+}

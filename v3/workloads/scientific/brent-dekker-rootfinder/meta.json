@@ -1,0 +1,32 @@
+{
+  "name": "brent-dekker-rootfinder",
+  "category": "Scientific Computing",
+  "description": "Finds guaranteed-bracketed roots and golden-section/parabolic minima of transcendental equations with superlinear speed.",
+  "algorithm": "Brent-Dekker hybrid root & 1D minimization",
+  "data_structure": "Bracket interval state with inverse quadratic interpolation",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0)",
+  "opt_profile": "handwritten-wasm3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4347685122973012643"
+  ],
+  "license": "MIT"
+}

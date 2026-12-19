@@ -1,0 +1,35 @@
+{
+  "name": "usd-scene-delegate-gc",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "USD-inspired 3D scene composition engine resolving hierarchical prim references, variant-set selections, and inherited material bindings on WasmGC.",
+  "algorithm": "USD-style hierarchical prim/variant/material DAG",
+  "data_structure": "WasmGC composed prim tree + property arc resolver",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (hashmap, buffer, math)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1920818994703518"
+  ],
+  "license": "MIT"
+}

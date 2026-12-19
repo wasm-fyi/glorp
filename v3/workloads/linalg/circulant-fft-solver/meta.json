@@ -1,0 +1,50 @@
+{
+  "name": "circulant-fft-solver",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Circulant diagonalization via radix-2 DFT",
+  "data_structure": "First-column generator vector and complex spectrum array",
+  "description": "Solves cyclic convolution linear systems C*x = b in O(n log n) via eigenvalue diagonalization in the Fourier domain.",
+  "language": "Rust",
+  "compiler": "rustc (wasm32-unknown-unknown, opt-level=3 +relaxed-simd,+tail-call,+extended-const)",
+  "opt_profile": "opt-level=3 +relaxed-simd,+tail-call",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "rustfft",
+      "version": "6.4.1",
+      "repository": "https://github.com/ejmahler/RustFFT",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "num-complex",
+      "version": "0.4.6",
+      "repository": "https://github.com/rust-num/num-complex",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13784608754528682841"
+  ],
+  "license": "MIT"
+}

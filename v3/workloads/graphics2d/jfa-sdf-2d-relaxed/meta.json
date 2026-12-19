@@ -1,0 +1,47 @@
+{
+  "name": "jfa-sdf-2d-relaxed",
+  "category": "2D Graphics & Rendering",
+  "description": "Jump Flooding Algorithm (JFA) computing exact-quality 2D Euclidean Voronoi diagrams and multi-channel Signed Distance Fields in O(log N) passes.",
+  "algorithm": "Jump Flooding Algorithm (JFA) 2D Voronoi & SDF",
+  "data_structure": "Ping-pong coordinate grids + relaxed-SIMD min-dist",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -Os -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "qoi + xxHash",
+    "version": "master / v0.8.2",
+    "repository": "https://github.com/phoboslab/qoi",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "upstream_libraries": [
+    {
+      "name": "qoi",
+      "version": "master",
+      "repository": "https://github.com/phoboslab/qoi",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9919065849800986230"
+  ],
+  "license": "MIT"
+}

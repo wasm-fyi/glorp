@@ -1,0 +1,32 @@
+{
+  "name": "sf2-soundfont-envelope-mixer",
+  "category": "Audio & DSP",
+  "algorithm": "SoundFont2 modulator + loop-point sample mixer",
+  "data_structure": "Memory64 SF2 PCM bank and GC preset/zone hierarchy",
+  "description": "Renders multi-gigabyte SoundFont2 instrument banks with per-voice DAHDSR envelopes and crossfaded sample loops.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23.1.7 + wasm-merge (extended-const, branch-hinting)",
+  "opt_profile": "-O3 -release -mattr=+memory64,+relaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "extended-const",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10541863819836280547"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "volumetric-cloud-worley",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Volumetric 3D cloudscape raymarcher combining multi-octave Perlin-Worley density fields, Beer-powder scattering, and blue-noise jitter.",
+  "algorithm": "Raymarched Worley-Perlin cumulus + powder effect",
+  "data_structure": "3D Worley/Perlin tileable LUT + dual-lobe HG + beer",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe) + wasm-merge (multi-memory, relaxed-simd, tail-call)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.math)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2066929826483328084"
+  ],
+  "license": "MIT"
+}

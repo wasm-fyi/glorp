@@ -1,0 +1,32 @@
+{
+  "name": "kalman-sort-multi-tracker",
+  "category": "Video Codecs & Processing",
+  "algorithm": "SORT Hungarian IoU + Kalman multi-object tracker",
+  "data_structure": "GC active track pool, IoU cost matrix, and 8-state EKF",
+  "description": "Associates frame detections into persistent multi-object trajectories via Hungarian matching and Kalman prediction.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-merge (exceptions) + wasm-opt -O3 --enable-gc",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1653074814103856112"
+  ],
+  "license": "MIT"
+}

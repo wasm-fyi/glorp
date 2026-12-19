@@ -1,0 +1,32 @@
+{
+  "name": "prm-probabilistic-roadmap",
+  "category": "Robotics, Control & SLAM",
+  "algorithm": "Multi-query PRM roadmap builder + A* query",
+  "data_structure": "GC undirected k-nearest visibility roadmap graph",
+  "description": "Precomputes reusable collision-free configuration-space roadmaps for rapid multi-goal industrial cell planning.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -mrelaxed-simd -mtail-call + wasm-merge WasmGC)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15722400802871478573"
+  ],
+  "license": "MIT"
+}

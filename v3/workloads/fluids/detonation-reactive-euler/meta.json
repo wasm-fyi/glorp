@@ -1,0 +1,32 @@
+{
+  "name": "detonation-reactive-euler",
+  "category": "Fluid Dynamics & PDEs",
+  "algorithm": "Arrhenius chemical-kinetics reactive Euler solver",
+  "data_structure": "Memory64 stiff ODE reaction + WENO5 shock hydrodynamics",
+  "description": "Models cellular gaseous detonation waves and Chapman-Jouguet shock coupling with stiff Arrhenius chemistry.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23 (wasm64, +relaxed-simd,+multimemory) + wasm-merge 130",
+  "opt_profile": "-O3 -betterC -mattr=+memory64,+multi-memory",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17394389892837832121"
+  ],
+  "license": "MIT"
+}

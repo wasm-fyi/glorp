@@ -1,0 +1,39 @@
+{
+  "name": "cyclic-reduction-tridiag",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Odd-even cyclic reduction tridiagonal solver",
+  "data_structure": "Log-depth strided elimination levels array",
+  "description": "Eliminates odd-indexed unknowns across log2(n) levels for tridiagonal systems with vector-friendly parallel stride access.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast +simd128 +relaxed-simd +tail-call +extended-const +multimemory)",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "Zig Standard Library (std.hash.XxHash64, std.math)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8056414445140531696"
+  ],
+  "license": "MIT"
+}

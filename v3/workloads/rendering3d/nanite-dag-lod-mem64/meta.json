@@ -1,0 +1,36 @@
+{
+  "name": "nanite-dag-lod-mem64",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Nanite-inspired virtualized micropolygon cluster-DAG engine selecting screen-error-bounded LOD cuts across huge meshes in memory64.",
+  "algorithm": "Cluster DAG continuous LOD & software raster (mem64)",
+  "data_structure": "Memory64 cluster-group LOD DAG + cut-error selector",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.hash.Wyhash, std.sort, std.math)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4375703981911232486"
+  ],
+  "license": "MIT"
+}

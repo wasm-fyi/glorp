@@ -1,0 +1,5 @@
+name = "glorp/cover_tree_exact_knn"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Beygelzimer multi-scale Cover Tree exact k-NN index in WasmGC"

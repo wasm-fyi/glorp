@@ -1,0 +1,47 @@
+#pragma once
+#include <cstddef>
+#include <utility>
+#include "glorp_shim.h"
+
+inline void* operator new(size_t, void* p) noexcept { return p; }
+
+namespace std {
+
+template <typename T>
+class allocator {
+public:
+    using value_type = T;
+    allocator() noexcept = default;
+    template <typename U> allocator(const allocator<U>&) noexcept {}
+
+    T* allocate(size_t n) {
+        return static_cast<T*>(glorp_malloc(n * sizeof(T)));
+    }
+    void deallocate(T* p, size_t) noexcept {
+        glorp_free(p);
+    }
+};
+
+template <typename Alloc>
+struct allocator_traits {
+    using allocator_type = Alloc;
+    using value_type = typename Alloc::value_type;
+    using pointer = value_type*;
+
+    static pointer allocate(Alloc& a, size_t n) {
+        return a.allocate(n);
+    }
+    static void deallocate(Alloc& a, pointer p, size_t n) noexcept {
+        a.deallocate(p, n);
+    }
+    template <typename T, typename... Args>
+    static void construct(Alloc&, T* p, Args&&... args) {
+        ::new (static_cast<void*>(p)) T(std::forward<Args>(args)...);
+    }
+    template <typename T>
+    static void destroy(Alloc&, T* p) {
+        p->~T();
+    }
+};
+
+}

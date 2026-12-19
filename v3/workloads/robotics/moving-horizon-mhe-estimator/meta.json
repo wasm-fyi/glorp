@@ -1,0 +1,36 @@
+{
+  "name": "moving-horizon-mhe-estimator",
+  "category": "Robotics, Control & SLAM",
+  "description": "Estimates constrained robot states and contact disturbances over sliding time windows with inequality bounds.",
+  "algorithm": "Sliding-window Moving Horizon Nonlinear Estimator",
+  "data_structure": "Fixed-lag factor window and Gauss-Newton marginalizer",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -flto -mrelaxed-simd -mtail-call) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting",
+    "tail-call",
+    "simd128",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "407864994334669277"
+  ],
+  "license": "MIT"
+}

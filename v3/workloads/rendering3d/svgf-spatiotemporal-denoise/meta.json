@@ -1,0 +1,35 @@
+{
+  "name": "svgf-spatiotemporal-denoise",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Schied Spatiotemporal Variance-Guided Filtering (SVGF) denoiser tracking per-pixel luminance variance history to clean 1-spp path-traced frames.",
+  "algorithm": "SVGF spatiotemporal variance-guided 1-spp denoiser",
+  "data_structure": "Temporal moments + 5-pass variance-weighted À-Trous",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (buffer, hashmap)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3263150469188897185"
+  ],
+  "license": "MIT"
+}

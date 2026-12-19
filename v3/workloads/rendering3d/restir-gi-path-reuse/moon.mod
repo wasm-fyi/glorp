@@ -1,0 +1,5 @@
+name = "glorp/restir_gi_path_reuse"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "ReSTIR Global Illumination 1-bounce Jacobian spatial-temporal path reuse engine on WasmGC"

@@ -1,0 +1,33 @@
+{
+  "name": "css-paint-box-shadow",
+  "category": "2D Graphics & Rendering",
+  "description": "CSS `box-shadow` fast renderer computing a minimal symmetric blurred corner patch with spread-radius scaling via relaxed-SIMD.",
+  "algorithm": "9-tap separable Gaussian & spread box-shadow",
+  "data_structure": "Minimal corner-patch cache + relaxed-SIMD blur",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17751621820975938760"
+  ],
+  "license": "MIT"
+}

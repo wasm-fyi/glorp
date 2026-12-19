@@ -1,0 +1,42 @@
+{
+  "name": "voxel-cone-tracing-gi",
+  "category": "3D Rendering & Ray Tracing",
+  "algorithm": "Crassin Voxel Cone Tracing (VXGI) 3D clipmap GI",
+  "data_structure": "Anisotropic 6-face 3D mipmap clipmap + cone march",
+  "description": "Crassin Voxel Cone Tracing (VXGI) real-time GI engine tracing diffuse and specular cones through anisotropic pre-filtered 3D voxel clipmaps.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const -mtail-call)",
+  "opt_profile": "-O2",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "stb",
+      "version": "master",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15862817883917527867"
+  ],
+  "license": "MIT"
+}

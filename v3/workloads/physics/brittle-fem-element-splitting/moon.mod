@@ -1,0 +1,5 @@
+name = "glorp/brittle_fem_element_splitting"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Dynamic brittle fracture FEM engine with principal-stress eigensolver and adaptive crack-tip tetrahedral splitting on WasmGC"

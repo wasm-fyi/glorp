@@ -1,0 +1,5 @@
+name = "glorp/loop_triangle_subdivision"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Loop quartic box-spline triangle subdivision over GC-linked half-edge meshes"

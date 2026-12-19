@@ -1,0 +1,31 @@
+{
+  "name": "stomp-stochastic-traj-opt",
+  "category": "Robotics, Control & SLAM",
+  "algorithm": "STOMP derivative-free noisy-rollout optimizer",
+  "data_structure": "Correlated covariance noise sampler and probability blend",
+  "description": "Optimizes non-differentiable grasp and obstacle-clearance costs via smooth stochastic trajectory perturbations.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -mrelaxed-simd -mtail-call + wasm-merge branch-hinting)",
+  "opt_profile": "-O3 -flto -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12721177211607612513"
+  ],
+  "license": "MIT"
+}

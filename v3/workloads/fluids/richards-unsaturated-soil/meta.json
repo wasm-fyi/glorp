@@ -1,0 +1,40 @@
+{
+  "name": "richards-unsaturated-soil",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Models nonlinear rainwater infiltration and root-zone moisture movement in variably saturated soils.",
+  "algorithm": "Van Genuchten-Mualem nonlinear Richards PDE",
+  "data_structure": "Picard/Newton moisture-retention solver on 3D soil grid",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mrelaxed-simd + wasm-merge exceptions/typed-function-references)",
+  "opt_profile": "-O3 -mrelaxed-simd -fwasm-exceptions",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "stb_perlin",
+      "version": "master",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "typed-function-references",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "177526554886898543"
+  ],
+  "license": "MIT"
+}

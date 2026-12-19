@@ -1,0 +1,23 @@
+[package]
+name = "informed-rrt-star-ellipsoid"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+nalgebra = { version = "0.33.3", default-features = false, features = ["libm", "alloc"] }
+libm = "0.2.16"
+ordered-float = { version = "4.6.0", default-features = false }
+rand_chacha = { version = "0.3.1", default-features = false }
+xxhash-rust = { version = "0.8.21", features = ["xxh64"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

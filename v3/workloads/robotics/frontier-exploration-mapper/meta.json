@@ -1,0 +1,32 @@
+{
+  "name": "frontier-exploration-mapper",
+  "category": "Robotics, Control & SLAM",
+  "algorithm": "Wavefront Frontier Detection autonomous explorer",
+  "data_structure": "GC frontier-cluster BFS queue and info-gain scorer",
+  "description": "Autonomously guides mobile robots toward unknown map boundaries by clustering occupancy frontiers and scoring path cost.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mrelaxed-simd -mtail-call) + wasm-merge (gc, typed-function-references, tail-call)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12764588174295498154"
+  ],
+  "license": "MIT"
+}

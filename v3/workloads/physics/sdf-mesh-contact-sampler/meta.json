@@ -1,0 +1,32 @@
+{
+  "name": "sdf-mesh-contact-sampler",
+  "category": "Physics & Simulation",
+  "algorithm": "Memory64 SDF trilinear-gradient contact sampler",
+  "data_structure": "Memory64 3D float SDF volume and hull sample vertices",
+  "description": "Generates fast multi-point contacts between complex concave meshes and dynamic hulls via prebaked 64-bit SDF grids.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (memory64, multi-memory, relaxed-simd)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+multi_memory",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.math, std.sort, std.hash.Fnv1a_64)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10366482061419965471"
+  ],
+  "license": "MIT"
+}

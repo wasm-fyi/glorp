@@ -1,0 +1,35 @@
+{
+  "name": "vandermonde-bjoerck-pereyra",
+  "category": "Linear Algebra & Solvers",
+  "description": "Solves ill-conditioned polynomial Vandermonde systems in O(n^2) without forming the explicit matrix via Newton divided differences.",
+  "algorithm": "Bjoerck-Pereyra O(n^2) Vandermonde solver",
+  "data_structure": "Node abscissa array and Newton divided-difference table",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, lto=thin, +simd128 +relaxed-simd +tail-call +extended-const +bulk-memory)",
+  "opt_profile": "opt-level=3 lto=thin +relaxed-simd,+extended-const",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "smallvec + libm + xxhash-rust",
+    "version": "1.16.6 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/servo/rust-smallvec",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5720877901119422797"
+  ],
+  "license": "MIT"
+}

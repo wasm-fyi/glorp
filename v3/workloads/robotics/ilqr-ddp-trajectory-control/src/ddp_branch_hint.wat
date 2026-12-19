@@ -1,0 +1,70 @@
+(module
+  (import "main" "memory" (memory $m0 i64 1))
+
+  ;; Wasm 3.0 branch-hinted Armijo sufficient decrease check for DDP line search.
+  ;; Expected decrease: expected = -(alpha * d1 + 0.5 * alpha * alpha * d2).
+  ;; Most line-search probes at alpha=1.0 or first few backtracks succeed when well-conditioned.
+  (func (export "ddp_armijo_accept_hint")
+    (param $cost_new f64) (param $cost_old f64) (param $d1 f64) (param $d2 f64) (param $alpha f64)
+    (result i32)
+    (local $expected f64)
+    (local $actual f64)
+    (local $ratio f64)
+    (local.set $actual (f64.sub (local.get $cost_old) (local.get $cost_new)))
+    (local.set $expected
+      (f64.neg
+        (f64.add
+          (f64.mul (local.get $alpha) (local.get $d1))
+          (f64.mul (f64.const 0.5) (f64.mul (f64.mul (local.get $alpha) (local.get $alpha)) (local.get $d2))))))
+    (@metadata.code.branch_hint "\00")
+    (if (f64.le (local.get $expected) (f64.const 1e-12))
+      (then
+        (@metadata.code.branch_hint "\01")
+        (if (f64.lt (local.get $cost_new) (local.get $cost_old))
+          (then (return (i32.const 1)))
+        )
+        (return (i32.const 0))
+      )
+    )
+    (local.set $ratio (f64.div (local.get $actual) (local.get $expected)))
+    (@metadata.code.branch_hint "\01")
+    (if (f64.ge (local.get $ratio) (f64.const 1e-4))
+      (then (return (i32.const 1)))
+    )
+    (i32.const 0)
+  )
+
+  ;; Branch-hinted memory64 box constraint clamping on control vector u[0..nu)
+  (func (export "ddp_clamp_box_hint")
+    (param $u_ptr i64) (param $umin_ptr i64) (param $umax_ptr i64) (param $nu i32)
+    (local $i i32)
+    (local $off i64)
+    (local $val f64)
+    (local $lo f64)
+    (local $hi f64)
+    (local.set $i (i32.const 0))
+    (loop $L
+      (if (i32.lt_s (local.get $i) (local.get $nu))
+        (then
+          (local.set $off (i64.shl (i64.extend_i32_s (local.get $i)) (i64.const 3)))
+          (local.set $val (f64.load $m0 (i64.add (local.get $u_ptr) (local.get $off))))
+          (local.set $lo (f64.load $m0 (i64.add (local.get $umin_ptr) (local.get $off))))
+          (local.set $hi (f64.load $m0 (i64.add (local.get $umax_ptr) (local.get $off))))
+          (@metadata.code.branch_hint "\00")
+          (if (f64.lt (local.get $val) (local.get $lo))
+            (then (local.set $val (local.get $lo)))
+            (else
+              (@metadata.code.branch_hint "\00")
+              (if (f64.gt (local.get $val) (local.get $hi))
+                (then (local.set $val (local.get $hi)))
+              )
+            )
+          )
+          (f64.store $m0 (i64.add (local.get $u_ptr) (local.get $off)) (local.get $val))
+          (local.set $i (i32.add (local.get $i) (i32.const 1)))
+          (br $L)
+        )
+      )
+    )
+  )
+)

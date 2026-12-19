@@ -1,0 +1,5 @@
+name = "glorp/vatti_scanbeam_polygon_boolean"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Vatti scan-beam arbitrary integer polygon boolean clipper and offsetter on WasmGC"

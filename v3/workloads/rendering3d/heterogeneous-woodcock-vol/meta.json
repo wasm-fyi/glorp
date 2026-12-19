@@ -1,0 +1,35 @@
+{
+  "name": "heterogeneous-woodcock-vol",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Unbiased heterogeneous participating-media path tracer using Woodcock delta-tracking and residual ratio-tracking for smoke, fire, and clouds.",
+  "algorithm": "Woodcock delta-tracking & ratio-tracking volume",
+  "data_structure": "Majorant voxel grid + unbiased null-collision walk",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (math, buffer)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9621698909058872837"
+  ],
+  "license": "MIT"
+}

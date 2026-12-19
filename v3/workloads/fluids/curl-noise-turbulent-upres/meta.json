@@ -1,0 +1,43 @@
+{
+  "name": "curl-noise-turbulent-upres",
+  "category": "Fluid Dynamics & PDEs",
+  "algorithm": "Wavelet-turbulence & curl-noise smoke upres",
+  "data_structure": "Coarse velocity field + 3D wavelet band-pass energy",
+  "description": "Adds crisp billowing sub-grid wisps to low-resolution smoke simulations without re-running expensive pressure solves.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mrelaxed-simd -fwasm-exceptions) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O3 -mrelaxed-simd -fwasm-exceptions",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "stb_perlin",
+      "version": "0.6",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting",
+    "exceptions",
+    "simd128",
+    "tail-call",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2382313363364990829"
+  ],
+  "license": "MIT"
+}

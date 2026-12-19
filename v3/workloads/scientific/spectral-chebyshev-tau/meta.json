@@ -1,0 +1,38 @@
+{
+  "name": "spectral-chebyshev-tau",
+  "category": "Scientific Computing",
+  "description": "Solves Orr-Sommerfeld and nonlinear boundary-value problems to exponential spectral accuracy using Chebyshev-Tau differentiation matrices.",
+  "algorithm": "Chebyshev-Tau spectral boundary-value solver",
+  "data_structure": "Chebyshev modal coefficients and sparse quasi-tridiagonal matrix",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall, +simd128+relaxed-simd+tail-call)",
+  "opt_profile": "wasm64 ReleaseSmall +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13227776872229913021"
+  ],
+  "license": "MIT"
+}

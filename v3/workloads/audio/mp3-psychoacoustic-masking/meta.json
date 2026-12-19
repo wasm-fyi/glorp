@@ -1,0 +1,31 @@
+{
+  "name": "mp3-psychoacoustic-masking",
+  "category": "Audio & DSP",
+  "algorithm": "ISO 11172-3 Bark simultaneous masking model",
+  "data_structure": "FFT tonality index and spreading-function matrix",
+  "description": "Computes per-band Signal-to-Mask Ratios to hide quantization noise below the human auditory masking threshold.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --runtime stub --enable simd --enable relaxed-simd) + wasm-merge (tail-call)",
+  "opt_profile": "-O3 --enable gc --enable typed-function-references",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6544688121145492112"
+  ],
+  "license": "MIT"
+}

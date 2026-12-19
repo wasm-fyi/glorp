@@ -1,0 +1,5 @@
+name = "glorp/usd_scene_delegate_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "USD-inspired 3D scene composition engine resolving hierarchical prim references, variant-set selections, and inherited material bindings on WasmGC"

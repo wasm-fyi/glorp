@@ -1,0 +1,31 @@
+{
+  "name": "weiler-atherton-poly-clip",
+  "category": "Geometry",
+  "algorithm": "Weiler-Atherton concave polygon boundary clipper",
+  "data_structure": "GC bidirectional subject/clipper crossing vertex graph",
+  "description": "Clips concave polygons with islands against concave windows by tracing intersecting entry/exit cycles.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (math)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15079586882537194727"
+  ],
+  "license": "MIT"
+}

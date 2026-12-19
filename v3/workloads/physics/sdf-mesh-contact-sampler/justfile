@@ -1,0 +1,25 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    zig build -Doptimize=ReleaseFast
+    wasm-tools parse src/sdf_bank.wat -o sdf_bank.wasm
+    wasm-merge zig-out/bin/sdf-mesh-contact-sampler.wasm main sdf_bank.wasm sdf_bank \
+        --enable-memory64 --enable-multimemory --enable-simd --enable-relaxed-simd \
+        --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals --enable-multivalue --enable-reference-types \
+        --enable-extended-const -o out.wasm
+    rm -rf .zig-cache zig-out sdf_bank.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf .zig-cache zig-out sdf_bank.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm 2>/dev/null || true; fi

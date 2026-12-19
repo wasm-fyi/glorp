@@ -1,0 +1,31 @@
+{
+  "name": "camshift-meanshift-tracker",
+  "category": "Video Codecs & Processing",
+  "description": "Tracks non-rigid colored objects across scale and rotation changes via mean-shift centroid convergence.",
+  "algorithm": "CAMShift HSV backprojection bounding tracker",
+  "data_structure": "16-bin Hue histogram and 2nd-moment ellipse fitter",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-opt -O3",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17500776424285194986"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "sph-viscoelastic-nonnewtonian",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Models thixotropic paint, mudslides, and Weissenberg rod-climbing polymers with evolving stress tensors.",
+  "algorithm": "Herschel-Bulkley shear-thinning viscoelastic SPH",
+  "data_structure": "Per-particle deviatoric stress tensor and Oldroyd-B step",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mrelaxed-simd -mtail-call + wasm-merge exceptions)",
+  "opt_profile": "-O3 -mrelaxed-simd -fwasm-exceptions",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "tail-call",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6339275982562362644"
+  ],
+  "license": "MIT"
+}

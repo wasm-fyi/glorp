@@ -1,0 +1,33 @@
+{
+  "name": "epzs-predictive-motion-est",
+  "category": "Video Codecs & Processing",
+  "description": "Accelerates motion estimation by testing spatially and temporally correlated predictor vectors before local search.",
+  "algorithm": "Enhanced Predictive Zonal Search MV estimator",
+  "data_structure": "Spatial-temporal median MV cache and diamond refiner",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm64, -O3 -mrelaxed-simd -mextended-const) + wasm-merge (multi-memory)",
+  "opt_profile": "-O3 -mmemory64 -mextended-const",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "multi-memory",
+    "memory64",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11711738380169353362"
+  ],
+  "license": "MIT"
+}

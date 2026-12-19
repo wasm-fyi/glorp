@@ -1,0 +1,31 @@
+{
+  "name": "rigid-body-voronoi-fracture-dyn",
+  "category": "Physics & Simulation",
+  "algorithm": "Dynamic impulse-threshold Voronoi shatter engine",
+  "data_structure": "GC dynamic island splitter and runtime convex hull builder",
+  "description": "Triggers runtime Voronoi fracture on stressed structural beams and spawns inertia-conserving rigid debris.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (release --target wasm-gc)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6336564333667846934"
+  ],
+  "license": "MIT"
+}

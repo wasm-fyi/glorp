@@ -1,0 +1,35 @@
+{
+  "name": "fsr2-upscale-reconstruct",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "FSR2-inspired spatiotemporal upscaler accumulating jittered sub-pixel samples with depth-dilated motion vectors and Lanczos kernels via relaxed-SIMD.",
+  "algorithm": "Spatiotemporal Lanczos jitter upscaler (relaxed)",
+  "data_structure": "Reactive mask + depth-dilated velocity + Lanczos",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (math, buffer)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10099073955751852250"
+  ],
+  "license": "MIT"
+}

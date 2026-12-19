@@ -1,0 +1,31 @@
+{
+  "name": "winged-edge-manifold-repair",
+  "category": "Geometry",
+  "algorithm": "Winged-edge non-manifold stitcher and hole filler",
+  "data_structure": "GC winged-edge topological graph and boundary cycles",
+  "description": "Repairs T-junctions, inverted winding, and holes in CAD triangle soups by rebuilding manifold winged-edge links.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (deque, hashmap)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14206369988239433079"
+  ],
+  "license": "MIT"
+}

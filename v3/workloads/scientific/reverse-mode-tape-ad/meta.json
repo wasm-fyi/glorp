@@ -1,0 +1,33 @@
+{
+  "name": "reverse-mode-tape-ad",
+  "category": "Scientific Computing",
+  "description": "Records computational DAGs onto a linear Wengert tape and backpropagates scalar-loss adjoints in a single reverse pass.",
+  "algorithm": "Wengert tape reverse-mode autodiff engine",
+  "data_structure": "Flat opcode/adjoint Wengert tape arena and backward sweep loop",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17860686084509540364"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/hair_dual_scatter_marsch"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Physically based Chiang/Marschner hair BSDF paired with Zinke dual-scattering forward/backward attenuation for multi-bounce fur rendering"

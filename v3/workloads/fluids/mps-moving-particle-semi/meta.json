@@ -1,0 +1,33 @@
+{
+  "name": "mps-moving-particle-semi",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Models violent ship-slamming free-surface impacts using semi-implicit Laplacian particle interaction matrices.",
+  "algorithm": "Koshizuka Moving Particle Semi-implicit solver",
+  "data_structure": "Particle number-density matrix and CG Poisson solver",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23 (wasm64, +relaxed-simd) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O3 -release -mattr=+memory64,+relaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "extended-const",
+    "branch-hinting",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9968240675589412642"
+  ],
+  "license": "MIT"
+}

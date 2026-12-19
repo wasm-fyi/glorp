@@ -1,0 +1,5 @@
+name = "glorp/grobner_buchberger_poly"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Reduced Groebner basis computer algebra engine over GF(p) using Buchberger's algorithm, Gebauer-Moller pair pruning, sugar selection, and Hilbert/quotient-ring invariants"

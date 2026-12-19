@@ -1,0 +1,47 @@
+{
+  "name": "stokes-creeping-microfluidics",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Models viscous creeping laminar mixing and droplet sorting inside microfluidic T-junction channels.",
+  "algorithm": "Stokes equation low-Reynolds lab-on-a-chip solver",
+  "data_structure": "Saddle-point Uzawa pressure-velocity sparse solver",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -mrelaxed-simd -fwasm-exceptions) + wasm-merge (multi-memory)",
+  "opt_profile": "-O3 -mrelaxed-simd -fwasm-exceptions",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "stb_perlin",
+      "version": "0.6",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "multi-memory",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "extended-const",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11188664205632505723"
+  ],
+  "license": "MIT"
+}

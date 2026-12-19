@@ -1,0 +1,5 @@
+name = "glorp/edge_collapse_progressive_mesh"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Hoppe Progressive Mesh LOD vertex-split stream with QEM edge collapse in WasmGC"

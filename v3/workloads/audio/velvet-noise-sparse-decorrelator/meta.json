@@ -1,0 +1,31 @@
+{
+  "name": "velvet-noise-sparse-decorrelator",
+  "category": "Audio Synthesis & DSP",
+  "algorithm": "Ternary velvet-noise sparse stereo decorrelator",
+  "data_structure": "Sparse +/-1 impulse index offset table",
+  "description": "Creates transparent stereo widening and diffuse reverb tails with minimal multiplications using sparse velvet impulses.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0) + wasm-opt 130 (-O3 --all-features)",
+  "opt_profile": "wasm-tools parse + wasm-opt -O3 --all-features",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10323344127791509294"
+  ],
+  "license": "MIT"
+}

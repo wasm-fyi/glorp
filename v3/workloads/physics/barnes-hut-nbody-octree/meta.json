@@ -1,0 +1,31 @@
+{
+  "name": "barnes-hut-nbody-octree",
+  "category": "Physics & Simulation",
+  "description": "Simulates colliding galaxies and globular clusters in O(N log N) using hierarchical octree center-of-mass multipoles.",
+  "algorithm": "O(N log N) Barnes-Hut monopole octree N-body",
+  "data_structure": "GC 3D octree multipole nodes and theta opening check",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (release --target wasm-gc)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (math, deque)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10197415393350960716"
+  ],
+  "license": "MIT"
+}

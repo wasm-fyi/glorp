@@ -1,0 +1,5 @@
+name = "glorp/dsp_graph_topological_runner"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Lock-free WebAudio-style DSP DAG topological compiler, buffer-liveness colorer, and block executor"

@@ -1,0 +1,56 @@
+(module
+  ;; Wasm 3.0 exception-handling guard for Oldroyd-B high-Weissenberg stress blowup
+  ;; and shear-thinning spike recovery.
+
+  (tag $tag_wi_stress_spike (param f32))
+  (tag $tag_shear_singular (param f32))
+
+  (global $wi_caught (mut i32) (i32.const 0))
+  (global $shear_caught (mut i32) (i32.const 0))
+  (global $checks_total (mut i32) (i32.const 0))
+
+  (func (export "visco_exn_reset")
+    (global.set $wi_caught (i32.const 0))
+    (global.set $shear_caught (i32.const 0))
+    (global.set $checks_total (i32.const 0))
+  )
+
+  (func $guard_wi_inner (param $trace_tau f32) (param $shear_rate f32) (result i32)
+    (global.set $checks_total (i32.add (global.get $checks_total) (i32.const 1)))
+    (if (f32.gt (local.get $trace_tau) (f32.const 240.0))
+      (then (throw $tag_wi_stress_spike (local.get $trace_tau)))
+    )
+    (if (f32.gt (local.get $shear_rate) (f32.const 95.0))
+      (then (throw $tag_shear_singular (local.get $shear_rate)))
+    )
+    (i32.const 0)
+  )
+
+  ;; Returns 0 = OK, 1 = Oldroyd-B stress sub-step/clamp needed, 2 = shear spike damped
+  (func (export "visco_guard_weissenberg") (param $trace_tau f32) (param $shear_rate f32) (result i32)
+    (local $v f32)
+    (block $on_shear (result f32)
+      (block $on_wi (result f32)
+        (try_table (catch $tag_wi_stress_spike $on_wi) (catch $tag_shear_singular $on_shear)
+          (return (call $guard_wi_inner (local.get $trace_tau) (local.get $shear_rate)))
+        )
+        (unreachable)
+      )
+      (local.set $v)
+      (global.set $wi_caught (i32.add (global.get $wi_caught) (i32.const 1)))
+      (return (i32.const 1))
+    )
+    (local.set $v)
+    (global.set $shear_caught (i32.add (global.get $shear_caught) (i32.const 1)))
+    (i32.const 2)
+  )
+
+  (func (export "visco_exn_digest") (result i64)
+    (local $h i64)
+    (local.set $h (i64.const 14695981039346656037))
+    (local.set $h (i64.mul (i64.xor (local.get $h) (i64.extend_i32_u (global.get $checks_total))) (i64.const 1099511628211)))
+    (local.set $h (i64.mul (i64.xor (local.get $h) (i64.extend_i32_u (global.get $wi_caught))) (i64.const 1099511628211)))
+    (local.set $h (i64.mul (i64.xor (local.get $h) (i64.extend_i32_u (global.get $shear_caught))) (i64.const 1099511628211)))
+    (local.get $h)
+  )
+)

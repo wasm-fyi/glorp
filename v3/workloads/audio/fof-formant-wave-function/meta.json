@@ -1,0 +1,32 @@
+{
+  "name": "fof-formant-wave-function",
+  "category": "Audio & DSP",
+  "algorithm": "Rodet Formant Wave Function choir synthesizer",
+  "data_structure": "5-formant FOF grain generator pool with GC voice links",
+  "description": "Synthesizes expressive operatic vowel formants by overlapping exponentially damped sinusoid grain bursts.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc) + wasm-opt 130 (-O3 --enable-gc)",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16656454718817518573"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "sparse-lu-gilbert-peierls",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Gilbert-Peierls left-looking sparse LU",
+  "data_structure": "CSC input matrix, DFS topological reach stack and L/U factors",
+  "description": "Computes full sparse LU factorizations with AMD column ordering, DFS topological reachability traversal, and threshold partial pivoting.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core (hashmap, priority_queue)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14431700625093915942"
+  ],
+  "license": "MIT"
+}

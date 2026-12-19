@@ -1,0 +1,35 @@
+{
+  "name": "pls-particle-level-set",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Preserves razor-thin splashing water sheets and droplets by correcting grid level-set drift with Lagrangian markers.",
+  "algorithm": "Enright-Fedkiw Particle Level Set thin-sheet tracker",
+  "data_structure": "Memory64 level-set grid and positive/negative error seeds",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64, +relaxed-simd, +multi-memory)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+multi_memory",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "multi-memory",
+    "simd128",
+    "bulk-memory",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18401896294027393396"
+  ],
+  "license": "MIT"
+}

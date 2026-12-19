@@ -1,0 +1,42 @@
+{
+  "name": "mlt-metropolis-light",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Primary Sample Space Metropolis Light Transport (PSSMLT) focusing Monte Carlo mutations onto hard caustic and keyhole light paths.",
+  "algorithm": "Primary Sample Space Metropolis Light Transport",
+  "data_structure": "Kelemen Markov chain random-number vector + mutator",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O2 -msimd128 -mrelaxed-simd -mtail-call -mbulk-memory -mextended-const -nostdlib)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "qoi",
+      "version": "master",
+      "repository": "https://github.com/phoboslab/qoi",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6794567931274451563"
+  ],
+  "license": "MIT"
+}

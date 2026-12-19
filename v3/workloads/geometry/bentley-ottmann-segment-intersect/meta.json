@@ -1,0 +1,34 @@
+{
+  "name": "bentley-ottmann-segment-intersect",
+  "category": "Geometry",
+  "description": "Reports all k intersecting pairs among n planar segments in O((n+k) log n) using dynamic sweep-line order swapping.",
+  "algorithm": "Bentley-Ottmann sweep-line segment intersector",
+  "data_structure": "GC sweep-status balanced tree and rational event queue",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O3 --enable-gc + wasm-merge (tail-call)",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11218323773987271835"
+  ],
+  "license": "MIT"
+}

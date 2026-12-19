@@ -1,0 +1,5 @@
+name = "glorp/kalman_sort_multi_tracker"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "SORT Hungarian IoU + 8-state Extended Kalman multi-object tracker in WasmGC"

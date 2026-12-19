@@ -1,0 +1,31 @@
+{
+  "name": "opus-silk-ltp-speech-coder",
+  "category": "Audio & DSP",
+  "algorithm": "SILK long-term pitch + M-LTP speech encoder",
+  "data_structure": "LSF quantizer, 5-tap pitch predictor, and noise shaper",
+  "description": "Encodes clean intelligible speech at ultra-low bitrates via line spectral frequencies and noise-shaping quantization.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:none) -> clang 23.1.7 (-mrelaxed-simd) + wasm-merge (branch-hinting)",
+  "opt_profile": "-d:release --opt:speed -t:-mrelaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2446646055366910419"
+  ],
+  "license": "MIT"
+}

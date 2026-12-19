@@ -1,0 +1,36 @@
+{
+  "name": "biharmonic-mesh-grad",
+  "category": "2D Graphics & Rendering",
+  "description": "Biharmonic finite-element (FEM) 2D mesh gradient solver producing C1-smooth color/height interpolations across constrained interior handles.",
+  "algorithm": "Bi-Laplacian FEM solver for 2D vector mesh grad",
+  "data_structure": "Triangulated domain + sparse Bi-Laplacian CG solver",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +simd128+relaxed_simd+tail_call+extended_const+multimemory) + wasm-merge",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11868827585044497764"
+  ],
+  "license": "MIT"
+}

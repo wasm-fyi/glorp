@@ -1,0 +1,31 @@
+{
+  "name": "antipodal-grasp-point-sampler",
+  "category": "Robotics, Control & SLAM",
+  "description": "Samples kinematically reachable parallel-jaw antipodal grasps directly from noisy depth point clouds.",
+  "algorithm": "Normal-aligned antipodal 3D grasp generator",
+  "data_structure": "BVH raycast thickness check and friction-cone test",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -fwasm-exceptions -mmultivalue) + wasm-merge (exceptions, typed-function-references)",
+  "opt_profile": "-O3 -fwasm-exceptions -mmultivalue",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6159986499655413814"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/weiler_atherton_poly_clip"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Weiler-Atherton concave polygon boundary clipper with islands on WasmGC"

@@ -1,0 +1,31 @@
+{
+  "name": "quickhull-3d-polytope",
+  "category": "Geometry",
+  "description": "Constructs exact 3D convex hulls over large point clouds using conflict-list horizon ridge reattachment.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0)",
+  "opt_profile": "wasm-tools parse --wat-features=all",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "tail-call",
+    "branch-hinting",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10754296513901147006"
+  ],
+  "license": "MIT"
+}

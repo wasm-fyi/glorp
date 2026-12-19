@@ -1,0 +1,26 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo build --release --target wasm32-unknown-unknown
+    wasm-tools parse src/fmt_gc.wat -o fmt_gc.wasm
+    wasm-merge target/wasm32-unknown-unknown/release/fmt_fast_marching_tree.wasm main fmt_gc.wasm gc_fmt \
+        --enable-gc --enable-reference-types --enable-tail-call \
+        --enable-simd --enable-relaxed-simd --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-multivalue --enable-mutable-globals --enable-extended-const \
+        -o out.wasm
+    rm -rf target fmt_gc.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo clean
+    rm -f out.wasm fmt_gc.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm3 out.wasm && echo "wasm3: valid"; fi

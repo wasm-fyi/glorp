@@ -1,0 +1,58 @@
+{
+  "name": "dstar-lite-incremental-replan",
+  "category": "Robotics, Control & SLAM",
+  "algorithm": "Koenig-Likhachev D* Lite dynamic replanner",
+  "data_structure": "GC priority key heap and rhs/g-value incremental map",
+  "description": "Replans optimal shortest paths instantly when robots discover unexpected dynamic obstacles along their route.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, release +extended-const +tail-call +relaxed-simd) + wasm-merge (gc, typed-function-references, tail-call)",
+  "opt_profile": "release -C target-feature=+extended-const,+branch-hinting",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "ordered-float",
+      "version": "4.6.0",
+      "repository": "https://github.com/reem/rust-ordered-float",
+      "license": "MIT"
+    },
+    {
+      "name": "rand_chacha",
+      "version": "0.3.1",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "rustc-hash",
+      "version": "2.1.5",
+      "repository": "https://github.com/rust-lang/rustc-hash",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3482651187370190876"
+  ],
+  "license": "MIT"
+}

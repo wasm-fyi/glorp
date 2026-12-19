@@ -1,0 +1,41 @@
+{
+  "name": "radiance-cascades-3d",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "3D Radiance Cascades global illumination engine tracing nested angular ray intervals and merging cascades top-down for penumbra-accurate GI.",
+  "algorithm": "Sannikov 3D Radiance Cascades angular/spatial merge",
+  "data_structure": "Multi-cascade angular-probe mip hierarchy + trilerp",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const -nostdlib)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "meshoptimizer",
+      "version": "v0.21",
+      "repository": "https://github.com/zeux/meshoptimizer",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8356144733658480413"
+  ],
+  "license": "MIT"
+}

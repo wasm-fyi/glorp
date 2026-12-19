@@ -1,0 +1,32 @@
+{
+  "name": "opus-celt-pvq-band-coder",
+  "category": "Audio & DSP",
+  "algorithm": "CELT MDCT Pyramid Vector Quantization coder",
+  "data_structure": "Bark-band energy envelope, PVQ lattice, and range coder",
+  "description": "Encodes full-band music at low latency using normalized MDCT frequency bands and algebraic pyramid vector quantization.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (Wasm 3.0 gc, tail-call, typed-function-references)",
+  "opt_profile": "wasm-tools parse --wat-features=all",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "tail-call",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5541709175564495435"
+  ],
+  "license": "MIT"
+}

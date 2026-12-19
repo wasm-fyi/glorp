@@ -1,0 +1,39 @@
+{
+  "name": "loam-edge-planar-lidar-odom",
+  "category": "Robotics & Autonomous Systems",
+  "algorithm": "LOAM curvature edge/planar 3D LiDAR odometry",
+  "data_structure": "Memory64 scan-ring curvature index and KD-tree matcher",
+  "description": "Estimates low-drift 6-DOF odometry from spinning 3D LiDARs by matching sharp edge lines and planar patches.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm64, -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10752267010666089322"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "marching-cubes-isosurface-lod",
+  "category": "Geometry",
+  "description": "Generates crack-free multi-resolution terrain meshes across octree LOD boundaries using Lengyel Transvoxel cells.",
+  "algorithm": "Transvoxel seamless LOD Marching Cubes extractor",
+  "data_structure": "Memory64 chunked voxel octree and transition cell LUT",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, extended-const)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+extended_const",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.hash.XxHash64, std.sort.pdq, std.heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "extended-const",
+    "branch-hinting",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14627481535518622422"
+  ],
+  "license": "MIT"
+}

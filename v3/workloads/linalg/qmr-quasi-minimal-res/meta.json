@@ -1,0 +1,37 @@
+{
+  "name": "qmr-quasi-minimal-res",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Look-ahead Quasi-Minimal Residual (QMR) solver",
+  "data_structure": "Bi-Lanczos dual vectors and tridiagonal Givens factor",
+  "description": "Stabilizes bi-orthogonal Lanczos iterations for complex/nonsymmetric sparse matrices using quasi-minimal residual smoothing.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (-O3 -std=c++20 -mrelaxed-simd -mtail-call -mextended-const) + wasm-merge",
+  "opt_profile": "-O3 -std=c++20 -mrelaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "BLAKE3",
+    "version": "1.5.5",
+    "repository": "https://github.com/BLAKE3-team/BLAKE3",
+    "license": "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4587823095494590231"
+  ],
+  "license": "MIT"
+}

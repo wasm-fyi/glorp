@@ -1,0 +1,37 @@
+{
+  "name": "fast-marching-triangulated-eikonal",
+  "category": "Geometry",
+  "description": "Propagates monotonic geodesic wavefronts across acute and unfolded obtuse triangles on manifold meshes.",
+  "algorithm": "Kimmel-Sethian triangulated Fast Marching solver",
+  "data_structure": "Mesh vertex min-heap and obtuse-angle unfolding stencil",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -fwasm-exceptions -mmultivalue -msimd128 -mrelaxed-simd) + wasm-merge (multi-memory)",
+  "opt_profile": "-O3 -fwasm-exceptions -mmultivalue",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "multi-memory",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multi-value",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "937057693364983148"
+  ],
+  "license": "MIT"
+}

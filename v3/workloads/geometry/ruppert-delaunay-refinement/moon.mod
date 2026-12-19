@@ -1,0 +1,5 @@
+name = "glorp/ruppert_delaunay_refinement"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Ruppert circumcenter-insertion quality Delaunay mesher on WasmGC"

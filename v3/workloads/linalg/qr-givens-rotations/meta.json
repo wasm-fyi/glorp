@@ -1,0 +1,36 @@
+{
+  "name": "qr-givens-rotations",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Givens rotation QR decomposition",
+  "data_structure": "Banded dense f64 matrix and cosine/sine rotation pairs",
+  "description": "Zeros subdiagonal entries of tall and banded matrices incrementally using numerically stable Givens plane rotations.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (-O3 -std=c++20 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "-O3 -std=c++20 -mrelaxed-simd",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13624807788143167409"
+  ],
+  "license": "MIT"
+}

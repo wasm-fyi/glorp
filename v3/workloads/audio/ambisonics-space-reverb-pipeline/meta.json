@@ -1,0 +1,33 @@
+{
+  "name": "ambisonics-space-reverb-pipeline",
+  "category": "Audio & DSP",
+  "algorithm": "3rd-order Ambisonics + partitioned IR renderer",
+  "data_structure": "Memory64 16-channel directional IR FDL matrix",
+  "description": "Renders full 3D directional room impulse responses in 3rd-order Ambisonics for spatial VR/AR acoustics in memory64.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (multi-memory, relaxed-simd)",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+relaxed_simd",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.math)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "relaxed-simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7606481780700648917"
+  ],
+  "license": "MIT"
+}

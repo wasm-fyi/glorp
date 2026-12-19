@@ -1,0 +1,35 @@
+{
+  "name": "quantum-statevector-20q",
+  "category": "Scientific Computing",
+  "description": "Simulates multi-qubit quantum circuits implementing QFT, Grover search, and VQE variational circuits on dense complex statevectors with gate fusion.",
+  "algorithm": "Quantum circuit statevector gate simulator",
+  "data_structure": "2^n complex amplitude array and single/controlled-qubit strides",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable relaxed-simd --enable bulk-memory --runtime stub)",
+  "opt_profile": "--optimize --enable relaxed-simd --enable bulk-memory --runtime stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "949676402454096612"
+  ],
+  "license": "MIT"
+}

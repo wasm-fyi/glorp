@@ -1,0 +1,32 @@
+{
+  "name": "rrt-connect-bidirectional",
+  "category": "Robotics, Control & SLAM",
+  "algorithm": "Kuffner-LaValle bidirectional RRT-Connect planner",
+  "data_structure": "GC dual C-space trees and collision-checked steer step",
+  "description": "Plans collision-free 6/7-DOF manipulator trajectories rapidly through narrow passages by growing twin C-space trees.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mrelaxed-simd -mtail-call + wasm-merge WasmGC)",
+  "opt_profile": "-O3 -mrelaxed-simd -mtail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6093202451662255651"
+  ],
+  "license": "MIT"
+}

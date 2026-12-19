@@ -1,0 +1,5 @@
+name = "glorp/long_range_attachments_tether"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Geodesic Long-Range Attachment cloth tethers eliminating rubbery cloth sagging in high-resolution capes and flags"

@@ -1,0 +1,35 @@
+{
+  "name": "colr-v1-paint-graph",
+  "category": "2D Graphics & Rendering",
+  "description": "OpenType `COLRv1` color vector font engine evaluating nested PaintTransform, PaintRadialGradient, and PaintComposite glyph DAGs on WasmGC.",
+  "algorithm": "OpenType COLRv1 recursive color-glyph paint DAG",
+  "data_structure": "WasmGC PaintColrLayers/Gradient/Composite DAG",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8783355232895348455"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/dugdale_cohesive_zone_tear"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Dugdale cohesive-zone traction-separation cloth tearing engine with half-edge seam splitting on WasmGC"

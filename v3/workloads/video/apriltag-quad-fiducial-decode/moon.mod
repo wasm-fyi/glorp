@@ -1,0 +1,5 @@
+name = "glorp/apriltag_quad_fiducial_decode"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "AprilTag 36h11 adaptive quad detector, homography solver, and 36-bit payload decoder using Wasm 3.0 GC"

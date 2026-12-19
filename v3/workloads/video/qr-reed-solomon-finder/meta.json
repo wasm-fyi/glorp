@@ -1,0 +1,32 @@
+{
+  "name": "qr-reed-solomon-finder",
+  "category": "Video Codecs & Processing",
+  "algorithm": "QR 1:1:3:1:1 finder + GF(256) Reed-Solomon decoder",
+  "data_structure": "GC finder cluster tree, homography sampler, and GF(256) LUT",
+  "description": "Locates skewed QR matrices in video frames, rectifies perspective distortion, and corrects byte errors via Reed-Solomon.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-opt -O3 --enable-gc",
+  "opt_profile": "release --target wasm-gc + wasm-opt -O3 --enable-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13895930596603792787"
+  ],
+  "license": "MIT"
+}

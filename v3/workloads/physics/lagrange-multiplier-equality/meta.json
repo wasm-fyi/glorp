@@ -1,0 +1,35 @@
+{
+  "name": "lagrange-multiplier-equality",
+  "category": "Physics & Simulation",
+  "description": "Enforces zero-stretch mechanical linkage constraints exactly via direct sparse system factorization.",
+  "algorithm": "Direct LDL^T Lagrange multiplier joint solver",
+  "data_structure": "Sparse block-banded J*M^-1*J^T Cholesky factorization",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --enable relaxed-simd --runtime stub) + wasm-merge (tail-call, branch-hinting)",
+  "opt_profile": "-O3 --enable relaxed-simd --enable tail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "branch-hinting",
+    "relaxed-simd",
+    "simd128",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18312635709658412215"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "kinetic-mc-gillespie",
+  "category": "Scientific Computing",
+  "algorithm": "Gillespie SSA stochastic reaction network",
+  "data_structure": "Stoichiometry matrix, propensity Fenwick tree and reaction log",
+  "description": "Simulates discrete stochastic biochemical reaction networks exactly via Gillespie's Next-Reaction / Fenwick-tree direct method.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable relaxed-simd --enable bulk-memory --runtime stub) + wasm-merge (tail-call, extended-const)",
+  "opt_profile": "--optimize --enable relaxed-simd --enable bulk-memory --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14176267458574327628"
+  ],
+  "license": "MIT"
+}

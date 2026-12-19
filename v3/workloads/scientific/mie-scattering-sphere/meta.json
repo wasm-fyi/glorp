@@ -1,0 +1,37 @@
+{
+  "name": "mie-scattering-sphere",
+  "category": "Scientific Computing",
+  "algorithm": "Bohren-Huffman Mie sphere scattering",
+  "data_structure": "Riccati-Bessel upward/downward recurrence and Legendre pi/tau",
+  "description": "Computes extinction, scattering efficiencies, and angular phase functions of dielectric spheres via Bohren-Huffman multipole series.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mtail-call -fwasm-exceptions) + wasm-merge (exceptions)",
+  "opt_profile": "-O3 -msimd128 -mrelaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "446228012903204397"
+  ],
+  "license": "MIT"
+}

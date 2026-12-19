@@ -1,0 +1,33 @@
+{
+  "name": "sph-multiphase-miscible-mix",
+  "category": "Fluid Dynamics & PDEs",
+  "description": "Simulates mixing milk-in-coffee plumes, oil-water separation, and buoyant bubbly suspensions in unified SPH.",
+  "algorithm": "Multi-fluid drift-flux immiscible/miscible SPH",
+  "data_structure": "Per-particle phase volume fraction vector and drag law",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -mrelaxed-simd -mextended-const + wasm-merge branch-hinting)",
+  "opt_profile": "-O3 -mmemory64 -mextended-const",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "branch-hinting",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3631915532713604255"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/heterogeneous_woodcock_vol"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Unbiased heterogeneous participating-media path tracer using Woodcock delta-tracking and residual ratio-tracking over a macrocell majorant voxel grid"

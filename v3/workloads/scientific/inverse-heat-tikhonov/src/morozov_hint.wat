@@ -1,0 +1,31 @@
+(module
+  (import "env" "memory" (memory $mem0 1))
+
+  ;; Tail-recursive residual accumulation step with Wasm 3.0 branch-hinting + return_call.
+  (func $residual_step (param $r_ptr i32) (param $i i32) (param $m i32) (param $cap_sq f64) (param $acc f64) (result f64)
+    (local $val f64)
+    (local $sq f64)
+    (@metadata.code.branch_hint "\00")
+    (if (i32.ge_s (local.get $i) (local.get $m))
+      (then (return (local.get $acc)))
+    )
+    (local.set $val (f64.load (i32.add (local.get $r_ptr) (i32.shl (local.get $i) (i32.const 3)))))
+    (local.set $sq (f64.mul (local.get $val) (local.get $val)))
+    (@metadata.code.branch_hint "\00")
+    (if (f64.gt (local.get $sq) (local.get $cap_sq))
+      (then (return (f64.add (local.get $acc) (local.get $sq))))
+    )
+    (return_call $residual_step
+      (local.get $r_ptr)
+      (i32.add (local.get $i) (i32.const 1))
+      (local.get $m)
+      (local.get $cap_sq)
+      (f64.add (local.get $acc) (local.get $sq))
+    )
+  )
+
+  (func (export "ihcp_residual_norm_hinted")
+    (param $r_ptr i32) (param $m i32) (param $cap_sq f64) (result f64)
+    (return_call $residual_step (local.get $r_ptr) (i32.const 0) (local.get $m) (local.get $cap_sq) (f64.const 0.0))
+  )
+)

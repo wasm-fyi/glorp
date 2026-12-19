@@ -1,0 +1,33 @@
+{
+  "name": "vqm-temporal-banding-detector",
+  "category": "Video Codecs & Processing",
+  "algorithm": "Spatio-temporal gradient banding & block detector",
+  "data_structure": "Flat-gradient mask and 8x8 boundary discontinuity counter",
+  "description": "Flags compressed video segments suffering from 8-bit contour banding and macroblock boundary artifacts.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -mrelaxed-simd -mextended-const) + wasm-merge (multi-memory)",
+  "opt_profile": "-O3 -mmemory64 -mextended-const",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "multi-memory",
+    "memory64",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18236286797681887938"
+  ],
+  "license": "MIT"
+}

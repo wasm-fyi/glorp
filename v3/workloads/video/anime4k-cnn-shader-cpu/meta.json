@@ -1,0 +1,34 @@
+{
+  "name": "anime4k-cnn-shader-cpu",
+  "category": "Video Codecs & Processing",
+  "description": "Upscales and sharpens stylized animation frames via a compact 4-layer residual CNN using relaxed-simd FMA.",
+  "algorithm": "4-layer residual CNN line-art super-resolution",
+  "data_structure": "3x3 conv im2col/winograd tile buffers and PReLU weights",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse, Wasm 3.0 handwritten)",
+  "opt_profile": "wasm-tools parse --wat-features=all",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "branch-hinting",
+    "relaxed-simd",
+    "simd",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3940122998111360292"
+  ],
+  "license": "MIT"
+}

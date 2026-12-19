@@ -1,0 +1,36 @@
+{
+  "name": "halfedge-mesh-euler-operators",
+  "category": "Geometry",
+  "description": "Maintains manifold mesh invariants under split, collapse, and flip Euler operators using WasmGC typed references.",
+  "algorithm": "DCEL half-edge manifold Euler operator kernel",
+  "data_structure": "GC-managed HalfEdge, Vertex, and Face struct references",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "release --target wasm-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11379609110862620042"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/butterfly_interpolating_subdiv"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Modified Zorin-Schroder Butterfly interpolating triangle subdivision in WasmGC"
