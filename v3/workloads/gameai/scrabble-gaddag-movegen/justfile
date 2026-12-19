@@ -1,0 +1,25 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    zig build
+    wasm-tools parse src/gaddag_mem.wat -o gaddag_mem.wasm
+    wasm-merge zig-out/bin/scrabble-gaddag-movegen.wasm main gaddag_mem.wasm gaddag_mem \
+        --enable-memory64 --enable-multimemory --enable-simd --enable-relaxed-simd \
+        --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals --enable-multivalue --enable-reference-types \
+        --enable-tail-call --enable-extended-const -o out.wasm
+    rm -rf .zig-cache zig-out gaddag_mem.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf .zig-cache zig-out gaddag_mem.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm 2>/dev/null || true; fi

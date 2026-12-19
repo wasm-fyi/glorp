@@ -1,0 +1,32 @@
+{
+  "name": "lldp-cdp-topology-graph",
+  "category": "Networking",
+  "algorithm": "IEEE 802.1AB LLDP TLV parser and L2 adjacency builder",
+  "data_structure": "WasmGC chassis/port adjacency graph",
+  "description": "LLDPDU TLV decoder extracting Chassis/Port IDs, System Capabilities, and VLAN management addresses to construct a live L2 switch topology graph.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14863800762865806077"
+  ],
+  "license": "MIT"
+}

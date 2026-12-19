@@ -1,0 +1,5 @@
+name = "glorp/packet_dpi_aho_corasick_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Streaming L7 Deep Packet Inspection engine using a WasmGC Aho-Corasick failure-link automaton and protocol dissectors"

@@ -1,0 +1,33 @@
+{
+  "name": "http3-frame-stream-mux",
+  "category": "Networking & Protocols",
+  "description": "Full HTTP/3 stream multiplexer managing control, QPACK encoder/decoder, and request streams with GC-typed frame trees and GOAWAY graceful drain.",
+  "algorithm": "HTTP/3 RFC 9114 unidirectional/bidi stream multiplexer",
+  "data_structure": "WasmGC stream-state objects and frame AST",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "--release",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multivalue",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9427181600740033089"
+  ],
+  "license": "MIT"
+}

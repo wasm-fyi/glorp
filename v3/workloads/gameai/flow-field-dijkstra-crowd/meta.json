@@ -1,0 +1,35 @@
+{
+  "name": "flow-field-dijkstra-crowd",
+  "category": "Game AI & Search",
+  "algorithm": "Vector flow-field Dijkstra RTS crowd planner",
+  "data_structure": "Cost field, BFS/Dijkstra integration field and 2D flow-vector grid",
+  "description": "Directs hundreds of RTS units toward shared targets simultaneously by integrating a single Dijkstra potential field into unit steering vectors.",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, opt-level=3, +simd128,+relaxed-simd,+tail-call)",
+  "opt_profile": "opt-level=3 +tail-call,+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glam + libm + xxhash-rust",
+    "version": "0.29.3 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18405828587171529524"
+  ],
+  "license": "MIT"
+}

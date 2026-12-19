@@ -1,0 +1,34 @@
+{
+  "name": "link-cut-tree-splay",
+  "category": "Graphs & Network Flow",
+  "description": "Maintains dynamic forests under link, cut, reroot, and path-max/sum queries in amortized O(log N) time via Link-Cut splay trees.",
+  "algorithm": "Sleator-Tarjan Link-Cut Tree dynamic paths",
+  "data_structure": "Splay-tree preferred paths with lazy path-reversal flip flags",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11612287788657374585"
+  ],
+  "license": "MIT"
+}

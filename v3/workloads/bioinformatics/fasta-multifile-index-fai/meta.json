@@ -1,0 +1,32 @@
+{
+  "name": "fasta-multifile-index-fai",
+  "category": "bioinformatics",
+  "algorithm": "FASTA .fai offset indexer w/ exception range guard",
+  "data_structure": "Contig hash table + byte-stride line-width calc",
+  "description": "Multi-chromosome FASTA .fai random-access indexer and sub-sequence extractor raising typed exceptions on out-of-bounds contig slices.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -Oz) + wasm-merge",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "sign-ext",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15856635481845235720"
+  ],
+  "license": "MIT"
+}

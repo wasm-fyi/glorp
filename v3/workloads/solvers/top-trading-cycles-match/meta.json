@@ -1,0 +1,37 @@
+{
+  "name": "top-trading-cycles-match",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Top Trading Cycles kidney-exchange solver",
+  "data_structure": "Pointing preference graph and cycle-peeling union-find pass",
+  "description": "Computes Pareto-efficient, strategy-proof house and kidney-exchange allocations by peeling directed cycles in Top Trading Cycles.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -fwasm-exceptions -mrelaxed-simd -mtail-call -mextended-const) + wasm-merge (multi-memory)",
+  "opt_profile": "-O3 -fwasm-exceptions -mrelaxed-simd",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3049130773985079127"
+  ],
+  "license": "MIT"
+}

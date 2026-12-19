@@ -1,0 +1,32 @@
+{
+  "name": "mem64-table64-arena-wat",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 `memory64` + `table64` module testing 64-bit load/store offsets, `i64` `memory.copy`/`fill`/`grow`, and `call_indirect` over `i64` tables.",
+  "algorithm": "Handcrafted memory64 + table64 i64 offset/call suite",
+  "data_structure": "64-bit memory & table indices + `i64` bulk ops",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9365294027709637981"
+  ],
+  "license": "MIT"
+}

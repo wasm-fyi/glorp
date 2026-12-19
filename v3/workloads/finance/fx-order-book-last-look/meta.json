@@ -1,0 +1,32 @@
+{
+  "name": "fx-order-book-last-look",
+  "category": "Finance & Quant",
+  "algorithm": "FX ECN LP quote-throttler & last-look skew engine",
+  "data_structure": "Multi-LP ladder + hold-time reject decay tracker",
+  "description": "Institutional FX ECN aggregator tracking liquidity-provider last-look hold times, reject skew penalties, and sweeping top-of-book sweeps.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --mm:none) -> clang 23.1.7 (wasm32, -O2 -mtail-call -mnontrapping-fptoint -mmultivalue)",
+  "opt_profile": "-O2 --mm:none",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "nontrapping-fptoint",
+    "tail-call",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16998381390971146501"
+  ],
+  "license": "MIT"
+}

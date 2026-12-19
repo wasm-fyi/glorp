@@ -1,0 +1,38 @@
+{
+  "name": "kruskal-dsu-mst",
+  "category": "Graphs & Network Flow",
+  "description": "Constructs minimum spanning forests over sparse weighted graphs using radix-sorted edges, path-halving DSU, and bottleneck path verification.",
+  "algorithm": "Kruskal MST with path-halving DSU",
+  "data_structure": "Edge list sorted by radix/quicksort and union-by-rank DSU",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +tail_call+relaxed_simd)",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8097139904545994523"
+  ],
+  "license": "MIT"
+}

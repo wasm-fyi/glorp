@@ -1,0 +1,32 @@
+{
+  "name": "options-greeks-aad-tape",
+  "category": "Finance & Quant",
+  "algorithm": "Adjoint Algorithmic Differentiation (AAD) pathwise Greeks",
+  "data_structure": "Memory64 Wengert AD tape + reverse-sweep adjoints",
+  "description": "Reverse-mode Adjoint Algorithmic Differentiation (AAD) engine recording Monte-Carlo arithmetic on a Wengert tape to compute 50+ sensitivities in one sweep.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64+relaxed_simd+nontrapping_fptoint)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.math, std.hash.Wyhash)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11470780171030395981"
+  ],
+  "license": "MIT"
+}

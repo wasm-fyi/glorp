@@ -1,0 +1,32 @@
+{
+  "name": "tskit-tree-seq-tajima-d",
+  "category": "bioinformatics",
+  "algorithm": "Succinct tree-sequence incremental Tajima's D & Fst",
+  "data_structure": "Edge diff pointer over sorted node/edge tables",
+  "description": "Tskit-style tree-sequence analyzer advancing incremental marginal trees via edge-in/edge-out diffs to compute pi, Tajima's D, and Fst.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe, +bulk_memory+nontrapping_fptoint+extended_const)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11968330477229408736"
+  ],
+  "license": "MIT"
+}

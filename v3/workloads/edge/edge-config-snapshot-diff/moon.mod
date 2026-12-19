@@ -1,0 +1,5 @@
+name = "glorp/edge_config_snapshot_diff"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Edge control-plane structural JSON config tree diff & atomic rollback engine over WasmGC"

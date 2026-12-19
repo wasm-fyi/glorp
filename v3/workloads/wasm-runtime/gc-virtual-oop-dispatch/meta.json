@@ -1,0 +1,31 @@
+{
+  "name": "gc-virtual-oop-dispatch",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 object-oriented virtual-method dispatcher combining GC vtable structs, `call_ref`, subtype downcasts, and `ref.test` interface checks.",
+  "algorithm": "GC OOP vtable structs, call_ref & interface casts",
+  "data_structure": "Subtype-indexed vtable structs + typed `call_ref`",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (wasm-tools 1.260.0)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2993264676"
+  ],
+  "license": "MIT"
+}

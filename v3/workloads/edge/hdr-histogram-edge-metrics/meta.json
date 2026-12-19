@@ -1,0 +1,32 @@
+{
+  "name": "hdr-histogram-edge-metrics",
+  "category": "Edge & CDN Computing",
+  "description": "High Dynamic Range histogram recording nanosecond-to-minute request latencies with coordinated-omission backfill and exact percentile iterators.",
+  "algorithm": "HdrHistogram logarithmic sub-bucket latency recorder",
+  "data_structure": "Memory64 packed power-of-2 + sub-bucket counters",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall, +sign_ext+nontrapping_fptoint+bulk_memory)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14013184182519259792"
+  ],
+  "license": "MIT"
+}

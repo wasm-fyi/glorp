@@ -1,0 +1,51 @@
+(module
+  (import "env" "memory" (memory $mem 1))
+
+  ;; Typed Wasm 3.0 exception tags for edge-weight and monotone radix-heap guards
+  (tag $tag_neg_weight (param i64 i32))
+  (tag $tag_non_monotone (param i64 i64))
+
+  (func $check_weight_inner (param $w i64) (param $edge_id i32) (result i64)
+    (@metadata.code.branch_hint "\00")
+    (if (i64.lt_s (local.get $w) (i64.const 0))
+      (then (throw $tag_neg_weight (local.get $w) (local.get $edge_id)))
+    )
+    (local.get $w)
+  )
+
+  ;; Sanitizes signed edge weights via Wasm 3.0 try_table + branch hinting
+  (func (export "sssp_guard_weight_exn") (param $w i64) (param $edge_id i32) (result i64)
+    (local $bad_w i64)
+    (local $bad_id i32)
+    (block $on_neg (result i64 i32)
+      (try_table (catch $tag_neg_weight $on_neg)
+        (return (call $check_weight_inner (local.get $w) (local.get $edge_id)))
+      )
+    )
+    (local.set $bad_id)
+    (local.set $bad_w)
+    (i64.sub (i64.const 0) (local.get $bad_w))
+  )
+
+  (func $check_monotone_inner (param $key i64) (param $last i64) (result i64)
+    (@metadata.code.branch_hint "\00")
+    (if (i64.lt_u (local.get $key) (local.get $last))
+      (then (throw $tag_non_monotone (local.get $key) (local.get $last)))
+    )
+    (local.get $key)
+  )
+
+  ;; Guards radix-heap monotone pop/push invariant
+  (func (export "sssp_guard_monotone_exn") (param $key i64) (param $last i64) (result i64)
+    (local $k i64)
+    (local $l i64)
+    (block $on_viol (result i64 i64)
+      (try_table (catch $tag_non_monotone $on_viol)
+        (return (call $check_monotone_inner (local.get $key) (local.get $last)))
+      )
+    )
+    (local.set $l)
+    (local.set $k)
+    (local.get $l)
+  )
+)

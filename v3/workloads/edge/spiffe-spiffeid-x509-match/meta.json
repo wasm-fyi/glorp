@@ -1,0 +1,32 @@
+{
+  "name": "spiffe-spiffeid-x509-match",
+  "category": "edge",
+  "algorithm": "SPIFFE ID URI validator & trust-bundle policy match",
+  "data_structure": "Trust-domain trie and path-prefix matcher",
+  "description": "Zero-trust SPIFFE workload identity validator parsing `spiffe://domain/path` URIs, rejecting path traversal, and matching SVID authorization rules.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-O2 --mm:none) -> clang 20.1.8 + wasm-merge (exceptions, sign-ext, multivalue)",
+  "opt_profile": "-O2 --mm:none",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14506681145540139036"
+  ],
+  "license": "MIT"
+}

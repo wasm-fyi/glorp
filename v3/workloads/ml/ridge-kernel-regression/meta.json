@@ -1,0 +1,35 @@
+{
+  "name": "ridge-kernel-regression",
+  "category": "Machine Learning Inference",
+  "algorithm": "Dual Kernel Ridge Regression solver",
+  "data_structure": "Gram RBF/Laplacian kernel matrix and Cholesky/CG dual solver",
+  "description": "Fits nonlinear Kernel Ridge Regression models in dual space via shifted Cholesky factorization and leave-one-out GCV scoring.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (+simd128 +relaxed-simd +tail-call +extended-const +bulk-memory)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +relaxed-simd,+tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11553971067367116971"
+  ],
+  "license": "MIT"
+}

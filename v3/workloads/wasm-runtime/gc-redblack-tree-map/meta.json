@@ -1,0 +1,32 @@
+{
+  "name": "gc-redblack-tree-map",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "algorithm": "Okasaki functional Red-Black Tree via WasmGC ADTs",
+  "data_structure": "WasmGC `Red`/`Black`/`Empty` subtype hierarchy",
+  "description": "Functional Okasaki Red-Black balanced search tree compiled to native WasmGC discriminated struct subtypes with `br_on_cast` rebalancing.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10956402165296525616"
+  ],
+  "license": "MIT"
+}

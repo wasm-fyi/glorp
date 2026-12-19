@@ -1,0 +1,31 @@
+{
+  "name": "gc-i31-cast-branch-suite",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 kernel testing `ref.i31`, `i31.get_s/u`, `ref.test`, `ref.cast` (nullable/non-null), `br_on_cast`, `br_on_cast_fail`, `ref.as_non_null`, `br_on_null`, and `br_on_non_null`.",
+  "algorithm": "GC ref.i31, ref.test, ref.cast & br_on_cast/null ops",
+  "data_structure": "Tagged `i31ref` + boxed `struct` union dispatch",
+  "language": "WAT",
+  "compiler": "wasm-tools parse",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2906432223"
+  ],
+  "license": "MIT"
+}

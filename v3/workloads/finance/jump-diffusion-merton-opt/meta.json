@@ -1,0 +1,32 @@
+{
+  "name": "jump-diffusion-merton-opt",
+  "category": "Finance & Quant",
+  "algorithm": "Merton Poisson jump-diffusion series option pricer",
+  "data_structure": "Truncated Poisson mixture + relaxed-SIMD eval",
+  "description": "Handcrafted Wasm 3.0 Merton jump-diffusion option pricer summing Poisson-weighted Black-Scholes regimes via exact-parity `relaxed_madd`.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (Wasm 3.0 relaxed-simd, nontrapping-fptoint, branch-hinting)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5462025574639182195"
+  ],
+  "license": "MIT"
+}

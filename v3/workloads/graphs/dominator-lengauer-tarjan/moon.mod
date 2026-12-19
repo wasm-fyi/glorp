@@ -1,0 +1,5 @@
+name = "glorp/dominator_lengauer_tarjan"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Near-linear O(m alpha(n)) Lengauer-Tarjan immediate dominator tree, post-dominators, dominance frontiers, and Cooper-Harvey-Kennedy cross-check on Wasm 3.0 GC"

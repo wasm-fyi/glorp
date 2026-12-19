@@ -1,0 +1,32 @@
+{
+  "name": "nim-sprague-grundy-game",
+  "category": "Game AI & Search",
+  "algorithm": "Impartial game Sprague-Grundy nimber solver",
+  "data_structure": "DAG Grundy-value memo table and mex (minimum excluded) bitset",
+  "description": "Computes exact Grundy nimbers for compound impartial combinatorial games and identifies winning XOR-zero moves.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (handwritten Wasm 3.0 GC, typed-function-references, tail-call)",
+  "opt_profile": "handwritten-wasm3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10398972871996782511"
+  ],
+  "license": "MIT"
+}

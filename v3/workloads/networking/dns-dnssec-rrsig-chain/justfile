@@ -1,0 +1,26 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo build --release --target wasm32-unknown-unknown
+    wasm-tools parse src/dnssec_exn.wat -o dnssec_exn.wasm
+    wasm-merge target/wasm32-unknown-unknown/release/dns_dnssec_rrsig_chain.wasm main dnssec_exn.wasm env \
+        --enable-exception-handling --enable-bulk-memory --enable-sign-ext \
+        --enable-nontrapping-float-to-int --enable-reference-types \
+        --enable-mutable-globals --enable-multivalue --enable-extended-const \
+        -o out.wasm
+    rm -rf target dnssec_exn.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo clean
+    rm -f out.wasm dnssec_exn.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm 2>/dev/null || true; fi

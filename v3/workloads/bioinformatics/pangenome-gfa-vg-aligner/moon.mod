@@ -1,0 +1,5 @@
+name = "glorp/pangenome_gfa_vg_aligner"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "GFA v1.1 bidirected pangenome variation-graph parser and banded sequence-to-graph affine-gap aligner in WasmGC"

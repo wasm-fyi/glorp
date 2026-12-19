@@ -1,0 +1,5 @@
+name = "glorp/cel_expression_sandbox"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Common Expression Language (CEL) type-checked AST VM over WasmGC evaluating Envoy and Kubernetes admission policies"

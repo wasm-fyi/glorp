@@ -1,0 +1,33 @@
+{
+  "name": "kerberos5-apreq-decoder",
+  "category": "Networking",
+  "algorithm": "RFC 4120 Kerberos 5 ASN.1 DER ticket & realm validator",
+  "data_structure": "GC PrincipalName/Ticket AST with exception recovery",
+  "description": "Kerberos 5 AS-REQ/TGS-REQ/AP-REQ ASN.1 DER decoder validating KVNO, ticket renewable/forwardable flags, clock skew, and realm paths.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -Os -mtail-call -mbulk-memory -msign-ext) + wasm-merge (gc, exceptions, tail-call)",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "tiny-AES-c + xxHash",
+    "version": "master / v0.8.2",
+    "repository": "https://github.com/kokke/tiny-AES-c",
+    "license": "Unlicense / BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "tail-call",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15193421532205378573"
+  ],
+  "license": "MIT"
+}

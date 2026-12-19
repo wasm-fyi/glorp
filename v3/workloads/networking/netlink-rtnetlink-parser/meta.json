@@ -1,0 +1,32 @@
+{
+  "name": "netlink-rtnetlink-parser",
+  "category": "Networking",
+  "algorithm": "Linux rtnetlink nested nlattr TLV stream diff engine",
+  "data_structure": "Nested attribute stack and route-table delta",
+  "description": "Linux Netlink/rtnetlink binary parser decoding `RTM_NEWLINK`/`RTM_NEWADDR`/`RTM_NEWROUTE` nested `nlattr` TLVs into routing-table diffs.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -Os -mtail-call -mbulk-memory -msign-ext)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15649570480246596039"
+  ],
+  "license": "MIT"
+}

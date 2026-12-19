@@ -1,0 +1,5 @@
+name = "glorp/hindley_milner_unify"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Robinson first-order unification and Hindley-Milner type inference with union-find DAG and level-based let-generalization"

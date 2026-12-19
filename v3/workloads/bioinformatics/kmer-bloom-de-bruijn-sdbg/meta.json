@@ -1,0 +1,33 @@
+{
+  "name": "kmer-bloom-de-bruijn-sdbg",
+  "category": "Bioinformatics",
+  "algorithm": "Succinct BOSS-table De Bruijn graph navigator",
+  "data_structure": "Memory64 rank/select bitvectors + W-edge array",
+  "description": "Handcrafted Wasm 3.0 succinct Bowe-Ono-Sadakane-Shibuya (BOSS) De Bruijn graph executing `forward`/`backward` k-mer traversals in memory64.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "branch-hinting",
+    "extended-const",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5669043301126405757"
+  ],
+  "license": "MIT"
+}

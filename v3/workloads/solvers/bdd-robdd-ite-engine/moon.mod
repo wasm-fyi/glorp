@@ -1,0 +1,5 @@
+name = "glorp/bdd_robdd_ite_engine"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Bryant ROBDD ITE apply engine with unique table, computed cache, Rudell sifting, and linear-time model counting in WasmGC"

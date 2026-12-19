@@ -1,0 +1,32 @@
+{
+  "name": "dlx-sudoku-kakuro-solver",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Generalized DLX grid & Kakuro constraint solver",
+  "data_structure": "Toroidal constraint matrix encoding cell, row, col and sum cages",
+  "description": "Models hard 16x16 Sudoku and Kakuro puzzle constraints as exact-cover binary matrices solved instantaneously by Dancing Links.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0)",
+  "opt_profile": "handwritten-wasm3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4849464191280095981"
+  ],
+  "license": "MIT"
+}

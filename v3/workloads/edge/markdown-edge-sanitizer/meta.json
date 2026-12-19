@@ -1,0 +1,32 @@
+{
+  "name": "markdown-edge-sanitizer",
+  "category": "Edge & CDN Computing",
+  "description": "Edge Markdown-to-HTML compiler supporting GFM tables, fenced code, and strict URL/tag allowlist sanitization with exception-guarded nesting caps.",
+  "algorithm": "CommonMark/GFM parser with allowlist HTML sanitizer",
+  "data_structure": "Block/inline AST + Wasm 3.0 exception tag recovery",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O3 -flto -mtail-call -mbulk-memory) + wasm-merge (exceptions)",
+  "opt_profile": "-O3 -flto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "md4c",
+    "version": "release-0.5.2",
+    "repository": "https://github.com/mity/md4c",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6460101728488272905"
+  ],
+  "license": "MIT"
+}

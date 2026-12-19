@@ -1,0 +1,41 @@
+{
+  "name": "ebpf-xdp-pkt-filter-vm",
+  "category": "Networking",
+  "algorithm": "XDP-style packet filter VM with multi-memory map arena",
+  "data_structure": "Register file, tail-call prog-array, and BPF maps",
+  "description": "Multi-memory eBPF/XDP-style packet classifier executing verified 64-bit bytecode over isolated packet and map memories with return_call tail calls.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -Oz -mtail-call -mrelaxed-simd -mmultimemory) + wasm-merge",
+  "opt_profile": "-Oz",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "picohttpparser",
+      "version": "master",
+      "repository": "https://github.com/h2o/picohttpparser",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "tail-call",
+    "branch-hinting",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2344420231305410305"
+  ],
+  "license": "MIT"
+}

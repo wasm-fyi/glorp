@@ -1,0 +1,37 @@
+{
+  "name": "wfc-3d-voxel-socket",
+  "category": "Game AI & Search",
+  "algorithm": "3D voxel socket-constrained WFC generator",
+  "data_structure": "3D voxel superposition grid, 6-face socket masks and rollback stack",
+  "description": "Generates structurally valid 3D modular architectural voxel levels with rotated socket adjacency constraints and conflict backtracking.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const) + wasm-merge (exceptions)",
+  "opt_profile": "-O3 -msimd128 -mrelaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "cJSON + xxHash",
+    "version": "v1.7.18 / v0.8.2",
+    "repository": "https://github.com/DaveGamble/cJSON",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6769562617544411659"
+  ],
+  "license": "MIT"
+}

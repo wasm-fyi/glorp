@@ -1,0 +1,32 @@
+{
+  "name": "portfolio-mip-tax-harvest",
+  "category": "Finance & Quant",
+  "algorithm": "Tax-loss harvesting & tracking-error rebalancer",
+  "data_structure": "Tax-lot forest + wash-sale blacklist + QP weights",
+  "description": "Automated wealth-management rebalancer harvesting unrealized short/long-term tax losses while enforcing 30-day wash-sale bans and tracking-error bounds.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc) + wasm-opt 130 (-O3 --enable-gc)",
+  "opt_profile": "--release",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7454217462542056756"
+  ],
+  "license": "MIT"
+}

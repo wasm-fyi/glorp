@@ -1,0 +1,22 @@
+[package]
+name = "signed-http-exchanges-sxg"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+base64 = { version = "0.22.1", default-features = false, features = ["alloc"] }
+hmac = { version = "0.12.1", default-features = false }
+httparse = { version = "1.10.1", default-features = false }
+sha2 = { version = "0.10.9", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = false
+codegen-units = 1
+panic = "abort"
+strip = true

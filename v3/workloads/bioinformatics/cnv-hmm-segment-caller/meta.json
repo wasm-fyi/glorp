@@ -1,0 +1,32 @@
+{
+  "name": "cnv-hmm-segment-caller",
+  "category": "bioinformatics",
+  "algorithm": "CNV GC-corrected depth + BAF 6-state Viterbi caller",
+  "data_structure": "6-state CNV emission HMM + GC-loess LUT",
+  "description": "Somatic/germline Copy-Number Variation caller modeling normalized log2 read-depth and B-allele frequencies via a 6-state Viterbi HMM.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-opt -O3",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7750904011631328491"
+  ],
+  "license": "MIT"
+}

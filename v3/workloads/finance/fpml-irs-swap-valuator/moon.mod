@@ -1,0 +1,5 @@
+name = "glorp/fpml_irs_swap_valuator"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "FpML Interest Rate Swap valuation engine with adjusted accrual schedules, compounded SOFR fixings, and dual-curve PV/DV01 in WasmGC"

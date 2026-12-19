@@ -1,0 +1,33 @@
+{
+  "name": "regexp-nfa-thompson-dfa",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Brzozowski/Hopcroft DFA minimization & intersect",
+  "data_structure": "Bitset alphabet transition tables and Hopcroft partition refinement",
+  "description": "Compiles regular expressions into minimal DFAs via Hopcroft O(n log n) partition refinement and checks language emptiness/equivalence.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (hashmap, deque)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15248683005148459360"
+  ],
+  "license": "MIT"
+}

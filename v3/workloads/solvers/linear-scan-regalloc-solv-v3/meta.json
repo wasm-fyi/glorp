@@ -1,0 +1,38 @@
+{
+  "name": "linear-scan-regalloc-solv-v3",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Poletto-Sarkar SSA linear-scan regalloc",
+  "data_structure": "Sorted live-interval list, active/inactive heaps and split positions",
+  "description": "Allocates registers rapidly in JIT-style passes via linear-scan interval intersection, hole-splitting, and spill-cost eviction.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall, +simd128+relaxed_simd+tail_call+extended_const)",
+  "opt_profile": "wasm64 ReleaseSmall +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "zig-stdlib",
+    "version": "0.17.1",
+    "repository": "https://ziglang.org/",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7182435550071588756"
+  ],
+  "license": "MIT"
+}

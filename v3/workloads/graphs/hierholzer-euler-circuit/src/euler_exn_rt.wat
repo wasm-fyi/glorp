@@ -1,0 +1,27 @@
+(module
+  (import "env" "memory" (memory $mem 1))
+
+  ;; Typed exception tag raised when a graph has odd-degree vertices (requires CPP pairing)
+  (tag $tag_odd_degree (param i32 i32))
+
+  (func $check_euler_parity_inner (param $odd_cnt i32) (param $edge_cnt i32) (result i32)
+    (if (i32.gt_s (local.get $odd_cnt) (i32.const 0))
+      (then (throw $tag_odd_degree (local.get $odd_cnt) (local.get $edge_cnt)))
+    )
+    (i32.const 0)
+  )
+
+  ;; Returns 0 if purely Eulerian, or 1 if caught non-Eulerian (triggers Chinese Postman pairing)
+  (func (export "euler_check_parity_exn") (param $odd_cnt i32) (param $edge_cnt i32) (result i32)
+    (local $o i32)
+    (local $e i32)
+    (block $on_odd (result i32 i32)
+      (try_table (catch $tag_odd_degree $on_odd)
+        (return (call $check_euler_parity_inner (local.get $odd_cnt) (local.get $edge_cnt)))
+      )
+    )
+    (local.set $e)
+    (local.set $o)
+    (i32.const 1)
+  )
+)

@@ -1,0 +1,31 @@
+{
+  "name": "tailcall-state-machine-trampoline",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 protocol state machine executing 100,000+ transitions across `return_call`, `return_call_indirect`, and `return_call_ref` with O(1) stack.",
+  "algorithm": "16-state zero-stack tail-call protocol trampoline",
+  "data_structure": "Mutual tail-recursive `return_call`/`return_call_indirect`",
+  "language": "WAT",
+  "compiler": "wasm-tools parse",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4501195849726817733"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,108 @@
+(module
+  (import "env" "memory" (memory $m0 1))
+
+  ;; Auxiliary Memory 1 ($nfa_mem): 256 KiB compiled Thompson NFA state arena
+  ;; Each NFA state = 32 bytes: +0 op, +4 lo, +8 hi, +12 out1, +16 out2, +20 rule_mask
+  (memory $nfa_mem 4)
+
+  ;; Auxiliary Memory 2 ($dfa_mem): 512 KiB lazy DFA transition & state-set cache arena
+  ;; State slot s (1092 bytes per DFA state, up to 460 states in 512 KiB):
+  ;;   +0..+63    : 512-bit NFA active state bitset (8 x i64)
+  ;;   +64..+67   : accept_mask (i32)
+  ;;   +68..+1091 : 256 x i32 transitions (0xFFFFFFFF = uncached miss)
+  (memory $dfa_mem 8)
+
+  (func (export "waf_arenas_reset")
+    (memory.fill $nfa_mem (i32.const 0) (i32.const 0) (i32.const 262144))
+    (memory.fill $dfa_mem (i32.const 0) (i32.const 0) (i32.const 524288))
+  )
+
+  (func (export "waf_nfa_write_state")
+    (param $idx i32) (param $op i32) (param $lo i32) (param $hi i32)
+    (param $out1 i32) (param $out2 i32) (param $rule_mask i32)
+    (local $base i32)
+    (local.set $base (i32.shl (local.get $idx) (i32.const 5)))
+    (i32.store $nfa_mem (local.get $base) (local.get $op))
+    (i32.store $nfa_mem (i32.add (local.get $base) (i32.const 4)) (local.get $lo))
+    (i32.store $nfa_mem (i32.add (local.get $base) (i32.const 8)) (local.get $hi))
+    (i32.store $nfa_mem (i32.add (local.get $base) (i32.const 12)) (local.get $out1))
+    (i32.store $nfa_mem (i32.add (local.get $base) (i32.const 16)) (local.get $out2))
+    (i32.store $nfa_mem (i32.add (local.get $base) (i32.const 20)) (local.get $rule_mask))
+  )
+
+  (func (export "waf_nfa_read_state") (param $idx i32) (param $dst_m0 i32)
+    (local $base i32)
+    (local.set $base (i32.shl (local.get $idx) (i32.const 5)))
+    (i32.store $m0 (local.get $dst_m0) (i32.load $nfa_mem (local.get $base)))
+    (i32.store $m0 (i32.add (local.get $dst_m0) (i32.const 4)) (i32.load $nfa_mem (i32.add (local.get $base) (i32.const 4))))
+    (i32.store $m0 (i32.add (local.get $dst_m0) (i32.const 8)) (i32.load $nfa_mem (i32.add (local.get $base) (i32.const 8))))
+    (i32.store $m0 (i32.add (local.get $dst_m0) (i32.const 12)) (i32.load $nfa_mem (i32.add (local.get $base) (i32.const 12))))
+    (i32.store $m0 (i32.add (local.get $dst_m0) (i32.const 16)) (i32.load $nfa_mem (i32.add (local.get $base) (i32.const 16))))
+    (i32.store $m0 (i32.add (local.get $dst_m0) (i32.const 20)) (i32.load $nfa_mem (i32.add (local.get $base) (i32.const 20))))
+  )
+
+  (func (export "waf_dfa_init_state") (param $id i32) (param $bs_ptr i32) (param $accept i32)
+    (local $base i32)
+    (local.set $base (i32.mul (local.get $id) (i32.const 1092)))
+    (i64.store $dfa_mem (local.get $base) (i64.load $m0 (local.get $bs_ptr)))
+    (i64.store $dfa_mem (i32.add (local.get $base) (i32.const 8)) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 8))))
+    (i64.store $dfa_mem (i32.add (local.get $base) (i32.const 16)) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 16))))
+    (i64.store $dfa_mem (i32.add (local.get $base) (i32.const 24)) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 24))))
+    (i64.store $dfa_mem (i32.add (local.get $base) (i32.const 32)) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 32))))
+    (i64.store $dfa_mem (i32.add (local.get $base) (i32.const 40)) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 40))))
+    (i64.store $dfa_mem (i32.add (local.get $base) (i32.const 48)) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 48))))
+    (i64.store $dfa_mem (i32.add (local.get $base) (i32.const 56)) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 56))))
+    (i32.store $dfa_mem (i32.add (local.get $base) (i32.const 64)) (local.get $accept))
+    (memory.fill $dfa_mem (i32.add (local.get $base) (i32.const 68)) (i32.const 255) (i32.const 1024))
+  )
+
+  (func (export "waf_dfa_set_trans") (param $id i32) (param $b i32) (param $next i32)
+    (local $off i32)
+    (local.set $off
+      (i32.add
+        (i32.add (i32.mul (local.get $id) (i32.const 1092)) (i32.const 68))
+        (i32.shl (i32.and (local.get $b) (i32.const 255)) (i32.const 2))))
+    (i32.store $dfa_mem (local.get $off) (local.get $next))
+  )
+
+  ;; Hot-path lazy DFA lookup in $dfa_mem with branch-hinting
+  (func (export "waf_dfa_step_fast") (param $id i32) (param $b i32) (result i32)
+    (local $off i32)
+    (local $val i32)
+    (local.set $off
+      (i32.add
+        (i32.add (i32.mul (local.get $id) (i32.const 1092)) (i32.const 68))
+        (i32.shl (i32.and (local.get $b) (i32.const 255)) (i32.const 2))))
+    (local.set $val (i32.load $dfa_mem (local.get $off)))
+    (@metadata.code.branch_hint "\01")
+    (if (i32.ne (local.get $val) (i32.const -1))
+      (then (return (local.get $val)))
+    )
+    (i32.const -1)
+  )
+
+  (func (export "waf_dfa_get_accept") (param $id i32) (result i32)
+    (i32.load $dfa_mem (i32.add (i32.mul (local.get $id) (i32.const 1092)) (i32.const 64)))
+  )
+
+  (func (export "waf_dfa_bitset_eq") (param $id i32) (param $bs_ptr i32) (result i64)
+    (local $base i32)
+    (local.set $base (i32.mul (local.get $id) (i32.const 1092)))
+    (@metadata.code.branch_hint "\00")
+    (if (i64.ne (i64.load $dfa_mem (local.get $base)) (i64.load $m0 (local.get $bs_ptr))) (then (return (i64.const 0))))
+    (@metadata.code.branch_hint "\00")
+    (if (i64.ne (i64.load $dfa_mem (i32.add (local.get $base) (i32.const 8))) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 8)))) (then (return (i64.const 0))))
+    (@metadata.code.branch_hint "\00")
+    (if (i64.ne (i64.load $dfa_mem (i32.add (local.get $base) (i32.const 16))) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 16)))) (then (return (i64.const 0))))
+    (@metadata.code.branch_hint "\00")
+    (if (i64.ne (i64.load $dfa_mem (i32.add (local.get $base) (i32.const 24))) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 24)))) (then (return (i64.const 0))))
+    (@metadata.code.branch_hint "\00")
+    (if (i64.ne (i64.load $dfa_mem (i32.add (local.get $base) (i32.const 32))) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 32)))) (then (return (i64.const 0))))
+    (@metadata.code.branch_hint "\00")
+    (if (i64.ne (i64.load $dfa_mem (i32.add (local.get $base) (i32.const 40))) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 40)))) (then (return (i64.const 0))))
+    (@metadata.code.branch_hint "\00")
+    (if (i64.ne (i64.load $dfa_mem (i32.add (local.get $base) (i32.const 48))) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 48)))) (then (return (i64.const 0))))
+    (if (i64.ne (i64.load $dfa_mem (i32.add (local.get $base) (i32.const 56))) (i64.load $m0 (i32.add (local.get $bs_ptr) (i32.const 56)))) (then (return (i64.const 0))))
+    (i64.const 1)
+  )
+)

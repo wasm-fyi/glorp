@@ -1,0 +1,36 @@
+{
+  "name": "floyd-warshall-apsp",
+  "category": "Graphs & Network Flow",
+  "description": "Computes all-pairs shortest paths, next-hop route reconstruction, and transitive closure via cache-blocked 64x64 tiled Floyd-Warshall updates.",
+  "algorithm": "Blocked Floyd-Warshall all-pairs shortest path",
+  "data_structure": "Cache-blocked 64x64 distance matrix with path next-hop matrix",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, +relaxed-simd,+simd128,+tail-call,+extended-const)",
+  "opt_profile": "opt-level=3 +relaxed-simd,+tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "petgraph + fixedbitset + xxhash-rust",
+    "version": "0.8.3 / 0.5.9 / 0.8.21",
+    "repository": "https://github.com/petgraph/petgraph",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3664038406388118691"
+  ],
+  "license": "MIT"
+}

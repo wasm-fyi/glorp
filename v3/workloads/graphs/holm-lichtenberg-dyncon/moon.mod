@@ -1,0 +1,5 @@
+name = "glorp/holm_lichtenberg_dyncon"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Holm-de Lichtenberg-Thorup dynamic graph connectivity using O(log V)-level WasmGC Euler Tour Trees and non-tree edge promotion lists"

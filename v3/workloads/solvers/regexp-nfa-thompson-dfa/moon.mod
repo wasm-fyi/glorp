@@ -1,0 +1,5 @@
+name = "glorp/regexp_nfa_thompson_dfa"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Regex parser, Thompson NFA, subset construction, Hopcroft DFA minimization and equivalence checker"

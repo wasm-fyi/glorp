@@ -1,0 +1,24 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    RUSTC="$(rustup which rustc)" "$(rustup which cargo)" build --release --target wasm32-unknown-unknown
+    wasm-tools parse src/macse_tail.wat -o macse_tail.wasm
+    wasm-merge target/wasm32-unknown-unknown/release/codon_align_macse_frameshift.wasm env macse_tail.wasm env \
+        --enable-tail-call --enable-bulk-memory --enable-sign-ext --enable-multivalue \
+        --enable-reference-types --enable-nontrapping-float-to-int --enable-mutable-globals -o out.wasm
+    rm -rf target macse_tail.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    "$(rustup which cargo)" clean
+    rm -f macse_tail.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

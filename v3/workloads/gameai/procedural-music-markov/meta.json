@@ -1,0 +1,36 @@
+{
+  "name": "procedural-music-markov",
+  "category": "Game AI & Search",
+  "algorithm": "Harmonic voice-leading Markov + Euclidean beat",
+  "data_structure": "Chord-progression transition graph and Bjorklund Euclidean rhythms",
+  "description": "Generates adaptive game soundtracks combining Bjorklund Euclidean percussion rhythms with constraint-checked 4-voice harmonic progressions.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mtail-call -msimd128 -mrelaxed-simd -mextended-const)",
+  "opt_profile": "-O3 -mtail-call -msimd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1033202004526789234"
+  ],
+  "license": "MIT"
+}

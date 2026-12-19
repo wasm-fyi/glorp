@@ -1,0 +1,32 @@
+{
+  "name": "structured-field-rfc8941",
+  "category": "edge",
+  "algorithm": "RFC 8941 HTTP Structured Field Values strict parser",
+  "data_structure": "WasmGC Item/InnerList/Dict/Params AST",
+  "description": "Strict RFC 8941 Structured Field parser and serializer handling Decimals, Tokens, Byte Sequences, Inner Lists, and ordered Dictionaries.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "exceptions",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13422520142675128567"
+  ],
+  "license": "MIT"
+}

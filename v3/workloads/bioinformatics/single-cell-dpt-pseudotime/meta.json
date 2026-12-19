@@ -1,0 +1,52 @@
+{
+  "name": "single-cell-dpt-pseudotime",
+  "category": "bioinformatics",
+  "algorithm": "Diffusion Pseudotime (DPT) transition eigensolver",
+  "data_structure": "Gaussian-kernel affinity matrix + power iteration",
+  "description": "Single-cell trajectory inference computing anisotropic diffusion maps, accumulated transition distances, and branch-aware Diffusion Pseudotime.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, lto=true, relaxed-simd)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "rand_chacha",
+      "version": "0.3.1",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3773525334034234624"
+  ],
+  "license": "MIT"
+}

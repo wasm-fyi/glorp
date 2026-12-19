@@ -1,0 +1,32 @@
+{
+  "name": "pair-cointegration-johansen",
+  "category": "Finance & Quant",
+  "algorithm": "Engle-Granger ADF & Johansen trace eigenvalue test",
+  "data_structure": "VECM lag-difference matrices + generalized eigen",
+  "description": "Multi-asset cointegration analyzer running Augmented Dickey-Fuller unit-root tests and Johansen trace-eigenvalue rank estimation for stat-arb baskets.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -Oz -mrelaxed-simd -mnontrapping-fptoint -mbulk-memory)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4281743689395329808"
+  ],
+  "license": "MIT"
+}

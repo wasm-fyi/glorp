@@ -1,0 +1,32 @@
+{
+  "name": "spaced-seed-simd-classifier",
+  "category": "bioinformatics",
+  "algorithm": "Multi-spaced-seed taxonomy lookup w/ relaxed popcnt",
+  "data_structure": "Memory64 open-addressed k-mer table + mask vector",
+  "description": "Spaced-seed (1110110111) metagenomic classifier matching gapped seeds against a memory64 database for divergent viral/bacterial classification.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe, relaxed-simd)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6072739574225688308"
+  ],
+  "license": "MIT"
+}

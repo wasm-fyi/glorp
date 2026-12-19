@@ -1,0 +1,33 @@
+{
+  "name": "htn-hierarchical-planner",
+  "category": "Game AI & Search",
+  "algorithm": "Hierarchical Task Network (HTN) planner",
+  "data_structure": "Compound task method library and backtracking world-state stack",
+  "description": "Decomposes high-level strategic goals into executable primitive operator plans via Hierarchical Task Network backtracking.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (deque + hashmap)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11745121317253578475"
+  ],
+  "license": "MIT"
+}

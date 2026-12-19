@@ -1,0 +1,39 @@
+{
+  "name": "prim-pairing-heap-mst",
+  "category": "Graphs & Network Flow",
+  "description": "Computes minimum spanning trees via Prim's pairing heap and finds the strict second-best spanning tree via path max-edge swaps.",
+  "algorithm": "Prim pairing-heap MST & second-best MST",
+  "data_structure": "Pairing-heap node pool, MST tree adjacency and HLD max-edge LCA",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +tail_call+simd128+relaxed_simd+multimemory)",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13830202469576884598"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "simplex-dual-phase1",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Two-phase Dual Simplex LP solver",
+  "data_structure": "Basis permutation, steepest-edge dual weights and bound-flipping",
+  "description": "Solves bounded Linear Programs from dual-feasible starting bases via two-phase Dual Simplex with long-step bound flipping.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +simd128+relaxed_simd+tail_call+extended_const)",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14254354480570813149"
+  ],
+  "license": "MIT"
+}

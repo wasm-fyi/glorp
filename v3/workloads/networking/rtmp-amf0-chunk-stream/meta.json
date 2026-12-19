@@ -1,0 +1,32 @@
+{
+  "name": "rtmp-amf0-chunk-stream",
+  "category": "Networking & Protocols",
+  "description": "RTMP live-ingest protocol parser reconstructing fmt-0/1/2/3 compressed chunk headers and decoding AMF0 NetConnection/NetStream command objects.",
+  "algorithm": "RTMP chunk-stream interleaver and AMF0 object decoder",
+  "data_structure": "Per-csid previous-header cache and stream state",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O3 -flto -mtail-call -mbulk-memory -msign-ext) + wasm-merge (exceptions)",
+  "opt_profile": "-O3 -flto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2342418242772144800"
+  ],
+  "license": "MIT"
+}

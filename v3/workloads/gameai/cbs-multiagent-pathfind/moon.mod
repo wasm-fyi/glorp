@@ -1,0 +1,5 @@
+name = "glorp/cbs_multiagent_pathfind"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Two-level Conflict-Based Search (ICBS) optimal MAPF solver with bypassing, cardinal conflict prioritization, and spacetime A* in WasmGC"

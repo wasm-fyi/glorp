@@ -1,0 +1,39 @@
+{
+  "name": "prm-probabilistic-roadmap-game-v3",
+  "category": "Game AI & Search",
+  "algorithm": "Probabilistic Roadmap (PRM) multi-query planner",
+  "data_structure": "Halton low-discrepancy node graph and k-NN collision-checked edges",
+  "description": "Constructs multi-query obstacle-free roadmaps using Halton sampling and resolves batched agent path queries via graph A*.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +simd128+relaxed-simd+tail-call) + wasm-merge (multi-memory, extended-const)",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig std (crypto.hash.Blake3 + sort + heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11543986178600860233"
+  ],
+  "license": "MIT"
+}

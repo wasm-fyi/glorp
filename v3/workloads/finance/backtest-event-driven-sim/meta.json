@@ -1,0 +1,33 @@
+{
+  "name": "backtest-event-driven-sim",
+  "category": "Finance & Quant",
+  "algorithm": "Event-driven multi-strategy backtester w/ latency model",
+  "data_structure": "WasmGC event priority queue + portfolio blotter",
+  "description": "Event-driven trading backtester dispatching bar, quote, and fill events via WasmGC discriminated unions with realistic fee, slippage, and latency queues.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-opt -O3",
+  "opt_profile": "--release",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18167091554683052492"
+  ],
+  "license": "MIT"
+}

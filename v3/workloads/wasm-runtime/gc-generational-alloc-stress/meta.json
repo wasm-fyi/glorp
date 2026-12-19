@@ -1,0 +1,32 @@
+{
+  "name": "gc-generational-alloc-stress",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "High-allocation-rate combinator/term-rewriting engine creating millions of ephemeral WasmGC nodes to stress nursery bump-allocation and minor/major GC.",
+  "algorithm": "High-churn term-rewriting nursery GC stress test",
+  "data_structure": "Short-lived WasmGC lambda-term & rewrite nodes",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--release",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15475117345496235806"
+  ],
+  "license": "MIT"
+}

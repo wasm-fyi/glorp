@@ -1,0 +1,33 @@
+{
+  "name": "cel-expression-sandbox",
+  "category": "Edge & CDN Computing",
+  "description": "Common Expression Language evaluator checking Envoy/Kubernetes admission rules over typed GC request objects with short-circuit logic and error traps.",
+  "algorithm": "Common Expression Language (CEL) type-checked AST VM",
+  "data_structure": "WasmGC AST nodes, tagged `i31` values & closures",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "--release",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2150805570854181978"
+  ],
+  "license": "MIT"
+}

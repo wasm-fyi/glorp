@@ -1,0 +1,39 @@
+{
+  "name": "scrabble-gaddag-movegen",
+  "category": "Game AI & Search",
+  "algorithm": "GADDAG trie Scrabble move generator",
+  "data_structure": "Compressed GADDAG DAWG array, cross-check bitmasks and rack array",
+  "description": "Generates all legal high-scoring Scrabble word placements across 15x15 boards using Gordon's bidirectional GADDAG trie traversal.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall, +simd128+relaxed-simd+tail-call) + wasm-merge (multi-memory, extended-const)",
+  "opt_profile": "wasm64 ReleaseSmall +simd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig std (crypto.hash.Blake3 + hash.Wyhash + heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17960866657142986485"
+  ],
+  "license": "MIT"
+}

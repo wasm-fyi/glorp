@@ -1,0 +1,5 @@
+name = "glorp/gfa_bubble_snarl_decomp"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Pangenome GFA bidirected snarl and ultrabubble cactus decomposition solver in WasmGC"

@@ -1,0 +1,32 @@
+{
+  "name": "hls-m3u8-manifest-parser",
+  "category": "Networking",
+  "algorithm": "RFC 8216 HLS M3U8 playlist parser and ABR planner",
+  "data_structure": "Tag slice table and byte-range segment array",
+  "description": "HTTP Live Streaming M3U8 master/media playlist parser extracting `#EXT-X-STREAM-INF` variants, SCTE-35 cue markers, and bandwidth ABR choices.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe, LLVM backend)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.mem, std.fmt)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2568991781717692949"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "kv-cache-paged-attention",
+  "category": "Machine Learning Inference",
+  "algorithm": "PagedAttention block-table KV cache kernel",
+  "data_structure": "Fixed-size KV memory blocks and logical-to-physical block table",
+  "description": "Eliminates KV-cache fragmentation by managing block allocators, copy-on-write prefix sharing, and paged physical block attention scoring.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (+simd128 +relaxed-simd +tail-call +extended-const +bulk-memory)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +relaxed-simd,+tail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8618197167942080934"
+  ],
+  "license": "MIT"
+}

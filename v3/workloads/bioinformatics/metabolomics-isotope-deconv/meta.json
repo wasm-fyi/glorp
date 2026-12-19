@@ -1,0 +1,46 @@
+{
+  "name": "metabolomics-isotope-deconv",
+  "category": "bioinformatics",
+  "algorithm": "LC-MS 13C/15N isotopologue envelope deconvolution",
+  "data_structure": "Mass-defect NNLS solver + binomial envelope table",
+  "description": "Metabolomics mass-spectrometry analyzer deconvolving overlapping 13C/15N isotopologue peaks and matching neutral-loss adducts.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -flto +relaxed-simd +nontrapping-fptoint) + wasm-merge (exceptions)",
+  "opt_profile": "-O3 -flto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "yyjson + xxHash",
+    "version": "0.10.0 / v0.8.2",
+    "repository": "https://github.com/ibireme/yyjson",
+    "license": "MIT"
+  },
+  "upstream_libraries": [
+    {
+      "name": "yyjson",
+      "version": "0.10.0",
+      "repository": "https://github.com/ibireme/yyjson",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3963813614064577114"
+  ],
+  "license": "MIT"
+}

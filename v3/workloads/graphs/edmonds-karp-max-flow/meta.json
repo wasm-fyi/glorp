@@ -1,0 +1,38 @@
+{
+  "name": "edmonds-karp-max-flow",
+  "category": "Graphs & Network Flow",
+  "description": "Finds maximum s-t flows over bipartite and sparse capacity networks via shortest-hop BFS augmenting paths.",
+  "algorithm": "Edmonds-Karp shortest-augmenting-path flow",
+  "data_structure": "Adjacency edge pool and BFS parent-edge bottleneck trace",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -fwasm-exceptions -mrelaxed-simd -mmultimemory)",
+  "opt_profile": "-O3 -fwasm-exceptions -mrelaxed-simd",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "branch-hinting",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6904131488487673119"
+  ],
+  "license": "MIT"
+}

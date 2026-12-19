@@ -1,0 +1,33 @@
+{
+  "name": "lsm-american-monte-carlo",
+  "category": "Finance & Quant",
+  "algorithm": "Longstaff-Schwartz LSMC multi-asset Bermudan pricer",
+  "data_structure": "Path-matrix QR Laguerre regression + relaxed-SIMD",
+  "description": "Longstaff-Schwartz Least-Squares Monte-Carlo engine pricing multi-asset Bermudan max-call options via backward Laguerre polynomial QR regression.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O3 -mrelaxed-simd -mnontrapping-fptoint -mbulk-memory) + wasm-merge (Wasm 3.0 exceptions)",
+  "opt_profile": "-O3",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "bulk-memory",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6833330533274328672"
+  ],
+  "license": "MIT"
+}

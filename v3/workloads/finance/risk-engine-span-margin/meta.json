@@ -1,0 +1,33 @@
+{
+  "name": "risk-engine-span-margin",
+  "category": "Finance & Quant",
+  "algorithm": "CME SPAN 16-scenario scan-array portfolio margin",
+  "data_structure": "16-scenario option risk array + inter-commodity credits",
+  "description": "CME SPAN derivatives clearing margin engine evaluating 16-scenario price/volatility risk arrays with intra/inter-commodity spread credits via relaxed-SIMD.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msimd128 -mrelaxed-simd -mbulk-memory -mnontrapping-fptoint -mextended-const)",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9032396100350691210"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/nauty_traces_automorph"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "McKay-style equitable partition-refinement canonical graph labeler and automorphism group generator engine on Wasm 3.0 GC"

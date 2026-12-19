@@ -1,0 +1,5 @@
+name = "glorp/petri_net_coverability"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Karp-Miller Petri net coverability tree and Farkas place-invariant solver"

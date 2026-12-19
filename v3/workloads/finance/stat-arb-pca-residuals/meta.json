@@ -1,0 +1,32 @@
+{
+  "name": "stat-arb-pca-residuals",
+  "category": "Finance & Quant",
+  "algorithm": "Avellaneda-Lee eigenportfolio PCA & OU s-score",
+  "data_structure": "Correlation eigensolver + Ornstein-Uhlenbeck MLE",
+  "description": "Statistical arbitrage residual-return engine extracting top equity market eigenportfolios and fitting Ornstein-Uhlenbeck mean-reversion s-scores.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -msimd128 -mrelaxed-simd -mbulk-memory -mnontrapping-fptoint)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10286467952505060363"
+  ],
+  "license": "MIT"
+}

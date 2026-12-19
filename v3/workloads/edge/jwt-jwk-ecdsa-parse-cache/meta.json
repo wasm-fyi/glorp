@@ -1,0 +1,32 @@
+{
+  "name": "jwt-jwk-ecdsa-parse-cache",
+  "category": "Edge & CDN Computing",
+  "description": "JWKS key-ring manager parsing RSA/EC/OKP JSON Web Keys into WasmGC structs, indexing by `kid`, and validating rotation overlap windows.",
+  "algorithm": "JWK Set (`kid`/`kty`/`alg`) key-ring cache & rotator",
+  "data_structure": "WasmGC JWK struct table with grace-period LRU",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "--release",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2029048811011567092"
+  ],
+  "license": "MIT"
+}

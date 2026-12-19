@@ -1,0 +1,46 @@
+{
+  "name": "dash-mpd-segment-timeline",
+  "category": "Networking",
+  "algorithm": "MPEG-DASH MPD SegmentTimeline template resolver",
+  "data_structure": "Hierarchical AdaptationSet/Representation tree",
+  "description": "MPEG-DASH MPD manifest parser evaluating <SegmentTimeline> RLE repeat counts and $Number$/$Time$ URL templates for ABR playback.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O2, -fno-rtti) + wasm-merge (Wasm 3.0 exceptions)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "pugixml",
+    "version": "v1.14",
+    "repository": "https://github.com/zeux/pugixml",
+    "license": "MIT"
+  },
+  "upstream_libraries": [
+    {
+      "name": "pugixml",
+      "version": "v1.14",
+      "repository": "https://github.com/zeux/pugixml",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9334730403041770085"
+  ],
+  "license": "MIT"
+}

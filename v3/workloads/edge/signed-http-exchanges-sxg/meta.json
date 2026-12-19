@@ -1,0 +1,33 @@
+{
+  "name": "signed-http-exchanges-sxg",
+  "category": "Edge & CDN Computing",
+  "description": "RFC 9421 HTTP Message Signature engine constructing signature-base strings across derived components, structured headers, and `content-digest` using httparse, sha2, hmac, and base64.",
+  "algorithm": "RFC 9421 HTTP Message Signatures canonicalizer",
+  "data_structure": "Derived-component `@method`/`@target-uri` builder",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, opt-level=s, +bulk-memory+sign-ext+multivalue) + wasm-merge (exceptions)",
+  "opt_profile": "release-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "httparse",
+    "version": "1.10.1",
+    "repository": "https://github.com/seanmonstar/httparse",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "bulk-memory",
+    "exceptions",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1562654188338915947"
+  ],
+  "license": "MIT"
+}

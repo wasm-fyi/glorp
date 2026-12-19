@@ -1,0 +1,35 @@
+{
+  "name": "pca-svd-whitening",
+  "category": "Machine Learning Inference",
+  "algorithm": "PCA covariance SVD & ZCA whitening transform",
+  "data_structure": "Centered data matrix, covariance eigendecomposition and ZCA filter",
+  "description": "Computes principal component projections, explained variance ratios, and zero-phase ZCA whitening transforms.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 --release) + clang 23.1.7 (wasm64) + wasm-ld -mwasm64",
+  "opt_profile": "-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1594196661315617866"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "bloom-ribbon-filter-compact",
+  "category": "Edge & CDN Computing",
+  "algorithm": "Ribbon linear-system compact static set filter",
+  "data_structure": "128-bit banded Gaussian elimination bit-matrix",
+  "description": "Space-optimal Ribbon filter building a banded XOR linear system over 64k edge blocklist keys for ~30% memory savings vs Bloom filters.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -flto -std=c++20 -msimd128 -mrelaxed-simd -mbulk-memory -msign-ext)",
+  "opt_profile": "-O3 -flto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12749322653074595329"
+  ],
+  "license": "MIT"
+}

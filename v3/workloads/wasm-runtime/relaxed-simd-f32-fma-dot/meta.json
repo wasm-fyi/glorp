@@ -1,0 +1,33 @@
+{
+  "name": "relaxed-simd-f32-fma-dot",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Rust `wasm32` intrinsic kernel combining `f32x4_relaxed_madd` and `i32x4_relaxed_dot_i8x16_i7x16_add_s` over exact-mantissa inputs for cross-engine determinism.",
+  "algorithm": "Rust relaxed-SIMD FMA & i8x16_i7x16 dot kernel",
+  "data_structure": "4-lane float weights + quantized int7 activations",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, opt-level=z, +simd128+relaxed-simd+nontrapping-fptoint)",
+  "opt_profile": "release-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glam + rand_chacha + xxhash-rust",
+    "version": "0.29.3 / 0.3.1 / 0.8.21",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15721803090027624905"
+  ],
+  "license": "MIT"
+}

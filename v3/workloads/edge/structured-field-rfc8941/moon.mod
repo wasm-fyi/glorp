@@ -1,0 +1,5 @@
+name = "glorp/structured_field_rfc8941"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Strict RFC 8941 HTTP Structured Field Values parser and canonical serializer in WasmGC"

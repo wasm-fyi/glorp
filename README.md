@@ -34,12 +34,12 @@ It pairs three strict WebAssembly specification tiers (`v1` Wasm 1.0 MVP, `v2` W
 
 ## Suite composition
 
-| Tier | Wasm Spec | Workloads | Languages | Key Spec Features |
-|---|---|---:|---:|---|
-| `v1/` | Wasm 1.0 (MVP) | 1,000 | 11 | Pure MVP (171/171 opcodes), IEEE-754 edge cases, `br_table`, `call_indirect`, `memory.grow` |
-| `v2/` | Wasm 2.0 | 1,000 | 12 | 128-bit SIMD, bulk memory, sign-ext, saturating f2i, multi-value, reference types, mutable globals |
-| `v3/` | Wasm 3.0 | 1,000 | 9 | WasmGC (`struct`/`array`/`i31`/subtyping), typed funcrefs, tail calls, exceptions, multi-memory, memory64, relaxed SIMD, extended-const, branch hinting |
-| **Total** | **1.0 + 2.0 + 3.0** | **3,000** | **12** | **29 domains · zero algorithmic overlap · `wasm.fyi` schema 2** |
+| Tier | Wasm Spec | Workloads | Languages | Compiled `.wasm` | Median / Max Size | Spec Opcode Coverage |
+|---|---|---:|---:|---:|---:|---|
+| `v1/` | Wasm 1.0 (MVP) | 1,000 | 11 | 19.3 MiB | 11.3 KiB / 388.9 KiB | **171/171 (100%)** MVP |
+| `v2/` | Wasm 2.0 | 1,000 | 12 | 25.2 MiB | 13.8 KiB / 784.4 KiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
+| `v3/` | Wasm 3.0 | 1,000 | 9 | 33.7 MiB | 19.3 KiB / 953.4 KiB | **495/495 (100%)** MVP + 2.0 + GC + Funcref + Tail-call + Exn + Relaxed-SIMD (+ 260 `memory64`, 133 `multiMemory`, 128 `branchHinting`, 95 `extendedConst`, 308 `gcSubtyping`) |
+| **Total** | **1.0 + 2.0 + 3.0** | **3,000** | **12** | **78.2 MiB** | **1.3 KiB – 953.4 KiB** | **100% across all 3 tiers · 29 domains · 39 vendored libs + 296 upstream attributions** |
 
 See [`BLUEPRINT.md`](BLUEPRINT.md) and [`workloads.jsonl`](workloads.jsonl) for the complete 3,000-workload category, language, complexity, and feature matrix.
 

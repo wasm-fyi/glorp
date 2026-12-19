@@ -1,0 +1,47 @@
+{
+  "name": "bwt-rindex-mem-finder",
+  "category": "Bioinformatics",
+  "algorithm": "Run-length FM-index (r-index) pangenome MEM finder",
+  "data_structure": "RLE-BWT runs + sampled SA-threshold sparse tables",
+  "description": "Sublinear-space `r-index` BWT locator finding Maximal Exact Matches (MEMs) and reporting suffix-array positions across compressed pangenome haplotypes.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, release-Os) + wasm-merge (memory64, tail-call)",
+  "opt_profile": "release-Os",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11054103107699714407"
+  ],
+  "license": "MIT"
+}

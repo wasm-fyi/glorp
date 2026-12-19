@@ -1,0 +1,31 @@
+{
+  "name": "multimem-4arena-sandbox",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 4-memory sandbox exercising cross-memory `memory.copy $dst $src`, per-memory `memory.init $m $d`, `memory.size $m`, and `memory.grow $m`.",
+  "algorithm": "4-memory isolated sandbox with cross-memory copies",
+  "data_structure": "4 independent memories (code, heap, cap, scratch)",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16820153581478741910"
+  ],
+  "license": "MIT"
+}

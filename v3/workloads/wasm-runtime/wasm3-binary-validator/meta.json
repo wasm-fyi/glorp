@@ -1,0 +1,37 @@
+{
+  "name": "wasm3-binary-validator",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Comprehensive Wasm 3.0 binary module decoder and structural validator supporting `rec` type canonicalization, `try_table`, `memory64`, `multi-memory`, and `0xFD` relaxed-SIMD.",
+  "algorithm": "Full Wasm 3.0 decoder & validator (GC/exn/mem64)",
+  "data_structure": "`rec`-group canonicalizer + `try_table` stack check",
+  "language": "Rust",
+  "compiler": "rustc (wasm32-unknown-unknown, opt-level=z, lto=true, +simd128+relaxed-simd+tail-call+extended-const)",
+  "opt_profile": "release-Oz",
+  "complexity": "mega",
+  "upstream": {
+    "name": "wasmparser + wasm-encoder + xxhash-rust",
+    "version": "0.264.0 / 0.264.0 / 0.8.21",
+    "repository": "https://github.com/bytecodealliance/wasm-tools",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "multi-memory",
+    "memory64",
+    "relaxed-simd",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "636355241218306633"
+  ],
+  "license": "MIT"
+}

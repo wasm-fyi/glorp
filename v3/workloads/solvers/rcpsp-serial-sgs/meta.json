@@ -1,0 +1,36 @@
+{
+  "name": "rcpsp-serial-sgs",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Resource-Constrained Project Scheduling GA",
+  "data_structure": "Precedence topological list, resource skyline and serial/parallel SGS",
+  "description": "Minimizes project duration under precedence and renewable resource limits via bi-population genetic algorithms over Serial Schedule Generation.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "-O3 -msimd128 -mrelaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1305212515647943181"
+  ],
+  "license": "MIT"
+}

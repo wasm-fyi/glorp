@@ -1,0 +1,32 @@
+{
+  "name": "geoip-mmdb-radix-mem64",
+  "category": "Edge & CDN Computing",
+  "description": "MaxMind GeoIP2 `.mmdb` reader traversing 24/28/32-bit binary search nodes and decoding recursive map/array metadata pointers in memory64.",
+  "algorithm": "MaxMind MMDB binary search tree & data-section decoder",
+  "data_structure": "Memory64 MMDB node tree + BigInt/UTF-8 decoder",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe, +bulk_memory+sign_ext)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5570087922981488069"
+  ],
+  "license": "MIT"
+}

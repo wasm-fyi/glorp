@@ -1,0 +1,33 @@
+{
+  "name": "pedigree-kinship-king",
+  "category": "Bioinformatics & Genomics",
+  "description": "Handcrafted Wasm 3.0 biobank pedigree verifier computing KING-robust kinship coefficients via `relaxed_laneselect` and `i8x16.popcnt`.",
+  "algorithm": "KING-robust kinship & IBS0 estimator across biobanks",
+  "data_structure": "Packed 2-bit genotype matrix + SIMD popcount kernel",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (handwritten WAT)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "sign-ext",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5603192982987545106"
+  ],
+  "license": "MIT"
+}

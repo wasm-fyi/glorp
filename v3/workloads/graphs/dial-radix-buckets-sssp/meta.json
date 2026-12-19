@@ -1,0 +1,37 @@
+{
+  "name": "dial-radix-buckets-sssp",
+  "category": "Graphs & Network Flow",
+  "description": "Computes integer-weighted single-source shortest paths in O(E + V log C) using a monotone 64-bucket XOR-distance radix heap.",
+  "algorithm": "Dial bucketed & 64-bit radix-heap SSSP",
+  "data_structure": "64-bucket XOR-MSB radix heap for monotonic integer edge weights",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -std=c++20 -fwasm-exceptions -mtail-call -mrelaxed-simd)",
+  "opt_profile": "-O3 -std=c++20 -fwasm-exceptions -mtail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4976827936488172900"
+  ],
+  "license": "MIT"
+}

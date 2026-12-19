@@ -1,0 +1,32 @@
+{
+  "name": "branch-hint-c-likely-scan",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "algorithm": "C __builtin_expect varint/UTF-8 branch-hint scan",
+  "data_structure": "Fast ASCII loop + cold multi-byte branch hints",
+  "description": "C23 streaming varint and UTF-8 validator using `__builtin_expect` to emit Wasm 3.0 `branch_hint` metadata separating 1-byte fast paths from multi-byte cold paths.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -flto -std=c23 -mbulk-memory -msign-ext) + wasm-merge (branch-hinting, extended-const)",
+  "opt_profile": "-O3 -flto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "sign-ext",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4373294410591381977"
+  ],
+  "license": "MIT"
+}

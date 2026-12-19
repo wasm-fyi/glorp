@@ -1,0 +1,32 @@
+{
+  "name": "nanopore-mod-5mc-hmm",
+  "category": "bioinformatics",
+  "algorithm": "Nanopore 5mC CpG methylation MM/ML tag LLR caller",
+  "data_structure": "Read-level posterior LLR accumulator per CpG island",
+  "description": "Nanopore base-modification caller decoding BAM MM/ML tag probabilities and aggregating strand-specific 5mC CpG methylation calls.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -Oz) + wasm-merge",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "nontrapping-fptoint",
+    "exceptions",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17457317524082844664"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "naval-broadside-tactics",
+  "category": "Game AI & Search",
+  "algorithm": "Wind-relative sailing tack & broadside lead",
+  "data_structure": "Polar wind-speed LUT, hull turn dynamics and ballistic lead solver",
+  "description": "Plans optimal wind-tacking routes and solves ballistic lead angles for moving broadside naval engagements.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +simd128+relaxed_simd+tail_call+extended_const+multimemory) + wasm-merge",
+  "opt_profile": "wasm64 ReleaseFast +relaxed-simd",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17744083476781755410"
+  ],
+  "license": "MIT"
+}

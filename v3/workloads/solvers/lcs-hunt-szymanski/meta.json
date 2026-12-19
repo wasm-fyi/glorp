@@ -1,0 +1,36 @@
+{
+  "name": "lcs-hunt-szymanski",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Hunt-Szymanski sparse Longest Common Subseq",
+  "data_structure": "Character occurrence lists and patience-sorted threshold array",
+  "description": "Computes Longest Common Subsequences between long sparse-match sequences in O((R + n) log n) without allocating an O(nm) matrix.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mtail-call -msimd128 -mrelaxed-simd -mextended-const)",
+  "opt_profile": "-O3 -mtail-call -msimd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1738141878371562886"
+  ],
+  "license": "MIT"
+}

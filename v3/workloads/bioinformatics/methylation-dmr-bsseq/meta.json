@@ -1,0 +1,32 @@
+{
+  "name": "methylation-dmr-bsseq",
+  "category": "bioinformatics",
+  "algorithm": "Bisulfite-seq beta-binomial CBS DMR caller",
+  "data_structure": "Circular binary segmentation likelihood scanner",
+  "description": "Whole-genome bisulfite sequencing caller modeling methylated/unmethylated CpG counts with beta-binomial likelihood and CBS DMR segmentation.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-Os --mm:arc) -> clang 23.1.7 (-Os +nontrapping-fptoint +multivalue) + wasm-merge (exceptions)",
+  "opt_profile": "-Os --mm:arc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "nontrapping-fptoint",
+    "exceptions",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4446569462321859601"
+  ],
+  "license": "MIT"
+}

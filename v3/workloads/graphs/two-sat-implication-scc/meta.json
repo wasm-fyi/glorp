@@ -1,0 +1,32 @@
+{
+  "name": "two-sat-implication-scc",
+  "category": "Graphs & Network Flow",
+  "description": "Solves 2-CNF Boolean satisfiability formulas in linear time by checking Tarjan SCC component order on the implication graph.",
+  "algorithm": "2-SAT implication graph SCC solver",
+  "data_structure": "2N-literal implication CSR graph and topological assignment check",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (handwritten WAT)",
+  "opt_profile": "handwritten-wasm3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9846950336545069212"
+  ],
+  "license": "MIT"
+}

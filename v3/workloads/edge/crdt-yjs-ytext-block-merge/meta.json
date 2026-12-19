@@ -1,0 +1,32 @@
+{
+  "name": "crdt-yjs-ytext-block-merge",
+  "category": "Edge & CDN Computing",
+  "algorithm": "Yjs-style doubly-linked Item struct block CRDT",
+  "data_structure": "WasmGC split-able Item nodes and StateVector map",
+  "description": "Yjs-style text CRDT allocating Item structs in WasmGC, splitting spans on mid-block edits, and resolving concurrent origin-left/right conflicts.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "732350720460257235"
+  ],
+  "license": "MIT"
+}

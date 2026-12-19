@@ -1,0 +1,37 @@
+{
+  "name": "whca-cooperative-astar",
+  "category": "Game AI & Search",
+  "algorithm": "Windowed Hierarchical Cooperative A* (WHCA*)",
+  "data_structure": "3D (x, y, t) spacetime reservation hash table and RRA* heuristic",
+  "description": "Coordinates multi-agent grid movement over a rolling spacetime reservation window backed by Reverse Resumable A* distance estimates.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const) + wasm-merge (exceptions)",
+  "opt_profile": "-O3 -msimd128 -mrelaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11184419617467545198"
+  ],
+  "license": "MIT"
+}

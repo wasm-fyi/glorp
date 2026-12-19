@@ -1,0 +1,37 @@
+{
+  "name": "replay-desync-rollback",
+  "category": "Game AI & Search",
+  "algorithm": "Deterministic snapshot rollback state verifier",
+  "data_structure": "Ring-buffered fixed-point physics snapshots and FNV state check",
+  "description": "Simulates GGPO-style fighting-game input-prediction rollbacks across fixed-point physics states with bit-exact checksum verification.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -fwasm-exceptions -mrelaxed-simd -mtail-call) + wasm-merge (multi-memory, extended-const)",
+  "opt_profile": "-O3 -fwasm-exceptions -mrelaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16298500643692987170"
+  ],
+  "license": "MIT"
+}

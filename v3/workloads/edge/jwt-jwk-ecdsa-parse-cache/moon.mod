@@ -1,0 +1,5 @@
+name = "glorp/jwt_jwk_ecdsa_parse_cache"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "WasmGC JWKS key-ring parser, kid index, rotation overlap validator, and grace-period LRU cache"

@@ -1,0 +1,32 @@
+{
+  "name": "flow-cytometry-gmm-gate",
+  "category": "bioinformatics",
+  "algorithm": "Flow-cytometry multivariate GMM EM w/ relaxed-SIMD",
+  "data_structure": "D-dim Cholesky precision matrices + EM weights",
+  "description": "Automated flow-cytometry gating pipeline fitting 8-component Gaussian Mixture Models over 12-channel fluorescence scatter via relaxed-SIMD Mahalanobis.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 +relaxed-simd)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5793162347777065781"
+  ],
+  "license": "MIT"
+}

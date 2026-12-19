@@ -1,0 +1,36 @@
+{
+  "name": "spectral-sparsifier-effres",
+  "category": "Graphs & Network Flow",
+  "description": "Sparsifies dense graphs to O(n log n / eps^2) edges preserving all cut and Laplacian quadratic forms via effective resistance sampling.",
+  "algorithm": "Effective-resistance graph spectral sparsifier",
+  "data_structure": "Laplacian JL random-projection solver and resistance-weighted sampler",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mtail-call -msimd128 -mrelaxed-simd)",
+  "opt_profile": "-O3 -mtail-call -msimd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9925340805055623251"
+  ],
+  "license": "MIT"
+}

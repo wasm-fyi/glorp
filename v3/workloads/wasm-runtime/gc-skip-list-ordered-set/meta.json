@@ -1,0 +1,31 @@
+{
+  "name": "gc-skip-list-ordered-set",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 probabilistic Skip List representing multi-level forward-pointer towers as GC arrays and traversing levels with `br_on_null`.",
+  "algorithm": "Probabilistic GC Skip List w/ array tower & br_on_null",
+  "data_structure": "WasmGC `Node` structs + `array` forward pointers",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (wasm-tools 1.260.0)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2818235063"
+  ],
+  "license": "MIT"
+}

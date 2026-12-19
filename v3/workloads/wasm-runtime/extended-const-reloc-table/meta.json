@@ -1,0 +1,31 @@
+{
+  "name": "extended-const-reloc-table",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 module computing relocated global bases, data-segment offsets, and elem-table offsets via `extended-const` `add`/`sub`/`mul` initializers.",
+  "algorithm": "Extended-const arithmetic in global/data/elem init",
+  "data_structure": "Constant `i32/i64` `add/sub/mul` initializer exprs",
+  "language": "WAT",
+  "compiler": "wasm-tools parse",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "extended-const",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9436351733904143611"
+  ],
+  "license": "MIT"
+}

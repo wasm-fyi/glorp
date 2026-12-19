@@ -1,0 +1,32 @@
+{
+  "name": "convertible-bond-tsiveriotis",
+  "category": "Finance & Quant",
+  "algorithm": "Tsiveriotis-Fernandes coupled PDE convertible pricer",
+  "data_structure": "Coupled equity/COCB binomial/PDE grid",
+  "description": "Convertible bond valuation engine solving the coupled Tsiveriotis-Fernandes PDE separating equity-conversion value from credit-risky debt floors.",
+  "language": "Rust",
+  "compiler": "rustc 1.x (wasm32-unknown-unknown, release-Oz) + wasm-merge",
+  "opt_profile": "release-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "nalgebra + libm + smallvec + xxhash-rust",
+    "version": "0.33.3 / 0.2.16 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0 / MIT OR Apache-2.0 / BSL-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "nontrapping-fptoint",
+    "bulk-memory",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6279768514516124679"
+  ],
+  "license": "MIT"
+}

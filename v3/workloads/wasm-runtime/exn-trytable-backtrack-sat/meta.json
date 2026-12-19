@@ -1,0 +1,31 @@
+{
+  "name": "exn-trytable-backtrack-sat",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 backtracking SAT/N-Queens solver exercising try_table (catch, catch_ref, catch_all, catch_all_ref), throw, and throw_ref.",
+  "algorithm": "Backtracking solver via try_table, throw & throw_ref",
+  "data_structure": "Nested `try_table` catch/catch_ref/catch_all_ref",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2914427515"
+  ],
+  "license": "MIT"
+}

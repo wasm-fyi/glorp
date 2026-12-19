@@ -1,0 +1,5 @@
+name = "glorp/go_mcts_uct_9x9"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "9x9 Go MCTS-UCT with RAVE, union-find liberty bitsets, Zobrist superko, and Tromp-Taylor scoring in WasmGC"

@@ -1,0 +1,32 @@
+{
+  "name": "rate-limit-distributed-token",
+  "category": "Edge & CDN Computing",
+  "description": "Global distributed rate limiter reconciling per-PoP token borrows and local consumption debt via CRDT state merges with bounded overshoot.",
+  "algorithm": "Multi-PoP bounded-overshoot token borrow/reconcile",
+  "data_structure": "CRDT debt/credit vector and local quota bucket",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -Oz -msimd128 -mrelaxed-simd -mbulk-memory -mnontrapping-fptoint)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7999513333291561322"
+  ],
+  "license": "MIT"
+}

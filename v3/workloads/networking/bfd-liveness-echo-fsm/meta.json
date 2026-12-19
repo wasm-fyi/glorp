@@ -1,0 +1,32 @@
+{
+  "name": "bfd-liveness-echo-fsm",
+  "category": "Networking",
+  "algorithm": "RFC 5880 BFD sub-ms liveness codec and detect-timer FSM",
+  "data_structure": "Discriminator hash table and timer-wheel slots",
+  "description": "Bidirectional Forwarding Detection control-packet parser and Down/Init/Up state machine with dynamic interval negotiation and echo-mode checks.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall, LLVM backend)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "Zig Standard Library (std.mem, std.crypto.hash.sha2)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "sign-ext",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14764091850697884426"
+  ],
+  "license": "MIT"
+}

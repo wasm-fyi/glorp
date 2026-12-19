@@ -1,0 +1,33 @@
+{
+  "name": "frtb-sa-capital-charge",
+  "category": "Finance & Quant",
+  "algorithm": "Basel III FRTB SA Sensitivity-Based Method & DRC",
+  "data_structure": "7-risk-class correlation buckets + jump-to-default",
+  "description": "Basel III FRTB Standardized Approach market-risk capital engine computing low/medium/high correlation scenarios, curvature, and Default Risk Charge.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release) + wasm-opt -O3",
+  "opt_profile": "--release --target wasm-gc",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12599862014913782056"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "lob-multi-book-match-mem64",
+  "category": "Finance & Quant",
+  "algorithm": "Memory64 multi-symbol L3 LOB w/ iceberg & stop-triggers",
+  "data_structure": "64-bit order-arena + multi-symbol price-level B-tree",
+  "description": "Multi-symbol exchange matching engine in memory64 supporting 1M+ active resting orders, iceberg hidden replenishment, pegged orders, and self-trade prevention.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.hash.Wyhash)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14927920570555165968"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "holm-lichtenberg-dyncon",
+  "category": "Graphs & Network Flow",
+  "description": "Maintains exact connectivity of dynamically inserted and deleted edges in O(log^2 N) amortized time via leveled spanning forests.",
+  "algorithm": "Holm-de Lichtenberg-Thorup dynamic connect",
+  "data_structure": "O(log V)-level Euler Tour Trees and non-tree edge promotion lists",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6195460945895120945"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "wang-tile-aperiodic",
+  "category": "Game AI & Search",
+  "algorithm": "Jeandel-Rao 11-tile aperiodic Wang filler",
+  "data_structure": "Edge-color bitmask solver with MRV constraint propagation",
+  "description": "Fills 2D grids without periodic repetition using the minimal 11-color Jeandel-Rao aperiodic Wang tile set and backtracking propagation.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +tail-call+memory64+multi-memory+relaxed-simd) + wasm-merge",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "zig std (std.crypto.hash.Blake3 + FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13086034797804154243"
+  ],
+  "license": "MIT"
+}

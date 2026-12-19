@@ -1,0 +1,32 @@
+{
+  "name": "quic-multipath-scheduler",
+  "category": "Networking",
+  "algorithm": "Multipath QUIC RTT-weighted min-latency scheduler",
+  "data_structure": "Per-path CC/RTT structs and frame rebalancer",
+  "description": "Multipath QUIC packet scheduler tracking heterogeneous Wi-Fi/5G path RTTs, loss rates, and pacing windows to minimize head-of-line blocking.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2 -msimd128 -mrelaxed-simd -mnontrapping-fptoint -mmultivalue)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "178394067616931590"
+  ],
+  "license": "MIT"
+}

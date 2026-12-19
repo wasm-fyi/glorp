@@ -1,0 +1,46 @@
+{
+  "name": "isoform-em-kallisto-quant",
+  "category": "bioinformatics",
+  "algorithm": "Equivalence-class EM transcript TPM quantifier",
+  "data_structure": "Bipartite read-EC-to-transcript sparse matrix",
+  "description": "Pseudoalignment transcript quantifier running Expectation-Maximization over Equivalence Classes with effective-length bias normalization.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 +relaxed-simd +nontrapping-fptoint +bulk-memory)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "lz4 + xxHash",
+    "version": "v1.10.0 / v0.8.2",
+    "repository": "https://github.com/lz4/lz4",
+    "license": "BSD-2-Clause"
+  },
+  "upstream_libraries": [
+    {
+      "name": "lz4",
+      "version": "v1.10.0",
+      "repository": "https://github.com/lz4/lz4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "685742039875770196"
+  ],
+  "license": "MIT"
+}

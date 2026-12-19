@@ -1,0 +1,32 @@
+{
+  "name": "blast-tabular-evalue-rank",
+  "category": "bioinformatics",
+  "algorithm": "Streaming BLAST tabular HSP merger & RBH selector",
+  "data_structure": "Bitscore ranker + interval merge per query-subject",
+  "description": "Streaming BLAST outfmt-6 aggregator merging overlapping collinear HSPs, enforcing query-coverage thresholds, and extracting Reciprocal Best Hits.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 2 --runtime stub) + wasm-merge",
+  "opt_profile": "--optimizeLevel 3 --shrinkLevel 2 --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "extended-const",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16286124658978863181"
+  ],
+  "license": "MIT"
+}

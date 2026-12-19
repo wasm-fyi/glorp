@@ -1,0 +1,32 @@
+{
+  "name": "shadowcasting-fov-2d",
+  "category": "Game AI & Pathfinding",
+  "description": "Computes exact symmetric roguelike line-of-sight visibility and fog-of-war across 8 octants with zero floating-point trig.",
+  "algorithm": "Symmetric recursive shadowcasting 2D FOV",
+  "data_structure": "Octant slope-interval scan and bit-packed visibility map",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (handwritten WAT)",
+  "opt_profile": "handwritten-wasm3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5316136323995841580"
+  ],
+  "license": "MIT"
+}

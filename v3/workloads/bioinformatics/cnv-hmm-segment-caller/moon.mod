@@ -1,0 +1,5 @@
+name = "glorp/cnv_hmm_segment_caller"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Somatic/germline CNV caller with GC-content LOESS LUT and 6-state log2R+BAF Viterbi HMM"

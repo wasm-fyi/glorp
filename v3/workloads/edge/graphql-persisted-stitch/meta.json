@@ -1,0 +1,32 @@
+{
+  "name": "graphql-persisted-stitch",
+  "category": "Edge & CDN Computing",
+  "description": "Edge GraphQL federation gateway normalizing queries into canonical ASTs, matching persisted-query hashes, and planning subgraph `@key` fetches.",
+  "algorithm": "GraphQL AST normalizer and subgraph federation plan",
+  "data_structure": "WasmGC selection-set AST and entity-key planner",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7397797682447664365"
+  ],
+  "license": "MIT"
+}

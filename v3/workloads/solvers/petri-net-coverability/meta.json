@@ -1,0 +1,34 @@
+{
+  "name": "petri-net-coverability",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Karp-Miller Petri net coverability solver",
+  "data_structure": "Omega-extended marking tree and place-invariant Farkas basis",
+  "description": "Verifies boundedness and reachability of concurrent Petri net protocols using Karp-Miller omega-acceleration coverability trees.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (hashmap, deque)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9101701117100908206"
+  ],
+  "license": "MIT"
+}

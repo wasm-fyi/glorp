@@ -1,0 +1,32 @@
+{
+  "name": "amr-resfinder-kmer-graph",
+  "category": "bioinformatics",
+  "algorithm": "Antimicrobial resistance allele-graph SNP caller",
+  "data_structure": "WasmGC allele trie + mutation-position verifier",
+  "description": "AMR gene caller resolving closely related beta-lactamase/gyrA resistance alleles by mapping read k-mers across WasmGC gene-variant graphs.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-opt -O3",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1913256985545016747"
+  ],
+  "license": "MIT"
+}

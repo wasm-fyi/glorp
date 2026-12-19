@@ -1,0 +1,36 @@
+{
+  "name": "particle-swarm-pso",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Constriction-factor Particle Swarm Optimizer",
+  "data_structure": "Swarm position/velocity arrays and ring-topology pbest/gbest maps",
+  "description": "Explores multimodal continuous design spaces using Clerc constriction-factor Particle Swarm Optimization with local ring topologies.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, lto=thin, +relaxed-simd,+tail-call)",
+  "opt_profile": "opt-level=3 +relaxed-simd,+tail-call",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "rand_chacha + xxhash-rust",
+    "version": "0.3.1 / 0.8.21",
+    "repository": "https://github.com/rust-random/rngs",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14688199890136461470"
+  ],
+  "license": "MIT"
+}

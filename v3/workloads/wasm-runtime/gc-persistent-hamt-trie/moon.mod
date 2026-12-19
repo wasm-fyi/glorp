@@ -1,0 +1,5 @@
+name = "glorp/gc_persistent_hamt_trie"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Purely functional 32-way persistent Hash Array Mapped Trie (HAMT) compiled to WasmGC structs and arrays"

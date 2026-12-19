@@ -1,0 +1,32 @@
+{
+  "name": "gc-persistent-hamt-trie",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "algorithm": "Persistent 32-way Hash Array Mapped Trie in WasmGC",
+  "data_structure": "Immutable WasmGC bitmap-indexed HAMT nodes",
+  "description": "Purely functional 32-way persistent Hash Array Mapped Trie (HAMT) storing structural-sharing dictionary versions directly as WasmGC structs and arrays.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--release",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14474253784136226615"
+  ],
+  "license": "MIT"
+}

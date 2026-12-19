@@ -1,0 +1,46 @@
+{
+  "name": "gwas-ld-score-regression",
+  "category": "bioinformatics",
+  "algorithm": "LD Score Regression (LDSC) WLS heritability estimator",
+  "data_structure": "Jackknife block-variance solver + chi-sq vector",
+  "description": "LD Score Regression solver estimating SNP-heritability h^2 and polygenic vs confounding stratification intercepts from GWAS summary Z-scores.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -flto +relaxed-simd +nontrapping-fptoint +multivalue)",
+  "opt_profile": "-O3 -flto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "lz4 + xxHash",
+    "version": "v1.10.0 / v0.8.2",
+    "repository": "https://github.com/lz4/lz4",
+    "license": "BSD-2-Clause"
+  },
+  "upstream_libraries": [
+    {
+      "name": "lz4",
+      "version": "v1.10.0",
+      "repository": "https://github.com/lz4/lz4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1450584089455112548"
+  ],
+  "license": "MIT"
+}

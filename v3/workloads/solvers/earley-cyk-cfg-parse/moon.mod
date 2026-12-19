@@ -1,0 +1,5 @@
+name = "glorp/earley_cyk_cfg_parse"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Weighted CYK and Probabilistic Earley CFG parser computing inside Viterbi parse trees and prefix probabilities"

@@ -1,0 +1,31 @@
+{
+  "name": "gc-disjoint-set-union-find",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 Disjoint-Set Union-Find allocating cyclic GC `Node` structs and performing path-halving compression with `ref.eq` and `struct.set`.",
+  "algorithm": "Path-halving Union-Find over cyclic WasmGC structs",
+  "data_structure": "Self-referential GC `Node` structs + `ref.eq` check",
+  "language": "WAT",
+  "compiler": "wasm-tools parse",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2073398660754709485"
+  ],
+  "license": "MIT"
+}

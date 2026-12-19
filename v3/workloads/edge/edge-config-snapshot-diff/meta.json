@@ -1,0 +1,32 @@
+{
+  "name": "edge-config-snapshot-diff",
+  "category": "Edge & CDN Computing",
+  "description": "Edge control-plane configuration diff engine computing minimal structural change scripts between PoP config snapshots with schema-safe rollback.",
+  "algorithm": "Structural JSON config tree diff & atomic rollback",
+  "data_structure": "WasmGC hierarchical KV tree and patch script",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16693743018137548866"
+  ],
+  "license": "MIT"
+}

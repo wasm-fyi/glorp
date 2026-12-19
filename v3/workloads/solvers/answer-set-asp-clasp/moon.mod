@@ -1,0 +1,5 @@
+name = "glorp/answer_set_asp_clasp"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Answer Set Programming (ASP) CDCL + Tarjan Unfounded-Set loop-nogood solver in WasmGC"

@@ -1,0 +1,33 @@
+{
+  "name": "tcr-vjd-recombination-annot",
+  "category": "bioinformatics",
+  "algorithm": "TCR/BCR V(D)J CDR3 translator & germline caller",
+  "data_structure": "V/J-segment anchor table + conserved Cys/Phe scan",
+  "description": "Immune-repertoire V(D)J annotator identifying conserved CDR3 cysteine/phenylalanine boundaries, D-gene micro-alignments, and productive frame flags.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -Oz -mbulk-memory -msign-ext) + wasm-merge (branch-hinting, tail-call)",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "bulk-memory",
+    "sign-ext",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4689695331287297412"
+  ],
+  "license": "MIT"
+}

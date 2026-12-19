@@ -1,0 +1,33 @@
+{
+  "name": "ternary-bitnet-158-matmul",
+  "category": "Machine Learning Inference",
+  "algorithm": "BitNet b1.58 ternary {-1,0,+1} matmul",
+  "data_structure": "2-bit / base-3 packed ternary weights and add-sub accumulators",
+  "description": "Computes linear layer projections without floating-point weight multiplications using packed 1.58-bit ternary weights and conditional negate-add.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (handwritten Wasm 3.0)",
+  "opt_profile": "handwritten-wasm3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "branch-hinting",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5095416168952014405"
+  ],
+  "license": "MIT"
+}

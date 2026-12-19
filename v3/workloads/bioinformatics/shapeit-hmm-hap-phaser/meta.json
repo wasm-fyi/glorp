@@ -1,0 +1,49 @@
+{
+  "name": "shapeit-hmm-hap-phaser",
+  "category": "Bioinformatics & Genomics",
+  "description": "Statistical genotype phaser implementing the Li-Stephens diploid HMM over PBWT-selected haplotype surrogates with tail-call state transitions.",
+  "algorithm": "Li-Stephens diploid phasing HMM via tail-call steps",
+  "data_structure": "PBWT-selected K-surrogate state trellis",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -msimd128 -mrelaxed-simd -mtail-call -mbulk-memory -mnontrapping-fptoint)",
+  "opt_profile": "-O3",
+  "complexity": "mega",
+  "upstream": {
+    "name": "lz4 + xxHash",
+    "version": "v1.10.0 / v0.8.2",
+    "repository": "https://github.com/lz4/lz4",
+    "license": "BSD-2-Clause"
+  },
+  "upstream_libraries": [
+    {
+      "name": "lz4",
+      "version": "v1.10.0",
+      "repository": "https://github.com/lz4/lz4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "relaxed-simd",
+    "simd128",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7073471392805060001"
+  ],
+  "license": "MIT"
+}

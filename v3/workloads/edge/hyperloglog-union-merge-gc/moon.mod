@@ -1,0 +1,5 @@
+name = "glorp/hyperloglog_union_merge_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "WasmGC sparse-to-dense HyperLogLog++ PoP aggregator and union merger"

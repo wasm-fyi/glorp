@@ -1,0 +1,5 @@
+name = "glorp/css_selector_edge_matcher"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "CSS Selectors Level 4 parser & DOM element matcher over WasmGC compound-selector chains"

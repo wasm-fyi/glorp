@@ -1,0 +1,32 @@
+{
+  "name": "bond-convexity-krd-ladder",
+  "category": "Finance & Quant",
+  "algorithm": "11-tenor Key Rate Duration (KRD) shock & hedge solver",
+  "data_structure": "Tenor-bump curve array + simplex hedge solver",
+  "description": "Fixed-income immunization calculator bumping 11 key-rate tenors (3M-30Y) to compute portfolio KRDs and solve Treasury-futures hedge notionals.",
+  "language": "C",
+  "compiler": "clang 23 (--target=wasm32, -Oz, relaxed-simd, nontrapping-fptoint, multivalue)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "cJSON + xxHash",
+    "version": "v1.7.18 / v0.8.2",
+    "repository": "https://github.com/DaveGamble/cJSON",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13544531908625269441"
+  ],
+  "license": "MIT"
+}

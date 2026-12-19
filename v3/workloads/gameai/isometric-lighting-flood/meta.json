@@ -1,0 +1,36 @@
+{
+  "name": "isometric-lighting-flood",
+  "category": "Game AI & Search",
+  "algorithm": "Voxel RGB skylight & torchlight flood solver",
+  "data_structure": "Chunk 3D light nibble grid and dual-queue BFS propagation/removal",
+  "description": "Propagates and dynamically removes multi-channel RGB voxel light volumes across 3D block worlds via dual-BFS flood fill.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mtail-call -msimd128 -mrelaxed-simd)",
+  "opt_profile": "-O3 -mtail-call -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10618227126743911204"
+  ],
+  "license": "MIT"
+}

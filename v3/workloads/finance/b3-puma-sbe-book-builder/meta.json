@@ -1,0 +1,33 @@
+{
+  "name": "b3-puma-sbe-book-builder",
+  "category": "finance",
+  "algorithm": "SBE market-by-order book builder w/ gap recovery",
+  "data_structure": "Dual-memory snapshot/incremental ring + price maps",
+  "description": "Exchange SBE market-by-order feed handler reconciling incremental packet sequence gaps against snapshot recovery streams across dual linear memories.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O3 -mbulk-memory -msign-ext) + wasm-merge (multi-memory, branch-hinting)",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "branch-hinting",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "928181838157920901"
+  ],
+  "license": "MIT"
+}

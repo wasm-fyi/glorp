@@ -1,0 +1,35 @@
+{
+  "name": "tsne-barnes-hut-embed",
+  "category": "Machine Learning Inference",
+  "algorithm": "Barnes-Hut O(N log N) t-SNE embedding",
+  "data_structure": "Perplexity binary-search P_ij graph and 2D quadtree repulsive forces",
+  "description": "Embeds high-dimensional feature vectors into 2D using perplexity-calibrated Gaussian affinities and quadtree-accelerated Student-t gradients.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable relaxed-simd --enable bulk-memory --runtime stub)",
+  "opt_profile": "--optimize --enable relaxed-simd --enable bulk-memory --runtime stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1784530942655177569"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/link_cut_tree_splay"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Sleator-Tarjan Link-Cut Tree dynamic forest with lazy path-reversal and path-aggregate queries on Wasm 3.0 GC"

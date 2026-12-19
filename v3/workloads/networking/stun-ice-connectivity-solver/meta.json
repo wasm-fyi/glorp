@@ -1,0 +1,33 @@
+{
+  "name": "stun-ice-connectivity-solver",
+  "category": "Networking & Protocols",
+  "description": "Interactive Connectivity Establishment (ICE) agent pairing host/srflx/relay candidates, sorting foundations, and driving STUN connectivity checks.",
+  "algorithm": "RFC 8445 ICE candidate gatherer and checklist FSM",
+  "data_structure": "Priority-sorted pair matrix and check-state heap",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=z, lto=thin, +tail-call,+bulk-memory,+sign-ext,+multivalue)",
+  "opt_profile": "release-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "hmac + sha1 + crc32fast + rand_chacha + xxhash-rust",
+    "version": "0.12.1 / 0.10.7 / 1.5 / 0.3.1 / 0.8.21",
+    "repository": "https://github.com/RustCrypto/MACs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4221953658558301311"
+  ],
+  "license": "MIT"
+}

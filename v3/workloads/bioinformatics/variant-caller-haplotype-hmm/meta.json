@@ -1,0 +1,33 @@
+{
+  "name": "variant-caller-haplotype-hmm",
+  "category": "bioinformatics",
+  "algorithm": "GATK PairHMM haplotype likelihood w/ relaxed FMA",
+  "data_structure": "Log-sum-exp PairHMM DP + floating-point mantissa guard",
+  "description": "GATK-style PairHMM variant-calling likelihood engine computing exact read-to-haplotype emission probabilities accelerated by relaxed-SIMD FMA.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2 -msimd128 -mrelaxed-simd -mmultivalue -mnontrapping-fptoint) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "branch-hinting",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2360711878731682180"
+  ],
+  "license": "MIT"
+}

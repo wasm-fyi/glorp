@@ -1,0 +1,32 @@
+{
+  "name": "fixed-income-oas-lattice",
+  "category": "Finance & Quant",
+  "algorithm": "Black-Derman-Toy short-rate tree callable bond OAS",
+  "data_structure": "Recombining lognormal short-rate tree + Newton OAS",
+  "description": "Black-Derman-Toy (BDT) arbitrage-free interest-rate lattice calibrator pricing callable/putable corporate bonds with embedded call schedules.",
+  "language": "C++",
+  "compiler": "clang++ 23 (--target=wasm32, -Os, relaxed-simd, nontrapping-fptoint, bulk-memory)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "cJSON + xxHash",
+    "version": "v1.7.18 / v0.8.2",
+    "repository": "https://github.com/DaveGamble/cJSON",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5123372636829912412"
+  ],
+  "license": "MIT"
+}

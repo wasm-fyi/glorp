@@ -1,0 +1,32 @@
+{
+  "name": "tacacs-plus-packet-fsm",
+  "category": "Networking & Protocols",
+  "description": "TACACS+ authentication/authorization/accounting packet parser validating header flags, odd/even sequence numbers, and privilege-level replies.",
+  "algorithm": "RFC 8907 TACACS+ AAA packet codec and session FSM",
+  "data_structure": "Session-ID hash map and sequence parity check",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mbulk-memory -msign-ext) + wasm-merge (exceptions)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12521380114341658915"
+  ],
+  "license": "MIT"
+}

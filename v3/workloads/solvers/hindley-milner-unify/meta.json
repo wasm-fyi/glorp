@@ -1,0 +1,33 @@
+{
+  "name": "hindley-milner-unify",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Robinson unification & Hindley-Milner type infer",
+  "data_structure": "Union-find type-term DAG with occurs-check and let-generalization",
+  "description": "Infers polymorphic ML types across expression ASTs via Robinson first-order unification with level-based let-generalization.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7889937439191683123"
+  ],
+  "license": "MIT"
+}

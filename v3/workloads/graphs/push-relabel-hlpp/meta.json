@@ -1,0 +1,38 @@
+{
+  "name": "push-relabel-hlpp",
+  "category": "Graphs & Network Flow",
+  "description": "Computes maximum flows on dense graphs rapidly using Highest-Label Preflow-Push with gap-heuristic relabeling, global backward BFS, and phase-2 excess return.",
+  "algorithm": "Highest-Label Preflow-Push (HLPP) max-flow",
+  "data_structure": "Height-bucket active stacks, gap counter and global BFS relabel",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +simd128+relaxed_simd+tail_call+extended_const)",
+  "opt_profile": "wasm64 ReleaseFast +relaxed-simd",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2548536232198149783"
+  ],
+  "license": "MIT"
+}

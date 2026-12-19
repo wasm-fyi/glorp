@@ -1,0 +1,5 @@
+name = "glorp/markov_name_quest_gen"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Order-3 Markov chain phonotactic name synthesizer and weighted CFG procedural quest generator in WasmGC"

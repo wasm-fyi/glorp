@@ -1,0 +1,33 @@
+{
+  "name": "euler-tour-tree-dyn",
+  "category": "Graphs & Network Flow",
+  "description": "Supports O(log N) dynamic forest link/cut operations and subtree aggregate queries via treap-backed Euler Tour sequences.",
+  "algorithm": "Treap-backed Euler Tour Tree (ETT)",
+  "data_structure": "Randomized-priority treap over directed half-edge Euler sequences",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11938502582393584401"
+  ],
+  "license": "MIT"
+}

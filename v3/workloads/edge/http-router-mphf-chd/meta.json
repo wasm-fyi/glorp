@@ -1,0 +1,32 @@
+{
+  "name": "http-router-mphf-chd",
+  "category": "Edge & CDN Computing",
+  "description": "Compress-Hash-Displace (CHD) minimal perfect hash builder compiling 10,000+ static CDN redirect rules into zero-collision O(1) dispatch tables.",
+  "algorithm": "CHD Minimal Perfect Hash Function 10k-route router",
+  "data_structure": "Displaced seed table + static route verification",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, lto=fat) + wasm-merge (memory64)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxhash-rust + smallvec",
+    "version": "0.8.21 / 1.16.6",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0 / MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3887741757858361112"
+  ],
+  "license": "MIT"
+}

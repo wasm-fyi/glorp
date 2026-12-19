@@ -1,0 +1,33 @@
+{
+  "name": "decision-tree-cart-fit",
+  "category": "Machine Learning Inference",
+  "algorithm": "CART Gini/MSE decision tree trainer & pruner",
+  "data_structure": "Pre-sorted feature index lists and cost-complexity alpha pruning",
+  "description": "Induces binary CART classification and regression trees via exact Gini impurity splits and minimal cost-complexity pruning.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (math + deque)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9152633486845054493"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "spliced-rna-star-align",
+  "category": "Bioinformatics & Genomics",
+  "description": "RNA-seq spliced aligner searching Maximal Mappable Prefixes (MMP) in a memory64 Suffix Array and stitching GT-AG canonical splice junctions.",
+  "algorithm": "STAR-style Suffix-Array MMP split-read splice aligner",
+  "data_structure": "Memory64 SA + splice-junction donor/acceptor DP",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -O2 -release -betterC) + clang 23.1.7 (wasm64) + wasm-ld -mwasm64",
+  "opt_profile": "-O2 -release -betterC",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2564271956723843844"
+  ],
+  "license": "MIT"
+}

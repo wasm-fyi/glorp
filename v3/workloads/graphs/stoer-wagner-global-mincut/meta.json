@@ -1,0 +1,36 @@
+{
+  "name": "stoer-wagner-global-mincut",
+  "category": "Graphs & Network Flow",
+  "description": "Finds the global minimum edge cut of undirected weighted graphs without fixing source/sink via n-1 maximum-adjacency contractions.",
+  "algorithm": "Stoer-Wagner deterministic global min-cut",
+  "data_structure": "Dense symmetric weight matrix and maximum-adjacency merge phase",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -fwasm-exceptions -mrelaxed-simd -mtail-call)",
+  "opt_profile": "-O3 -fwasm-exceptions -mrelaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17619229529811659733"
+  ],
+  "license": "MIT"
+}

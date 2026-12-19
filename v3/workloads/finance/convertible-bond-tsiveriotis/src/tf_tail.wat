@@ -1,0 +1,147 @@
+(module
+  (import "main" "memory" (memory $mem0 1))
+
+  ;; Tail-recursive Tsiveriotis-Fernandes coupled free-boundary projection sweep.
+  ;; Enforces conversion parity, soft/hard call cap, and put floor on (V[i], B[i])
+  ;; using Wasm 3.0 return_call.
+  ;; Returns (converted_count << 16) | called_count.
+  (func $tf_free_boundary_tail
+    (param $v_ptr i32)
+    (param $b_ptr i32)
+    (param $s_ptr i32)
+    (param $idx i32)
+    (param $n i32)
+    (param $conv_ratio f64)
+    (param $call_active i32)
+    (param $call_price f64)
+    (param $soft_call_trigger f64)
+    (param $put_active i32)
+    (param $put_price f64)
+    (param $recovery f64)
+    (param $conv_cnt i32)
+    (param $call_cnt i32)
+    (result i32)
+    (local $off i32)
+    (local $v i64)
+    (local $vf f64)
+    (local $bf f64)
+    (local $sf f64)
+    (local $parity f64)
+    (local $next_conv i32)
+    (local $next_call i32)
+
+    (if (i32.ge_s (local.get $idx) (local.get $n))
+      (then
+        (return
+          (i32.or
+            (i32.shl (local.get $conv_cnt) (i32.const 16))
+            (local.get $call_cnt)
+          )
+        )
+      )
+    )
+
+    (local.set $off (i32.mul (local.get $idx) (i32.const 8)))
+    (local.set $vf (f64.load (i32.add (local.get $v_ptr) (local.get $off))))
+    (local.set $bf (f64.load (i32.add (local.get $b_ptr) (local.get $off))))
+    (local.set $sf (f64.load (i32.add (local.get $s_ptr) (local.get $off))))
+    (local.set $parity (f64.mul (local.get $sf) (local.get $conv_ratio)))
+    (local.set $next_conv (local.get $conv_cnt))
+    (local.set $next_call (local.get $call_cnt))
+
+    ;; Put floor when put schedule is active
+    (if (local.get $put_active)
+      (then
+        (if (f64.lt (local.get $vf) (local.get $put_price))
+          (then
+            (local.set $vf (local.get $put_price))
+            (local.set $bf (local.get $put_price))
+          )
+        )
+      )
+    )
+
+    ;; Issuer call boundary (subject to soft-call parity trigger)
+    (if (local.get $call_active)
+      (then
+        (if (f64.ge (local.get $parity) (local.get $soft_call_trigger))
+          (then
+            (if (f64.gt (local.get $vf) (local.get $call_price))
+              (then
+                (local.set $vf (f64.max (local.get $call_price) (local.get $parity)))
+                (local.set $bf
+                  (if (result f64) (f64.ge (local.get $parity) (local.get $call_price))
+                    (then (f64.const 0.0))
+                    (else (f64.mul (local.get $call_price) (local.get $recovery)))
+                  )
+                )
+                (local.set $next_call (i32.add (local.get $next_call) (i32.const 1)))
+              )
+            )
+          )
+        )
+      )
+    )
+
+    ;; Holder voluntary conversion boundary: V >= conversion parity, B -> 0 upon conversion
+    (if (f64.le (local.get $vf) (local.get $parity))
+      (then
+        (local.set $vf (local.get $parity))
+        (local.set $bf (f64.const 0.0))
+        (local.set $next_conv (i32.add (local.get $next_conv) (i32.const 1)))
+      )
+    )
+
+    (f64.store (i32.add (local.get $v_ptr) (local.get $off)) (local.get $vf))
+    (f64.store (i32.add (local.get $b_ptr) (local.get $off)) (local.get $bf))
+    (drop (local.get $v))
+
+    (return_call $tf_free_boundary_tail
+      (local.get $v_ptr)
+      (local.get $b_ptr)
+      (local.get $s_ptr)
+      (i32.add (local.get $idx) (i32.const 1))
+      (local.get $n)
+      (local.get $conv_ratio)
+      (local.get $call_active)
+      (local.get $call_price)
+      (local.get $soft_call_trigger)
+      (local.get $put_active)
+      (local.get $put_price)
+      (local.get $recovery)
+      (local.get $next_conv)
+      (local.get $next_call)
+    )
+  )
+
+  (func (export "tf_project_free_boundary")
+    (param $v_ptr i32)
+    (param $b_ptr i32)
+    (param $s_ptr i32)
+    (param $n i32)
+    (param $conv_ratio f64)
+    (param $call_active i32)
+    (param $call_price f64)
+    (param $soft_call_trigger f64)
+    (param $put_active i32)
+    (param $put_price f64)
+    (param $recovery f64)
+    (result i32)
+    (return_call $tf_free_boundary_tail
+      (local.get $v_ptr)
+      (local.get $b_ptr)
+      (local.get $s_ptr)
+      (i32.const 0)
+      (local.get $n)
+      (local.get $conv_ratio)
+      (local.get $call_active)
+      (local.get $call_price)
+      (local.get $soft_call_trigger)
+      (local.get $put_active)
+      (local.get $put_price)
+      (local.get $recovery)
+      (i32.const 0)
+      (i32.const 0)
+    )
+  )
+)

@@ -1,0 +1,32 @@
+{
+  "name": "exn-nim-effect-coro",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "algorithm": "Nim algebraic-effect coroutine via try_table & tail-call",
+  "data_structure": "Delimited effect handlers + tail-resumptive state",
+  "description": "Nim algebraic-effect and generator runtime lowering `yield`/`raise` control effects to Wasm 3.0 `try_table` exception handlers and tail calls.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--cpu:wasm32 --os:standalone --mm:none) + clang 23.1.7 (-O3 -mtail-call -mmultivalue) + wasm-merge (try_table, tail-call, multivalue)",
+  "opt_profile": "-O3 --mm:none",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "tail-call",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7335141965738745212"
+  ],
+  "license": "MIT"
+}

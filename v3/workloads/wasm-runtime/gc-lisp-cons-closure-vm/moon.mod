@@ -1,0 +1,5 @@
+name = "glorp/gc_lisp_cons_closure_vm"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Self-contained Lexical Scheme/Lisp VM with WasmGC Cons cells, tagged fixnums, TCO closures, quasiquote macros, and exception handling"

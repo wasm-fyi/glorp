@@ -1,0 +1,32 @@
+{
+  "name": "dns-rpz-trie-firewall",
+  "category": "Networking",
+  "algorithm": "DNS Response Policy Zone (RPZ) reversed-label trie",
+  "data_structure": "Memory64 reversed-domain trie + client-IP CIDR",
+  "description": "DNS RPZ firewall matching QNAME, NS-name, and client-IP triggers across a 500k-rule memory64 policy trie with NXDOMAIN/PASSTHRU/CNAME actions.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, LLVM backend) + wasm-merge (branch-hinting)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.mem)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "901998090345760113"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "kahn-lex-toposort-dag",
+  "category": "Graphs & Network Flow",
+  "description": "Computes lexicographically smallest topological orderings and counts distinct source-to-sink paths in sparse acyclic task graphs.",
+  "algorithm": "Lexicographically minimal Kahn DAG toposort",
+  "data_structure": "Min-heap zero-indegree queue and DAG path-counting array",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +tail_call+relaxed_simd)",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2604014363133045318"
+  ],
+  "license": "MIT"
+}

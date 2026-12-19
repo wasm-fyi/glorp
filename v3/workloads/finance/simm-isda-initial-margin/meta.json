@@ -1,0 +1,33 @@
+{
+  "name": "simm-isda-initial-margin",
+  "category": "Finance & Quant",
+  "algorithm": "ISDA SIMM v2.6 sensitivity-based Initial Margin",
+  "data_structure": "Risk-class bucketed delta/vega/curvature matrices",
+  "description": "ISDA SIMM v2.6 bilateral margin calculator aggregating CRIF delta, vega, and curvature sensitivities across Rates, Credit, Equity, FX, and Commodity.",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, relaxed-simd, nontrapping-fptoint, bulk-memory) + wasm-merge (memory64)",
+  "opt_profile": "release-O3",
+  "complexity": "mega",
+  "upstream": {
+    "name": "csv-core + libm + smallvec + xxhash-rust",
+    "version": "0.1.13 / 0.2.16 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/BurntSushi/rust-csv",
+    "license": "MIT OR Unlicense / MIT OR Apache-2.0 / BSL-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7694475366094312410"
+  ],
+  "license": "MIT"
+}

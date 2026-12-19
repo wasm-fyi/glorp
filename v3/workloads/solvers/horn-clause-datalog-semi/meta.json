@@ -1,0 +1,33 @@
+{
+  "name": "horn-clause-datalog-semi",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Semi-naive bottom-up stratified Datalog solver",
+  "data_structure": "Indexed delta/total relation tables and join-order planner",
+  "description": "Computes least fixpoints of recursive stratified Datalog rules over relational graphs using semi-naive delta-relation evaluation.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10659251160219126090"
+  ],
+  "license": "MIT"
+}

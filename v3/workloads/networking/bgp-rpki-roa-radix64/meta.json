@@ -1,0 +1,33 @@
+{
+  "name": "bgp-rpki-roa-radix64",
+  "category": "Networking",
+  "algorithm": "Memory64 BGP full-table RIB and RPKI ROA ROV validator",
+  "data_structure": "64-bit radix trie over millions of VRPs/prefixes",
+  "description": "Carrier-scale BGP Route Origin Validation (RFC 6811) engine matching IPv4/IPv6 Adj-RIB-In updates against a memory64 RPKI Validated ROA Payload trie.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall, LLVM backend)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.mem)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext",
+    "simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3077658024400964720"
+  ],
+  "license": "MIT"
+}

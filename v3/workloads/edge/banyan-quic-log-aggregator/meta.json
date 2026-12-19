@@ -1,0 +1,40 @@
+{
+  "name": "banyan-quic-log-aggregator",
+  "category": "Edge & CDN Computing",
+  "algorithm": "Streaming edge access-log quantile & top-K engine",
+  "data_structure": "Space-Saving top-K map + relaxed-SIMD counters",
+  "description": "Real-time PoP access-log aggregator summarizing HTTP status histograms, top-K 5xx routes, cache hit ratios, and per-ASN latency metrics.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -Os -msimd128 -mrelaxed-simd -mbulk-memory -mnontrapping-fptoint)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "picohttpparser",
+      "version": "master",
+      "repository": "https://github.com/h2o/picohttpparser",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18279952472351642251"
+  ],
+  "license": "MIT"
+}

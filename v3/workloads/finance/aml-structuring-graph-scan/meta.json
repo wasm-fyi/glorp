@@ -1,0 +1,32 @@
+{
+  "name": "aml-structuring-graph-scan",
+  "category": "finance",
+  "algorithm": "AML transaction-graph cycle & smurfing peel-chain",
+  "data_structure": "Memory64 temporal directed multigraph CSR",
+  "description": "Anti-Money Laundering graph analytics engine detecting rapid fan-in/fan-out structuring, sub-threshold smurfing, and multi-hop peel chains in memory64.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.hash.Wyhash)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8339242262855749156"
+  ],
+  "license": "MIT"
+}

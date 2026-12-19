@@ -1,0 +1,5 @@
+name = "glorp/chordal_lex_bfs_peo"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Linear O(V+E) Lexicographic BFS chordal graph recognition, PEO verification, and exact optimal coloring on Wasm 3.0 GC"

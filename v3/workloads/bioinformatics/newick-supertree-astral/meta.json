@@ -1,0 +1,32 @@
+{
+  "name": "newick-supertree-astral",
+  "category": "bioinformatics",
+  "algorithm": "ASTRAL-style quartet-score DP species-tree solver",
+  "data_structure": "WasmGC bipartition table + quartet count cache",
+  "description": "Phylogenomic species-tree reconstructor maximizing induced quartet-tree support across hundreds of incomplete-lineage-sorting gene trees.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-opt -O3",
+  "opt_profile": "--release",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8622987698641830405"
+  ],
+  "license": "MIT"
+}

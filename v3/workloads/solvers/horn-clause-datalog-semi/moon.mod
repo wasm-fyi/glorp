@@ -1,0 +1,5 @@
+name = "glorp/horn_clause_datalog_semi"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Semi-naive bottom-up stratified Datalog solver with Tarjan SCC stratification, indexed delta/total relations, and join-order planning"

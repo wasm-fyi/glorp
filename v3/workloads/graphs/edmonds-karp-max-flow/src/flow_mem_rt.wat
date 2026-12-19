@@ -1,0 +1,88 @@
+(module
+  ;; Memory 0 (imported): main C memory
+  ;; Memory 1 ($edge_mem): Isolated 1 MiB residual edge-pool arena
+  (import "env" "memory" (memory $main_mem 1))
+  (memory $edge_mem 16)
+
+  (global $EDGE_MEM_LIMIT i32 (i32.mul (i32.const 16) (i32.const 65536)))
+  (tag $tag_neg_cap (param i64 i32))
+
+  (func (export "flow_arena_reset")
+    (memory.fill $edge_mem (i32.const 0) (i32.const 0) (i32.const 524288))
+  )
+
+  ;; Guard negative edge capacities using Wasm 3.0 try_table + branch hinting
+  (func $check_cap_inner (param $cap i64) (param $eid i32) (result i64)
+    (@metadata.code.branch_hint "\00")
+    (if (i64.lt_s (local.get $cap) (i64.const 0))
+      (then (throw $tag_neg_cap (local.get $cap) (local.get $eid)))
+    )
+    (local.get $cap)
+  )
+
+  (func (export "flow_guard_cap_exn") (param $cap i64) (param $eid i32) (result i64)
+    (local $bad_c i64)
+    (local $bad_id i32)
+    (block $on_neg (result i64 i32)
+      (try_table (catch $tag_neg_cap $on_neg)
+        (return (call $check_cap_inner (local.get $cap) (local.get $eid)))
+      )
+    )
+    (local.set $bad_id)
+    (local.set $bad_c)
+    (i64.const 0)
+  )
+
+  ;; Isolated edge-pool loads & stores in Memory 1 ($edge_mem)
+  ;; Each edge slot `idx` occupies 24 bytes:
+  ;;   +0:  to (i32)
+  ;;   +4:  next (i32)
+  ;;   +8:  cap (i64)
+  ;;   +16: orig_cap (i64)
+  (func (export "flow_edge_write")
+    (param $idx i32) (param $to i32) (param $next i32) (param $cap i64) (param $orig_cap i64)
+    (local $off i32)
+    (local.set $off (i32.mul (local.get $idx) (i32.const 24)))
+    (@metadata.code.branch_hint "\00")
+    (if (i32.gt_u (i32.add (local.get $off) (i32.const 24)) (global.get $EDGE_MEM_LIMIT))
+      (then (return))
+    )
+    (i32.store $edge_mem (local.get $off) (local.get $to))
+    (i32.store $edge_mem (i32.add (local.get $off) (i32.const 4)) (local.get $next))
+    (i64.store $edge_mem (i32.add (local.get $off) (i32.const 8)) (local.get $cap))
+    (i64.store $edge_mem (i32.add (local.get $off) (i32.const 16)) (local.get $orig_cap))
+  )
+
+  (func (export "flow_edge_to") (param $idx i32) (result i32)
+    (local $off i32)
+    (local.set $off (i32.mul (local.get $idx) (i32.const 24)))
+    (i32.load $edge_mem (local.get $off))
+  )
+
+  (func (export "flow_edge_next") (param $idx i32) (result i32)
+    (local $off i32)
+    (local.set $off (i32.mul (local.get $idx) (i32.const 24)))
+    (i32.load $edge_mem (i32.add (local.get $off) (i32.const 4)))
+  )
+
+  (func (export "flow_edge_cap") (param $idx i32) (result i64)
+    (local $off i32)
+    (local.set $off (i32.mul (local.get $idx) (i32.const 24)))
+    (i64.load $edge_mem (i32.add (local.get $off) (i32.const 8)))
+  )
+
+  (func (export "flow_edge_orig_cap") (param $idx i32) (result i64)
+    (local $off i32)
+    (local.set $off (i32.mul (local.get $idx) (i32.const 24)))
+    (i64.load $edge_mem (i32.add (local.get $off) (i32.const 16)))
+  )
+
+  (func (export "flow_edge_add_cap") (param $idx i32) (param $delta i64)
+    (local $off i32)
+    (local.set $off (i32.mul (local.get $idx) (i32.const 24)))
+    (i64.store $edge_mem
+      (i32.add (local.get $off) (i32.const 8))
+      (i64.add (i64.load $edge_mem (i32.add (local.get $off) (i32.const 8))) (local.get $delta))
+    )
+  )
+)

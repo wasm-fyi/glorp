@@ -1,0 +1,32 @@
+{
+  "name": "css-selector-edge-matcher",
+  "category": "Edge & CDN Computing",
+  "description": "Edge HTML fragment selector engine compiling `:nth-child(An+B)`, `:is()`, `:not()`, and attribute selectors over WasmGC AST nodes.",
+  "algorithm": "CSS Selectors Level 4 parser & DOM element matcher",
+  "data_structure": "WasmGC compound-selector chain and element stack",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18159586118027523428"
+  ],
+  "license": "MIT"
+}

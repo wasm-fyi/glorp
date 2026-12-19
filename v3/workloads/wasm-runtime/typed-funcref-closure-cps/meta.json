@@ -1,0 +1,32 @@
+{
+  "name": "typed-funcref-closure-cps",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 Continuation-Passing Style (CPS) pipeline allocating GC closure environments and chaining continuations via `return_call_ref`.",
+  "algorithm": "CPS closure chain with GC env & return_call_ref",
+  "data_structure": "GC environment structs paired with `(ref $cont)`",
+  "language": "WAT",
+  "compiler": "wasm-tools parse",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4267612725075517326"
+  ],
+  "license": "MIT"
+}

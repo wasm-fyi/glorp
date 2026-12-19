@@ -1,0 +1,32 @@
+{
+  "name": "edge-kv-lsm-memtable",
+  "category": "Edge & CDN Computing",
+  "description": "Edge key-value storage engine writing mutations to a memory64 skip-list memtable, flushing sorted SSTables, and executing leveled compaction.",
+  "algorithm": "Memory64 skip-list memtable & L0/L1 SSTable compactor",
+  "data_structure": "64-bit skip-list + bloom-filtered SSTable blocks",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O2 --release) + clang 23.1.7 (wasm64) + wasm-ld -mwasm64",
+  "opt_profile": "-O2 -release -betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3856170969637238826"
+  ],
+  "license": "MIT"
+}

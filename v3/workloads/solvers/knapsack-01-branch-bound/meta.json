@@ -1,0 +1,35 @@
+{
+  "name": "knapsack-01-branch-bound",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Martello-Toth 0-1 knapsack branch-and-bound",
+  "data_structure": "Efficiency-sorted item arrays, Dantzig fractional upper bound and DP",
+  "description": "Solves correlated 0-1 Knapsack benchmarks via Martello-Toth tight upper bounds, Combo-style core dynamic programming, and branch-and-bound verification.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, lto=thin, +relaxed-simd,+extended-const)",
+  "opt_profile": "opt-level=3 lto=thin +relaxed-simd,+extended-const",
+  "complexity": "medium",
+  "upstream": {
+    "name": "rand_chacha + smallvec + xxhash-rust",
+    "version": "0.3.1 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/rust-random/rand",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12169299280574684947"
+  ],
+  "license": "MIT"
+}

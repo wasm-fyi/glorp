@@ -1,0 +1,32 @@
+{
+  "name": "rosetta-rotamer-packer",
+  "category": "bioinformatics",
+  "algorithm": "Protein side-chain DEE + simulated annealing packer",
+  "data_structure": "Rotamer library pairwise energy matrix + Boltzmann RNG",
+  "description": "Protein side-chain repacking optimizer pruning incompatible rotamers via Goldstein Dead-End Elimination and refining via simulated annealing.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -flto, relaxed-simd) + wasm-merge",
+  "opt_profile": "-O3 -flto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15661999302840421391"
+  ],
+  "license": "MIT"
+}

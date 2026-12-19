@@ -1,0 +1,37 @@
+{
+  "name": "wasm3-jit-tierup-stress",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 tier-up stress benchmark fusing GC `rec` traversals, `call_ref`, `return_call`, `try_table`, dual-memory scratch buffers, and relaxed-SIMD inside hot loops.",
+  "algorithm": "Combined Wasm 3.0 hot-loop tier-up mega stress",
+  "data_structure": "GC `rec` graph + `call_ref` + `try_table` + 2 mems + relaxed-SIMD",
+  "language": "WAT",
+  "compiler": "wasm-tools parse",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "multi-memory",
+    "relaxed-simd",
+    "branch-hinting",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18320116968245900560"
+  ],
+  "license": "MIT"
+}

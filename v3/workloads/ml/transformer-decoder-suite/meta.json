@@ -1,0 +1,38 @@
+{
+  "name": "transformer-decoder-suite",
+  "category": "Machine Learning Inference",
+  "algorithm": "End-to-End Quantized Transformer Decoder Suite",
+  "data_structure": "Byte-BPE tokenizer, RoPE, GQA KV-cache, SwiGLU FFN and nucleus sampler",
+  "description": "Executes a complete autoregressive tiny-LLM inference pipeline uniting BPE tokenization, RMSNorm, RoPE, grouped-query attention with KV cache, int4/int8 SwiGLU FFNs, and top-p sampling.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall, LLVM backend)",
+  "opt_profile": "wasm64 ReleaseSmall +simd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.sort, std.math)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17061136213413137690"
+  ],
+  "license": "MIT"
+}

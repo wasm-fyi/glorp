@@ -1,0 +1,36 @@
+{
+  "name": "perlin-fbm-terrain",
+  "category": "Game AI & Search",
+  "algorithm": "3D Perlin gradient noise & fBm heightmap",
+  "data_structure": "Permutation hash table, quintic fade and multi-octave accumulator",
+  "description": "Synthesizes deterministic 2D/3D procedural terrain heightmaps, river moisture maps, and volumetric caves via multi-octave fractal Brownian motion.",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, opt-level=3, +relaxed-simd,+tail-call) + wasm-merge (branch-hinting, extended-const)",
+  "opt_profile": "opt-level=3 +relaxed-simd,+tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glam + rand_chacha + xxhash-rust",
+    "version": "0.29.3 / 0.3.1 / 0.8.21",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13193594287458255740"
+  ],
+  "license": "MIT"
+}

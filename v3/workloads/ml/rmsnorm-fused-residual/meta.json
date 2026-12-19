@@ -1,0 +1,35 @@
+{
+  "name": "rmsnorm-fused-residual",
+  "category": "Machine Learning Inference",
+  "algorithm": "RMSNorm with fused pre-norm residual add",
+  "data_structure": "Hidden state buffer, inverse-RMS reciprocal and gamma scale",
+  "description": "Fuses residual skip-connection addition with Root-Mean-Square normalization to halve memory traffic across transformer blocks.",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, opt-level=3, +simd128,+relaxed-simd,+tail-call)",
+  "opt_profile": "opt-level=3 +tail-call,+simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "libm + xxhash-rust",
+    "version": "0.2.16 / 0.8.21",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6386471776028202614"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "treasury-cash-concentration",
+  "category": "Finance & Quant",
+  "algorithm": "Multi-currency ZBA cash sweep & notional pool opt",
+  "data_structure": "Entity-account tree + intercompany FX rate table",
+  "description": "Corporate treasury cash-concentration optimizer computing Zero-Balance Account (ZBA) sweep transfers and interest allocation across notional pools.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:size --mm:arc -d:useMalloc) -> clang 23.1.7 (-Os) + wasm-merge (multivalue, exceptions)",
+  "opt_profile": "-Os --mm:arc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "nontrapping-fptoint",
+    "multivalue",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9473636428087099192"
+  ],
+  "license": "MIT"
+}

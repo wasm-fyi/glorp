@@ -1,0 +1,39 @@
+{
+  "name": "goap-regressive-planner",
+  "category": "Game AI & Search",
+  "algorithm": "Goal-Oriented Action Planning (GOAP) A* planner",
+  "data_structure": "64-bit world-state bitmasks (values + don't-care) and action graph",
+  "description": "Synthesizes dynamic multi-step AI action sequences by running regressive A* over bitmask precondition/effect world states.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +simd128+relaxed_simd+tail_call+extended_const+multimemory)",
+  "opt_profile": "wasm64 ReleaseFast +relaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig std",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17913483069957335523"
+  ],
+  "license": "MIT"
+}

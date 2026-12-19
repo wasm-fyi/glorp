@@ -1,0 +1,5 @@
+name = "glorp/shap_treeshap_explain"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Exact linear-time TreeSHAP Shapley feature attributions for gradient-boosted decision trees in WasmGC"

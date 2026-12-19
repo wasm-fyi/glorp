@@ -1,0 +1,34 @@
+{
+  "name": "behavior-tree-blackboard",
+  "category": "Game AI & Search",
+  "algorithm": "Reactive Behavior Tree + typed blackboard VM",
+  "data_structure": "Flat pre-order BT node array (Sequence/Selector/Parallel/Decorator)",
+  "description": "Ticks reactive AI behavior trees with running-node memory, cooldown/inverter decorators, and typed key-value blackboard state.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (hashmap + math)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6928128736937338527"
+  ],
+  "license": "MIT"
+}

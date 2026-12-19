@@ -1,0 +1,5 @@
+name = "glorp/hanabi_epistemic_belief"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Cooperative Hanabi Bayesian epistemic belief and convention inference agent in WasmGC"

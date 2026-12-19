@@ -1,0 +1,22 @@
+[package]
+name = "simm-isda-initial-margin"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+csv-core = { version = "0.1", default-features = false }
+libm = "0.2"
+smallvec = { version = "1.16", default-features = false }
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

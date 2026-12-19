@@ -1,0 +1,36 @@
+{
+  "name": "ctc-beam-search-decoder",
+  "category": "Machine Learning Inference",
+  "algorithm": "CTC prefix beam search speech decoder",
+  "data_structure": "Hash-deduplicated beam trie with blank/non-blank log-probabilities",
+  "description": "Decodes acoustic frame log-probability matrices into text transcripts by merging duplicate paths in CTC prefix beam search.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mtail-call -msimd128 -mrelaxed-simd -mextended-const)",
+  "opt_profile": "-O3 -mtail-call -msimd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12219747605812485531"
+  ],
+  "license": "MIT"
+}

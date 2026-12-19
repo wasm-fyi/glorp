@@ -1,0 +1,5 @@
+name = "glorp/amr_resfinder_kmer_graph"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Antimicrobial resistance allele-graph SNP caller using a WasmGC k-mer trie"

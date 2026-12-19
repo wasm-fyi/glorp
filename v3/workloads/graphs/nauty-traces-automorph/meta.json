@@ -1,0 +1,33 @@
+{
+  "name": "nauty-traces-automorph",
+  "category": "Graphs & Network Flow",
+  "description": "Computes canonical graph labelings and automorphism group generators via McKay-style equitable partition refinement.",
+  "algorithm": "Partition-refinement canonical graph labeler",
+  "data_structure": "Ordered equitable vertex partition cells and backtracking Schreier tree",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2668614790171537393"
+  ],
+  "license": "MIT"
+}

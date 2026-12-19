@@ -1,0 +1,32 @@
+{
+  "name": "gfa-bubble-snarl-decomp",
+  "category": "bioinformatics",
+  "algorithm": "Pangenome GFA snarl / ultrabubble cactus solver",
+  "data_structure": "WasmGC cactus graph + Eulerian bridge-tree",
+  "description": "Structural-variant site finder decomposing bidirected pangenome graphs into nested ultrabubbles and snarls using WasmGC graph traversals.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release) + wasm-opt -O3",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "MoonBit Core Standard Library (moonbitlang/core: buffer, deque, hashmap)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14392083568681932304"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "pangenome-gfa-vg-aligner",
+  "category": "Bioinformatics",
+  "algorithm": "GFA v1.1 bidirected variation-graph aligner",
+  "data_structure": "WasmGC bidirected graph nodes + banded DAG DP",
+  "description": "Pangenome variation-graph aligner parsing GFA v1.1 S/L/P records into WasmGC node graphs and performing banded sequence-to-graph alignment.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release) + wasm-opt -O3",
+  "opt_profile": "--release",
+  "complexity": "mega",
+  "upstream": {
+    "name": "MoonBit Core Standard Library (moonbitlang/core: buffer, deque, hashmap)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multivalue",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9035648157896498792"
+  ],
+  "license": "MIT"
+}

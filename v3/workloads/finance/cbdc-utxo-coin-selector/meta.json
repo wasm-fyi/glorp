@@ -1,0 +1,33 @@
+{
+  "name": "cbdc-utxo-coin-selector",
+  "category": "Finance & Quant",
+  "algorithm": "Branch-and-Bound + Knapsack UTXO coin selector",
+  "data_structure": "Value-sorted UTXO heap + BnB waste-metric pruner",
+  "description": "CBDC/Bitcoin UTXO coin-selection optimizer searching exact changeless matches via Branch-and-Bound before falling back to Single Random Draw.",
+  "language": "Rust",
+  "compiler": "rustc 1.x (wasm32-unknown-unknown, release-O3) + wasm-merge",
+  "opt_profile": "release-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "rand_chacha + sha2 + smallvec + xxhash-rust",
+    "version": "0.3.1 / 0.10.9 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/rust-random/rand",
+    "license": "MIT OR Apache-2.0 / BSL-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "exceptions",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16336333854170490615"
+  ],
+  "license": "MIT"
+}

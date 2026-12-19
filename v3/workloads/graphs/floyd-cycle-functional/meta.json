@@ -1,0 +1,32 @@
+{
+  "name": "floyd-cycle-functional",
+  "category": "Graphs & Network Flow",
+  "description": "Decomposes out-degree-1 functional graphs into trees feeding cycles and answers 10^9-step successor queries via binary lifting.",
+  "algorithm": "Functional graph rho-decomp & binary lifting",
+  "data_structure": "2^k jump sparse table, cycle-entry index and cycle-offset array",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (handwritten WAT)",
+  "opt_profile": "handwritten-wasm3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "tail-call",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2974177778061663782"
+  ],
+  "license": "MIT"
+}

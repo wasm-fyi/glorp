@@ -1,0 +1,5 @@
+name = "glorp/frtb_sa_capital_charge"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Basel III FRTB Standardized Approach market-risk capital engine (SbM 7 risk classes, Low/Med/High scenarios, Curvature, DRC, RRAO) in WasmGC"

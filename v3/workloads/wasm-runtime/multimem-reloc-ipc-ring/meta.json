@@ -1,0 +1,32 @@
+{
+  "name": "multimem-reloc-ipc-ring",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 dual-memory IPC zero-trust ring buffer copying bounded descriptor frames from untrusted guest memory into isolated control memory.",
+  "algorithm": "Dual-memory guest/host bounded IPC ring buffer",
+  "data_structure": "Untrusted guest memory + isolated control memory",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10651000777082390839"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/pattern_matching_maranget"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Maranget pattern-match decision tree compiler with exhaustiveness and redundancy analysis"

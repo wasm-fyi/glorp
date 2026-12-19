@@ -1,0 +1,33 @@
+{
+  "name": "dns-dnssec-rrsig-chain",
+  "category": "Networking",
+  "algorithm": "DNSSEC DNSKEY/DS/RRSIG/NSEC3 wire & canonical sorter",
+  "data_structure": "Canonical RRset array and NSEC3 SHA-1 chain",
+  "description": "DNSSEC validation pipeline canonicalizing RRset wire ordering, verifying DS-to-DNSKEY key-tags, and checking NSEC3 closest-encloser non-existence.",
+  "language": "Rust",
+  "compiler": "rustc (wasm32-unknown-unknown, opt-level=3, lto=true) + wasm-merge (exceptions, multivalue)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "sha1 + sha2 + xxhash-rust",
+    "version": "0.10.7 / 0.10.9 / 0.8.21",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "license": "MIT OR Apache-2.0 / BSL-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "exceptions",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11003671214816651646"
+  ],
+  "license": "MIT"
+}

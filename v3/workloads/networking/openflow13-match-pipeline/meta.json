@@ -1,0 +1,32 @@
+{
+  "name": "openflow13-match-pipeline",
+  "category": "Networking",
+  "algorithm": "OpenFlow 1.3 OXM TLV parser and multi-table flow match",
+  "data_structure": "Priority-ordered flow-table array and action set",
+  "description": "OpenFlow 1.3 SDN switch pipeline decoding OXM match-field TLVs and evaluating Goto-Table / Write-Actions / Apply-Actions across 8 flow tables.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -Os -release) + clang 23 (wasm64)",
+  "opt_profile": "-Os -release -betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15078469023915292051"
+  ],
+  "license": "MIT"
+}

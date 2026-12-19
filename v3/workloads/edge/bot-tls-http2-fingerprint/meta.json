@@ -1,0 +1,33 @@
+{
+  "name": "bot-tls-http2-fingerprint",
+  "category": "Edge & Network Routing",
+  "description": "Handcrafted Wasm 3.0 edge bot detector scoring HTTP/2 SETTINGS frame order and TLS anomalies via relaxed-SIMD linear weights and branch hints.",
+  "algorithm": "Akamai HTTP/2 SETTINGS + TLS behavioral bot scorer",
+  "data_structure": "Feature scoring tree + relaxed-SIMD dot product",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (handwritten WAT)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "nontrapping-fptoint",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8813155269250202619"
+  ],
+  "license": "MIT"
+}

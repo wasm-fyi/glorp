@@ -1,0 +1,46 @@
+{
+  "name": "molecular-docking-vina-score",
+  "category": "bioinformatics",
+  "algorithm": "AutoDock Vina steric/H-bond/hydrophobic grid scorer",
+  "data_structure": "3D trilinear affinity grid + torsion pose evaluator",
+  "description": "Small-molecule ligand docking scorer evaluating Gauss1/Gauss2 steric, hydrophobic, and H-bond interaction potentials across rotatable bond torsions.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 +relaxed-simd +nontrapping-fptoint +bulk-memory)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "yyjson + xxHash",
+    "version": "0.10.0 / v0.8.2",
+    "repository": "https://github.com/ibireme/yyjson",
+    "license": "MIT"
+  },
+  "upstream_libraries": [
+    {
+      "name": "yyjson",
+      "version": "0.10.0",
+      "repository": "https://github.com/ibireme/yyjson",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "127461987839594821"
+  ],
+  "license": "MIT"
+}

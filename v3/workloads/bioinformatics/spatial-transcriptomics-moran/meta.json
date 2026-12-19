@@ -1,0 +1,32 @@
+{
+  "name": "spatial-transcriptomics-moran",
+  "category": "bioinformatics",
+  "algorithm": "Spatial transcriptomics Moran's I & hotspot score",
+  "data_structure": "Delaunay spatial-neighbor CSR + z-score matrix",
+  "description": "Spatial transcriptomics analyzer computing spatial weight matrices across spot coordinates and ranking spatially variable genes via Moran's I.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub, relaxed-simd)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9148695843921847634"
+  ],
+  "license": "MIT"
+}

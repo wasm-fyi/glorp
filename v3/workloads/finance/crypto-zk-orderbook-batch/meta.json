@@ -1,0 +1,32 @@
+{
+  "name": "crypto-zk-orderbook-batch",
+  "category": "Finance & Quant",
+  "algorithm": "Batch-auction DEX clearing price & invariant check",
+  "data_structure": "Demand/supply step curves + balance conservation",
+  "description": "Frequent batch-auction clearing engine solving uniform clearing prices across limit orders while verifying strict multi-asset conservation invariants.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release) + wasm-opt -O3",
+  "opt_profile": "--release",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (bigint, hashmap, buffer)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5578598121703988781"
+  ],
+  "license": "MIT"
+}

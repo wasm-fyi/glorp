@@ -1,0 +1,32 @@
+{
+  "name": "variance-swap-carr-madan",
+  "category": "Finance & Quant",
+  "algorithm": "Carr-Madan static OTM strip variance-swap pricer",
+  "data_structure": "Trapezoidal strike-grid weights + VIX interpolation",
+  "description": "Model-free Carr-Madan variance-swap and 30-day VIX replication calculator integrating 1/K^2-weighted OTM call/put option strips.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mnontrapping-fptoint -mmultivalue)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "cJSON + xxHash",
+    "version": "1.7.18 / v0.8.2",
+    "repository": "https://github.com/DaveGamble/cJSON",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18310128265892695000"
+  ],
+  "license": "MIT"
+}

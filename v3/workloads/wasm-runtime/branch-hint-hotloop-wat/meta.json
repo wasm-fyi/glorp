@@ -1,0 +1,32 @@
+{
+  "name": "branch-hint-hotloop-wat",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 hot-loop scanner annotated with (@metadata.code.branch_hint \"\\01\") fast paths and \"\\00\" rare-error branches.",
+  "algorithm": "Branch-hinted hot-path filter & cold trap paths",
+  "data_structure": "Annotated `if`/`br_if` hot `0x01` & cold `0x00` branches",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3666683242"
+  ],
+  "license": "MIT"
+}

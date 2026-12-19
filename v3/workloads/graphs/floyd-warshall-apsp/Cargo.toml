@@ -1,0 +1,21 @@
+[package]
+name = "floyd-warshall-apsp"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+fixedbitset = { version = "0.5.9", default-features = false }
+petgraph = { version = "0.8.3", default-features = false }
+xxhash-rust = { version = "0.8.21", features = ["xxh64"] }
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 1
+panic = "abort"
+strip = true

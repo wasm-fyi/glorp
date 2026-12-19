@@ -1,0 +1,33 @@
+{
+  "name": "rebac-zanzibar-tuple-graph",
+  "category": "Edge & Serverless",
+  "algorithm": "Google Zanzibar ReBAC userset-rewrite evaluator",
+  "data_structure": "WasmGC relation-tuple graph and cycle-memo set",
+  "description": "Zanzibar-style Relationship-Based Access Control engine resolving `tuple_to_userset`, union, and intersection permission checks over WasmGC object graphs.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-opt -O3",
+  "opt_profile": "--release",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multivalue",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2950516697898068129"
+  ],
+  "license": "MIT"
+}

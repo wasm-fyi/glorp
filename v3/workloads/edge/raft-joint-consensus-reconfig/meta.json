@@ -1,0 +1,33 @@
+{
+  "name": "raft-joint-consensus-reconfig",
+  "category": "Edge & CDN Computing",
+  "description": "Production-grade Raft consensus engine supporting two-phase joint-consensus cluster membership changes, PreVote leader disruption guards, and snapshots.",
+  "algorithm": "Raft with joint-consensus C_old,new & PreVote FSM",
+  "data_structure": "Multi-memory state log + snapshot chunk arena",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=z) + wasm-merge (multi-memory, exceptions, tail-call)",
+  "opt_profile": "release-Oz",
+  "complexity": "mega",
+  "upstream": {
+    "name": "crc32fast + postcard + serde + smallvec + xxhash-rust",
+    "version": "1.5.6 / 1.2.0 / 1.0.230 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/jamesmunns/postcard",
+    "license": "MIT OR Apache-2.0 / BSL-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "exceptions",
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2698788735921835796"
+  ],
+  "license": "MIT"
+}

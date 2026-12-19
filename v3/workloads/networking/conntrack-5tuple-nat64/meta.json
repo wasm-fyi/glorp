@@ -1,0 +1,33 @@
+{
+  "name": "conntrack-5tuple-nat64",
+  "category": "Networking",
+  "algorithm": "Memory64 stateful conntrack + RFC 6052 NAT64 translator",
+  "data_structure": "64-bit hash table with hierarchical timing wheel",
+  "description": "Carrier-grade stateful connection-tracking table managing 1M+ 5-tuple flows in memory64 with RFC 6052 IPv6-to-IPv4 address synthesis and timeouts.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, LLVM backend)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.hash, std.mem)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10017871454025469816"
+  ],
+  "license": "MIT"
+}

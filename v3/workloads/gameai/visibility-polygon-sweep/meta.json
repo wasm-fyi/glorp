@@ -1,0 +1,39 @@
+{
+  "name": "visibility-polygon-sweep",
+  "category": "Game AI & Search",
+  "algorithm": "2D angular sweep visibility polygon builder",
+  "data_structure": "Endpoint angle-sorted event queue and active-segment BST/scan",
+  "description": "Constructs exact 2D line-of-sight visibility polygons around a viewpoint amid arbitrary line-segment walls in O(n log n).",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall, +simd128+relaxed-simd+tail-call+multi-memory) + wasm-merge",
+  "opt_profile": "wasm64 ReleaseSmall +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "zig std (std.crypto.hash.Blake3 + std.sort)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15479365317244356007"
+  ],
+  "license": "MIT"
+}

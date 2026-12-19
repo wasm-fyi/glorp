@@ -1,0 +1,5 @@
+name = "glorp/lsystem_botanical_turtle"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Stochastic context-sensitive parametric L-system botanical grammar and 3D quaternion turtle interpreter with wind tropism in WasmGC"

@@ -1,0 +1,32 @@
+{
+  "name": "sepa-sct-inst-validator",
+  "category": "Finance & Quant",
+  "algorithm": "SEPA Instant (SCT Inst) 10s SLA & ceiling validator",
+  "data_structure": "Timestamp delta check + BIC/IBAN/amount verifier",
+  "description": "SEPA Instant Credit Transfer validator enforcing the 100,000 EUR scheme ceiling, 10-second timestamp SLA, and ISO 20022 character-set constraints.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msign-ext) + wasm-merge (branch-hinting, exceptions)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "sign-ext",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11964674601233361360"
+  ],
+  "license": "MIT"
+}

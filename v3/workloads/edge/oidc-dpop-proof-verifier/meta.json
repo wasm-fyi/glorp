@@ -1,0 +1,32 @@
+{
+  "name": "oidc-dpop-proof-verifier",
+  "category": "Edge & CDN Computing",
+  "description": "OAuth 2.0 Demonstrating Proof-of-Possession (DPoP) edge verifier validating `htm`/`htu`/`iat`/`jti` uniqueness and `ath` token hashes using yyjson, Monocypher Ed25519, and picohttpparser.",
+  "algorithm": "RFC 9449 OAuth 2.0 DPoP proof JWT & ath validator",
+  "data_structure": "JTI replay bloom/hash + canonical HTU normalizer",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mbulk-memory -msign-ext) + wasm-merge (exceptions)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "monocypher",
+    "version": "4.0.2",
+    "repository": "https://github.com/LoupVaillant/Monocypher",
+    "license": "BSD-2-Clause OR CC0-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9722281374114745509"
+  ],
+  "license": "MIT"
+}

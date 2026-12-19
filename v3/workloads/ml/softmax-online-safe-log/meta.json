@@ -1,0 +1,38 @@
+{
+  "name": "softmax-online-safe-log",
+  "category": "Machine Learning Inference",
+  "algorithm": "Numerically stable online safe softmax & log-softmax",
+  "data_structure": "2-pass max-shifted exp sum and fused online 1-pass state",
+  "description": "Computes overflow-free softmax probabilities and log-softmax cross-entropy logits over 32K-class vocabulary vectors.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, LLVM backend)",
+  "opt_profile": "wasm64 ReleaseFast +relaxed-simd",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.math)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8273229344605830510"
+  ],
+  "license": "MIT"
+}

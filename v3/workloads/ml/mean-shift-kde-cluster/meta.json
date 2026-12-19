@@ -1,0 +1,37 @@
+{
+  "name": "mean-shift-kde-cluster",
+  "category": "Machine Learning Inference",
+  "algorithm": "Mean-Shift Gaussian KDE mode-seeking cluster",
+  "data_structure": "Spatial grid hash, kernel bandwidth weights and mode merger",
+  "description": "Locates density modes in feature space by iteratively shifting points along Gaussian kernel-density gradients.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -fwasm-exceptions -mrelaxed-simd -msimd128 -mtail-call -mextended-const)",
+  "opt_profile": "-O3 -fwasm-exceptions -mrelaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4403901321942535817"
+  ],
+  "license": "MIT"
+}

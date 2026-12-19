@@ -1,0 +1,36 @@
+{
+  "name": "sqp-sequential-qp",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Sequential Quadratic Programming (SQP) NLP",
+  "data_structure": "BFGS Lagrangian Hessian, active-set QP subproblem and L1 merit line",
+  "description": "Solves smooth nonlinear inequality-constrained optimization problems by solving local Quadratic Program subproblems with watchdog line search.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -fwasm-exceptions -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "-O3 -fwasm-exceptions -mrelaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1209151491982177834"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,78 @@
+(module
+  ;; Wasm 3.0 Exceptions (tag, try_table, throw) + Multivalue (result i64 i32 / i64 i64)
+  ;; for ZBA cross-border repatriation cap enforcement and FX/WHT settlement.
+
+  (tag $zba_cap_exn (param i64))
+
+  ;; Multivalue helper returning (capped_amount_i64, was_capped_i32)
+  (func $enforce_cap_mv (param $amt i64) (param $cap i64) (param $restricted i32) (result i64 i32)
+    (local $abs_amt i64)
+    (local $signed_cap i64)
+    (if (i32.eq (local.get $restricted) (i32.const 0))
+      (then (return (local.get $amt) (i32.const 0)))
+    )
+    (local.set $abs_amt
+      (if (result i64) (i64.lt_s (local.get $amt) (i64.const 0))
+        (then (i64.sub (i64.const 0) (local.get $amt)))
+        (else (local.get $amt))
+      )
+    )
+    (if (i64.gt_s (local.get $abs_amt) (local.get $cap))
+      (then
+        (local.set $signed_cap
+          (if (result i64) (i64.lt_s (local.get $amt) (i64.const 0))
+            (then (i64.sub (i64.const 0) (local.get $cap)))
+            (else (local.get $cap))
+          )
+        )
+        (local.get $signed_cap)
+        (throw $zba_cap_exn)
+      )
+    )
+    (local.get $amt)
+    (i32.const 0)
+  )
+
+  ;; Guarded ZBA sweep via Wasm 3.0 try_table: catches $zba_cap_exn and returns clamped signed cap
+  (func (export "zba_guard_sweep")
+    (param $amt i64) (param $cap i64) (param $restricted i32) (result i64)
+    (local $res_amt i64)
+    (local $flag i32)
+
+    (block $on_cap (result i64)
+      (try_table (catch $zba_cap_exn $on_cap)
+        (call $enforce_cap_mv (local.get $amt) (local.get $cap) (local.get $restricted))
+        (local.set $flag)
+        (local.set $res_amt)
+        (return (local.get $res_amt))
+      )
+      (return (local.get $amt))
+    )
+  )
+
+  ;; Multivalue FX conversion + withholding tax computation returning (net_eur_cents, wht_cents)
+  (func $fx_wht_mv (param $amt i64) (param $fx_ppm i64) (param $wht_bps i64) (result i64 i64)
+    (local $conv i64)
+    (local $tax i64)
+    (local.set $conv (i64.div_s (i64.mul (local.get $amt) (local.get $fx_ppm)) (i64.const 1000000)))
+    (if (i64.gt_s (local.get $conv) (i64.const 0))
+      (then
+        (local.set $tax (i64.div_s (i64.mul (local.get $conv) (local.get $wht_bps)) (i64.const 10000)))
+        (return (i64.sub (local.get $conv) (local.get $tax)) (local.get $tax))
+      )
+    )
+    (local.get $conv)
+    (i64.const 0)
+  )
+
+  ;; Exported scalar wrapper calling multivalue FX+WHT helper
+  (func (export "zba_fx_net_and_tax")
+    (param $amt i64) (param $fx_ppm i64) (param $wht_bps i64) (result i64)
+    (local $net i64)
+    (local $tax i64)
+    (call $fx_wht_mv (local.get $amt) (local.get $fx_ppm) (local.get $wht_bps))
+    (local.set $tax)
+    (local.set $net)
+    (i64.add (local.get $net) (i64.div_s (local.get $tax) (i64.const 100)))
+  )
+)

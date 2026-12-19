@@ -1,0 +1,33 @@
+{
+  "name": "circuit-breaker-adaptive-aimd",
+  "category": "Edge & CDN Computing",
+  "algorithm": "Little's Law Vegas/Gradient2 adaptive limiter",
+  "data_structure": "RTT baseline EWMA + inflight concurrency gauge",
+  "description": "Adaptive edge concurrency limiter adjusting inflight request limits via Little's Law queue-depth estimates and AIMD congestion signals.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -flto -mnontrapping-fptoint -mmultivalue) + wasm-merge (branch-hinting, tail-call)",
+  "opt_profile": "-O3 -flto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "nontrapping-fptoint",
+    "branch-hinting",
+    "multivalue",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18316598061210870307"
+  ],
+  "license": "MIT"
+}

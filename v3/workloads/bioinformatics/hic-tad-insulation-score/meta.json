@@ -1,0 +1,32 @@
+{
+  "name": "hic-tad-insulation-score",
+  "category": "bioinformatics",
+  "algorithm": "Hi-C Knight-Ruiz matrix balancing & TAD caller",
+  "data_structure": "Memory64 sparse symmetric CSR + sliding diamond",
+  "description": "3D-genomics Hi-C processor running Knight-Ruiz doubly-stochastic matrix balancing and calling Topologically Associating Domain (TAD) boundaries.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64+relaxed_simd+nontrapping_fptoint)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.math, std.sort, std.heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8199694997428647537"
+  ],
+  "license": "MIT"
+}

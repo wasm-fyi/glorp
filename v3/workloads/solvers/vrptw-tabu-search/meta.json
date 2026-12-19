@@ -1,0 +1,37 @@
+{
+  "name": "vrptw-tabu-search",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Time-Window VRP reactive Tabu Search",
+  "data_structure": "Push-forward time-window feasibility tracker and tabu tenure hash map",
+  "description": "Solves Vehicle Routing with hard Time Windows (VRPTW) via relocate/exchange/cross-opt neighborhoods and reactive Tabu Search.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -std=c++20 -mtail-call -msimd128 -mrelaxed-simd -mextended-const) + wasm-merge (exceptions)",
+  "opt_profile": "-O3 -std=c++20 -mtail-call -msimd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12160909467622569193"
+  ],
+  "license": "MIT"
+}

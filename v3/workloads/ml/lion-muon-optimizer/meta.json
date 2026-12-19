@@ -1,0 +1,38 @@
+{
+  "name": "lion-muon-optimizer",
+  "category": "Machine Learning Inference",
+  "algorithm": "Sign-momentum Lion & Newton-Schulz Muon step",
+  "data_structure": "Momentum matrix buffer and 5-step Newton-Schulz orthogonalizer",
+  "description": "Applies memory-efficient Lion sign-momentum updates alongside Muon's Newton-Schulz orthogonalized matrix momentum.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, LLVM backend)",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.math)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10679810157044245821"
+  ],
+  "license": "MIT"
+}

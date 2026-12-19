@@ -1,0 +1,33 @@
+{
+  "name": "crdt-automerge-columnar",
+  "category": "Edge & CDN Computing",
+  "description": "Columnar CRDT document synchronization engine decoding, merging, and re-encoding RLE-packed Automerge OpSets in 64-bit linear memory.",
+  "algorithm": "Automerge-style columnar RLE OpSet CRDT merger",
+  "data_structure": "Memory64 RLE-compressed column buffers + actor table",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe, +simd128+relaxed_simd+bulk_memory+sign_ext+extended_const) + wasm-merge",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7406221441389490146"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "tailcall-cps-regex-matcher",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "C++ `musttail` Continuation-Passing Style parser combinator evaluating deeply nested grammars without linear call-stack exhaustion.",
+  "algorithm": "C++ [[clang::musttail]] CPS backtracking combinator",
+  "data_structure": "Compiled continuation graph + tail-call dispatch",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -Os -mtail-call -mbulk-memory -msign-ext)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8410530456101942308"
+  ],
+  "license": "MIT"
+}

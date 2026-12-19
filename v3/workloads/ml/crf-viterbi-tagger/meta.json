@@ -1,0 +1,33 @@
+{
+  "name": "crf-viterbi-tagger",
+  "category": "Machine Learning Inference",
+  "description": "Finds the globally highest-scoring BIO entity tag sequence over token emission logits using linear-chain CRF Viterbi decoding.",
+  "algorithm": "Linear-chain CRF Viterbi sequence tagger",
+  "data_structure": "Emission score matrix, transition matrix and backpointer lattice",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (handwritten WAT)",
+  "opt_profile": "handwritten-wasm3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "tail-call",
+    "relaxed-simd",
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3952909848461343945"
+  ],
+  "license": "MIT"
+}

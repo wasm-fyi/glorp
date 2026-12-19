@@ -1,0 +1,33 @@
+{
+  "name": "planar-dual-face-walk",
+  "category": "Graphs & Network Flow",
+  "description": "Constructs Doubly-Connected Edge Lists (DCEL) from planar embeddings, walks boundary faces, and extracts dual planar graphs.",
+  "algorithm": "Half-edge DCEL planar face & dual builder",
+  "data_structure": "Twin/next/prev half-edge array and face-loop dual adjacency map",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13083486587978625892"
+  ],
+  "license": "MIT"
+}

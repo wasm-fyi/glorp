@@ -1,0 +1,32 @@
+{
+  "name": "gc-rope-concat-tree",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 immutable Rope string engine combining GC `Concat`/`Leaf` binary tree nodes with `(array (mut i8))` slices and `array.copy`.",
+  "algorithm": "Balanced GC Rope string tree w/ array.copy slices",
+  "data_structure": "WasmGC `Concat`/`Leaf` structs + `(array i8)`",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (wasm-tools 1.260.0)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1959466512"
+  ],
+  "license": "MIT"
+}

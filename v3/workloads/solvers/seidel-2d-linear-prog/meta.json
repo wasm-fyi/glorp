@@ -1,0 +1,38 @@
+{
+  "name": "seidel-2d-linear-prog",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Seidel O(n) randomized low-dimensional LP",
+  "data_structure": "Permuted half-space constraints with recursive 1D projection",
+  "description": "Solves 2D and 3D linear programs with thousands of constraints in expected linear time via Seidel's randomized incremental projection.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +simd128+relaxed_simd+tail_call+extended_const)",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5483355563018144034"
+  ],
+  "license": "MIT"
+}

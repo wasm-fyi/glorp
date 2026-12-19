@@ -1,0 +1,57 @@
+(module
+  (import "main" "memory" (memory $m0 1))
+
+  ;; Native Wasm 3.0 exception tags for RFC 9421 / RFC 9530 verification failures
+  (tag $tag_invalid_component (param i32))
+  (tag $tag_missing_header (param i32))
+  (tag $tag_digest_mismatch (param i32))
+  (tag $tag_mac_fail (param i32))
+  (tag $tag_expired (param i32))
+
+  (global $exn_caught (mut i64) (i64.const 0))
+
+  (func (export "sxg_reset")
+    (global.set $exn_caught (i64.const 0))
+  )
+
+  (func $throw_if_err (param $code i32) (result i32)
+    (if (i32.eq (local.get $code) (i32.const 1)) (then (throw $tag_invalid_component (i32.const 1))))
+    (if (i32.eq (local.get $code) (i32.const 2)) (then (throw $tag_missing_header (i32.const 2))))
+    (if (i32.eq (local.get $code) (i32.const 3)) (then (throw $tag_digest_mismatch (i32.const 3))))
+    (if (i32.eq (local.get $code) (i32.const 4)) (then (throw $tag_mac_fail (i32.const 4))))
+    (if (i32.eq (local.get $code) (i32.const 5)) (then (throw $tag_expired (i32.const 5))))
+    (i32.const 0)
+  )
+
+  ;; Guarded Wasm 3.0 try_table dispatcher returning 0 on OK or positive error code on exception
+  (func (export "sxg_guard_status") (param $code i32) (result i32)
+    (block $on_err (result i32)
+      (try_table (result i32)
+        (catch $tag_invalid_component $on_err)
+        (catch $tag_missing_header $on_err)
+        (catch $tag_digest_mismatch $on_err)
+        (catch $tag_mac_fail $on_err)
+        (catch $tag_expired $on_err)
+        (call $throw_if_err (local.get $code))
+      )
+      (return)
+    )
+    (global.set $exn_caught (i64.add (global.get $exn_caught) (i64.const 1)))
+    (return)
+  )
+
+  ;; Multivalue helper returning (exn_count, mixed_state)
+  (func $stats_mv (result i64 i64)
+    (global.get $exn_caught)
+    (i64.xor (global.get $exn_caught) (i64.const 0x9e3779b97f4a7c15))
+  )
+
+  (func (export "sxg_exn_digest") (result i64)
+    (local $a i64)
+    (local $b i64)
+    (call $stats_mv)
+    (local.set $b)
+    (local.set $a)
+    (i64.add (i64.mul (local.get $a) (i64.const 1099511628211)) (local.get $b))
+  )
+)

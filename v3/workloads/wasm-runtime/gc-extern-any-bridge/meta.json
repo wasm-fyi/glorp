@@ -1,0 +1,31 @@
+{
+  "name": "gc-extern-any-bridge",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 module exercising `any.convert_extern` and `extern.convert_any` round-trip conversions across opaque extern tables and GC-typed structs.",
+  "algorithm": "GC any.convert_extern & extern.convert_any bridge",
+  "data_structure": "Externref handle table <-> internal GC structs",
+  "language": "WAT",
+  "compiler": "wasm-tools parse",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "617606146"
+  ],
+  "license": "MIT"
+}

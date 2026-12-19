@@ -1,0 +1,35 @@
+{
+  "name": "int4-groupwise-dequant-matmul",
+  "category": "Machine Learning Inference",
+  "algorithm": "GPTQ-style packed int4 group-wise matmul",
+  "data_structure": "Nibble-packed u8 weights, per-group fp16 scales and zero-points",
+  "description": "Dequantizes 4-bit asymmetric group-quantized LLM weights on the fly into SIMD/register tiles during matrix-vector multiplication.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (+simd128 +relaxed-simd +tail-call +extended-const +bulk-memory)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +relaxed-simd,+tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14071093597719723875"
+  ],
+  "license": "MIT"
+}

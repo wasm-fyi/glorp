@@ -1,0 +1,36 @@
+{
+  "name": "worley-cellular-voronoi",
+  "category": "Game AI & Search",
+  "algorithm": "Worley F1/F2 cellular noise & biome relax",
+  "data_structure": "3x3 jittered feature-point grid and Euclidean/Manhattan metrics",
+  "description": "Synthesizes stone/water cellular Voronoi patterns and F2-F1 crack ridges across procedural biome regions.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -fwasm-exceptions -msimd128 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "-O3 -fwasm-exceptions -mrelaxed-simd",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9765081922841275006"
+  ],
+  "license": "MIT"
+}

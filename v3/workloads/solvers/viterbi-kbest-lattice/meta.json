@@ -1,0 +1,38 @@
+{
+  "name": "viterbi-kbest-lattice",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Eppstein K-best lattice shortest-path decoder",
+  "data_structure": "Forward Dijkstra tree and persistent leftist heap of sidetrack edges",
+  "description": "Extracts the K highest-scoring paths through word/phoneme recognition DAG lattices without duplicates via Eppstein's path heap.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +simd128+relaxed_simd+tail_call+extended_const)",
+  "opt_profile": "wasm64 ReleaseFast +relaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5159047396559648558"
+  ],
+  "license": "MIT"
+}

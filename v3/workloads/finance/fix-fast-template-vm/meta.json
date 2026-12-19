@@ -1,0 +1,33 @@
+{
+  "name": "fix-fast-template-vm",
+  "category": "Finance & Quant",
+  "algorithm": "FIX FAST pmap delta/copy/increment GC template VM",
+  "data_structure": "WasmGC template field-op tree + pmap bit-reader",
+  "description": "FIX Adapted for STreaming (FAST) decoder interpreting presence maps (pmap), stop-bit integers, and copy/delta/increment dictionaries over GC templates.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release) + wasm-opt -O3",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (hashmap, buffer)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7015929390935589031"
+  ],
+  "license": "MIT"
+}

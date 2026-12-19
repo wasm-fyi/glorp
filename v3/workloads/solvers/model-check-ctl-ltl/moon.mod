@@ -1,0 +1,5 @@
+name = "glorp/model_check_ctl_ltl"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Explicit-state LTL/Buchi nested-DFS and CTL fixed-point model checker"

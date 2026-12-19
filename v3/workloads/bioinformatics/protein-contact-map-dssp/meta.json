@@ -1,0 +1,32 @@
+{
+  "name": "protein-contact-map-dssp",
+  "category": "bioinformatics",
+  "algorithm": "DSSP H-bond energy secondary structure (H/E/C) assign",
+  "data_structure": "Backbone N-H..O=C electrostatic matrix + sheet bridges",
+  "description": "Kabsch-Sander DSSP secondary structure annotator computing backbone amide-carbonyl electrostatic H-bond energies and detecting beta-ladders and alpha-helices.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O2 --release) + clang (wasm64) + wasm-ld -mwasm64",
+  "opt_profile": "-O2 -release -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "nontrapping-fptoint",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16028624972902971246"
+  ],
+  "license": "MIT"
+}

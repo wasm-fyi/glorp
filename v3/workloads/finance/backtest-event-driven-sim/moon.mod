@@ -1,0 +1,5 @@
+name = "glorp/backtest_event_driven_sim"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Event-driven multi-strategy trading backtester with WasmGC pairing-heap event queue, latency model, slippage, and portfolio blotter"

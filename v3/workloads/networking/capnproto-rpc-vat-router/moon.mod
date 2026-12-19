@@ -1,0 +1,5 @@
+name = "glorp/capnproto_rpc_vat_router"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Cap'n Proto Level-1 RPC Vat promise-pipelining router in WasmGC"

@@ -1,0 +1,32 @@
+{
+  "name": "hungarian-kuhn-munkres",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Kuhn-Munkres O(n^3) Hungarian assignment",
+  "data_structure": "Dual potential arrays (u, v), slack array and augmenting parent trail",
+  "description": "Solves dense bipartite minimum-weight assignment matrices in O(n^3) using Jonker-Volgenant / Kuhn-Munkres shortest augmenting paths.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0)",
+  "opt_profile": "handwritten-wasm3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10461542952374199312"
+  ],
+  "license": "MIT"
+}

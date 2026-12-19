@@ -1,0 +1,5 @@
+name = "glorp/gc_generational_alloc_stress"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "High-churn combinator, lambda-calculus, and equational term-rewriting engine stressing WasmGC generational allocation"

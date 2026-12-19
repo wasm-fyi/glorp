@@ -1,0 +1,32 @@
+{
+  "name": "tdigest-latency-quantile",
+  "category": "edge",
+  "algorithm": "Merging t-digest streaming tail-latency quantile",
+  "data_structure": "Sorted scale-function centroids with GC merge tree",
+  "description": "Streaming t-digest quantile estimator aggregating edge worker p50/p99/p99.9 latencies with sub-percent extreme-tail accuracy.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3314070126576549213"
+  ],
+  "license": "MIT"
+}

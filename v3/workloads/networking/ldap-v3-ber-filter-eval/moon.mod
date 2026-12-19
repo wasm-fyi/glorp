@@ -1,0 +1,5 @@
+name = "glorp/ldap_v3_ber_filter_eval"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "RFC 4511/4515 LDAPv3 ASN.1 BER decoder and WasmGC recursive boolean search-filter AST evaluator"

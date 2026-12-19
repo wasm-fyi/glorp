@@ -1,0 +1,5 @@
+name = "glorp/planar_dual_face_walk"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Half-edge DCEL planar face walker and dual planar graph builder on Wasm 3.0 GC"

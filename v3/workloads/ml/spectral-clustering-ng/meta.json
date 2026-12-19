@@ -1,0 +1,39 @@
+{
+  "name": "spectral-clustering-ng",
+  "category": "Machine Learning Inference",
+  "algorithm": "Ng-Jordan-Weiss normalized spectral clustering",
+  "data_structure": "RBF affinity graph, symmetric normalized Laplacian and Lanczos+KMeans",
+  "description": "Clusters non-convex manifolds by computing top-k eigenvectors of the normalized graph Laplacian and normalizing rows prior to K-Means.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (multi-memory, relaxed-simd)",
+  "opt_profile": "wasm64 ReleaseFast +relaxed-simd",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.math)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6141728755446760777"
+  ],
+  "license": "MIT"
+}

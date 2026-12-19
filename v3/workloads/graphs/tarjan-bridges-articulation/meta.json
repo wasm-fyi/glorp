@@ -1,0 +1,38 @@
+{
+  "name": "tarjan-bridges-articulation",
+  "category": "Graphs & Network Flow",
+  "description": "Identifies all cut-edges (bridges), cut-vertices (articulation points), and edge-biconnected components in a single DFS traversal.",
+  "algorithm": "Tarjan low-link bridges & articulation points",
+  "data_structure": "Undirected adjacency list, tin/low arrays and edge biconnected stack",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mrelaxed-simd -mtail-call) + wasm-merge (exceptions, branch-hinting)",
+  "opt_profile": "-O3 -msimd128 -mrelaxed-simd",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "exceptions",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6500457370043804826"
+  ],
+  "license": "MIT"
+}

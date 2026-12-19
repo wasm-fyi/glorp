@@ -1,0 +1,5 @@
+name = "glorp/gc_redblack_tree_map"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Functional Okasaki & Kahrs Red-Black balanced search tree compiled to native WasmGC struct subtypes with br_on_cast rebalancing"

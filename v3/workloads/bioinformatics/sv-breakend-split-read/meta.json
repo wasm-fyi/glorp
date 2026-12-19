@@ -1,0 +1,47 @@
+{
+  "name": "sv-breakend-split-read",
+  "category": "bioinformatics",
+  "algorithm": "Structural Variant (DEL/DUP/INV/BND) split-read call",
+  "data_structure": "Discordant pair clusterer + soft-clip microhomology",
+  "description": "Structural-variant breakpoint caller clustering discordant paired-end orientations and refining base-pair resolution via soft-clipped split-read alignment.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=z, lto=true) + wasm-merge",
+  "opt_profile": "release-Oz",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8728591580288876460"
+  ],
+  "license": "MIT"
+}

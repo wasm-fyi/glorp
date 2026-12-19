@@ -1,0 +1,5 @@
+name = "glorp/hla_typing_exon_bayesian"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "IMGT/HLA multi-exon Bayesian allele caller over WasmGC exon tries and EM posteriors"

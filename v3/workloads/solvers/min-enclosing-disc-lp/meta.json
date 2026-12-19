@@ -1,0 +1,36 @@
+{
+  "name": "min-enclosing-disc-lp",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Welzl randomized min enclosing circle/sphere",
+  "data_structure": "Permuted point buffer with 2-point and 3-point boundary recursion",
+  "description": "Computes exact minimum enclosing circles in 2D and spheres in 3D in expected O(N) time via Welzl's incremental boundary recursion.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -std=c++20 -fwasm-exceptions -mtail-call -mrelaxed-simd)",
+  "opt_profile": "-O3 -std=c++20 -fwasm-exceptions -mtail-call",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12087918453003935173"
+  ],
+  "license": "MIT"
+}

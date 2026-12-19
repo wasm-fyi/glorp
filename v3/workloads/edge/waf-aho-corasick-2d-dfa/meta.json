@@ -1,0 +1,33 @@
+{
+  "name": "waf-aho-corasick-2d-dfa",
+  "category": "Edge & CDN Computing",
+  "algorithm": "Compressed-alphabet Aho-Corasick 2000-pattern WAF",
+  "data_structure": "2D transition matrix with branch-hinted hot loops",
+  "description": "Handcrafted Wasm 3.0 Aho-Corasick DFA scanning HTTP payloads against 2,000+ OWASP signatures with alphabet equivalence-class compression and branch hints.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (handwritten WAT)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "extended-const",
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8162207339540435341"
+  ],
+  "license": "MIT"
+}

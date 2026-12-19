@@ -1,0 +1,5 @@
+name = "glorp/coalescent_msprime_sim"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Hudson coalescent-with-recombination simulator with WasmGC Fenwick tree and tskit tree-sequence tables"

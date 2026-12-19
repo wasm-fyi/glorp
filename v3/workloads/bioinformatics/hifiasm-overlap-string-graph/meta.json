@@ -1,0 +1,33 @@
+{
+  "name": "hifiasm-overlap-string-graph",
+  "category": "Bioinformatics",
+  "algorithm": "PacBio HiFi overlap transitive-reduction string graph",
+  "data_structure": "Memory64 bidirected overlap edges + Myers reduction",
+  "description": "Diploid HiFi genome assembly string-graph builder applying Myers transitive edge reduction, bubble-pair phasing, and unitig walk extraction in memory64.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64+bulk_memory+sign_ext+relaxed_simd)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.sort, std.heap.FixedBufferAllocator)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext",
+    "relaxed-simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14019593820382118081"
+  ],
+  "license": "MIT"
+}

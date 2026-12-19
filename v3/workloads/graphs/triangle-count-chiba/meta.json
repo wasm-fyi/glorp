@@ -1,0 +1,37 @@
+{
+  "name": "triangle-count-chiba",
+  "category": "Graphs & Network Flow",
+  "algorithm": "Chiba-Nishizeki degree-oriented triangle count",
+  "data_structure": "Degree-oriented DAG CSR and sorted two-pointer / marker intersect",
+  "description": "Counts exact triangles and local clustering coefficients in O(m^(3/2)) arboricity time by orienting edges from low to high degree.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -mtail-call -msimd128 -mrelaxed-simd -mextended-const)",
+  "opt_profile": "-O3 -mtail-call -msimd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5724889202374832375"
+  ],
+  "license": "MIT"
+}

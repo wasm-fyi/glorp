@@ -1,0 +1,33 @@
+{
+  "name": "wasm-worker-route-scheduler",
+  "category": "edge",
+  "algorithm": "Edge isolate cold/warm pool bin-packing scheduler",
+  "data_structure": "Consistent-hash affinity map + memory LRU heap",
+  "description": "Multi-tenant Wasm isolate scheduler packing worker invocations onto warm PoP instances while respecting per-isolate memory budgets and LRU eviction.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, tail-call, bulk-memory, sign-ext, multivalue) + wasm-merge",
+  "opt_profile": "release-O3-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxhash-rust + crc32fast + smallvec",
+    "version": "0.8.21 / 1.5.6 / 1.16.6",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0 / MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12712498886501143389"
+  ],
+  "license": "MIT"
+}

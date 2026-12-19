@@ -1,0 +1,32 @@
+{
+  "name": "hla-typing-exon-bayesian",
+  "category": "bioinformatics",
+  "algorithm": "IMGT/HLA multi-exon Bayesian allele caller",
+  "data_structure": "WasmGC allele-exon trie + EM posterior probabilities",
+  "description": "High-resolution HLA typing engine resolving ambiguous Class I/II exon read alignments via EM posterior inference over IMGT allele trees.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release) + wasm-opt -O3",
+  "opt_profile": "--release",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "MoonBit Core Standard Library (moonbitlang/core: buffer, hashmap)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6081737262263124619"
+  ],
+  "license": "MIT"
+}

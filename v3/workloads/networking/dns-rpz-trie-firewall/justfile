@@ -1,0 +1,25 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    zig build
+    wasm-tools parse src/rpz_hint.wat -o rpz_hint.wasm
+    wasm-merge zig-out/bin/dns-rpz-trie-firewall.wasm main rpz_hint.wasm env \
+        --enable-memory64 --enable-bulk-memory --enable-sign-ext \
+        --enable-nontrapping-float-to-int --enable-reference-types \
+        --enable-mutable-globals --enable-multivalue --enable-simd \
+        --enable-extended-const -o out.wasm
+    rm -rf .zig-cache zig-out rpz_hint.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf .zig-cache zig-out rpz_hint.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

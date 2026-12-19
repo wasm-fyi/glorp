@@ -1,0 +1,38 @@
+{
+  "name": "whisper-mel-spectrogram",
+  "category": "Machine Learning Inference",
+  "algorithm": "Whisper 80-bin log-Mel STFT spectrogram",
+  "data_structure": "Hann window, 400-point FFT, triangular Mel filterbank and log10",
+  "description": "Converts raw 16kHz PCM audio frames into normalized 80-channel Whisper log-Mel spectrograms with dynamic-range clamping.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +tail-call, +relaxed-simd)",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.math)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1351456985606108567"
+  ],
+  "license": "MIT"
+}

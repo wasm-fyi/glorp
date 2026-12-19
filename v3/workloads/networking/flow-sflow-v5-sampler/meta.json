@@ -1,0 +1,32 @@
+{
+  "name": "flow-sflow-v5-sampler",
+  "category": "Networking",
+  "algorithm": "sFlow v5 datagram parser and interface counter sampler",
+  "data_structure": "Sampled-header decoder and top-talker sketch",
+  "description": "sFlow v5 collector decoding raw Ethernet/IPv4/IPv6 packet headers and generic/Ethernet interface counters at 1:N sampling rates.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub +simd +relaxed-simd +bulk-memory +sign-extension)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17422160590029566770"
+  ],
+  "license": "MIT"
+}

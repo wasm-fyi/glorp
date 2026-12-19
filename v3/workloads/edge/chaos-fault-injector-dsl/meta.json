@@ -1,0 +1,32 @@
+{
+  "name": "chaos-fault-injector-dsl",
+  "category": "Edge & CDN Computing",
+  "algorithm": "Envoy-style HTTP fault-injection rule evaluator",
+  "data_structure": "Header/route predicate tree + xorshift PRNG",
+  "description": "Edge chaos-engineering filter evaluating weighted header/method predicates and fixed-basis deterministic fault probabilities for abort/delay.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub) + wasm-merge (extended-const, multivalue, nontrapping-fptoint)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "extended-const",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9207477499215137316"
+  ],
+  "license": "MIT"
+}

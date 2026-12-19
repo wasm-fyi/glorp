@@ -1,0 +1,33 @@
+{
+  "name": "spqr-triconnected-decomp",
+  "category": "Graphs & Network Flow",
+  "description": "Decomposes biconnected graphs into triconnected S, P, Q, and R components via Hopcroft-Tarjan virtual-edge palm-tree splitting and verifies planar embedding invariants.",
+  "algorithm": "Hopcroft-Tarjan 3-connected SPQR tree decomp",
+  "data_structure": "Palm-tree DFS split edges and S/P/Q/R virtual skeleton graph",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8623932939512108615"
+  ],
+  "license": "MIT"
+}

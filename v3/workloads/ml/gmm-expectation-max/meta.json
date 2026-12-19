@@ -1,0 +1,36 @@
+{
+  "name": "gmm-expectation-max",
+  "category": "Machine Learning Inference",
+  "algorithm": "Gaussian Mixture Model EM (full covariance)",
+  "data_structure": "Cholesky log-determinants, responsibility matrix and M-step update",
+  "description": "Fits multi-component multivariate Gaussian Mixture Models via numerically stabilized log-sum-exp E-steps and regularized Cholesky M-steps.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -std=c++20 -mtail-call -msimd128 -mrelaxed-simd -mextended-const)",
+  "opt_profile": "-O3 -std=c++20 -mtail-call -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15393998173698302311"
+  ],
+  "license": "MIT"
+}

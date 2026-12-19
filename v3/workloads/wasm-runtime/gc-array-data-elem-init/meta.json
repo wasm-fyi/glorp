@@ -1,0 +1,32 @@
+{
+  "name": "gc-array-data-elem-init",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 3.0 suite exercising every GC array opcode: `array.new`, `new_default`, `new_fixed`, `new_data`, `new_elem`, `get_s/u`, `set`, `len`, `fill`, `copy`, `init_data`, and `init_elem`.",
+  "algorithm": "All WasmGC array ops: new_data/elem, copy, fill, init",
+  "data_structure": "Packed/unpacked GC arrays + passive data/elem pools",
+  "language": "WAT",
+  "compiler": "wasm-tools parse",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "bulk-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8803498346920149206"
+  ],
+  "license": "MIT"
+}

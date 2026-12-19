@@ -1,0 +1,33 @@
+{
+  "name": "mem64-large-graph-pager",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "64-bit WebAssembly (`wasm64`) sparse CSR PageRank and BFS graph engine exercising 64-bit pointer arithmetic, `i64` memory sizes, and `table64`.",
+  "algorithm": "Zig wasm64 sparse CSR graph & table64 pager",
+  "data_structure": "64-bit address-space CSR offsets + `i64` pointers",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall, +bulk_memory+sign_ext+reference_types)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14126799914074666856"
+  ],
+  "license": "MIT"
+}

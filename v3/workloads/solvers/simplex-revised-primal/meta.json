@@ -1,0 +1,36 @@
+{
+  "name": "simplex-revised-primal",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "description": "Solves Netlib-style Linear Programs via Revised Primal Simplex with Markowitz sparse LU basis refactorization, Forrest-Tomlin eta updates, Devex pricing, and Harris ratio tests.",
+  "algorithm": "Revised Primal Simplex LP with eta-file LU",
+  "data_structure": "Sparse basis inverse eta-vectors, Devex pricing and Harris ratio test",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mtail-call -msimd128 -mrelaxed-simd -mextended-const -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O3 -mtail-call -msimd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6402696821729030539"
+  ],
+  "license": "MIT"
+}

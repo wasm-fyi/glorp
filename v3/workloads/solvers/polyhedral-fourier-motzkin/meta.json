@@ -1,0 +1,36 @@
+{
+  "name": "polyhedral-fourier-motzkin",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Fourier-Motzkin & Pugh Omega integer loop test",
+  "data_structure": "Affine inequality matrix with dark/real-shadow variable eliminator",
+  "description": "Tests integer satisfiability of loop-nest polyhedral dependence constraints using Pugh's Omega dark-shadow/splintering algorithm.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, lto=thin, +relaxed-simd,+tail-call)",
+  "opt_profile": "opt-level=3 +relaxed-simd,+tail-call",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "smallvec + xxhash-rust",
+    "version": "1.16.6 / 0.8.21",
+    "repository": "https://github.com/servo/rust-smallvec",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16010681700178366866"
+  ],
+  "license": "MIT"
+}

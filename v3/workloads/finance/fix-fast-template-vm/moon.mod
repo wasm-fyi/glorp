@@ -1,0 +1,5 @@
+name = "glorp/fix_fast_template_vm"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "FIX Adapted for STreaming (FAST) 1.1 pmap delta/copy/increment template VM in WasmGC"

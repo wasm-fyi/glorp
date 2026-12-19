@@ -1,0 +1,5 @@
+name = "glorp/http3_frame_stream_mux"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "HTTP/3 RFC 9114 unidirectional/bidi stream multiplexer with QPACK RFC 9204 and WasmGC frame AST"

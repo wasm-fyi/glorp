@@ -1,0 +1,32 @@
+{
+  "name": "sitemap-xml-stream-indexer",
+  "category": "edge",
+  "algorithm": "Streaming SAX XML sitemap & RSS/Atom extractor",
+  "data_structure": "Namespace tag stack and URL canonicalizer",
+  "description": "Streaming XML sitemap and Atom feed validator extracting <loc>, <lastmod>, and <xhtml:link> entries with zero full-DOM allocation.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 0 --runtime stub) + wasm-merge (tail-call, exceptions)",
+  "opt_profile": "--optimizeLevel 3 --shrinkLevel 0 --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "exceptions",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11875826467744365112"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "sec-edgar-xbrl-fact-eval",
+  "category": "Finance & Quant",
+  "algorithm": "XBRL US-GAAP balance-sheet roll-up & context parser",
+  "data_structure": "WasmGC taxonomy linkbase DAG + unit-tagged facts",
+  "description": "SEC XBRL financial-statement processor validating context periods, dimension axes, and US-GAAP calculation linkbase roll-up balances.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc) + wasm-opt 130 (-O3 --enable-gc)",
+  "opt_profile": "--release",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2872350351415337607"
+  ],
+  "license": "MIT"
+}

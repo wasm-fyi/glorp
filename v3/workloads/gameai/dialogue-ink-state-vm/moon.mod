@@ -1,0 +1,5 @@
+name = "glorp/dialogue_ink_state_vm"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Branching RPG narrative Ink VM and rule-salience evaluator in WasmGC"

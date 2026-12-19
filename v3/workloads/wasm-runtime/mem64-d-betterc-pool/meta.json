@@ -1,0 +1,32 @@
+{
+  "name": "mem64-d-betterc-pool",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "algorithm": "D -betterC wasm64 pool allocator & interval tree",
+  "data_structure": "64-bit intrusive red-black interval tree",
+  "description": "D `-betterC` `wasm64` slab allocator and 64-bit intrusive red-black interval tracker managing simulated multi-gigabyte virtual address spans.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 --release) + clang (wasm64) + wasm-ld -mwasm64",
+  "opt_profile": "-O3 -release -betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5586985435753592144"
+  ],
+  "license": "MIT"
+}

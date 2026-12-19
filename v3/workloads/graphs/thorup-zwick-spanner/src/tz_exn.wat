@@ -1,0 +1,38 @@
+(module
+  ;; Wasm 3.0 try_table exception guard for Thorup-Zwick distance oracle queries
+  (tag $tag_oob_vertex (param i32))
+  (tag $tag_unreachable (param i32))
+
+  (func $validate_pair (param $u i32) (param $v i32) (param $n i32) (param $d i32)
+    (if (i32.or (i32.lt_s (local.get $u) (i32.const 0)) (i32.ge_s (local.get $u) (local.get $n)))
+      (then (throw $tag_oob_vertex (local.get $u)))
+    )
+    (if (i32.or (i32.lt_s (local.get $v) (i32.const 0)) (i32.ge_s (local.get $v) (local.get $n)))
+      (then (throw $tag_oob_vertex (local.get $v)))
+    )
+    (if (i32.lt_s (local.get $d) (i32.const 0))
+      (then (throw $tag_unreachable (local.get $d)))
+    )
+  )
+
+  ;; Returns 0 if valid reachable query, 1 if out-of-bounds, 2 if unreachable
+  (func (export "tz_guard_query")
+    (param $u i32) (param $v i32) (param $n i32) (param $d i32) (result i32)
+    (local $code i32)
+    (block $on_oob (result i32)
+      (block $on_unreach (result i32)
+        (try_table
+          (catch $tag_oob_vertex $on_oob)
+          (catch $tag_unreachable $on_unreach)
+          (call $validate_pair (local.get $u) (local.get $v) (local.get $n) (local.get $d))
+          (return (i32.const 0))
+        )
+        (return (i32.const 0))
+      )
+      (local.set $code)
+      (return (i32.add (i32.const 2) (i32.and (local.get $code) (i32.const 0))))
+    )
+    (local.set $code)
+    (i32.add (i32.const 1) (i32.and (local.get $code) (i32.const 0)))
+  )
+)

@@ -1,0 +1,32 @@
+{
+  "name": "commodity-spark-spread-opt",
+  "category": "Finance & Quant",
+  "algorithm": "Electricity spark-spread Margrabe/Kirk option pricer",
+  "data_structure": "Forward power/gas curves + correlation matrix",
+  "description": "Energy derivatives pricer valuing power-generation spark-spread options using Kirk's approximation and seasonal gas/electricity forward curves.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.math, std.hash.XxHash64)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6314706901146720806"
+  ],
+  "license": "MIT"
+}

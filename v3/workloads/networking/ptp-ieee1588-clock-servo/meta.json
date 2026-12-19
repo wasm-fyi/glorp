@@ -1,0 +1,32 @@
+{
+  "name": "ptp-ieee1588-clock-servo",
+  "category": "Networking",
+  "algorithm": "IEEE 1588v2 PTP BMCA master selector and PI clock servo",
+  "data_structure": "Foreign-master dataset and smoothed PI filter",
+  "description": "Precision Time Protocol (PTPv2) daemon executing the Best Master Clock Algorithm across Announce messages and steering nanosecond frequency drift.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -Oz -msimd128 -mrelaxed-simd -mnontrapping-fptoint -mmultivalue)",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3749918868858776211"
+  ],
+  "license": "MIT"
+}

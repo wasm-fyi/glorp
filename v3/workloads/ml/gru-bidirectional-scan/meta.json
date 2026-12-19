@@ -1,0 +1,36 @@
+{
+  "name": "gru-bidirectional-scan",
+  "category": "Machine Learning Inference",
+  "algorithm": "Bidirectional GRU sequence encoder",
+  "data_structure": "Forward/backward hidden state buffers and reset/update gates",
+  "description": "Encodes sequence embeddings in both forward and backward temporal directions via Gated Recurrent Unit layers.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 --release) + clang (wasm64) + wasm-merge (multi-memory)",
+  "opt_profile": "-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2020431548889081633"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/euler_tour_tree_dyn"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Treap-backed Euler Tour Tree supporting O(log N) dynamic forest link/cut, reroot, lazy subtree updates, and component aggregate queries on Wasm 3.0 GC"

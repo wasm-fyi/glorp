@@ -1,0 +1,5 @@
+name = "glorp/crdt_yjs_ytext_block_merge"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Yjs-style Y.Text doubly-linked Item struct block CRDT on WasmGC with mid-block splitting and YATA conflict resolution"

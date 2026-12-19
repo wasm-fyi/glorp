@@ -1,0 +1,5 @@
+name = "glorp/smt_euf_congruence"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Nieuwenhuis-Oliveras proof-producing congruence closure (EUF) solver with hash-consed term DAG and undoable union-find"

@@ -1,0 +1,38 @@
+{
+  "name": "dijkstra-radix-fib-heap",
+  "category": "Graphs & Network Flow",
+  "description": "Computes single-source shortest paths over sparse non-negative road graphs using an indexed 4-ary/Fibonacci decrease-key heap.",
+  "algorithm": "4-ary/Fibonacci-heap Dijkstra SSSP",
+  "data_structure": "CSR weighted graph, indexed decrease-key heap and path predecessors",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +tail_call+simd128+relaxed_simd+extended_const)",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value",
+    "simd128",
+    "relaxed-simd",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "972873225645288715"
+  ],
+  "license": "MIT"
+}

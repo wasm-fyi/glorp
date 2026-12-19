@@ -1,0 +1,36 @@
+{
+  "name": "johnson-sparse-apsp",
+  "category": "Graphs & Network Flow",
+  "description": "Computes all-pairs shortest paths on sparse graphs with negative edges in O(VE log V) using Johnson potential reweighting.",
+  "algorithm": "Johnson reweighted sparse APSP",
+  "data_structure": "SPFA node potentials plus V runs of Dijkstra on non-negative weights",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -fwasm-exceptions -mrelaxed-simd -mtail-call)",
+  "opt_profile": "-O3 -fwasm-exceptions -mrelaxed-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10993490729021442294"
+  ],
+  "license": "MIT"
+}

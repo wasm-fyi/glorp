@@ -1,0 +1,37 @@
+{
+  "name": "layernorm-welford-affine",
+  "category": "Machine Learning Inference",
+  "algorithm": "Single-pass Welford LayerNorm + affine",
+  "data_structure": "Running mean/M2 variance accumulator and gamma/beta vectors",
+  "description": "Normalizes hidden-state feature vectors accurately in one pass using Welford's numerically stable online variance algorithm.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -std=c++20 -mtail-call -msimd128 -mrelaxed-simd) + wasm-merge (try_table/throw exceptions)",
+  "opt_profile": "-O3 -std=c++20 -mtail-call -msimd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11786789396847771064"
+  ],
+  "license": "MIT"
+}

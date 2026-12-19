@@ -1,0 +1,5 @@
+name = "glorp/zdd_subset_combinatorial"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Minato Zero-Suppressed BDD (ZDD) family algebra for sparse combinatorial subset counting and manipulation on WasmGC"

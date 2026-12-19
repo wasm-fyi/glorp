@@ -1,0 +1,33 @@
+{
+  "name": "defi-perps-vamm-funding",
+  "category": "Finance & Quant",
+  "algorithm": "Virtual-AMM perps funding, solvency & ADL ranker",
+  "data_structure": "Virtual reserve state + PnL-leverage ADL heap",
+  "description": "Decentralized perpetuals clearing engine computing continuous funding rates, insurance-fund backstop solvency, and Auto-Deleveraging (ADL) ranks.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub) + wasm-merge",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "extended-const",
+    "nontrapping-fptoint",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12213056739466170271"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/newick_supertree_astral"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "ASTRAL-style quartet-score DP phylogenomic species-tree solver over ILS gene trees in WasmGC"

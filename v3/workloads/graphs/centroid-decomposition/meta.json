@@ -1,0 +1,33 @@
+{
+  "name": "centroid-decomposition",
+  "category": "Graphs & Trees",
+  "algorithm": "Tree centroid decomposition distance oracle",
+  "data_structure": "Centroid parent hierarchy and subtree distance-frequency tables",
+  "description": "Decomposes trees recursively by weighted centroids to answer dynamic closest-marked-node and path-length distribution queries.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (deque)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4760600236020003697"
+  ],
+  "license": "MIT"
+}

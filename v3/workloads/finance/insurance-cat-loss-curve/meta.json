@@ -1,0 +1,46 @@
+{
+  "name": "insurance-cat-loss-curve",
+  "category": "Finance & Quant",
+  "algorithm": "Catastrophe reinsurance AEP/OEP tower loss simulator",
+  "data_structure": "Event-loss table (ELT) + layered retention tower",
+  "description": "Reinsurance catastrophe risk engine simulating 50,000 stochastic loss years across occurrence/aggregate deductibles, limits, and reinstatement premiums.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2 -msimd128 -mrelaxed-simd -mnontrapping-fptoint -mbulk-memory)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "cJSON + xxHash",
+    "version": "1.7.x / v0.8.2",
+    "repository": "https://github.com/DaveGamble/cJSON",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "upstream_libraries": [
+    {
+      "name": "cJSON",
+      "version": "1.7.x",
+      "repository": "https://github.com/DaveGamble/cJSON",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17006061151872384049"
+  ],
+  "license": "MIT"
+}

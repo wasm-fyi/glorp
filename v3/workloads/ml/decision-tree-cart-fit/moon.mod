@@ -1,0 +1,5 @@
+name = "glorp/decision_tree_cart_fit"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "CART Gini/MSE decision tree trainer with pre-sorted feature lists and cost-complexity alpha pruning in WasmGC"

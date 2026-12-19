@@ -1,0 +1,5 @@
+name = "glorp/behavior_tree_blackboard"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Reactive Behavior Tree VM with flat pre-order node array and typed key-value blackboard in WasmGC"

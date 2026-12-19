@@ -1,0 +1,32 @@
+{
+  "name": "coalescent-msprime-sim",
+  "category": "bioinformatics",
+  "algorithm": "Hudson coalescent-with-recombination tskit simulator",
+  "data_structure": "WasmGC segment-tree Fenwick weights + edge table",
+  "description": "Backwards-in-time Hudson coalescent simulator tracking ancestral recombination breakpoints in a Fenwick tree and emitting succinct tree-sequence tables.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, release) + wasm-opt -O3",
+  "opt_profile": "--release",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11437555258153245741"
+  ],
+  "license": "MIT"
+}

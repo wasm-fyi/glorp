@@ -1,0 +1,38 @@
+{
+  "name": "kernighan-lin-bisect",
+  "category": "Graphs & Network Flow",
+  "description": "Improves graph and circuit netlist bisections in O(E) per pass via Fiduccia-Mattheyses bucket-sorted gain updates.",
+  "algorithm": "Kernighan-Lin & FM hypergraph min-cut bisect",
+  "data_structure": "Gain-bucket doubly-linked lists and locked-vertex pass rollback",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -std=c++20 -mtail-call -msimd128 -mrelaxed-simd) + wasm-merge (exceptions, branch-hinting)",
+  "opt_profile": "-O3 -std=c++20 -mtail-call -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "exceptions",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5843563577308756847"
+  ],
+  "license": "MIT"
+}

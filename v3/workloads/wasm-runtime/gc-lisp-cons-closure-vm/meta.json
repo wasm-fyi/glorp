@@ -1,0 +1,33 @@
+{
+  "name": "gc-lisp-cons-closure-vm",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Self-contained Scheme evaluator representing fixnums as unboxed `i31ref`, pairs as WasmGC `Cons` structs, and lexical closures as typed `funcref` pairs.",
+  "algorithm": "Lexical Scheme/Lisp VM w/ GC Cons, i31 & closures",
+  "data_structure": "WasmGC `Cons` cells, `i31` fixnums & env chains",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--release",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6254519423094863935"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "conv3d-spatiotemporal",
+  "category": "Machine Learning Inference",
+  "algorithm": "3D spatiotemporal volumetric convolution",
+  "data_structure": "NCDHW 5D volumetric tensor and 3x3x3 sliding window accumulator",
+  "description": "Extracts spatiotemporal features across video frame stacks and 3D medical CT voxel volumes using 3x3x3 convolutions.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable relaxed-simd --enable bulk-memory --runtime stub)",
+  "opt_profile": "--optimize --enable relaxed-simd --enable bulk-memory --runtime stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd128",
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6755387926694354128"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "http2-priority-ext-rfc9218",
+  "category": "Networking",
+  "algorithm": "RFC 9218 Extensible HTTP Priorities WDRR scheduler",
+  "data_structure": "8-bucket urgency queue with incremental round-robin",
+  "description": "HTTP/2 and HTTP/3 RFC 9218 priority scheduler parsing `u=0..7, i` dictionary headers and scheduling frame bytes via weighted deficit round-robin.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -Oz -mextended-const -mmultivalue) + wasm-merge (branch-hinting)",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "picohttpparser + xxHash",
+    "version": "master / v0.8.2",
+    "repository": "https://github.com/h2o/picohttpparser",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "extended-const",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10137766878697952456"
+  ],
+  "license": "MIT"
+}

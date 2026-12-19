@@ -1,0 +1,33 @@
+{
+  "name": "model-check-ctl-ltl",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Explicit-state nested-DFS LTL/Buchi checker",
+  "data_structure": "Product state-space hash table and Courcoubetis nested DFS stack",
+  "description": "Checks temporal LTL safety and liveness properties on finite concurrent state machines via explicit-state Buchi product nested-DFS.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core (hashmap, hashset, deque)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5058980897057355203"
+  ],
+  "license": "MIT"
+}

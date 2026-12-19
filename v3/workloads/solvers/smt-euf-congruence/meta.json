@@ -1,0 +1,34 @@
+{
+  "name": "smt-euf-congruence",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "E-graph Union-Find Congruence Closure (EUF)",
+  "data_structure": "Hash-consed term DAG, congruence signature table and proof forest",
+  "description": "Decides equality with uninterpreted functions (EUF) using Nieuwenhuis-Oliveras proof-producing congruence closure with undoable union-find.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "multi-value",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3797578854349072658"
+  ],
+  "license": "MIT"
+}

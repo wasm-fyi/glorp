@@ -1,0 +1,32 @@
+{
+  "name": "socks6-0rtt-mux-parser",
+  "category": "Networking & Protocols",
+  "description": "SOCKS6 draft proxy protocol parser handling chained stack/session options, 0-RTT idempotency token verification, and early-data framing.",
+  "algorithm": "SOCKS6 multi-option header and 0-RTT token multiplexer",
+  "data_structure": "Idempotency token ring and option TLV list",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:danger --opt:speed) -> clang 23.1.7 (-O3 -mtail-call -msign-ext -mmultivalue)",
+  "opt_profile": "-O3 --mm:none",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3905514305048056886"
+  ],
+  "license": "MIT"
+}
