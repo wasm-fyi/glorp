@@ -44,6 +44,7 @@ function findExecutable(name) {
 
 // Official d8 distributions resolve their ICU data relative to argv[0].
 const D8 = findExecutable('d8');
+const ORACLE_TIMEOUT_MS = 180_000;
 
 function runAsync(cmd, args, opts = {}) {
   return execFileAsync(cmd, args, {
@@ -61,10 +62,10 @@ async function runCheck(cmd, args, opts = {}) {
   } catch (err) {
     return {
       ok: false,
-      code: err.code ?? 1,
+      code: err.code ?? err.signal ?? 1,
       exited: typeof err.code === 'number' && !err.killed,
       stdout: err.stdout ?? '',
-      stderr: err.stderr || err.message || '',
+      stderr: err.stderr || (err.killed ? `timed out after ${opts.timeout} ms` : err.message) || '',
     };
   }
 }
@@ -131,7 +132,7 @@ for (let i = 0; i < ${probe.calls}; i++) {
 }
 print(JSON.stringify({ kind, checksum, before, after: pages() }));
 `;
-  const res = await runCheck(D8, ['-e', js]);
+  const res = await runCheck(D8, ['-e', js], { timeout: ORACLE_TIMEOUT_MS });
   if (!res.ok) throw new Error(`d8 failed (rc=${res.code}): ${res.stderr || res.stdout}`);
   return JSON.parse(res.stdout.trim());
 }
@@ -170,7 +171,7 @@ async function runWasmtimeOracle(wasmPath, exportName, args, retKind, tier, prob
     const wasm3 = 'relaxed-simd=y,function-references=y,gc=y,tail-call=y,exceptions=y,multi-memory=y,memory64=y,extended-const=y,branch-hinting=y';
     const wtArgs = ['run', '-W', tier === 'v3' ? `${features},${wasm3}` : features,
       '--preload', `target=${wasmPath}`, '--invoke', 'verify', watPath];
-    const res = await runCheck('wasmtime', wtArgs);
+    const res = await runCheck('wasmtime', wtArgs, { timeout: ORACLE_TIMEOUT_MS });
     if (!res.ok) throw new Error(`wasmtime failed (rc=${res.code}): ${res.stderr || res.stdout}`);
     const vals = res.stdout.trim().split(/\r?\n/).map(s => s.trim());
     const n = probe.memories.length;

@@ -10,41 +10,50 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: macos-26
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        tier: [v1, v2, v3]
+    env:
+      TIER: ${{ matrix.tier }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '24'
       - name: Install pinned Wasm verification tools
         shell: bash
         run: |
           set -euo pipefail
+          test "$(uname -m)" = arm64
           cd "$RUNNER_TEMP"
-          curl -fsSL --retry 3 https://storage.googleapis.com/chromium-v8/official/canary/v8-linux64-rel-16.2.67.zip -o v8.zip
-          curl -fsSL --retry 3 https://github.com/bytecodealliance/wasmtime/releases/download/v46.0.1/wasmtime-v46.0.1-x86_64-linux.tar.xz -o wasmtime.tar.xz
-          curl -fsSL --retry 3 https://github.com/bytecodealliance/wasm-tools/releases/download/v1.260.0/wasm-tools-1.260.0-x86_64-linux.tar.gz -o wasm-tools.tar.gz
-          sha256sum -c <<'CHECKSUMS'
-          48e492ef4c3f5f58e16776c7b3a81b07d244ed1f078c02dfaaf9f2e8c70c808a  v8.zip
-          9ae0b17ea298bcc52277a8208d6ab7fae8e1a89579672f9d82f9d86c116edb62  wasmtime.tar.xz
-          2112785b5cf397dc348002988ce65c4db48fea728543eb18e4df21f674c7fcdc  wasm-tools.tar.gz
+          curl -fsSL --retry 3 https://storage.googleapis.com/chromium-v8/official/canary/v8-mac-arm64-rel-16.2.67.zip -o v8.zip
+          curl -fsSL --retry 3 https://github.com/bytecodealliance/wasmtime/releases/download/v46.0.1/wasmtime-v46.0.1-aarch64-macos.tar.xz -o wasmtime.tar.xz
+          curl -fsSL --retry 3 https://github.com/bytecodealliance/wasm-tools/releases/download/v1.260.0/wasm-tools-1.260.0-aarch64-macos.tar.gz -o wasm-tools.tar.gz
+          shasum -a 256 -c <<'CHECKSUMS'
+          b6843bf96b29dbdaae1e03e3e968dcfc26e5bd7ed065053fcbab2ec51bbe4ab2  v8.zip
+          acee50be70dbe90b0ab2ac7db1321fc44715153a1b1cc58291c97b6d7cffc558  wasmtime.tar.xz
+          489b726d31f0e30b8a89b30abc797fc2f59fdd8eda9bb87b317cfe6ea9cf9017  wasm-tools.tar.gz
           CHECKSUMS
           unzip -q v8.zip -d v8
           tar xf wasmtime.tar.xz
           tar xf wasm-tools.tar.gz
-          printf '%s\n' "$RUNNER_TEMP/v8" "$RUNNER_TEMP/wasmtime-v46.0.1-x86_64-linux" \
-            "$RUNNER_TEMP/wasm-tools-1.260.0-x86_64-linux" >> "$GITHUB_PATH"
+          printf '%s\n' "$RUNNER_TEMP/v8" "$RUNNER_TEMP/wasmtime-v46.0.1-aarch64-macos" \
+            "$RUNNER_TEMP/wasm-tools-1.260.0-aarch64-macos" >> "$GITHUB_PATH"
       - name: Check cross-compiler reference results
+        if: matrix.tier == 'v1'
         run: node scripts/cross-compiler/check.mjs
       - name: Verify tier and export checksums with V8 and Wasmtime
-        run: node scripts/verify.mjs --all -j 12 --quiet --report=ci-verification-report.json
+        run: node scripts/verify.mjs "$TIER" -j 4 --quiet --report=ci-verification-report.json
       - name: Probe post-warm-up memory stability of the new suites
         run: |
-          node scripts/verify.mjs v{1,2,3}/workloads/cross-compiler v{1,2,3}/workloads/compiler-stress v1/workloads/ecs \
-            -j 12 --quiet --memory-stability --report=ci-memory-report.json
-      - uses: actions/upload-artifact@v4
+          targets=("$TIER/workloads/cross-compiler" "$TIER/workloads/compiler-stress")
+          if [ "$TIER" = v1 ]; then targets+=("$TIER/workloads/ecs"); fi
+          node scripts/verify.mjs "${targets[@]}" -j 4 --quiet --memory-stability --report=ci-memory-report.json
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
-          name: corpus-verification
+          name: corpus-verification-${{ matrix.tier }}
           path: ci-*-report.json
