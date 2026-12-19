@@ -1,0 +1,35 @@
+{
+  "name": "minesweeper-csp-prob",
+  "category": "Game AI & Search",
+  "description": "Decomposes Minesweeper frontier constraints into independent connected components and computes exact mine probabilities per tile.",
+  "algorithm": "Minesweeper coupled-component probability AI",
+  "data_structure": "Connected frontier constraint components and exact backtracking tally",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc -d:useMalloc) -> clang 23 (--target=wasm32 -O3 -flto +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12790436798975812787"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,55 @@
+{
+  "name": "resnet-bottleneck-stage",
+  "category": "Machine Learning Inference",
+  "description": "Executes a multi-stage ResNet-50 inference backbone with folded BatchNorm parameters, 1x1/3x3 bottleneck residual stages, global average pooling, and classifier head.",
+  "algorithm": "ResNet-50 bottleneck stage with BN folding",
+  "data_structure": "1x1->3x3->1x1 residual block and pre-folded BN scale/bias",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=thin +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "opt-level=3 lto=thin +simd128",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "matrixmultiply",
+      "version": "0.3.11",
+      "repository": "https://github.com/bluss/matrixmultiply",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "rand_chacha",
+      "version": "0.3.1",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6256713645823845225"
+  ],
+  "license": "MIT"
+}

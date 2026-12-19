@@ -1,0 +1,36 @@
+{
+  "name": "cache-clock-pro-adaptive",
+  "category": "Edge & CDN Computing",
+  "description": "CLOCK-Pro adaptive edge cache dynamically tuning its cold-test vs hot-resident ratio across Zipfian, looping, and scan-heavy request traces.",
+  "algorithm": "CLOCK-Pro three-hand adaptive hot/cold page cache",
+  "data_structure": "Circular clock ring with adaptive cold-fraction hand",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-O2 --emit-llvm) + clang 23.1.7 (-O2 -msimd128 -mbulk-memory -mnontrapping-fptoint)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "simd",
+    "sign-ext",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "653655556089141560"
+  ],
+  "license": "MIT"
+}

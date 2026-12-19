@@ -1,0 +1,32 @@
+{
+  "name": "twap-almgren-chriss-opt",
+  "category": "Finance & Quantitative Trading",
+  "description": "Optimal execution trajectory optimizer balancing temporary/permanent market impact costs against price-volatility variance risk.",
+  "algorithm": "Almgren-Chriss optimal impact-variance execution",
+  "data_structure": "Hyperbolic sinh trajectory array + risk-aversion",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-O2 --mm:none) + clang 18 (-O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O2 --mm:none",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "nontrapping-fptoint",
+    "multivalue",
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14781155348929821720"
+  ],
+  "license": "MIT"
+}

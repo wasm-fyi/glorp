@@ -1,0 +1,35 @@
+{
+  "name": "lasso-coordinate-descent",
+  "category": "Machine Learning Inference",
+  "description": "Computes sparse L1/Elastic-Net regularization paths using cyclic coordinate descent accelerated by strong-rule active-set screening.",
+  "algorithm": "Lasso & Elastic-Net coordinate descent + SAFE",
+  "data_structure": "Standardized feature columns, active set and soft-thresholding",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:speed -no-entry-point)",
+  "opt_profile": "-o:speed -target:freestanding_wasm32 +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1020431588668337166"
+  ],
+  "license": "MIT"
+}

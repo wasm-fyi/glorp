@@ -1,0 +1,35 @@
+{
+  "name": "wasm2-bytecode-validator",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Full Wasm 2.0 binary module decoder and validator checking `0xFD` SIMD128, `0xFC` bulk/sat-trunc, multi-value block types, and passive segment indices.",
+  "algorithm": "Wasm 2.0 binary validator for SIMD, bulk & ref ops",
+  "data_structure": "0xFC/0xFD prefix opcode table + stack type checker",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release-O3 +simd128 +bulk-memory +sign-ext +multivalue +reference-types)",
+  "opt_profile": "release-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "wasmparser + wasm-encoder + xxhash-rust",
+    "version": "0.246.2 + 0.246.2 + 0.8.21",
+    "repository": "https://github.com/bytecodealliance/wasm-tools",
+    "license": "Apache-2.0 WITH LLVM-exception"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue",
+    "reference-types",
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7665093866933384362"
+  ],
+  "license": "MIT"
+}

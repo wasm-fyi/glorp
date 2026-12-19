@@ -1,0 +1,34 @@
+{
+  "name": "tabix-csi-bin-index",
+  "description": "Tabix/CSI genomic coordinate index builder mapping BED/VCF intervals into hierarchical R-tree bins and coalescing overlapping virtual-offset chunks.",
+  "category": "Bioinformatics",
+  "algorithm": "UCSC/CSI hierarchical genomic bin index & query",
+  "data_structure": "Reg2bins bit-interval index + chunk interval merge",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:speed -no-entry-point)",
+  "opt_profile": "-o:speed",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-ext",
+    "multivalue",
+    "simd128",
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8635144816428189236"
+  ],
+  "license": "MIT"
+}

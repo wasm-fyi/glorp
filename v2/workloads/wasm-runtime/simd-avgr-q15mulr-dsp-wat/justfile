@@ -1,0 +1,14 @@
+set shell := ["zsh", "-cu"]
+
+build:
+    make -s out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    make -s clean
+
+info:
+    @cat meta.json
+    @ls -lh out.wasm 2>/dev/null || echo "out.wasm not built"

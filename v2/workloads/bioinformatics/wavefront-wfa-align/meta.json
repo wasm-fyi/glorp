@@ -1,0 +1,36 @@
+{
+  "name": "wavefront-wfa-align",
+  "description": "Exact Wavefront Alignment (WFA) gap-affine sequence aligner extending LCP diagonals via SIMD128 equality checks in O(ns) time.",
+  "category": "Bioinformatics",
+  "algorithm": "Wavefront Alignment (WFA) O(ns) gap-affine aligner",
+  "data_structure": "Diagonal-offset furthest-reaching wavefront arrays",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mbulk-memory -msign-ext)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11883305157190392554"
+  ],
+  "license": "MIT"
+}

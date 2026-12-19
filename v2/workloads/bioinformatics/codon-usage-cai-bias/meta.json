@@ -1,0 +1,31 @@
+{
+  "name": "codon-usage-cai-bias",
+  "category": "bioinformatics",
+  "description": "Translational efficiency analyzer computing Relative Synonymous Codon Usage (RSCU), CAI geometric means, and Wright's Effective Number of Codons.",
+  "algorithm": "Codon Adaptation Index (CAI) & ENC bias analyzer",
+  "data_structure": "64-codon RSCU weight table over CDS sequence",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub --enable simd,nontrapping-f2i)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10923999918061526640"
+  ],
+  "license": "MIT"
+}

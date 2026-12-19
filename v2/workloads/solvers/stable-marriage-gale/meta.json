@@ -1,0 +1,35 @@
+{
+  "name": "stable-marriage-gale",
+  "description": "Finds stable matchings in bipartite marriage markets via Gale-Shapley and general non-bipartite markets via Irving's rotation algorithm.",
+  "category": "solvers",
+  "algorithm": "Gale-Shapley & Irving stable roommates",
+  "data_structure": "Preference inverse-rank tables and phase-1/phase-2 rotation eliminator",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable simd --noAssert --runtime stub)",
+  "opt_profile": "--optimize --enable simd --noAssert --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1558418497709008415"
+  ],
+  "license": "MIT"
+}

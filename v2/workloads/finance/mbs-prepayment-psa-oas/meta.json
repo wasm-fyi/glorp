@@ -1,0 +1,32 @@
+{
+  "name": "mbs-prepayment-psa-oas",
+  "category": "Finance & Quant",
+  "description": "Mortgage-Backed Security cash-flow engine projecting 360-month principal/interest schedules with PSA/refi-incentive CPR and OAS calibration.",
+  "algorithm": "Agency MBS PSA/CPR prepayment & OAS spread solver",
+  "data_structure": "360-month mortgage pool schedule + lattice OAS",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O2 -msimd128 -mbulk-memory -mnontrapping-fptoint) + wasm-opt -O2",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17430246514612049465"
+  ],
+  "license": "MIT"
+}

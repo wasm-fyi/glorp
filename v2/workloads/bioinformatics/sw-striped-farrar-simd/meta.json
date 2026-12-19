@@ -1,0 +1,36 @@
+{
+  "name": "sw-striped-farrar-simd",
+  "description": "Farrar's striped SIMD128 Smith-Waterman local aligner achieving 16-way byte-lane parallelism with saturated arithmetic and lazy-F correction loops.",
+  "category": "Bioinformatics",
+  "algorithm": "Farrar striped SIMD128 Smith-Waterman with lazy-F",
+  "data_structure": "Striped 16x i8 / 8x i16 profile vectors",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -msimd128 -mbulk-memory -msign-ext)",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9747730087735189726"
+  ],
+  "license": "MIT"
+}

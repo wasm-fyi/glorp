@@ -1,0 +1,30 @@
+{
+  "name": "simd-chacha-quarterround",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Throughput-oriented SIMD128 ChaCha20 engine computing 4 ChaCha blocks simultaneously via `i8x16.shuffle` 16/8-bit rotations and `i32x4.add`/`xor`.",
+  "algorithm": "4-block parallel ChaCha20 SIMD128 quarter-round",
+  "data_structure": "4x16 transposed `i32x4` state matrix + rotl shuffles",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msimd128)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "monocypher",
+    "version": "4.0.2",
+    "repository": "https://github.com/LoupVaillant/Monocypher",
+    "license": "BSD-2-Clause OR CC0-1.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9853675581613837344"
+  ],
+  "license": "MIT"
+}

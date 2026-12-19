@@ -1,0 +1,32 @@
+{
+  "name": "waf-coraza-crs-matcher",
+  "description": "ModSecurity/Coraza-compatible WAF rule evaluator chaining urlDecodeUni/htmlEntityDecode/cmdLine transforms and anomaly-scoring thresholds.",
+  "category": "Edge & CDN Computing",
+  "algorithm": "OWASP CRS rule-chain & transformation pipeline engine",
+  "data_structure": "Rule-phase array and multi-transform workspace",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13488739384555958665"
+  ],
+  "license": "MIT"
+}

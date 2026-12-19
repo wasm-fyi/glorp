@@ -1,0 +1,31 @@
+{
+  "name": "link-header-preload-parser",
+  "category": "Edge & CDN Computing",
+  "description": "Edge proxy `Link` header parser extracting `rel=preload`/`preconnect`, validating `as=`/`crossorigin` attributes, and emitting 103 Early Hints.",
+  "algorithm": "RFC 8288 HTTP Link parser for 103 Early Hints",
+  "data_structure": "Link-param list and `rel=preload` priority filter",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:size -no-entry-point)",
+  "opt_profile": "-o:size",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "429934159532295525"
+  ],
+  "license": "MIT"
+}

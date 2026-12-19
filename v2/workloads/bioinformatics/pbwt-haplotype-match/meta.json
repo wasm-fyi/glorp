@@ -1,0 +1,32 @@
+{
+  "name": "pbwt-haplotype-match",
+  "category": "Bioinformatics",
+  "description": "Durbin's Positional Burrows-Wheeler Transform (PBWT) sweeping across biobank SNP panels to report all set-maximal Identity-by-State matches.",
+  "algorithm": "Durbin Positional BWT set-maximal haplotype match",
+  "data_structure": "Prefix (`a`) & divergence (`d`) arrays per SNP site",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16261130190095090078"
+  ],
+  "license": "MIT"
+}

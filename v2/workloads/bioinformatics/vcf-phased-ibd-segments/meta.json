@@ -1,0 +1,36 @@
+{
+  "name": "vcf-phased-ibd-segments",
+  "description": "Identity-by-Descent (IBD) segment caller scanning phased chromosome haplotypes to identify long shared segments tolerant to occasional switch errors.",
+  "category": "Bioinformatics",
+  "algorithm": "Phased haplotype IBD segment detector w/ switch tol",
+  "data_structure": "Haplotype match run-length tracker + centiMorgan map",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast -mcpu=generic+simd128+bulk_memory+sign_ext+nontrapping_fptoint)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "simd128",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13944948742618912142"
+  ],
+  "license": "MIT"
+}

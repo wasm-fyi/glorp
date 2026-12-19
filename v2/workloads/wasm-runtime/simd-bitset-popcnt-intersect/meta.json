@@ -1,0 +1,31 @@
+{
+  "name": "simd-bitset-popcnt-intersect",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Vectorized dense-bitset intersection and Hamming-weight engine fusing `v128.and` with `i8x16.popcnt` and horizontal `extadd_pairwise`.",
+  "algorithm": "SIMD128 i8x16.popcnt & bitwise roaring intersect",
+  "data_structure": "Aligned bitset chunks + `extadd_pairwise` sum",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:size --mm:arc -d:useMalloc) -> clang 23.1.7 (--target=wasm32 -Os -msimd128 -mbulk-memory)",
+  "opt_profile": "-Os --mm:arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5122274820839883234"
+  ],
+  "license": "MIT"
+}

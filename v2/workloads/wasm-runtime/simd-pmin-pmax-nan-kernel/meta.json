@@ -1,0 +1,28 @@
+{
+  "name": "simd-pmin-pmax-nan-kernel",
+  "description": "Handcrafted Wasm 2.0 floating-point vector suite contrasting NaN-propagating `min`/`max` against lane-preserving `pmin`/`pmax` across `-0.0` and NaN lanes.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8253991396232126997"
+  ],
+  "license": "MIT"
+}

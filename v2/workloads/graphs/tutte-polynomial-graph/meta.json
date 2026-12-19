@@ -1,0 +1,35 @@
+{
+  "name": "tutte-polynomial-graph",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Evaluates bivariate Tutte polynomials T(G; x, y) via memoized deletion-contraction handling bridges, loops, and parallel edges.",
+  "algorithm": "Isomorphism-pruned Tutte polynomial solver",
+  "data_structure": "Canonical edge-labeled graph cache and bridge/loop exponent split",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue)",
+  "opt_profile": "-Os -msimd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6919703182221293835"
+  ],
+  "license": "MIT"
+}

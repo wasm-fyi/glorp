@@ -1,0 +1,35 @@
+{
+  "name": "simplex-ridged-erosion",
+  "category": "Game AI & Search",
+  "description": "Generates ridged alpine mountain terrain with Simplex noise and carves realistic river valleys via Lagrangian hydraulic droplet erosion.",
+  "algorithm": "Simplex ridged multifractal + hydraulic erosion",
+  "data_structure": "Skewed simplex lattice gradients and droplet sediment transport loop",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSmall +simd128 +bulk_memory +sign_ext +nontrapping_fptoint)",
+  "opt_profile": "ReleaseSmall +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4420309225712478292"
+  ],
+  "license": "MIT"
+}

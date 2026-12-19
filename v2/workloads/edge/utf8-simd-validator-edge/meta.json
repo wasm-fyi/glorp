@@ -1,0 +1,31 @@
+{
+  "name": "utf8-simd-validator-edge",
+  "category": "Edge & CDN Computing",
+  "description": "SIMD128 UTF-8 structural validator detecting overlong encodings, surrogates, and invalid continuations at 16 bytes/cycle for edge proxy bodies.",
+  "algorithm": "SIMD128 Lemire-Keiser UTF-8 validator & sanitizer",
+  "data_structure": "16-byte byte-class shuffle tables and error mask",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 0 --runtime stub --enable simd,bulk-memory)",
+  "opt_profile": "--optimizeLevel 3 --shrinkLevel 0 --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12892059207872970081"
+  ],
+  "license": "MIT"
+}

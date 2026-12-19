@@ -1,0 +1,32 @@
+{
+  "name": "ctc-beam-basecaller",
+  "category": "bioinformatics",
+  "description": "Connectionist Temporal Classification (CTC) prefix beam-search decoder collapsing blank/repeat posteriors into nucleotide calls and Phred Q-scores.",
+  "algorithm": "Nanopore CTC prefix beam-search homopolymer decoder",
+  "data_structure": "Log-prob beam-hypothesis hash trie + SIMD softmax",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseFast +simd128 +bulk-memory +nontrapping-fptoint)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig standard library (std.heap, std.sort, std.math)",
+    "version": "0.17.1",
+    "repository": "https://ziglang.org",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6058818693461667549"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "diff-myers-patience",
+  "description": "Computes minimal human-readable line-level source diffs combining Patience unique-line anchoring with Myers' linear-space D-path search.",
+  "category": "solvers",
+  "algorithm": "Myers O(ND) edit script & Patience diff",
+  "data_structure": "Diagonal V-array frontier and Patience LIS anchor matcher",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17417903799669589437"
+  ],
+  "license": "MIT"
+}

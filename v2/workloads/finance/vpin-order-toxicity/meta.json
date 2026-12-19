@@ -1,0 +1,31 @@
+{
+  "name": "vpin-order-toxicity",
+  "category": "Finance & Quantitative Trading",
+  "description": "Microstructure toxicity monitor classifying trades via bulk-volume bucketing and computing rolling VPIN order-flow imbalance alerts.",
+  "algorithm": "Volume-Synchronized Prob. of Informed Trading (VPIN)",
+  "data_structure": "50-bucket volume clock ring + normal-CDF imbalance",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 0 --runtime stub --noAssert --enable simd)",
+  "opt_profile": "--optimizeLevel 3 --shrinkLevel 0 --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7056065370837853790"
+  ],
+  "license": "MIT"
+}

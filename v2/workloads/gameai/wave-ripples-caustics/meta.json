@@ -1,0 +1,35 @@
+{
+  "name": "wave-ripples-caustics",
+  "category": "Game AI & Simulation",
+  "description": "Simulates interactive 2D shallow-water ripples, reflections, and surface gradient normals via discrete wave-equation integration.",
+  "algorithm": "2D shallow-water heightfield & normal solver",
+  "data_structure": "Double-buffered wave height/velocity grid with damping boundary",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-Os -msimd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17234436152820172751"
+  ],
+  "license": "MIT"
+}

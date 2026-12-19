@@ -1,0 +1,35 @@
+{
+  "name": "random-forest-classifier",
+  "category": "Machine Learning Inference",
+  "description": "Classifies tabular telemetry vectors across 32 bagged decision trees with weighted leaf probability averaging.",
+  "algorithm": "Bagged Random Forest multi-class voter",
+  "data_structure": "Independent CART trees and out-of-bag class vote tally",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128+bulk_memory+sign_ext+nontrapping_fptoint)",
+  "opt_profile": "ReleaseFast +simd128,+bulk-memory",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "185499942223414435"
+  ],
+  "license": "MIT"
+}

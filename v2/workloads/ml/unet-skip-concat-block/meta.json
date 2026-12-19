@@ -1,0 +1,35 @@
+{
+  "name": "unet-skip-concat-block",
+  "category": "Machine Learning Inference",
+  "description": "Processes 2D spatial grids through multi-level downsampling double-conv blocks, bottleneck self-attention, and skip-concatenated upsampling decoders.",
+  "algorithm": "U-Net encoder-decoder skip-concat pipeline",
+  "data_structure": "Multi-resolution encoder feature pyramid and upsample decoder",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable simd --noAssert --runtime stub)",
+  "opt_profile": "--optimize --enable simd --noAssert --runtime stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4875150413401515516"
+  ],
+  "license": "MIT"
+}

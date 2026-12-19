@@ -1,0 +1,33 @@
+{
+  "name": "qpack-http3-codec",
+  "description": "HTTP/3 QPACK header codec processing encoder/decoder instruction streams, Known Received Count acknowledgments, and blocked-stream resumption.",
+  "category": "networking",
+  "algorithm": "RFC 9204 HTTP/3 QPACK encoder/decoder with blocked streams",
+  "data_structure": "Dual-indexed dynamic ring and stream section table",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub --enable simd,bulk-memory,sign-extension,nontrapping-f2i,reference-types,multi-value,mutable-globals)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1337435174332872819"
+  ],
+  "license": "MIT"
+}

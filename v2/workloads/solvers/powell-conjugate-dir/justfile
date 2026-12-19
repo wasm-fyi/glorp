@@ -1,0 +1,19 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    zig build
+    cp zig-out/bin/powell-conjugate-dir.wasm out.wasm
+    rm -rf .zig-cache zig-out
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf .zig-cache zig-out out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm2 out.wasm && echo "wasm2: valid"; fi

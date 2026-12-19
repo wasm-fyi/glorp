@@ -1,0 +1,35 @@
+{
+  "name": "bidirectional-dijkstra-ch",
+  "category": "Graph Algorithms",
+  "description": "Preprocesses road networks via Contraction Hierarchies shortcut insertion and answers point-to-point shortest-path queries in microseconds.",
+  "algorithm": "Contraction Hierarchies + bidirectional query",
+  "data_structure": "Shortcut-augmented upward/downward graphs and node importance heap",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "--target wasm -O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10245714690759997326"
+  ],
+  "license": "MIT"
+}

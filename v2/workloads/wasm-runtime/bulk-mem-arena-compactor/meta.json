@@ -1,0 +1,31 @@
+{
+  "name": "bulk-mem-arena-compactor",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Mark-compact heap manager relocating live allocations via overlapping memory.copy and zero-poisoning freed regions with memory.fill.",
+  "algorithm": "Relocating arena compactor via memory.copy & fill",
+  "data_structure": "Handle-table indirection + sliding bulk compaction",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSafe +bulk_memory +sign_ext)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8599921399423241568"
+  ],
+  "license": "MIT"
+}

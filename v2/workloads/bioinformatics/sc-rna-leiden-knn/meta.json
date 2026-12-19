@@ -1,0 +1,32 @@
+{
+  "name": "sc-rna-leiden-knn",
+  "category": "Bioinformatics",
+  "description": "Single-cell RNA-seq clustering pipeline building a cosine-similarity k-NN graph with SIMD dot products and optimizing Leiden modularity partitions.",
+  "algorithm": "Single-cell cosine KNN graph & Leiden clustering",
+  "data_structure": "CSR adjacency graph + modularity refinement queue",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-Os --mm:arc) -> clang 23.1.7 (--target=wasm32 -Os -msimd128 -mbulk-memory -mnontrapping-fptoint) + wasm-opt -Os",
+  "opt_profile": "-Os --mm:arc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7418720275761288840"
+  ],
+  "license": "MIT"
+}

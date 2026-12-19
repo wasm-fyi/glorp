@@ -1,0 +1,21 @@
+[package]
+name = "bwa-mem-smem-seed"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+xxhash-rust = { version = "0.8.21", features = ["xxh3"] }
+crc32fast = { version = "1.5.6", default-features = false }
+libm = "0.2.16"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

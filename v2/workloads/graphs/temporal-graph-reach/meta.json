@@ -1,0 +1,34 @@
+{
+  "name": "temporal-graph-reach",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Computes earliest-arrival, latest-departure, and minimum-duration paths across time-respecting temporal contact networks in one linear scan.",
+  "algorithm": "Temporal edge-stream earliest-arrival router",
+  "data_structure": "Time-ordered contact stream (u, v, t, dt) and dynamic arrival table",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=z -scheduler=none -gc=leaking -no-debug)",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2872860721701276445"
+  ],
+  "license": "MIT"
+}

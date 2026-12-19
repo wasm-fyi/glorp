@@ -1,0 +1,28 @@
+{
+  "name": "simd-i32x4-i64x2-arith",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 2.0 kernel exercising every i32x4 and i64x2 instruction including eq..ge_s/u, abs, neg, all_true, bitmask, extend, shl/shr, mul, and extmul.",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.wat",
+  "wasm_version": "2.0",
+  "features": [
+    "simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1278716327"
+  ],
+  "license": "MIT"
+}

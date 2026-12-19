@@ -1,0 +1,35 @@
+{
+  "name": "konig-min-vertex-cover",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Extracts minimum bipartite vertex covers, maximum independent sets, and Dulmage-Mendelsohn decompositions from Hopcroft-Karp matchings.",
+  "algorithm": "Konig bipartite min vertex cover & Dulmage",
+  "data_structure": "Matched alternating-reachability sets and SCC component blocks",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable simd --noAssert --runtime stub)",
+  "opt_profile": "--optimize --enable simd --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6047365528137300043"
+  ],
+  "license": "MIT"
+}

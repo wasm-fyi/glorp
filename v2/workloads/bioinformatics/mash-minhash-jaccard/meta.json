@@ -1,0 +1,31 @@
+{
+  "name": "mash-minhash-jaccard",
+  "category": "Bioinformatics & Genomics",
+  "description": "Mash metagenomic distance estimator sketching whole bacterial genomes into bottom-1000 MurmurHash3 64-bit k-mer sketches and computing Jaccard distance.",
+  "algorithm": "Bottom-K MinHash sketcher & Mash evolutionary distance",
+  "data_structure": "Sorted 64-bit hash sketch arrays",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (-target=../../../../shared/tinygo/wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "534215810"
+  ],
+  "license": "MIT"
+}

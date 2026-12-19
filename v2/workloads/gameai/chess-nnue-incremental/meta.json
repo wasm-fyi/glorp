@@ -1,0 +1,35 @@
+{
+  "name": "chess-nnue-incremental",
+  "description": "Integrates HalfKP incremental NNUE neural accumulators with alpha-beta move ordering and quantized int8 affine evaluation across search trees.",
+  "category": "Game AI & Search",
+  "algorithm": "HalfKP incremental NNUE chess evaluator",
+  "data_structure": "Int16 accumulator pair, sparse feature delta stack and clipped ReLU",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -std=c++20 -flto -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types) + wasm-opt -O3",
+  "opt_profile": "-O3 -std=c++20 -msimd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12209634792303442562"
+  ],
+  "license": "MIT"
+}

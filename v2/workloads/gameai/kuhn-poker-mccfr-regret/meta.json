@@ -1,0 +1,35 @@
+{
+  "name": "kuhn-poker-mccfr-regret",
+  "category": "Game AI & Search",
+  "description": "Approximates Nash equilibria in imperfect-information card games by traversing sampled opponent chance branches via External-Sampling MCCFR.",
+  "algorithm": "External-sampling Monte Carlo CFR solver",
+  "data_structure": "Information-set key hashmap and regret-matching strategy accumulators",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm)",
+  "opt_profile": "--target wasm -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13320984295072762823"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "merton-structural-default",
+  "category": "Finance & Quant",
+  "description": "KMV/Merton structural default model inverting equity capitalization and volatility into implied asset value, Distance-to-Default, and PD.",
+  "algorithm": "Merton structural credit asset-value & DD solver",
+  "data_structure": "2D nonlinear Newton solver for (V_A, sigma_A)",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (--target wasm32 --use-stdlib=no --emit-llvm -O3) + clang 23.1.7 (-O3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +multivalue)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "saturating-float-to-int",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12645902920880856421"
+  ],
+  "license": "MIT"
+}

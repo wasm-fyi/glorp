@@ -1,0 +1,21 @@
+[package]
+name = "qlearning-sarsa-tabular"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+rand_chacha = { version = "0.3.1", default-features = false }
+smallvec = { version = "1.16", default-features = false }
+xxhash-rust = { version = "0.8.21", default-features = false, features = ["xxh3"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

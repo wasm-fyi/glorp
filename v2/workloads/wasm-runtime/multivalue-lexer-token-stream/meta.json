@@ -1,0 +1,32 @@
+{
+  "name": "multivalue-lexer-token-stream",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Zero-allocation programming-language tokenizer leveraging Wasm 2.0 multi-value returns to emit (kind, offset, length, line) on the stack.",
+  "algorithm": "Multi-value `(tag, start, len, line)` tuple lexer",
+  "data_structure": "Stack-only multi-value scanner returning 4-tuples",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "multivalue",
+    "sign-ext",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2733927970117854989"
+  ],
+  "license": "MIT"
+}

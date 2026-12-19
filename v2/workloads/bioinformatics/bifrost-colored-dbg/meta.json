@@ -1,0 +1,49 @@
+{
+  "name": "bifrost-colored-dbg",
+  "category": "Bioinformatics",
+  "description": "Pan-genome colored De Bruijn graph indexing k-mers across 64 bacterial assemblies to answer strain-presence queries and antibiotic-gene lookups.",
+  "algorithm": "Colored compacted De Bruijn graph 64-strain query",
+  "data_structure": "Unitig k-mer map + 64-bit strain-color bitsets",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=true +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +mutable-globals +multivalue +reference-types)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.15.5",
+      "repository": "https://github.com/rust-lang/hashbrown",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "roaring",
+      "version": "0.10.12",
+      "repository": "https://github.com/RoaringBitmap/roaring-rs",
+      "license": "MIT OR Apache-2.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18166352490669514564"
+  ],
+  "license": "MIT"
+}

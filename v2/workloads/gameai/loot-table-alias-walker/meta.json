@@ -1,0 +1,35 @@
+{
+  "name": "loot-table-alias-walker",
+  "category": "Game AI & Search",
+  "description": "Samples arbitrary weighted RPG loot tables in strict O(1) time via Vose's alias method combined with deterministic pity counters.",
+  "algorithm": "Vose alias method + pity-timer drop engine",
+  "data_structure": "Probability/alias O(1) tables and stateful bad-luck protection",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm)",
+  "opt_profile": "--target wasm -O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10880788188080918164"
+  ],
+  "license": "MIT"
+}

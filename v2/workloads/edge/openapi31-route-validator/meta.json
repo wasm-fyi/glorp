@@ -1,0 +1,33 @@
+{
+  "name": "openapi31-route-validator",
+  "description": "Edge API gateway OpenAPI 3.1 validator matching path templates, coercing query/header/cookie schemas, and validating request bodies and security scopes.",
+  "category": "Edge & CDN Computing",
+  "algorithm": "OpenAPI 3.1 path matcher, parameter & schema validator",
+  "data_structure": "Trie route table + typed parameter coercer",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm)",
+  "opt_profile": "--release",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14158710038791222522"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "ipsec-esp-ah-parser",
+  "description": "IPsec packet framer decoding AH/ESP headers, looking up Security Parameter Indices, and reconstructing 64-bit Extended Sequence Numbers.",
+  "category": "networking",
+  "algorithm": "IPsec ESP/AH header parser and 64-bit ESN replay guard",
+  "data_structure": "SPI security-association table and replay ring",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:aggressive -no-bounds-check -no-entry-point)",
+  "opt_profile": "-o:aggressive",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-ext",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9296259838113248351"
+  ],
+  "license": "MIT"
+}

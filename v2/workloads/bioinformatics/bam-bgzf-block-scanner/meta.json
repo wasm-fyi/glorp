@@ -1,0 +1,32 @@
+{
+  "name": "bam-bgzf-block-scanner",
+  "category": "bioinformatics",
+  "description": "Binary Alignment/Map (BAM) record parser decoding packed 4-bit =ACMGRSVTWYHKDBN bases, 32-bit CIGAR words, and NM/AS/MD auxiliary tags.",
+  "algorithm": "Binary BAM record decoder over 4-bit packed seq",
+  "data_structure": "BGZF-unpacked buffer + CIGAR/aux-tag cursor",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Go standard library (compress/flate, hash/crc32, encoding/binary)",
+    "version": "1.26.0",
+    "repository": "https://github.com/golang/go",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3284709155844604304"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "edge-cron-expression-eval",
+  "category": "Edge & CDN Computing",
+  "description": "Edge worker Cron scheduler parsing `*/5`, ranges, `L`/`W` modifiers, and timezone offsets into bitmasks to compute exact next-N trigger timestamps.",
+  "algorithm": "6-field Cron bitmask compiler & next-fire iterator",
+  "data_structure": "64-bit sec/min/hr/dom/mon/dow bitmasks",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-extension",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4605908471860116892"
+  ],
+  "license": "MIT"
+}

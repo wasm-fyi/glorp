@@ -1,0 +1,35 @@
+{
+  "name": "service-mesh-eds-balancer",
+  "category": "Edge & CDN Computing",
+  "description": "Service-mesh load balancer implementing locality-priority spillover, panic thresholds, and Power-of-Two-Choices EWMA latency selection.",
+  "algorithm": "Envoy-style locality EDS & EWMA peak-latency picker",
+  "data_structure": "Locality priority matrix and P2C EWMA endpoint stats",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=shared/tinygo/wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "multivalue",
+    "simd128",
+    "sign-extension",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2353005073065112750"
+  ],
+  "license": "MIT"
+}

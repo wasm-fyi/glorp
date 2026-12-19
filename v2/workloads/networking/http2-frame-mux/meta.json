@@ -1,0 +1,59 @@
+{
+  "name": "http2-frame-mux",
+  "description": "HTTP/2 connection multiplexer decoding 9-byte frame headers, enforcing SETTINGS/WINDOW_UPDATE flow control, and routing multiplexed stream state.",
+  "category": "networking",
+  "algorithm": "RFC 9113 HTTP/2 binary frame parser and stream mux",
+  "data_structure": "Active stream hash map and flow-control windows",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown release-Os +simd128 +bulk-memory +sign-ext +multivalue)",
+  "opt_profile": "release-Os",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "bytes",
+      "version": "1.12.2",
+      "repository": "https://github.com/tokio-rs/bytes",
+      "license": "MIT"
+    },
+    {
+      "name": "rand_chacha",
+      "version": "0.3.1",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "rand_core",
+      "version": "0.6.4",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4564891303813450949"
+  ],
+  "license": "MIT"
+}

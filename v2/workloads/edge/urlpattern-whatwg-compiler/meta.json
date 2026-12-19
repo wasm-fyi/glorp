@@ -1,0 +1,32 @@
+{
+  "name": "urlpattern-whatwg-compiler",
+  "category": "Edge & CDN Computing",
+  "description": "WHATWG URLPattern API engine compiling and matching structured patterns across protocol, username, password, hostname, port, pathname, search, and hash.",
+  "algorithm": "WHATWG URLPattern multi-component matcher",
+  "data_structure": "Compiled component regex/glob state machines",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSafe +simd128 +bulk-memory +multivalue, LLVM)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10873520440712266237"
+  ],
+  "license": "MIT"
+}

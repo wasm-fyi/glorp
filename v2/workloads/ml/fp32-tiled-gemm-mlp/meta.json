@@ -1,0 +1,34 @@
+{
+  "name": "fp32-tiled-gemm-mlp",
+  "category": "Machine Learning Inference",
+  "description": "Evaluates a 4-layer dense fp32 MLP with tanh-approximated GELU activations using L1-tiled matrix multiplication.",
+  "algorithm": "Cache-blocked fp32 GEMM MLP with GELU",
+  "data_structure": "Row-major activation buffers and 4x8 packed weight panels",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5480560759516236414"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "radius-rfc2865-codec",
+  "description": "RADIUS Access/Accounting packet codec parsing standard attributes, vendor-specific VSA sub-TLVs, and Message-Authenticator layout checks.",
+  "category": "networking",
+  "algorithm": "RADIUS packet parser with VSA sub-attribute TLV chain",
+  "data_structure": "Attribute index table and 16-byte authenticator",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=s -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=s -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7359345320807103689"
+  ],
+  "license": "MIT"
+}

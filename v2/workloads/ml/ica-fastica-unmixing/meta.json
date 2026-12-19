@@ -1,0 +1,35 @@
+{
+  "name": "ica-fastica-unmixing",
+  "category": "Machine Learning Inference",
+  "description": "Separates mixed multi-channel signals into statistically independent sources via Hyvarinen's fixed-point FastICA kurtosis/logcosh iteration.",
+  "algorithm": "FastICA negentropy blind source separation",
+  "data_structure": "Whitened mixture matrix and symmetric orthogonalized fixed-point loop",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) + clang 23 (-msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3735887958"
+  ],
+  "license": "MIT"
+}

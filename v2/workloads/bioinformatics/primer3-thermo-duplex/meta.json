@@ -1,0 +1,31 @@
+{
+  "name": "primer3-thermo-duplex",
+  "category": "Bioinformatics",
+  "description": "PCR primer thermodynamics evaluator computing salt-adjusted SantaLucia melting temperatures (Tm), 3' self-dimer dG, and hairpin stability.",
+  "algorithm": "SantaLucia nearest-neighbor DNA Tm & hairpin DP",
+  "data_structure": "16-dinucleotide dH/dS table + secondary-fold DP",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7127326754557163646"
+  ],
+  "license": "MIT"
+}

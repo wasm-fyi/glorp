@@ -1,0 +1,37 @@
+{
+  "name": "multidim-knapsack-lagrange",
+  "description": "Solves multi-dimensional resource-budget knapsack problems via Lagrangian subgradient dual bounds and greedy feasibility repair.",
+  "category": "solvers",
+  "algorithm": "Lagrangian relaxation multi-dim knapsack",
+  "data_structure": "Subgradient multiplier optimizer, surrogate dual and repair heuristic",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -Os -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue)",
+  "opt_profile": "-Os -std=c++20 -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2892756760187242040"
+  ],
+  "license": "MIT"
+}

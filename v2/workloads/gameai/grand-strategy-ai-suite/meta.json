@@ -1,0 +1,35 @@
+{
+  "name": "grand-strategy-ai-suite",
+  "description": "Runs a full tactical simulation suite integrating hierarchical HPA* routing, crowd ORCA collision avoidance, spatial influence maps, GOAP action planning, and behavior tree execution.",
+  "category": "Game AI & Simulation",
+  "algorithm": "Integrated Strategy & Tactical Game AI Suite",
+  "data_structure": "Unified HPA* pathing, flow-field, ORCA avoidance, GOAP, and influence map",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-O3 --emit-llvm) + clang 23.1.7 (-O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types) + wasm-opt -O3",
+  "opt_profile": "-O3 --target wasm32 +simd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17577313420056323673"
+  ],
+  "license": "MIT"
+}

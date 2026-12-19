@@ -1,0 +1,32 @@
+{
+  "name": "hrp-hierarchical-risk-parity",
+  "category": "Finance & Quant",
+  "description": "Lopez de Prado Hierarchical Risk Parity optimizer performing single-linkage hierarchical clustering, seriation, and recursive inverse-variance bisection.",
+  "algorithm": "Hierarchical Risk Parity (HRP) clustering & bisection",
+  "data_structure": "Correlation distance tree + quasi-diag permutation",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "--release",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10212654017522152745"
+  ],
+  "license": "MIT"
+}

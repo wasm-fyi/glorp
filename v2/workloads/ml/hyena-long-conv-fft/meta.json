@@ -1,0 +1,35 @@
+{
+  "name": "hyena-long-conv-fft",
+  "category": "Machine Learning Inference",
+  "description": "Applies data-controlled gating and subquadratic O(L log L) long convolutions via FFT multiplication across 512-token contexts.",
+  "algorithm": "Hyena implicit long-convolution gating via FFT",
+  "data_structure": "Modulated exponential filter FFT and elementwise multiplicative gates",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "--target wasm -O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17402270925326062150"
+  ],
+  "license": "MIT"
+}

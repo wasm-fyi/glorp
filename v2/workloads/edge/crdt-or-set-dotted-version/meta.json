@@ -1,0 +1,36 @@
+{
+  "name": "crdt-or-set-dotted-version",
+  "category": "Edge & CDN Computing",
+  "description": "Causal OR-Set CRDT using compact Dotted Version Vectors to support concurrent add/remove semantics across replicated edge shopping carts.",
+  "algorithm": "Observed-Remove Set (OR-Set) with Dotted Version Vectors",
+  "data_structure": "Dot-context causal map and element tag set",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm)",
+  "opt_profile": "--release",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue",
+    "simd",
+    "nontrapping-fptoint",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5249877531247923680"
+  ],
+  "license": "MIT"
+}

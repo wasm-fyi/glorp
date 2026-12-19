@@ -1,0 +1,34 @@
+{
+  "name": "domino-tiling-aztec",
+  "description": "Generates uniformly random domino tilings of order-N Aztec diamonds showing the Arctic Circle phenomenon via Elkies-Kuperberg shuffling.",
+  "category": "Game AI & Search",
+  "algorithm": "Aztec diamond domino-shuffling generator",
+  "data_structure": "2D domino orientation grid and destruction/creation/slide phases",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17443410145840408828"
+  ],
+  "license": "MIT"
+}

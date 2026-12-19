@@ -1,0 +1,50 @@
+{
+  "name": "abac-cedar-policy-eval",
+  "description": "Attribute-Based Access Control engine evaluating `permit`/`forbid` policies over typed principal-action-resource entity hierarchies with `in` transitivity.",
+  "category": "Edge & Serverless",
+  "algorithm": "Cedar-style ABAC entity-hierarchy & forbid evaluator",
+  "data_structure": "Entity-parent DAG and policy AST evaluator",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release-O3-lto +simd128 +bulk-memory +sign-ext +multivalue)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "serde",
+      "version": "1.0.230",
+      "repository": "https://github.com/serde-rs/serde",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.157",
+      "repository": "https://github.com/serde-rs/json",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue",
+    "simd128",
+    "nontrapping-fptoint",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17267060921386248859"
+  ],
+  "license": "MIT"
+}

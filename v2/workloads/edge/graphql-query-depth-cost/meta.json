@@ -1,0 +1,32 @@
+{
+  "name": "graphql-query-depth-cost",
+  "category": "Edge & CDN Computing",
+  "description": "Edge GraphQL firewall parsing queries and fragments, resolving cycle-free fragment spreads, and enforcing max-depth, alias-count, and pagination cost.",
+  "algorithm": "GraphQL lexer/AST static depth & complexity scorer",
+  "data_structure": "Recursive query AST and type-cost multiplier map",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm)",
+  "opt_profile": "--release",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14131931119668723958"
+  ],
+  "license": "MIT"
+}

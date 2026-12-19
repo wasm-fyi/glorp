@@ -1,0 +1,35 @@
+{
+  "name": "wfc-overlapping-tile",
+  "category": "Game AI & Simulation",
+  "description": "Synthesizes locally coherent 2D tilemaps from exemplar patterns using Shannon-entropy MRV selection and AC-3 propagation.",
+  "algorithm": "Wave Function Collapse (WFC) overlapping model",
+  "data_structure": "Entropy min-heap, 64-bit tile possibility masks and AC-3 stack",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O2 -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O2 -std=c++20 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13461259286210412544"
+  ],
+  "license": "MIT"
+}

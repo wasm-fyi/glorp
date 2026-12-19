@@ -1,0 +1,32 @@
+{
+  "name": "cds-isda-hazard-boot",
+  "category": "Finance & Quant",
+  "description": "ISDA Standard Model CDS pricer bootstrapping piecewise-constant hazard rates from quoted par spreads and converting upfront fees to spreads.",
+  "algorithm": "ISDA standard CDS upfront & hazard-rate bootstrap",
+  "data_structure": "Piecewise-constant hazard curve + protection PV leg",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSmall +simd128+bulk_memory+sign_ext+nontrapping_fptoint+mutable_globals+multivalue+reference_types)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "saturating-float-to-int",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4098714997241795063"
+  ],
+  "license": "MIT"
+}

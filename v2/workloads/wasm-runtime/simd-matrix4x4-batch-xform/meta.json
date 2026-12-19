@@ -1,0 +1,31 @@
+{
+  "name": "simd-matrix4x4-batch-xform",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Graphics/runtime SIMD128 kernel transforming arrays of 4D homogeneous vertices by 4x4 projection matrices using `f32x4` splat-multiply-adds.",
+  "algorithm": "Batched 4x4 homogeneous 3D f32x4 vector transform",
+  "data_structure": "SOA `v128` 4x4 column vectors + splat-mul-add",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:aggressive -no-entry-point)",
+  "opt_profile": "-o:aggressive",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8532504835040062411"
+  ],
+  "license": "MIT"
+}

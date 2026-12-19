@@ -1,0 +1,32 @@
+{
+  "name": "felsenstein-phylo-likeli",
+  "category": "Bioinformatics & Genomics",
+  "description": "Phylogenetic likelihood evaluator executing Felsenstein's post-order pruning across 4-category discrete-Gamma GTR substitution matrices in SIMD128.",
+  "algorithm": "Felsenstein pruning GTR+Gamma tree likelihood",
+  "data_structure": "Post-order 4x4 conditional likelihood vectors",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue)",
+  "opt_profile": "-O3 -flto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10788663947428013084"
+  ],
+  "license": "MIT"
+}

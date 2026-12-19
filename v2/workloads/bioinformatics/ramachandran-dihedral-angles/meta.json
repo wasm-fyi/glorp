@@ -1,0 +1,31 @@
+{
+  "name": "ramachandran-dihedral-angles",
+  "category": "Bioinformatics",
+  "description": "Protein structure geometry validator calculating backbone phi/psi/omega torsion angles via SIMD128 vector cross products and flagging Ramachandran outliers.",
+  "algorithm": "Backbone N-CA-C phi/psi/omega dihedral classifier",
+  "data_structure": "SIMD cross-product normal vectors + atan2 LUT",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:aggressive -no-bounds-check -no-entry-point)",
+  "opt_profile": "-o:aggressive",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7848613831309647737"
+  ],
+  "license": "MIT"
+}

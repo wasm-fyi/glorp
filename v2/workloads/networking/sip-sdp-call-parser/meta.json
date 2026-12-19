@@ -1,0 +1,32 @@
+{
+  "name": "sip-sdp-call-parser",
+  "description": "VoIP SIP INVITE/200/ACK transaction parser paired with SDP media-line (`m=`, `a=rtpmap`) codec intersection and ICE-ufrag extraction.",
+  "category": "networking",
+  "algorithm": "RFC 3261 SIP + RFC 8866 SDP media offer/answer engine",
+  "data_structure": "Dialog transaction hash table and SDP codec list",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-O3 -release -betterC +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +multivalue)",
+  "opt_profile": "-O3 -release -betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4123721805690778683"
+  ],
+  "license": "MIT"
+}

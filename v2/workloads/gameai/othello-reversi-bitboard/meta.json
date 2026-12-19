@@ -1,0 +1,32 @@
+{
+  "name": "othello-reversi-bitboard",
+  "category": "Game AI & Search",
+  "description": "Solves Othello midgame and endgame positions using bitboard shift move generation, corner/mobility evaluation, and Multi-ProbCut pruning.",
+  "algorithm": "64-bit bitboard Othello negamax + MPC",
+  "data_structure": "Dual u64 disc bitboards, 8-direction Kogge-Stone shift and parity eval",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "handwritten-wasm2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3560227190074877391"
+  ],
+  "license": "MIT"
+}

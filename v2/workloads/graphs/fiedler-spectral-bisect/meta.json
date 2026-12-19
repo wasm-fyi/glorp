@@ -1,0 +1,35 @@
+{
+  "name": "fiedler-spectral-bisect",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Partitions graphs along minimum normalized cuts by computing the second-smallest Laplacian eigenvector (Fiedler vector) via Lanczos.",
+  "algorithm": "Lanczos Fiedler vector spectral bisection",
+  "data_structure": "Graph Laplacian CSR, orthogonalized Lanczos and median sweep cut",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc -d:useMalloc) -> clang 23 (-O3 -flto -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18282118680537717849"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "iso20022-pacs008-parser",
+  "category": "Finance & Quant",
+  "description": "FedNow/SEPA ISO 20022 `pacs.008` credit-transfer parser extracting debtor/creditor IBANs, UETR UUIDs, and settlement currency amounts.",
+  "algorithm": "ISO 20022 pacs.008/camt.053 payment XML validator",
+  "data_structure": "Streaming XML tag state machine + IBAN/BIC check",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7649995242307638978"
+  ],
+  "license": "MIT"
+}

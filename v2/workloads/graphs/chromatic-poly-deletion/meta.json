@@ -1,0 +1,34 @@
+{
+  "name": "chromatic-poly-deletion",
+  "category": "Graph Algorithms",
+  "description": "Computes exact chromatic polynomials P(G, k) of dense graphs via memoized edge deletion-contraction with biconnected splitting.",
+  "algorithm": "Memoized deletion-contraction chromatic poly",
+  "data_structure": "Canonical adjacency bitmask cache and degree-1 tree base collapse",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2104236517"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "json-patch-rfc6902-apply",
+  "category": "Edge & CDN Computing",
+  "description": "Transactional RFC 6902 JSON Patch processor executing `add`/`remove`/`replace`/`move`/`copy`/`test` ops over RFC 6901 JSON Pointers atomically.",
+  "algorithm": "RFC 6902 JSON Patch atomic applier & JSON Pointer",
+  "data_structure": "In-memory JSON DOM tree and rollback journal",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue",
+    "saturating-float-to-int",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14199869534902261029"
+  ],
+  "license": "MIT"
+}

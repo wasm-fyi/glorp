@@ -1,0 +1,31 @@
+{
+  "name": "garch11-vol-mle-fit",
+  "category": "Finance & Quant",
+  "description": "Econometric volatility estimator fitting GARCH(1,1) and asymmetric EGARCH persistence parameters by maximizing Gaussian/Student-t log-likelihood.",
+  "algorithm": "GARCH(1,1) / EGARCH MLE via Nelder-Mead simplex",
+  "data_structure": "Return variance recursion + 3-param simplex",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 +nontrapping-fptoint +multivalue)",
+  "opt_profile": "-O3 -release -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17397520071593370812"
+  ],
+  "license": "MIT"
+}

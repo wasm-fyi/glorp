@@ -1,0 +1,31 @@
+{
+  "name": "bbr-v3-pacing-estimator",
+  "description": "BBRv3 congestion-control model running Startup/Drain/ProbeBW/ProbeRTT phases with windowed max-delivery-rate filtering and loss-aware pacing.",
+  "category": "networking",
+  "algorithm": "BBRv3 windowed max-BW filter and min-RTT pacing FSM",
+  "data_structure": "10-round windowed extremum ring and gain schedule",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:speed -no-entry-point)",
+  "opt_profile": "-o:speed",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "827513735731483863"
+  ],
+  "license": "MIT"
+}

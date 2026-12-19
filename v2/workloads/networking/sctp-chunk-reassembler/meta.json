@@ -1,0 +1,32 @@
+{
+  "name": "sctp-chunk-reassembler",
+  "description": "SCTP transport framer processing DATA/SACK/HEARTBEAT chunks, unordered/ordered per-stream reassembly, and cumulative TSN gap-ack reporting.",
+  "category": "networking",
+  "algorithm": "RFC 9260 SCTP multi-stream TSN SACK and chunk framer",
+  "data_structure": "Per-stream SSN reassembly heap and TSN gap array",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-Os --emit-llvm) + clang 23.1.7 (-Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types -mmutable-globals)",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5807568951380783933"
+  ],
+  "license": "MIT"
+}

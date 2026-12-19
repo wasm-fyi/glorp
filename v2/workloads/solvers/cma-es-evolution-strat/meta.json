@@ -1,0 +1,35 @@
+{
+  "name": "cma-es-evolution-strat",
+  "description": "Solves rugged black-box continuous optimization landscapes by adapting full covariance matrices via rank-mu/rank-1 CMA-ES updates, cumulative step-size control, and Jacobi eigendecomposition.",
+  "category": "solvers",
+  "algorithm": "CMA-ES covariance matrix adaptation",
+  "data_structure": "Rank-mu/rank-1 covariance matrix, evolution paths and eigensolver",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +simd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16844098110088015691"
+  ],
+  "license": "MIT"
+}

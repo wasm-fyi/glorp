@@ -1,0 +1,31 @@
+{
+  "name": "alphafold-distogram-tm",
+  "category": "bioinformatics",
+  "description": "Protein 3D structure comparator finding optimal Kabsch rigid-body superposition via 3x3 SVD and computing length-normalized TM-score and GDT-TS.",
+  "algorithm": "Kabsch 3D backbone RMSD & TM-score aligner",
+  "data_structure": "3x3 covariance matrix + Jacobi SVD superposition",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:size --mm:arc) + clang 18 (-Os -msimd128 -mnontrapping-fptoint)",
+  "opt_profile": "-Os --mm:arc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4072269565344236339"
+  ],
+  "license": "MIT"
+}

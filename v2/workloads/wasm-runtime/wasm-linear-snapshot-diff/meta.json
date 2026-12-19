@@ -1,0 +1,33 @@
+{
+  "name": "wasm-linear-snapshot-diff",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Deterministic VM checkpointing engine XORing 64KB linear-memory snapshots in SIMD128 and RLE-compressing dirty diffs for fast state rollback.",
+  "algorithm": "Bulk-memory dirty-page XOR delta snapshot compressor",
+  "data_structure": "64KB page hash index + RLE zero-XOR chunk encoder",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -O2 -release -betterC +simd128 +bulk-memory +sign-ext)",
+  "opt_profile": "-O2 -release -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17196069911322791692"
+  ],
+  "license": "MIT"
+}

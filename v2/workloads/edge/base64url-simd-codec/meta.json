@@ -1,0 +1,36 @@
+{
+  "name": "base64url-simd-codec",
+  "description": "Vectorized Base64 and Base64URL encoder/decoder processing 16/12-byte blocks per SIMD128 iteration with strict non-zero unused-bit verification.",
+  "category": "Edge & Serverless",
+  "algorithm": "SIMD128 pshufb-style Base64 & Base64URL codec",
+  "data_structure": "16-byte shuffle LUTs and canonical padding check",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -flto -msimd128 -msign-ext)",
+  "opt_profile": "-O3 -flto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-ext",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6918841351111931143"
+  ],
+  "license": "MIT"
+}

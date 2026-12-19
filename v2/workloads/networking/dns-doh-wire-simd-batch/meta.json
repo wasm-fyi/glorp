@@ -1,0 +1,31 @@
+{
+  "name": "dns-doh-wire-simd-batch",
+  "description": "High-density DNS-over-HTTPS (RFC 8484) batch processor parsing 64 wire queries per call with SIMD128 ASCII lowercase label normalization.",
+  "category": "networking",
+  "algorithm": "SIMD128 batched DNS-over-HTTPS wire normalizer",
+  "data_structure": "Batch offset table and SIMD case-fold mask",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub --enable simd --enable bulk-memory)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3175360932104977536"
+  ],
+  "license": "MIT"
+}

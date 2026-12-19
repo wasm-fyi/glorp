@@ -1,0 +1,31 @@
+{
+  "name": "simd-crc32-pclmul-emul",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Vectorized polynomial-multiplication emulator computing CRC32 and AES-GCM GHASH reductions via `i8x16.swizzle` 4-bit nibble lookup tables.",
+  "algorithm": "SIMD128 nibble-swizzle polynomial CRC32/GHASH",
+  "data_structure": "16-byte `i8x16.swizzle` nibble lookup tables",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -flto -msimd128 -msign-ext)",
+  "opt_profile": "-O3 -flto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3061883750799372785"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "lora-adapter-fused-linear",
+  "category": "Machine Learning Inference",
+  "description": "Evaluates base linear projections merged dynamically with multiple per-request low-rank LoRA adapter weights.",
+  "algorithm": "Multi-adapter LoRA hot-swappable linear layer",
+  "data_structure": "Base matrix plus batched rank-r (A, B) LoRA delta slices",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=fat +simd128 +bulk-memory +sign-ext)",
+  "opt_profile": "opt-level=3 lto=fat +simd128",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "mutable-globals",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11915877019673269394"
+  ],
+  "license": "MIT"
+}

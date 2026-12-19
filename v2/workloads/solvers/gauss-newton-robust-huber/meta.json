@@ -1,0 +1,35 @@
+{
+  "name": "gauss-newton-robust-huber",
+  "category": "solvers",
+  "description": "Fits geometric camera and sensor parameters robustly in the presence of gross outliers via IRLS with Huber and Cauchy M-estimators.",
+  "algorithm": "IRLS Huber/Cauchy robust nonlinear LS",
+  "data_structure": "Iteratively reweighted residual vector and QR normal equations",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128,+bulk_memory,+sign_ext,+nontrapping_fptoint)",
+  "opt_profile": "ReleaseFast +simd128,+bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8226202936414155186"
+  ],
+  "license": "MIT"
+}

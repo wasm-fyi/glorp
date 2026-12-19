@@ -1,0 +1,31 @@
+{
+  "name": "mpls-label-stack-fwd",
+  "description": "MPLS LSR forwarding engine executing push/swap/pop operations across up to 8 stacked labels with ECMP 5-tuple hash next-hop selection.",
+  "category": "networking",
+  "algorithm": "MPLS label-stack LFIB forwarder with ECMP entropy",
+  "data_structure": "Label Forwarding Information Base array",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -Os --release -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint,+multivalue)",
+  "opt_profile": "-Os -release -betterC",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11296060591986271501"
+  ],
+  "license": "MIT"
+}

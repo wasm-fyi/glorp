@@ -1,0 +1,31 @@
+{
+  "name": "simd-prefix-sum-blelloch",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Parallel prefix-sum (scan) engine combining intra-vector `i32x4` shuffle shifts with blockwise Hillis-Steele propagation.",
+  "algorithm": "Intra-register & blockwise SIMD128 Blelloch scan",
+  "data_structure": "Shuffle-shifted `i32x4` partial sums + block scan",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:none) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory)",
+  "opt_profile": "-O3 --mm:none",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4897399271288007454"
+  ],
+  "license": "MIT"
+}

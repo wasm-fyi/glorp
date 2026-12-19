@@ -1,0 +1,32 @@
+{
+  "name": "quic-varint-header-parser",
+  "description": "QUIC v1 packet header decoder parsing 2-bit-tagged varints, Initial/Handshake/0-RTT/1-RTT headers, and packet-number truncation recovery.",
+  "category": "networking",
+  "algorithm": "RFC 9000 QUIC varint codec and short/long header parser",
+  "data_structure": "Variable-length field view and CID lookup table",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSmall +simd128 +bulk_memory +sign_ext +nontrapping_fptoint +multivalue)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9520888986914349718"
+  ],
+  "license": "MIT"
+}

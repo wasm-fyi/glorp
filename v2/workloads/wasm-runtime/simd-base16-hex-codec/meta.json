@@ -1,0 +1,31 @@
+{
+  "name": "simd-base16-hex-codec",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Vectorized hexadecimal encoder and case-insensitive validator using i8x16.swizzle nibble mapping and i8x16.bitmask error detection.",
+  "algorithm": "SIMD128 nibble-swizzle Base16 hex encoder/decoder",
+  "data_structure": "16-byte ASCII hex LUT + range-check mask",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm2.json -opt=s -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=s -scheduler=none -gc=leaking",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11955052622632690492"
+  ],
+  "license": "MIT"
+}

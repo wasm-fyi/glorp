@@ -1,0 +1,31 @@
+{
+  "name": "mysql-packet-protocol-codec",
+  "description": "MySQL wire protocol parser handling 3-byte packet lengths, capability flags, `lenenc` integers, binary prepared-statement rows, and NULL bitmaps.",
+  "category": "networking",
+  "algorithm": "MySQL 8.0 length-encoded integer and resultset codec",
+  "data_structure": "Multi-packet 16MB sequence reassembler",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O2 --release -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint)",
+  "opt_profile": "-O2 -release -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10831888668816815803"
+  ],
+  "license": "MIT"
+}

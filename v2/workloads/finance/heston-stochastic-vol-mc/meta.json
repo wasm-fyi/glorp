@@ -1,0 +1,58 @@
+{
+  "name": "heston-stochastic-vol-mc",
+  "category": "Finance & Quant",
+  "description": "Heston stochastic-volatility option pricer simulating 4 coupled spot-variance paths per SIMD128 register using Quadratic-Exponential discretization.",
+  "algorithm": "Heston stochastic-vol QE Milstein Monte-Carlo",
+  "data_structure": "4-lane SIMD spot/variance path buffers",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown --release -O3 lto +simd128 +bulk-memory +nontrapping-fptoint)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "num-complex",
+      "version": "0.4.6",
+      "repository": "https://github.com/rust-num/num-complex",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "rand_chacha",
+      "version": "0.9.0",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "rand_core",
+      "version": "0.9.5",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2209574960507113640"
+  ],
+  "license": "MIT"
+}

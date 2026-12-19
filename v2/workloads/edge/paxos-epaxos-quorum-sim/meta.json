@@ -1,0 +1,32 @@
+{
+  "name": "paxos-epaxos-quorum-sim",
+  "description": "Egalitarian Paxos simulator modeling fast-path vs slow-path quorums, interference-graph dependency cycles, and Tarjan-ordered state-machine execution.",
+  "category": "Edge & CDN Computing",
+  "algorithm": "EPaxos dependency-graph conflict & fast-quorum sim",
+  "data_structure": "Instance command-dependency DAG and SCC commit order",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, lto=true, +bulk-memory,+sign-ext,+multivalue)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "mega",
+  "upstream": {
+    "name": "petgraph + xxhash-rust + rand_chacha + smallvec",
+    "version": "0.6.5 / 0.8.21 / 0.3.1 / 1.16.6",
+    "repository": "https://github.com/petgraph/petgraph",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1859413406444588452"
+  ],
+  "license": "MIT"
+}

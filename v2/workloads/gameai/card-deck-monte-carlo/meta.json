@@ -1,0 +1,35 @@
+{
+  "name": "card-deck-monte-carlo",
+  "category": "Game AI & Search",
+  "description": "Evaluates optimal opening mulligans and multi-card lethal combo lines in collectible card games via determinized MCTS.",
+  "algorithm": "CCG mulligan & lethal-line MCTS evaluator",
+  "data_structure": "Deck permutation RNG, hand bitset and mana-curve playout tree",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable simd --noAssert --runtime stub)",
+  "opt_profile": "--optimize --enable simd --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5753261539944762286"
+  ],
+  "license": "MIT"
+}

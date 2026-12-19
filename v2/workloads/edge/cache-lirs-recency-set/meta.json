@@ -1,0 +1,36 @@
+{
+  "name": "cache-lirs-recency-set",
+  "category": "Edge & CDN Computing",
+  "description": "LIRS cache replacement engine tracking inter-reference recency (IRR) distances to protect looping blocks from bursty sequential scans.",
+  "algorithm": "LIRS Low Inter-reference Recency Set cache engine",
+  "data_structure": "LIR/HIR dual stack with bottom-stack pruning",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-betterC -O2 -release)",
+  "opt_profile": "-O2 -release -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "simd",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17471107760087661685"
+  ],
+  "license": "MIT"
+}

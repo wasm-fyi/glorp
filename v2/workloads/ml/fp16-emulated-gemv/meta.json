@@ -1,0 +1,32 @@
+{
+  "name": "fp16-emulated-gemv",
+  "category": "Machine Learning Inference",
+  "description": "Streams packed IEEE-754 binary16 transformer decoder weights, converts to fp32 via bit-manipulation, and computes dot-product GEMV.",
+  "algorithm": "IEEE fp16 weight-dequantizing GEMV",
+  "data_structure": "Packed u16 half-float weight rows and fp32 accumulator",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (handwritten Wasm 2.0 WAT)",
+  "opt_profile": "handwritten-wasm2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3043165201081485471"
+  ],
+  "license": "MIT"
+}

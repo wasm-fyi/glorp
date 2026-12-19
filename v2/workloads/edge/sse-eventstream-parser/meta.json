@@ -1,0 +1,31 @@
+{
+  "name": "sse-eventstream-parser",
+  "category": "Edge & CDN Computing",
+  "description": "Streaming WHATWG `text/event-stream` parser assembling multi-line `data:` buffers, handling BOM/CR/LF normalization, and tracking `retry:`/`id:`.",
+  "algorithm": "WHATWG Server-Sent Events (SSE) incremental parser",
+  "data_structure": "Line buffer, event-type slice, and Last-Event-ID",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:speed -no-entry-point)",
+  "opt_profile": "-o:speed",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5851086878384805479"
+  ],
+  "license": "MIT"
+}

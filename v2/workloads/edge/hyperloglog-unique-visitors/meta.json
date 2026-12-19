@@ -1,0 +1,31 @@
+{
+  "name": "hyperloglog-unique-visitors",
+  "category": "Edge & CDN Computing",
+  "description": "Edge analytics HyperLogLog++ estimator counting unique visitor IPs with linear-counting small-range bias correction and SIMD register max-merge.",
+  "algorithm": "HyperLogLog++ 6-bit packed cardinality estimator",
+  "data_structure": "2^14 packed 6-bit register buffer + bias LUT",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:size -no-entry-point)",
+  "opt_profile": "-o:size",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17366498546245315982"
+  ],
+  "license": "MIT"
+}

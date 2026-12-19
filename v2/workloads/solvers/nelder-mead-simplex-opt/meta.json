@@ -1,0 +1,43 @@
+{
+  "name": "nelder-mead-simplex-opt",
+  "description": "Minimizes noisy non-differentiable engineering objectives using Gao-Han dimension-adaptive Nelder-Mead simplex deformations.",
+  "category": "solvers",
+  "algorithm": "Nelder-Mead adaptive derivative-free simplex",
+  "data_structure": "n+1 vertex simplex sorted by f(x) with reflect/expand/contract",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (--target wasm32-unknown-unknown opt-level=3 lto=thin +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +multivalue +reference-types)",
+  "opt_profile": "opt-level=3 lto=thin +simd128",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2192276115768870394"
+  ],
+  "license": "MIT"
+}

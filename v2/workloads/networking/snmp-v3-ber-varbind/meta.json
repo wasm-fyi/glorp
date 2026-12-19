@@ -1,0 +1,33 @@
+{
+  "name": "snmp-v3-ber-varbind",
+  "description": "SNMPv3 GetBulk/Trap ASN.1 BER parser decoding USM security parameters, scoped PDUs, and resolving OID GetNext walks in a sorted MIB tree.",
+  "category": "networking",
+  "algorithm": "SNMPv3 ASN.1 BER decoder and lexicographic OID MIB",
+  "data_structure": "Compressed OID radix tree and BER cursor",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128+bulk_memory+sign_ext+nontrapping_fptoint+mutable_globals+multivalue+reference_types)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue",
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16954952832416052927"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "crypto-funding-arb-carry",
+  "category": "Finance & Quant",
+  "description": "Delta-neutral crypto carry analyzer computing annualized perp-vs-spot funding yields net of maker/taker fees and cross-venue margin buffers.",
+  "algorithm": "Perp funding-rate & spot-basis carry optimizer",
+  "data_structure": "Cross-venue margin/fee table + basis APR solver",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub +nontrapping-f2i +multi-value +simd +bulk-memory)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "saturating-float-to-int",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "822478880153773646"
+  ],
+  "license": "MIT"
+}

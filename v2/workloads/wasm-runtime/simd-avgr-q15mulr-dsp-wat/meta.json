@@ -1,0 +1,28 @@
+{
+  "name": "simd-avgr-q15mulr-dsp-wat",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 2.0 DSP kernel combining i8x16.avgr_u, i16x8.avgr_u, i16x8.q15mulr_sat_s, i32x4.dot_i16x8_s, and extadd_pairwise.",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.wat",
+  "wasm_version": "2.0",
+  "features": [
+    "simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3498962921"
+  ],
+  "license": "MIT"
+}

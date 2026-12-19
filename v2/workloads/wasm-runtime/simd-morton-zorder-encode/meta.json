@@ -1,0 +1,30 @@
+{
+  "name": "simd-morton-zorder-encode",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Spatial indexing kernel encoding 4 pairs of 16-bit `(x, y)` coordinates into 32-bit Morton Z-order keys in parallel using SIMD128 bit dilation.",
+  "algorithm": "SIMD128 4-lane 2D/3D Morton Z-order bit interleave",
+  "data_structure": "Magic-bitmask `i32x4` shift-or dilate pipeline",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-O3 --emit-llvm) + clang 23.1.7 (--target=wasm32 -O3 -msimd128)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12706316396692385725"
+  ],
+  "license": "MIT"
+}

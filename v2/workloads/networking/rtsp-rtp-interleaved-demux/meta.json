@@ -1,0 +1,31 @@
+{
+  "name": "rtsp-rtp-interleaved-demux",
+  "description": "RTSP streaming session parser demultiplexing text control responses and binary `$`-prefixed RTP/RTCP interleaved TCP frames.",
+  "category": "networking",
+  "algorithm": "RTSP 2.0 header parser and `$` interleaved channel mux",
+  "data_structure": "Interleaved channel table and CSeq tracker",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 0 --runtime stub --noAssert --enable simd,bulk-memory,sign-extension,nontrapping-f2i,reference-types,multi-value,mutable-globals)",
+  "opt_profile": "--optimizeLevel 3 --shrinkLevel 0 --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14054394367102772328"
+  ],
+  "license": "MIT"
+}

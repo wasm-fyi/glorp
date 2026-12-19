@@ -1,0 +1,35 @@
+{
+  "name": "isotonic-pava-calibration",
+  "category": "Machine Learning Inference",
+  "description": "Calibrates uncalibrated classifier scores into monotonic empirical probabilities in O(N log N) via Pool Adjacent Violators.",
+  "algorithm": "Pool Adjacent Violators (PAVA) calibrator",
+  "data_structure": "Monotonic block stack with pooled weights and target sums",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:speed -no-bounds-check -no-entry-point)",
+  "opt_profile": "-o:speed -target:freestanding_wasm32 +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14154905105443929393"
+  ],
+  "license": "MIT"
+}

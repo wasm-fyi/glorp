@@ -1,0 +1,31 @@
+{
+  "name": "signext-satf2i-edge-probe",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 2.0 boundary suite verifying all 5 `extend*_s` ops and all 8 `trunc_sat_f*_s/u` ops across NaN, `+-Inf`, and out-of-range inputs.",
+  "algorithm": "All 5 sign-ext ops & 8 saturating trunc_sat probes",
+  "data_structure": "NaN/Inf/overflow float & negative-byte test vector",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15101312637798454999"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "simd-v128-loadstore-lane",
+  "description": "Handcrafted Wasm 2.0 module exercising all `v128.load*` (`8x8_s/u`, `16x4_s/u`, `32x2_s/u`, splat, zero, lane), `v128.store*`, and `not/and/andnot/or/xor/bitselect/any_true`.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1911193133495985877"
+  ],
+  "license": "MIT"
+}

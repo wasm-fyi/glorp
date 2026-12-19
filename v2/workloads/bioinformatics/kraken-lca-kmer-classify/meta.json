@@ -1,0 +1,32 @@
+{
+  "name": "kraken-lca-kmer-classify",
+  "category": "Bioinformatics & Genomics",
+  "description": "Metagenomic Kraken-style read classifier looking up 31-mer taxids and resolving root-to-leaf weighted Lowest Common Ancestor paths.",
+  "algorithm": "Kraken k-mer taxid database & NCBI tree LCA assign",
+  "data_structure": "Compact sorted k-mer->taxid table + Euler LCA",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -O2 -release -betterC -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint,+multivalue)",
+  "opt_profile": "-O2 -release -betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8361836262786666771"
+  ],
+  "license": "MIT"
+}

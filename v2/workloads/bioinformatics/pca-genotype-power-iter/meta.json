@@ -1,0 +1,32 @@
+{
+  "name": "pca-genotype-power-iter",
+  "category": "Bioinformatics",
+  "description": "Population-structure PCA engine centering/scaling diploid 0/1/2 genotypes on the fly and extracting top-10 ancestry eigenvectors via subspace iteration.",
+  "algorithm": "Standardized genotype matrix randomized Lanczos PCA",
+  "data_structure": "Packed 2-bit dosage matrix + SIMD dot products",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -O3 -release -betterC -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint)",
+  "opt_profile": "-O3 -release -betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4951767787978353338"
+  ],
+  "license": "MIT"
+}

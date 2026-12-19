@@ -1,0 +1,31 @@
+{
+  "name": "grpc-web-transcoder",
+  "category": "Edge & CDN Computing",
+  "description": "Browser-to-backend gRPC-Web proxy transcoder translating `application/grpc-web-text` Base64 streams into binary HTTP/2 DATA and `0x80` trailer frames.",
+  "algorithm": "gRPC-Web base64/binary to HTTP/2 frame transcoder",
+  "data_structure": "5-byte length-prefix ring and trailer formatter",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 2 --runtime stub)",
+  "opt_profile": "--optimizeLevel 3 --shrinkLevel 2 --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "877706870323326567"
+  ],
+  "license": "MIT"
+}

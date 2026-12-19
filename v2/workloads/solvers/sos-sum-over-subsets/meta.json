@@ -1,0 +1,33 @@
+{
+  "name": "sos-sum-over-subsets",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "description": "Computes subset zeta, Mobius, and XOR-convolution Walsh-Hadamard transforms over 2^18 bitmasks in O(n 2^n) time.",
+  "algorithm": "Sum-over-Subsets & Fast Mobius/Walsh transform",
+  "data_structure": "2^n bitmask DP array with in-place dimension butterfly sweeps",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse) + binaryen wasm-opt 130 (-O3 --enable-simd --enable-bulk-memory --enable-sign-ext --enable-reference-types)",
+  "opt_profile": "handwritten-wasm2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6998530253734513291"
+  ],
+  "license": "MIT"
+}

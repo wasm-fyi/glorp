@@ -1,0 +1,31 @@
+{
+  "name": "webhook-hmac-replay-guard",
+  "category": "Edge & CDN Computing",
+  "description": "Webhook ingress verifier validating signed timestamp headers within tolerance windows, constant-time HMAC digests, and sliding-window nonce sets.",
+  "algorithm": "Constant-time HMAC webhook & nonce replay guard",
+  "data_structure": "Time-bucketed hash ring and CT byte-compare",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -msimd128 -msign-ext) + wasm-opt -Os",
+  "opt_profile": "-Os --mm:arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3896802443605206764"
+  ],
+  "license": "MIT"
+}

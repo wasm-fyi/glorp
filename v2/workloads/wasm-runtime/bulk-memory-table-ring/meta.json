@@ -1,0 +1,31 @@
+{
+  "name": "bulk-memory-table-ring",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 2.0 test exercising overlapping forward/backward `memory.copy`, `memory.fill`, `memory.init`/`data.drop`, and `table.init`/`copy`/`elem.drop`.",
+  "algorithm": "Overlapping memory.copy/fill/init & table.init/copy",
+  "data_structure": "Multi-segment passive data/elem + dual tables",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16723028488855808503"
+  ],
+  "license": "MIT"
+}

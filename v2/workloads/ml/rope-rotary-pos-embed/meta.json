@@ -1,0 +1,35 @@
+{
+  "name": "rope-rotary-pos-embed",
+  "category": "Machine Learning Inference",
+  "description": "Applies half-split and interleaved rotary positional phase rotations to Q and K head tensors with NTK/YaRN frequency scaling.",
+  "algorithm": "Rotary Position Embedding (RoPE) NeoX/interleaved",
+  "data_structure": "Precomputed cos/sin frequency table and complex pair rotation",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable simd --noAssert --runtime stub)",
+  "opt_profile": "--optimize --enable simd --noAssert --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7484652727713386599"
+  ],
+  "license": "MIT"
+}

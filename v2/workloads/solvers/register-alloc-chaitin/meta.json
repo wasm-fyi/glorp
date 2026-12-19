@@ -1,0 +1,35 @@
+{
+  "name": "register-alloc-chaitin",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "description": "Assigns virtual SSA temporaries to physical registers using liveness analysis, George-Appel Iterated Register Coalescing, Briggs/George conservative coalescing, and spill-cost rewriting.",
+  "algorithm": "Chaitin-Briggs graph-coloring regalloc",
+  "data_structure": "Interference bitmatrix, Iterated Register Coalescing move worklists",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint)",
+  "opt_profile": "-O3 -betterC -mattr=+simd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "544631746277548953"
+  ],
+  "license": "MIT"
+}

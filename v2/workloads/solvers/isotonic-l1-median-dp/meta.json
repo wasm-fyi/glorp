@@ -1,0 +1,35 @@
+{
+  "name": "isotonic-l1-median-dp",
+  "category": "solvers",
+  "description": "Maintains convex piecewise-linear DP value functions under addition and infimal convolution in O(n log n) using dual slope-trick heaps.",
+  "algorithm": "Slope-trick O(n log n) L1 convex piecewise DP",
+  "data_structure": "Dual left/right breakpoint max/min heaps with global shift offsets",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable simd --noAssert --runtime stub)",
+  "opt_profile": "--optimize --enable simd --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14860363596169300174"
+  ],
+  "license": "MIT"
+}

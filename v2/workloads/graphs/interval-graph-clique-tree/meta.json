@@ -1,0 +1,55 @@
+{
+  "name": "interval-graph-clique-tree",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Tests whether graphs admit a 1D interval intersection model by constructing a maximal-clique tree and verifying consecutive-cliques.",
+  "algorithm": "Chordal clique-tree interval graph recognizer",
+  "data_structure": "Maximal-clique tree and consecutive-ones matrix check",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown opt-level=3 lto=fat +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +mutable-globals +multivalue +reference-types)",
+  "opt_profile": "opt-level=3 lto=fat +simd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "petgraph",
+      "version": "0.6.5",
+      "repository": "https://github.com/petgraph/petgraph",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "rand_chacha",
+      "version": "0.3.1",
+      "repository": "https://github.com/rust-random/rngs",
+      "license": "MIT OR Apache-2.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6099985441282057388"
+  ],
+  "license": "MIT"
+}

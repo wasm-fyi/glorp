@@ -1,0 +1,31 @@
+{
+  "name": "mdns-dnssd-service-cache",
+  "description": "Multicast DNS and DNS-SD responder/cache resolving `_service._tcp.local` PTR->SRV->TXT->A/AAAA chains with known-answer suppression.",
+  "category": "networking",
+  "algorithm": "RFC 6762 mDNS + DNS-SD PTR/SRV/TXT cache resolver",
+  "data_structure": "TTL-heap service directory and RR cache",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=s -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=s -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16376139732828495895"
+  ],
+  "license": "MIT"
+}

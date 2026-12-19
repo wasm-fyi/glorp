@@ -1,0 +1,36 @@
+{
+  "name": "crdt-rga-collaborative-text",
+  "category": "Edge & CDN Computing",
+  "description": "Collaborative real-time text CRDT implementing RGA deterministic total ordering over concurrent character/span insertions and tombstoned deletions.",
+  "algorithm": "Replicated Growable Array (RGA) causal text CRDT",
+  "data_structure": "Lamport-ID linked block table and tombstones",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:size --mm:arc) + clang 23.1.7 (-Os -msimd128 -mbulk-memory -msign-ext)",
+  "opt_profile": "-Os --mm:arc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "simd",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14693220675503226758"
+  ],
+  "license": "MIT"
+}

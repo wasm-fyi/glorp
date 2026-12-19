@@ -1,0 +1,17 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    GOROOT="$HOME/.gvm/gos/go1.26.0" PATH="$HOME/.gvm/gos/go1.26.0/bin:$PATH" tinygo build -target=../../../../shared/tinygo/wasm2.json -opt=s -scheduler=none -gc=leaking -no-debug -o out.wasm ./src
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -f out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm2 out.wasm && echo "wasm2: valid"; fi

@@ -1,0 +1,31 @@
+{
+  "name": "myers-simd-multiword-dp",
+  "category": "Bioinformatics",
+  "description": "Multi-query Myers bit-parallel aligner demultiplexing 16 sequencing barcodes in parallel using 128-bit SIMD vector arithmetic.",
+  "algorithm": "SIMD128 16-lane parallel Myers barcode edit dist",
+  "data_structure": "v128 bit-parallel Pv/Mv vectors across 16 queries",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSafe +simd128+bulk_memory+sign_ext+nontrapping_fptoint+mutable_globals+multivalue+reference_types)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8349430043930502222"
+  ],
+  "license": "MIT"
+}

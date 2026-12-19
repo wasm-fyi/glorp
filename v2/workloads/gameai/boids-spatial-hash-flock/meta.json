@@ -1,0 +1,35 @@
+{
+  "name": "boids-spatial-hash-flock",
+  "category": "Game AI & Simulation",
+  "description": "Simulates 512 flocking boids with separation, alignment, cohesion, and obstacle-avoidance forces in O(N) via spatial hashing.",
+  "algorithm": "Craig Reynolds Boids flocking via spatial hash",
+  "data_structure": "Uniform cell spatial hash grid and SoA agent pos/vel arrays",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-O3 --target wasm32 --emit-llvm) + clang 23.1.7 (-O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O3 --target wasm32 +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16039659703940190100"
+  ],
+  "license": "MIT"
+}

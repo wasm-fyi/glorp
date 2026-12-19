@@ -1,0 +1,34 @@
+{
+  "name": "flash-tiled-attention-fwd",
+  "category": "Machine Learning Inference",
+  "description": "Computes exact multi-head causal and GQA attention without materializing the N x N score matrix using tiled Q/K/V blocks and online softmax rescaling.",
+  "algorithm": "Online-softmax tiled FlashAttention forward",
+  "data_structure": "SRAM-sized Br x Bc Q/K/V tiles and running max/sum stats (m, l)",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8669557889551296668"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,23 @@
+[package]
+name = "credit-xva-cva-exposure"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+libm = "0.2.16"
+nalgebra = { version = "0.33.3", default-features = false, features = ["libm"] }
+rand_chacha = { version = "0.9.0", default-features = false }
+rand_core = { version = "0.9.5", default-features = false }
+xxhash-rust = { version = "0.8.21", features = ["xxh3"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,36 @@
+{
+  "name": "simd-utf16-to-utf8-transcode",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Vectorized UTF-16LE to UTF-8 transcoder accelerating contiguous ASCII/BMP runs with SIMD128 `narrow` packs while handling surrogate pairs cleanly.",
+  "algorithm": "SIMD128 fast-path ASCII/BMP UTF-16LE to UTF-8",
+  "data_structure": "16-byte ASCII mask check + scalar surrogate path",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSafe +simd128+bulk_memory+sign_ext)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15260398627291490691"
+  ],
+  "license": "MIT"
+}

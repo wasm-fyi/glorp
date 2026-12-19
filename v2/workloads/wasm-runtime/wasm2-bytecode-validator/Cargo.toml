@@ -1,0 +1,20 @@
+[package]
+name = "wasm2-bytecode-validator"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wasmparser = { version = "0.246.2", default-features = false, features = ["validate", "features", "simd", "prefer-btree-collections"] }
+wasm-encoder = { version = "0.246.2", default-features = false }
+xxhash-rust = { version = "0.8.21", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,31 @@
+{
+  "name": "fx-barriers-vanna-volga",
+  "category": "Finance & Quant",
+  "description": "FX derivatives pricer calibrating Vanna-Volga replication weights from 25-delta risk-reversal and butterfly quotes for one-touch/barrier pricing.",
+  "algorithm": "Vanna-Volga FX exotic option smile adjustment",
+  "data_structure": "3-pillar market-quote hedge weights (25d RR/BF)",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (-O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11231905017374081911"
+  ],
+  "license": "MIT"
+}

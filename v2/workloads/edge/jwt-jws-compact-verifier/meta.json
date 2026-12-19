@@ -1,0 +1,33 @@
+{
+  "name": "jwt-jws-compact-verifier",
+  "category": "Edge & CDN Computing",
+  "description": "Edge JWT/JWS authentication verifier decoding Base64URL segments with SIMD128, checking HMAC-SHA256 signatures, and enforcing `exp`/`nbf`/`iss`/`aud`.",
+  "algorithm": "RFC 7515/7519 JWT/JWS parser, SIMD Base64URL & HMAC",
+  "data_structure": "Header/Claims JSON view and HMAC-SHA256 state",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 +simd128 +bulk-memory +sign-ext +multivalue)",
+  "opt_profile": "release-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "RustCrypto/MACs + sha2 + serde_json",
+    "version": "hmac-0.12.1 / sha2-0.10.9 / serde_json-1.0.157",
+    "repository": "https://github.com/RustCrypto/MACs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8790957020576023952"
+  ],
+  "license": "MIT"
+}

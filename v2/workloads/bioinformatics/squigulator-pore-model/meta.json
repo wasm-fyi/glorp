@@ -1,0 +1,36 @@
+{
+  "name": "squigulator-pore-model",
+  "description": "Nanopore pore-model simulator converting DNA sequences into noisy picoampere squiggle events and aligning via banded Dynamic Time Warping.",
+  "category": "Bioinformatics",
+  "algorithm": "Nanopore 5-mer ionic squiggle sim & DTW aligner",
+  "data_structure": "K-mer current level LUT + Sakoe-Chiba DTW band",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --threads:off --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -msimd128 -mnontrapping-fptoint) + wasm-opt -Os",
+  "opt_profile": "-Os --mm:arc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "nontrapping-fptoint",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1610624144371402806"
+  ],
+  "license": "MIT"
+}

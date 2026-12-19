@@ -1,0 +1,32 @@
+{
+  "name": "gwas-logistic-wald-test",
+  "category": "Bioinformatics & Genomics",
+  "description": "Genome-Wide Association Study (GWAS) binary-trait solver running SIMD128 IRLS Newton-Raphson iterations with Firth bias-reduction and Wald p-values.",
+  "algorithm": "GWAS Firth-penalized logistic regression solver",
+  "data_structure": "Dosage vector + SIMD IRLS Hessian solver",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11002905422799301819"
+  ],
+  "license": "MIT"
+}

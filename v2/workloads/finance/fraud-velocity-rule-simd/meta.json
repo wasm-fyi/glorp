@@ -1,0 +1,31 @@
+{
+  "name": "fraud-velocity-rule-simd",
+  "category": "Finance & Quant",
+  "description": "Card-issuer authorization fraud scorer evaluating 1m/1h/24h spend velocity, cross-border distance speed, and MCC risk weights in SIMD128.",
+  "algorithm": "Real-time payment velocity & MCC anomaly scorer",
+  "data_structure": "Per-card sliding time buckets + SIMD rule threshold",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (wasm32 --use-stdlib=no -Os) -> clang 23.1.7 (-Os +simd128 +nontrapping-fptoint)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16583635581942827914"
+  ],
+  "license": "MIT"
+}

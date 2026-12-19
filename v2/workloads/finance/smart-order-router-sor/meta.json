@@ -1,0 +1,32 @@
+{
+  "name": "smart-order-router-sor",
+  "category": "Finance & Quant",
+  "description": "Equities/crypto Smart Order Router optimizing marginal fill allocation across lit exchanges and dark pools net of tiered maker-taker fees.",
+  "algorithm": "Multi-venue fee-adjusted Smart Order Router",
+  "data_structure": "Venue book depth matrix + maker/taker fee LUT",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "saturating-float-to-int",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9527832865165527979"
+  ],
+  "license": "MIT"
+}

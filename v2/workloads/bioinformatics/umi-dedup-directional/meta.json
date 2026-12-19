@@ -1,0 +1,36 @@
+{
+  "name": "umi-dedup-directional",
+  "description": "UMI-tools directional deduplicator grouping UMIs with `count_a >= 2*count_b - 1` within Hamming distance 1 to eliminate PCR amplification bias.",
+  "category": "Bioinformatics",
+  "algorithm": "Single-cell UMI 1-mismatch directional graph dedup",
+  "data_structure": "Hamming-1 neighborhood trie + connected components",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (-target=wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "simd128",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18280749169024211180"
+  ],
+  "license": "MIT"
+}

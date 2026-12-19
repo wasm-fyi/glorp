@@ -1,0 +1,32 @@
+{
+  "name": "swift-mt103-mt940-codec",
+  "category": "Finance & Quantitative Trading",
+  "description": "SWIFT FIN message parser decoding MT103 wire instructions and MT940 end-of-day cash statements for automated Nostro reconciliation.",
+  "algorithm": "SWIFT FIN MT103/MT940 block-4 tag parser & match",
+  "data_structure": "Block `{1:..}{4:..}` scanner + `:61:` statement list",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2535122455185053045"
+  ],
+  "license": "MIT"
+}

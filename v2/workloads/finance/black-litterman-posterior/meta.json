@@ -1,0 +1,32 @@
+{
+  "name": "black-litterman-posterior",
+  "category": "Finance & Quant",
+  "description": "Quantitative portfolio construction engine blending CAPM reverse-optimized equilibrium priors with confidence-weighted investor views.",
+  "algorithm": "Black-Litterman equilibrium + subjective views",
+  "data_structure": "Symmetric asset covariance + view-pick matrix P",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -msimd128 -mbulk-memory -mnontrapping-fptoint) + wasm-opt -O3",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10770685143939817604"
+  ],
+  "license": "MIT"
+}

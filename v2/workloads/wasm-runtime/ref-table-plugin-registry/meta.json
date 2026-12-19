@@ -1,0 +1,31 @@
+{
+  "name": "ref-table-plugin-registry",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Runtime plugin-hook dispatcher managing hot-swappable funcref slots in a growable Wasm table with ref.is_null safety checks.",
+  "algorithm": "Dynamic funcref callback table hot-swap registry",
+  "data_structure": "Mutable funcref table with null-guard wrappers",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 0 --runtime stub)",
+  "opt_profile": "--optimizeLevel 3 --shrinkLevel 0 --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10625858308328880731"
+  ],
+  "license": "MIT"
+}

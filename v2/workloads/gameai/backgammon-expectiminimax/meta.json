@@ -1,0 +1,35 @@
+{
+  "name": "backgammon-expectiminimax",
+  "category": "Game AI & Search",
+  "description": "Evaluates Backgammon moves across all 21 two-dice probability outcomes using 2-ply expectiminimax and pip-count/prime heuristics.",
+  "algorithm": "Backgammon 2-dice expectiminimax & race eval",
+  "data_structure": "24-point checker array, bar/bear-off counters and 21-roll chance nodes",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast -mcpu=generic+simd128+bulk_memory+sign_ext+nontrapping_fptoint+multivalue+reference_types)",
+  "opt_profile": "ReleaseFast +simd128,+bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3703246483755989254"
+  ],
+  "license": "MIT"
+}

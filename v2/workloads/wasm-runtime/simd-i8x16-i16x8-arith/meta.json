@@ -1,0 +1,28 @@
+{
+  "name": "simd-i8x16-i16x8-arith",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 2.0 kernel covering every i8x16 and i16x8 op including comparisons, saturating add/sub, narrow, extend, avgr_u, extmul, and extadd_pairwise.",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.wat",
+  "wasm_version": "2.0",
+  "features": [
+    "simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1267459082"
+  ],
+  "license": "MIT"
+}

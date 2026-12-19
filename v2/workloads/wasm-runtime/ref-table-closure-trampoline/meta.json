@@ -1,0 +1,31 @@
+{
+  "name": "ref-table-closure-trampoline",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 2.0 reference-type trampoline testing `table.grow` OOM returns, `table.fill`, `ref.null`, `ref.is_null`, and typed `select`.",
+  "algorithm": "funcref/externref table.grow, ref.is_null & select",
+  "data_structure": "Dynamic funcref dispatch table with sentinel slots",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5147835302994383723"
+  ],
+  "license": "MIT"
+}

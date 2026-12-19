@@ -1,0 +1,32 @@
+{
+  "name": "postgres-wire-v3-parser",
+  "description": "PostgreSQL frontend/backend wire protocol parser decoding Startup, Parse/Bind/Execute extended queries, RowDescription schemas, and DataRow streams.",
+  "category": "networking",
+  "algorithm": "PostgreSQL v3.0 extended-query and DataRow codec",
+  "data_structure": "Prepared-statement portal map and tuple slice",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-Os --mm:arc -d:useMalloc) + clang 23.1.7 (-Os -flto -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types -mmutable-globals)",
+  "opt_profile": "-Os --mm:arc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9534707302757316107"
+  ],
+  "license": "MIT"
+}

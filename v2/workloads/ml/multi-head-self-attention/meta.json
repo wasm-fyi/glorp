@@ -1,0 +1,35 @@
+{
+  "name": "multi-head-self-attention",
+  "category": "Machine Learning Inference",
+  "description": "Computes multi-head scaled dot-product self-attention with causal masking across sequence length 128 and 8 attention heads.",
+  "algorithm": "Multi-head causal self-attention (MHSA)",
+  "data_structure": "QKV projection buffers, causal attention score matrix and softmax",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable simd --noAssert --runtime stub)",
+  "opt_profile": "--optimize --enable simd --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16052447198789334017"
+  ],
+  "license": "MIT"
+}

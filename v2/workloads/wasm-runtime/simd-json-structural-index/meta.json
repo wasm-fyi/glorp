@@ -1,0 +1,32 @@
+{
+  "name": "simd-json-structural-index",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "simdjson-inspired Stage-1 scanner indexing `{ } [ ] : ,` structural tokens and resolving backslash-escaped quotes using SIMD128 bitmasks.",
+  "algorithm": "simdjson Stage-1 structural & escape bitmask scan",
+  "data_structure": "16-byte `i8x16.swizzle` classifier + carryless XOR",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O2 -std=c++20 -msimd128 -msign-ext -mmultivalue)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "yyjson",
+    "version": "0.10.0",
+    "repository": "https://github.com/ibireme/yyjson",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4035931584439588787"
+  ],
+  "license": "MIT"
+}

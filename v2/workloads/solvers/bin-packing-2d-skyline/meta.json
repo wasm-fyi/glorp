@@ -1,0 +1,34 @@
+{
+  "name": "bin-packing-2d-skyline",
+  "description": "Packs 2D sprite rectangles tightly into power-of-two texture atlases using Skyline bottom-left placement with waste-rect reclamation.",
+  "category": "solvers",
+  "algorithm": "2D Guillotine & Skyline texture atlas packer",
+  "data_structure": "Skyline height-segment list with waste-map best-short-side fit",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11319251775359850081"
+  ],
+  "license": "MIT"
+}

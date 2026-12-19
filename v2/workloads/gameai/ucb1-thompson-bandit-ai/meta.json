@@ -1,0 +1,35 @@
+{
+  "name": "ucb1-thompson-bandit-ai",
+  "category": "Game AI & Search",
+  "description": "Adapts boss attack patterns and matchmaking arms online using disjoint LinUCB confidence ellipsoids and Beta-Bernoulli sampling.",
+  "algorithm": "LinUCB & Thompson Sampling adaptive bandit AI",
+  "data_structure": "Sherman-Morrison ridge inverse matrices and Beta posterior sampler",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O3 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8262307249270985145"
+  ],
+  "license": "MIT"
+}

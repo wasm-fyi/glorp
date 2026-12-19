@@ -1,0 +1,35 @@
+{
+  "name": "strip-packing-3d-blf",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "description": "Packs 3D cargo boxes into containers respecting orientation and base-support stability constraints via extreme-point placement.",
+  "algorithm": "3D container loading extreme-point packer",
+  "data_structure": "3D extreme-point candidate set, axis-aligned AABB check and stability",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint,+multivalue,+reference-types,+mutable-globals)",
+  "opt_profile": "-O3 -betterC -mattr=+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7076048013854219323"
+  ],
+  "license": "MIT"
+}

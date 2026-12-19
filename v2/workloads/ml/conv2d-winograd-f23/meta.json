@@ -1,0 +1,35 @@
+{
+  "name": "conv2d-winograd-f23",
+  "description": "Accelerates 3x3 stride-1 convolutions by transforming input and filter tiles into the Winograd domain with minimal multiplications.",
+  "category": "Machine Learning Inference",
+  "algorithm": "Winograd F(2x2, 3x3) minimal-filtering conv",
+  "data_structure": "4x4 B^T/G/A^T transform tiles reducing multiplies by 2.25x",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O3 --target wasm32 +simd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7220762024806120840"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "zuker-mfe-rna-folding",
+  "category": "Bioinformatics",
+  "description": "Turner-2004 thermodynamic RNA Minimum Free Energy (MFE) folder evaluating stacking, hairpin, bulge, internal, and multibranch loop free energies.",
+  "algorithm": "Zuker Turner-model MFE RNA secondary structure DP",
+  "data_structure": "V/WM/W 2D thermodynamic loop matrices",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -std=c++20 -msimd128 +bulk-memory +sign-ext +nontrapping-fptoint +multivalue +reference-types)",
+  "opt_profile": "-O3",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "131601350940878926"
+  ],
+  "license": "MIT"
+}

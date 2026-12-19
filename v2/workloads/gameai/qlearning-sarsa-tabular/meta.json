@@ -1,0 +1,35 @@
+{
+  "name": "qlearning-sarsa-tabular",
+  "category": "Game AI & Search",
+  "description": "Trains gridworld RL policies via off-policy Q-learning and on-policy eligibility-trace SARSA(lambda) across stochastic episodes.",
+  "algorithm": "Tabular Q-learning & SARSA(lambda) agent",
+  "data_structure": "State-action Q-table and replacing eligibility-trace sparse list",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=s +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +multivalue +reference-types)",
+  "opt_profile": "opt-level=s +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "rand_chacha / smallvec / xxhash-rust",
+    "version": "0.3.1 / 1.16.0 / 0.8.21",
+    "repository": "https://github.com/rust-random/rand",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7264476828240653615"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "lending-aave-interest-irm",
+  "category": "Finance & Quant",
+  "description": "DeFi money-market interest-rate model computing kinked borrow/supply APRs, compound liquidity indices, and borrower liquidation health factors.",
+  "algorithm": "Kinked utilization DeFi lending IRM & health calc",
+  "data_structure": "Ray (1e27) fixed-point reserve index + LTV table",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:size -no-entry-point)",
+  "opt_profile": "-o:size",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15163153536720688563"
+  ],
+  "license": "MIT"
+}

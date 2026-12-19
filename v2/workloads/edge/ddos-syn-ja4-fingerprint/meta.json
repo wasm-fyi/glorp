@@ -1,0 +1,36 @@
+{
+  "name": "ddos-syn-ja4-fingerprint",
+  "category": "Edge & CDN Computing",
+  "description": "Edge bot-mitigation classifier computing canonical JA4 (`t13d...`) fingerprints from TLS ClientHello cipher suites, extensions, and ALPNs.",
+  "algorithm": "JA4 TLS ClientHello fingerprint & bot score classifier",
+  "data_structure": "Sorted cipher/extension list and FNV/SHA256 truncation",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-betterC -O3 -release)",
+  "opt_profile": "-O3 -release -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18233497675936227141"
+  ],
+  "license": "MIT"
+}

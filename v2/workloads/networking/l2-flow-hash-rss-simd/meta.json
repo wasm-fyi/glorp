@@ -1,0 +1,33 @@
+{
+  "name": "l2-flow-hash-rss-simd",
+  "description": "NIC Receive-Side Scaling (RSS) simulator computing Toeplitz hashes over 4 packet headers simultaneously via SIMD128 bitmask accumulation.",
+  "category": "networking",
+  "algorithm": "SIMD128 Toeplitz RSS 5-tuple RX queue distributor",
+  "data_structure": "Precomputed Toeplitz key-shift LUT and indirection table",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -flto -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types -mmutable-globals)",
+  "opt_profile": "-O3 -flto",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7034893951737003346"
+  ],
+  "license": "MIT"
+}

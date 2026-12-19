@@ -1,0 +1,35 @@
+{
+  "name": "json-merge-patch-rfc7396",
+  "category": "Edge & CDN Computing",
+  "description": "RFC 7396 JSON Merge Patch engine recursively overlaying partial JSON config patches and deleting keys mapped to explicit `null`.",
+  "algorithm": "RFC 7396 JSON Merge Patch recursive tree merger",
+  "data_structure": "Key-sorted JSON object tree",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub --enable simd,bulk-memory,multivalue)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multivalue",
+    "simd128",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13887454944932442302"
+  ],
+  "license": "MIT"
+}

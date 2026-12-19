@@ -1,0 +1,18 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    GOROOT="$HOME/.gvm/gos/go1.26.0" PATH="$HOME/.gvm/gos/go1.26.0/bin:$PATH" tinygo build -target=../../../../shared/tinygo/wasm2.json -opt=s -scheduler=none -gc=leaking -no-debug -o out.wasm ./src
+    wasm-tools print out.wasm | node -e 'const fs = require("fs"); let s = fs.readFileSync(0, "utf8"); s = s.replace(/  \(export "_initialize" \(func \$_initialize\)\)\n/, ""); s = s.replace(/(\(export "benchmark".*\n)/, "$1  (start $_initialize)\n"); process.stdout.write(s);' | wasm-tools parse - -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -f out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm2 out.wasm && echo "wasm2: valid"; fi

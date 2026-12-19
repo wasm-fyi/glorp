@@ -1,0 +1,32 @@
+{
+  "name": "dark-pool-pro-rata-match",
+  "category": "Finance & Quant",
+  "description": "Midpoint dark-pool matching engine satisfying Minimum Execution Quantity (MEQ) block constraints and allocating residual fills pro-rata.",
+  "algorithm": "Institutional dark-pool MEQ + pro-rata cross",
+  "data_structure": "Bid/Ask size-priority queues + min-fill validator",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1771156438832137234"
+  ],
+  "license": "MIT"
+}

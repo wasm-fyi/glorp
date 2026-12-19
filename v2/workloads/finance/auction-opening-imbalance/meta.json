@@ -1,0 +1,32 @@
+{
+  "name": "auction-opening-imbalance",
+  "category": "Finance & Quant",
+  "description": "Exchange opening/closing call-auction solver computing the single clearing price that maximizes matched volume and minimizes order imbalance.",
+  "algorithm": "Call-auction equilibrium clearing price solver",
+  "data_structure": "Cumulative bid/ask volume curves across ticks",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, wasm2.json -opt=s -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=s -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6052390159342168377"
+  ],
+  "license": "MIT"
+}

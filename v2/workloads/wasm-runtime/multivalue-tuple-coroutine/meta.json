@@ -1,0 +1,30 @@
+{
+  "name": "multivalue-tuple-coroutine",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Handcrafted Wasm 2.0 pipeline passing and returning 4-to-6-element tuples directly on the Wasm stack across `block`, `loop`, `if`, and `call` boundaries.",
+  "algorithm": "Multi-value 6-tuple block/loop/if stack returns",
+  "data_structure": "6-wide operand-stack tuples without memory spills",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9856530951514232556"
+  ],
+  "license": "MIT"
+}

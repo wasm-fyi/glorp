@@ -1,0 +1,35 @@
+{
+  "name": "wasm2-stack-polymorphism",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Validator stress suite verifying Wasm 2.0 multi-value `br_table` target unification, `funcref`/`externref` typed `select`, and unreachable stack typing.",
+  "algorithm": "Wasm 2.0 validator for multivalue br_table & select",
+  "data_structure": "Typed `select` lattice + polymorphic block stack",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release-O3-lto +reference-types +multivalue +sign-ext)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "wasmparser + wasm-encoder + xxhash-rust",
+    "version": "0.246.2 + 0.246.2 + 0.8.21",
+    "repository": "https://github.com/bytecodealliance/wasm-tools",
+    "license": "Apache-2.0 WITH LLVM-exception"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multivalue",
+    "sign-ext",
+    "simd128",
+    "bulk-memory",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16361554576586025194"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "gossip-plumtree-broadcast",
+  "category": "Edge & CDN Computing",
+  "description": "Plumtree spanning-tree gossip simulator propagating edge configuration invalidations with eager push, IHAVE lazy digests, and GRAFT tree repair.",
+  "algorithm": "Plumtree epidemic eager/lazy broadcast simulator",
+  "data_structure": "Eager/lazy peer sets and IHAVE/GRAFT message queue",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --mm:none) -> clang 18.1.8 (--target=wasm32 -O3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +reference-types +multivalue) + wasm-opt -O3",
+  "opt_profile": "-O3 --mm:none",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7677811300642967872"
+  ],
+  "license": "MIT"
+}

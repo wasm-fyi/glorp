@@ -1,0 +1,32 @@
+{
+  "name": "ssh2-binary-packet-framer",
+  "description": "SSH-2 binary packet parser handling padding validation, KEXINIT cipher/MAC preference intersection, and multiplexed channel window adjustments.",
+  "category": "networking",
+  "algorithm": "RFC 4253 SSH-2 packet framer and KEXINIT negotiator",
+  "data_structure": "Algorithm name-list intersector and channel table",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9944347133548487492"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "crispr-cas9-offtarget",
+  "category": "bioinformatics",
+  "description": "CRISPR guide-RNA designer scanning forward/reverse NGG/NAG PAMs and scoring 0-4 mismatch off-target sites with Doench CFD penalty matrices.",
+  "algorithm": "CRISPR-Cas9 NGG PAM & CFD off-target scorer",
+  "data_structure": "20-mer mismatch bitmask + CFD position weight matrix",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-O2 --use-stdlib=no) + clang (-O2 -msimd128 -msign-ext)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12786019746579209502"
+  ],
+  "license": "MIT"
+}

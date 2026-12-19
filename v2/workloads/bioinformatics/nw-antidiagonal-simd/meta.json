@@ -1,0 +1,40 @@
+{
+  "name": "nw-antidiagonal-simd",
+  "category": "Bioinformatics",
+  "description": "Vectorized anti-diagonal Needleman-Wunsch aligner evaluating 8/16 cells simultaneously across diagonal wavefronts with banded score pruning.",
+  "algorithm": "Anti-diagonal SIMD128 wavefront Needleman-Wunsch",
+  "data_structure": "Skewed anti-diagonal DP vector buffers",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=z +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +mutable-globals +multivalue +reference-types)",
+  "opt_profile": "release-Oz",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "rand_chacha",
+      "version": "0.3.1",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10018469757158769261"
+  ],
+  "license": "MIT"
+}

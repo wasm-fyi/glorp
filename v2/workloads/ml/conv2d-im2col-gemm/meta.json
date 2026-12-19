@@ -1,0 +1,35 @@
+{
+  "name": "conv2d-im2col-gemm",
+  "description": "Lowers general strided, dilated, and grouped 2D convolutions into dense matrix multiplications via im2col unpacking.",
+  "category": "Machine Learning Inference",
+  "algorithm": "Im2col + blocked SGEMM 2D convolution",
+  "data_structure": "Unfolded patch column buffer and packed weight kernel matrix",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O3 --target wasm32 +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14749284080863232920"
+  ],
+  "license": "MIT"
+}

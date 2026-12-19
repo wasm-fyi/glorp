@@ -1,0 +1,31 @@
+{
+  "name": "websocket-simd-xor-mask",
+  "description": "Vectorized WebSocket RFC 6455 payload unmasker XORing 16 bytes per cycle while checking text-frame ASCII fast-paths.",
+  "category": "networking",
+  "algorithm": "SIMD128 aligned/unaligned WebSocket mask + UTF-8 scan",
+  "data_structure": "16-byte repeating mask vector and DFA state",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 0 --runtime stub --noAssert)",
+  "opt_profile": "--optimizeLevel 3 --shrinkLevel 0 --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16516544817418138374"
+  ],
+  "license": "MIT"
+}

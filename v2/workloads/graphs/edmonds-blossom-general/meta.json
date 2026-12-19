@@ -1,0 +1,35 @@
+{
+  "name": "edmonds-blossom-general",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Computes maximum cardinality matchings on arbitrary non-bipartite graphs by shrinking odd alternating cycles into blossoms and lifting augmenting paths.",
+  "algorithm": "Edmonds Blossom general graph max matching",
+  "data_structure": "Alternating-tree BFS queue, blossom base DSU and lca contraction",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O2 -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue)",
+  "opt_profile": "-O2 -std=c++20 -msimd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4768359009936626192"
+  ],
+  "license": "MIT"
+}

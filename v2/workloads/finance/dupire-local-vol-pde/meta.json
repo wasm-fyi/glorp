@@ -1,0 +1,32 @@
+{
+  "name": "dupire-local-vol-pde",
+  "category": "Finance & Quant",
+  "description": "Finite-difference Crank-Nicolson PDE solver pricing exotic payoffs across a calibrated Dupire local-volatility grid using tridiagonal sweeps.",
+  "algorithm": "Crank-Nicolson PDE over Dupire local-vol surface",
+  "data_structure": "2D strike-time grid + Thomas tridiagonal solver",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -msimd128 -mbulk-memory -mnontrapping-fptoint)",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17051957432903349085"
+  ],
+  "license": "MIT"
+}

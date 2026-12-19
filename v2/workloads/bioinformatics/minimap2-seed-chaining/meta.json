@@ -1,0 +1,33 @@
+{
+  "name": "minimap2-seed-chaining",
+  "category": "Bioinformatics & Genomics",
+  "description": "Long-read minimizer chaining dynamic programming solver linking collinear anchors under concave gap penalties and extracting primary/secondary chains.",
+  "algorithm": "Minimizer anchor-chaining DP with gap-cost penalty",
+  "data_structure": "Sorted (ref_pos, query_pos) anchor array",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15801675753626186706"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "maze-braided-kruskal",
+  "category": "Game AI & Search",
+  "description": "Builds multi-path braided labyrinths via randomized Kruskal wall removal followed by selective dead-end loop openings.",
+  "algorithm": "Randomized Kruskal & dead-end braided maze",
+  "data_structure": "Disjoint-set wall list and dead-end loop-braiding pass",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc -d:useMalloc) -> clang 23 (--target=wasm32 -O3 -flto +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "288143571956251373"
+  ],
+  "license": "MIT"
+}

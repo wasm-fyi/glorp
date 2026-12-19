@@ -1,0 +1,35 @@
+{
+  "name": "cryptarithmetic-backjump",
+  "description": "Solves cryptarithmetic and Zebra logic puzzles using Gaschnig/Prosser conflict-directed backjumping to skip irrelevant variables.",
+  "category": "solvers",
+  "algorithm": "Conflict-directed backjumping CSP solver",
+  "data_structure": "Conflict-set bitmasks and forward-checking domain restoration stack",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "--target wasm -O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2663957843716253664"
+  ],
+  "license": "MIT"
+}

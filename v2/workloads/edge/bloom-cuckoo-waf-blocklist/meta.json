@@ -1,0 +1,36 @@
+{
+  "name": "bloom-cuckoo-waf-blocklist",
+  "category": "Edge & CDN Computing",
+  "description": "Dynamic WAF IP/JA3 blocklist backed by a 4-way Cuckoo filter using SIMD128 4-lane fingerprint probing and cuckoo-kick relocation.",
+  "algorithm": "SIMD-probed 4-slot Cuckoo filter with deletions",
+  "data_structure": "16-bit fingerprint 4-way bucket table",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -msimd128 -mbulk-memory)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15497581389722831775"
+  ],
+  "license": "MIT"
+}

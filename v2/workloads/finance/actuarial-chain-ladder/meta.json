@@ -1,0 +1,31 @@
+{
+  "name": "actuarial-chain-ladder",
+  "category": "Finance & Quant",
+  "description": "Property-casualty actuarial reserving engine projecting IBNR claims liabilities via Mack's distribution-free Chain-Ladder variance estimators.",
+  "algorithm": "Mack Chain-Ladder & Bornhuetter-Ferguson reserving",
+  "data_structure": "Upper-triangular paid-claims development matrix",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 +nontrapping-fptoint +multivalue)",
+  "opt_profile": "-O3 -release -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "saturating-float-to-int",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1947960274501003580"
+  ],
+  "license": "MIT"
+}

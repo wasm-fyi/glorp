@@ -1,0 +1,44 @@
+{
+  "name": "linear-attention-rwkv-wkv",
+  "category": "Machine Learning Inference",
+  "description": "Processes sequence tokens in O(1) memory per token using RWKV's exponential time-decay WKV recurrence and token-shift mixing.",
+  "algorithm": "RWKV WKV linear-time recurrent mixer",
+  "data_structure": "Per-channel state vectors (aa, bb, pp) and time-decay exponentials",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=s +simd128 +bulk-memory +sign-ext)",
+  "opt_profile": "opt-level=s +simd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "mutable-globals",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15643845056454432559"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "simd-radix-sort-4lane",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "description": "Hybrid SIMD128 sorting kernel executing register-resident 4-lane bitonic sorting networks paired with cache-blocked 4-bit LSD radix passes.",
+  "algorithm": "Vectorized bitonic merge + 4-bit LSD radix sort",
+  "data_structure": "4-lane `i32x4` min/max compare-exchange network",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -Os -std=c++20 -msimd128 -mbulk-memory -msign-ext)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16872255402703768173"
+  ],
+  "license": "MIT"
+}

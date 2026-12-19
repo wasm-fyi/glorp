@@ -1,0 +1,35 @@
+{
+  "name": "max-clique-branch-bound",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Finds the exact maximum clique size via branch-and-bound pruned by greedy graph-coloring upper bounds.",
+  "algorithm": "Tomita MCQ/MCSa color-bounded max clique",
+  "data_structure": "Greedy sequential vertex-coloring upper bound and bitset stack",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue)",
+  "opt_profile": "-O2 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17439977776395854064"
+  ],
+  "license": "MIT"
+}

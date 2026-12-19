@@ -1,0 +1,23 @@
+[package]
+name = "http2-frame-mux"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+bytes = { version = "1.12.2", default-features = false }
+rand_chacha = { version = "0.3.1", default-features = false }
+rand_core = { version = "0.6.4", default-features = false }
+smallvec = "1.16.6"
+xxhash-rust = { version = "0.8.21", features = ["xxh3", "xxh64"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

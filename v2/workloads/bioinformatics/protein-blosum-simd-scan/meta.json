@@ -1,0 +1,31 @@
+{
+  "name": "protein-blosum-simd-scan",
+  "category": "Bioinformatics",
+  "description": "Vectorized protein database scanner scoring 16 residues per pass against Position-Specific Scoring Matrices (PSSMs) for remote-homology detection.",
+  "algorithm": "SIMD128 20-AA PSSM profile ungapped database scan",
+  "data_structure": "Striped 20xM PSSM score profile",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub --enable simd,sign-extension,bulk-memory,nontrapping-f2i,reference-types,multi-value,mutable-globals)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17139762301341642572"
+  ],
+  "license": "MIT"
+}

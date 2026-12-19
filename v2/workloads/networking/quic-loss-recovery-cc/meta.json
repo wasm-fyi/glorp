@@ -1,0 +1,59 @@
+{
+  "name": "quic-loss-recovery-cc",
+  "description": "Full QUIC RFC 9002 loss-recovery and congestion-control engine tracking Initial/Handshake/AppData ACK frames, RTT EWMA, PTO, and pacing.",
+  "category": "networking",
+  "algorithm": "RFC 9002 QUIC loss detection, ACK ranges, and pacing",
+  "data_structure": "3-space sent-packet rings and ACK interval list",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release-Os +bulk-memory +sign-ext +nontrapping-fptoint +multivalue)",
+  "opt_profile": "release-Os",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "bytes",
+      "version": "1.12.2",
+      "repository": "https://github.com/tokio-rs/bytes",
+      "license": "MIT"
+    },
+    {
+      "name": "rand_chacha",
+      "version": "0.3.1",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "rand_core",
+      "version": "0.6.4",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3876054383726436540"
+  ],
+  "license": "MIT"
+}

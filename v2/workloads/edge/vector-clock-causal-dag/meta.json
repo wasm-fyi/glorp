@@ -1,0 +1,31 @@
+{
+  "name": "vector-clock-causal-dag",
+  "category": "Edge & CDN Computing",
+  "description": "Distributed causality tracker comparing Dotted Vector Clocks across edge replicas to prune dominated ancestors and isolate true concurrent siblings.",
+  "algorithm": "Dotted Vector Clock conflict & sibling detector",
+  "data_structure": "Sorted `(actor_id, seq)` vector arrays",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14025969601082811772"
+  ],
+  "license": "MIT"
+}

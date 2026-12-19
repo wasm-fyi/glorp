@@ -1,0 +1,32 @@
+{
+  "name": "x509-asn1-der-validator",
+  "description": "Strict ASN.1 DER X.509 certificate parser validating non-minimal length rejection, SubjectAltName DNS/IP extensions, and BasicConstraints depth.",
+  "category": "networking",
+  "algorithm": "X.509 ASN.1 DER strict TLV parser and chain checker",
+  "data_structure": "Nested DER cursor stack and OID prefix table",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=s -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=s -scheduler=none -gc=leaking",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15342711727822734867"
+  ],
+  "license": "MIT"
+}

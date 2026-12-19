@@ -1,0 +1,35 @@
+{
+  "name": "circuit-subtour-cp",
+  "description": "Enforces single-cycle Hamiltonian tours across routing variables by pruning premature sub-cycles and checking strongly connected components.",
+  "category": "solvers",
+  "algorithm": "Hamiltonian Circuit global constraint propagator",
+  "data_structure": "Successor path-endpoint trackers and subtour elimination bounds",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "--target wasm -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10352315802595032352"
+  ],
+  "license": "MIT"
+}

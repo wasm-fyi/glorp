@@ -1,0 +1,31 @@
+{
+  "name": "grpc-http2-protobuf-framer",
+  "description": "gRPC wire protocol framer packing/unpacking compressed 5-byte length-prefixed messages, `grpc-timeout` units, and `grpc-status` HTTP/2 trailers.",
+  "category": "networking",
+  "algorithm": "gRPC length-prefixed framer over HTTP/2 DATA + trailers",
+  "data_structure": "Stream frame ring and varint field cursor",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "824466183425400130"
+  ],
+  "license": "MIT"
+}

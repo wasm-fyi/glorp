@@ -1,0 +1,35 @@
+{
+  "name": "hopcroft-karp-bipartite",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Computes maximum bipartite matchings in O(E sqrt(V)) by finding maximal sets of vertex-disjoint shortest augmenting paths per phase.",
+  "algorithm": "Hopcroft-Karp O(E sqrt(V)) bipartite matching",
+  "data_structure": "Layered BFS distance array and vertex-disjoint DFS augmenting paths",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:speed -no-entry-point)",
+  "opt_profile": "-o:speed -target:freestanding_wasm32 +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1142542859315863054"
+  ],
+  "license": "MIT"
+}

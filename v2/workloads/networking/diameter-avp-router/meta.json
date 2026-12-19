@@ -1,0 +1,32 @@
+{
+  "name": "diameter-avp-router",
+  "description": "Diameter protocol engine decoding 4-byte-aligned mandatory/vendor AVPs, nested Grouped AVPs, and routing hop-by-hop/end-to-end identifiers.",
+  "category": "networking",
+  "algorithm": "RFC 6733 Diameter grouped AVP parser and realm router",
+  "data_structure": "Application-ID/realm routing table and AVP stack",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -msimd128 -mbulk-memory -msign-ext -mmultivalue)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1313518906131013240"
+  ],
+  "license": "MIT"
+}

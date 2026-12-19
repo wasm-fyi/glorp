@@ -1,0 +1,35 @@
+{
+  "name": "levenberg-marquardt-nls",
+  "category": "solvers",
+  "description": "Fits nonlinear curve and bundle-adjustment parameters by interpolating smoothly between Gauss-Newton and gradient descent via trust-region ratios.",
+  "algorithm": "Levenberg-Marquardt damped nonlinear LS",
+  "data_structure": "QR/Cholesky damped normal equations and trust-region lambda update",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O2 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8207248597239160815"
+  ],
+  "license": "MIT"
+}

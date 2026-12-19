@@ -1,0 +1,53 @@
+{
+  "name": "kafka-wire-protocol-codec",
+  "description": "Apache Kafka wire-protocol encoder/decoder handling Produce/Fetch API versions, compact nullable strings, and v2 RecordBatch CRC32C validation.",
+  "category": "networking",
+  "algorithm": "Kafka v2 RecordBatch varint + CRC32C protocol codec",
+  "data_structure": "Batch header struct and zigzag-varint cursor",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release-O3-lto +simd128 +bulk-memory +sign-ext +multivalue)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "bytes",
+      "version": "1.12.2",
+      "repository": "https://github.com/tokio-rs/bytes",
+      "license": "MIT"
+    },
+    {
+      "name": "crc",
+      "version": "3.4.0",
+      "repository": "https://github.com/mrhooray/crc-rs",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "lz4_flex",
+      "version": "0.14.2",
+      "repository": "https://github.com/PSeitz/lz4_flex",
+      "license": "MIT"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10019313021736873474"
+  ],
+  "license": "MIT"
+}

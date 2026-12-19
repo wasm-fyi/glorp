@@ -1,0 +1,35 @@
+{
+  "name": "set-cover-chvatal-lagrange",
+  "description": "Finds near-optimal crew-pairing and facility Set Covers via Caprara-Fischetti-Toth Lagrangian subgradient pricing and greedy completion.",
+  "category": "solvers",
+  "algorithm": "Lagrangian subgradient + greedy Set Cover",
+  "data_structure": "Row/column sparse incidence lists and dual Lagrangian pricing",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types)",
+  "opt_profile": "-O3 --target wasm32 +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16592605105272594319"
+  ],
+  "license": "MIT"
+}

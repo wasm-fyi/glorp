@@ -1,0 +1,31 @@
+{
+  "name": "hyperminhash-sketch-simd",
+  "category": "Bioinformatics & Genomics",
+  "description": "HyperMinHash metagenome containment estimator combining HyperLogLog buckets with b-bit MinHash signatures merged via SIMD128 lane comparisons.",
+  "algorithm": "HyperMinHash loglog-bucket Jaccard containment",
+  "data_structure": "Packed (HLL_register, b-bit_tag) bucket array",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (--target wasm32 --emit-llvm -O2) + clang 23.1.7 (-O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8858155897083508721"
+  ],
+  "license": "MIT"
+}

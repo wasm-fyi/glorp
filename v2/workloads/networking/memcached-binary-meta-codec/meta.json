@@ -1,0 +1,31 @@
+{
+  "name": "memcached-binary-meta-codec",
+  "description": "Dual-mode Memcached binary-header and meta-text (`mg`/`ms`/`md`) command parser routing CAS tokens, TTL flags, and pipelined opaque IDs.",
+  "category": "networking",
+  "algorithm": "Memcached binary & ASCII meta-command router",
+  "data_structure": "Slab-key slice table and opaque request ring",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:speed -no-bounds-check -no-entry-point)",
+  "opt_profile": "-o:speed",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16696375927494278591"
+  ],
+  "license": "MIT"
+}

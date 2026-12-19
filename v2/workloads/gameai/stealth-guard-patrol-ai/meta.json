@@ -1,0 +1,35 @@
+{
+  "name": "stealth-guard-patrol-ai",
+  "category": "Game AI & Search",
+  "description": "Controls stealth game guards transitioning between patrol, suspicious investigation, coordinated search-sector clearing, and alert combat.",
+  "algorithm": "Guard vision-cone, sound memory & search AI",
+  "data_structure": "Waypoint patrol graph, suspicion decay timer and sector clearing",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --optimize --enable simd --noAssert --runtime stub)",
+  "opt_profile": "--optimize --enable simd --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7130613461906987096"
+  ],
+  "license": "MIT"
+}

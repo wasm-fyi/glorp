@@ -1,0 +1,31 @@
+{
+  "name": "fastq-simd-base-counter",
+  "category": "bioinformatics",
+  "description": "Ultra-fast FASTQ QC pass counting A/C/G/T/N base distributions, Phred quality histograms, and NovaSeq poly-G artifacts using SIMD128 masks.",
+  "algorithm": "SIMD128 16-byte FASTQ base/Phred/poly-G profiler",
+  "data_structure": "16-lane SIMD equality masks + 94-bin Phred hist",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 0 --runtime stub --enable simd,sign-extension)",
+  "opt_profile": "--optimizeLevel 3 --shrinkLevel 0 --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11250694756678592316"
+  ],
+  "license": "MIT"
+}
