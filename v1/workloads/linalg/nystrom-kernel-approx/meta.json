@@ -1,0 +1,28 @@
+{
+  "name": "nystrom-kernel-approx",
+  "description": "Constructs low-rank positive-semidefinite kernel approximations K ~ C * W^+ * C^T from sampled landmark columns.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -Os -std=c++20 -mcpu=mvp)",
+  "opt_profile": "-Os -std=c++20 -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8365481214488558188"
+  ],
+  "license": "MIT"
+}

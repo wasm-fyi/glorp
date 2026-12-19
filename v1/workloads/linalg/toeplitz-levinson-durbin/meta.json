@@ -1,0 +1,28 @@
+{
+  "name": "toeplitz-levinson-durbin",
+  "description": "Solves symmetric positive-definite Toeplitz Yule-Walker AR systems in O(n^2) operations using forward-backward predictor recursion.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (--target wasm32 --use-stdlib=no -O3) + clang 23.1.7 (-O3 -mcpu=mvp)",
+  "opt_profile": "-O3 --target wasm32",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14125879432759331758"
+  ],
+  "license": "MIT"
+}

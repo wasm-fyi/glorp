@@ -1,0 +1,28 @@
+{
+  "name": "cohen-sutherland-clip",
+  "description": "2D line-segment clipping suite combining 4-bit outcode Cohen-Sutherland rejection with parametric Liang-Barsky clipping in pure Wasm MVP.",
+  "category": "2D Graphics & Rendering",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse, handwritten WAT)",
+  "opt_profile": "wat-handwritten",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7014107359762088658"
+  ],
+  "license": "MIT"
+}

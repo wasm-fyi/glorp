@@ -1,0 +1,28 @@
+{
+  "name": "wav-riff-streaming-demuxer",
+  "description": "Parses arbitrary-endianness RIFF/RIFX WAVE metadata chunks and converts 16/24/32-bit PCM and IEEE float32 streams to planar float32, cross-verified against dr_wav.",
+  "category": "Audio Synthesis & DSP",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "dr_libs",
+    "version": "master",
+    "repository": "https://github.com/mackron/dr_libs",
+    "license": "MIT-0 OR Unlicense"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11372899063568266090"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "pixel-format-pack-swizzle",
+  "description": "Repacks heterogeneous camera and decoder pixel formats (BGRA8888, RGBA8888, RGB565, UYVY, and planar I420) into canonical layouts using stride-aware scanline buffers and channel shift masks.",
+  "category": "Video Codecs & Processing",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 1 --converge --noAssert --runtime stub, MVP)",
+  "opt_profile": "-O3s --converge",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14326161114401406563"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "polyphonic-voice-stealer",
+  "description": "16-voice polyphonic ADSR voice allocator with zero-allocation fixed voice descriptors, same-note retriggering, sustain-pedal hold tracking, and quietest-releasing / oldest-active voice stealing.",
+  "category": "Audio Synthesis & DSP",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> llvm@18 clang 18.1.8 (wasm32 -d:release --opt:speed -mcpu=mvp)",
+  "opt_profile": "-d:release --opt:speed",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7230381168763422365"
+  ],
+  "license": "MIT"
+}

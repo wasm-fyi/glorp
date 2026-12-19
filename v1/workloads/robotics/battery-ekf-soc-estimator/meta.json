@@ -1,0 +1,28 @@
+{
+  "name": "battery-ekf-soc-estimator",
+  "description": "Tracks remaining robotic battery State-of-Charge accurately under pulsed motor loads using an EKF circuit model.",
+  "category": "Robotics, Control & SLAM",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=true -C target-cpu=mvp) + wasm-opt -O3",
+  "opt_profile": "release -C opt-level=3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "nalgebra + libm + xxhash-rust",
+    "version": "0.33.3 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13023998644219535179"
+  ],
+  "license": "MIT"
+}

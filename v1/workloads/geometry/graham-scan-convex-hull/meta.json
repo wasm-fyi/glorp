@@ -1,0 +1,28 @@
+{
+  "name": "graham-scan-convex-hull",
+  "description": "Constructs exact 2D integer convex hulls across diverse point clouds by polar-angle sorting around the lowest-y anchor, pruning clockwise/collinear turns on a monotonic stack, and verifying convexity.",
+  "category": "Geometry & Spatial",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3293328118727581358"
+  ],
+  "license": "MIT"
+}

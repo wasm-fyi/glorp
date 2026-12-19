@@ -1,0 +1,28 @@
+{
+  "name": "midi-to-cv-mpe-interpolator",
+  "description": "Converts expressive MPE MIDI streams into zipper-free microtonal pitch, slide, and pressure control voltages.",
+  "category": "Audio & Signal Processing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -Os -release -boundscheck=off, LLVM 23.1.2)",
+  "opt_profile": "-Os -release",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5785895866458093979"
+  ],
+  "license": "MIT"
+}

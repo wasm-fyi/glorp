@@ -1,0 +1,28 @@
+{
+  "name": "polyblep-anti-aliased-osc",
+  "description": "PolyBLEP residual-corrected virtual-analog oscillator generating low-aliasing sawtooth, square, variable-pulse, and leaky-integrated triangle waveforms with Cytomic SVF filtering and Goertzel alias verification.",
+  "category": "Audio Synthesis & DSP",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=fat -C target-cpu=mvp)",
+  "opt_profile": "release -C opt-level=3 -C lto=fat",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "libm + xxhash-rust",
+    "version": "0.2.16 / 0.8.21",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11380305636973159648"
+  ],
+  "license": "MIT"
+}

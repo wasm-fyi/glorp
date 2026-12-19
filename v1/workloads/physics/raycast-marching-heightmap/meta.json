@@ -1,0 +1,28 @@
+{
+  "name": "raycast-marching-heightmap",
+  "description": "Traces physics sightlines and projectiles across terrain heightfields and voxel worlds in exact DDA steps.",
+  "category": "Physics & Simulation",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2022327286"
+  ],
+  "license": "MIT"
+}

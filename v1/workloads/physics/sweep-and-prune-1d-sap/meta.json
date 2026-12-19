@@ -1,0 +1,28 @@
+{
+  "name": "sweep-and-prune-1d-sap",
+  "description": "Maintains broadphase AABB collision pairs in nearly O(N) time by exploiting frame-to-frame temporal coherence.",
+  "category": "Physics",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2145725135373854085"
+  ],
+  "license": "MIT"
+}

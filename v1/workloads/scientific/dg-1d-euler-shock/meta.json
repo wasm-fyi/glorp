@@ -1,0 +1,28 @@
+{
+  "name": "dg-1d-euler-shock",
+  "description": "Captures Sod, Shu-Osher, and Lax shock-tube discontinuities using high-order Discontinuous Galerkin P2/P3 Legendre modal elements, HLLC and Roe Riemann fluxes, characteristic TVB slope limiting with Zhang-Shu positivity preservation, and SSP-RK3 time stepping.",
+  "category": "Scientific Computing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 -betterC -mcpu=mvp",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14630895793190620263"
+  ],
+  "license": "MIT"
+}

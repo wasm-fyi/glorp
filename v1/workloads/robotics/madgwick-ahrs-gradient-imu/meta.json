@@ -1,0 +1,28 @@
+{
+  "name": "madgwick-ahrs-gradient-imu",
+  "description": "Fuses 3-axis gyroscope, accelerometer, and magnetometer readings into drift-free 3D orientation at kilohertz rates.",
+  "category": "Robotics & Control",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17985577923364333887"
+  ],
+  "license": "MIT"
+}

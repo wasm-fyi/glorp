@@ -1,0 +1,28 @@
+{
+  "name": "catmull-rom-centripetal-spline",
+  "description": "Generates cusp-free and self-intersection-free C1 cubic spline paths through ordered spatial waypoints using Barry-Goldman centripetal Catmull-Rom interpolation and 5-point Gauss-Legendre arc-length parameterization.",
+  "category": "Geometry",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -Os) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os -release",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2854764386404280939"
+  ],
+  "license": "MIT"
+}

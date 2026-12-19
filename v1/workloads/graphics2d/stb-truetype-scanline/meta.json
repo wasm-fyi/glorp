@@ -1,0 +1,28 @@
+{
+  "name": "stb-truetype-scanline",
+  "description": "Analytical anti-aliased glyph rasterizer computing exact pixel coverage via vertical signed-area integration over flattened quadratic outlines.",
+  "category": "2D Graphics & Rasterization",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3) + wasm-opt --mvp-features -O3",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "stb_truetype",
+    "version": "1.26",
+    "repository": "https://github.com/nothings/stb",
+    "license": "MIT OR Unlicense"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15489970483875199273"
+  ],
+  "license": "MIT"
+}

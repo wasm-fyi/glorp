@@ -1,0 +1,28 @@
+{
+  "name": "earcut-polygon-triangulation",
+  "description": "Triangulates arbitrary concave polygons with holes using Z-order curve indexing and ear-tip reflex checks.",
+  "category": "Geometry",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "earcut.hpp",
+    "version": "v2.2.2",
+    "repository": "https://github.com/mapbox/earcut.hpp",
+    "license": "ISC"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "771136470"
+  ],
+  "license": "MIT"
+}

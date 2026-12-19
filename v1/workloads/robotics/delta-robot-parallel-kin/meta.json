@@ -1,0 +1,28 @@
+{
+  "name": "delta-robot-parallel-kin",
+  "description": "Computes high-speed pick-and-place Delta robot motor angles and end-effector positions analytically.",
+  "category": "Robotics",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=fat -C target-cpu=mvp) + wasm-opt -O3",
+  "opt_profile": "release -C opt-level=3 -C lto=fat",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "nalgebra + libm + xxhash-rust",
+    "version": "0.33.3 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12189376511527561891"
+  ],
+  "license": "MIT"
+}

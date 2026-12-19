@@ -1,0 +1,28 @@
+{
+  "name": "euler-bernoulli-beam-bending",
+  "description": "Computes bending moments, shear stresses, and static deflections along continuous structural beams.",
+  "category": "Physics & Simulation",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-opt=2 -scheduler=none",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16517600539634149260"
+  ],
+  "license": "MIT"
+}

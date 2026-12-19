@@ -1,0 +1,28 @@
+{
+  "name": "barrett-montgomery-modpow",
+  "description": "Computes 2048-bit modular exponentiations via Coarsely Integrated Operand Scanning (CIOS) Montgomery reduction.",
+  "category": "Scientific Computing",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=./wasm1.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11021152332307776797"
+  ],
+  "license": "MIT"
+}

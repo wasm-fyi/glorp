@@ -1,0 +1,28 @@
+{
+  "name": "z-buffer-software-rasterizer",
+  "description": "Rasterizes 3D triangle meshes in software with perspective-correct interpolation and 16-bit/32-bit z-buffering.",
+  "category": "Geometry",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt -Os",
+  "opt_profile": "-d:release --opt:size",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8626121252482411909"
+  ],
+  "license": "MIT"
+}

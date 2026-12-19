@@ -1,0 +1,28 @@
+{
+  "name": "msdf-bitmap-atlas",
+  "description": "Chlumský Multi-channel Signed Distance Field (MSDF) generator assigning RGB edge channels to preserve sharp glyph corners at arbitrary zoom.",
+  "category": "2D Graphics & Rasterization",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking) + wasm-opt --mvp-features -O2",
+  "opt_profile": "tinygo-opt-2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14895349356418926225"
+  ],
+  "license": "MIT"
+}

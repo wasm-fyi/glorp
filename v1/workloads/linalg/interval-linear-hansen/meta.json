@@ -1,0 +1,28 @@
+{
+  "name": "interval-linear-hansen",
+  "description": "Computes mathematically guaranteed enclosure intervals containing the exact solution to linear systems with uncertain coefficients.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed)",
+  "opt_profile": "-o:speed -target:freestanding_wasm32",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5134736838066663701"
+  ],
+  "license": "MIT"
+}

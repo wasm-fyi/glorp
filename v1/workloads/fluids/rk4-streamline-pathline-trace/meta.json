@@ -1,0 +1,28 @@
+{
+  "name": "rk4-streamline-pathline-trace",
+  "description": "Integrates massless tracer ribbons and Finite-Time Lyapunov Exponent coherent structures through flow fields using an adaptive Dormand-Prince RK45 solver and bilinear velocity tensor grids.",
+  "category": "Fluids",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 1 --converge --noAssert --runtime stub)",
+  "opt_profile": "-O3s --converge",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16025420957998858176"
+  ],
+  "license": "MIT"
+}

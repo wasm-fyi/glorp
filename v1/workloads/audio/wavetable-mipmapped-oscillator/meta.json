@@ -1,0 +1,28 @@
+{
+  "name": "wavetable-mipmapped-oscillator",
+  "description": "Plays arbitrary morphing single-cycle waveforms across ten octaves using FFT-bandlimited mipmap banks and cubic Hermite interpolation without foldover aliasing.",
+  "category": "Audio Synthesis & DSP",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-Oz --converge --noAssert --runtime stub, MVP)",
+  "opt_profile": "-Oz --noAssert",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13314599019556014051"
+  ],
+  "license": "MIT"
+}

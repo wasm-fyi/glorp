@@ -1,0 +1,28 @@
+{
+  "name": "bubble-rayleigh-plesset-ode",
+  "description": "Integrates violent acoustic cavitation bubble growth, collapse, rebound, and peak collapse shock pressures using an adaptive step-doubling RK4 Rayleigh-Plesset ODE solver.",
+  "category": "Fluid Dynamics & PDEs",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-o:speed -no-bounds-check",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3352210299180616180"
+  ],
+  "license": "MIT"
+}

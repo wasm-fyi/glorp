@@ -1,0 +1,28 @@
+{
+  "name": "pipe-network-hardy-cross",
+  "description": "Balances flow rates and head losses across closed municipal water distribution networks iteratively using Hardy-Cross Darcy-Weisbach updates and a Colebrook-White friction LUT.",
+  "category": "Fluids",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "580503935189316777"
+  ],
+  "license": "MIT"
+}

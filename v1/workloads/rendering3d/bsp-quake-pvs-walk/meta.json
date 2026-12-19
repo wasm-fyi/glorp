@@ -1,0 +1,28 @@
+{
+  "name": "bsp-quake-pvs-walk",
+  "description": "Quake-style Binary Space Partitioning (BSP) renderer traversing front-to-back view frustums and culling unseen leaves via compressed PVS bitsets.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18071513734095839677"
+  ],
+  "license": "MIT"
+}

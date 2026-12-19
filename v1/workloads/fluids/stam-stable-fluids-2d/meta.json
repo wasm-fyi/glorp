@@ -1,0 +1,28 @@
+{
+  "name": "stam-stable-fluids-2d",
+  "description": "Simulates unconditionally stable incompressible 2D smoke and ink swirls via Jos Stam semi-Lagrangian advection, synchronous Jacobi diffusion/Poisson projection, and vorticity confinement.",
+  "category": "Fluids",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:size -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-o:size",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6369992554833444934"
+  ],
+  "license": "MIT"
+}

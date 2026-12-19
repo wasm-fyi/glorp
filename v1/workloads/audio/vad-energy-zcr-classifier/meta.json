@@ -1,0 +1,28 @@
+{
+  "name": "vad-energy-zcr-classifier",
+  "description": "Hangover-smoothed Voice Activity Detector (VAD) combining pre-emphasis filtering, short-frame RMS energy history, zero-crossing rate (ZCR), first-order autocorrelation, adaptive noise-floor tracking, and onset/hangover state machine.",
+  "category": "Audio Synthesis & DSP",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (freestanding_wasm32 -microarch:mvp -o:size -no-entry-point)",
+  "opt_profile": "-o:size",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1505295949590531972"
+  ],
+  "license": "MIT"
+}

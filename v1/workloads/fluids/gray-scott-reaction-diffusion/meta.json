@@ -1,0 +1,28 @@
+{
+  "name": "gray-scott-reaction-diffusion",
+  "description": "Generates organic Turing spots, coral stripes, and mitosis patterns via explicit finite-difference reaction-diffusion.",
+  "category": "Fluids",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13084779413139273502"
+  ],
+  "license": "MIT"
+}

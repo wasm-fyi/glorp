@@ -1,0 +1,38 @@
+CC := /opt/homebrew/opt/llvm/bin/clang
+
+SHIM_DIR := ../../../../shared/wasm_shim
+
+COMMON_FLAGS := --target=wasm32 -O2 -mcpu=mvp -fno-builtin -nostdlib \
+	-I$(SHIM_DIR) -I$(SHIM_DIR)/include
+VENDOR_CFLAGS := $(COMMON_FLAGS) -Wno-unused-parameter
+SRC_CFLAGS := $(COMMON_FLAGS) -Wall -Wextra -Werror
+LDFLAGS := --target=wasm32 -nostdlib -Wl,--no-entry -Wl,--export=benchmark -Wl,--gc-sections -Wl,--strip-all
+
+OBJS := \
+	obj/glorp_shim.o \
+	obj/stripifier.o \
+	obj/main.o
+
+TARGET := out.wasm
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+obj:
+	mkdir -p obj
+
+obj/glorp_shim.o: $(SHIM_DIR)/glorp_shim.c | obj
+	$(CC) $(VENDOR_CFLAGS) -c $< -o $@
+
+obj/stripifier.o: src/stripifier.c src/stripifier.h | obj
+	$(CC) $(SRC_CFLAGS) -c $< -o $@
+
+obj/main.o: src/main.c src/stripifier.h | obj
+	$(CC) $(SRC_CFLAGS) -c $< -o $@
+
+$(TARGET): $(OBJS)
+	$(CC) $(LDFLAGS) $(OBJS) -o $(TARGET)
+
+clean:
+	rm -rf obj $(TARGET)

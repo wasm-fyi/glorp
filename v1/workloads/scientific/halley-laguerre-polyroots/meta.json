@@ -1,0 +1,28 @@
+{
+  "name": "halley-laguerre-polyroots",
+  "description": "Converges cubically to all complex roots of degree-32 polynomials simultaneously using Aberth-Ehrlich electrostatic repulsion updates, reversed-Horner scaling for |z| > 1, Laguerre fallback, and Vieta invariant verification.",
+  "category": "Scientific Computing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 -betterC -mcpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7854564712444550341"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "fast9-corner-nonmax-detector",
+  "description": "Rosten-Drummond FAST-9 circle corner detector with 16-pixel Bresenham circle LUT, high-speed cardinal pre-test, exact corner score computation, and 3x3 non-maximum suppression.",
+  "category": "Video Codecs & Processing",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-o:speed -no-bounds-check",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "163895090519754191"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "truss-stiffness-matrix-fea",
+  "description": "Analyzes axial tension, compression, and nodal deflections in 3D bridge and crane truss structures via direct stiffness assembly and banded Cholesky FEA.",
+  "category": "Physics & Simulation",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 1 --converge --noAssert --runtime stub, MVP)",
+  "opt_profile": "-O3s --converge",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18437976944524231836"
+  ],
+  "license": "MIT"
+}

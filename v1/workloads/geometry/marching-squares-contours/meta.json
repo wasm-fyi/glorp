@@ -1,0 +1,28 @@
+{
+  "name": "marching-squares-contours",
+  "description": "Extracts closed isoline polygons and open polylines from 2D scalar heightfields via Marching Squares with asymptotic bilinear saddle-point disambiguation and open-addressed edge-intersection vertex welding.",
+  "category": "Geometry & Spatial",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:aggressive -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-o:aggressive",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15261995329486832252"
+  ],
+  "license": "MIT"
+}

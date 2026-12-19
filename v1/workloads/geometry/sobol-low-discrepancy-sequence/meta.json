@@ -1,0 +1,28 @@
+{
+  "name": "sobol-low-discrepancy-sequence",
+  "description": "Generates stratified quasi-Monte Carlo sample vectors in constant bitwise operations per dimension.",
+  "category": "Geometry",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --opt:speed) -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt -O3",
+  "opt_profile": "-d:danger --opt:speed",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15105109945182974300"
+  ],
+  "license": "MIT"
+}

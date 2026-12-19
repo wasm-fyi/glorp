@@ -1,0 +1,28 @@
+{
+  "name": "comb-flanger-modulated-delay",
+  "description": "Synthesizes metallic flanger sweeps and stereo chorus via LFO-modulated fractional-sample delay taps over a power-of-two circular buffer with linear and Hermite interpolation.",
+  "category": "Audio & DSP",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15257346028026058708"
+  ],
+  "license": "MIT"
+}

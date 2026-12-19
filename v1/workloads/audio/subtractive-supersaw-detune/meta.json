@@ -1,0 +1,28 @@
+{
+  "name": "subtractive-supersaw-detune",
+  "description": "7-oscillator detuned Roland JP-8000 supersaw subtractive synth engine with asymmetric detune ratios, center/side mix law, PolyBLEP anti-aliasing, pitch-tracking high-pass filter, and 4-pole ladder low-pass filter.",
+  "category": "Audio Synthesis & DSP",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 / go 1.26.0 (wasm1 mvp -opt=2 -scheduler=none -gc=leaking -no-debug)",
+  "opt_profile": "-opt=2 -no-debug",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10616185605660600907"
+  ],
+  "license": "MIT"
+}

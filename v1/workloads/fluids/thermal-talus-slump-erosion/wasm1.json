@@ -1,0 +1,30 @@
+{
+  "llvm-target": "wasm32-unknown-unknown",
+  "cpu": "mvp",
+  "features": "-nontrapping-fptoint,-sign-ext,-bulk-memory,-multivalue,-reference-types,-mutable-globals,-simd128",
+  "build-tags": ["tinygo.wasm", "wasm_unknown"],
+  "buildmode": "c-shared",
+  "goos": "linux",
+  "goarch": "arm",
+  "linker": "wasm-ld",
+  "rtlib": "compiler-rt",
+  "libc": "wasmbuiltins",
+  "scheduler": "none",
+  "gc": "leaking",
+  "default-stack-size": 4096,
+  "cflags": [
+    "-mno-nontrapping-fptoint",
+    "-mno-bulk-memory",
+    "-mno-multivalue",
+    "-mno-reference-types",
+    "-mno-sign-ext"
+  ],
+  "ldflags": [
+    "--stack-first",
+    "--no-demangle",
+    "--no-entry"
+  ],
+  "extra-files": [
+    "src/runtime/asm_tinygowasm.S"
+  ]
+}

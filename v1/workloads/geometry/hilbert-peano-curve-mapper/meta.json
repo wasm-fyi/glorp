@@ -1,0 +1,28 @@
+{
+  "name": "hilbert-peano-curve-mapper",
+  "description": "Maps 2D and 3D spatial coordinates bijectively onto 1D Hilbert space-filling indices using rotation-flip and Skilling Gray-code state machines, verifies unit-step adjacency, and decomposes 2D AABBs into contiguous Hilbert index ranges.",
+  "category": "Geometry & Spatial",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O2) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2 -betterC",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1896433041171149578"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "field-oriented-foc-bldc-ctrl",
+  "description": "Drives brushless gimbal and quadruped actuator motors silently at peak torque via space-vector PWM.",
+  "category": "Robotics & Control",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1446091021525839748"
+  ],
+  "license": "MIT"
+}

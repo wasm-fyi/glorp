@@ -1,0 +1,28 @@
+{
+  "name": "svg-path-d-parser",
+  "description": "Complete W3C SVG path `d` string parser decoding M/L/H/V/C/S/Q/T/A/Z commands and converting elliptical arcs into exact cubic Bézier segments.",
+  "category": "2D Graphics & Layout",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features",
+  "opt_profile": "odin-o2-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1061575383297892165"
+  ],
+  "license": "MIT"
+}

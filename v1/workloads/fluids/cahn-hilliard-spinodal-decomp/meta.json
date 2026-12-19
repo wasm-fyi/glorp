@@ -1,0 +1,28 @@
+{
+  "name": "cahn-hilliard-spinodal-decomp",
+  "description": "Simulates oil-water demixing and binary alloy spinodal coarsening via coupled 2nd-order isotropic Laplacian Cahn-Hilliard steps with 2D kissfft radial structure factor diagnostics.",
+  "category": "Fluid Dynamics & PDEs",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O2 -fno-exceptions -mcpu=mvp)",
+  "opt_profile": "-O2 -fno-exceptions",
+  "complexity": "medium",
+  "upstream": {
+    "name": "kissfft",
+    "version": "131.1.0",
+    "repository": "https://github.com/mborgerding/kissfft",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16468608540480565242"
+  ],
+  "license": "MIT"
+}

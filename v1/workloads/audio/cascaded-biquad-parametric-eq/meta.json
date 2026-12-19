@@ -1,0 +1,28 @@
+{
+  "name": "cascaded-biquad-parametric-eq",
+  "description": "Applies 6-band peaking, shelving, highpass, lowpass, and notch equalization using RBJ bilinear z-transform design and Transposed Direct Form II accumulators.",
+  "category": "Audio & DSP",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:aggressive -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features",
+  "opt_profile": "-o:aggressive",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8434151586146467133"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "sutherland-hodgman-frustum-clip",
+  "description": "Clips convex polygons iteratively against view-frustum half-spaces using double-buffered vertex lists.",
+  "category": "Geometry",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking) + wasm-opt -O2",
+  "opt_profile": "-opt=2 -scheduler=none",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17138523513278537209"
+  ],
+  "license": "MIT"
+}

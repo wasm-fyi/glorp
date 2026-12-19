@@ -1,0 +1,28 @@
+{
+  "name": "astar-grid-octile-heuristic",
+  "description": "Plans optimal 2D obstacle-free navigation paths across occupancy grids with tie-broken octile heuristics.",
+  "category": "Robotics, Control & SLAM",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-o:speed -no-bounds-check",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5323563311474322425"
+  ],
+  "license": "MIT"
+}

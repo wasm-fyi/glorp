@@ -1,0 +1,28 @@
+{
+  "name": "letterbox-crop-autocrop",
+  "description": "Automatically detects static cinema letterbox and pillarbox borders across sampled video frames for cropping using row/column max-luma histograms and temporal hysteresis.",
+  "category": "Video Codecs & Processing",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15253543215604323723"
+  ],
+  "license": "MIT"
+}

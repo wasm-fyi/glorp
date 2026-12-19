@@ -1,0 +1,28 @@
+{
+  "name": "bulirsch-stoer-extrap",
+  "description": "Achieves high-order adaptive ODE integration on smooth trajectories via Gragg modified midpoint steps and rational extrapolation.",
+  "category": "Scientific Computing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-d:release --opt:speed --mm:arc -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15606689971988642581"
+  ],
+  "license": "MIT"
+}

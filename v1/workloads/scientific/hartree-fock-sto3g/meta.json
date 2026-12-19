@@ -1,0 +1,28 @@
+{
+  "name": "hartree-fock-sto3g",
+  "description": "Computes closed-shell Restricted Hartree-Fock (RHF) electronic ground-state energies, Pulay DIIS acceleration, Mulliken populations, dipole moments, and MP2 correlation energies for H2O, HF, NH3, CH4, CO, and C2H4 using STO-3G Gaussian orbitals, Boys functions, and McMurchie-Davidson 4-index ERI tensors.",
+  "category": "Scientific Computing",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16083285988527712837"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "affine-ps1-tex-tri",
+  "description": "3D triangle texture mapper supporting both PS1-style affine UV interpolation and perspective-correct trilinear mipmapped sampling.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding, -mcpu=mvp, -OReleaseFast, strip=true)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3027982955044680951"
+  ],
+  "license": "MIT"
+}

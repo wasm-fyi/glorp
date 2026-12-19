@@ -1,0 +1,28 @@
+{
+  "name": "sediment-suspension-rouse",
+  "description": "Models riverbed meandering, sandbar migration, and scour around bridge piers via Rouse-profile suspended sediment advection-settling and coupled Exner bedload flux.",
+  "category": "Fluids",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7967629582665583640"
+  ],
+  "license": "MIT"
+}

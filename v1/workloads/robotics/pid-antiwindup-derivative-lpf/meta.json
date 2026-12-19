@@ -1,0 +1,28 @@
+{
+  "name": "pid-antiwindup-derivative-lpf",
+  "description": "Regulates robotic motor velocity and position loops without integrator windup or derivative kick.",
+  "category": "Robotics",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast -fstrip, llvm-23)",
+  "opt_profile": "ReleaseFast -fstrip",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11957676366994399426"
+  ],
+  "license": "MIT"
+}

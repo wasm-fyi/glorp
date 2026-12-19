@@ -1,0 +1,28 @@
+{
+  "name": "geodesic-dijkstra-mesh",
+  "description": "Computes approximate shortest surface geodesic paths, triangle-inequality verification, and farthest-point sampling distance fields over meshoptimizer-welded CSR triangle meshes.",
+  "category": "Geometry & Spatial",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "meshoptimizer + xxHash",
+    "version": "0.21 / 0.8.2",
+    "repository": "https://github.com/zeux/meshoptimizer",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17554518146754880424"
+  ],
+  "license": "MIT"
+}

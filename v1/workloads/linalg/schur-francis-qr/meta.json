@@ -1,0 +1,28 @@
+{
+  "name": "schur-francis-qr",
+  "description": "Computes real Schur quasi-triangular decompositions and invariant subspaces of nonsymmetric matrices using Householder Hessenberg reduction and implicit Francis double shifts.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -std=c++20 -mcpu=mvp)",
+  "opt_profile": "-O3 -std=c++20 -mcpu=mvp",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15091591641198138001"
+  ],
+  "license": "MIT"
+}

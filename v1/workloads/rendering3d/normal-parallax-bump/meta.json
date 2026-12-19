@@ -1,0 +1,28 @@
+{
+  "name": "normal-parallax-bump",
+  "description": "Tangent-space normal mapping and Steep Parallax Occlusion Mapping (POM) shader computing self-shadowed micro-relief on flat triangles.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=./wasm1.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "tinygo-opt-z",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10308441443392718175"
+  ],
+  "license": "MIT"
+}

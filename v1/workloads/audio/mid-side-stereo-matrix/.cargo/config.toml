@@ -1,0 +1,10 @@
+[build]
+target = "wasm32-unknown-unknown"
+
+[target.wasm32-unknown-unknown]
+linker = "/opt/homebrew/bin/wasm-ld"
+rustflags = [
+  "-C", "linker-flavor=wasm-ld",
+  "-C", "target-cpu=mvp",
+  "-C", "target-feature=-bulk-memory,-bulk-memory-opt,-sign-ext,-mutable-globals,-nontrapping-fptoint,-reference-types,-multivalue,-simd128",
+]

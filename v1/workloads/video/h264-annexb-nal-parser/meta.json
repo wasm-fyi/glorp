@@ -1,0 +1,28 @@
+{
+  "name": "h264-annexb-nal-parser",
+  "description": "Zero-copy H.264 Annex-B NAL unit splitter with RBSP 0x000003 emulation-prevention removal state machine and Exp-Golomb SPS/PPS/Slice header parser.",
+  "category": "Video Codecs & Processing",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --optimizeLevel 3 --converge --noAssert --runtime stub, MVP)",
+  "opt_profile": "-O3 --noAssert",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6596918151168041321"
+  ],
+  "license": "MIT"
+}

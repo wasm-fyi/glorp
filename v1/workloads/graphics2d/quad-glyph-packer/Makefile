@@ -1,0 +1,22 @@
+LDC := ldc2
+CC := /opt/homebrew/opt/llvm/bin/clang
+LD := wasm-ld
+WASM_OPT := wasm-opt
+DFLAGS := -mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -Os
+CFLAGS := --target=wasm32 -Os -mcpu=mvp -fno-builtin -nostdlib
+SRCS := src/skyline.d src/main.d
+TARGET := out.wasm
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS) src/wasm_rt.c Makefile
+	$(LDC) $(DFLAGS) -c -of=bench.o $(SRCS)
+	$(CC) $(CFLAGS) -c src/wasm_rt.c -o wasm_rt.o
+	$(LD) --no-entry --export=benchmark --strip-all -o $(TARGET) bench.o wasm_rt.o
+	$(WASM_OPT) --mvp-features --disable-sign-ext --disable-bulk-memory --disable-nontrapping-float-to-int --disable-mutable-globals --disable-multivalue --disable-simd --disable-reference-types -Os $(TARGET) -o $(TARGET)
+	rm -f bench.o wasm_rt.o
+
+clean:
+	rm -f $(TARGET) bench.o wasm_rt.o

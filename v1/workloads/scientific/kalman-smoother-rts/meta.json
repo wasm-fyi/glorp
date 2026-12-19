@@ -1,0 +1,28 @@
+{
+  "name": "kalman-smoother-rts",
+  "description": "Computes optimal smoothed posterior state trajectories conditioned on complete future measurements via forward Kalman filtering (Joseph covariance update, marginal log-likelihood) and backward Rauch-Tung-Striebel Cholesky gain recursion.",
+  "category": "Scientific Computing",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -Os -std=c++20 -mcpu=mvp -fno-exceptions -fno-rtti) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os -std=c++20 -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14838783204470223832"
+  ],
+  "license": "MIT"
+}

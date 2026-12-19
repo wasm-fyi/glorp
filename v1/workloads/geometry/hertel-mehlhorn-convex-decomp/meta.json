@@ -1,0 +1,28 @@
+{
+  "name": "hertel-mehlhorn-convex-decomp",
+  "description": "Triangulates non-convex simple polygons by ear clipping and runs Hertel-Mehlhorn diagonal pruning to merge triangles into a near-optimal convex decomposition with area and convexity verification.",
+  "category": "Geometry & Spatial",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking -no-debug)",
+  "opt_profile": "-opt=2 -no-debug",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7919945207271992274"
+  ],
+  "license": "MIT"
+}

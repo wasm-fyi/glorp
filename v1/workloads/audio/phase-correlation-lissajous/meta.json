@@ -1,0 +1,28 @@
+{
+  "name": "phase-correlation-lissajous",
+  "description": "Normalized L/R stereo cross-correlation phase meter with dual fast/slow leaky accumulators, Mid/Side width balance, mono-cancellation detector, and 16x16 phosphor-decay Lissajous goniometer.",
+  "category": "Audio Synthesis & DSP",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseSmall, LLVM)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6652486822879475529"
+  ],
+  "license": "MIT"
+}

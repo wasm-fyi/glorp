@@ -1,0 +1,28 @@
+{
+  "name": "g711-mulaw-alaw-compander",
+  "description": "Transcodes 14-bit linear PCM telephony streams to and from 8-bit logarithmic G.711 frames.",
+  "category": "Audio Synthesis & DSP",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + llc 23.1.7 (-Os -mcpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12469886192224008415"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "robust-pca-ialm",
+  "description": "Separates corrupted observation matrices into low-rank background L plus sparse outliers S via Principal Component Pursuit.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseSmall)",
+  "opt_profile": "ReleaseSmall -mcpu=mvp",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13588197544093475763"
+  ],
+  "license": "MIT"
+}

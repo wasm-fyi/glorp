@@ -1,0 +1,28 @@
+{
+  "name": "rk4-rigid-body-integrator",
+  "description": "Integrates free-flight rigid-body rotation and orbital translation with 4th-order accuracy and unit-quaternion renorm.",
+  "category": "Physics & Simulation",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:size -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-o:size",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6555675241533802254"
+  ],
+  "license": "MIT"
+}

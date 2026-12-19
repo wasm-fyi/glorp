@@ -1,0 +1,28 @@
+{
+  "name": "visibility-polygon-angular-sweep",
+  "description": "Computes the exact 2D star-shaped visibility polygon from a vantage point amidst polygonal obstacles.",
+  "category": "Geometry",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C target-cpu=mvp) + wasm-opt -O3",
+  "opt_profile": "release -C opt-level=3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "rand_chacha + smallvec + xxhash-rust",
+    "version": "0.3.1 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6393788443111163904"
+  ],
+  "license": "MIT"
+}

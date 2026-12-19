@@ -1,0 +1,28 @@
+{
+  "name": "obj-mtl-mesh-loader",
+  "description": "Wavefront .obj and .mtl 3D mesh parser deduplicating indexed vertex tuples and computing orthonormal tangent-bitangent-normal (TBN) frames.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "meshoptimizer + xxHash",
+    "version": "v0.21 + 0.8.2",
+    "repository": "https://github.com/zeux/meshoptimizer",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10618057489943497803"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "sph-wcsph-tait-eos",
+  "description": "Simulates breaking dam waves and splashing droplets using Weakly Compressible Smoothed Particle Hydrodynamics (WCSPH) with Monaghan Tait EOS, cubic-spline kernel LUT, and spatial-hash neighbor lists.",
+  "category": "Fluids",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O2) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2 -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16944996342587926921"
+  ],
+  "license": "MIT"
+}

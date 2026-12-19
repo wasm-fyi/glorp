@@ -1,0 +1,28 @@
+{
+  "name": "kinematic-character-capsule",
+  "description": "Moves game and robot avatars smoothly along stairs, ramps, and acute wall corners without snagging.",
+  "category": "Physics & Simulation",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:aggressive) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-o:aggressive",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17620759627798899905"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "thomas-tridiagonal-solver",
+  "description": "Solves 1024-unknown diagonally dominant tridiagonal spline and diffusion systems in O(n) time without pivoting.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse, handwritten MVP WAT)",
+  "opt_profile": "handwritten-mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8939728905600389250"
+  ],
+  "license": "MIT"
+}

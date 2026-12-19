@@ -1,0 +1,28 @@
+{
+  "name": "diamond-search-motion-est",
+  "description": "Finds integer motion vectors across reference frames using greedy large-diamond and refining small-diamond steps.",
+  "category": "Video Codecs & Processing",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, -C opt-level=3 -C lto=fat -C target-cpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "release -C opt-level=3 -C lto=fat",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxhash-rust",
+    "version": "0.8.21",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13368590421085000608"
+  ],
+  "license": "MIT"
+}

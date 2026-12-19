@@ -1,0 +1,28 @@
+{
+  "name": "thermal-talus-slump-erosion",
+  "description": "Slumps over-steepened cliff faces into natural scree slopes whenever local gradients exceed the angle of repose using an 8-neighbor mass-conserving talus flux solver.",
+  "category": "Fluids",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=z -gc=leaking",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4119862818407376988"
+  ],
+  "license": "MIT"
+}

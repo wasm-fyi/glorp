@@ -1,0 +1,28 @@
+{
+  "name": "dct-idct-8x8-aan",
+  "description": "Computes separable 8x8 forward and inverse cosine transforms using the Arai-Agui-Nakajima (AAN) scaled fixed-point 13-multiply butterfly with JPEG luminance quantization, zigzag scan, dequantization, and reconstruction distortion checking across 4096 video macroblocks.",
+  "category": "Video Codecs & Processing",
+  "language": "WAT",
+  "compiler": "wat2wasm + wasm-opt 130 (--mvp-features -O3)",
+  "opt_profile": "wat2wasm + wasm-opt -O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7060488930886906372"
+  ],
+  "license": "MIT"
+}

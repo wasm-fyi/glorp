@@ -1,0 +1,42 @@
+{
+  "name": "dormand-prince-rk45",
+  "description": "Propagates orbital and Lotka-Volterra ODEs using adaptive Dormand-Prince RK5(4) error control and PI step-size rejection.",
+  "category": "Scientific Computing",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (opt-level=2 -C target-cpu=mvp + wasm-opt lowering)",
+  "opt_profile": "opt-level=2 -C target-cpu=mvp",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "nalgebra",
+      "version": "0.33.3",
+      "repository": "https://github.com/dimforge/nalgebra",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7396007345997273108"
+  ],
+  "license": "MIT"
+}

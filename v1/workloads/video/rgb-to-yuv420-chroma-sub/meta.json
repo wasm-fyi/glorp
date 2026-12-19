@@ -1,0 +1,28 @@
+{
+  "name": "rgb-to-yuv420-chroma-sub",
+  "description": "Transforms RGB video frames to 4:2:0 planar luma and subsampled chroma planes for encoder ingestion.",
+  "category": "Video Codecs & Processing",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12452583699494021533"
+  ],
+  "license": "MIT"
+}

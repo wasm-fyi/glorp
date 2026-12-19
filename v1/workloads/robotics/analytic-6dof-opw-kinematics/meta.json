@@ -1,0 +1,28 @@
+{
+  "name": "analytic-6dof-opw-kinematics",
+  "description": "Enumerates all eight exact closed-form inverse kinematics solutions for industrial 6-DOF arms in microseconds.",
+  "category": "Robotics, Control & SLAM",
+  "language": "C++",
+  "compiler": "clang++ 23.1.2 (--target=wasm32 -O2 -fno-exceptions -fno-rtti -mcpu=mvp) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2 -fno-exceptions",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13131161795854878976"
+  ],
+  "license": "MIT"
+}

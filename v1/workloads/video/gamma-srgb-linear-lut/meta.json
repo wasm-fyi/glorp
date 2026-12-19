@@ -1,0 +1,28 @@
+{
+  "name": "gamma-srgb-linear-lut",
+  "description": "IEC 61966-2-1 piecewise sRGB-to-linear 256-entry decode LUT and 4096-entry linear-to-sRGB encode LUT converter performing linear-light exposure grading and bilinear scaling on video frames.",
+  "category": "Video Codecs & Processing",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=3)",
+  "opt_profile": "release -C opt-level=3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "libm + xxhash-rust",
+    "version": "0.2.16 + 0.8.21",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7215276613192824351"
+  ],
+  "license": "MIT"
+}

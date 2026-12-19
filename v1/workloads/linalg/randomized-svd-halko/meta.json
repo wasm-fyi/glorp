@@ -1,0 +1,28 @@
+{
+  "name": "randomized-svd-halko",
+  "description": "Approximates rank-k SVD of large dense matrices in O(mn log k) via random projections, subspace power iterations, and projected QR/SVD.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (-O3 --target wasm32, MVP)",
+  "opt_profile": "-O3 --target wasm32",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16191309319989909935"
+  ],
+  "license": "MIT"
+}

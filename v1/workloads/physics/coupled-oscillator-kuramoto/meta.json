@@ -1,0 +1,28 @@
+{
+  "name": "coupled-oscillator-kuramoto",
+  "description": "Simulates synchronization transitions across coupled mechanical, neural, and power-grid phase oscillators.",
+  "category": "Physics & Simulation",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=3 -C lto=fat)",
+  "opt_profile": "release -C opt-level=3 -C lto=fat",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "libm + xxhash-rust",
+    "version": "0.2.16 + 0.8.21",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2605287327281383605"
+  ],
+  "license": "MIT"
+}

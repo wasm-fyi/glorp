@@ -1,0 +1,28 @@
+{
+  "name": "belousov-zhabotinsky-oscillator",
+  "description": "Simulates oscillating chemical target waves and self-healing spiral wavefronts on a periodic 80x80 grid using a three-species Belousov-Zhabotinsky reaction-diffusion automaton.",
+  "category": "Fluid Dynamics & PDEs",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -Os, LLVM 23.1.2)",
+  "opt_profile": "-Os -release",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "536915067112055061"
+  ],
+  "license": "MIT"
+}

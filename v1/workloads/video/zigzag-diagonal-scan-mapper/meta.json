@@ -1,0 +1,28 @@
+{
+  "name": "zigzag-diagonal-scan-mapper",
+  "description": "Linearizes 2D quantized transform blocks along diagonal high-to-low-energy scan orders for entropy coding.",
+  "category": "Video Codecs & Processing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O3 -release --boundscheck=off) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 -release",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12845099853570825808"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "geodesic-shooting-riemann",
+  "description": "Computes shortest geodesic paths on curved 2D metric-tensor grids and 3D Riemannian manifolds via finite-difference Christoffel symbols, RK4 integration, Jacobi-field variational updates, and damped Newton exponential-map shooting.",
+  "category": "Scientific Computing",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --optimizeLevel 3 --converge --noAssert --runtime stub, MVP)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4110658057290628192"
+  ],
+  "license": "MIT"
+}

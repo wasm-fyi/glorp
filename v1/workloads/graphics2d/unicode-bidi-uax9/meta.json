@@ -1,0 +1,28 @@
+{
+  "name": "unicode-bidi-uax9",
+  "description": "Unicode Bidirectional Algorithm (UAX #9) implementation resolving isolating run sequences, weak/neutral types, paired brackets, and visual reordering.",
+  "category": "2D Graphics & Layout",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=s)",
+  "opt_profile": "release -C opt-level=s",
+  "complexity": "medium",
+  "upstream": {
+    "name": "smallvec + xxhash-rust",
+    "version": "1.16 + 0.8.21",
+    "repository": "https://github.com/servo/rust-smallvec",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12706043798039944678"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "cooley-tukey-radix2-fft",
+  "description": "Computes power-of-two forward and inverse complex discrete Fourier transforms in linear memory without allocations.",
+  "category": "Audio & Signal Processing",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse) + wasm-opt 130 (--mvp-features -O2)",
+  "opt_profile": "wasm-tools parse + wasm-opt -O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1185202483845530700"
+  ],
+  "license": "MIT"
+}

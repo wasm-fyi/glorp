@@ -1,0 +1,28 @@
+{
+  "name": "andrew-monotone-chain-hull",
+  "description": "Computes the 2D convex hull of sorted planar points via lower and upper cross-product stacks in linear memory.",
+  "category": "Computational Geometry",
+  "language": "WAT",
+  "compiler": "wat2wasm 1.0.41 + wasm-opt 130 (--mvp-features -O3)",
+  "opt_profile": "wat2wasm + wasm-opt -O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2815863158380248205"
+  ],
+  "license": "MIT"
+}

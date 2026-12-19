@@ -1,0 +1,28 @@
+{
+  "name": "thin-film-interference-optics",
+  "description": "Calculates wavelength-dependent iridescent interference colors across soap bubbles and optical coatings.",
+  "category": "Physics",
+  "language": "Rust",
+  "compiler": "rustc 1.94.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=true -C target-cpu=mvp) + wasm-opt -O3",
+  "opt_profile": "release -C opt-level=3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "num-complex + libm + xxhash-rust",
+    "version": "0.4.6 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/rust-num/num-complex",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2568697594872494168"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "idr-s-krylov-solver",
+  "description": "Solves large nonsymmetric linear systems with short-recurrence IDR(s=4) dimensional reduction and minimal memory footprint.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt lowering",
+  "opt_profile": "-d:release --opt:speed --mm:arc -mcpu=mvp",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8862900789598918296"
+  ],
+  "license": "MIT"
+}

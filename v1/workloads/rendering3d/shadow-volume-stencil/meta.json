@@ -1,0 +1,28 @@
+{
+  "name": "shadow-volume-stencil",
+  "description": "Stencil shadow volume renderer extracting silhouette edges against point lights and executing Carmack's Reverse z-fail stencil counting.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release -d:danger --opt:speed) -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt -O3",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12470131954211579479"
+  ],
+  "license": "MIT"
+}

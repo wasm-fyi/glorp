@@ -1,0 +1,28 @@
+{
+  "name": "pulsar-synthesis-formant",
+  "description": "Curtis Roads pulsar-train formant synthesizer with multi-shape pulsaret and window lookup tables, dual fundamental/formant phase accumulators, Euclidean burst masking, and 3-formant vowel morphing bank.",
+  "category": "Audio Synthesis & DSP",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 -> clang 23.1.7 (wasm32 -O3 -flto -mcpu=mvp)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3341468927274017471"
+  ],
+  "license": "MIT"
+}

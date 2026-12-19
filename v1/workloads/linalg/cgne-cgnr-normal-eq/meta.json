@@ -1,0 +1,28 @@
+{
+  "name": "cgne-cgnr-normal-eq",
+  "description": "Solves rectangular inconsistent sparse systems via Conjugate Gradient on the Normal Equations with implicit A^T*A application.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 -betterC -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13356523317415955237"
+  ],
+  "license": "MIT"
+}

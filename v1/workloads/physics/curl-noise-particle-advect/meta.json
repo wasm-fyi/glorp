@@ -1,0 +1,28 @@
+{
+  "name": "curl-noise-particle-advect",
+  "description": "Advects dust, sparks, and embers along incompressible turbulent swirling trajectories without grid solves.",
+  "category": "Physics & Simulation",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14034171537277439016"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "clothoid-fresnel-spiral-fit",
+  "description": "Fits curvature-continuous Euler spiral segments between two oriented 2D poses using Fresnel integral approximations.",
+  "category": "Geometry",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "712717122"
+  ],
+  "license": "MIT"
+}

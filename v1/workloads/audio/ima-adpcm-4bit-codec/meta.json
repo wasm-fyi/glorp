@@ -1,0 +1,28 @@
+{
+  "name": "ima-adpcm-4bit-codec",
+  "description": "Compresses and decompresses 16-bit PCM voice and game audio at 4:1 ratio with minimal integer arithmetic.",
+  "category": "Audio & Signal Processing",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-o:speed -no-bounds-check",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16184317606159912226"
+  ],
+  "license": "MIT"
+}

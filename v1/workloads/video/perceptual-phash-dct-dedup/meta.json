@@ -1,0 +1,28 @@
+{
+  "name": "perceptual-phash-dct-dedup",
+  "description": "Fingerprints video keyframes into 64-bit 32x32 low-frequency DCT perceptual hashes and builds a Hamming distance index to detect near-duplicate scenes under scaling, brightness shift, or re-encoding.",
+  "category": "Video Codecs & Processing",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14386997314721089723"
+  ],
+  "license": "MIT"
+}

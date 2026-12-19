@@ -1,0 +1,42 @@
+{
+  "name": "potential-flow-panel-method",
+  "description": "Computes inviscid lift coefficients and surface pressure distributions around single- and multi-element airfoils using the Hess-Smith 2D source/vortex panel method with collocation influence matrices and Kutta trailing-edge conditions.",
+  "category": "Fluids",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (cargo release -C opt-level=3, target-cpu=mvp + wasm-opt lowering)",
+  "opt_profile": "release -C opt-level=3",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "nalgebra",
+      "version": "0.33.3",
+      "repository": "https://github.com/dimforge/nalgebra",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3499194954572991481"
+  ],
+  "license": "MIT"
+}

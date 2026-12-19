@@ -1,0 +1,28 @@
+{
+  "name": "hexagonal-fast-me-search",
+  "description": "HEXBS hexagonal fast block motion estimation engine with 7-point large hexagon stencil, directional reuse, small-diamond inner refinement, and early-exit SAD pruning.",
+  "category": "Video Codecs & Processing",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -O ReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11577090622148667516"
+  ],
+  "license": "MIT"
+}

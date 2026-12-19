@@ -1,0 +1,28 @@
+{
+  "name": "freeverb-schroeder-moorer",
+  "description": "Simulates lush stereo room reverberation using eight damped parallel Schroeder-Moorer comb filters per channel.",
+  "category": "Audio Synthesis & DSP",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=s)",
+  "opt_profile": "release -C opt-level=s",
+  "complexity": "medium",
+  "upstream": {
+    "name": "libm + xxhash-rust",
+    "version": "0.2.16 + 0.8.21",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16139231710157136765"
+  ],
+  "license": "MIT"
+}

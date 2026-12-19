@@ -1,0 +1,28 @@
+{
+  "name": "fem-p2-quadratic-helmholtz",
+  "description": "Solves 2D exterior Helmholtz acoustic scattering with curved 6-node quadratic P2 Lagrange triangular elements, 7-point Dunavant quadrature, Bayliss-Turkel 2nd-order absorbing boundary conditions, and Jacobi-preconditioned complex BiCGSTAB.",
+  "category": "Scientific Computing",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --optimizeLevel 3 --converge --noAssert --runtime stub, MVP)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6560323426795906707"
+  ],
+  "license": "MIT"
+}

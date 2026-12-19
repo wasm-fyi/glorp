@@ -1,0 +1,28 @@
+{
+  "name": "mid-side-stereo-matrix",
+  "description": "Manipulates stereo image width and mono compatibility by transforming L/R streams into Mid/Side components.",
+  "category": "Audio & Signal Processing",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C target-cpu=mvp)",
+  "opt_profile": "release -C opt-level=3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "rust-lang/libm",
+    "version": "0.2.16",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4829217915284074925"
+  ],
+  "license": "MIT"
+}

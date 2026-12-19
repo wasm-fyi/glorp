@@ -1,0 +1,28 @@
+{
+  "name": "lifting-line-prandtl-wing",
+  "description": "Predicts finite-wing induced drag, stall progression, and spanwise lift distribution for aircraft wings.",
+  "category": "Fluids & Continuum Mechanics",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseSmall -mcpu=mvp)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9360447350751141555"
+  ],
+  "license": "MIT"
+}

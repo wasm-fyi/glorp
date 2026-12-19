@@ -1,0 +1,28 @@
+{
+  "name": "zmp-linear-inverted-pendulum",
+  "description": "Plans dynamically balanced Center-of-Mass trajectories across planned humanoid footsteps via ZMP preview control.",
+  "category": "Robotics & Control",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=s) + wasm-opt -Os",
+  "opt_profile": "release -C opt-level=s",
+  "complexity": "medium",
+  "upstream": {
+    "name": "nalgebra + libm + xxhash-rust",
+    "version": "0.33.3 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4120039199125787978"
+  ],
+  "license": "MIT"
+}

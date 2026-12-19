@@ -1,0 +1,28 @@
+{
+  "name": "fade-dissolve-luma-variance",
+  "description": "Detects gradual fades-to-black and cross-dissolves by fitting linear luma mean trends and parabolic variance drops over sliding 30-frame circular buffers.",
+  "category": "Video Codecs & Processing",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -O ReleaseFast -fstrip)",
+  "opt_profile": "ReleaseFast -fstrip",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7643431832341072355"
+  ],
+  "license": "MIT"
+}

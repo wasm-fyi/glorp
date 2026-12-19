@@ -1,0 +1,28 @@
+{
+  "name": "metaballs-marching-2d",
+  "description": "2D implicit metaball renderer evaluating inverse-square potential fields with smooth anti-aliased threshold contours and specular rims.",
+  "category": "2D Graphics & Rasterization",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --threads:off --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt -Os",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6169373291482281634"
+  ],
+  "license": "MIT"
+}

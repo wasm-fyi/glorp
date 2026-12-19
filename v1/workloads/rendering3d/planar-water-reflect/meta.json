@@ -1,0 +1,28 @@
+{
+  "name": "planar-water-reflect",
+  "description": "Gerstner-wave 3D ocean surface renderer executing oblique-plane clipped planar reflections, Fresnel refraction, and shoreline foam blending.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=3)",
+  "opt_profile": "release-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "nalgebra + libm + xxhash-rust",
+    "version": "0.33.3 + 0.2.16 + 0.8.21",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7280704887571723630"
+  ],
+  "license": "MIT"
+}

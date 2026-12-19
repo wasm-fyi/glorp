@@ -1,0 +1,28 @@
+{
+  "name": "psnr-mse-block-evaluator",
+  "description": "Computes exact frame-by-frame Mean Squared Error, block-level worst-case distortion, and Peak Signal-to-Noise Ratio in dB across 8-bit and 10-bit Y, U, and V video planes.",
+  "category": "Video Codecs & Processing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release -Os) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os -release",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16075325046169595351"
+  ],
+  "license": "MIT"
+}

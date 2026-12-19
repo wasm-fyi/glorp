@@ -1,0 +1,28 @@
+{
+  "name": "deferred-gbuffer-pass",
+  "description": "Software Deferred Shading renderer populating compact octahedral-normal G-Buffers before accumulating bounding-sphere point lights.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --opt:speed) -> clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2656674083771784071"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "water-hammer-moc-transient",
+  "description": "Predicts damaging acoustic pressure spikes caused by sudden valve closures in hydroelectric penstocks using a multi-reach Method of Characteristics (MOC) solver with Colebrook-Swamee friction, Brunone unsteady damping, surge tank coupling, and discrete vaporous cavitation.",
+  "category": "Fluids",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt -Os",
+  "opt_profile": "-d:release --opt:size",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3850636864547905714"
+  ],
+  "license": "MIT"
+}

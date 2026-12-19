@@ -1,0 +1,28 @@
+{
+  "name": "cloud-microphysics-kessler",
+  "description": "Models atmospheric cumulus condensation, autoconversion, accretion, and raindrop evaporation in weather columns.",
+  "category": "Fluids",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release -Os) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os -release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2927507834114704090"
+  ],
+  "license": "MIT"
+}

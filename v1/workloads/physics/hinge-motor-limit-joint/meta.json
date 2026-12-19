@@ -1,0 +1,28 @@
+{
+  "name": "hinge-motor-limit-joint",
+  "description": "Simulates doors, robotic axles, and wheels with hard angle stops and torque-clamped velocity motors.",
+  "category": "Physics & Simulation",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-betterC -mcpu=mvp -Os --release) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os -release",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12799298005355954135"
+  ],
+  "license": "MIT"
+}

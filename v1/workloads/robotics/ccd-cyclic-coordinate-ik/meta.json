@@ -1,0 +1,28 @@
+{
+  "name": "ccd-cyclic-coordinate-ik",
+  "description": "Aligns serial manipulator links toward target poses iteratively from wrist to base with joint-limit clamping.",
+  "category": "Robotics",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp, nostdlib)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17121078897585300740"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "ice-sheet-glen-flow-law",
+  "description": "Simulates continental ice-sheet creep, basal sliding, and calving margin evolution under climate forcing.",
+  "category": "Fluids & Continuum Mechanics",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23 (--target=wasm32 -O3 -flto -mcpu=mvp, -d:release --opt:speed) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-d:release --opt:speed",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6778305608172166557"
+  ],
+  "license": "MIT"
+}

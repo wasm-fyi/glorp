@@ -1,0 +1,28 @@
+{
+  "name": "allen-cahn-phase-field",
+  "description": "Tracks grain-boundary coarsening and crystal solidification fronts using the 2D Allen-Cahn curvature-driven phase-field PDE with double-well reaction and isotropic 9-point Laplacian.",
+  "category": "Fluid Dynamics & PDEs",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=fat -C target-cpu=mvp)",
+  "opt_profile": "release -C opt-level=3 -C lto=fat",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "libm",
+    "version": "0.2.16",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11696106819508710463"
+  ],
+  "license": "MIT"
+}

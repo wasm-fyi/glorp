@@ -1,0 +1,28 @@
+{
+  "name": "yuv420-to-rgba-bt709",
+  "description": "Converts chroma-subsampled planar YUV420 frames into display-ready RGBA pixels with BT.709 colorimetry.",
+  "category": "Video Codecs & Processing",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp, nostdlib)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18113663592535245955"
+  ],
+  "license": "MIT"
+}

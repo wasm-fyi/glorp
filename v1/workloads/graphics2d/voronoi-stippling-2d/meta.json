@@ -1,0 +1,28 @@
+{
+  "name": "voronoi-stippling-2d",
+  "description": "Weighted Voronoi stippling generator running iterative Lloyd's relaxation over grayscale density maps to place artistically balanced stipple dots.",
+  "category": "2D Graphics & Rendering",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "stb_perlin + xxHash",
+    "version": "master + v0.8.2",
+    "repository": "https://github.com/nothings/stb",
+    "license": "MIT OR Unlicense"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6058969752073391707"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "sliding-mode-chattering-ctrl",
+  "description": "Guarantees robust trajectory tracking under bounded payload uncertainties without high-frequency actuator chatter.",
+  "category": "Robotics",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=./wasm1.json -opt=2 -scheduler=none -gc=leaking -no-debug)",
+  "opt_profile": "-opt=2 -scheduler=none",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5705218996456694368"
+  ],
+  "license": "MIT"
+}

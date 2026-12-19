@@ -1,0 +1,28 @@
+{
+  "name": "poisson-fft-3d-periodic",
+  "description": "Solves 3D periodic electrostatic Poisson equations in O(N log N) via 3D radix-2 FFT and exact discrete Mehrstellen Green's function.",
+  "category": "Scientific Computing",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 --target wasm32",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6804968561193873754"
+  ],
+  "license": "MIT"
+}

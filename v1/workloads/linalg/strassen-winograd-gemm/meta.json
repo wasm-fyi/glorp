@@ -1,0 +1,28 @@
+{
+  "name": "strassen-winograd-gemm",
+  "description": "Multiplies large dense matrices using Winograd's 15-addition variant of Strassen down to a blocked 32x32 base kernel.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O3) + wasm-opt -O3",
+  "opt_profile": "-O3 -betterC -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17410459146511373133"
+  ],
+  "license": "MIT"
+}

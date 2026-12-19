@@ -1,0 +1,28 @@
+{
+  "name": "transient-shaper-dual-envelope",
+  "description": "Differential fast/slow transient attack and sustain designer comparing fast and slow peak envelope followers with smooth dB gain scaling and rational soft-clipper protection.",
+  "category": "Audio Synthesis & DSP",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32 -O2 -mcpu=mvp)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6932576496894493911"
+  ],
+  "license": "MIT"
+}

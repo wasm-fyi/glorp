@@ -1,0 +1,28 @@
+{
+  "name": "blasius-boundary-layer-ode",
+  "description": "Solves the exact laminar flat-plate Blasius and Falkner-Skan boundary-layer velocity profiles, displacement/momentum thicknesses, and wall skin-friction coefficients via RK4 secant shooting.",
+  "category": "Fluid Dynamics & PDEs",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16344777811533683574"
+  ],
+  "license": "MIT"
+}

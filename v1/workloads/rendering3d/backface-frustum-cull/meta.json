@@ -1,0 +1,28 @@
+{
+  "name": "backface-frustum-cull",
+  "description": "Gribb-Hartmann view-frustum bounding-volume culler and signed-area screen-space backface rejector.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp, nostdlib + glorp_shim)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2078561921562577718"
+  ],
+  "license": "MIT"
+}

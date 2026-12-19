@@ -1,0 +1,28 @@
+{
+  "name": "unsharp-mask-laplacian-sharpen",
+  "description": "Enhances perceived video crispness on luminance only while clamping edge halos against overshoot ringing.",
+  "category": "Video Codecs & Processing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --threads:off -d:release --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt -Os",
+  "opt_profile": "-d:release --opt:size",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12039723222986261147"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "keller-segel-chemotaxis-pde",
+  "description": "Models biological bacterial aggregation patterns driven by coupled chemical diffusion and chemotactic drift.",
+  "category": "Fluids & Continuum Mechanics",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseFast -mcpu=mvp)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "988399618340059669"
+  ],
+  "license": "MIT"
+}

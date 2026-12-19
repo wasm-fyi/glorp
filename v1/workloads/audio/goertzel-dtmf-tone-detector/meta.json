@@ -1,0 +1,28 @@
+{
+  "name": "goertzel-dtmf-tone-detector",
+  "description": "Decodes telephone DTMF touch-tone pairs in real time by evaluating eight targeted DFT bins with two multiplies per sample.",
+  "category": "Audio Synthesis & DSP",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --optimizeLevel 3 --converge --noAssert --runtime stub, MVP)",
+  "opt_profile": "-O3 --noAssert",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1540807021910372412"
+  ],
+  "license": "MIT"
+}

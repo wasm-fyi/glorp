@@ -1,0 +1,28 @@
+{
+  "name": "karatsuba-bigint-arith",
+  "description": "Performs multi-thousand-bit arbitrary-precision integer multiplication via recursive Karatsuba splitting, Knuth Algorithm D multi-limb division, product-tree factorials, exact binomial coefficients, and modular exponentiation.",
+  "category": "Scientific Computing",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 --target wasm32",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17285619149235793630"
+  ],
+  "license": "MIT"
+}
