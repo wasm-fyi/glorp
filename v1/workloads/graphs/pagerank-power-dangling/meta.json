@@ -1,0 +1,28 @@
+{
+  "name": "pagerank-power-dangling",
+  "description": "Computes stationary PageRank scores over directed web-graph CSR matrices with damping alpha=0.85, dangling-node redistribution, and L1 residual convergence checks.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseSmall -fstrip, llvm-23)",
+  "opt_profile": "ReleaseSmall -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10973334350692475821"
+  ],
+  "license": "MIT"
+}

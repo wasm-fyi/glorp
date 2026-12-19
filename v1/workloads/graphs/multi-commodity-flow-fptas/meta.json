@@ -1,0 +1,28 @@
+{
+  "name": "multi-commodity-flow-fptas",
+  "description": "Approximates maximum concurrent multi-commodity flow within (1+eps) via Garg-Konemann multiplicative weight edge-length updates.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=thin -C target-cpu=mvp)",
+  "opt_profile": "opt-level=3 lto=thin -C target-cpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "petgraph + ordered-float + smallvec + xxhash-rust",
+    "version": "0.8.3 / 4.6.0 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/petgraph/petgraph",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3442496050255078563"
+  ],
+  "license": "MIT"
+}

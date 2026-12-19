@@ -1,0 +1,28 @@
+{
+  "name": "ieee754-f64-corner-probe",
+  "description": "Handcrafted Wasm 1.0 module validating `f64` precision across denormals, negative zero, `min`/`max` NaN propagation, and `i64.reinterpret_f64` round-trips.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16693709503732318525"
+  ],
+  "license": "MIT"
+}

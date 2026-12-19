@@ -1,0 +1,28 @@
+{
+  "name": "wasm-sourcemap-vlq-parser",
+  "description": "SourceMap v3 Base64-VLQ segment decoder resolving compiled Wasm code offsets back to original source file, line, column, and symbol indices.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:none) -> clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-opt -O2",
+  "opt_profile": "-O2 --mm:none",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6521870099245574719"
+  ],
+  "license": "MIT"
+}

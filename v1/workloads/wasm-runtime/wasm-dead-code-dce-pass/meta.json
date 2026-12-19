@@ -1,0 +1,28 @@
+{
+  "name": "wasm-dead-code-dce-pass",
+  "description": "Whole-module dead-code elimination analyzer tracing direct call and elem table references from exports to prune unreachable functions.",
+  "category": "WebAssembly Runtime & Low-Level",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=z -C lto=true)",
+  "opt_profile": "release-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "wasmparser + wasm-encoder + fixedbitset + xxhash-rust",
+    "version": "0.248.0 / 0.248.0 / 0.5.7 / 0.8.21",
+    "repository": "https://github.com/bytecodealliance/wasm-tools",
+    "license": "Apache-2.0 WITH LLVM-exception OR MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8250533901047305635"
+  ],
+  "license": "MIT"
+}

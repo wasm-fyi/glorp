@@ -1,0 +1,28 @@
+{
+  "name": "dns-name-compressor",
+  "description": "DNS wire message encoder deduplicating recurring domain suffixes against prior message offsets via RFC 1035 pointer compression.",
+  "category": "Networking",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=s -scheduler=none -gc=leaking) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-opt=s -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6670418270309010252"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "http1-response-serializer",
+  "description": "Deterministic HTTP/1.1 response serializer using a contiguous byte buffer and header offset table, enforcing canonical status-lines, header-name case normalization, Content-Length framing, and RFC 9110 connection-token stripping.",
+  "category": "Networking & Routing Protocols",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:size -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-o:size",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14324044520098450270"
+  ],
+  "license": "MIT"
+}

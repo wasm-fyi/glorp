@@ -1,0 +1,28 @@
+{
+  "name": "dominating-set-greedy-lp",
+  "description": "Computes compact dominating sets in sparse sensor networks via degree-1 kernel reductions and greedy maximum-uncovered-neighbor selection.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-d:release --opt:speed --mm:arc -mcpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12804201930150024145"
+  ],
+  "license": "MIT"
+}

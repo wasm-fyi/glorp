@@ -1,0 +1,28 @@
+{
+  "name": "wasm-mvp-bytecode-interp",
+  "description": "Complete Wasm-in-Wasm 1.0 interpreter decoding and executing embedded Fibonacci, CRC32, and quicksort Wasm binaries inside linear memory.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib) + wasm-opt --mvp-features -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10806567144828659262"
+  ],
+  "license": "MIT"
+}

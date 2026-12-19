@@ -1,0 +1,28 @@
+{
+  "name": "credit-score-logit-woe",
+  "description": "Consumer credit-risk scorecard transforming applicant attributes via Weight-of-Evidence (WoE) bins into calibrated Probability-of-Default scores.",
+  "category": "Finance",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3258773458"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "risk-parity-erc-solver",
+  "description": "Risk-parity portfolio allocator using Spinu/cyclical coordinate descent to equalize marginal risk contributions across multi-asset classes.",
+  "category": "Finance & Quant",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseSafe)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8170225457631526680"
+  ],
+  "license": "MIT"
+}

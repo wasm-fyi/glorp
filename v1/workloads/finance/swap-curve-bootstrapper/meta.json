@@ -1,0 +1,28 @@
+{
+  "name": "swap-curve-bootstrapper",
+  "description": "Zero-coupon discount-factor curve bootstrapper stripping cash deposits, FRAs, and par SOFR swaps with monotone cubic-spline interpolation.",
+  "category": "Finance & Quant",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O3) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 -release -betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1503219886967617364"
+  ],
+  "license": "MIT"
+}

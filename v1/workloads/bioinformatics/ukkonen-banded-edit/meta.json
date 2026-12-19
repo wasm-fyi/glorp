@@ -1,0 +1,28 @@
+{
+  "name": "ukkonen-banded-edit",
+  "description": "Ukkonen O(kn) banded diagonal Levenshtein edit-distance verifier restricting DP evaluation to 2k+1 diagonals with monotonic row-minimum early termination and full-DP exactness cross-validation for bounded-mismatch DNA read filtering.",
+  "category": "Bioinformatics & Genomics",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:aggressive -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features",
+  "opt_profile": "-o:aggressive",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8732418184654472033"
+  ],
+  "license": "MIT"
+}

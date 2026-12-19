@@ -1,0 +1,21 @@
+[package]
+name = "orca-rvo2-crowd-avoid"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+glam = { version = "0.29", default-features = false, features = ["libm"] }
+libm = "0.2"
+smallvec = { version = "1.16", default-features = false }
+xxhash-rust = { version = "0.8", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = 2
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

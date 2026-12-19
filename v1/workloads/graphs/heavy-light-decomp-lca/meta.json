@@ -1,0 +1,28 @@
+{
+  "name": "heavy-light-decomp-lca",
+  "description": "Answers dynamic path sum/max updates and LCA queries on arbitrary 100K-node trees in O(log^2 N) via Heavy-Light Decomposition.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + llvm opt/llc 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 --target wasm32",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1547517279905846926"
+  ],
+  "license": "MIT"
+}

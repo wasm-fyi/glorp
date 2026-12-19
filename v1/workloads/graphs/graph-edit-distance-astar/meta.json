@@ -1,0 +1,28 @@
+{
+  "name": "graph-edit-distance-astar",
+  "description": "Computes exact Graph Edit Distance between small molecular graphs via A* search guided by bipartite assignment lower bounds.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=z -scheduler=none -gc=leaking) + wasm-opt --mvp-features -Oz",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "286397711779293103"
+  ],
+  "license": "MIT"
+}

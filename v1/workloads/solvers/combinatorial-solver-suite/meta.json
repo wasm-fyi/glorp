@@ -1,0 +1,28 @@
+{
+  "name": "combinatorial-solver-suite",
+  "description": "Integrated combinatorial optimization suite combining a Two-Watched-Literal 1-UIP CDCL SAT solver (with VSIDS and Luby restarts), Primal & Dual Simplex LP solver with strong-duality verification, Gomory fractional-cut & Branch-and-Bound MIP solver, O(n^3) Kuhn-Munkres Hungarian bipartite assignment solver with complementary-slackness verification, and Knuth Algorithm X Dancing Links (DLX) solver over hard Sudokus, 10-Queens, and 6x10 Pentomino tilings.",
+  "category": "Combinatorial Solvers & Optimization",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point) + wasm-opt 130 (--mvp-features -O3)",
+  "opt_profile": "-o:speed -target:freestanding_wasm32",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12285638921208045239"
+  ],
+  "license": "MIT"
+}

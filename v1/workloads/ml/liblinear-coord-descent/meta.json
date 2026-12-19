@@ -1,0 +1,28 @@
+{
+  "name": "liblinear-coord-descent",
+  "description": "Solves L1/L2-loss linear Support Vector Machines on sparse text feature vectors via Hsieh dual coordinate descent.",
+  "category": "Machine Learning",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=s) + wasm-opt --mvp-features -Os",
+  "opt_profile": "opt-level=s -C target-cpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "libm + smallvec + xxhash-rust",
+    "version": "0.2 + 1.16 + 0.8",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16228380050443954029"
+  ],
+  "license": "MIT"
+}

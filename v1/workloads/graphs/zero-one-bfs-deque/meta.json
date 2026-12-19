@@ -1,0 +1,28 @@
+{
+  "name": "zero-one-bfs-deque",
+  "description": "Computes shortest paths in O(V+E) over {0,1}-weighted parity-gated 64x64 state graphs using a handwritten WebAssembly MVP double-ended circular deque without a priority queue, verifying shortest-path optimality and parent-pointer path reconstruction.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse, handwritten MVP)",
+  "opt_profile": "handwritten-mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17908938781102516711"
+  ],
+  "license": "MIT"
+}

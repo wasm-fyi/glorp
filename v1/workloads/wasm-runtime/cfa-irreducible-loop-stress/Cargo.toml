@@ -1,0 +1,19 @@
+[package]
+name = "cfa-irreducible-loop-stress"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+xxhash-rust = { version = "0.8", default-features = false, features = ["xxh64"] }
+crc32fast = { version = "1.4", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

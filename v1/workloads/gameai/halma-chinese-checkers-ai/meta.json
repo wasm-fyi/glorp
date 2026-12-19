@@ -1,0 +1,28 @@
+{
+  "name": "halma-chinese-checkers-ai",
+  "description": "Generates multi-hop jump sequences via BFS and selects progressive Halma team formations using beam search.",
+  "category": "Game AI & Procedural Generation",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=s)",
+  "opt_profile": "opt-level=s -C target-cpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "hashbrown + smallvec + xxhash-rust",
+    "version": "0.15 + 1.16 + 0.8.21",
+    "repository": "https://github.com/rust-lang/hashbrown",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8487024518432816779"
+  ],
+  "license": "MIT"
+}

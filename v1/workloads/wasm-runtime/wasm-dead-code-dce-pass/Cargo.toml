@@ -1,0 +1,21 @@
+[package]
+name = "wasm-dead-code-dce-pass"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+fixedbitset = { version = "0.5.7", default-features = false }
+wasm-encoder = { version = "0.248.0", default-features = false, features = ["wasmparser"] }
+wasmparser = { version = "0.248.0", default-features = false, features = ["simd"] }
+xxhash-rust = { version = "0.8.21", default-features = false, features = ["xxh3"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

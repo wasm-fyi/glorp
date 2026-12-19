@@ -1,0 +1,28 @@
+{
+  "name": "matroid-intersection-alg",
+  "description": "Finds maximum-cardinality rainbow spanning trees by computing shortest augmenting paths in the graphic-partition matroid exchange graph.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features",
+  "opt_profile": "-o:speed -target:freestanding_wasm32",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3201797071919853737"
+  ],
+  "license": "MIT"
+}

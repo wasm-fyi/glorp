@@ -1,0 +1,28 @@
+{
+  "name": "upgma-distance-phylogeny",
+  "description": "UPGMA ultrametric phylogenetic tree builder computing pairwise Jukes-Cantor 1-parameter evolutionary distances from aligned MSA nucleotide columns, reconstructing hierarchical clusters with cophenetic correlation verification, and serializing Newick format trees.",
+  "category": "Bioinformatics & Genomics",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --threads:off --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt -Os",
+  "opt_profile": "-Os --mm:arc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13705866809737033689"
+  ],
+  "license": "MIT"
+}

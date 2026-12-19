@@ -1,0 +1,28 @@
+{
+  "name": "cfa-irreducible-loop-stress",
+  "description": "Control-flow stress kernel executing a Relooper-flattened irreducible graph with 16 cross-linked basic blocks to test Tier-2 CFG reconstruction.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=z)",
+  "opt_profile": "release-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxhash-rust + crc32fast",
+    "version": "0.8.21 + 1.5.6",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0 / MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1732456533202859426"
+  ],
+  "license": "MIT"
+}

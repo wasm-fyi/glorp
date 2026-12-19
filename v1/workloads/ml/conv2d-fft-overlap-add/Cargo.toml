@@ -1,0 +1,20 @@
+[package]
+name = "conv2d-fft-overlap-add"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+libm = { version = "0.2", default-features = false }
+microfft = "0.6"
+xxhash-rust = { version = "0.8", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

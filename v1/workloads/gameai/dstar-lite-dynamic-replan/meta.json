@@ -1,0 +1,28 @@
+{
+  "name": "dstar-lite-dynamic-replan",
+  "description": "Maintains optimal paths as new map obstacles appear dynamically by repairing only inconsistent g/rhs vertices backward from the goal.",
+  "category": "Game AI & Procedural Generation",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-d:release --opt:speed --mm:arc -mcpu=mvp",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1985824692007779612"
+  ],
+  "license": "MIT"
+}

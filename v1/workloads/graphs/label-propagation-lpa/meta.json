@@ -1,0 +1,28 @@
+{
+  "name": "label-propagation-lpa",
+  "description": "Discovers communities in nearly linear time per iteration via asynchronous Cordasco-Gargano Label Propagation with shuffled active-node queues and open-addressed neighbor label-frequency hash tallies.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp -fno-builtin -nostdlib)",
+  "opt_profile": "-O3 -mcpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17080469441713782824"
+  ],
+  "license": "MIT"
+}

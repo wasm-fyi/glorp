@@ -1,0 +1,28 @@
+{
+  "name": "wasm-module-strip-hasher",
+  "description": "Deterministic Wasm binary canonicalizer stripping `custom` sections and computing structural module hashes invariant to debug symbol metadata.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp -nostdlib)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12576760365691991769"
+  ],
+  "license": "MIT"
+}

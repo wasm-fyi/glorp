@@ -1,0 +1,28 @@
+{
+  "name": "cache-w-tinylfu-sketch",
+  "description": "High-hit-rate W-TinyLFU cache simulator combining a 4-bit doorkeeper/Count-Min Sketch frequency filter with segmented LRU admission competition.",
+  "category": "Edge & CDN Computing",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15923300417218049431"
+  ],
+  "license": "MIT"
+}

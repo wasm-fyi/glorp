@@ -1,0 +1,28 @@
+{
+  "name": "ac3-ac4-arc-consistency",
+  "description": "Prunes inconsistent variable domains across binary constraint networks using AC-3 queue propagation and AC-4 fine-grained support counts.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -Os -std=c++20 -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib) + wasm-opt 130 (-Os)",
+  "opt_profile": "-Os -std=c++20 -mcpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6204742840975009769"
+  ],
+  "license": "MIT"
+}

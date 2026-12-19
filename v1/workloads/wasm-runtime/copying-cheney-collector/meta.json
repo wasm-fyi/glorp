@@ -1,0 +1,28 @@
+{
+  "name": "copying-cheney-collector",
+  "description": "Cheney stop-and-copy garbage collector traversing BFS scan pointers to evacuate live object graphs between linear-memory semi-spaces.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 2 --converge --noAssert --runtime stub, MVP)",
+  "opt_profile": "--optimizeLevel 3 --shrinkLevel 2 --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5062389857883128005"
+  ],
+  "license": "MIT"
+}

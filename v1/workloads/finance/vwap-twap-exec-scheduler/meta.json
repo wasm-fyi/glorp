@@ -1,0 +1,28 @@
+{
+  "name": "vwap-twap-exec-scheduler",
+  "description": "Algorithmic execution scheduler slicing large parent orders across intraday U-shaped volume buckets (VWAP) and time-uniform intervals (TWAP).",
+  "category": "Finance & Quantitative Trading",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=z -scheduler=none -gc=leaking) + wasm-opt --mvp-features",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10386394949126032203"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "mvp-all-loadstore-boundary",
+  "description": "Handcrafted Wasm 1.0 module exercising all 23 scalar/narrowing load/store instructions across unaligned offsets, static offset=N, and memory.grow.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12464038373020792524"
+  ],
+  "license": "MIT"
+}

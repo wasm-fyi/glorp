@@ -1,0 +1,28 @@
+{
+  "name": "nussinov-rna-basepair",
+  "description": "Nussinov RNA secondary structure predictor maximizing canonical AU/GC/GU Watson-Crick/wobble pairs with minimum hairpin loop length and dot-bracket output.",
+  "category": "Bioinformatics",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3921420402942471064"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "int-bitops-divrem-matrix",
+  "description": "Handcrafted Wasm 1.0 stress kernel testing clz, ctz, popcnt, rotl, rotr, modulo shift counts, and div_s/rem_s near INT_MIN.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13916747081983698221"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "boruvka-parallel-mst",
+  "description": "Builds minimum spanning trees in O(E log V) across O(log V) synchronous component-contraction rounds via Boruvka's algorithm.",
+  "category": "Graphs & Network Flow",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 -betterC -mcpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12827717097330334379"
+  ],
+  "license": "MIT"
+}

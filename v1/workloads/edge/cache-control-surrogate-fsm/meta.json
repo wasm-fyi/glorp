@@ -1,0 +1,28 @@
+{
+  "name": "cache-control-surrogate-fsm",
+  "description": "CDN cacheability and freshness lifetime engine evaluating `s-maxage`, `Surrogate-Control`, `stale-while-revalidate`, `stale-if-error`, and `Age`.",
+  "category": "Edge & CDN Computing",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3798475120112734872"
+  ],
+  "license": "MIT"
+}

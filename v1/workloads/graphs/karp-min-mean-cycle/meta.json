@@ -1,0 +1,28 @@
+{
+  "name": "karp-min-mean-cycle",
+  "description": "Finds the exact minimum average-weight directed cycle in weighted multi-SCC graphs using Tarjan SCC decomposition, Karp's O(VE) DP ratio scanner, and Bellman-Ford rational optimality certification.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseSafe -mcpu=mvp)",
+  "opt_profile": "ReleaseSafe -mcpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14022496719550457932"
+  ],
+  "license": "MIT"
+}

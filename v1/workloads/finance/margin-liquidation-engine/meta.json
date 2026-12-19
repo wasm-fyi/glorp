@@ -1,0 +1,28 @@
+{
+  "name": "margin-liquidation-engine",
+  "description": "Derivatives clearinghouse engine calculating unrealized PnL, tiered maintenance margin ratios, cross-collateral health, and partial liquidations.",
+  "category": "Finance & Quant",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=z)",
+  "opt_profile": "release-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "libm + xxhash-rust",
+    "version": "0.2.16 + 0.8.21",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8320569836336547714"
+  ],
+  "license": "MIT"
+}

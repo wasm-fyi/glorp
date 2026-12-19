@@ -1,0 +1,36 @@
+{
+  "name": "fm-index-backward-search",
+  "description": "Compressed FM-index supporting O(m) backward-search `[sp, ep]` interval queries for exact k-mer occurrences across indexed bacterial chromosomes.",
+  "category": "Bioinformatics",
+  "language": "Rust",
+  "compiler": "rustc (release opt-level=s, lto=true, mvp)",
+  "opt_profile": "release-Os",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18350954331995236122"
+  ],
+  "license": "MIT"
+}

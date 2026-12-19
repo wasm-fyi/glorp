@@ -1,0 +1,28 @@
+{
+  "name": "radix-http-router",
+  "description": "Edge HTTP request router compiling hundreds of REST paths into a compressed radix tree with `:param` extraction and `*catchall` priority rules.",
+  "category": "Edge Computing & Distributed Systems",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=s -scheduler=none -gc=leaking) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-opt=s -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11204168652778264155"
+  ],
+  "license": "MIT"
+}

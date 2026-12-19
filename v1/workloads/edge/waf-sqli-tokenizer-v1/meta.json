@@ -1,0 +1,28 @@
+{
+  "name": "waf-sqli-tokenizer-v1",
+  "description": "SQL-injection WAF detector tokenizing input strings across MySQL/Postgres/MSSQL dialects and matching 5-token structural tautology fingerprints.",
+  "category": "Edge & Networking",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9015385536229324413"
+  ],
+  "license": "MIT"
+}

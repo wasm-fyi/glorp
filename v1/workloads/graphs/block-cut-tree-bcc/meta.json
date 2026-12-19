@@ -1,0 +1,28 @@
+{
+  "name": "block-cut-tree-bcc",
+  "description": "Constructs vertex-biconnected block-cut trees and 2-edge-connected bridge trees to answer biconnected path queries in O(log V).",
+  "category": "Graphs & Network Flow",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast -fstrip, llvm-23)",
+  "opt_profile": "ReleaseFast -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15617211758412792652"
+  ],
+  "license": "MIT"
+}

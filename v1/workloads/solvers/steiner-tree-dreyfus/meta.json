@@ -1,0 +1,28 @@
+{
+  "name": "steiner-tree-dreyfus",
+  "description": "Finds minimum-weight Steiner Trees spanning k=10 required network terminals in weighted graphs via Dreyfus-Wagner subset DP.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseSafe -fstrip, llvm-23)",
+  "opt_profile": "ReleaseSafe -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12986686948994270469"
+  ],
+  "license": "MIT"
+}

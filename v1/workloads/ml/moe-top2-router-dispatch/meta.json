@@ -1,0 +1,28 @@
+{
+  "name": "moe-top2-router-dispatch",
+  "description": "Routes tokens through sparse Top-2 Mixture-of-Experts SwiGLU blocks with capacity-factor dropping, scatter/gather dispatch, and load-balancing tracking.",
+  "category": "Machine Learning",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 --target wasm32",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4800301395858652675"
+  ],
+  "license": "MIT"
+}

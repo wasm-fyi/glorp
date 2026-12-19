@@ -1,0 +1,28 @@
+{
+  "name": "planar-straight-drawing",
+  "description": "Embeds maximal planar graphs onto an (n-2)x(n-2) integer grid with crossing-free straight edges using Schnyder's 3-tree realizers.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=s -C lto=true -C target-cpu=mvp)",
+  "opt_profile": "opt-level=s -C target-cpu=mvp",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "fixedbitset + smallvec + xxhash-rust",
+    "version": "0.5.9 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/petgraph/fixedbitset",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6585849627616782950"
+  ],
+  "license": "MIT"
+}

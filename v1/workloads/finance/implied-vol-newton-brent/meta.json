@@ -1,0 +1,28 @@
+{
+  "name": "implied-vol-newton-brent",
+  "description": "Numerical implied-volatility inverter combining quadratic Newton-Raphson steps with Brent's safeguarded bisection for deep ITM/OTM options.",
+  "category": "Finance & Quantitative Trading",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub, MVP)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11488203896737915023"
+  ],
+  "license": "MIT"
+}

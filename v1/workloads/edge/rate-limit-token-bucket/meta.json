@@ -1,0 +1,28 @@
+{
+  "name": "rate-limit-token-bucket",
+  "description": "Deterministic integer token-bucket rate limiter tracking per-tenant burst allowance, continuous refill accrual, and retry-after microsecond estimates.",
+  "category": "Edge Computing & Distributed Systems",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4626403051904723308"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "unaligned-endian-pack-stress",
+  "description": "Memory-bus stress kernel performing dense unaligned u16/u32/u64 loads, stores, and endian swaps to exercise runtime unaligned-access codegen.",
+  "category": "WebAssembly Runtime & Low-Level",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13034331876274271285"
+  ],
+  "license": "MIT"
+}

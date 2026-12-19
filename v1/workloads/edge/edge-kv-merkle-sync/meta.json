@@ -1,0 +1,28 @@
+{
+  "name": "edge-kv-merkle-sync",
+  "description": "Distributed edge-KV synchronization engine building 16-ary Merkle trees over key buckets and traversing divergent hashes to emit minimal sync ranges.",
+  "category": "Edge & Networking",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2 --mm:none",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "BLAKE3",
+    "version": "1.5.5",
+    "repository": "https://github.com/BLAKE3-team/BLAKE3",
+    "license": "CC0-1.0 OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9167257796509606047"
+  ],
+  "license": "MIT"
+}

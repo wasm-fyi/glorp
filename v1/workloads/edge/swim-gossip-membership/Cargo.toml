@@ -1,0 +1,22 @@
+[package]
+name = "swim-gossip-membership"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+bitflags = { version = "2.13", default-features = false }
+rand_chacha = { version = "0.3.1", default-features = false }
+rand_core = { version = "0.6.4", default-features = false }
+smallvec = { version = "1.16", default-features = false }
+xxhash-rust = { version = "0.8.21", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

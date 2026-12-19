@@ -1,0 +1,28 @@
+{
+  "name": "maxsat-rc2-core-guided",
+  "description": "Optimizes weighted partial MaxSAT instances via iterative unsatisfiable-core extraction, incremental totalizer cardinality networks, and weight stratification.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=s -C target-cpu=mvp)",
+  "opt_profile": "opt-level=s -C target-cpu=mvp",
+  "complexity": "mega",
+  "upstream": {
+    "name": "fixedbitset + smallvec + xxhash-rust",
+    "version": "0.5.9 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/petgraph/fixedbitset",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14594971996292513889"
+  ],
+  "license": "MIT"
+}

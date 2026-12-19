@@ -1,0 +1,28 @@
+{
+  "name": "astar-binary-heap-grid",
+  "description": "Computes shortest 8-connected paths on weighted terrain grids with octile A* heuristics, tie-breaking, Bresenham line-of-sight string-pulling, and clearance checking.",
+  "category": "Game AI & Pathfinding",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os -std=c++20 -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8386105694200964351"
+  ],
+  "license": "MIT"
+}

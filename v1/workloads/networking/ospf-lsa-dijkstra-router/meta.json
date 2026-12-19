@@ -1,0 +1,28 @@
+{
+  "name": "ospf-lsa-dijkstra-router",
+  "description": "RFC 2328 OSPFv2 multi-area link-state routing engine implementing binary LSU packet and Type 1-5 LSA codecs with RFC 905 Fletcher-16 and IP checksums, Section 13.1 LSA freshness/aging/MaxAge-flushing LSDB, indexed binary min-heap SPF Dijkstra with bidirectional backlink verification and ECMP next-hop inheritance, inter-area Summary (Type 3/4) and AS-External (Type 5 E1/E2) forwarding-address resolution, and 32-bit LPM radix-trie forwarding lookups.",
+  "category": "Networking & Routing Protocols",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib) + wasm-opt 130 (-Oz)",
+  "opt_profile": "-Oz",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10059159460689499111"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "countmin-kmer-spectrum",
+  "description": "Reference-free k-mer frequency spectrum builder separating erroneous singleton k-mers from homozygous and heterozygous diploid coverage peaks.",
+  "category": "Bioinformatics",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:size -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-o:size",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "550047896518485248"
+  ],
+  "license": "MIT"
+}

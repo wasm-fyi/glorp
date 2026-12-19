@@ -1,0 +1,28 @@
+{
+  "name": "cox-lasso-survival-ml",
+  "description": "Fits L1-penalized Cox proportional hazards models via proximal Newton outer loops and active-set coordinate descent.",
+  "category": "Machine Learning",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseSmall -fstrip, llvm-23)",
+  "opt_profile": "ReleaseSmall -mcpu=mvp",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8795923803076894227"
+  ],
+  "license": "MIT"
+}

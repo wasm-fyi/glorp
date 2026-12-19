@@ -1,0 +1,28 @@
+{
+  "name": "black-scholes-greeks",
+  "description": "Analytical Black-Scholes-Merton European call/put option pricer computing exact Delta, Gamma, Vega, Theta, and Rho across strike grids.",
+  "category": "Finance & Quant",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=yes -C target-cpu=mvp)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "libm + xxhash-rust",
+    "version": "0.2.16 + 0.8.21",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6947987578699663937"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "wasm-peephole-const-fold",
+  "description": "Peephole bytecode optimizer folding constant `i32`/`i64` arithmetic, eliminating redundant `local.set`/`local.get` pairs, and simplifying `eqz`.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseSmall -mcpu=mvp)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3802467495708758996"
+  ],
+  "license": "MIT"
+}

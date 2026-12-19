@@ -1,0 +1,28 @@
+{
+  "name": "ethernet-vlan-8021q-switch",
+  "description": "Virtual L2 switch parsing Ethernet II, 802.1Q, and 802.1ad QinQ VLAN tags with IEEE 802.3 CRC-32 FCS verification, updating a 4096-entry hashed MAC CAM table with port-move detection and age-out sweeps.",
+  "category": "Networking & Routing Protocols",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseSafe)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4921482214903559812"
+  ],
+  "license": "MIT"
+}

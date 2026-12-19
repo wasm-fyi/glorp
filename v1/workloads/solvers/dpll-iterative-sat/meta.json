@@ -1,0 +1,28 @@
+{
+  "name": "dpll-iterative-sat",
+  "description": "Decides random 3-SAT and pigeonhole formulas via iterative non-recursive DPLL with unit propagation and pure-literal elimination.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse, handwritten MVP)",
+  "opt_profile": "handwritten-mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2556416781121051286"
+  ],
+  "license": "MIT"
+}

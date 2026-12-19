@@ -1,0 +1,28 @@
+{
+  "name": "rate-limit-gcra-leaky",
+  "description": "Zero-drift GCRA rate limiter computing Theoretical Arrival Times for smooth traffic shaping and burst-tolerance enforcement across API keys.",
+  "category": "Edge Computing & Distributed Systems",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang/llc 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9050915391033320267"
+  ],
+  "license": "MIT"
+}

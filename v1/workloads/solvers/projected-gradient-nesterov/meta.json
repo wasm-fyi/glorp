@@ -1,0 +1,28 @@
+{
+  "name": "projected-gradient-nesterov",
+  "description": "Solves composite convex inverse problems min f(x)+g(x) at O(1/k^2) speed using FISTA momentum with adaptive gradient restarts.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=s -C lto=true -C target-cpu=mvp) + wasm-opt -Os",
+  "opt_profile": "opt-level=s -C target-cpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "nalgebra + libm + xxhash-rust",
+    "version": "0.33.3 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11362252334476243598"
+  ],
+  "license": "MIT"
+}

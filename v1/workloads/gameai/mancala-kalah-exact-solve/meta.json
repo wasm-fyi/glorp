@@ -1,0 +1,28 @@
+{
+  "name": "mancala-kalah-exact-solve",
+  "description": "Searches exact win/loss margins in Kalah Mancala handling free-turn chains and opposite-pit captures via iterative alpha-beta.",
+  "category": "Game AI & Procedural Generation",
+  "language": "C++",
+  "compiler": "clang++ 23.1.0 (--target=wasm32 -O2 -std=c++20 -mcpu=mvp)",
+  "opt_profile": "-O2 -std=c++20 -mcpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1524419020067605396"
+  ],
+  "license": "MIT"
+}

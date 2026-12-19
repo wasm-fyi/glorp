@@ -1,0 +1,28 @@
+{
+  "name": "lower-upper-bounded-flow",
+  "description": "Determines feasible circulations and minimum/maximum s-t flows on networks with nonzero lower and upper edge capacity bounds via super-source/sink excess reduction and Dinic blocking flows.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-o:speed -target:freestanding_wasm32",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1251406728440663271"
+  ],
+  "license": "MIT"
+}

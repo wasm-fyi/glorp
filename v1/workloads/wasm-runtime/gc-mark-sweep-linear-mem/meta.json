@@ -1,0 +1,28 @@
+{
+  "name": "gc-mark-sweep-linear-mem",
+  "description": "Embedded mark-and-sweep garbage collector managing cyclic object graphs inside Wasm linear memory with root-stack scanning and sweep coalescing.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16421676790333920416"
+  ],
+  "license": "MIT"
+}

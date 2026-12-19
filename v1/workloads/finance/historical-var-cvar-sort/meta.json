@@ -1,0 +1,28 @@
+{
+  "name": "historical-var-cvar-sort",
+  "description": "Historical simulation portfolio risk engine computing 95%/99% Value-at-Risk and Conditional VaR (Expected Shortfall) over rolling return windows.",
+  "category": "Finance",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:size -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-o:size",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5284763343741492115"
+  ],
+  "license": "MIT"
+}

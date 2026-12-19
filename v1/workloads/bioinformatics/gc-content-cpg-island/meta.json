@@ -1,0 +1,28 @@
+{
+  "name": "gc-content-cpg-island",
+  "description": "Gardiner-Frommer CpG-island detector scanning sliding 200bp genomic windows for GC content >= 50% and Observed/Expected CpG ratio >= 0.6.",
+  "category": "Bioinformatics",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --opt:speed --mm:none) -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 --mm:none",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16828610633301887797"
+  ],
+  "license": "MIT"
+}

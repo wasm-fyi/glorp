@@ -1,0 +1,28 @@
+{
+  "name": "qap-quadratic-assign",
+  "description": "Solves facility-layout Quadratic Assignment Problems via Gilmore-Lawler assignment lower bounds and Taillard's O(n^2) incremental Robust Tabu Search.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=z -scheduler=none -gc=leaking) + wasm-opt --mvp-features -Oz",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2249444594397040842"
+  ],
+  "license": "MIT"
+}

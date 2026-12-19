@@ -1,0 +1,28 @@
+{
+  "name": "rubiks-cube-kociemba",
+  "description": "Solves arbitrary 3x3x3 Rubik's Cube scrambles in near-optimal moves using Kociemba's two-phase group-coset IDA* search with symmetry-reduced pruning tables.",
+  "category": "Game AI, Board Engines & Search",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10267428108089390016"
+  ],
+  "license": "MIT"
+}

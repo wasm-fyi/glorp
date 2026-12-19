@@ -1,0 +1,28 @@
+{
+  "name": "ssm-mamba-selective-scan",
+  "description": "Executes a 4-layer Mamba S6 selective state-space sequence model with causal Conv1D, SiLU gating, ZOH discretization, and verified sequential/parallel prefix selective scans.",
+  "category": "Machine Learning & AI",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=./wasm1.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3682058962309318098"
+  ],
+  "license": "MIT"
+}

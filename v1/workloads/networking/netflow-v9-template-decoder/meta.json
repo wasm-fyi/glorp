@@ -1,0 +1,28 @@
+{
+  "name": "netflow-v9-template-decoder",
+  "description": "NetFlow v9 and IPFIX collector engine caching dynamic template/options-template schemas and decoding variable-layout flowsets into aggregates.",
+  "category": "Networking & Routing Protocols",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=s)",
+  "opt_profile": "release-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "byteorder + hashbrown + smallvec + xxhash-rust",
+    "version": "1.5.1 + 0.15.5 + 1.16.6 + 0.8.21",
+    "repository": "https://github.com/rust-lang/hashbrown",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9785412887812996496"
+  ],
+  "license": "MIT"
+}

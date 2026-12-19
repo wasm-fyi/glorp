@@ -1,0 +1,28 @@
+{
+  "name": "itch-50-market-feed-parser",
+  "description": "NASDAQ ITCH 5.0 binary market-feed parser decoding System Event, Add Order, Execute, Cancel, Replace, and Trade messages with nanosecond timestamps.",
+  "category": "Finance & Quantitative Trading",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=3)",
+  "opt_profile": "release-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "byteorder + xxhash-rust",
+    "version": "1.5.1 + 0.8.21",
+    "repository": "https://github.com/BurntSushi/byteorder",
+    "license": "MIT OR Unlicense"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14003502818547207633"
+  ],
+  "license": "MIT"
+}

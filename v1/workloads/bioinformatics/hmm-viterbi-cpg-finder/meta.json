@@ -1,0 +1,28 @@
+{
+  "name": "hmm-viterbi-cpg-finder",
+  "description": "Hidden Markov Model Viterbi decoder segmenting DNA sequences into CpG-island and background states using log-space emission/transition probabilities.",
+  "category": "Bioinformatics",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseSmall -mcpu=mvp --strip)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14474027243471134469"
+  ],
+  "license": "MIT"
+}

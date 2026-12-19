@@ -1,0 +1,28 @@
+{
+  "name": "metis-multilevel-part",
+  "description": "Partitions 16K-node meshes into balanced k-way parts minimizing edge cut via heavy-edge matching coarsening, initial bisection, and boundary Fiduccia-Mattheyses uncoarsening.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp -fno-builtin -nostdlib)",
+  "opt_profile": "-O2 -mcpu=mvp",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "129763012620638910"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "jit-inline-cache-megamorphic",
+  "description": "Megamorphic object dispatch benchmark rotating through 64 distinct `call_indirect` receiver types to stress JIT indirect-branch target caches.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8281591699360423105"
+  ],
+  "license": "MIT"
+}

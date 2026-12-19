@@ -1,0 +1,28 @@
+{
+  "name": "cache-lru-doubly-linked",
+  "description": "Zero-allocation O(1) LRU cache managing fixed capacity, hit promotion, tail eviction, and byte-budget accounting over synthetic edge request traces.",
+  "category": "Edge & CDN Computing",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=./wasm1.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3628166170279002411"
+  ],
+  "license": "MIT"
+}

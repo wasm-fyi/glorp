@@ -1,0 +1,28 @@
+{
+  "name": "conv2d-fft-overlap-add",
+  "description": "Computes large 11x11 2D convolutions via 2D radix-2 FFT pointwise complex multiplication and overlap-add stitching.",
+  "category": "Machine Learning Inference",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=thin -C target-cpu=mvp) + wasm-opt -O3",
+  "opt_profile": "opt-level=3 lto=thin -C target-cpu=mvp",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "microfft",
+    "version": "0.6.0",
+    "repository": "https://gitlab.com/ra_kete/microfft-rs",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5663347551327519918"
+  ],
+  "license": "MIT"
+}

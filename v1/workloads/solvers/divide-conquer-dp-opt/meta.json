@@ -1,0 +1,28 @@
+{
+  "name": "divide-conquer-dp-opt",
+  "description": "Speeds up 2D partitioned clustering/cost DP tables from O(k n^2) to O(k n log n) when transition costs satisfy the quadrangle inequality.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O3) + wasm-opt 130 (-O3)",
+  "opt_profile": "-O3 -betterC -mcpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8990175465418631964"
+  ],
+  "license": "MIT"
+}

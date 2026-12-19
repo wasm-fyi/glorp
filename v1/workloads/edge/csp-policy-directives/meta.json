@@ -1,0 +1,28 @@
+{
+  "name": "csp-policy-directives",
+  "description": "Content-Security-Policy Level 3 parser normalizing multiple overlapping policies and evaluating script-src/connect-src host, scheme, and nonce rules.",
+  "category": "Edge & Networking",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2842403994593532798"
+  ],
+  "license": "MIT"
+}

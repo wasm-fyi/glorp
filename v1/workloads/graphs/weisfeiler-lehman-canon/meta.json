@@ -1,0 +1,28 @@
+{
+  "name": "weisfeiler-lehman-canon",
+  "description": "Computes Weisfeiler-Leman iterative color-refinement hashes for graph isomorphism testing and structural WL kernel similarity.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O2 -std=c++20 -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib)",
+  "opt_profile": "-O2 -std=c++20 -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13017897147626723015"
+  ],
+  "license": "MIT"
+}

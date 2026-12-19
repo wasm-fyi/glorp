@@ -1,0 +1,28 @@
+{
+  "name": "icmpv6-ndp-parser",
+  "description": "ICMPv6 Router/Neighbor Solicitation and Advertisement parser with IPv6 pseudo-header checksum validation, TLV option view, neighbor cache state machine, Duplicate Address Detection FSM, and SLAAC prefix-info extraction.",
+  "category": "Networking & Routing Protocols",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3449044847734030610"
+  ],
+  "license": "MIT"
+}

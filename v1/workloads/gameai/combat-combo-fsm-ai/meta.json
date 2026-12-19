@@ -1,0 +1,28 @@
+{
+  "name": "combat-combo-fsm-ai",
+  "description": "Selects optimal punishes, anti-airs, and frame-trap combos using exact move frame-data tables and player habit-frequency tracking.",
+  "category": "Game AI & Procedural Generation",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=./wasm1.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1072200054633549464"
+  ],
+  "license": "MIT"
+}

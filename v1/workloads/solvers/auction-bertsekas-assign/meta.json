@@ -1,0 +1,28 @@
+{
+  "name": "auction-bertsekas-assign",
+  "description": "Solves sparse and dense bipartite assignment problems rapidly via parallel-friendly Bertsekas epsilon-scaling bidding rounds.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (--target wasm32 --use-stdlib=no -O3) + clang 23.1.7 (MVP) + wasm-opt 130 (-O3)",
+  "opt_profile": "-O3 --target wasm32",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13303232870579780447"
+  ],
+  "license": "MIT"
+}

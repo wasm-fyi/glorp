@@ -1,0 +1,28 @@
+{
+  "name": "sais-suffix-array-lcp",
+  "description": "Linear-time Nong-Zhang-Chan SA-IS suffix array and Kasai Longest Common Prefix (LCP) indexer over multi-chromosome DNA references with packed LMS bitsets, BWT/FM-index backward search verification, and maximal-repeat discovery.",
+  "category": "Bioinformatics & Genomics",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp -nostdlib) + wasm-opt (-Oz)",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18249296433809158944"
+  ],
+  "license": "MIT"
+}

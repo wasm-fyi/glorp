@@ -1,0 +1,18 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    asc src/index.ts --outFile out.wasm --optimize --noAssert --runtime stub --disable sign-extension --disable mutable-globals --disable nontrapping-f2i --disable bulk-memory --disable simd --disable reference-types --disable multi-value
+    wasm-tools validate --features=wasm1 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -f out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm1 out.wasm && echo "wasm1: valid"; fi

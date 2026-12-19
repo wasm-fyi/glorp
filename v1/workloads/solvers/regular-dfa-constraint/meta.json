@@ -1,0 +1,28 @@
+{
+  "name": "regular-dfa-constraint",
+  "description": "Restricts sequences of finite-domain variables to match regular-expression shift-scheduling patterns via layered DFA arc propagation.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=2 -C target-cpu=mvp)",
+  "opt_profile": "opt-level=2 -C target-cpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "fixedbitset + smallvec + xxhash-rust",
+    "version": "0.5.9 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/petgraph/fixedbitset",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13946019545779303578"
+  ],
+  "license": "MIT"
+}

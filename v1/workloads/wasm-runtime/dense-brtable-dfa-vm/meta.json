@@ -1,0 +1,28 @@
+{
+  "name": "dense-brtable-dfa-vm",
+  "description": "Handcrafted Wasm 1.0 256-way `br_table` state-machine VM stressing compiler jump-table lowering, default-target fallback, and block-break depths.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4501821118743108955"
+  ],
+  "license": "MIT"
+}

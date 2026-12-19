@@ -1,0 +1,28 @@
+{
+  "name": "neighbor-joining-newick",
+  "description": "Neighbor-Joining phylogenetic tree reconstructor iteratively joining minimum Q-matrix taxa pairs and computing exact additive branch lengths.",
+  "category": "Bioinformatics",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release) + clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2 --mm:none",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3642872690466573490"
+  ],
+  "license": "MIT"
+}

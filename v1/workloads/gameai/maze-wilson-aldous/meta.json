@@ -1,0 +1,28 @@
+{
+  "name": "maze-wilson-aldous",
+  "description": "Generates perfectly unbiased uniform spanning-tree mazes via Wilson's loop-erased random walk algorithm.",
+  "category": "Game AI & Procedural Generation",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 opt/llc/wasm-ld (-O3 --target wasm32 -mcpu=mvp)",
+  "opt_profile": "-O3 --target wasm32",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5150822559916124598"
+  ],
+  "license": "MIT"
+}

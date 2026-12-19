@@ -1,0 +1,28 @@
+{
+  "name": "linkage-disequilibrium-r2",
+  "description": "Population-genetics Linkage Disequilibrium calculator estimating 2-SNP haplotype frequencies via EM iteration and computing pairwise r^2 and D'.",
+  "category": "Bioinformatics",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -OReleaseFast -mcpu=mvp --strip)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4754356872186736151"
+  ],
+  "license": "MIT"
+}

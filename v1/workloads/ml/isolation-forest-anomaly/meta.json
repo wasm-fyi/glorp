@@ -1,0 +1,28 @@
+{
+  "name": "isolation-forest-anomaly",
+  "description": "Detects multivariate anomalies by measuring average isolation tree path lengths normalized against binary-search expectation c(n).",
+  "category": "Machine Learning",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=3 lto=thin) + wasm-opt --mvp-features -O3",
+  "opt_profile": "opt-level=3 lto=thin -C target-cpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "libm + rand_chacha + xxhash-rust",
+    "version": "0.2 + 0.3 + 0.8",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5632406440564322692"
+  ],
+  "license": "MIT"
+}

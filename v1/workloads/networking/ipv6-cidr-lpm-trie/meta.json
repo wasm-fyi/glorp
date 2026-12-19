@@ -1,0 +1,28 @@
+{
+  "name": "ipv6-cidr-lpm-trie",
+  "description": "128-bit IPv6 BGP routing lookup engine using stride-4 multibit trie nodes with compressed leaf-pushing and AS-nexthop resolution.",
+  "category": "Networking & Routing Protocols",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=s)",
+  "opt_profile": "release-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "bitflags + smallvec + xxhash-rust",
+    "version": "2.13.2 + 1.16.6 + 0.8.21",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13220233959221637447"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "myers-bitparallel-editdist",
+  "description": "Myers' bit-parallel approximate string matching algorithm computing exact edit distance in O(n) bitwise operations for 64bp read prefixes.",
+  "category": "Bioinformatics",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:size -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features -Oz",
+  "opt_profile": "-o:size",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16463140122098969316"
+  ],
+  "license": "MIT"
+}

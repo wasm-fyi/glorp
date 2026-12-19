@@ -1,0 +1,28 @@
+{
+  "name": "battleship-bayesian-hunt",
+  "description": "Computes exact posterior per-cell ship occupancy probabilities over remaining fleet configurations to drive optimal salvo targeting.",
+  "category": "Game AI & Search",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp, opt-level=3, lto=thin)",
+  "opt_profile": "opt-level=3 lto=thin -C target-cpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "rand_chacha + xxhash-rust",
+    "version": "0.3.1 + 0.8.21",
+    "repository": "https://github.com/rust-random/rand",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7095484303941765859"
+  ],
+  "license": "MIT"
+}

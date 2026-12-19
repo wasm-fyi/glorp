@@ -1,0 +1,28 @@
+{
+  "name": "chess-alphabeta-quiescence",
+  "description": "Searches tactical chess middle-game positions using magic-bitboard move generation, Principal Variation Search, quiescence capture search, killer/history heuristics, and Zobrist transposition tables.",
+  "category": "Game AI & Procedural Generation",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 opt/llc/wasm-ld (-O3 --target wasm32 -mcpu=mvp)",
+  "opt_profile": "-O3 --target wasm32",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10540035771304894849"
+  ],
+  "license": "MIT"
+}

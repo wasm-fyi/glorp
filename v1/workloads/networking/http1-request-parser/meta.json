@@ -1,0 +1,28 @@
+{
+  "name": "http1-request-parser",
+  "description": "Streaming RFC 9112 HTTP/1.1 request-line, header-field, and chunked transfer-encoding parser combining a DFA state machine, ring buffer, and zero-copy slice table with picohttpparser verification.",
+  "category": "Networking & Routing Protocols",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp -nostdlib)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "picohttpparser",
+    "version": "1.dev",
+    "repository": "https://github.com/h2o/picohttpparser",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8961212524303500962"
+  ],
+  "license": "MIT"
+}

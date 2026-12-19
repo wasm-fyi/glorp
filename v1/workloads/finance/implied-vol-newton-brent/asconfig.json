@@ -1,0 +1,21 @@
+{
+  "targets": {
+    "release": {
+      "outFile": "out.wasm",
+      "optimize": true,
+      "noAssert": true
+    }
+  },
+  "options": {
+    "runtime": "stub",
+    "disable": [
+      "sign-extension",
+      "mutable-globals",
+      "nontrapping-f2i",
+      "bulk-memory",
+      "simd",
+      "reference-types",
+      "multi-value"
+    ]
+  }
+}

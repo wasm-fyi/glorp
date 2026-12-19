@@ -1,0 +1,28 @@
+{
+  "name": "robots-txt-rfc9309-matcher",
+  "description": "RFC 9309 crawler directive parser matching user-agent tokens and resolving `Allow`/`Disallow` `$`/`*` path patterns by longest match.",
+  "category": "Edge Computing & Distributed Systems",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:size -no-entry-point) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-o:size",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17489733487052502333"
+  ],
+  "license": "MIT"
+}

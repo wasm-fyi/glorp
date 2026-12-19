@@ -187,7 +187,7 @@ async function analyzeWasm(item) {
   const hasMutableGlobalExport = /^\s*\(global\b[^\n]*\(mut\b/m.test(stdout);
   const hasBranchHint = /@metadata\.code\.branch_hint/.test(stdout);
   const hasExtendedConst = /^\s*\((?:global|data|elem)\b[^\n]*\b(?:i32|i64)\.(?:add|sub|mul)\b/m.test(stdout);
-  const hasSubtyping = /\(sub\b/.test(stdout) || /\(rec\b/.test(stdout);
+  const hasSubtyping = /^\s*\((?:sub|rec)\b/m.test(stdout) || /\(type\b[^\n]*\(sub\b/.test(stdout);
 
   return {
     ...item,

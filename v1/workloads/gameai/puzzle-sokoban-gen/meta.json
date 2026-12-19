@@ -1,0 +1,28 @@
+{
+  "name": "puzzle-sokoban-gen",
+  "description": "Synthesizes guaranteed-solvable Sokoban puzzles by pulling boxes backward from goal configurations and maximizing pull depth.",
+  "category": "Game AI & Procedural Generation",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 -std=c++20 -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3434910750700995384"
+  ],
+  "license": "MIT"
+}

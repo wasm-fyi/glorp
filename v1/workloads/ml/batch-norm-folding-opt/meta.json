@@ -1,0 +1,28 @@
+{
+  "name": "batch-norm-folding-opt",
+  "description": "Folds BatchNorm scale/shift into preceding Conv weights and finds optimal symmetric int8 clipping thresholds via KL divergence.",
+  "category": "Machine Learning Inference",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub, MVP)",
+  "opt_profile": "--optimize --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "256056714747002084"
+  ],
+  "license": "MIT"
+}

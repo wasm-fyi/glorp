@@ -1,0 +1,28 @@
+{
+  "name": "kalman-pairs-trading-beta",
+  "description": "Statistical-arbitrage Kalman filter tracking time-varying cointegration intercept and hedge ratio beta_t to emit mean-reversion z-score signals.",
+  "category": "Finance & Quantitative Trading",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-betterC -mcpu=mvp -O2 --release)",
+  "opt_profile": "-O2 -release -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6444146763102717676"
+  ],
+  "license": "MIT"
+}

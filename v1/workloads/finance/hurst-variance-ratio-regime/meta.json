@@ -1,0 +1,28 @@
+{
+  "name": "hurst-variance-ratio-regime",
+  "description": "Time-series market-regime classifier estimating the Hurst exponent and Lo-MacKinlay variance ratio to distinguish trending vs mean-reverting series.",
+  "category": "Finance",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-o:speed",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14674371239699102887"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "minimizer-winnowing-sketch",
+  "description": "Genomic (w, k)-minimizer extractor maintaining a monotonic deque over rolling canonical k-mer hashes to select sparse deterministic anchor seeds.",
+  "category": "Bioinformatics",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=3 -C lto=true) + wasm-opt --mvp-features -O3",
+  "opt_profile": "release-O3-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxhash-rust + rand_chacha",
+    "version": "0.8.21 + 0.3.1",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0 / MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11890381568267700259"
+  ],
+  "license": "MIT"
+}

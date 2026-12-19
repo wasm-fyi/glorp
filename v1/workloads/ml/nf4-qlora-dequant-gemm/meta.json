@@ -1,0 +1,28 @@
+{
+  "name": "nf4-qlora-dequant-gemm",
+  "description": "Dequantizes 4-bit NormalFloat base weights via 16-entry LUT lookups with double-quantized scales and fuses rank-16 LoRA adapter delta contributions.",
+  "category": "Machine Learning & AI",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3155541171436156710"
+  ],
+  "license": "MIT"
+}

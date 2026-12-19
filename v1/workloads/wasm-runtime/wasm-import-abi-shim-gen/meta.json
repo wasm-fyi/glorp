@@ -1,0 +1,28 @@
+{
+  "name": "wasm-import-abi-shim-gen",
+  "description": "WASI preview-1 style ABI marshaler validating guest iovec pointer/length bounds against memory.size and packing scatter-gather buffers.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 0 --converge --noAssert --runtime stub, MVP)",
+  "opt_profile": "--optimizeLevel 3 --shrinkLevel 0 --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17957759566884620993"
+  ],
+  "license": "MIT"
+}

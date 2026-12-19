@@ -1,0 +1,28 @@
+{
+  "name": "debruijn-eulerian-contig",
+  "description": "De novo De Bruijn graph genome assembler constructing k=25 graphs from noisy reads, pruning low-coverage tips, popping bubbles, and emitting unitigs.",
+  "category": "Bioinformatics",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -mcpu=mvp)",
+  "opt_profile": "-O3 -flto",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15263710755191056680"
+  ],
+  "license": "MIT"
+}

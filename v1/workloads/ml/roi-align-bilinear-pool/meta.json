@@ -1,0 +1,28 @@
+{
+  "name": "roi-align-bilinear-pool",
+  "description": "Pools fixed 7x7 and 14x14 feature grids from continuous object-proposal bounding boxes using exact subpixel Mask R-CNN RoIAlign bilinear sampling without quantization.",
+  "category": "Machine Learning & AI",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 -mcpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8771802031245947993"
+  ],
+  "license": "MIT"
+}

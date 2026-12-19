@@ -1,0 +1,28 @@
+{
+  "name": "coap-rfc7252-codec",
+  "description": "Constrained Application Protocol binary codec decoding 4-bit token lengths, delta-encoded URI/content options, and blockwise transfer offsets.",
+  "category": "Networking",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:size --mm:arc) -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os --mm:arc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17036654922287648587"
+  ],
+  "license": "MIT"
+}

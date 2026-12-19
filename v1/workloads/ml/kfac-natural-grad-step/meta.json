@@ -1,0 +1,28 @@
+{
+  "name": "kfac-natural-grad-step",
+  "description": "Preconditions neural network weight gradients with Kronecker-factored Fisher information inverses for natural gradient updates.",
+  "category": "Machine Learning",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O2 -std=c++20 -mcpu=mvp) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2 -std=c++20 -mcpu=mvp",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8956847609384924954"
+  ],
+  "license": "MIT"
+}

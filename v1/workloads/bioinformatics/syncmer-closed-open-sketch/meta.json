@@ -1,0 +1,28 @@
+{
+  "name": "syncmer-closed-open-sketch",
+  "description": "Context-free closed and open (k, s)-syncmer genomic read seeder using canonical 2-bit rolling s-mers, a monotonic sliding-minimum window ring buffer, and Jaccard seed-conservation evaluation under simulated SNP and indel sequencing errors.",
+  "category": "Bioinformatics & Genomics",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseSafe, llvm-23)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15681561327784076374"
+  ],
+  "license": "MIT"
+}

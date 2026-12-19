@@ -1,0 +1,28 @@
+{
+  "name": "bgp4-path-attr-parser",
+  "description": "RFC 4271 BGP-4 speaker engine featuring binary OPEN/UPDATE/NOTIFICATION/KEEPALIVE wire codecs, 4-byte ASN and capability negotiation, Section 8 peer FSM, interned XXH64 path-attribute pool, Gao-Rexford import/export route-map policies, AS_PATH and Route-Reflector CLUSTER_LIST loop detection, deterministic-MED best-path and ECMP decision, Adj-RIB-Out packed wire emission with loopback decode verification, and 32-bit LPM radix-trie forwarding lookups.",
+  "category": "Networking & Routing Protocols",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp -nostdlib) + wasm-opt 130 (-Os)",
+  "opt_profile": "-Os",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1711534165053510459"
+  ],
+  "license": "MIT"
+}

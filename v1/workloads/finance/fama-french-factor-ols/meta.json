@@ -1,0 +1,28 @@
+{
+  "name": "fama-french-factor-ols",
+  "description": "Asset-pricing factor attribution engine decomposing portfolio excess returns against Mkt-RF, SMB, HML, RMW, and CMA factors via Householder QR.",
+  "category": "Finance",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast, llvm-23)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4861281636654373818"
+  ],
+  "license": "MIT"
+}

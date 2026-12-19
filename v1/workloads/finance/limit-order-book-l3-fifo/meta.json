@@ -1,0 +1,28 @@
+{
+  "name": "limit-order-book-l3-fifo",
+  "description": "Order-by-order Level-3 exchange matching engine implementing O(1) order cancel, partial fills, IOC/FOK time-in-force, and trade-tape checksums.",
+  "category": "Finance & Quantitative Trading",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32 -Os -mcpu=mvp -std=c++20)",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10997130516240689043"
+  ],
+  "license": "MIT"
+}

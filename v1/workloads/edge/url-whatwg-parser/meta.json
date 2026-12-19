@@ -1,0 +1,28 @@
+{
+  "name": "url-whatwg-parser",
+  "description": "Spec-compliant WHATWG URL parser handling special-scheme default ports, IPv4/IPv6 host parsing, dot-segment removal, and canonical serialization.",
+  "category": "Edge & Networking",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2074089056251046723"
+  ],
+  "license": "MIT"
+}

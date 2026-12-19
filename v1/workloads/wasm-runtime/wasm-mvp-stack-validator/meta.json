@@ -1,0 +1,28 @@
+{
+  "name": "wasm-mvp-stack-validator",
+  "description": "Self-hosted Wasm 1.0 validator type-checking operand stacks, `br`/`br_table` arity, and polymorphic stack restoration after `unreachable`.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "Rust",
+  "compiler": "rustc (release opt-level=3 lto=true target-cpu=mvp)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "wasmparser",
+    "version": "0.264.0",
+    "repository": "https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wasmparser",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9829613572504665180"
+  ],
+  "license": "MIT"
+}

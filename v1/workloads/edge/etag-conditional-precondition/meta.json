@@ -1,0 +1,28 @@
+{
+  "name": "etag-conditional-precondition",
+  "description": "HTTP conditional-request evaluator resolving If-Match, If-None-Match, If-Modified-Since, and If-Unmodified-Since precedence into 304/412.",
+  "category": "Edge & Networking",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -Os --release) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os -release -betterC",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11185958673343185189"
+  ],
+  "license": "MIT"
+}

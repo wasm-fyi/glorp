@@ -1,0 +1,28 @@
+{
+  "name": "ieee754-f32-corner-probe",
+  "description": "Handcrafted Wasm 1.0 module exercising `f32` `abs`, `neg`, `ceil`, `floor`, `trunc`, `nearest` (ties-to-even), `sqrt`, `min`, `max`, `copysign`, and subnormals.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wasm-tools-parse",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14571514222981137470"
+  ],
+  "license": "MIT"
+}

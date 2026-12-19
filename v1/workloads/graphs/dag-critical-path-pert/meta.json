@@ -1,0 +1,28 @@
+{
+  "name": "dag-critical-path-pert",
+  "description": "Computes earliest/latest start times, free slack, and critical-path bottlenecks across weighted project dependency DAGs.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=z -scheduler=none -gc=leaking) + wasm-opt --mvp-features -Oz",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7299190289049457069"
+  ],
+  "license": "MIT"
+}

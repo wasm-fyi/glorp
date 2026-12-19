@@ -1,0 +1,28 @@
+{
+  "name": "pls-nipals-regression",
+  "description": "Extracts collinear latent predictor components via iterative PLS2 NIPALS outer-product deflation, VIP scoring, and k-fold cross-validation for chemometric regression.",
+  "category": "Machine Learning & AI",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 -std=c++20 -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14291193415153406308"
+  ],
+  "license": "MIT"
+}

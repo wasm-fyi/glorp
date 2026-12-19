@@ -1,0 +1,28 @@
+{
+  "name": "socks5-proxy-handshake",
+  "description": "SOCKS5 proxy protocol handshake parser handling auth-method selection, IPv4/IPv6/FQDN CONNECT requests, and relay byte accounting.",
+  "category": "Networking & Routing Protocols",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=z -scheduler=none -gc=leaking) + wasm-opt --mvp-features -Oz",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8879547033292611483"
+  ],
+  "license": "MIT"
+}

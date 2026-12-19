@@ -1,0 +1,28 @@
+{
+  "name": "agglomerative-ward-cluster",
+  "description": "Builds a complete hierarchical dendrogram minimizing within-cluster variance via nearest-neighbor chain / Lance-Williams Ward updates.",
+  "category": "Machine Learning Inference",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseSafe)",
+  "opt_profile": "ReleaseSafe -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16238961952800690633"
+  ],
+  "license": "MIT"
+}

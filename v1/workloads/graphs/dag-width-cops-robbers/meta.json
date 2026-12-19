@@ -1,0 +1,28 @@
+{
+  "name": "dag-width-cops-robbers",
+  "description": "Computes winning cop strategies for directed cops-and-robbers search games on sparse control-flow digraphs.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp -fno-builtin -nostdlib) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2978384504778143870"
+  ],
+  "license": "MIT"
+}

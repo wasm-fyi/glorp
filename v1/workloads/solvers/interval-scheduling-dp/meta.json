@@ -1,0 +1,28 @@
+{
+  "name": "interval-scheduling-dp",
+  "description": "Selects maximum-value non-overlapping intervals and k-track schedules via binary-search predecessor DP and greedy min-heap coloring.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking) + wasm-opt --mvp-features -Oz",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5651955948072894308"
+  ],
+  "license": "MIT"
+}

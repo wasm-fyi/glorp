@@ -1,0 +1,28 @@
+{
+  "name": "restriction-enzyme-digest",
+  "description": "In-silico restriction-enzyme digest simulator scanning Type II palindromic recognition motifs (EcoRI, BamHI, HindIII, XhoI, BglII, PstI, EcoRV, SmaI, NotI, HindII) using KMP prefix-function and Shift-And bitmask matchers, circular/linear fragment assembly, and sorted gel-band sizing.",
+  "category": "Bioinformatics & Genomics",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --optimizeLevel 3 --shrinkLevel 2 --converge --noAssert --runtime stub, MVP)",
+  "opt_profile": "--optimizeLevel 3 --shrinkLevel 2 --runtime stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15348757505203434782"
+  ],
+  "license": "MIT"
+}

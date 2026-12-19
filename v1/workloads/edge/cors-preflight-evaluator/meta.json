@@ -1,0 +1,28 @@
+{
+  "name": "cors-preflight-evaluator",
+  "description": "Edge CORS policy engine validating exact/wildcard origins, preflight Access-Control-Request-* headers, credentials mode, and Vary keys.",
+  "category": "Edge & Networking",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=s)",
+  "opt_profile": "release-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "smallvec + xxhash-rust",
+    "version": "1.16 + 0.8",
+    "repository": "https://github.com/servo/rust-smallvec",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10013933221564070667"
+  ],
+  "license": "MIT"
+}

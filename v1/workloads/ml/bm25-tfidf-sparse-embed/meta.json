@@ -1,0 +1,28 @@
+{
+  "name": "bm25-tfidf-sparse-embed",
+  "description": "Scores sparse learned lexical representations (SPLADE/BM25) over inverted token posting blocks with block-max pruning.",
+  "category": "Machine Learning Inference",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp, nostdlib)",
+  "opt_profile": "-O2 -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4071063476744392271"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "glicko2-trueskill-rating",
+  "description": "Updates multiplayer skill ratings across tournament brackets using both Glicko-2 Illinois-convergence volatility updates and TrueSkill Gaussian factor-graph message passing.",
+  "category": "Game AI & Procedural Generation",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-o:speed -target:freestanding_wasm32",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17537314239616025677"
+  ],
+  "license": "MIT"
+}

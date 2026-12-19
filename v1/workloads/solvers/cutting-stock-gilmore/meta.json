@@ -1,0 +1,28 @@
+{
+  "name": "cutting-stock-gilmore",
+  "description": "Minimizes raw paper/steel stock roll trim waste by iterating Gilmore-Gomory Simplex master solves with knapsack pattern column generation.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt 130 (-O3)",
+  "opt_profile": "-O3 --target wasm32",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5276383442674869134"
+  ],
+  "license": "MIT"
+}

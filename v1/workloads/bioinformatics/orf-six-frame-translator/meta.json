@@ -1,0 +1,28 @@
+{
+  "name": "orf-six-frame-translator",
+  "description": "Six-frame open reading frame (ORF) scanner identifying start/stop codons across forward and reverse-complement strands using standard/mito tables.",
+  "category": "Bioinformatics",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release -Os) + wasm-opt --mvp-features -Os",
+  "opt_profile": "-Os -release -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7737122280275033650"
+  ],
+  "license": "MIT"
+}

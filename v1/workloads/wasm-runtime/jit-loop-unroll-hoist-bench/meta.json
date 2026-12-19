@@ -1,0 +1,28 @@
+{
+  "name": "jit-loop-unroll-hoist-bench",
+  "description": "Loop-optimization microbenchmark combining invariant bounds checks, strength-reduced induction variables, and unrollable inner accumulators.",
+  "category": "Wasm-Native, GC & Runtime Stress",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:size -no-entry-point) + wasm-opt --mvp-features -Oz",
+  "opt_profile": "-o:size",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11020926395767162558"
+  ],
+  "license": "MIT"
+}

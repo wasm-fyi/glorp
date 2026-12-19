@@ -1,0 +1,28 @@
+{
+  "name": "dungeon-cellular-caves",
+  "description": "Sculpts organic cavern networks via 4-5 birth/survival cellular automata rules and connects isolated pockets via shortest tunnels.",
+  "category": "Game AI & Procedural Generation",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3 -mcpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14058644884051536627"
+  ],
+  "license": "MIT"
+}

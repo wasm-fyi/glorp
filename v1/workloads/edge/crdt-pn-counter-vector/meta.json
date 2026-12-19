@@ -1,0 +1,28 @@
+{
+  "name": "crdt-pn-counter-vector",
+  "description": "Conflict-free Positive-Negative Counter CRDT supporting per-replica increments, decrements, idempotent lattice joins, and causal dominance checks.",
+  "category": "Edge & Networking",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18031269549178048054"
+  ],
+  "license": "MIT"
+}

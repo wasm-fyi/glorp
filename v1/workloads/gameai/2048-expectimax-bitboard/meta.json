@@ -1,0 +1,28 @@
+{
+  "name": "2048-expectimax-bitboard",
+  "description": "Achieves high-tile 2048 boards via 64-bit LUT-accelerated row shifts and depth-limited expectimax with corner-monotonicity heuristics.",
+  "category": "Game AI & Search",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-opt --mvp-features -O2",
+  "opt_profile": "-O2 -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4772926356237277843"
+  ],
+  "license": "MIT"
+}

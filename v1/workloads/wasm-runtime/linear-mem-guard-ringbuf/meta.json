@@ -1,0 +1,28 @@
+{
+  "name": "linear-mem-guard-ringbuf",
+  "description": "Ring-buffer memory-access stress test exercising unaligned multi-byte reads/writes across 64KB Wasm page boundaries without out-of-bounds traps.",
+  "category": "WebAssembly Runtime & Low-Level",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang/llc 23.1.7 (--target=wasm32 -O3 -mcpu=mvp)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13560244497199485777"
+  ],
+  "license": "MIT"
+}

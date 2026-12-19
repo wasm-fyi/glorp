@@ -1,0 +1,28 @@
+{
+  "name": "limit-order-book-l2",
+  "description": "Price-level aggregated Level-2 Limit Order Book supporting limit/market/cancel matching, top-10 depth snapshots, and microprice tracking.",
+  "category": "Finance & Quantitative Trading",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32 -O2 -mcpu=mvp)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9499248069605474349"
+  ],
+  "license": "MIT"
+}

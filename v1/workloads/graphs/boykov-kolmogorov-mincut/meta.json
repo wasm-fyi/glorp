@@ -1,0 +1,28 @@
+{
+  "name": "boykov-kolmogorov-mincut",
+  "description": "Solves 2D image-segmentation grid min-cut graphs using Boykov-Kolmogorov's dual-tree search and dynamic orphan adoption.",
+  "category": "Graphs & Network Flow",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 opt/llc/wasm-ld (-O3 --target wasm32 -mcpu=mvp)",
+  "opt_profile": "-O3 --target wasm32",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15535888418146103729"
+  ],
+  "license": "MIT"
+}

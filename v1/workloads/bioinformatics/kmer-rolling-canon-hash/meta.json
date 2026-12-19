@@ -1,0 +1,28 @@
+{
+  "name": "kmer-rolling-canon-hash",
+  "description": "Streaming ntHash canonical k-mer iterator computing strand-independent 64-bit rolling hashes for k=21 and k=31 without re-hashing bases.",
+  "category": "Bioinformatics",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp -nostdlib)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8444775244242565876"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "markowitz-mean-variance",
+  "description": "Mean-variance portfolio optimizer solving long-only minimum-variance and target-return allocations via a primal-dual active-set quadratic solver.",
+  "category": "Finance & Quant",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17608005321241493259"
+  ],
+  "license": "MIT"
+}

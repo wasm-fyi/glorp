@@ -1,0 +1,28 @@
+{
+  "name": "sam-flag-pileup-depth",
+  "description": "Coordinate-sorted SAM alignment pileup generator filtering SAM bitwise flags, MAPQ, and base Phred quality while maintaining an active-read min-heap ordered by alignment end position to compute per-locus coverage depth, A/C/G/T/del allele counts, and variant site calls.",
+  "category": "Bioinformatics & Genomics",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt (-O3)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9828711252929868927"
+  ],
+  "license": "MIT"
+}

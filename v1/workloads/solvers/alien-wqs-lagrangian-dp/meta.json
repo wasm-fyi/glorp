@@ -1,0 +1,28 @@
+{
+  "name": "alien-wqs-lagrangian-dp",
+  "description": "Solves cardinality-constrained k-partition DP problems in O(n log C) by trading the exact count constraint for a Lagrange penalty.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=thin -C target-cpu=mvp)",
+  "opt_profile": "opt-level=3 lto=thin -C target-cpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxhash-rust",
+    "version": "0.8.21",
+    "repository": "https://github.com/DoumanAsh/xxHash-rust",
+    "license": "BSL-1.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14647846704797230701"
+  ],
+  "license": "MIT"
+}

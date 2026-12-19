@@ -1,0 +1,28 @@
+{
+  "name": "gotoh-affine-gap-align",
+  "description": "Gotoh affine-gap global/semi-global sequence aligner distinguishing gap-open and gap-extension penalties across diverging viral genomes.",
+  "category": "Bioinformatics",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O2 -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12498291229970029754"
+  ],
+  "license": "MIT"
+}
