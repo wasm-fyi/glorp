@@ -1,0 +1,31 @@
+{
+  "name": "rnea-recursive-newton-euler",
+  "category": "Robotics, Control & SLAM",
+  "description": "Computes exact joint torques for gravity, Coriolis, and acceleration compensation in O(n) at kilohertz rates.",
+  "algorithm": "Featherstone Recursive Newton-Euler inv dynamics",
+  "data_structure": "Outward twist/accel and inward wrench 6D spatial vecs",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3s --runtime stub --noAssert --converge --enable simd)",
+  "opt_profile": "-O3s --enable simd --converge",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14411473039866985205"
+  ],
+  "license": "MIT"
+}

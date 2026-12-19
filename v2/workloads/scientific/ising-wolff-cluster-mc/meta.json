@@ -1,0 +1,35 @@
+{
+  "name": "ising-wolff-cluster-mc",
+  "category": "Scientific Computing",
+  "description": "Eliminates critical slowing down near the Ising phase transition by growing and flipping Fortuin-Kasteleyn spin clusters.",
+  "algorithm": "Wolff single-cluster Ising Monte Carlo",
+  "data_structure": "Spin lattice and BFS cluster flip queue near T_c",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) + clang 23 (-msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14361816818124499485"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "apic-affine-particle-in-cell",
+  "category": "Fluids & Continuum Physics",
+  "description": "Eliminates PIC damping and FLIP ringing instability simultaneously by transferring local affine velocity modes.",
+  "algorithm": "Jiang Affine Particle-in-Cell angular momentum",
+  "data_structure": "Per-particle 3x3 affine velocity matrix C and MAC grid",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --opt:speed) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mnontrapping-fptoint)",
+  "opt_profile": "-d:danger --opt:speed -t:-msimd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2701134792161962424"
+  ],
+  "license": "MIT"
+}

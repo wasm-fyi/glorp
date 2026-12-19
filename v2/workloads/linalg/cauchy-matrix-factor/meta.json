@@ -1,0 +1,35 @@
+{
+  "name": "cauchy-matrix-factor",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Factors Cauchy and Cauchy-like matrices in O(n^2) time using displacement-structure generator updates with partial pivoting.",
+  "algorithm": "GKO displacement-rank Cauchy LU solver",
+  "data_structure": "Generator pairs (x, y) and Cauchy displacement pivots",
+  "language": "C++",
+  "compiler": "clang++ 23 (LLVM wasm32 -Os -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-Os -std=c++20 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15226954212635845688"
+  ],
+  "license": "MIT"
+}

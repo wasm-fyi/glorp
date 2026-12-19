@@ -1,0 +1,35 @@
+{
+  "name": "vatti-polygon-clipper",
+  "category": "2D Graphics & Rendering",
+  "description": "Vatti scanbeam polygon clipping and mitered/rounded path-offsetting engine supporting non-zero, even-odd, positive, and negative fill rules.",
+  "algorithm": "Vatti scanbeam polygon clipping & path offset",
+  "data_structure": "Y-sorted Local Minima Table + Active Edge List",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types)",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16288732413981366527"
+  ],
+  "license": "MIT"
+}

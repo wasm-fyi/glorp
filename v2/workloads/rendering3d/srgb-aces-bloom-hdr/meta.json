@@ -1,0 +1,35 @@
+{
+  "name": "srgb-aces-bloom-hdr",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Complete HDR post-processing pipeline combining spectral lens-flare ghosts, radial chromatic aberration, ACES tone-mapping, and blue-noise dithering.",
+  "algorithm": "Full HDR post-pipeline (flare, ACES, blue-dither)",
+  "data_structure": "Lens starburst + chromatic shift + ACES + dither",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128+bulk_memory+sign_ext+nontrapping_fptoint+mutable_globals+multivalue+reference_types)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6478671498297027367"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "rayleigh-sommerfeld-diffraction",
+  "category": "Physics & Simulation",
+  "description": "Simulates laser Fresnel/Fraunhofer diffraction and holographic beam propagation via 2D FFT angular spectra.",
+  "algorithm": "Angular spectrum scalar wave-optics propagator",
+  "data_structure": "2D complex FFT wavefront field and transfer kernel",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (ReleaseSmall, wasm32-freestanding +simd128 +bulk_memory +nontrapping_fptoint)",
+  "opt_profile": "ReleaseSmall -mcpu=generic+bulk_memory",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig standard library (std.math, std.heap)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10423438008357025842"
+  ],
+  "license": "MIT"
+}

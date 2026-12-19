@@ -1,0 +1,39 @@
+{
+  "name": "potential-field-harmonic-nav",
+  "category": "Robotics, Control & SLAM",
+  "description": "Steers mobile robots smoothly to goals without local-minima traps using boundary-value harmonic potentials.",
+  "algorithm": "Harmonic Laplace potential field path navigator",
+  "data_structure": "SOR-converged 2D potential grid and gradient steerer",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O2 -msimd128 -mbulk-memory -msign-ext -fno-exceptions -fno-rtti)",
+  "opt_profile": "-O2 -mbulk-memory",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3468448392105987298"
+  ],
+  "license": "MIT"
+}

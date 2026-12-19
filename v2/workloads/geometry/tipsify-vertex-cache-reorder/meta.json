@@ -1,0 +1,36 @@
+{
+  "name": "tipsify-vertex-cache-reorder",
+  "category": "Geometry",
+  "description": "Minimizes average cache miss ratio on large triangle meshes using bounded-fanning local adjacency traversal.",
+  "algorithm": "Sander Tipsify linear-time ACMR mesh optimizer",
+  "data_structure": "Adjacency offset CSR arrays and dead-end vertex stack",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "release --target wasm",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value",
+    "reference-types",
+    "simd128",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14128814311853450683"
+  ],
+  "license": "MIT"
+}

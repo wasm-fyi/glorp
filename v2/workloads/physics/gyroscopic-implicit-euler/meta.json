@@ -1,0 +1,31 @@
+{
+  "name": "gyroscopic-implicit-euler",
+  "category": "Physics & Simulation",
+  "description": "Integrates extreme angular momentum ratios stably without artificial energy blowup in spinning tops.",
+  "algorithm": "Implicit Newton-step gyroscopic torque integrator",
+  "data_structure": "3x3 skew-symmetric inertia Jacobian and 1-step solve",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release -C opt-level=3 +simd128 +nontrapping-fptoint)",
+  "opt_profile": "release -C opt-level=3 -C target-feature=+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glam",
+    "version": "0.29.3",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17223889050307603090"
+  ],
+  "license": "MIT"
+}

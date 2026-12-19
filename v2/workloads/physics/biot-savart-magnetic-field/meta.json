@@ -1,0 +1,31 @@
+{
+  "name": "biot-savart-magnetic-field",
+  "category": "Physics & Simulation",
+  "description": "Computes 3D magnetic flux density and Lorentz forces between arbitrary solenoid coils and dipole magnets.",
+  "algorithm": "Discretized current-loop Biot-Savart solver",
+  "data_structure": "Piecewise wire-segment current array and B-field grid",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3s --noAssert --runtime stub --enable simd --converge)",
+  "opt_profile": "-O3s --enable simd --converge",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10368733397661098132"
+  ],
+  "license": "MIT"
+}

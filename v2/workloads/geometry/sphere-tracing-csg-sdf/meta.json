@@ -1,0 +1,36 @@
+{
+  "name": "sphere-tracing-csg-sdf",
+  "category": "Geometry",
+  "description": "Evaluates analytic signed-distance boolean scenes via over-relaxed sphere tracing over 4-ray SIMD packets.",
+  "algorithm": "Enhanced Hart sphere-tracing over CSG SDF trees",
+  "data_structure": "Flattened RPN SDF opcode stream and SIMD ray packets",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O2 -msimd128 -mbulk-memory)",
+  "opt_profile": "-O2 -mbulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value",
+    "simd128",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13832468998022070602"
+  ],
+  "license": "MIT"
+}

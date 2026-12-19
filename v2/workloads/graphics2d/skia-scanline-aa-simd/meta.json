@@ -1,0 +1,35 @@
+{
+  "name": "skia-scanline-aa-simd",
+  "description": "Skia-inspired analytic scanline path rasterizer combining 16x supersampled alpha runs with vectorized SIMD128 span compositing.",
+  "category": "2D Graphics & Rendering",
+  "algorithm": "Skia-style super-sampled edge-walker + SIMD blend",
+  "data_structure": "4x4 fixed-point edge table + SIMD128 Porter-Duff",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (asc-optimize-stub +simd +bulk-memory +sign-extension +nontrapping-f2i +reference-types +multi-value)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8978602379169900280"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "inverse-iteration-shift",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Refines interior eigenvalues and corresponding eigenvectors near target shifts via cached LU back-substitutions.",
+  "algorithm": "Shifted inverse power iteration",
+  "data_structure": "LU-factored shifted matrix and eigenvector estimate",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "--target wasm -O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17706513209987043396"
+  ],
+  "license": "MIT"
+}

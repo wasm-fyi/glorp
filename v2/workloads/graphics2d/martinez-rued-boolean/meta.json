@@ -1,0 +1,35 @@
+{
+  "name": "martinez-rued-boolean",
+  "category": "2D Graphics & Rendering",
+  "description": "Martínez-Rueda-Feito plane-sweep polygon Boolean engine computing exact Union, Intersection, Difference, and XOR on concave polygons with holes.",
+  "algorithm": "Martínez-Rueda sweep-line polygon Boolean ops",
+  "data_structure": "Event priority queue + sweep-line status RB-tree",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12024816083700240744"
+  ],
+  "license": "MIT"
+}

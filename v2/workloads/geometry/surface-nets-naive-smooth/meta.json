@@ -1,0 +1,36 @@
+{
+  "name": "surface-nets-naive-smooth",
+  "category": "Geometry",
+  "description": "Generates smooth quad-dominant isosurfaces by placing one dual vertex per sign-changing voxel edge crossing.",
+  "algorithm": "Gibson 3D Surface Nets dual isosurface extractor",
+  "data_structure": "Dual-vertex grid cell index map and quad-to-tri buffer",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "release --target wasm",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value",
+    "reference-types",
+    "simd128",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5347429195658167230"
+  ],
+  "license": "MIT"
+}

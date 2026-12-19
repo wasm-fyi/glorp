@@ -1,0 +1,31 @@
+{
+  "name": "lanczos3-separable-scaler",
+  "category": "Video Codecs & Processing",
+  "description": "Resizes 1080p/4K video frames cleanly with crisp edges using two-pass SIMD polyphase Lanczos-3 filtering.",
+  "algorithm": "Two-pass separable Lanczos-3 frame resampler",
+  "data_structure": "Horizontal/vertical polyphase 6-tap coefficient tables",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3s --runtime stub --noAssert --converge --enable simd --enable bulk-memory --enable sign-extension)",
+  "opt_profile": "-Oz --enable bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12520669721463750656"
+  ],
+  "license": "MIT"
+}

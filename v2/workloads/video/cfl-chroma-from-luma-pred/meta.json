@@ -1,0 +1,35 @@
+{
+  "name": "cfl-chroma-from-luma-pred",
+  "category": "Video Codecs & Processing",
+  "description": "Predicts Cb and Cr chroma blocks directly from reconstructed high-resolution luma residuals using simd128.",
+  "algorithm": "AV1 Chroma-from-Luma linear intra predictor",
+  "data_structure": "Zero-mean reconstructed luma block and alpha scalar",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3s --enable simd --converge --runtime stub --noAssert)",
+  "opt_profile": "-O3s --enable simd --converge",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12829347108885249733"
+  ],
+  "license": "MIT"
+}

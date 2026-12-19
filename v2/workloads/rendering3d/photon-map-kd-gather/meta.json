@@ -1,0 +1,35 @@
+{
+  "name": "photon-map-kd-gather",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Jensen 2-pass Photon Mapping renderer tracing specular caustic photon paths into a 3D KD-Tree and gathering kNN radiance.",
+  "algorithm": "Jensen 2-pass Photon Mapping + KD-Tree kNN gather",
+  "data_structure": "3D photon KD-Tree + cone-filtered caustic radius",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +reference-types +multivalue)",
+  "opt_profile": "release-O3",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glam",
+    "version": "0.29.3",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12151799500392185955"
+  ],
+  "license": "MIT"
+}

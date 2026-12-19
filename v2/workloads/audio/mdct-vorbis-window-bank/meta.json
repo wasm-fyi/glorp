@@ -1,0 +1,35 @@
+{
+  "name": "mdct-vorbis-window-bank",
+  "description": "Executes critically sampled MDCT analysis and time-domain aliasing cancellation synthesis via simd128 butterflies.",
+  "category": "Audio & DSP",
+  "algorithm": "Modified Discrete Cosine Transform Princen-Bradley",
+  "data_structure": "N/2 FFT pre/post-twiddle buffer and Vorbis slope window",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:size -no-bounds-check +simd128 +nontrapping-fptoint)",
+  "opt_profile": "-o:size -no-bounds-check",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9827128314629607849"
+  ],
+  "license": "MIT"
+}

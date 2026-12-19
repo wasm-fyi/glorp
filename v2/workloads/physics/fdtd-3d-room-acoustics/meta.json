@@ -1,0 +1,31 @@
+{
+  "name": "fdtd-3d-room-acoustics",
+  "category": "Physics & Simulation",
+  "description": "Computes physically accurate 3D room acoustic impulse responses with diffraction and frequency-dependent walls.",
+  "algorithm": "Compact explicit FDTD 3D room wave simulator",
+  "data_structure": "Ping-pong 3D pressure grids and impedance wall stencil",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release -C opt-level=s +simd128 +bulk-memory +sign-ext)",
+  "opt_profile": "release -C opt-level=s -C target-feature=+bulk-memory",
+  "complexity": "mega",
+  "upstream": {
+    "name": "rustfft",
+    "version": "6.4.1",
+    "repository": "https://github.com/ejmahler/RustFFT",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12004734366262889599"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "fortune-sweepline-voronoi",
+  "category": "Geometry",
+  "description": "Computes exact 2D Voronoi diagrams in O(n log n) time by tracking parabolic arc intersections across a sweep line.",
+  "algorithm": "Fortune sweep-line parabolic beachline Voronoi",
+  "data_structure": "Site/circle priority min-heap and beachline arc tree",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm) + wasm-opt 130 (-O3)",
+  "opt_profile": "release --target wasm + wasm-opt -O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "reference-types",
+    "multi-value",
+    "sign-extension",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1898367161486624972"
+  ],
+  "license": "MIT"
+}

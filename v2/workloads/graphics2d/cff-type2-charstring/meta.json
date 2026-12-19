@@ -1,0 +1,35 @@
+{
+  "name": "cff-type2-charstring",
+  "category": "2D Graphics & Rendering",
+  "description": "OpenType CFF/CFF2 Type-2 CharString bytecode interpreter executing relative cubic curves, subroutine calls, flex curves, and stem-hint zones.",
+  "algorithm": "OpenType CFF Type-2 CharString stack VM + hints",
+  "data_structure": "Type-2 operand stack + flex/hintmask stem zones",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3s --runtime stub --noAssert --converge --enable simd)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14204150333077925791"
+  ],
+  "license": "MIT"
+}

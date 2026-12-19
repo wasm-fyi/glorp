@@ -1,0 +1,36 @@
+{
+  "name": "mcl-particle-filter-amcl",
+  "category": "Robotics, Control & SLAM",
+  "description": "Localizes mobile robots globally in 2D floorplans using LiDAR likelihood fields and KLD-adaptive particle counts.",
+  "algorithm": "KLD-sampling Adaptive Monte Carlo Localization",
+  "data_structure": "2000-particle pose pool, likelihood field, low-var resample",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --runtime stub --noAssert --enable simd,bulk-memory)",
+  "opt_profile": "-O3 --enable simd --enable bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "multi-value",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4392034422994151026"
+  ],
+  "license": "MIT"
+}

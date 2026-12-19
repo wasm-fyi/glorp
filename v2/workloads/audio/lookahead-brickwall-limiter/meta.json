@@ -1,0 +1,31 @@
+{
+  "name": "lookahead-brickwall-limiter",
+  "category": "Audio Synthesis & DSP",
+  "description": "Prevents digital clipping transparently using a 5ms lookahead delay line and O(1) monotonic deque max-peak tracker.",
+  "algorithm": "Sliding-maximum lookahead zero-overshoot limiter",
+  "data_structure": "Monotonic deque peak detector and lookahead FIFO",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3s --runtime stub --noAssert --converge --enable simd)",
+  "opt_profile": "-O3s --enable simd --converge",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6959331981460633385"
+  ],
+  "license": "MIT"
+}

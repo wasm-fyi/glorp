@@ -1,0 +1,35 @@
+{
+  "name": "delay-dde-bogacki",
+  "category": "Scientific Computing",
+  "description": "Integrates biological feedback delay differential equations (DDEs) using Hermite history interpolation and propagated derivative jumps.",
+  "algorithm": "Retarded delay differential equation RK23",
+  "data_structure": "Circular Hermite cubic history ring buffer and discontinuity tracking",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (--target wasm32 --use-stdlib=no -O3) + clang 23.1.7 (--target=wasm32 -O3 +simd128)",
+  "opt_profile": "-O3 --target wasm32 +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5898821391141673943"
+  ],
+  "license": "MIT"
+}

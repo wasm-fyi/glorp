@@ -1,0 +1,31 @@
+{
+  "name": "stewart-gough-parallel-ik",
+  "category": "Robotics, Control & SLAM",
+  "description": "Controls 6-DOF flight-simulator hexapod actuators and solves forward platform pose from strut encoders.",
+  "algorithm": "6-DOF Stewart-Gough hexapod IK and Newton FK",
+  "data_structure": "6-strut actuator lengths and 6x6 Newton-Raphson FK",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast -mcpu=generic +simd128+bulk_memory)",
+  "opt_profile": "ReleaseFast -mcpu=generic+simd128+bulk_memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11176321330811387272"
+  ],
+  "license": "MIT"
+}

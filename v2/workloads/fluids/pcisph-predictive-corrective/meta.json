@@ -1,0 +1,31 @@
+{
+  "name": "pcisph-predictive-corrective",
+  "category": "Fluids & Continuum Mechanics",
+  "description": "Enforces strict liquid incompressibility at large timesteps via iterative predictive-corrective pressure updates.",
+  "algorithm": "Solenthaler Predictive-Corrective Incompressible SPH",
+  "data_structure": "SoA particle positions, density errors, and hash cells",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown -C opt-level=3 -C target-feature=+simd128)",
+  "opt_profile": "release -C opt-level=3 -C target-feature=+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glam + xxhash-rust + libm",
+    "version": "0.29.3 + 0.8.21 + 0.2.16",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16924751365814746613"
+  ],
+  "license": "MIT"
+}

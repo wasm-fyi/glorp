@@ -1,0 +1,37 @@
+{
+  "name": "quantum-density-kraus",
+  "description": "Simulates decoherence, amplitude damping, and depolarizing noise channels on open multi-qubit density matrices.",
+  "category": "Scientific Computing",
+  "algorithm": "Open quantum density-matrix Kraus channel",
+  "data_structure": "2^n x 2^n Hermitian density matrix and Kraus operator sum",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msimd128 +bulk-memory +sign-ext +nontrapping-fptoint +reference-types +multivalue)",
+  "opt_profile": "-O3 -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1425663419675385549"
+  ],
+  "license": "MIT"
+}

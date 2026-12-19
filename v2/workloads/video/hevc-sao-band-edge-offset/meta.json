@@ -1,0 +1,31 @@
+{
+  "name": "hevc-sao-band-edge-offset",
+  "category": "Video Codecs & Processing",
+  "description": "Reduces ringing and banding artifacts in reconstructed CTUs by adding classified sample offsets.",
+  "algorithm": "Sample Adaptive Offset band and edge classifier",
+  "data_structure": "CTU-level 4-class offset table and 32-band histogram",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:speed -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-o:speed -target:js_wasm32 +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10545936963507813503"
+  ],
+  "license": "MIT"
+}

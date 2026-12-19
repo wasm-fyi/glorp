@@ -1,0 +1,44 @@
+{
+  "name": "ekf-6dof-pose-estimator",
+  "category": "Robotics, Control & SLAM",
+  "description": "Fuses IMU, wheel odometry, and GPS/barometer updates in real time using Joseph-form covariance updates.",
+  "algorithm": "Extended Kalman Filter 6-DOF SE(3) pose fusion",
+  "data_structure": "15x15 covariance matrix and Cholesky/Joseph update",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msimd128 -mbulk-memory -msign-ext)",
+  "opt_profile": "-Os -mbulk-memory",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2712837185558079823"
+  ],
+  "license": "MIT"
+}

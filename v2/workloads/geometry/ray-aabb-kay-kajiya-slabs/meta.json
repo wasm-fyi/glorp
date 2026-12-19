@@ -1,0 +1,31 @@
+{
+  "name": "ray-aabb-kay-kajiya-slabs",
+  "description": "Tests 256 3D rays against 256 contiguous 4-wide SoA AABB packets (524,288 ray-AABB tests across primary and bulk-memory-cloned translated instances) using branchless simd128 Kay-Kajiya min/max slab clipping and reciprocal ray directions.",
+  "category": "Computational Geometry",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse) + wasm-opt 130 (-O3 --enable-simd --enable-bulk-memory)",
+  "opt_profile": "wasm-tools parse + wasm-opt -O3 --enable-simd",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5502898856764927093"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "block-solver-2point-contact",
+  "category": "Physics & Simulation",
+  "description": "Eliminates teetering instability in 2D/3D resting box edges by solving two contact points simultaneously.",
+  "algorithm": "2x2 block matrix simultaneous contact solver",
+  "data_structure": "2x2 effective-mass inverse and LCP quadrant check",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -fno-exceptions -fno-rtti)",
+  "opt_profile": "-O3 -msimd128 -fno-exceptions",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9895388092884898041"
+  ],
+  "license": "MIT"
+}

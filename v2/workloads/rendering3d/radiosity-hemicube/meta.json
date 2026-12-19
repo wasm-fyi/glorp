@@ -1,0 +1,34 @@
+{
+  "name": "radiosity-hemicube",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Progressive-refinement Hemicube Radiosity global illumination solver shooting unshot patch energy onto hemicube buffers via SIMD128.",
+  "algorithm": "Progressive-refinement Hemicube Radiosity solver",
+  "data_structure": "Patch mesh + 5-face hemicube delta form-factor raster",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm) + wasm-opt 130 (-O3)",
+  "opt_profile": "moon-release-wasm",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5876582821299686325"
+  ],
+  "license": "MIT"
+}

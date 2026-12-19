@@ -1,0 +1,34 @@
+{
+  "name": "sph-boundary-akinci-psi",
+  "category": "Fluids & Physics",
+  "description": "Prevents SPH fluid leaking and handles arbitrary moving triangle boundaries cleanly via Akinci psi weights.",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=z -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4323751094015550780"
+  ],
+  "license": "MIT"
+}

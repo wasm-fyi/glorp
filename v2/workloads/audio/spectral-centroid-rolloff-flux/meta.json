@@ -1,0 +1,35 @@
+{
+  "name": "spectral-centroid-rolloff-flux",
+  "description": "Computes spectral centroid, spread, flatness, rolloff, and crest factor per frame for music information retrieval.",
+  "category": "Audio & DSP",
+  "algorithm": "Real-time FFT timbre descriptor extractor",
+  "data_structure": "Power spectrum slice and cumulative energy sum",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release --opt:speed) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -msign-ext)",
+  "opt_profile": "-d:release --opt:speed -t:-msimd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "saturating-float-to-int",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5899639929081568657"
+  ],
+  "license": "MIT"
+}

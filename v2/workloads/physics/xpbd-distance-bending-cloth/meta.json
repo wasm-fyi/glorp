@@ -1,0 +1,36 @@
+{
+  "name": "xpbd-distance-bending-cloth",
+  "description": "Simulates stiff, framerate-independent woven cloth using Extended Position Based Dynamics in SIMD batches.",
+  "category": "Physics & Simulation",
+  "algorithm": "Macklin XPBD compliance-weighted cloth solver",
+  "data_structure": "Graph-colored distance/dihedral constraint batches",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --runtime stub --noAssert --enable simd --enable bulk-memory)",
+  "opt_profile": "-O3 --enable simd --enable bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-f2i",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15204499755817070888"
+  ],
+  "license": "MIT"
+}

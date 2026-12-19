@@ -1,0 +1,34 @@
+{
+  "name": "meshlet-cull-cluster",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Mesh-shader-style 64-vertex/124-triangle meshlet culler rejecting backfacing clusters via normal cones and bounding spheres before rasterization.",
+  "algorithm": "64-vtx/124-tri meshlet cone-normal & frustum cull",
+  "data_structure": "Packed meshlet bounds + normal-cone cluster table",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "tinygo-opt-z",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12643688802854141795"
+  ],
+  "license": "MIT"
+}

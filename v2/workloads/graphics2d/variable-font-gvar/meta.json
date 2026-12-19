@@ -1,0 +1,35 @@
+{
+  "name": "variable-font-gvar",
+  "category": "2D Graphics & Rendering",
+  "description": "Variable Font `fvar`/`avar`/`gvar` outline interpolator blending normalized designspace axis coordinates and IUP delta-interpolating glyph points.",
+  "algorithm": "OpenType fvar/avar/gvar phantom-point morphing",
+  "data_structure": "Variation axis tuples + sparse delta point tables",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types)",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18291920801063172328"
+  ],
+  "license": "MIT"
+}

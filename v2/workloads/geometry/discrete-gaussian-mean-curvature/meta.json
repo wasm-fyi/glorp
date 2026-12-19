@@ -1,0 +1,30 @@
+{
+  "name": "discrete-gaussian-mean-curvature",
+  "category": "Computational Geometry & Meshes",
+  "description": "Estimates discrete Gaussian and mean curvature tensors on triangle meshes using mixed Voronoi cell areas.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --enable simd --enable bulk-memory --runtime stub)",
+  "opt_profile": "-O3 --enable simd --enable bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2364445699928608482"
+  ],
+  "license": "MIT"
+}

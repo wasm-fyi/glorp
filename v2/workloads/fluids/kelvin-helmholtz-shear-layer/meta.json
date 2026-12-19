@@ -1,0 +1,34 @@
+{
+  "name": "kelvin-helmholtz-shear-layer",
+  "description": "Reproduces billowing Kelvin-Helmholtz shear-instability cat's-eye vortices along stratified atmospheric and oceanic layers using an incompressible Boussinesq projection solver with counter-flowing shear jets and passive scalar tracer advection.",
+  "category": "Fluid Dynamics & PDEs",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory) + wasm-opt -O3",
+  "opt_profile": "-d:release --opt:speed -t:-msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14217407037973886880"
+  ],
+  "license": "MIT"
+}

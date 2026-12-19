@@ -1,0 +1,34 @@
+{
+  "name": "kabsch-umeyama-rigid-align",
+  "category": "Geometry",
+  "description": "Finds the optimal rotation, translation, and uniform scale aligning two 3D point sets in closed form.",
+  "algorithm": "Kabsch-Umeyama SVD optimal point-set alignment",
+  "data_structure": "3x3 cross-covariance matrix and Jacobi SVD solver",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C target-feature=+simd128)",
+  "opt_profile": "release -C opt-level=3 -C target-feature=+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glam + libm",
+    "version": "0.29.3 / 0.2.16",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8672440073061096890"
+  ],
+  "license": "MIT"
+}

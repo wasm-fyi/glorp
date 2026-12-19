@@ -1,0 +1,36 @@
+{
+  "name": "euclidean-cluster-kdtree-seg",
+  "category": "Robotics, Control & SLAM",
+  "description": "Groups non-ground LiDAR points into discrete pedestrian, cyclist, and vehicle bounding-box clusters.",
+  "algorithm": "KD-tree Euclidean spatial obstacle clustering",
+  "data_structure": "Flat 3D KD-tree and BFS cluster label queue",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-Oz --runtime stub --noAssert --enable bulk-memory,simd,multi-value)",
+  "opt_profile": "-Oz --enable bulk-memory",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value",
+    "simd128",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3557828332280119195"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "morton-radix-broadphase",
+  "category": "Physics & Simulation",
+  "description": "Sorts thousands of dynamic AABBs along a Z-order curve via linear radix sort for cache-local sweep overlap.",
+  "algorithm": "32-bit Morton-sorted radix broadphase pair finder",
+  "data_structure": "30-bit Morton code array and 8-bit radix sort passes",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 + wasm-opt 130 (-O3 --enable-simd)",
+  "opt_profile": "wasm-tools parse + wasm-opt -O3 --enable-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16447270155361127667"
+  ],
+  "license": "MIT"
+}

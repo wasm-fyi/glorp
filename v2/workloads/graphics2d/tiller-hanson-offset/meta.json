@@ -1,0 +1,35 @@
+{
+  "name": "tiller-hanson-offset",
+  "category": "2D Graphics & Rendering",
+  "description": "Tiller-Hanson parallel Bézier curve offsetter adaptively subdividing cubic segments where offset curvature diverges or cusps occur.",
+  "algorithm": "Tiller-Hanson adaptive cubic Bézier offsetter",
+  "data_structure": "Subdivision flatness queue + cusp self-intersect trim",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint,reference-types -o:size -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "odin-size-freestanding",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15840328682577205049"
+  ],
+  "license": "MIT"
+}

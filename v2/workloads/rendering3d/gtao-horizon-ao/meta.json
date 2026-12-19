@@ -1,0 +1,35 @@
+{
+  "name": "gtao-horizon-ao",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Jimenez Ground-Truth Ambient Occlusion (GTAO) integrating exact hemisphere visibility horizons across depth slices via SIMD128.",
+  "algorithm": "Jimenez GTAO multi-slice horizon integrator",
+  "data_structure": "SIMD128 horizon angle search + multi-bounce approx",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint,+reference-types,+multivalue -O3)",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8853086767759092519"
+  ],
+  "license": "MIT"
+}

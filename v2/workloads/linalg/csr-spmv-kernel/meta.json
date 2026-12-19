@@ -1,0 +1,32 @@
+{
+  "name": "csr-spmv-kernel",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Executes multiple sparse matrix-vector products y = A*x + beta*y over procedural finite-element CSR graphs with row-length bucketing.",
+  "algorithm": "Compressed Sparse Row (CSR) SpMV",
+  "data_structure": "CSR row_ptr, col_idx, values and dense vector",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse, handwritten Wasm 2.0 WAT + simd128 + bulk-memory + multi-value)",
+  "opt_profile": "handwritten-wasm2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1426073732634764685"
+  ],
+  "license": "MIT"
+}

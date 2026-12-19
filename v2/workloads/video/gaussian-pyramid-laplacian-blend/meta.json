@@ -1,0 +1,31 @@
+{
+  "name": "gaussian-pyramid-laplacian-blend",
+  "category": "Video Codecs & Processing",
+  "description": "Stitches panoramic or composite video streams seamlessly across exposure boundaries by blending frequency bands separately.",
+  "algorithm": "Burt-Adelson multi-band Laplacian seam blender",
+  "data_structure": "6-level Gaussian/Laplacian pyramids and feather mask",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint,multivalue -o:aggressive -no-bounds-check -no-entry-point)",
+  "opt_profile": "-o:aggressive +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "109778307740181832"
+  ],
+  "license": "MIT"
+}

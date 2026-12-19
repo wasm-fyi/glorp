@@ -1,0 +1,35 @@
+{
+  "name": "bvh-binned-builder",
+  "description": "Fast Wald binned-SAH BVH builder paired with Morton-sorted hierarchical LBVH treelet optimization for rapid dynamic scene rebuilds.",
+  "category": "Rendering & 3D Graphics",
+  "algorithm": "Wald 12-bin SAH BVH builder + HLBVH Morton pass",
+  "data_structure": "30-bit Morton codes + 12-bin sweep SAH evaluator",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 -O3 -> clang 23.1.7 (--target=wasm32 -O3 +simd128 +bulk-memory +sign-ext +multivalue)",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17728196006758086199"
+  ],
+  "license": "MIT"
+}

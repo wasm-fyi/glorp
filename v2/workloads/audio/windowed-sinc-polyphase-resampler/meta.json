@@ -1,0 +1,31 @@
+{
+  "name": "windowed-sinc-polyphase-resampler",
+  "category": "Audio & DSP",
+  "description": "Resamples audio between arbitrary rates (e.g. 44.1kHz to 48kHz) with >100dB stopband rejection via simd128.",
+  "algorithm": "Kaiser-windowed sinc polyphase sample rate converter",
+  "data_structure": "64-phase 32-tap sinc filter bank and fractional phase",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 2 --converge --noAssert --runtime stub +simd +bulk-memory +sign-extension)",
+  "opt_profile": "-Oz --enable bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3376637287797694917"
+  ],
+  "license": "MIT"
+}

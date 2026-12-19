@@ -1,0 +1,35 @@
+{
+  "name": "velocity-verlet-nbody",
+  "category": "Scientific Computing",
+  "description": "Integrates 128-body gravitational solar-system dynamics with time-reversible Velocity Verlet preserving energy and angular momentum.",
+  "algorithm": "Symplectic Velocity Verlet gravitational N-body",
+  "data_structure": "SoA 3D position/velocity/acceleration f64 buffers",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types)",
+  "opt_profile": "-Os -msimd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16960425364244982993"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "woff2-brotli-sfnt",
+  "category": "2D Graphics & Rendering",
+  "description": "WOFF2 font container unpacker reconstructing compact variable-length `glyf`/`loca` coordinate streams into standard SFNT OpenType tables.",
+  "algorithm": "WOFF2 transformed glyf/loca SFNT reconstructor",
+  "data_structure": "4-stream WOFF2 glyph decoder + SFNT checksum table",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "brotli",
+    "version": "v1.1.0",
+    "repository": "https://github.com/google/brotli",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9993464977401472619"
+  ],
+  "license": "MIT"
+}

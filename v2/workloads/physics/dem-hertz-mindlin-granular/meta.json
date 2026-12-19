@@ -1,0 +1,31 @@
+{
+  "name": "dem-hertz-mindlin-granular",
+  "category": "Physics & Simulation",
+  "description": "Simulates thousands of colliding sand, gravel, and pharmaceutical grains with nonlinear Hertzian contact stiffness.",
+  "algorithm": "Discrete Element Method Hertz-Mindlin granular sim",
+  "data_structure": "Spatial-hash grain grid and tangential history map",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -Os -release -mattr=+simd128,+sign-ext)",
+  "opt_profile": "-Os -release",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7837714798601398339"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "oidn-atrous-denoise",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "À-Trous 5-iteration edge-stopping wavelet denoiser cleaning noisy Monte Carlo path-tracer renders using albedo and normal guide buffers via SIMD128.",
+  "algorithm": "Edge-stopping À-Trous 5-tap wavelet path denoiser",
+  "data_structure": "Albedo/Normal/Depth edge-stopping variance filter",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=z +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +reference-types +multivalue)",
+  "opt_profile": "release-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glam",
+    "version": "0.29.3",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14879745215381851696"
+  ],
+  "license": "MIT"
+}

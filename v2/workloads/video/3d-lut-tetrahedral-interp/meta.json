@@ -1,0 +1,31 @@
+{
+  "name": "3d-lut-tetrahedral-interp",
+  "category": "Video Codecs & Processing",
+  "description": "Applies film-emulation color grades accurately with minimal banding using 3D tetrahedral simplex interpolation.",
+  "algorithm": "33x33x33 3D LUT tetrahedral color grader",
+  "data_structure": "35,937-entry RGB float LUT and 6-simplex sorter",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O2 -mbulk-memory -msimd128 -msign-ext)",
+  "opt_profile": "-O2 -mbulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5394464878193466333"
+  ],
+  "license": "MIT"
+}

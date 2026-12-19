@@ -1,0 +1,31 @@
+{
+  "name": "schrodinger-split-operator-qm",
+  "category": "Physics & Simulation",
+  "description": "Evolves 2D quantum tunneling and double-slit interference wavepackets unitarily via split-operator FFTs.",
+  "algorithm": "FFT split-step 2D quantum wavepacket solver",
+  "data_structure": "Complex 2D wavefunction psi grid and V(x,y) potential",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-Oz --runtime stub --enable simd,bulk-memory,sign-extension)",
+  "opt_profile": "-Oz --enable bulk-memory",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2051669071181153951"
+  ],
+  "license": "MIT"
+}

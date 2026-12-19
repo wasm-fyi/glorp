@@ -1,0 +1,35 @@
+{
+  "name": "radiative-transfer-mc",
+  "description": "Traces photon packets through anisotropic participating media using Henyey-Greenstein phase sampling and track-length estimators.",
+  "category": "Scientific Computing",
+  "algorithm": "Monte Carlo photon radiative transfer",
+  "data_structure": "3D voxel absorption/scattering optical-depth grid and Henyey-Greenstein",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable simd --noAssert --runtime stub)",
+  "opt_profile": "--optimize --enable simd --noAssert --runtime stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9166899015510867887"
+  ],
+  "license": "MIT"
+}

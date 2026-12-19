@@ -1,0 +1,30 @@
+{
+  "name": "cotangent-laplacian-implicit-fair",
+  "category": "Computational Geometry & Meshes",
+  "description": "Smooths irregular triangle meshes proportionally to mean curvature using cotangent weights and Conjugate Gradient.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mbulk-memory -msimd128 -msign-ext)",
+  "opt_profile": "-Os -mbulk-memory",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1024126739455513616"
+  ],
+  "license": "MIT"
+}

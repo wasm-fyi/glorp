@@ -1,0 +1,30 @@
+{
+  "name": "concave-hull-knearest",
+  "category": "Computational Geometry & Meshes",
+  "description": "Reconstructs tight concave envelopes around scattered 2D point clouds by marching k-nearest angular neighbors.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm + wasm-opt -O3)",
+  "opt_profile": "release --target wasm + wasm-opt -O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8904682888600491870"
+  ],
+  "license": "MIT"
+}

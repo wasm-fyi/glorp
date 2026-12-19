@@ -1,0 +1,35 @@
+{
+  "name": "hi-z-occlusion-cull",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Software Hierarchical-Z (Hi-Z) occlusion culler building a conservative max-depth mipmap pyramid and rejecting occluded bounding boxes via SIMD128.",
+  "algorithm": "Hierarchical-Z (Hi-Z) mipmap depth culler (SIMD)",
+  "data_structure": "Max-depth mip pyramid + projected AABB depth test",
+  "language": "C",
+  "compiler": "clang 23 (LLVM wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16349651278479016381"
+  ],
+  "license": "MIT"
+}

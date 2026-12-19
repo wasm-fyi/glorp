@@ -1,0 +1,31 @@
+{
+  "name": "gammatone-auditory-filterbank",
+  "category": "Audio Synthesis & DSP",
+  "description": "Models human basilar-membrane frequency selectivity across 32 ERB bands via SIMD-vectorized 4th-order IIR stages.",
+  "algorithm": "Patterson 4th-order IIR gammatone cochlea bank",
+  "data_structure": "32-channel ERB-spaced complex IIR filter states",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types -mmutable-globals)",
+  "opt_profile": "-Os -mbulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12846921360920511849"
+  ],
+  "license": "MIT"
+}

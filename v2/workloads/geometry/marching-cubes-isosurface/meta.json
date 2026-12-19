@@ -1,0 +1,33 @@
+{
+  "name": "marching-cubes-isosurface",
+  "category": "Geometry",
+  "description": "Extracts triangle meshes from volumetric scalar fields using SIMD cube corner classification and edge interpolation.",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 llc (-O2 +simd128 +bulk-memory +nontrapping-fptoint)",
+  "opt_profile": "-O2 --wasm-bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3491445819816528812"
+  ],
+  "license": "MIT"
+}

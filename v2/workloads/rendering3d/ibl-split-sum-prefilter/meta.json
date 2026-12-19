@@ -1,0 +1,34 @@
+{
+  "name": "ibl-split-sum-prefilter",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Epic Games Split-Sum Image-Based Lighting (IBL) preprocessor generating GGX roughness-convolved cubemap mips and the 2D scale/bias BRDF LUT.",
+  "algorithm": "Split-Sum GGX cubemap prefilter + 2D BRDF LUT",
+  "data_structure": "Hammersley QMC mip convolution + 256x256 DFG LUT",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm) + wasm-opt 130 (-O3)",
+  "opt_profile": "moon-release-wasm",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10544882868139395717"
+  ],
+  "license": "MIT"
+}

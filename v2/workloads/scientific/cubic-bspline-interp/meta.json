@@ -1,0 +1,35 @@
+{
+  "name": "cubic-bspline-interp",
+  "category": "Scientific Computing",
+  "description": "Constructs C^2-continuous cubic B-splines over scattered or uniform knots and evaluates multi-point derivatives.",
+  "algorithm": "Not-a-knot & clamped cubic B-spline interp",
+  "data_structure": "Knot vector, B-spline control points and tridiagonal solver",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc -d:useMalloc) -> clang 23.1.7 (--target=wasm32 -O3 +simd128) + wasm-opt -O3",
+  "opt_profile": "-d:release --opt:speed --mm:arc +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14829248154857661503"
+  ],
+  "license": "MIT"
+}

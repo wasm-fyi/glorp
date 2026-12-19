@@ -1,0 +1,39 @@
+{
+  "name": "orca-reciprocal-vel-obstacle",
+  "category": "Robotics, Control & SLAM",
+  "description": "Guarantees oscillation-free reciprocal collision avoidance across hundreds of holonomic robots and drones.",
+  "algorithm": "Van den Berg ORCA linear-program crowd avoider",
+  "data_structure": "Per-agent half-plane constraints and 2D incremental LP",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -flto -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12097686982045705979"
+  ],
+  "license": "MIT"
+}

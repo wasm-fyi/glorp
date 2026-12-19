@@ -1,0 +1,31 @@
+{
+  "name": "nv12-p010-10bit-unpack",
+  "category": "Video Codecs & Processing",
+  "description": "Unpacks 10-bit semi-planar HDR video buffers into linear RGB float buffers using SIMD shift and multiply lanes.",
+  "algorithm": "10-bit P010 semi-planar YUV to linear float16/32",
+  "data_structure": "Bit-shifted uint16 UV plane and 10-bit BT.2020 matrix",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -msimd128 -mbulk-memory -mmultivalue)",
+  "opt_profile": "-d:release --opt:size",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13713980686331738303"
+  ],
+  "license": "MIT"
+}

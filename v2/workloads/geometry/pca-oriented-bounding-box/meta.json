@@ -1,0 +1,34 @@
+{
+  "name": "pca-oriented-bounding-box",
+  "category": "Geometry",
+  "description": "Extracts principal axes of 3D point clouds via SIMD covariance reduction and Jacobi diagonalization for tight OBBs.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 2 --converge --noAssert --runtime stub, wasm2)",
+  "opt_profile": "-Oz --enable bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "nontrapping-f2i",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14890252388749252846"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,20 @@
+[package]
+name = "hierarchical-spatial-grid"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+glam = { version = "0.29.3", default-features = false, features = ["libm"] }
+rustc-hash = { version = "2.1.5", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

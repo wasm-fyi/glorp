@@ -1,0 +1,35 @@
+{
+  "name": "esm-moment-shadows",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "4-Moment Shadow Mapping (MSM) solving Hamburger moment bounds per pixel for leak-free hardware-filterable soft shadows.",
+  "algorithm": "4-moment Hamburger MSM filterable soft shadows",
+  "data_structure": "4-moment Cholesky Hamburger solver + mip-filtered map",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types -mmutable-globals -nostdlib)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15710500454301387403"
+  ],
+  "license": "MIT"
+}

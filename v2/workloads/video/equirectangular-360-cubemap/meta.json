@@ -1,0 +1,35 @@
+{
+  "name": "equirectangular-360-cubemap",
+  "category": "Video Codecs & Processing",
+  "description": "Reprojects 360 VR equirectangular video frames into distortion-free 6-face cubemap or EAC layouts.",
+  "algorithm": "360-degree equirectangular to cubemap projector",
+  "data_structure": "6-face spherical direction lookup and bicubic sampler",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --opt:speed --mm:none) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mnontrapping-fptoint)",
+  "opt_profile": "-d:danger --opt:speed -t:-msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7530238408522719861"
+  ],
+  "license": "MIT"
+}

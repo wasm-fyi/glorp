@@ -1,0 +1,32 @@
+{
+  "name": "minkowski-sum-convolution",
+  "category": "Geometry",
+  "description": "Computes exact Minkowski sums of non-convex 2D polygons by convolving directed boundary cycles and extracting outer faces.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "release --target wasm",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value",
+    "reference-types",
+    "sign-extension",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17768866907111144444"
+  ],
+  "license": "MIT"
+}

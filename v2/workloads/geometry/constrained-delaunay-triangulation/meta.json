@@ -1,0 +1,30 @@
+{
+  "name": "constrained-delaunay-triangulation",
+  "category": "Computational Geometry & Meshes",
+  "description": "Enforces mandatory boundary and hole edges inside a 2D Delaunay triangulation through local Lawson edge flips.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "release --target wasm",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15732706419773826930"
+  ],
+  "license": "MIT"
+}

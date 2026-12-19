@@ -1,0 +1,31 @@
+{
+  "name": "true-peak-4x-oversample-meter",
+  "category": "Audio & DSP",
+  "description": "Detects inter-sample DAC clipping peaks via 4x polyphase FIR oversampling in real-time mastering chains.",
+  "algorithm": "ITU-R BS.1770 4x polyphase true-peak detector",
+  "data_structure": "4-phase 12-tap FIR polyphase coefficient bank",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -msimd128 -msign-ext)",
+  "opt_profile": "-d:release --opt:size",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14683321180310328643"
+  ],
+  "license": "MIT"
+}

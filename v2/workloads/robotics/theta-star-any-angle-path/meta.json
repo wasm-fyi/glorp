@@ -1,0 +1,34 @@
+{
+  "name": "theta-star-any-angle-path",
+  "category": "Robotics, Control & SLAM",
+  "description": "Produces shorter, smooth-turning any-angle robot paths on 2D grids without post-hoc corner-cutting artifacts.",
+  "algorithm": "Line-of-sight Theta* any-angle grid path planner",
+  "data_structure": "Grid parent pointers and supercover Bresenham LOS",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types)",
+  "opt_profile": "-O2 --wasm-bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10045463203990701922"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "hilbert-analytic-ssb-shifter",
+  "category": "Audio Synthesis & DSP",
+  "description": "Shifts all audio frequencies by a constant Hertz offset without harmonic distortion using analytic I/Q signals.",
+  "algorithm": "90-degree phase-splitting Hilbert SSB shifter",
+  "data_structure": "Dual-branch 6-stage all-pass IIR quadrature pair",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint,multivalue -o:aggressive -no-entry-point)",
+  "opt_profile": "-o:aggressive +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5196461540395256126"
+  ],
+  "license": "MIT"
+}

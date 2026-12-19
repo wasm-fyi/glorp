@@ -1,0 +1,35 @@
+{
+  "name": "diffusion-curves-2d",
+  "category": "2D Graphics & Rendering",
+  "description": "Orzan 2D vector Diffusion Curves rasterizer solving the harmonic Laplace equation across multi-level V-cycle multigrid pyramids via SIMD128.",
+  "algorithm": "Orzan 2D vector diffusion curves multigrid",
+  "data_structure": "V-cycle Jacobi multigrid solver + rasterized curve BC",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint)",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11764604200703885003"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "phase-correlation-fft-shift",
+  "category": "Video Codecs & Processing",
+  "description": "Estimates global sub-pixel frame translation robustly under illumination changes via normalized cross-power phase peaks.",
+  "algorithm": "Sub-pixel FFT cross-power spectrum shift tracker",
+  "data_structure": "2D Hann-windowed real FFT and quadratic peak fitter",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=z -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6096602503376016838"
+  ],
+  "license": "MIT"
+}

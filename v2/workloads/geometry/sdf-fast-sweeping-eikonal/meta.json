@@ -1,0 +1,36 @@
+{
+  "name": "sdf-fast-sweeping-eikonal",
+  "category": "Geometry",
+  "description": "Solves the nonlinear Eikonal equation |grad u|=1 across 3D grids in eight directional Gauss-Seidel sweeps.",
+  "algorithm": "Zhao Gauss-Seidel Fast Sweeping Eikonal SDF solver",
+  "data_structure": "3D dense grid and 8 alternating directional sweep loops",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm) + wasm-opt -O3",
+  "opt_profile": "release --target wasm + wasm-opt -O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "reference-types",
+    "multi-value",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14629184113928556675"
+  ],
+  "license": "MIT"
+}

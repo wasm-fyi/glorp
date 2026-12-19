@@ -1,0 +1,35 @@
+{
+  "name": "sbc-bluetooth-subband-codec",
+  "description": "Encodes and decodes Bluetooth A2DP SBC audio frames using polyphase subband decomposition and scale-factor quantizing.",
+  "category": "Audio & DSP",
+  "algorithm": "Bluetooth A2DP 8-subband polyphase SBC codec",
+  "data_structure": "80-tap cosine analysis filterbank and bitpool allocator",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 llc (-O3 +bulk-memory +multi-value +simd128)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value",
+    "simd128",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16952979330351466500"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "jump-point-search-jps",
+  "category": "Robotics, Control & SLAM",
+  "description": "Speeds up uniform-cost 2D grid pathfinding by an order of magnitude via symmetry-breaking straight/diagonal jumps.",
+  "algorithm": "Harabor-Grastien Jump Point Search grid planner",
+  "data_structure": "Bitpacked occupancy rows and forced-neighbor jump scan",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:speed -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint)",
+  "opt_profile": "-o:speed -target:js_wasm32 +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14864515116272991088"
+  ],
+  "license": "MIT"
+}

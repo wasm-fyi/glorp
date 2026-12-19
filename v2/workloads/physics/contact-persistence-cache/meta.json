@@ -1,0 +1,31 @@
+{
+  "name": "contact-persistence-cache",
+  "category": "Physics & Simulation",
+  "description": "Warm-starts sequential impulse solvers across frames while pruning drifted points and maximizing manifold area.",
+  "algorithm": "4-point contact manifold warm-starting cache",
+  "data_structure": "Hash-keyed body-pair manifold table and impulse cache",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:size -no-bounds-check -no-entry-point)",
+  "opt_profile": "-o:size -no-bounds-check",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17669308627323081749"
+  ],
+  "license": "MIT"
+}

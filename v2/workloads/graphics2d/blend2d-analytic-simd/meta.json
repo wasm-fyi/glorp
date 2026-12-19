@@ -1,0 +1,35 @@
+{
+  "name": "blend2d-analytic-simd",
+  "category": "2D Graphics & Rendering",
+  "description": "Blend2D-inspired analytic 2D vector rasterizer accumulating sub-pixel edge cells and computing scanline alpha coverage via SIMD128 prefix sums.",
+  "algorithm": "Blend2D-style cell-coverage analytic raster",
+  "data_structure": "Sparse cell-cover/area buffer + SIMD128 prefix scan",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown -C opt-level=z -C target-feature=+simd128,+bulk-memory)",
+  "opt_profile": "release-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "kurbo + libm",
+    "version": "0.11.3 / 0.2.16",
+    "repository": "https://github.com/linebender/kurbo",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12384367426851695037"
+  ],
+  "license": "MIT"
+}

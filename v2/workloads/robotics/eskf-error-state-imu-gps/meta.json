@@ -1,0 +1,50 @@
+{
+  "name": "eskf-error-state-imu-gps",
+  "category": "Robotics, Control & SLAM",
+  "description": "Tracks high-rate drone 6-DOF state accurately by linearizing small attitude errors on the SO(3) manifold.",
+  "algorithm": "Error-State Quaternion Kalman Filter IMU+GNSS",
+  "data_structure": "15-state error covariance and tangent-space SO(3) reset",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 +simd128 +nontrapping-fptoint)",
+  "opt_profile": "release -C opt-level=3 -C target-feature=+simd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "nalgebra",
+      "version": "0.33.3",
+      "repository": "https://github.com/dimforge/nalgebra",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5079789452280071152"
+  ],
+  "license": "MIT"
+}

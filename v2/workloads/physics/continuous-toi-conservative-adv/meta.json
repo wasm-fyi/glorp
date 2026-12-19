@@ -1,0 +1,32 @@
+{
+  "name": "continuous-toi-conservative-adv",
+  "category": "Physics & Simulation",
+  "description": "Prevents fast-spinning bullets and thin planks from tunneling by advancing time-of-impact monotonically.",
+  "algorithm": "Conservative Advancement swept-TOI CCD solver",
+  "data_structure": "Angular velocity bound and iterative GJK distance step",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-Oz --runtime stub --noAssert --converge --enable simd,bulk-memory,multi-value)",
+  "opt_profile": "-Oz --enable bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8706979125687555501"
+  ],
+  "license": "MIT"
+}

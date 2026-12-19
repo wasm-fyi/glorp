@@ -1,0 +1,20 @@
+[package]
+name = "spectral-flux-onset-detector"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+libm = { version = "0.2", default-features = false }
+microfft = { version = "0.6", default-features = false, features = ["size-1024"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

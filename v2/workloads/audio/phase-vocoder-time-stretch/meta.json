@@ -1,0 +1,35 @@
+{
+  "name": "phase-vocoder-time-stretch",
+  "description": "Stretches audio duration and shifts pitch independently while preserving transient vertical phase coherence.",
+  "category": "Audio & DSP",
+  "algorithm": "Laroche-Dolson phase-locked STFT phase vocoder",
+  "data_structure": "Peak-identity phase accumulator and spectral bin map",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:danger --opt:speed) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mnontrapping-fptoint)",
+  "opt_profile": "-d:danger --opt:speed -t:-msimd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9152365656276743002"
+  ],
+  "license": "MIT"
+}

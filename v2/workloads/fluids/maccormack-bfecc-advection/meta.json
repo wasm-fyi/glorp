@@ -1,0 +1,31 @@
+{
+  "name": "maccormack-bfecc-advection",
+  "category": "Fluids & Continuum Mechanics",
+  "description": "Halves numerical dissipation in grid fluid smoke and dye transport using predictor-corrector MacCormack clamping.",
+  "algorithm": "Unconditionally stable MacCormack error advection",
+  "data_structure": "Forward/backward semi-Lagrangian grids and min/max clamp",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 -Os -> clang 23.1.7 (--target=wasm32 -Os -msimd128 -msign-ext)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16744827774765550139"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "split-radix-real-fft",
+  "description": "Sorensen split-radix real-valued 1024-point FFT kernel in pure hand-written WAT using half-length packed complex SIMD128 L-shaped butterflies, radix-4/2 twiddle pyramids, vectorized Hermitian symmetry unpacking, inverse SRFFT round-trip verification, and saturating float-to-int spectral flux quantization.",
+  "category": "Audio & DSP",
+  "language": "WAT",
+  "compiler": "wasm-tools parse + wasm-opt 130 (-O3 --enable-simd)",
+  "opt_profile": "wasm-tools parse + wasm-opt -O3 --enable-simd",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8049449430434811311"
+  ],
+  "license": "MIT"
+}

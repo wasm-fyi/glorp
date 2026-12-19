@@ -1,0 +1,35 @@
+{
+  "name": "qz-generalized-eigen",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Solves generalized eigenvalue problems A*x = lambda*B*x via Hessenberg-triangular reduction, implicit QZ bulge chasing, and deflated eigenvector back-substitution.",
+  "algorithm": "Moler-Stewart QZ generalized Schur algorithm",
+  "data_structure": "Matrix pencil (A, B) Hessenberg-triangular buffers",
+  "language": "C",
+  "compiler": "clang 23 (LLVM wasm32 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-Os -msimd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2358284566373899671"
+  ],
+  "license": "MIT"
+}

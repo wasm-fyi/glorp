@@ -1,0 +1,35 @@
+{
+  "name": "perlin-simplex-2d-simd",
+  "description": "SIMD128 2D Simplex and Perlin gradient noise synthesizer generating 4-octave fractal Brownian motion (fBm) and domain-warped textures.",
+  "category": "2D Graphics & Rendering",
+  "algorithm": "SIMD128 2D Simplex/Perlin gradient noise & fBm",
+  "data_structure": "Permutation LUT + 4-lane vectorized skew/grad dot",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (asc-O3s-stub +simd +bulk-memory +sign-extension +nontrapping-f2i +reference-types +multi-value)",
+  "opt_profile": "asc-O3s-stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1996570423708045270"
+  ],
+  "license": "MIT"
+}

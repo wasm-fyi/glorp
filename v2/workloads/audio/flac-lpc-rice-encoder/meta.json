@@ -1,0 +1,31 @@
+{
+  "name": "flac-lpc-rice-encoder",
+  "category": "Audio Synthesis & DSP",
+  "description": "Encodes lossless 16/24-bit PCM into FLAC frames using optimal LPC residuals and adaptive Golomb-Rice partitions.",
+  "algorithm": "Fixed/LPC predictor with Golomb-Rice FLAC coder",
+  "data_structure": "Autocorrelation LPC selector and bit-writer stream",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:size -no-bounds-check -no-entry-point)",
+  "opt_profile": "-o:size -no-bounds-check",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7130726123021977682"
+  ],
+  "license": "MIT"
+}

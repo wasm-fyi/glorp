@@ -1,0 +1,34 @@
+{
+  "name": "csc-spmv-transpose",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Performs column-oriented sparse matrix-vector multiplication and half-count CSR-to-CSC transposition in linear time.",
+  "algorithm": "Compressed Sparse Column (CSC) SpMV & transpose",
+  "data_structure": "CSC col_ptr, row_idx, values and scatter workspace",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3263870525"
+  ],
+  "license": "MIT"
+}

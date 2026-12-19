@@ -1,0 +1,31 @@
+{
+  "name": "hierarchical-spatial-grid",
+  "category": "Physics & Simulation",
+  "description": "Avoids cell-size pathology in broadphase collision by assigning bodies to hierarchical grid tiers by radius.",
+  "algorithm": "Multi-level hashed grid for varied-size bodies",
+  "data_structure": "4-level power-of-two cell hash tables and bitmasks",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release -C target-feature=+simd128,+bulk-memory,+sign-ext)",
+  "opt_profile": "release -C target-feature=+simd128,+bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "rustc-hash",
+    "version": "2.1.5",
+    "repository": "https://github.com/rust-lang/rustc-hash",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15726569972532778787"
+  ],
+  "license": "MIT"
+}

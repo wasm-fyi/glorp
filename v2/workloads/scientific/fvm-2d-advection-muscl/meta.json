@@ -1,0 +1,34 @@
+{
+  "name": "fvm-2d-advection-muscl",
+  "category": "Scientific Computing",
+  "description": "Transports sharp tracer fronts across 2D velocity fields using second-order TVD MUSCL-Hancock reconstruction and Kurganov-Tadmor fluxes.",
+  "algorithm": "MUSCL-Hancock 2D finite-volume conservation law",
+  "data_structure": "Cartesian cell-averaged field with Van Leer slope limiter",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking) + wasm-opt -O3",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3889254979932650644"
+  ],
+  "license": "MIT"
+}

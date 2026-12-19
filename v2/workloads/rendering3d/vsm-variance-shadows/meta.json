@@ -1,0 +1,35 @@
+{
+  "name": "vsm-variance-shadows",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Variance Shadow Maps (VSM) pipeline pre-filtering depth and squared-depth shadow buffers to evaluate soft Chebyshev occlusion probabilities.",
+  "algorithm": "Variance Shadow Maps (VSM) + Chebyshev bound",
+  "data_structure": "2-moment (z, z^2) separable blurred shadow buffer",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub --enable simd)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8780430147384750580"
+  ],
+  "license": "MIT"
+}

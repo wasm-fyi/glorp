@@ -1,0 +1,43 @@
+{
+  "name": "bem-2d-laplace-galerkin",
+  "category": "Scientific Computing",
+  "description": "Solves interior/exterior Laplace problems solely on boundary elements via singular log-kernel quadrature and dense LU.",
+  "algorithm": "2D Boundary Element Method Laplace potential",
+  "data_structure": "Polygonal boundary panels with analytical log-kernel integration",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types)",
+  "opt_profile": "-O2 -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "277970536124273017"
+  ],
+  "license": "MIT"
+}

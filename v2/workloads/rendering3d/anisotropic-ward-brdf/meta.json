@@ -1,0 +1,35 @@
+{
+  "name": "anisotropic-ward-brdf",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Ward-Duer anisotropic microfacet BRDF shader evaluating elliptical roughness highlights over brushed metal surfaces in WAT SIMD128.",
+  "algorithm": "Ward-Duer & Heidrich-Seidel anisotropic microfacet",
+  "data_structure": "Tangent-bitangent roughness (ax, ay) evaluator",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wat-handwritten",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8206851891043426082"
+  ],
+  "license": "MIT"
+}

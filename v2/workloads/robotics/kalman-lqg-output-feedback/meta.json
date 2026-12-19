@@ -1,0 +1,36 @@
+{
+  "name": "kalman-lqg-output-feedback",
+  "category": "Robotics, Control & SLAM",
+  "description": "Stabilizes noisy partially observed linear plants optimally under Gaussian process and measurement noise.",
+  "algorithm": "Linear-Quadratic-Gaussian LQR + Kalman controller",
+  "data_structure": "Combined estimator-regulator state-space matrices",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory)",
+  "opt_profile": "-O3 -betterC -mattr=+simd128,+bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2098751779280892390"
+  ],
+  "license": "MIT"
+}

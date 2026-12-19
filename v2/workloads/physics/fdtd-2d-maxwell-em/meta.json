@@ -1,0 +1,31 @@
+{
+  "name": "fdtd-2d-maxwell-em",
+  "category": "Physics & Simulation",
+  "description": "Propagates microwave antennas, waveguides, and photonic crystals on a staggered Yee lattice with PML boundaries.",
+  "algorithm": "Yee-grid FDTD 2D Maxwell electromagnetic solver",
+  "data_structure": "Staggered Ez/Hx/Hy fields and PML absorbing boundary",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -msimd128 -mnontrapping-fptoint) + wasm-opt -O3 --converge",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "kissfft",
+    "version": "131.1.0",
+    "repository": "https://github.com/mborgerding/kissfft",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "495002266951958251"
+  ],
+  "license": "MIT"
+}

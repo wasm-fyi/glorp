@@ -1,0 +1,35 @@
+{
+  "name": "minres-symmetric-indef",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Solves symmetric indefinite Stokes saddle-point systems cleanly via Lanczos QR residual minimization.",
+  "algorithm": "Paige-Saunders MINRES symmetric indefinite solver",
+  "data_structure": "Lanczos 3-term vectors and orthogonalized direction history",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown opt-level=3 lto=thin +simd128)",
+  "opt_profile": "opt-level=3 lto=thin +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "nalgebra",
+    "version": "0.33.3",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1650355898039275432"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "smagorinsky-les-subgrid",
+  "description": "3D Large Eddy Simulation (LES) turbulent flow solver implementing the Smagorinsky-Lilly subgrid eddy-viscosity model, dynamic Germano-Lilly Cs^2 test-filtering, Frobenius strain-rate norms with SIMD128, and 3D pressure projection.",
+  "category": "Fluids & Continuum Mechanics",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O2 -mbulk-memory -msimd128 -msign-ext)",
+  "opt_profile": "-O2 -mbulk-memory",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11173090951211103291"
+  ],
+  "license": "MIT"
+}

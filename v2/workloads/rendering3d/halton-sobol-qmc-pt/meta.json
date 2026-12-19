@@ -1,0 +1,35 @@
+{
+  "name": "halton-sobol-qmc-pt",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Quasi-Monte Carlo path tracer driven by Burley's Owen-scrambled Sobol sequences and screen-space blue-noise scrambling for rapid convergence.",
+  "algorithm": "Owen-scrambled Sobol QMC low-discrepancy tracer",
+  "data_structure": "Burley Owen-hash Sobol generator + blue-noise dither",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 lto=true +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +reference-types +multivalue)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glam",
+    "version": "0.29.3",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12548075374061776627"
+  ],
+  "license": "MIT"
+}

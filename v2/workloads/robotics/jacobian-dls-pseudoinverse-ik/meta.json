@@ -1,0 +1,45 @@
+{
+  "name": "jacobian-dls-pseudoinverse-ik",
+  "category": "Robotics, Control & SLAM",
+  "description": "Solves smooth 6-DOF manipulator inverse kinematics safely near kinematic singularities via adaptive damping.",
+  "algorithm": "Damped Least Squares Levenberg-Marquardt IK",
+  "data_structure": "6xN geometric Jacobian and SVD/Cholesky damping solver",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -flto -msimd128 -mnontrapping-fptoint)",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14615085514331646231"
+  ],
+  "license": "MIT"
+}

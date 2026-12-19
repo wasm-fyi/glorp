@@ -1,0 +1,37 @@
+{
+  "name": "vibe-consensus-bg-model",
+  "category": "Video Codecs & Processing",
+  "description": "Detects foreground silhouettes rapidly by matching pixels against randomly updated spatial background sample pools.",
+  "algorithm": "ViBe random-sample consensus foreground extractor",
+  "data_structure": "20-sample-per-pixel background reservoir and Xorshift",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown -C opt-level=3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "release -C opt-level=3 -C target-feature=+simd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types",
+    "multi-value",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7918750569816058434"
+  ],
+  "license": "MIT"
+}

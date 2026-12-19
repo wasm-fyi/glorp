@@ -1,0 +1,31 @@
+{
+  "name": "spectral-flux-onset-detector",
+  "category": "Audio & DSP",
+  "description": "Detects percussive drum hits and musical note onsets by thresholding positive frame-to-frame spectral differences.",
+  "algorithm": "Half-wave rectified spectral flux onset tracker",
+  "data_structure": "Previous-frame magnitude spectrum and adaptive median",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release -C target-feature=+simd128,+bulk-memory)",
+  "opt_profile": "release -C target-feature=+simd128,+bulk-memory",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "microfft + libm",
+    "version": "0.6.0 + 0.2.16",
+    "repository": "https://github.com/vzeller/microfft",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5861483080525337638"
+  ],
+  "license": "MIT"
+}

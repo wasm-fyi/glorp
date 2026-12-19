@@ -1,0 +1,31 @@
+{
+  "name": "lpc-levinson-durbin-vocoder",
+  "category": "Audio Synthesis & DSP",
+  "description": "Models speech vocal-tract spectral envelopes with 12-pole all-pole prediction via O(p^2) Levinson-Durbin recursion.",
+  "algorithm": "12-pole autocorrelation Levinson-Durbin LPC",
+  "data_structure": "Toeplitz reflection coefficient and lattice filter arrays",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -flto -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7511445516844837744"
+  ],
+  "license": "MIT"
+}

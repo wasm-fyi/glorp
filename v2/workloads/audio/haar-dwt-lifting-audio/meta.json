@@ -1,0 +1,31 @@
+{
+  "name": "haar-dwt-lifting-audio",
+  "category": "Audio Synthesis & DSP",
+  "description": "Splits audio blocks into approximation and detail subbands in-place using integer-reversible lifting steps.",
+  "algorithm": "In-place Haar lifting wavelet subband transform",
+  "data_structure": "Predict/update split-even-odd subband array",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed -t:-msimd128) + clang 18 (-msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-d:release --opt:speed -t:-msimd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5319680861444292370"
+  ],
+  "license": "MIT"
+}

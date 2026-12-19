@@ -1,0 +1,35 @@
+{
+  "name": "worley-cellular-2d",
+  "category": "2D Graphics & Rendering",
+  "description": "2D Worley cellular Voronoi noise generator evaluating 3x3 neighborhood feature points for F1, F2-F1 crackle, and caustic patterns.",
+  "algorithm": "Worley Voronoi F1/F2 cellular feature noise",
+  "data_structure": "Jittered 2D cell grid + smooth-min distance shader",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9263410575732057825"
+  ],
+  "license": "MIT"
+}

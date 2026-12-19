@@ -1,0 +1,35 @@
+{
+  "name": "bi-directional-bipred-blend",
+  "category": "Video Codecs & Processing",
+  "description": "Combines forward and backward motion-compensated reference predictions with arbitrary luma/chroma fade weights.",
+  "algorithm": "Weighted B-frame bidirectional motion blender",
+  "data_structure": "L0/L1 int16 prediction blocks and implicit weight shifts",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=s -C target-feature=+simd128,+bulk-memory,+sign-ext)",
+  "opt_profile": "release -C opt-level=s -C target-feature=+bulk-memory",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxhash-rust",
+    "version": "0.8.21",
+    "repository": "https://github.com/DoumanAsh/xxHash-rust",
+    "license": "BSL-1.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10803374996038707837"
+  ],
+  "license": "MIT"
+}

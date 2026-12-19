@@ -1,0 +1,35 @@
+{
+  "name": "greiner-hormann-clip",
+  "category": "2D Graphics & Rendering",
+  "description": "Greiner-Hormann arbitrary concave polygon clipper handling degenerate collinear/vertex intersections via symbolic perturbation.",
+  "algorithm": "Greiner-Hormann polygon clip + perturbation",
+  "data_structure": "Circular doubly-linked vertex rings + alpha/entry flags",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue) + wasm-opt -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15446970262573824452"
+  ],
+  "license": "MIT"
+}

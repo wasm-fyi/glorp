@@ -1,0 +1,31 @@
+{
+  "name": "lucas-kanade-pyramidal-flow",
+  "category": "Video Codecs & Processing",
+  "description": "Tracks hundreds of corner keypoints across large inter-frame displacements using coarse-to-fine optical flow refinement.",
+  "algorithm": "Pyramidal iterative Lucas-Kanade sparse tracker",
+  "data_structure": "4-level Gaussian image pyramid and 2x2 spatial Hessian",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --runtime stub --noAssert --enable simd --enable bulk-memory)",
+  "opt_profile": "-O3 --enable simd --enable bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10937767332128632802"
+  ],
+  "license": "MIT"
+}

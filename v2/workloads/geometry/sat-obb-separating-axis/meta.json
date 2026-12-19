@@ -1,0 +1,36 @@
+{
+  "name": "sat-obb-separating-axis",
+  "category": "Geometry",
+  "description": "Detects 3D oriented bounding box overlap across 6 face normals and 9 cross-product edge axes via simd128.",
+  "algorithm": "15-axis Separating Axis Theorem 3D OBB test",
+  "data_structure": "3x3 rotation matrix and SoA half-extents vectors",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown -C opt-level=3 -C target-feature=+simd128,+bulk-memory)",
+  "opt_profile": "release -C target-feature=+simd128,+bulk-memory",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glam + libm",
+    "version": "0.29.3 / 0.2.16",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multivalue",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17716671368088626355"
+  ],
+  "license": "MIT"
+}

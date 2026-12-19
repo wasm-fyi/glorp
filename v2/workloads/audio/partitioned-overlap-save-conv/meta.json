@@ -1,0 +1,29 @@
+{
+  "name": "partitioned-overlap-save-conv",
+  "description": "Convolves live stereo audio against 16,384-sample true-stereo room impulse responses (64 uniform partitions x 256 samples) with zero algorithmic latency via SIMD128 Frequency-Domain Delay Line (FDL) accumulation, bulk-memory overlap-save sliding windows, and dual-preset Concert Hall / Stone Cathedral crossfading.",
+  "category": "Audio & DSP",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --converge --noAssert --runtime stub --enable simd --enable bulk-memory)",
+  "opt_profile": "-O3 --enable simd --enable bulk-memory",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13052906189038092953"
+  ],
+  "license": "MIT"
+}

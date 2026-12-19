@@ -1,0 +1,31 @@
+{
+  "name": "av1-cdef-directional-filter",
+  "category": "Video Codecs & Processing",
+  "description": "Removes mosquito ringing noise around sharp edges by filtering strongly along detected edge orientations.",
+  "algorithm": "AV1 Constrained Directional Enhancement Filter",
+  "data_structure": "8x8 block direction search and 12-tap nonlinear weights",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 llc (-O2 --target wasm32 +simd128 +bulk-memory +nontrapping-fptoint)",
+  "opt_profile": "-O2 --wasm-bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1921990621010803433"
+  ],
+  "license": "MIT"
+}

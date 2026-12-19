@@ -1,0 +1,35 @@
+{
+  "name": "gerber-rs274x-pcb",
+  "category": "2D Graphics & Rendering",
+  "description": "Gerber RS-274X printed-circuit-board photoplotter rasterizer flashing obround/thermal apertures and compositing dark/clear copper regions.",
+  "algorithm": "Gerber RS-274X PCB aperture macro & polarity raster",
+  "data_structure": "Aperture macro stack + dark/clear layer compositor",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128+bulk_memory+sign_ext+nontrapping_fptoint+mutable_globals+multivalue+reference_types)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14308994559945160644"
+  ],
+  "license": "MIT"
+}

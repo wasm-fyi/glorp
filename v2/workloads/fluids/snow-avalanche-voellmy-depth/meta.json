@@ -1,0 +1,33 @@
+{
+  "name": "snow-avalanche-voellmy-depth",
+  "description": "Depth-averaged Voellmy-Salm mountain snow avalanche solver with dry Coulomb and turbulent Chézy drag fluxes over 3D DEM terrain.",
+  "category": "Fluids & Continuum Mechanics",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:size -no-bounds-check +simd128 +nontrapping-fptoint)",
+  "opt_profile": "-o:size -no-bounds-check",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "multivalue",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2424477848678172976"
+  ],
+  "license": "MIT"
+}

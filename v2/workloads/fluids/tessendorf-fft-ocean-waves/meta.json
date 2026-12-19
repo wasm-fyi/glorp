@@ -1,0 +1,34 @@
+{
+  "name": "tessendorf-fft-ocean-waves",
+  "category": "Fluids & Physics",
+  "description": "Synthesizes seamless tileable deep-ocean swell, choppy crests, and surface normals via 2D inverse FFTs.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 1 --converge --noAssert --runtime stub --enable simd,nontrapping-f2i)",
+  "opt_profile": "-O3s --enable simd --converge",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13902818065097525514"
+  ],
+  "license": "MIT"
+}

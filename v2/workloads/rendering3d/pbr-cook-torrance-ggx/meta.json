@@ -1,0 +1,34 @@
+{
+  "name": "pbr-cook-torrance-ggx",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Physically Based Rendering (PBR) surface shader implementing Trowbridge-Reitz GGX normal distribution, height-correlated Smith shadowing, and energy compensation.",
+  "algorithm": "Cook-Torrance GGX NDF, Smith-G & Schlick Fresnel",
+  "data_structure": "Metallic-roughness PBR material + multi-light eval",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "tinygo-opt-2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10998610504933559479"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "gjk-simplex-distance",
+  "category": "Geometry",
+  "description": "Determines exact separation distance and closest points between convex hulls using iterative simplex descent.",
+  "algorithm": "Gilbert-Johnson-Keerthi Minkowski convex distance",
+  "data_structure": "Support-function vertex cache and 4-point simplex",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -flto -msimd128)",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8945498020167798488"
+  ],
+  "license": "MIT"
+}

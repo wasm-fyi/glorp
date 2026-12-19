@@ -1,0 +1,29 @@
+{
+  "name": "hevc-dst-4x4-luma-intra",
+  "category": "Video Codecs & Processing",
+  "description": "Transforms 4x4 intra-predicted luma residuals using the integer Discrete Sine Transform for lower corner error.",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse) + binaryen wasm-opt 130 (-O3 --enable-sign-ext --enable-multivalue --enable-simd)",
+  "opt_profile": "wasm-tools parse + wasm-opt -O3 --enable-simd",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-extension",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5623001002053232971"
+  ],
+  "license": "MIT"
+}

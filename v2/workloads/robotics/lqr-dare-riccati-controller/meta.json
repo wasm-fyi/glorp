@@ -1,0 +1,36 @@
+{
+  "name": "lqr-dare-riccati-controller",
+  "category": "Robotics, Control & SLAM",
+  "description": "Computes infinite-horizon optimal state-feedback gain matrices K for inverted pendulums and active suspensions.",
+  "algorithm": "Discrete Algebraic Riccati LQR optimal control",
+  "data_structure": "Iterative doubling / Schur DARE matrix solver",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-Oz --runtime stub --noAssert --enable bulk-memory,simd,sign-extension)",
+  "opt_profile": "-Oz --enable bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "multi-value",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2876735511221499086"
+  ],
+  "license": "MIT"
+}

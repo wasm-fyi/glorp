@@ -1,0 +1,35 @@
+{
+  "name": "bsr-block-sparse-mv",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Multiplies 4x4 block-structured elasticity sparse matrices stored in BSR format with unrolled inner 4x4 register tiles.",
+  "algorithm": "Block Compressed Sparse Row (BSR-4x4) SpMV",
+  "data_structure": "4x4 dense tile BSR arrays and aligned vector blocks",
+  "language": "C",
+  "compiler": "clang 23 (LLVM wasm32 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O2 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10503179205887006293"
+  ],
+  "license": "MIT"
+}

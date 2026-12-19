@@ -1,0 +1,43 @@
+{
+  "name": "triangulation-dlt-stereo-depth",
+  "category": "Robotics, Control & SLAM",
+  "description": "Computes dense disparity depth maps from calibrated stereo camera pairs using SIMD 8-path cost aggregation.",
+  "algorithm": "Rectified SGM Semi-Global Matching stereo depth",
+  "data_structure": "8-path disparity cost volume and sub-pixel parabola",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O3 -msimd128",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16204115575344716209"
+  ],
+  "license": "MIT"
+}

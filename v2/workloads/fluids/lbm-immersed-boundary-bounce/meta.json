@@ -1,0 +1,42 @@
+{
+  "name": "lbm-immersed-boundary-bounce",
+  "description": "Preserves second-order boundary accuracy around curved circular cylinders and tilted airfoils on Cartesian D2Q9 LBM lattices using Bouzidi interpolated bounce-back with precomputed sub-grid wall distance fractions q and SIMD128 BGK collision.",
+  "category": "Fluid Dynamics & PDEs",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=s -C lto=true +simd128 +bulk-memory)",
+  "opt_profile": "release -C opt-level=s -C target-feature=+bulk-memory",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "multi-value",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10888793448682667840"
+  ],
+  "license": "MIT"
+}

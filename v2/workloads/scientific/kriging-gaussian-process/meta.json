@@ -1,0 +1,55 @@
+{
+  "name": "kriging-gaussian-process",
+  "category": "Scientific Computing",
+  "description": "Fits spatial semivariogram models and interpolates geostatistical fields alongside exact kriging variance estimates.",
+  "algorithm": "Ordinary Kriging variogram & GP predictor",
+  "data_structure": "Empirical variogram bins, WLS spherical fit and dense Cholesky",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 lto=thin +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "opt-level=3 lto=thin +simd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "nalgebra",
+      "version": "0.33.3",
+      "repository": "https://github.com/dimforge/nalgebra",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "rand_chacha",
+      "version": "0.9.0",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1227147242241548458"
+  ],
+  "license": "MIT"
+}

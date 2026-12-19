@@ -1,0 +1,61 @@
+{
+  "name": "pdf-content-stream-2d",
+  "description": "PDF 1.7 page content-stream interpreter executing q/Q state saves, cm transforms, cubic paths, winding fills, and Tj glyph positioning.",
+  "category": "2D Graphics & Rendering",
+  "algorithm": "PDF content stream graphics state & operator VM",
+  "data_structure": "Graphics state stack + CTM + path/clip/text ops",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release-O3-lto +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +reference-types +multi-value)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "glam",
+      "version": "0.29.3",
+      "repository": "https://github.com/bitshifter/glam-rs",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "miniz_oxide",
+      "version": "0.8.9",
+      "repository": "https://github.com/Frommi/miniz_oxide",
+      "license": "MIT OR Apache-2.0 OR Zlib"
+    },
+    {
+      "name": "rustc-hash",
+      "version": "2.1.5",
+      "repository": "https://github.com/rust-lang/rustc-hash",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17505541132658394895"
+  ],
+  "license": "MIT"
+}

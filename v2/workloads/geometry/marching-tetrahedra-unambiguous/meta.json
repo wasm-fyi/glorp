@@ -1,0 +1,33 @@
+{
+  "name": "marching-tetrahedra-unambiguous",
+  "category": "Geometry",
+  "description": "Produces topologically manifold, crack-free triangle meshes from 3D scalar fields without ambiguous face cases.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm) + wasm-opt -O3",
+  "opt_profile": "release --target wasm + wasm-opt -O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "reference-types",
+    "sign-extension",
+    "multi-value",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10576944852426679263"
+  ],
+  "license": "MIT"
+}

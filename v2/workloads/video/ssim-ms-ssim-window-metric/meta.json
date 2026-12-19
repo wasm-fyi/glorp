@@ -1,0 +1,29 @@
+{
+  "name": "ssim-ms-ssim-window-metric",
+  "category": "Video Codecs & Processing",
+  "description": "Computes perceptual Structural Similarity scores across five spatial scales using SIMD sliding-window covariances.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release -d:danger --opt:speed) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory)",
+  "opt_profile": "-d:release --opt:speed -t:-msimd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12700905154214336612"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "barnes-hut-octree-nbody",
+  "category": "Scientific Computing",
+  "description": "Simulates 2048-particle gravitational galaxy collapse using a 3D Morton-ordered Barnes-Hut octree, quadrupole force approximations, and leapfrog symplectic stepping.",
+  "algorithm": "Barnes-Hut 3D octree O(N log N) gravity",
+  "data_structure": "Flat pool 3D octree with center-of-mass monopole nodes",
+  "language": "C",
+  "compiler": "clang 23.1.7 (LLVM wasm32 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types)",
+  "opt_profile": "-Os -msimd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13409761167742111711"
+  ],
+  "license": "MIT"
+}

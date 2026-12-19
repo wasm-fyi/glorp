@@ -1,0 +1,35 @@
+{
+  "name": "earcut-triangulate",
+  "category": "2D Graphics & Rendering",
+  "description": "Earcut polygon-with-holes triangulator linking inner rings via bridge edges and accelerating ear-clipping checks with Z-order Morton spatial hashing.",
+  "algorithm": "Mapbox Earcut Z-order spatial-hashed triangulator",
+  "data_structure": "Circular doubly-linked polygon ring + Morton hash",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint)",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "earcut.hpp",
+    "version": "2.2.2",
+    "repository": "https://github.com/mapbox/earcut.hpp",
+    "license": "ISC"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3403729507928955664"
+  ],
+  "license": "MIT"
+}

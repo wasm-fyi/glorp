@@ -1,0 +1,31 @@
+{
+  "name": "lbm-thermal-boussinesq",
+  "category": "Fluids & Continuum Mechanics",
+  "description": "Models natural thermal convection plumes and heat-sink buoyancy using coupled D2Q9/D2Q5 lattice distributions.",
+  "algorithm": "Dual-distribution D2Q9 Rayleigh-Benard LBM",
+  "data_structure": "f_i momentum and g_i thermal distribution grids",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory)",
+  "opt_profile": "-O3 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11190731962756979819"
+  ],
+  "license": "MIT"
+}

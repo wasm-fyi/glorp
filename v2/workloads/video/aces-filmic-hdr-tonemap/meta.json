@@ -1,0 +1,31 @@
+{
+  "name": "aces-filmic-hdr-tonemap",
+  "category": "Video Codecs & Processing",
+  "description": "Maps wide-gamut high-dynamic-range frame buffers smoothly into displayable SDR highlights without hue skew.",
+  "algorithm": "ACES Filmic RRT+ODT rational curve tone mapper",
+  "data_structure": "AP0-to-AP1 3x3 matrix and rational spline evaluator",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 --release -mattr=+simd128,+bulk-memory)",
+  "opt_profile": "-O3 -release -mattr=+simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11107262941027350048"
+  ],
+  "license": "MIT"
+}

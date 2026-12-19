@@ -1,0 +1,35 @@
+{
+  "name": "fdm-3d-wave-leapfrog",
+  "category": "Scientific Computing",
+  "description": "Simulates 3D acoustic wave propagation using a 4th-order spatial finite-difference stencil and convolutional PML absorbing boundaries.",
+  "algorithm": "3D 4th-order acoustic wave FDTD leapfrog",
+  "data_structure": "3D pressure/velocity staggered grids with PML boundary",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm -O2)",
+  "opt_profile": "--target wasm -O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4096530280141110683"
+  ],
+  "license": "MIT"
+}

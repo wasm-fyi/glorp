@@ -1,0 +1,36 @@
+{
+  "name": "speculative-contacts-ccd",
+  "description": "Catches high-speed impacts cheaply inside standard solvers by emitting predictive contacts within velocity margins.",
+  "category": "Physics & Simulation",
+  "algorithm": "Speculative contact margin velocity-clamping CCD",
+  "data_structure": "Inflated broadphase AABB and normal velocity clamp",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -simd=true -scheduler=none",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3044298870"
+  ],
+  "license": "MIT"
+}

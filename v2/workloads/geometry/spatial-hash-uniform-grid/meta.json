@@ -1,0 +1,36 @@
+{
+  "name": "spatial-hash-uniform-grid",
+  "category": "Geometry",
+  "description": "Answers fixed-radius spatial neighbor queries in O(1) expected time using bulk-cleared open-addressed hash cells.",
+  "algorithm": "Open-addressed spatial hash neighborhood grid",
+  "data_structure": "Power-of-two linear-probing cell table and Morton keys",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm) + wasm-opt -O3",
+  "opt_profile": "release --target wasm + wasm-opt -O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "reference-types",
+    "multi-value",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3015011826818823838"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "psola-td-pitch-shifter",
+  "description": "Shifts monophonic voice and instrument pitch cleanly while preserving vocal formant spectral envelopes.",
+  "category": "Audio & DSP",
+  "algorithm": "TD-PSOLA pitch-synchronous overlap-add shifter",
+  "data_structure": "Epoch-marked pitch-period frames and Hann window",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -Os --release +bulk-memory +multi-value)",
+  "opt_profile": "-Os -release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value",
+    "simd128",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2780855520187196394"
+  ],
+  "license": "MIT"
+}

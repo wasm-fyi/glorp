@@ -1,0 +1,21 @@
+[package]
+name = "pcisph-predictive-corrective"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+glam = { version = "0.29", default-features = false, features = ["libm"] }
+libm = { version = "0.2", default-features = false }
+xxhash-rust = { version = "0.8", default-features = false, features = ["xxh3"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

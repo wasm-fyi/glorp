@@ -1,0 +1,35 @@
+{
+  "name": "yoga-dirty-layout",
+  "category": "2D Graphics & Rendering",
+  "description": "Incremental dirty-flagged UI Flexbox layout engine skipping unchanged subtrees via measurement caches and computing baseline alignments.",
+  "algorithm": "Dirty-bit incremental Flexbox + baseline layout",
+  "data_structure": "Cached layout generation stamps + baseline aligner",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown -C opt-level=3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +multivalue +reference-types)",
+  "opt_profile": "release-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glam",
+    "version": "0.29.3",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3843996213543596879"
+  ],
+  "license": "MIT"
+}

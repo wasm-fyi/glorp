@@ -1,0 +1,33 @@
+{
+  "name": "stam-stable-fluids-3d-smoke",
+  "description": "Simulates billowing 3D buoyant smoke plumes on staggered u/v/w MAC grids with Boussinesq thermal buoyancy, Fedkiw-Stam-Jensen vorticity confinement, SIMD trilinear MacCormack semi-Lagrangian advection, and Red-Black SOR pressure projection.",
+  "category": "Fluid Dynamics & PDEs",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:size -no-bounds-check +simd128 +nontrapping-fptoint +bulk-memory)",
+  "opt_profile": "-o:size -no-bounds-check",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4234411018397494588"
+  ],
+  "license": "MIT"
+}

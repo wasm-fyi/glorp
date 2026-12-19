@@ -1,0 +1,33 @@
+{
+  "name": "mpr-portal-refinement",
+  "category": "Geometry",
+  "description": "Resolves deep convex-convex overlaps quickly by refining a 3-point Minkowski portal around the origin ray.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSmall +simd128 +nontrapping_fptoint)",
+  "opt_profile": "ReleaseSmall -mcpu=generic+bulk_memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6958273529988362000"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "sheen-clearcoat-disney",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Disney Principled BSDF shader evaluating dielectric clearcoat lobes, Estevez-Kulla Charlie fabric sheen, and metallic anisotropy.",
+  "algorithm": "Disney Principled BSDF (clearcoat + Charlie sheen)",
+  "data_structure": "Multi-lobe BRDF evaluator + Christensen SSS wrap",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release -d:danger) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12450481806442201465"
+  ],
+  "license": "MIT"
+}

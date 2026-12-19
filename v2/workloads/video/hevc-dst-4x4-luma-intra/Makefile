@@ -1,0 +1,14 @@
+TARGET := out.wasm
+SRC := src/main.wat
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(SRC) Makefile
+	wasm-tools parse $(SRC) -o out.raw.wasm
+	wasm-opt -O3 --strip-debug --enable-sign-ext --enable-multivalue --enable-simd out.raw.wasm -o $(TARGET)
+	rm -f out.raw.wasm
+
+clean:
+	rm -f out.raw.wasm $(TARGET)

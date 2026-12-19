@@ -1,0 +1,35 @@
+{
+  "name": "homotopy-continuation-poly",
+  "category": "Scientific Computing",
+  "description": "Tracks multiple isolated solutions of coupled polynomial systems from a start system to target system via adaptive predictor-corrector paths.",
+  "algorithm": "Predictor-corrector polynomial homotopy solver",
+  "data_structure": "Path-tracking parameter t in [0,1] and complex Newton Jacobian",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc) + clang 23 (-msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +simd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13372961590599351203"
+  ],
+  "license": "MIT"
+}

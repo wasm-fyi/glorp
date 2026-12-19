@@ -1,0 +1,49 @@
+{
+  "name": "ntt-schonhage-strassen",
+  "category": "Scientific Computing",
+  "description": "Multiplies 64K-bit integers in O(n log n) via fast Number-Theoretic Transforms over 64-bit modular rings with CRT reconstruction.",
+  "algorithm": "Number-Theoretic Transform bigint multiply",
+  "data_structure": "Goldilocks/Solinas prime modular radix-2 NTT limb buffer",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 lto=fat +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "opt-level=3 lto=fat +simd128",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "num-bigint",
+      "version": "0.4.8",
+      "repository": "https://github.com/rust-num/num-bigint",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "rand_chacha",
+      "version": "0.9.0",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16813232702647448349"
+  ],
+  "license": "MIT"
+}

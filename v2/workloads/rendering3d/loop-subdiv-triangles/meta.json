@@ -1,0 +1,35 @@
+{
+  "name": "loop-subdiv-triangles",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Charles Loop triangle-mesh subdivision surface refiner computing smooth C2-away-from-extraordinary vertex positions and exact limit normals.",
+  "algorithm": "Charles Loop triangle subdivision + limit tangents",
+  "data_structure": "1-to-4 triangle split + valence-weighted stencils",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release -d:danger) -> clang 23 (--target=wasm32 -O3 +simd128) + wasm-opt -O3",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15104738594181207576"
+  ],
+  "license": "MIT"
+}

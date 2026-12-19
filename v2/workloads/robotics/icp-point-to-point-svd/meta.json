@@ -1,0 +1,37 @@
+{
+  "name": "icp-point-to-point-svd",
+  "category": "Robotics, Control & SLAM",
+  "description": "Aligns 3D depth-camera scans iteratively via nearest-neighbor matching and SIMD cross-covariance SVD.",
+  "algorithm": "Besl-McKay SVD point-to-point ICP registration",
+  "data_structure": "KD-tree point correspondences and 3x3 SVD solver",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=z -scheduler=none -gc=leaking -no-debug)",
+  "opt_profile": "-opt=z -gc=leaking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7679478379005923506"
+  ],
+  "license": "MIT"
+}

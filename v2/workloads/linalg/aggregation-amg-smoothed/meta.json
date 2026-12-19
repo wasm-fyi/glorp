@@ -1,0 +1,35 @@
+{
+  "name": "aggregation-amg-smoothed",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Constructs multigrid hierarchies by grouping strongly coupled nodes into aggregates and smoothing piecewise-constant prolongators.",
+  "algorithm": "Smoothed Aggregation AMG preconditioner",
+  "data_structure": "Heavy-edge aggregate graph, tentative P and Jacobi-smoothed P",
+  "language": "C++",
+  "compiler": "clang++ 23 (LLVM wasm32 -O3 -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O3 -std=c++20 -msimd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9221566728281637062"
+  ],
+  "license": "MIT"
+}

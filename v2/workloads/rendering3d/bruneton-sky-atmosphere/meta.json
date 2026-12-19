@@ -1,0 +1,36 @@
+{
+  "name": "bruneton-sky-atmosphere",
+  "description": "Bruneton physically based atmospheric scattering renderer precomputing transmittance and multi-scattering LUTs for real-time Earth/planet skies.",
+  "category": "Rendering & 3D Graphics",
+  "algorithm": "Bruneton multi-scattering Rayleigh/Mie LUT sky",
+  "data_structure": "Transmittance/MultiScatter/SkyView precomputed LUTs",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --runtime stub --noAssert +simd128 +bulk-memory)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-f2i",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8721285250070279395"
+  ],
+  "license": "MIT"
+}

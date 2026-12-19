@@ -1,0 +1,34 @@
+{
+  "name": "dfsph-divergence-free-sph",
+  "description": "Eliminates SPH particle oscillation and enables large timesteps by enforcing both zero density error and divergence-free velocity fields using the Bender-Koschier dual-solver DFSPH formulation with stiffness-factor alpha arrays.",
+  "category": "Fluid Dynamics & PDEs",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128 +sign_ext +bulk_memory)",
+  "opt_profile": "ReleaseFast -mcpu=generic+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14223414118877723500"
+  ],
+  "license": "MIT"
+}

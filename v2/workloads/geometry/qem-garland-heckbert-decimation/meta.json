@@ -1,0 +1,33 @@
+{
+  "name": "qem-garland-heckbert-decimation",
+  "category": "Geometry",
+  "description": "Simplifies high-poly triangle meshes while preserving sharp geometric silhouettes via 4x4 symmetric error matrices.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none --opt:speed) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128) + wasm-opt -O3",
+  "opt_profile": "-d:release --opt:speed -t:-msimd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6949171073131360136"
+  ],
+  "license": "MIT"
+}

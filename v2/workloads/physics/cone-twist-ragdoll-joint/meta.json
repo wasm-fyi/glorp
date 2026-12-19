@@ -1,0 +1,31 @@
+{
+  "name": "cone-twist-ragdoll-joint",
+  "category": "Physics & Simulation",
+  "description": "Constrains anatomical shoulder and hip ball-and-socket joints within realistic elliptical swing cones.",
+  "algorithm": "Elliptical swing-cone and axial twist ragdoll joint",
+  "data_structure": "Quaternion swing-twist decomposition and motor limits",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128 +bulk_memory +multivalue)",
+  "opt_profile": "ReleaseFast -mcpu=generic+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7454459483243985289"
+  ],
+  "license": "MIT"
+}

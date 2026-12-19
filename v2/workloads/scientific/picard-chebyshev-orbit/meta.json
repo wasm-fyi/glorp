@@ -1,0 +1,35 @@
+{
+  "name": "picard-chebyshev-orbit",
+  "description": "Converges perturbed J2-gravity satellite orbital arcs iteratively via global Chebyshev-Picard polynomial collocation.",
+  "category": "Scientific Computing",
+  "algorithm": "Modified Chebyshev-Picard orbital propagator",
+  "data_structure": "Chebyshev polynomial matrix T_k and node evaluation grid",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable simd --noAssert --runtime stub)",
+  "opt_profile": "--optimize --enable simd --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12346064936749570844"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "tile-4x4-raster-simd",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Larrabee-style tile-binned software rasterizer evaluating 4x4 pixel stamp edge equations and 1/z depth tests in parallel via SIMD128.",
+  "algorithm": "Larrabee 4x4 stamp edge-function raster (SIMD128)",
+  "data_structure": "64x64 bin queues + 4-lane SIMD128 half-space tests",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub --enable simd)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7532431586105569179"
+  ],
+  "license": "MIT"
+}

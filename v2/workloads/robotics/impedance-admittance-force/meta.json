@@ -1,0 +1,36 @@
+{
+  "name": "impedance-admittance-force",
+  "category": "Robotics, Control & SLAM",
+  "description": "Enables safe human-robot collaboration and peg-in-hole assembly via programmable Cartesian compliance.",
+  "algorithm": "6-DOF Cartesian virtual spring-damper compliance",
+  "data_structure": "6x6 spatial stiffness/damping matrix and wrench map",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release --opt:speed) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -msign-ext)",
+  "opt_profile": "-d:release --opt:speed -t:-msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4973675585082434297"
+  ],
+  "license": "MIT"
+}

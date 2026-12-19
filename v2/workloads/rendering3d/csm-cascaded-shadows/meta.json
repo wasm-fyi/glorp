@@ -1,0 +1,35 @@
+{
+  "name": "csm-cascaded-shadows",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "4-cascade Cascaded Shadow Maps (CSM) renderer stabilizing shadow edges with world-texel snapping and smooth inter-cascade transitions.",
+  "algorithm": "4-cascade CSM + texel-snapped ortho + blend",
+  "data_structure": "4 logarithmic-linear split frustums + PCF dither",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128+bulk_memory+sign_ext+nontrapping_fptoint+mutable_globals+multivalue+reference_types)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11729979250791067752"
+  ],
+  "license": "MIT"
+}

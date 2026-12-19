@@ -1,0 +1,33 @@
+{
+  "name": "gicp-generalized-cov-icp",
+  "category": "Robotics, Control & SLAM",
+  "description": "Aligns noisy 3D LiDAR point clouds accurately by modeling local planar uncertainty at every point.",
+  "algorithm": "Segal Generalized-ICP plane-to-plane matcher",
+  "data_structure": "Per-point 3x3 local surface covariance and Gauss-Newton",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:aggressive -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint)",
+  "opt_profile": "-o:aggressive +simd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4889151556333426278"
+  ],
+  "license": "MIT"
+}

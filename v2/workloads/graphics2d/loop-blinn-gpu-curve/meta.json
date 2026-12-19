@@ -1,0 +1,35 @@
+{
+  "name": "loop-blinn-gpu-curve",
+  "category": "2D Graphics & Rendering",
+  "description": "Loop-Blinn resolution-independent curve classifier factoring planar cubic Béziers into canonical (k, l, m) implicit texture coordinates.",
+  "algorithm": "Loop-Blinn cubic Bézier implicit classifier",
+  "data_structure": "Cubic discriminant solver (serpentine/cusp/loop)",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --opt:size) -> clang 23.1.7 (--target=wasm32 -Oz -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types) + wasm-opt -Oz",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1549991193592677606"
+  ],
+  "license": "MIT"
+}

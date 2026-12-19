@@ -1,0 +1,31 @@
+{
+  "name": "mppi-path-integral-control",
+  "category": "Robotics, Control & SLAM",
+  "description": "Optimizes non-smooth obstacle-avoiding vehicle and drone trajectories via SIMD-batched forward rollouts.",
+  "algorithm": "MPPI stochastic rollout path-integral MPC",
+  "data_structure": "1024 parallel noisy control rollouts and softmax weights",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:size -no-bounds-check -no-entry-point)",
+  "opt_profile": "-o:size -no-bounds-check",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8013054594151301841"
+  ],
+  "license": "MIT"
+}

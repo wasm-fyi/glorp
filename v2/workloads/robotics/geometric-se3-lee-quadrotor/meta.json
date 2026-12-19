@@ -1,0 +1,44 @@
+{
+  "name": "geometric-se3-lee-quadrotor",
+  "category": "Robotics, Control & SLAM",
+  "description": "Tracks aggressive inverted flips and high-speed aerobatic trajectories globally on SE(3) without gimbal lock.",
+  "algorithm": "Taeyoung Lee geometric SO(3)/SE(3) drone ctrl",
+  "data_structure": "Vee-map rotation matrix error and thrust/moment map",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -fno-exceptions)",
+  "opt_profile": "-O3 -msimd128 -fno-exceptions",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5503019732950480878"
+  ],
+  "license": "MIT"
+}

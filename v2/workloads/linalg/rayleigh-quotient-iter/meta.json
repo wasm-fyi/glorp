@@ -1,0 +1,35 @@
+{
+  "name": "rayleigh-quotient-iter",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Converges cubically to exact eigenpairs of symmetric matrices by updating shifts with the Rayleigh quotient at every step.",
+  "algorithm": "Rayleigh quotient cubic iteration",
+  "data_structure": "Dense symmetric matrix with dynamic shift LU solver",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown opt-level=s +simd128)",
+  "opt_profile": "opt-level=s +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "nalgebra",
+    "version": "0.33.3",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10521160427571486843"
+  ],
+  "license": "MIT"
+}

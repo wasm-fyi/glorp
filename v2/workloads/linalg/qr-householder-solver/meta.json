@@ -1,0 +1,35 @@
+{
+  "name": "qr-householder-solver",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Reduces overdetermined 96x48 linear least-squares systems via Householder reflections with compact WY block accumulation.",
+  "algorithm": "Householder QR factorization",
+  "data_structure": "Column-major dense f64 matrix and tau reflector array",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --enable simd --noAssert --runtime stub)",
+  "opt_profile": "--optimize --enable simd --noAssert --runtime stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3682861611667372032"
+  ],
+  "license": "MIT"
+}

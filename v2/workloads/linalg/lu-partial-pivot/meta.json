@@ -1,0 +1,35 @@
+{
+  "name": "lu-partial-pivot",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Solves dense 64x64 linear systems via Doolittle LU factorization with partial row pivoting and forward/backward substitution.",
+  "algorithm": "Doolittle LU with partial pivoting",
+  "data_structure": "Row-major dense f64 matrix and pivot vector",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc -d:useMalloc) -> clang 23 (-O3 -flto -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-d:release --opt:speed --mm:arc +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10370483274781128342"
+  ],
+  "license": "MIT"
+}

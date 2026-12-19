@@ -1,0 +1,35 @@
+{
+  "name": "moog-4pole-ladder-filter",
+  "description": "Models self-oscillating analog transistor-ladder resonance and warm bass saturation with 2x oversampling.",
+  "category": "Audio & DSP",
+  "algorithm": "Huovilainen 4-pole nonlinear Moog ladder filter",
+  "data_structure": "2x oversampled tanh state stages and zero-delay feedback",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release -C opt-level=3 +simd128 +nontrapping-fptoint)",
+  "opt_profile": "release -C opt-level=3 -C target-feature=+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "libm",
+    "version": "0.2.16",
+    "repository": "https://github.com/rust-lang/libm",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6954491025225076294"
+  ],
+  "license": "MIT"
+}

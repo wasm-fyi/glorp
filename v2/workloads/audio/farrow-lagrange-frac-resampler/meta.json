@@ -1,0 +1,34 @@
+{
+  "name": "farrow-lagrange-frac-resampler",
+  "description": "Continuously resamples 4-channel audio with time-varying pitch-sweep ratios using a 3rd-order Lagrange Farrow polynomial decomposition, nested Horner evaluation, and SIMD128 vectorization.",
+  "category": "Audio Synthesis & DSP",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -simd=true -scheduler=none",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2494118295"
+  ],
+  "license": "MIT"
+}

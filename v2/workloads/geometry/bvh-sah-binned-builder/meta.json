@@ -1,0 +1,34 @@
+{
+  "name": "bvh-sah-binned-builder",
+  "description": "Builds high-ray-throughput Bounding Volume Hierarchies (SoA BVH2 and collapsed 4-wide SoA BVH4) using 16-bin Surface Area Heuristic sweeps, bulk-memory stable partitioning, leaf-contiguous triangle reordering, and verified 4-wide ray-AABB + Moller-Trumbore ray tracing.",
+  "category": "Computational Geometry",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-opt=2 -simd=true -scheduler=none",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9780255486279227695"
+  ],
+  "license": "MIT"
+}

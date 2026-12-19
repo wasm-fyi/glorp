@@ -1,0 +1,31 @@
+{
+  "name": "korg-ms20-sallen-key-filter",
+  "category": "Audio Synthesis & DSP",
+  "description": "Recreates aggressive MS-20 resonant screaming filter sweeps via implicit nonlinear diode-clipping integration.",
+  "algorithm": "Diode-clipped Sallen-Key Korg-35 resonant filter",
+  "data_structure": "Nonlinear Newton-Raphson diode limiter and 2-pole state",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128+bulk-memory+multivalue)",
+  "opt_profile": "ReleaseFast -mcpu=generic+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18291938148436634838"
+  ],
+  "license": "MIT"
+}

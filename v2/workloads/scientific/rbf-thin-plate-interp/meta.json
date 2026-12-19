@@ -1,0 +1,37 @@
+{
+  "name": "rbf-thin-plate-interp",
+  "description": "Interpolates scattered 2D geophysical elevation data cleanly using polyharmonic thin-plate spline radial basis functions.",
+  "category": "Scientific Computing",
+  "algorithm": "Thin-plate spline RBF scattered interpolation",
+  "data_structure": "Distance kernel matrix augmented with polynomial tail",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O2 -std=c++20 -msimd128 +bulk-memory +sign-ext +nontrapping-fptoint +reference-types +multivalue)",
+  "opt_profile": "-O2 -std=c++20 -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14231081786531746266"
+  ],
+  "license": "MIT"
+}

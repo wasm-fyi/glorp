@@ -1,0 +1,31 @@
+{
+  "name": "loudness-ebu-r128-kweight",
+  "category": "Audio Synthesis & DSP",
+  "description": "Measures momentary, short-term, and gated integrated LUFS broadcast loudness compliant with EBU R128.",
+  "algorithm": "ITU-R BS.1770 K-weighted LUFS loudness meter",
+  "data_structure": "Stage-1/2 biquads, 400ms gating ring, and channel weights",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-O2 --emit-llvm) + clang 23.1.7 (-O2 -msimd128 -mbulk-memory -mmultivalue -mreference-types)",
+  "opt_profile": "-O2 --wasm-bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8963640710711162837"
+  ],
+  "license": "MIT"
+}
