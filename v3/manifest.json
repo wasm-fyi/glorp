@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-19T10:03:54.869Z",
-  "count": 1065,
-  "total_bytes": 38654638,
+  "generated_at": "2026-12-19T22:23:45.619Z",
+  "count": 1089,
+  "total_bytes": 39834488,
   "categories": [
     "audio",
     "bioinformatics",
@@ -6432,6 +6432,999 @@
       "license": "MIT",
       "bytes": 2407,
       "sha256": "70e293e0e4549af86a890864d81a2edf667ed26e0b1fa4eac5281ecfa3fcbd1f"
+    },
+    {
+      "id": "cross-compiler/link-graph-rank-dart",
+      "name": "link-graph-rank-dart",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds compressed adjacency for eight site crawls and computes fixed-point link rank.",
+      "language": "Dart",
+      "compiler": "Dart SDK 3.14.3 (dart2wasm standalone) + wasm-tools 1.260.0",
+      "backend_family": "dart2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "dart-kernel / dart2wasm-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "link-graph-rank",
+      "upstream": {
+        "name": "Dart SDK core libraries",
+        "version": "3.14.3",
+        "repository": "https://github.com/dart-lang/sdk",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/link-graph-rank-dart/out.wasm",
+      "source": "workloads/cross-compiler/link-graph-rank-dart/src/main.dart",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16428596"
+      ],
+      "license": "MIT",
+      "bytes": 5911,
+      "sha256": "3124ef3bbb9607f21a7d7ee0ed2db195003e12a33cf60a24f37ba76059acf3c2"
+    },
+    {
+      "id": "cross-compiler/link-graph-rank-grain",
+      "name": "link-graph-rank-grain",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds compressed adjacency for eight site crawls and computes fixed-point link rank.",
+      "language": "Grain",
+      "compiler": "grain 0.7.3 + Binaryen 130",
+      "backend_family": "grain-binaryen",
+      "backend_kind": "binaryen",
+      "intermediate_representation": "binaryen-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "link-graph-rank",
+      "upstream": {
+        "name": "Grain standard library",
+        "version": "0.7.3",
+        "repository": "https://github.com/grain-lang/grain",
+        "license": "LGPL-3.0-or-later"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "tail-call",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/link-graph-rank-grain/out.wasm",
+      "source": "workloads/cross-compiler/link-graph-rank-grain/src/main.gr",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16428596"
+      ],
+      "license": "MIT",
+      "bytes": 106537,
+      "sha256": "f08fa17320abbd0e736b8b8f4d8e60b03039ee3cd3512361e1a13bd1e65d6e35"
+    },
+    {
+      "id": "cross-compiler/link-graph-rank-kotlin",
+      "name": "link-graph-rank-kotlin",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds compressed adjacency for eight site crawls and computes fixed-point link rank.",
+      "language": "Kotlin",
+      "compiler": "kotlinc-wasm 2.5.0 + Binaryen 130",
+      "backend_family": "kotlin-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "kotlin-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "link-graph-rank",
+      "upstream": {
+        "name": "Kotlin standard library",
+        "version": "2.5.0",
+        "repository": "https://github.com/JetBrains/kotlin",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/link-graph-rank-kotlin/out.wasm",
+      "source": "workloads/cross-compiler/link-graph-rank-kotlin/src/main.kt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16428596"
+      ],
+      "license": "MIT",
+      "bytes": 115484,
+      "sha256": "364427f66db141f35c2011edd2379e61b71b0a32c6843fd2dd5f4dfbaddc6403"
+    },
+    {
+      "id": "cross-compiler/link-graph-rank-motoko",
+      "name": "link-graph-rank-motoko",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds compressed adjacency for eight site crawls and computes fixed-point link rank.",
+      "language": "Motoko",
+      "compiler": "moc 2.3.1 + Binaryen 130",
+      "backend_family": "motoko-moc",
+      "backend_kind": "direct",
+      "intermediate_representation": "motoko-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "link-graph-rank",
+      "upstream": {
+        "name": "Motoko runtime system",
+        "version": "2.3.1",
+        "repository": "https://github.com/caffeinelabs/motoko",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/link-graph-rank-motoko/out.wasm",
+      "source": "workloads/cross-compiler/link-graph-rank-motoko/src/main.mo",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16428596"
+      ],
+      "license": "MIT",
+      "bytes": 82467,
+      "sha256": "f7adbffd7291ad6c5a37fbe4a28a6fa0a717d7caad3121dbc2ef6a9204aa41f6"
+    },
+    {
+      "id": "cross-compiler/link-graph-rank-ocaml",
+      "name": "link-graph-rank-ocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds compressed adjacency for eight site crawls and computes fixed-point link rank.",
+      "language": "OCaml",
+      "compiler": "OCaml 5.5.1 + wasm_of_ocaml 6.5.0 + Binaryen 130",
+      "backend_family": "wasm_of_ocaml",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-bytecode / jsoo-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "link-graph-rank",
+      "upstream": {
+        "name": "Wasm_of_ocaml runtime and OCaml standard library",
+        "version": "6.5.0 / 5.5.1",
+        "repository": "https://github.com/ocsigen/js_of_ocaml",
+        "license": "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions",
+        "tail-call"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/link-graph-rank-ocaml/out.wasm",
+      "source": "workloads/cross-compiler/link-graph-rank-ocaml/src/main.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16428596"
+      ],
+      "license": "MIT",
+      "bytes": 42722,
+      "sha256": "fd0ae91858c3df581a7621fd02eb2b6812e0b64cd70cc4dea68cf51947fef941"
+    },
+    {
+      "id": "cross-compiler/link-graph-rank-porffor",
+      "name": "link-graph-rank-porffor",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds compressed adjacency for eight site crawls and computes fixed-point link rank.",
+      "language": "JavaScript",
+      "compiler": "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130",
+      "backend_family": "porffor-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "porffor-wasm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "link-graph-rank",
+      "upstream": {
+        "name": "Porffor runtime",
+        "version": "0.61.12",
+        "repository": "https://github.com/CanadaHonk/porffor",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "exceptions",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/link-graph-rank-porffor/out.wasm",
+      "source": "workloads/cross-compiler/link-graph-rank-porffor/src/main.js",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16428596"
+      ],
+      "license": "MIT",
+      "bytes": 36330,
+      "sha256": "f037ad73ae90c39a900a838399a0a1ec6cde3c42c5debadd7e837741f65af2c9"
+    },
+    {
+      "id": "cross-compiler/link-graph-rank-teavm",
+      "name": "link-graph-rank-teavm",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds compressed adjacency for eight site crawls and computes fixed-point link rank.",
+      "language": "Java",
+      "compiler": "javac 25 + TeaVM 0.17.0 + Binaryen 130",
+      "backend_family": "teavm-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "java-bytecode / teavm-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "link-graph-rank",
+      "upstream": {
+        "name": "TeaVM class library",
+        "version": "0.17.0",
+        "repository": "https://github.com/konsoletyper/teavm",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/link-graph-rank-teavm/out.wasm",
+      "source": "workloads/cross-compiler/link-graph-rank-teavm/src/main/java/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16428596"
+      ],
+      "license": "MIT",
+      "bytes": 1356,
+      "sha256": "80027e791c52f5b250e4d9e85c7edb51e3182314b0b6a37e245d1b950183c70d"
+    },
+    {
+      "id": "cross-compiler/link-graph-rank-wado",
+      "name": "link-graph-rank-wado",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds compressed adjacency for eight site crawls and computes fixed-point link rank.",
+      "language": "Wado",
+      "compiler": "wado 0.0.55 + Binaryen 130",
+      "backend_family": "wado-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wado-hir / wado-wir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "link-graph-rank",
+      "upstream": {
+        "name": "Wado standard library",
+        "version": "0.0.55",
+        "repository": "https://github.com/wado-lang/wado",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/link-graph-rank-wado/out.wasm",
+      "source": "workloads/cross-compiler/link-graph-rank-wado/src/main.wado",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16428596"
+      ],
+      "license": "MIT",
+      "bytes": 2221,
+      "sha256": "8ac3cec6c9d552e3bb3afa953347cb0b616c3443bd58173a4ab07f7e21fe9d43"
+    },
+    {
+      "id": "cross-compiler/panorama-seam-carve-dart",
+      "name": "panorama-seam-carve-dart",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Removes six minimum-energy vertical seams from each of eight grayscale panoramas.",
+      "language": "Dart",
+      "compiler": "Dart SDK 3.14.3 (dart2wasm standalone) + wasm-tools 1.260.0",
+      "backend_family": "dart2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "dart-kernel / dart2wasm-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "panorama-seam-carve",
+      "upstream": {
+        "name": "Dart SDK core libraries",
+        "version": "3.14.3",
+        "repository": "https://github.com/dart-lang/sdk",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/panorama-seam-carve-dart/out.wasm",
+      "source": "workloads/cross-compiler/panorama-seam-carve-dart/src/main.dart",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16592726"
+      ],
+      "license": "MIT",
+      "bytes": 6178,
+      "sha256": "3c91d71c1dd89928c62f56fbf31c18808234c067de0968f2ce5ee6c47079f7e5"
+    },
+    {
+      "id": "cross-compiler/panorama-seam-carve-grain",
+      "name": "panorama-seam-carve-grain",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Removes six minimum-energy vertical seams from each of eight grayscale panoramas.",
+      "language": "Grain",
+      "compiler": "grain 0.7.3 + Binaryen 130",
+      "backend_family": "grain-binaryen",
+      "backend_kind": "binaryen",
+      "intermediate_representation": "binaryen-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "panorama-seam-carve",
+      "upstream": {
+        "name": "Grain standard library",
+        "version": "0.7.3",
+        "repository": "https://github.com/grain-lang/grain",
+        "license": "LGPL-3.0-or-later"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "tail-call",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/panorama-seam-carve-grain/out.wasm",
+      "source": "workloads/cross-compiler/panorama-seam-carve-grain/src/main.gr",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16592726"
+      ],
+      "license": "MIT",
+      "bytes": 109329,
+      "sha256": "9c74f05796cdaabe78a628f4d329a47e85abfc4a058de4a4d481137788ec534f"
+    },
+    {
+      "id": "cross-compiler/panorama-seam-carve-kotlin",
+      "name": "panorama-seam-carve-kotlin",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Removes six minimum-energy vertical seams from each of eight grayscale panoramas.",
+      "language": "Kotlin",
+      "compiler": "kotlinc-wasm 2.5.0 + Binaryen 130",
+      "backend_family": "kotlin-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "kotlin-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "panorama-seam-carve",
+      "upstream": {
+        "name": "Kotlin standard library",
+        "version": "2.5.0",
+        "repository": "https://github.com/JetBrains/kotlin",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/panorama-seam-carve-kotlin/out.wasm",
+      "source": "workloads/cross-compiler/panorama-seam-carve-kotlin/src/main.kt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16592726"
+      ],
+      "license": "MIT",
+      "bytes": 115778,
+      "sha256": "aa016925f322849c475c4f5a4a1ef3fb8ca2b352e8a52bbdf807e5e35dca397f"
+    },
+    {
+      "id": "cross-compiler/panorama-seam-carve-motoko",
+      "name": "panorama-seam-carve-motoko",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Removes six minimum-energy vertical seams from each of eight grayscale panoramas.",
+      "language": "Motoko",
+      "compiler": "moc 2.3.1 + Binaryen 130",
+      "backend_family": "motoko-moc",
+      "backend_kind": "direct",
+      "intermediate_representation": "motoko-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "panorama-seam-carve",
+      "upstream": {
+        "name": "Motoko runtime system",
+        "version": "2.3.1",
+        "repository": "https://github.com/caffeinelabs/motoko",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/panorama-seam-carve-motoko/out.wasm",
+      "source": "workloads/cross-compiler/panorama-seam-carve-motoko/src/main.mo",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16592726"
+      ],
+      "license": "MIT",
+      "bytes": 73848,
+      "sha256": "938576dc70837bb9f2bfae5be4e635b54c16d89938f4fa85007efb9ff395ad38"
+    },
+    {
+      "id": "cross-compiler/panorama-seam-carve-ocaml",
+      "name": "panorama-seam-carve-ocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Removes six minimum-energy vertical seams from each of eight grayscale panoramas.",
+      "language": "OCaml",
+      "compiler": "OCaml 5.5.1 + wasm_of_ocaml 6.5.0 + Binaryen 130",
+      "backend_family": "wasm_of_ocaml",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-bytecode / jsoo-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "panorama-seam-carve",
+      "upstream": {
+        "name": "Wasm_of_ocaml runtime and OCaml standard library",
+        "version": "6.5.0 / 5.5.1",
+        "repository": "https://github.com/ocsigen/js_of_ocaml",
+        "license": "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions",
+        "tail-call"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/panorama-seam-carve-ocaml/out.wasm",
+      "source": "workloads/cross-compiler/panorama-seam-carve-ocaml/src/main.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16592726"
+      ],
+      "license": "MIT",
+      "bytes": 43361,
+      "sha256": "7de4f517620e4f44223ba42fa4484763c101e912b2b74e1c05f649d1442df938"
+    },
+    {
+      "id": "cross-compiler/panorama-seam-carve-porffor",
+      "name": "panorama-seam-carve-porffor",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Removes six minimum-energy vertical seams from each of eight grayscale panoramas.",
+      "language": "JavaScript",
+      "compiler": "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130",
+      "backend_family": "porffor-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "porffor-wasm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "panorama-seam-carve",
+      "upstream": {
+        "name": "Porffor runtime",
+        "version": "0.61.12",
+        "repository": "https://github.com/CanadaHonk/porffor",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "exceptions",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/panorama-seam-carve-porffor/out.wasm",
+      "source": "workloads/cross-compiler/panorama-seam-carve-porffor/src/main.js",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16592726"
+      ],
+      "license": "MIT",
+      "bytes": 37455,
+      "sha256": "f8b09850f97d1a25a7afeffd243108118e69464a8bddf736c48b86706eccd8c1"
+    },
+    {
+      "id": "cross-compiler/panorama-seam-carve-teavm",
+      "name": "panorama-seam-carve-teavm",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Removes six minimum-energy vertical seams from each of eight grayscale panoramas.",
+      "language": "Java",
+      "compiler": "javac 25 + TeaVM 0.17.0 + Binaryen 130",
+      "backend_family": "teavm-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "java-bytecode / teavm-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "panorama-seam-carve",
+      "upstream": {
+        "name": "TeaVM class library",
+        "version": "0.17.0",
+        "repository": "https://github.com/konsoletyper/teavm",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/panorama-seam-carve-teavm/out.wasm",
+      "source": "workloads/cross-compiler/panorama-seam-carve-teavm/src/main/java/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16592726"
+      ],
+      "license": "MIT",
+      "bytes": 1605,
+      "sha256": "4d268906ad43fe1d5dcc86457bf612df01309b442b3bf4e58a7876faea16196b"
+    },
+    {
+      "id": "cross-compiler/panorama-seam-carve-wado",
+      "name": "panorama-seam-carve-wado",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Removes six minimum-energy vertical seams from each of eight grayscale panoramas.",
+      "language": "Wado",
+      "compiler": "wado 0.0.55 + Binaryen 130",
+      "backend_family": "wado-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wado-hir / wado-wir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "panorama-seam-carve",
+      "upstream": {
+        "name": "Wado standard library",
+        "version": "0.0.55",
+        "repository": "https://github.com/wado-lang/wado",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/panorama-seam-carve-wado/out.wasm",
+      "source": "workloads/cross-compiler/panorama-seam-carve-wado/src/main.wado",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16592726"
+      ],
+      "license": "MIT",
+      "bytes": 2504,
+      "sha256": "af9f8ba4791cae8ab1e30eb1ea0dab48702a8d460e37cefe45175e201189ad48"
+    },
+    {
+      "id": "cross-compiler/parcel-radix-dispatch-dart",
+      "name": "parcel-radix-dispatch-dart",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable radix ordering and parcel weight reconciliation across 24 distribution centers.",
+      "language": "Dart",
+      "compiler": "Dart SDK 3.14.3 (dart2wasm standalone) + wasm-tools 1.260.0",
+      "backend_family": "dart2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "dart-kernel / dart2wasm-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "parcel-radix-dispatch",
+      "upstream": {
+        "name": "Dart SDK core libraries",
+        "version": "3.14.3",
+        "repository": "https://github.com/dart-lang/sdk",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/parcel-radix-dispatch-dart/out.wasm",
+      "source": "workloads/cross-compiler/parcel-radix-dispatch-dart/src/main.dart",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929285"
+      ],
+      "license": "MIT",
+      "bytes": 6097,
+      "sha256": "307f36d217c1c23b9005123e06dc947794b10a77edef7db2ea7e2be6bb7f73fe"
+    },
+    {
+      "id": "cross-compiler/parcel-radix-dispatch-grain",
+      "name": "parcel-radix-dispatch-grain",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable radix ordering and parcel weight reconciliation across 24 distribution centers.",
+      "language": "Grain",
+      "compiler": "grain 0.7.3 + Binaryen 130",
+      "backend_family": "grain-binaryen",
+      "backend_kind": "binaryen",
+      "intermediate_representation": "binaryen-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "parcel-radix-dispatch",
+      "upstream": {
+        "name": "Grain standard library",
+        "version": "0.7.3",
+        "repository": "https://github.com/grain-lang/grain",
+        "license": "LGPL-3.0-or-later"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "tail-call",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/parcel-radix-dispatch-grain/out.wasm",
+      "source": "workloads/cross-compiler/parcel-radix-dispatch-grain/src/main.gr",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929285"
+      ],
+      "license": "MIT",
+      "bytes": 107698,
+      "sha256": "2ecc22fbab4633e0ab77f64266476a27cd49d241382b11a51c7735e9eae6d49b"
+    },
+    {
+      "id": "cross-compiler/parcel-radix-dispatch-kotlin",
+      "name": "parcel-radix-dispatch-kotlin",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable radix ordering and parcel weight reconciliation across 24 distribution centers.",
+      "language": "Kotlin",
+      "compiler": "kotlinc-wasm 2.5.0 + Binaryen 130",
+      "backend_family": "kotlin-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "kotlin-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "parcel-radix-dispatch",
+      "upstream": {
+        "name": "Kotlin standard library",
+        "version": "2.5.0",
+        "repository": "https://github.com/JetBrains/kotlin",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/parcel-radix-dispatch-kotlin/out.wasm",
+      "source": "workloads/cross-compiler/parcel-radix-dispatch-kotlin/src/main.kt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929285"
+      ],
+      "license": "MIT",
+      "bytes": 115589,
+      "sha256": "71ee986eaa18766aa042099b4f6aaba4f6a714dc8ebe184f53be0a46cd5f280f"
+    },
+    {
+      "id": "cross-compiler/parcel-radix-dispatch-motoko",
+      "name": "parcel-radix-dispatch-motoko",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable radix ordering and parcel weight reconciliation across 24 distribution centers.",
+      "language": "Motoko",
+      "compiler": "moc 2.3.1 + Binaryen 130",
+      "backend_family": "motoko-moc",
+      "backend_kind": "direct",
+      "intermediate_representation": "motoko-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "parcel-radix-dispatch",
+      "upstream": {
+        "name": "Motoko runtime system",
+        "version": "2.3.1",
+        "repository": "https://github.com/caffeinelabs/motoko",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/parcel-radix-dispatch-motoko/out.wasm",
+      "source": "workloads/cross-compiler/parcel-radix-dispatch-motoko/src/main.mo",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929285"
+      ],
+      "license": "MIT",
+      "bytes": 83495,
+      "sha256": "4ce00c8d8eb5ddd08b16760c3db1465ca27c0de94e3378c6a6c133ee9dba2bd3"
+    },
+    {
+      "id": "cross-compiler/parcel-radix-dispatch-ocaml",
+      "name": "parcel-radix-dispatch-ocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable radix ordering and parcel weight reconciliation across 24 distribution centers.",
+      "language": "OCaml",
+      "compiler": "OCaml 5.5.1 + wasm_of_ocaml 6.5.0 + Binaryen 130",
+      "backend_family": "wasm_of_ocaml",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-bytecode / jsoo-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "parcel-radix-dispatch",
+      "upstream": {
+        "name": "Wasm_of_ocaml runtime and OCaml standard library",
+        "version": "6.5.0 / 5.5.1",
+        "repository": "https://github.com/ocsigen/js_of_ocaml",
+        "license": "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions",
+        "tail-call"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/parcel-radix-dispatch-ocaml/out.wasm",
+      "source": "workloads/cross-compiler/parcel-radix-dispatch-ocaml/src/main.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929285"
+      ],
+      "license": "MIT",
+      "bytes": 42979,
+      "sha256": "40a98c1e25c8376c05b82775aeef17428a7bd404cc059fc30ccffc45b65529a2"
+    },
+    {
+      "id": "cross-compiler/parcel-radix-dispatch-porffor",
+      "name": "parcel-radix-dispatch-porffor",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable radix ordering and parcel weight reconciliation across 24 distribution centers.",
+      "language": "JavaScript",
+      "compiler": "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130",
+      "backend_family": "porffor-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "porffor-wasm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "parcel-radix-dispatch",
+      "upstream": {
+        "name": "Porffor runtime",
+        "version": "0.61.12",
+        "repository": "https://github.com/CanadaHonk/porffor",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "exceptions",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/parcel-radix-dispatch-porffor/out.wasm",
+      "source": "workloads/cross-compiler/parcel-radix-dispatch-porffor/src/main.js",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929285"
+      ],
+      "license": "MIT",
+      "bytes": 37100,
+      "sha256": "39da2abac480aa2211e7ce54ad90983076adf8367e58ceda8dbf217633b01720"
+    },
+    {
+      "id": "cross-compiler/parcel-radix-dispatch-teavm",
+      "name": "parcel-radix-dispatch-teavm",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable radix ordering and parcel weight reconciliation across 24 distribution centers.",
+      "language": "Java",
+      "compiler": "javac 25 + TeaVM 0.17.0 + Binaryen 130",
+      "backend_family": "teavm-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "java-bytecode / teavm-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "parcel-radix-dispatch",
+      "upstream": {
+        "name": "TeaVM class library",
+        "version": "0.17.0",
+        "repository": "https://github.com/konsoletyper/teavm",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/parcel-radix-dispatch-teavm/out.wasm",
+      "source": "workloads/cross-compiler/parcel-radix-dispatch-teavm/src/main/java/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929285"
+      ],
+      "license": "MIT",
+      "bytes": 1475,
+      "sha256": "c9d945a16ec36e4c37629bfc0a8133195447d09340f132f65cd0aa9711dc3ab7"
+    },
+    {
+      "id": "cross-compiler/parcel-radix-dispatch-wado",
+      "name": "parcel-radix-dispatch-wado",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable radix ordering and parcel weight reconciliation across 24 distribution centers.",
+      "language": "Wado",
+      "compiler": "wado 0.0.55 + Binaryen 130",
+      "backend_family": "wado-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wado-hir / wado-wir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "parcel-radix-dispatch",
+      "upstream": {
+        "name": "Wado standard library",
+        "version": "0.0.55",
+        "repository": "https://github.com/wado-lang/wado",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/parcel-radix-dispatch-wado/out.wasm",
+      "source": "workloads/cross-compiler/parcel-radix-dispatch-wado/src/main.wado",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929285"
+      ],
+      "license": "MIT",
+      "bytes": 2331,
+      "sha256": "052b7988bd104044d6ccaa71ff7a24c9a481ace449372cbfc0e2292bbd80934e"
     },
     {
       "id": "cross-compiler/route-grid-dart",
