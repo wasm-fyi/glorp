@@ -1,0 +1,5 @@
+name = "glorp/sequitur_cfg_grammar"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Nevill-Manning Sequitur online CFG inference compressor on WasmGC"

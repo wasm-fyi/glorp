@@ -1,0 +1,32 @@
+{
+  "name": "hmac-drbg-multimem",
+  "category": "Cryptography & Hashing",
+  "algorithm": "NIST SP 800-90A HMAC-SHA256 DRBG with multi-memory entropy bank",
+  "data_structure": "`(K, V)` entropy state segregated into private `multi-memory` segment",
+  "description": "Maintains HMAC-SHA256 DRBG internal entropy state inside a dedicated `multi-memory` bank inaccessible to caller buffer indices.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2, non-lto) + wasm-merge (multi-memory, extended-const)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "extended-const",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4491677924921688687"
+  ],
+  "license": "MIT"
+}

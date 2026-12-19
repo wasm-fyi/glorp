@@ -1,0 +1,36 @@
+{
+  "name": "pisa-vblock-wand",
+  "category": "Indexing & Data Structures",
+  "description": "PISA-style Partitioned Elias-Fano / Variable-Block inverted index optimizing block boundaries via dynamic programming for fast WAND retrieval.",
+  "algorithm": "PISA Variable-Block Max-Score / WAND engine",
+  "data_structure": "Cost-partitioned variable posting blocks + BM25 scorer",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16872745403314895435"
+  ],
+  "license": "MIT"
+}

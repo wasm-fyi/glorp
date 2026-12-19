@@ -1,0 +1,33 @@
+{
+  "name": "qmx-simd-posting-idx",
+  "category": "Indexing & Data Structures",
+  "description": "Trotman QMX (Quantized-Mixed) inverted posting-list codec decoding variable-bit-width integer batches directly into vector registers.",
+  "algorithm": "QMX selector-encoded SIMD posting decompression",
+  "data_structure": "128-bit packed word selectors + SIMD128/relaxed decode",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (asc-optimize-stub +simd +relaxed-simd +bulk-memory +sign-extension +nontrapping-f2i +reference-types +multi-value)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5025448619289729263"
+  ],
+  "license": "MIT"
+}

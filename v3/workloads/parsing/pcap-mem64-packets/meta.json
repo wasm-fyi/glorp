@@ -1,0 +1,32 @@
+{
+  "name": "pcap-mem64-packets",
+  "category": "Text, Parsing & Lexing",
+  "description": "Streams multi-gigabyte PCAP/PCAPNG captures in `memory64`, dissecting Ethernet, VLAN, IPv4/IPv6, and TCP/UDP headers.",
+  "algorithm": "Multi-GB memory64 PCAP/PCAPNG packet capture header & L2–L4 dissector",
+  "data_structure": "64-bit packet offset index in `memory64` and Ethernet/IPv4/TCP slice tree",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, llvm-20, ReleaseFast, multi-memory)",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.hash.XxHash64, std.hash.Crc32)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15112823714964901114"
+  ],
+  "license": "MIT"
+}

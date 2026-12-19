@@ -1,0 +1,33 @@
+{
+  "name": "aarch64-armv8-cpu",
+  "category": "Emulators & Virtual Machines",
+  "description": "ARMv8-A AArch64 CPU emulator implementing 64-bit integer ALU, PC-relative ADRP, LDP/STP pairs, and NEON vector ops mapped to relaxed-SIMD.",
+  "algorithm": "A64 fixed-32-bit decode + NEON relaxed-SIMD",
+  "data_structure": "31 x 64-bit X-regs + 32 x 128-bit V-regs + PSTATE",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O2",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2822132890917118219"
+  ],
+  "license": "MIT"
+}

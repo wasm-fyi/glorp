@@ -1,0 +1,33 @@
+{
+  "name": "clojure-hamt-vm",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Executes functional Clojure-style `loop`/`recur` and persistent map/vector updates leveraging WasmGC structural sharing.",
+  "algorithm": "Persistent HAMT structural-sharing Lisp VM backed by WasmGC nodes",
+  "data_structure": "WasmGC 32-way bitmap-indexed HAMT persistent vector/map nodes and `tail-call` `recur`",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mtail-call, non-lto) + wasm-merge (WasmGC, tail-call)",
+  "opt_profile": "non-lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3904336771"
+  ],
+  "license": "MIT"
+}

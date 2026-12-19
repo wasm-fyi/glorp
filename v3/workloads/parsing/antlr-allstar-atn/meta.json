@@ -1,0 +1,33 @@
+{
+  "name": "antlr-allstar-atn",
+  "category": "Text, Parsing & Lexing",
+  "description": "Executes adaptive ALL(*) lookahead over Augmented Transition Networks cached in WasmGC DFAs to resolve arbitrary-lookahead grammars.",
+  "algorithm": "ANTLR4-style ALL(*) Augmented Transition Network (ATN) adaptive LL(*)",
+  "data_structure": "WasmGC ATN state graph, SLL/LL prediction DFA cache, and `tail-call` DFA step",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc) + wasm-opt -Os",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13226934912269909666"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/k8s_etcd_mvcc_codec"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "etcd MVCC KeyValue revision Protobuf+BoltDB serializer across WasmGC and multi-memory"

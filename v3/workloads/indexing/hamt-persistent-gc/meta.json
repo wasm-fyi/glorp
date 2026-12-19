@@ -1,0 +1,35 @@
+{
+  "name": "hamt-persistent-gc",
+  "category": "Search, Indexing & Probabilistic Structures",
+  "algorithm": "Bagwell 32-way bitmap-indexed HAMT in WasmGC",
+  "data_structure": "32-bit popcnt bitmap WasmGC branch arrays + path copy",
+  "description": "Clojure/Scala-style persistent Hash Array Mapped Trie (HAMT) using WasmGC reference arrays and popcount-compressed 32-way branching.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15734750355065464829"
+  ],
+  "license": "MIT"
+}

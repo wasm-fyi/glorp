@@ -1,0 +1,39 @@
+{
+  "name": "onnx-proto-graph-pack",
+  "category": "Serialization & Data Formats",
+  "description": "Full ONNX ModelProto computation-graph serializer, Conv+BatchNorm folder, Kahn topological sorter, shape inferencer, SIMD FP16/INT8 quantizer, 64-byte-aligned memory64 raw-weight slab packer, and binary Protobuf round-trip verifier.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd",
+    "relaxed-simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17162653409103653997"
+  ],
+  "license": "MIT"
+}

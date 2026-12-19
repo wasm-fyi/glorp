@@ -1,0 +1,35 @@
+{
+  "name": "extendible-hash-mem64",
+  "category": "Databases & Query Engines",
+  "description": "Extendible Hashing database index dynamically doubling directory pointers and splitting overflowing buckets by local depth in Wasm 3.0 memory64.",
+  "algorithm": "2^D directory extendible hash in memory64",
+  "data_structure": "Dynamic power-of-two directory + 4KB split buckets",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang (--target=wasm64 -O3) + wasm-opt -O3",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9341657454980034581"
+  ],
+  "license": "MIT"
+}

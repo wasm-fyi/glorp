@@ -1,0 +1,32 @@
+{
+  "name": "opaque-pake-auth",
+  "category": "Cryptography & Hashing",
+  "algorithm": "RFC 9383 OPAQUE augmented PAKE client/server key exchange",
+  "data_structure": "OPRF Ristretto255 blinding, envelope AES-GCM, and 3DH AKE state",
+  "description": "Completes an OPAQUE password-authenticated registration and login without exposing user passwords to server storage.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2) + wasm-merge (gc, typed-function-references, reference-types)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Monocypher + tiny-AES-c",
+    "version": "4.0.2 / master",
+    "repository": "https://github.com/LoupVaillant/Monocypher",
+    "license": "BSD-2-Clause OR CC0-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9652119932613481939"
+  ],
+  "license": "MIT"
+}

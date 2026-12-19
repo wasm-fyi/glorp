@@ -1,0 +1,5 @@
+name = "glorp/wasm_custom_section_io"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "WebAssembly 3.0 binary module and custom-section (name, metadata.code.branch_hint) codec in WasmGC"

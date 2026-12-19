@@ -1,0 +1,5 @@
+name = "glorp/xmss_stateful_tree"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "RFC 8391 XMSS-SHA2_10_256 stateful hash-based signature with WasmGC BDS treehash traversal"

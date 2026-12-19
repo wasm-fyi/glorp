@@ -1,0 +1,31 @@
+{
+  "name": "sdp-rfc8866-media",
+  "category": "Text, Parsing & Lexing",
+  "algorithm": "RFC 8866 WebRTC SDP (Session Description Protocol) media/ICE parser",
+  "data_structure": "Session/Media (`v=/o=/s=/m=/a=`) typed line parser with `exceptions`",
+  "description": "Parses WebRTC SDP offers/answers extracting ICE candidates, DTLS fingerprints, RTP payload maps, and `a=extmap` attributes.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, lto=true, +extended-const) + wasm-merge (exceptions)",
+  "opt_profile": "lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "nom + xxhash-rust",
+    "version": "7.1.3 / 0.8.21",
+    "repository": "https://github.com/rust-bakery/nom",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7973914814559145663"
+  ],
+  "license": "MIT"
+}

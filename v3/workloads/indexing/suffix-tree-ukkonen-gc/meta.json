@@ -1,0 +1,35 @@
+{
+  "name": "suffix-tree-ukkonen-gc",
+  "category": "Indexing & Data Structures",
+  "description": "Ukkonen's O(n) online Suffix Tree builder representing implicit/explicit nodes, edge slices, and suffix links directly as WasmGC managed structs.",
+  "algorithm": "Ukkonen O(n) online Suffix Tree on WasmGC",
+  "data_structure": "WasmGC edge/node/suffix-link objects + active point",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7398582293742244753"
+  ],
+  "license": "MIT"
+}

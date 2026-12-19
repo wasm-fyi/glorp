@@ -1,0 +1,29 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    moon build --release --target wasm-gc
+    wasm-tools parse src/oob_mem.wat -o oob_mem.wasm
+    wasm-merge _build/wasm-gc/release/build/pickle_proto5_gc_codec.wasm main oob_mem.wasm oob \
+        --enable-gc --enable-reference-types --enable-multimemory --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals \
+        --enable-multivalue --enable-tail-call --enable-exception-handling --enable-extended-const \
+        -o merged.wasm
+    wasm-opt -O3 --enable-gc --enable-reference-types --enable-multimemory --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals \
+        --enable-multivalue --enable-tail-call --enable-exception-handling --enable-extended-const \
+        merged.wasm -o out.wasm
+    rm -rf _build oob_mem.wasm merged.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf _build oob_mem.wasm merged.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

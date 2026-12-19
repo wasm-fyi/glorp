@@ -1,0 +1,33 @@
+{
+  "name": "lambda-sk-combinator",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Compiles lambda terms to SKI combinators and reduces WasmGC application spines via zero-stack `return_call` traversal.",
+  "algorithm": "SKI combinator graph-reduction machine in WasmGC structs",
+  "data_structure": "WasmGC `S`/`K`/`I`/`App` graph cells reduced via `return_call` spine walk",
+  "language": "WAT",
+  "compiler": "wasm-tools parse + wasm-opt -O2",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4203247127"
+  ],
+  "license": "MIT"
+}

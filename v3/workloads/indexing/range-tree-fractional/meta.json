@@ -1,0 +1,35 @@
+{
+  "name": "range-tree-fractional",
+  "category": "Indexing & Data Structures",
+  "description": "2D Orthogonal Range Tree accelerated by Chazelle fractional cascading pointers on WasmGC to report k-point rectangle queries in O(log N + k).",
+  "algorithm": "2D Layered Range Tree + fractional cascading",
+  "data_structure": "X-BST of Y-sorted arrays + bridged cascade pointers",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7341073856135292520"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/clr_il_stack_emu"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "CLR Common Intermediate Language (.NET IL) stack VM supporting generics instantiation, ref-struct spans, and Wasm 3.0 exception-handling blocks"

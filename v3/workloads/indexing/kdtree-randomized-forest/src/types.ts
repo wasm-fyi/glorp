@@ -1,0 +1,10 @@
+export const NUM_POINTS: i32 = 1024;
+export const DIM: i32 = 16;
+export const NUM_TREES: i32 = 4;
+export const MAX_NODES_PER_TREE: i32 = 256;
+export const LEAF_SIZE: i32 = 16;
+export const TOP_VARIANCE_K: i32 = 5;
+export const NUM_QUERIES: i32 = 64;
+export const TOP_K: i32 = 8;
+export const MAX_CHECKS: i32 = 128;
+export const MAX_HEAP: i32 = 1024;

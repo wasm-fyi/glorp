@@ -1,0 +1,32 @@
+{
+  "name": "csv-mem64-hugefile",
+  "category": "Text, Parsing & Lexing",
+  "description": "Scans multi-gigabyte CSV datasets in `memory64` building 64-bit row-start indices accelerated by `relaxed-simd` bitwise masks.",
+  "algorithm": "Multi-GB memory64 CSV row-offset indexer using relaxed-simd",
+  "data_structure": "64-bit row-offset vector in `memory64` and `relaxed-simd` quote-parity scan",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding -OReleaseSmall +relaxed_simd +bulk_memory)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11004511048110722578"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "x86-64-longmode-cpu",
+  "description": "x86-64 long-mode CPU subset emulator decoding REX.W/R/X/B prefixes, SIB scaled indexing, conditional CMOVcc, and 4-level virtual address translation.",
+  "category": "Emulators & Architecture Simulators",
+  "algorithm": "REX prefix decoder + 64-bit RIP-relative EA",
+  "data_structure": "16 x 64-bit GPRs + RFLAGS + 4-level PML4 page walk",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const -mbulk-memory)",
+  "opt_profile": "-O3",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8739082219099763680"
+  ],
+  "license": "MIT"
+}

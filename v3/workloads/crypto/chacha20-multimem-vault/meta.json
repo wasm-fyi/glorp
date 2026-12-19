@@ -1,0 +1,29 @@
+{
+  "name": "chacha20-multimem-vault",
+  "category": "Cryptography & Hashing",
+  "description": "Protects symmetric ChaCha20 keys from linear-memory out-of-bounds reads by confining key schedules inside separate multi-memory.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5253350320954507564"
+  ],
+  "license": "MIT"
+}

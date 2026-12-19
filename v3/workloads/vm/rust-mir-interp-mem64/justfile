@@ -1,0 +1,24 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    mkdir -p obj
+    zig build
+    wasm-tools parse src/ub_exn_rt.wat -o obj/ub_exn_rt.wasm
+    wasm-merge zig-out/bin/rust-mir-interp-mem64.wasm env obj/ub_exn_rt.wasm ub_rt \
+        --enable-memory64 --enable-exception-handling --enable-reference-types \
+        --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-multivalue --enable-mutable-globals -o out.wasm
+    rm -rf zig-out .zig-cache obj
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf zig-out .zig-cache obj out.wasm
+
+info:
+    @ls -lh out.wasm 2>/dev/null || echo "out.wasm not built"
+    @wasm-tools stats out.wasm 2>/dev/null || true

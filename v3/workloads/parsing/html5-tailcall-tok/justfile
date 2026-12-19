@@ -1,0 +1,26 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    moon build --release --target wasm-gc
+    wasm-tools parse src/html5_tok_rt.wat -o html5_tok_rt.wasm
+    wasm-merge _build/wasm-gc/release/build/html5_tailcall_tok.wasm main html5_tok_rt.wasm html5_rt \
+        --enable-gc --enable-reference-types --enable-tail-call --enable-exception-handling \
+        --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals --enable-multivalue -o out.wasm
+    wasm-opt --enable-gc --enable-reference-types --enable-tail-call --enable-exception-handling \
+        --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals --enable-multivalue -Os out.wasm -o out.wasm
+    rm -rf _build html5_tok_rt.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf _build target html5_tok_rt.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm3 out.wasm && echo "wasm3: valid"; fi

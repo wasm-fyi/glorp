@@ -1,0 +1,36 @@
+{
+  "name": "goldilocks-field-relaxed",
+  "category": "Cryptography & Hashing",
+  "algorithm": "64-bit Goldilocks prime (2^64-2^32+1) batch arithmetic via relaxed-simd",
+  "data_structure": "4-element 32-bit split limb vectors using `relaxed-simd` laneselect/madd",
+  "description": "Executes batched modular additions, multiplications, and 2-to-4-way NTT butterflies over the Goldilocks prime via `relaxed-simd`.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mtail-call -mbulk-memory)",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "BLAKE3",
+    "version": "1.5.5",
+    "repository": "https://github.com/BLAKE3-team/BLAKE3",
+    "license": "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "tail-call",
+    "bulk-memory",
+    "simd",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3845513229939752674"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "ribbon-filter-mem64",
+  "category": "Search, Indexing & Probabilistic Structures",
+  "algorithm": "Multi-memory 128-bit banded Ribbon filter",
+  "data_structure": "Multi-memory coefficient/solution slabs (100K+ keys)",
+  "description": "Large-scale 128-bit Ribbon filter implemented in WAT across separate Wasm 3.0 multi-memory slabs for matrix coefficients and solution weights.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse",
+  "opt_profile": "wat-handwritten",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "memory64",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3392695630451936111"
+  ],
+  "license": "MIT"
+}

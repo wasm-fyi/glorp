@@ -1,0 +1,31 @@
+{
+  "name": "mercury-mode-det-vm",
+  "category": "Virtual Machines & Interpreters",
+  "algorithm": "Deterministic mode-checked Mercury-style logic bytecode VM",
+  "data_structure": "Deterministic/semidet frame stack using `branch-hinting` on success fast paths",
+  "description": "Executes mode-annotated deterministic and semideterministic logic predicates using `tail-call` LCO and `branch-hinting`.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --mm:none) -> clang 23.1.7 (-O2) + wasm-merge (tail-call, branch-hinting)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7625548547312223296"
+  ],
+  "license": "MIT"
+}

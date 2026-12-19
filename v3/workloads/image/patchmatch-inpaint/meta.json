@@ -1,0 +1,33 @@
+{
+  "name": "patchmatch-inpaint",
+  "category": "Image Processing",
+  "description": "Barnes PatchMatch randomized nearest-neighbor field search and iterative multi-scale expectation-maximization image hole inpainting.",
+  "algorithm": "Barnes PatchMatch randomized NNF + EM inpaint",
+  "data_structure": "Nearest-Neighbor Field (NNF) + multi-scale EM loop",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=fat -C target-feature=+simd128,+relaxed-simd,+bulk-memory,+extended-const)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "rand_chacha + rand_core + libm + xxhash-rust",
+    "version": "0.3.1 / 0.6.4 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/rust-random/rand ; https://github.com/rust-lang/libm ; https://github.com/DoumanAsh/xxhash-rust",
+    "license": "MIT OR Apache-2.0 ; BSL-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1908818866470539575"
+  ],
+  "license": "MIT"
+}

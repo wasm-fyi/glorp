@@ -1,0 +1,23 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    zig build
+    wasm-tools parse src/pkt_slab.wat -o pkt_slab.wasm
+    wasm-merge zig-out/bin/pcap-mem64-packets.wasm main pkt_slab.wasm pkt_slab \
+        --enable-memory64 --enable-multimemory --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals --enable-multivalue --enable-reference-types -o out.wasm
+    rm -rf .zig-cache zig-out pkt_slab.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf zig-out .zig-cache pkt_slab.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm3 out.wasm 2>/dev/null || true; fi

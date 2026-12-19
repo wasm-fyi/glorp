@@ -1,0 +1,5 @@
+name = "glorp/asn1_per_packed_codec"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "ITU-T X.691 ASN.1 Unaligned PER (UPER) bit-level codec driven by WasmGC schema descriptors"

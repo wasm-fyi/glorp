@@ -1,0 +1,32 @@
+{
+  "name": "mysql-binlog-row-wire",
+  "category": "Serialization & Data Formats",
+  "algorithm": "MySQL binary protocol `ROW_EVENT` and length-encoded int codec",
+  "data_structure": "1/2/3/8-byte `lenenc_int`, NULL bitmap, and packed column serializer",
+  "description": "Encodes and decodes MySQL replication `WRITE_ROWS_EVENT` payloads with column-presence bitmaps and temporal types.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mextended-const -mbulk-memory) + wasm-merge",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "zlib",
+    "version": "v1.3.1",
+    "repository": "https://github.com/madler/zlib",
+    "license": "Zlib"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "extended-const",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12990733798839480885"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "exn-lowering-setjmp",
+  "description": "Lowers high-level try/catch/finally control flow into native WebAssembly 3.0 try_table, throw, and throw_ref blocks with an exception-tag registry, landing-pad block synthesizer, and multi-memory trace arena.",
+  "category": "Compilers, IR & Analyzers",
+  "algorithm": "Compiler pass lowering try/catch/finally IR to Wasm 3.0 try_table",
+  "data_structure": "Exception-tag registry, landing-pad block synthesizer, and throw rewriter",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3) + wasm-merge (exceptions, multi-memory)",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lowering.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12695301261580900944"
+  ],
+  "license": "MIT"
+}

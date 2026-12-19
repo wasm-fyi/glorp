@@ -1,0 +1,32 @@
+{
+  "name": "pi-calculus-proc-vm",
+  "category": "Virtual Machines & Interpreters",
+  "algorithm": "Milner Pi-calculus mobile-channel process reduction VM",
+  "data_structure": "WasmGC channel-name queues and guarded process sum continuations",
+  "description": "Reduces concurrent Pi-calculus processes exchanging fresh channel names across synchronous send/receive rendezvouses.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O2, non-lto) + wasm-merge (gc, typed-function-references, reference-types)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14862777149031745829"
+  ],
+  "license": "MIT"
+}

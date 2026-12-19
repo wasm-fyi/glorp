@@ -1,0 +1,31 @@
+{
+  "name": "aes-eax-branch-hint",
+  "category": "Cryptography & Hashing",
+  "algorithm": "AES-128-EAX two-pass OMAC+CTR AEAD with branch-hinting",
+  "data_structure": "OMAC1 nonce/header/ciphertext tags and CTR cipher pipeline",
+  "description": "Computes AES-128-EAX authenticated encryption using branch-hinting on block-aligned fast paths and partial-block padding.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -Os) + wasm-merge (branch-hinting, multi-memory)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "tiny-AES-c",
+    "version": "master",
+    "repository": "https://github.com/kokke/tiny-AES-c",
+    "license": "Unlicense"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16481002934370805950"
+  ],
+  "license": "MIT"
+}

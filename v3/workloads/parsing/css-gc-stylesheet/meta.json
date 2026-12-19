@@ -1,0 +1,33 @@
+{
+  "name": "css-gc-stylesheet",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses full CSS3 stylesheets including `@media`/`@supports` nested blocks, custom `--vars`, and `calc()` expressions into WasmGC.",
+  "algorithm": "CSS3 stylesheet rule, `@media` query, and declaration WasmGC parser",
+  "data_structure": "WasmGC `Rule`/`AtRule`/`Declaration` lists and `exceptions` recovery",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc) + wasm-opt -O3",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12634442622496311469"
+  ],
+  "license": "MIT"
+}

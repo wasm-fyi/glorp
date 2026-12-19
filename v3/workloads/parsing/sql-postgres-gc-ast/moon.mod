@@ -1,0 +1,5 @@
+name = "glorp/sql_postgres_gc_ast"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "PostgreSQL DDL/DML/Window-function parser with WasmGC AST and typed error recovery"

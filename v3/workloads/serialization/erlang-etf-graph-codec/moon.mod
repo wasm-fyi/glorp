@@ -1,0 +1,5 @@
+name = "glorp/erlang_etf_graph_codec"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Erlang External Term Format (ETF) binary serializer and distribution atom-cache codec in WasmGC"

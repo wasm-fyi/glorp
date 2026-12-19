@@ -1,0 +1,37 @@
+{
+  "name": "hat-trie-cache-mem64",
+  "category": "Search, Indexing & Probabilistic Structures",
+  "algorithm": "Burst-trie + array-hash leaf buckets in memory64",
+  "data_structure": "Memory64 burst-trie nodes + cache-conscious array hashes",
+  "description": "Askitis HAT-Trie string dictionary bursting dense array-hash leaf containers into radix trie nodes across a 64-bit memory64 arena.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm64, -O3 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const) + wasm-merge (memory64, exceptions)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "memory64",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5881816984233858789"
+  ],
+  "license": "MIT"
+}

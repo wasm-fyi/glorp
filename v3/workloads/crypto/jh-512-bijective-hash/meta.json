@@ -1,0 +1,32 @@
+{
+  "name": "jh-512-bijective-hash",
+  "category": "Cryptography & Hashing",
+  "algorithm": "JH-512 SHA-3 finalist generalized AES bijective compression hash",
+  "data_structure": "1024-bit bitsliced 4-bit S-box E8 permutation state",
+  "description": "Compresses message blocks via the 42-round E8 bijective permutation in JH-512 using relaxed-simd bitslice mixing.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (wasm32, -Os -mrelaxed-simd -mtail-call -mbulk-memory)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4996861037159924734"
+  ],
+  "license": "MIT"
+}

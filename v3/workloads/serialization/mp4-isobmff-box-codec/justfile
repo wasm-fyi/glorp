@@ -1,0 +1,29 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    moon build --release --target wasm-gc
+    wasm-tools parse src/mp4_exn.wat -o mp4_exn.wasm
+    wasm-merge _build/wasm-gc/release/build/mp4_isobmff_box_codec.wasm main mp4_exn.wasm mp4_exn \
+        --enable-gc --enable-reference-types --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals \
+        --enable-multivalue --enable-tail-call --enable-exception-handling --enable-extended-const \
+        -o merged.wasm
+    wasm-opt -O2 --enable-gc --enable-reference-types --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals \
+        --enable-multivalue --enable-tail-call --enable-exception-handling --enable-extended-const \
+        merged.wasm -o out.wasm
+    rm -rf _build mp4_exn.wasm merged.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf _build mp4_exn.wasm merged.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

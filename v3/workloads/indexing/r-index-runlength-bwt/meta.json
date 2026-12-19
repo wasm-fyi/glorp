@@ -1,0 +1,36 @@
+{
+  "name": "r-index-runlength-bwt",
+  "category": "Search, Indexing & Probabilistic Structures",
+  "algorithm": "Gagie r-index (RLBWT + SA run-boundary samples)",
+  "data_structure": "Run-length BWT + predecessor bitvector + Phi-inv table",
+  "description": "Gagie r-index compressed full-text index locating all pattern occurrences in space proportional to the number of BWT runs `r`.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse",
+  "opt_profile": "wat-handwritten",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "relaxed-simd",
+    "branch-hinting",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3208301119"
+  ],
+  "license": "MIT"
+}

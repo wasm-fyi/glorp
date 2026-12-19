@@ -1,0 +1,5 @@
+name = "glorp/cypher_graph_query_ast"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "openCypher graph query parser with WasmGC node/relationship pattern chains and property-predicate AST"

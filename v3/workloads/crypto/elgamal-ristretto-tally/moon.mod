@@ -1,0 +1,5 @@
+name = "glorp/elgamal_ristretto_tally"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Additive homomorphic ElGamal over Ristretto255 with WasmGC BSGS decryption"

@@ -1,0 +1,33 @@
+{
+  "name": "alpha-21264-ev6",
+  "category": "Emulators & Virtual Machines",
+  "description": "DEC Alpha 21264 EV6 64-bit CPU emulator modeling clustered inter-cluster bypass delays, load-locked/store-conditional, and PALcode privilege calls.",
+  "algorithm": "Clustered 2-cluster 64-bit RISC + PALcode",
+  "data_structure": "31 x 64-bit GPRs + dual integer clusters + PAL",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18405229372170093426"
+  ],
+  "license": "MIT"
+}

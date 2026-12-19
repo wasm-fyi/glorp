@@ -1,0 +1,37 @@
+{
+  "name": "noc-mesh-wormhole",
+  "category": "Emulators & Architecture Simulators",
+  "description": "8x8 2D-mesh Network-on-Chip simulator implementing dimension-ordered XY wormhole routing, 4 deadlock-free virtual channels, and iSLIP crossbar arbitration.",
+  "algorithm": "XY-routed wormhole flit switch + 4 VCs/port",
+  "data_structure": "8x8 router mesh + input VC buffers + credit flow",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang (--target=wasm64 -O3)",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18047009640892879340"
+  ],
+  "license": "MIT"
+}

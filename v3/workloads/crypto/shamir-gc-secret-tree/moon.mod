@@ -1,0 +1,5 @@
+name = "glorp/shamir_gc_secret_tree"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Generalized threshold access-tree secret sharing and Lagrange reconstruction on WasmGC"

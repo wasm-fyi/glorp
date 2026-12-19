@@ -1,0 +1,32 @@
+{
+  "name": "rust-mir-interp-mem64",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Interprets Rust MIR basic blocks in `memory64` tracking Stacked Borrows pointer permissions and throwing `exceptions` on UB.",
+  "algorithm": "Miri-inspired Rust MIR abstract interpreter checking provenance in memory64",
+  "data_structure": "64-bit `(alloc_id, offset)` provenance tags and Stacked Borrows tag stack",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (exceptions, memory64)",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "memory64",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7454306454091333651"
+  ],
+  "license": "MIT"
+}

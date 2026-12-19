@@ -1,0 +1,30 @@
+{
+  "name": "dwarf-split-dwo-merge",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Deduplicates identical DWARF .dwo type units across compilation units and generates .debug_cu_index/.debug_tu_index.",
+  "algorithm": "Split-DWARF .dwo type-unit deduplicator and .dwp index builder",
+  "data_structure": "64-bit type-signature hash table merging duplicate .debug_types sections",
+  "language": "C",
+  "compiler": "clang 20.1.8 (llvm-20, --target=wasm32 -O3 -mextended-const)",
+  "opt_profile": "llvm-20",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/dwp_merge.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1852589221"
+  ],
+  "license": "MIT"
+}

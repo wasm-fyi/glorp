@@ -1,0 +1,182 @@
+(module
+  (import "main" "memory" (memory $mem0 1))
+
+  ;; Wasm 3.0 extended-const globals for RFC 3550 RTP/RTCP bitfield constants
+  (global $RTP_V2_WORD i32 (i32.mul (i32.const 2) (i32.const 0x40000000)))
+  (global $RTCP_MIX_SALT i64
+    (i64.add
+      (i64.mul (i64.const 0x9e3779b9) (i64.const 0x100000000))
+      (i64.const 0x7f4a7c15)))
+
+  ;; Wasm 3.0 typed-function-references for RTCP packet type dispatch
+  (type $RtcpHandler (func (param i32 i32 i32) (result i64)))
+
+  (table $rtcp_vtable 4 (ref null $RtcpHandler))
+
+  (elem (i32.const 0) (ref $RtcpHandler)
+    (ref.func $handle_sr)
+    (ref.func $handle_rr)
+    (ref.func $handle_sdes)
+    (ref.func $handle_bye)
+  )
+
+  (func $read_be32 (param $p i32) (result i32)
+    (i32.or
+      (i32.or
+        (i32.shl (i32.load8_u $mem0 (local.get $p)) (i32.const 24))
+        (i32.shl (i32.load8_u $mem0 (i32.add (local.get $p) (i32.const 1))) (i32.const 16)))
+      (i32.or
+        (i32.shl (i32.load8_u $mem0 (i32.add (local.get $p) (i32.const 2))) (i32.const 8))
+        (i32.load8_u $mem0 (i32.add (local.get $p) (i32.const 3)))))
+  )
+
+  (func $mix64 (param $h i64) (param $v i64) (result i64)
+    (i64.mul
+      (i64.xor (local.get $h) (local.get $v))
+      (i64.const 1099511628211))
+  )
+
+  ;; PT=200 Sender Report (SR): 28-byte header + RC * 24-byte report blocks
+  (func $handle_sr (type $RtcpHandler) (param $ptr i32) (param $len i32) (param $kind i32) (result i64)
+    (local $rc i32)
+    (local $i i32)
+    (local $off i32)
+    (local $acc i64)
+    (local.set $acc (i64.xor (global.get $RTCP_MIX_SALT) (i64.extend_i32_u (local.get $kind))))
+    (if (i32.lt_u (local.get $len) (i32.const 28))
+      (then (return (i64.const 0))))
+    (local.set $rc (i32.and (i32.load8_u $mem0 (local.get $ptr)) (i32.const 0x1f)))
+    (local.set $acc (call $mix64 (local.get $acc) (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (i32.const 4))))))
+    (local.set $acc (call $mix64 (local.get $acc) (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (i32.const 8))))))
+    (local.set $acc (call $mix64 (local.get $acc) (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (i32.const 16))))))
+    (local.set $acc (call $mix64 (local.get $acc) (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (i32.const 20))))))
+    (local.set $acc (call $mix64 (local.get $acc) (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (i32.const 24))))))
+    (local.set $i (i32.const 0))
+    (local.set $off (i32.const 28))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_u (local.get $i) (local.get $rc)))
+        (br_if $done (i32.gt_u (i32.add (local.get $off) (i32.const 24)) (local.get $len)))
+        (local.set $acc (call $mix64 (local.get $acc)
+          (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (local.get $off))))))
+        (local.set $acc (call $mix64 (local.get $acc)
+          (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (i32.add (local.get $off) (i32.const 12)))))))
+        (local.set $off (i32.add (local.get $off) (i32.const 24)))
+        (local.set $i (i32.add (local.get $i) (i32.const 1)))
+        (br $lp)
+      )
+    )
+    (local.get $acc)
+  )
+
+  ;; PT=201 Receiver Report (RR): 8-byte header + RC * 24-byte report blocks
+  (func $handle_rr (type $RtcpHandler) (param $ptr i32) (param $len i32) (param $kind i32) (result i64)
+    (local $rc i32)
+    (local $i i32)
+    (local $off i32)
+    (local $acc i64)
+    (local.set $acc (i64.xor (global.get $RTCP_MIX_SALT) (i64.const 0x201)))
+    (if (i32.lt_u (local.get $len) (i32.const 8))
+      (then (return (i64.const 0))))
+    (local.set $rc (i32.and (i32.load8_u $mem0 (local.get $ptr)) (i32.const 0x1f)))
+    (local.set $acc (call $mix64 (local.get $acc) (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (i32.const 4))))))
+    (local.set $i (i32.const 0))
+    (local.set $off (i32.const 8))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_u (local.get $i) (local.get $rc)))
+        (br_if $done (i32.gt_u (i32.add (local.get $off) (i32.const 24)) (local.get $len)))
+        (local.set $acc (call $mix64 (local.get $acc)
+          (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (local.get $off))))))
+        (local.set $acc (call $mix64 (local.get $acc)
+          (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (i32.add (local.get $off) (i32.const 4)))))))
+        (local.set $acc (call $mix64 (local.get $acc)
+          (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (i32.add (local.get $off) (i32.const 12)))))))
+        (local.set $off (i32.add (local.get $off) (i32.const 24)))
+        (local.set $i (i32.add (local.get $i) (i32.const 1)))
+        (br $lp)
+      )
+    )
+    (local.get $acc)
+  )
+
+  ;; PT=202 Source Description (SDES)
+  (func $handle_sdes (type $RtcpHandler) (param $ptr i32) (param $len i32) (param $kind i32) (result i64)
+    (local $sc i32)
+    (local $off i32)
+    (local $item_type i32)
+    (local $item_len i32)
+    (local $acc i64)
+    (local.set $acc (i64.xor (global.get $RTCP_MIX_SALT) (i64.const 0x202)))
+    (if (i32.lt_u (local.get $len) (i32.const 4))
+      (then (return (i64.const 0))))
+    (local.set $sc (i32.and (i32.load8_u $mem0 (local.get $ptr)) (i32.const 0x1f)))
+    (local.set $off (i32.const 4))
+    (block $done
+      (loop $chunks
+        (br_if $done (i32.le_s (local.get $sc) (i32.const 0)))
+        (br_if $done (i32.gt_u (i32.add (local.get $off) (i32.const 4)) (local.get $len)))
+        (local.set $acc (call $mix64 (local.get $acc)
+          (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (local.get $off))))))
+        (local.set $off (i32.add (local.get $off) (i32.const 4)))
+        (block $end_items
+          (loop $items
+            (br_if $done (i32.ge_u (local.get $off) (local.get $len)))
+            (local.set $item_type (i32.load8_u $mem0 (i32.add (local.get $ptr) (local.get $off))))
+            (if (i32.eqz (local.get $item_type))
+              (then
+                (local.set $off (i32.add (local.get $off) (i32.const 1)))
+                (local.set $off (i32.and (i32.add (local.get $off) (i32.const 3)) (i32.const -4)))
+                (br $end_items)))
+            (br_if $done (i32.ge_u (i32.add (local.get $off) (i32.const 2)) (local.get $len)))
+            (local.set $item_len (i32.load8_u $mem0 (i32.add (local.get $ptr) (i32.add (local.get $off) (i32.const 1)))))
+            (local.set $acc (call $mix64 (local.get $acc)
+              (i64.extend_i32_u (i32.or (i32.shl (local.get $item_type) (i32.const 8)) (local.get $item_len)))))
+            (local.set $off (i32.add (local.get $off) (i32.add (i32.const 2) (local.get $item_len))))
+            (br $items)
+          )
+        )
+        (local.set $sc (i32.sub (local.get $sc) (i32.const 1)))
+        (br $chunks)
+      )
+    )
+    (local.get $acc)
+  )
+
+  ;; PT=203 Goodbye (BYE)
+  (func $handle_bye (type $RtcpHandler) (param $ptr i32) (param $len i32) (param $kind i32) (result i64)
+    (local $sc i32)
+    (local $i i32)
+    (local $off i32)
+    (local $acc i64)
+    (local.set $acc (i64.xor (global.get $RTCP_MIX_SALT) (i64.extend_i32_u (global.get $RTP_V2_WORD))))
+    (if (i32.lt_u (local.get $len) (i32.const 4))
+      (then (return (i64.const 0))))
+    (local.set $sc (i32.and (i32.load8_u $mem0 (local.get $ptr)) (i32.const 0x1f)))
+    (local.set $off (i32.const 4))
+    (local.set $i (i32.const 0))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_u (local.get $i) (local.get $sc)))
+        (br_if $done (i32.gt_u (i32.add (local.get $off) (i32.const 4)) (local.get $len)))
+        (local.set $acc (call $mix64 (local.get $acc)
+          (i64.extend_i32_u (call $read_be32 (i32.add (local.get $ptr) (local.get $off))))))
+        (local.set $off (i32.add (local.get $off) (i32.const 4)))
+        (local.set $i (i32.add (local.get $i) (i32.const 1)))
+        (br $lp)
+      )
+    )
+    (if (i32.lt_u (local.get $off) (local.get $len))
+      (then
+        (local.set $acc (call $mix64 (local.get $acc)
+          (i64.extend_i32_u (i32.load8_u $mem0 (i32.add (local.get $ptr) (local.get $off))))))))
+    (local.get $acc)
+  )
+
+  ;; Dispatch RTCP sub-packet directly via Wasm 3.0 typed function reference call_ref
+  (func (export "rtcp_dispatch_v3") (param $kind i32) (param $ptr i32) (param $len i32) (result i64)
+    (local $fn (ref $RtcpHandler))
+    (local.set $fn (ref.as_non_null (table.get $rtcp_vtable (i32.and (local.get $kind) (i32.const 3)))))
+    (call_ref $RtcpHandler (local.get $ptr) (local.get $len) (local.get $kind) (local.get $fn))
+  )
+)

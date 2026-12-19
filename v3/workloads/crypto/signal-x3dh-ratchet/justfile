@@ -1,0 +1,24 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    RUSTC="$(rustup which rustc)" "$(rustup which cargo)" build --release --target wasm32-unknown-unknown
+    wasm-tools parse src/keybank_v3.wat -o keybank_v3.wasm
+    wasm-merge target/wasm32-unknown-unknown/release/signal_x3dh_ratchet.wasm main keybank_v3.wasm keybank \
+        --enable-multimemory --enable-exception-handling --enable-reference-types \
+        --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals --enable-multivalue -o out.wasm
+    rm -rf target keybank_v3.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    "$(rustup which cargo)" clean
+    rm -f out.wasm keybank_v3.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

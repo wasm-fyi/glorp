@@ -1,0 +1,38 @@
+{
+  "name": "bayer-xtrans-ahd-demosaic",
+  "category": "Image Processing",
+  "description": "Adaptive Homogeneity-Directed (AHD) raw camera demosaicer selecting horizontal vs. vertical interpolations via local CIELAB homogeneity metrics.",
+  "algorithm": "Hirakawa-Parks AHD CIELAB directional demosaic",
+  "data_structure": "H/V interpolated RGB planes + CIELAB homogeneity map",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "zig-std",
+      "version": "0.17.1",
+      "repository": "https://github.com/ziglang/zig",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12488545478212380814"
+  ],
+  "license": "MIT"
+}

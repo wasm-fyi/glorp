@@ -1,0 +1,5 @@
+name = "glorp/toml_exn_typed_ast"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Strict TOML 1.0 parser throwing structured line/column diagnostic exceptions into WasmGC"

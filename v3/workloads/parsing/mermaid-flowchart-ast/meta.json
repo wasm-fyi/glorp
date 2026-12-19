@@ -1,0 +1,32 @@
+{
+  "name": "mermaid-flowchart-ast",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses Mermaid flowchart DSL (`A[\"Label\"] -->|text| B{cond}`, `subgraph ... end`) into typed WasmGC graph models.",
+  "algorithm": "Mermaid `flowchart TD/LR` node/edge/subgraph DSL parser in WasmGC",
+  "data_structure": "WasmGC `Node`/`Edge`/`Subgraph` graph structs with quoted-label support",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18296730720966600879"
+  ],
+  "license": "MIT"
+}

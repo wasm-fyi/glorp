@@ -1,0 +1,30 @@
+{
+  "name": "deflate-exn-corrupt-safe",
+  "category": "Compression & Serialization",
+  "description": "Fail-fast RFC 1951 DEFLATE (Inflate) decoder in handcrafted WAT using Wasm 3.0 typed exceptions (`try_table`, `throw`, `catch_ref`, `throw_ref`) and `branch-hinting` (`metadata.code.branch_hint`) to eliminate branch-error return plumbing across stored, fixed Huffman, dynamic Huffman, and intentionally corrupt streams.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse + wasm-opt -O2",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "branch-hinting",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2937343663"
+  ],
+  "license": "MIT"
+}

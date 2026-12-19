@@ -1,0 +1,412 @@
+(module
+  (import "env" "memory" (memory $m 1))
+
+  ;; ==========================================================================
+  ;; Mercury Mode-Checked Det/Semidet/Nondet Bytecode Dispatch VM
+  ;; Uses tail-call (return_call_indirect / return_call) for LCO & threaded
+  ;; dispatch, plus branch-hinting on semidet success fast paths.
+  ;;
+  ;; State layout at $st (i32 byte ptr, 16 i32 words = 64 bytes):
+  ;;   +0:  pc
+  ;;   +4:  code_ptr (each insn = 16 bytes: op, a, b, c)
+  ;;   +8:  code_len
+  ;;   +12: regs_ptr (16 x i32)
+  ;;   +16: call_stack_ptr (64 x i32 return PCs)
+  ;;   +20: csp (call stack depth)
+  ;;   +24: cp_stack_ptr (choice points: 16 words each)
+  ;;   +28: cp_top (choice point count)
+  ;;   +32: heap_ptr (term cons heap: pairs of i32)
+  ;;   +36: heap_top
+  ;;   +40: steps
+  ;;   +44: tail_calls
+  ;;   +48: semidet_ok
+  ;;   +52: backtracks
+  ;;   +56: trace_hash
+  ;;   +60: result_val
+  ;; ==========================================================================
+
+  (type $step_fn (func (param i32) (result i32)))
+  (table $op_tbl 16 funcref)
+  (elem (i32.const 0)
+    $op_halt
+    $op_load_const
+    $op_move
+    $op_arith
+    $op_unify_eq
+    $op_check_lt
+    $op_switch_tag
+    $op_call_det
+    $op_call_semidet
+    $op_tail_call
+    $op_proceed
+    $op_fail
+    $op_try_choice
+    $op_trust_choice
+    $op_cons_make
+    $op_deconstruct
+  )
+
+  (func $mix_hash (param $st i32) (param $x i32)
+    (local $h i32)
+    (local.set $h (i32.load $m (i32.add (local.get $st) (i32.const 56))))
+    (local.set $h (i32.mul (i32.xor (local.get $h) (local.get $x)) (i32.const 16777619)))
+    (i32.store $m (i32.add (local.get $st) (i32.const 56))
+      (i32.xor (local.get $h) (i32.shr_u (local.get $h) (i32.const 13))))
+  )
+
+  (func $get_reg (param $st i32) (param $r i32) (result i32)
+    (i32.load $m (i32.add (i32.load $m (i32.add (local.get $st) (i32.const 12))) (i32.shl (i32.and (local.get $r) (i32.const 15)) (i32.const 2))))
+  )
+
+  (func $set_reg (param $st i32) (param $r i32) (param $v i32)
+    (i32.store $m (i32.add (i32.load $m (i32.add (local.get $st) (i32.const 12))) (i32.shl (i32.and (local.get $r) (i32.const 15)) (i32.const 2))) (local.get $v))
+  )
+
+  (func $insn_base (param $st i32) (result i32)
+    (i32.add
+      (i32.load $m (i32.add (local.get $st) (i32.const 4)))
+      (i32.shl (i32.load $m (local.get $st)) (i32.const 4))
+    )
+  )
+
+  (func $dispatch (param $st i32) (result i32)
+    (local $pc i32)
+    (local $len i32)
+    (local $steps i32)
+    (local $op i32)
+    (local.set $pc (i32.load $m (local.get $st)))
+    (local.set $len (i32.load $m (i32.add (local.get $st) (i32.const 8))))
+    (local.set $steps (i32.load $m (i32.add (local.get $st) (i32.const 40))))
+    (@metadata.code.branch_hint "\00")
+    (if (i32.or (i32.ge_u (local.get $pc) (local.get $len)) (i32.ge_u (local.get $steps) (i32.const 15000)))
+      (then (return (i32.load $m (i32.add (local.get $st) (i32.const 60)))))
+    )
+    (i32.store $m (i32.add (local.get $st) (i32.const 40)) (i32.add (local.get $steps) (i32.const 1)))
+    (local.set $op (i32.and (i32.load $m (call $insn_base (local.get $st))) (i32.const 15)))
+    (return_call_indirect $op_tbl (type $step_fn) (local.get $st) (local.get $op))
+  )
+
+  (func $backtrack (param $st i32) (result i32)
+    (local $cp_top i32)
+    (local $cp_base i32)
+    (local $regs i32)
+    (local $i i32)
+    (local.set $cp_top (i32.load $m (i32.add (local.get $st) (i32.const 28))))
+    (i32.store $m (i32.add (local.get $st) (i32.const 52))
+      (i32.add (i32.load $m (i32.add (local.get $st) (i32.const 52))) (i32.const 1)))
+    (@metadata.code.branch_hint "\00")
+    (if (i32.le_s (local.get $cp_top) (i32.const 0))
+      (then
+        (i32.store $m (i32.add (local.get $st) (i32.const 60)) (i32.const -1))
+        (return (i32.const -1))
+      )
+    )
+    ;; Restore top choice point (20 words: alt_pc, csp, heap_top, r0..r15, pad)
+    (local.set $cp_base
+      (i32.add
+        (i32.load $m (i32.add (local.get $st) (i32.const 24)))
+        (i32.mul (i32.sub (local.get $cp_top) (i32.const 1)) (i32.const 80))
+      )
+    )
+    (i32.store $m (local.get $st) (i32.load $m (local.get $cp_base)))
+    (i32.store $m (i32.add (local.get $st) (i32.const 20)) (i32.load $m (i32.add (local.get $cp_base) (i32.const 4))))
+    (i32.store $m (i32.add (local.get $st) (i32.const 36)) (i32.load $m (i32.add (local.get $cp_base) (i32.const 8))))
+    (local.set $regs (i32.load $m (i32.add (local.get $st) (i32.const 12))))
+    (local.set $i (i32.const 0))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_u (local.get $i) (i32.const 16)))
+        (i32.store $m
+          (i32.add (local.get $regs) (i32.shl (local.get $i) (i32.const 2)))
+          (i32.load $m (i32.add (local.get $cp_base) (i32.add (i32.const 12) (i32.shl (local.get $i) (i32.const 2)))))
+        )
+        (local.set $i (i32.add (local.get $i) (i32.const 1)))
+        (br $lp)
+      )
+    )
+    (return_call $dispatch (local.get $st))
+  )
+
+  ;; 0: OP_HALT (a=reg holding final value)
+  (func $op_halt (type $step_fn) (param $st i32) (result i32)
+    (local $ib i32)
+    (local $v i32)
+    (local.set $ib (call $insn_base (local.get $st)))
+    (local.set $v (call $get_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 4)))))
+    (i32.store $m (i32.add (local.get $st) (i32.const 60)) (local.get $v))
+    (call $mix_hash (local.get $st) (local.get $v))
+    (local.get $v)
+  )
+
+  ;; 1: OP_LOAD_CONST (a=dst, b=imm)
+  (func $op_load_const (type $step_fn) (param $st i32) (result i32)
+    (local $ib i32)
+    (local.set $ib (call $insn_base (local.get $st)))
+    (call $set_reg (local.get $st)
+      (i32.load $m (i32.add (local.get $ib) (i32.const 4)))
+      (i32.load $m (i32.add (local.get $ib) (i32.const 8)))
+    )
+    (i32.store $m (local.get $st) (i32.add (i32.load $m (local.get $st)) (i32.const 1)))
+    (return_call $dispatch (local.get $st))
+  )
+
+  ;; 2: OP_MOVE (a=dst, b=src)
+  (func $op_move (type $step_fn) (param $st i32) (result i32)
+    (local $ib i32)
+    (local.set $ib (call $insn_base (local.get $st)))
+    (call $set_reg (local.get $st)
+      (i32.load $m (i32.add (local.get $ib) (i32.const 4)))
+      (call $get_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 8))))
+    )
+    (i32.store $m (local.get $st) (i32.add (i32.load $m (local.get $st)) (i32.const 1)))
+    (return_call $dispatch (local.get $st))
+  )
+
+  ;; 3: OP_ARITH (a=dst | (subop<<8), b=lhs_reg, c=rhs_reg)
+  ;; subop: 0=add, 1=sub, 2=mul, 3=xor, 4=mod, 5=add_imm
+  (func $op_arith (type $step_fn) (param $st i32) (result i32)
+    (local $ib i32)
+    (local $a i32)
+    (local $subop i32)
+    (local $lhs i32)
+    (local $rhs i32)
+    (local $res i32)
+    (local.set $ib (call $insn_base (local.get $st)))
+    (local.set $a (i32.load $m (i32.add (local.get $ib) (i32.const 4))))
+    (local.set $subop (i32.shr_u (local.get $a) (i32.const 8)))
+    (local.set $lhs (call $get_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 8)))))
+    (local.set $rhs (i32.load $m (i32.add (local.get $ib) (i32.const 12))))
+    (if (i32.ne (local.get $subop) (i32.const 5))
+      (then (local.set $rhs (call $get_reg (local.get $st) (local.get $rhs))))
+    )
+    (if (i32.eq (local.get $subop) (i32.const 0)) (then (local.set $res (i32.add (local.get $lhs) (local.get $rhs)))))
+    (if (i32.eq (local.get $subop) (i32.const 1)) (then (local.set $res (i32.sub (local.get $lhs) (local.get $rhs)))))
+    (if (i32.eq (local.get $subop) (i32.const 2)) (then (local.set $res (i32.mul (local.get $lhs) (local.get $rhs)))))
+    (if (i32.eq (local.get $subop) (i32.const 3)) (then (local.set $res (i32.xor (local.get $lhs) (local.get $rhs)))))
+    (if (i32.eq (local.get $subop) (i32.const 4))
+      (then (local.set $res (if (result i32) (i32.ne (local.get $rhs) (i32.const 0)) (then (i32.rem_s (local.get $lhs) (local.get $rhs))) (else (i32.const 0)))))
+    )
+    (if (i32.eq (local.get $subop) (i32.const 5)) (then (local.set $res (i32.add (local.get $lhs) (local.get $rhs)))))
+    (call $set_reg (local.get $st) (i32.and (local.get $a) (i32.const 15)) (local.get $res))
+    (i32.store $m (local.get $st) (i32.add (i32.load $m (local.get $st)) (i32.const 1)))
+    (return_call $dispatch (local.get $st))
+  )
+
+  ;; 4: OP_UNIFY_EQ (semidet: a=r1, b=r2, c=fail_pc_or_-1_to_backtrack)
+  (func $op_unify_eq (type $step_fn) (param $st i32) (result i32)
+    (local $ib i32)
+    (local $v1 i32)
+    (local $v2 i32)
+    (local $fail_pc i32)
+    (local.set $ib (call $insn_base (local.get $st)))
+    (local.set $v1 (call $get_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 4)))))
+    (local.set $v2 (call $get_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 8)))))
+    (local.set $fail_pc (i32.load $m (i32.add (local.get $ib) (i32.const 12))))
+    ;; Branch hint: semidet unification expected to succeed on fast path
+    (@metadata.code.branch_hint "\01")
+    (if (i32.eq (local.get $v1) (local.get $v2))
+      (then
+        (i32.store $m (i32.add (local.get $st) (i32.const 48))
+          (i32.add (i32.load $m (i32.add (local.get $st) (i32.const 48))) (i32.const 1)))
+        (i32.store $m (local.get $st) (i32.add (i32.load $m (local.get $st)) (i32.const 1)))
+        (return_call $dispatch (local.get $st))
+      )
+    )
+    (if (i32.ge_s (local.get $fail_pc) (i32.const 0))
+      (then
+        (i32.store $m (local.get $st) (local.get $fail_pc))
+        (return_call $dispatch (local.get $st))
+      )
+    )
+    (return_call $backtrack (local.get $st))
+  )
+
+  ;; 5: OP_CHECK_LT (semidet: a=r1, b=r2, c=fail_pc_or_-1)
+  (func $op_check_lt (type $step_fn) (param $st i32) (result i32)
+    (local $ib i32)
+    (local $v1 i32)
+    (local $v2 i32)
+    (local $fail_pc i32)
+    (local.set $ib (call $insn_base (local.get $st)))
+    (local.set $v1 (call $get_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 4)))))
+    (local.set $v2 (call $get_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 8)))))
+    (local.set $fail_pc (i32.load $m (i32.add (local.get $ib) (i32.const 12))))
+    (@metadata.code.branch_hint "\01")
+    (if (i32.lt_s (local.get $v1) (local.get $v2))
+      (then
+        (i32.store $m (i32.add (local.get $st) (i32.const 48))
+          (i32.add (i32.load $m (i32.add (local.get $st) (i32.const 48))) (i32.const 1)))
+        (i32.store $m (local.get $st) (i32.add (i32.load $m (local.get $st)) (i32.const 1)))
+        (return_call $dispatch (local.get $st))
+      )
+    )
+    (if (i32.ge_s (local.get $fail_pc) (i32.const 0))
+      (then
+        (i32.store $m (local.get $st) (local.get $fail_pc))
+        (return_call $dispatch (local.get $st))
+      )
+    )
+    (return_call $backtrack (local.get $st))
+  )
+
+  ;; 6: OP_SWITCH_TAG (a=reg, b=if_zero_pc, c=if_nonzero_pc)
+  (func $op_switch_tag (type $step_fn) (param $st i32) (result i32)
+    (local $ib i32)
+    (local $v i32)
+    (local.set $ib (call $insn_base (local.get $st)))
+    (local.set $v (call $get_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 4)))))
+    (@metadata.code.branch_hint "\00")
+    (if (i32.eq (local.get $v) (i32.const 0))
+      (then (i32.store $m (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 8)))))
+      (else (i32.store $m (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 12)))))
+    )
+    (return_call $dispatch (local.get $st))
+  )
+
+  ;; 7: OP_CALL_DET (a=target_pc)
+  (func $op_call_det (type $step_fn) (param $st i32) (result i32)
+    (local $ib i32)
+    (local $csp i32)
+    (local $cs i32)
+    (local.set $ib (call $insn_base (local.get $st)))
+    (local.set $csp (i32.load $m (i32.add (local.get $st) (i32.const 20))))
+    (local.set $cs (i32.load $m (i32.add (local.get $st) (i32.const 16))))
+    (i32.store $m (i32.add (local.get $cs) (i32.shl (local.get $csp) (i32.const 2)))
+      (i32.add (i32.load $m (local.get $st)) (i32.const 1)))
+    (i32.store $m (i32.add (local.get $st) (i32.const 20)) (i32.add (local.get $csp) (i32.const 1)))
+    (i32.store $m (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 4))))
+    (return_call $dispatch (local.get $st))
+  )
+
+  ;; 8: OP_CALL_SEMIDET (a=target_pc, b=fail_pc)
+  (func $op_call_semidet (type $step_fn) (param $st i32) (result i32)
+    (return_call $op_call_det (local.get $st))
+  )
+
+  ;; 9: OP_TAIL_CALL (LCO: a=target_pc, zero call-stack push!)
+  (func $op_tail_call (type $step_fn) (param $st i32) (result i32)
+    (local $ib i32)
+    (local.set $ib (call $insn_base (local.get $st)))
+    (i32.store $m (i32.add (local.get $st) (i32.const 44))
+      (i32.add (i32.load $m (i32.add (local.get $st) (i32.const 44))) (i32.const 1)))
+    (i32.store $m (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 4))))
+    (return_call $dispatch (local.get $st))
+  )
+
+  ;; 10: OP_PROCEED (return from predicate)
+  (func $op_proceed (type $step_fn) (param $st i32) (result i32)
+    (local $csp i32)
+    (local $cs i32)
+    (local.set $csp (i32.load $m (i32.add (local.get $st) (i32.const 20))))
+    (@metadata.code.branch_hint "\01")
+    (if (i32.gt_s (local.get $csp) (i32.const 0))
+      (then
+        (local.set $csp (i32.sub (local.get $csp) (i32.const 1)))
+        (local.set $cs (i32.load $m (i32.add (local.get $st) (i32.const 16))))
+        (i32.store $m (i32.add (local.get $st) (i32.const 20)) (local.get $csp))
+        (i32.store $m (local.get $st) (i32.load $m (i32.add (local.get $cs) (i32.shl (local.get $csp) (i32.const 2)))))
+        (return_call $dispatch (local.get $st))
+      )
+    )
+    (i32.load $m (i32.add (local.get $st) (i32.const 60)))
+  )
+
+  ;; 11: OP_FAIL
+  (func $op_fail (type $step_fn) (param $st i32) (result i32)
+    (return_call $backtrack (local.get $st))
+  )
+
+  ;; 12: OP_TRY_CHOICE (a=alt_pc)
+  (func $op_try_choice (type $step_fn) (param $st i32) (result i32)
+    (local $ib i32)
+    (local $cp_top i32)
+    (local $cp_base i32)
+    (local $regs i32)
+    (local $i i32)
+    (local.set $ib (call $insn_base (local.get $st)))
+    (local.set $cp_top (i32.load $m (i32.add (local.get $st) (i32.const 28))))
+    (local.set $cp_base
+      (i32.add
+        (i32.load $m (i32.add (local.get $st) (i32.const 24)))
+        (i32.mul (local.get $cp_top) (i32.const 80))
+      )
+    )
+    (i32.store $m (local.get $cp_base) (i32.load $m (i32.add (local.get $ib) (i32.const 4))))
+    (i32.store $m (i32.add (local.get $cp_base) (i32.const 4)) (i32.load $m (i32.add (local.get $st) (i32.const 20))))
+    (i32.store $m (i32.add (local.get $cp_base) (i32.const 8)) (i32.load $m (i32.add (local.get $st) (i32.const 36))))
+    (local.set $regs (i32.load $m (i32.add (local.get $st) (i32.const 12))))
+    (local.set $i (i32.const 0))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_u (local.get $i) (i32.const 16)))
+        (i32.store $m
+          (i32.add (local.get $cp_base) (i32.add (i32.const 12) (i32.shl (local.get $i) (i32.const 2))))
+          (i32.load $m (i32.add (local.get $regs) (i32.shl (local.get $i) (i32.const 2))))
+        )
+        (local.set $i (i32.add (local.get $i) (i32.const 1)))
+        (br $lp)
+      )
+    )
+    (i32.store $m (i32.add (local.get $st) (i32.const 28)) (i32.add (local.get $cp_top) (i32.const 1)))
+    (i32.store $m (local.get $st) (i32.add (i32.load $m (local.get $st)) (i32.const 1)))
+    (return_call $dispatch (local.get $st))
+  )
+
+  ;; 13: OP_TRUST_CHOICE (pops top choice point)
+  (func $op_trust_choice (type $step_fn) (param $st i32) (result i32)
+    (local $cp_top i32)
+    (local.set $cp_top (i32.load $m (i32.add (local.get $st) (i32.const 28))))
+    (if (i32.gt_s (local.get $cp_top) (i32.const 0))
+      (then (i32.store $m (i32.add (local.get $st) (i32.const 28)) (i32.sub (local.get $cp_top) (i32.const 1))))
+    )
+    (i32.store $m (local.get $st) (i32.add (i32.load $m (local.get $st)) (i32.const 1)))
+    (return_call $dispatch (local.get $st))
+  )
+
+  ;; 14: OP_CONS_MAKE (a=dst, b=head_reg, c=tail_reg -> tagged ptr (idx<<1)|1)
+  (func $op_cons_make (type $step_fn) (param $st i32) (result i32)
+    (local $ib i32)
+    (local $htop i32)
+    (local $hp i32)
+    (local.set $ib (call $insn_base (local.get $st)))
+    (local.set $htop (i32.load $m (i32.add (local.get $st) (i32.const 36))))
+    (local.set $hp (i32.add (i32.load $m (i32.add (local.get $st) (i32.const 32))) (i32.shl (local.get $htop) (i32.const 3))))
+    (i32.store $m (local.get $hp) (call $get_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 8)))))
+    (i32.store $m (i32.add (local.get $hp) (i32.const 4)) (call $get_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 12)))))
+    (call $set_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 4))) (i32.or (i32.shl (local.get $htop) (i32.const 1)) (i32.const 1)))
+    (i32.store $m (i32.add (local.get $st) (i32.const 36)) (i32.add (local.get $htop) (i32.const 1)))
+    (i32.store $m (local.get $st) (i32.add (i32.load $m (local.get $st)) (i32.const 1)))
+    (return_call $dispatch (local.get $st))
+  )
+
+  ;; 15: OP_DECONSTRUCT (semidet: a=cell_reg, b=head_dst, c=tail_dst; fails/backtracks if even/nil)
+  (func $op_deconstruct (type $step_fn) (param $st i32) (result i32)
+    (local $ib i32)
+    (local $cell i32)
+    (local $hp i32)
+    (local.set $ib (call $insn_base (local.get $st)))
+    (local.set $cell (call $get_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 4)))))
+    (@metadata.code.branch_hint "\01")
+    (if (i32.ne (i32.and (local.get $cell) (i32.const 1)) (i32.const 0))
+      (then
+        (local.set $hp
+          (i32.add
+            (i32.load $m (i32.add (local.get $st) (i32.const 32)))
+            (i32.shl (i32.shr_u (local.get $cell) (i32.const 1)) (i32.const 3))
+          )
+        )
+        (call $set_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 8))) (i32.load $m (local.get $hp)))
+        (call $set_reg (local.get $st) (i32.load $m (i32.add (local.get $ib) (i32.const 12))) (i32.load $m (i32.add (local.get $hp) (i32.const 4))))
+        (i32.store $m (i32.add (local.get $st) (i32.const 48))
+          (i32.add (i32.load $m (i32.add (local.get $st) (i32.const 48))) (i32.const 1)))
+        (i32.store $m (local.get $st) (i32.add (i32.load $m (local.get $st)) (i32.const 1)))
+        (return_call $dispatch (local.get $st))
+      )
+    )
+    (return_call $backtrack (local.get $st))
+  )
+
+  (func (export "merc_vm_run") (param $st i32) (result i32)
+    (call $dispatch (local.get $st))
+  )
+)

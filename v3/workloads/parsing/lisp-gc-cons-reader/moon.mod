@@ -1,0 +1,5 @@
+name = "glorp/lisp_gc_cons_reader"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "S-expression reader allocating true WasmGC (car, cdr) cons cells and interned symbols"

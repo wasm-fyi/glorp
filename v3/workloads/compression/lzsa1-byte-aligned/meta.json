@@ -1,0 +1,32 @@
+{
+  "name": "lzsa1-byte-aligned",
+  "category": "Compression & Archiving",
+  "description": "Decodes byte-aligned LZSA1 streams without bit-shifting via tail-call token dispatch and bulk-memory copies.",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse) + wasm-opt 130 (-O2, tail-call + extended-const + bulk-memory)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "extended-const",
+    "bulk-memory",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2431986683"
+  ],
+  "license": "MIT"
+}

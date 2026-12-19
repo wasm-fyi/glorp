@@ -1,0 +1,5 @@
+name = "glorp/snmpv3_ber_pdu_codec"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "RFC 3414 SNMPv3 USM scoped-PDU ASN.1 BER serializer and OID resolver in WasmGC"

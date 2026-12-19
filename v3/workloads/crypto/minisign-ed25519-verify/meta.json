@@ -1,0 +1,30 @@
+{
+  "name": "minisign-ed25519-verify",
+  "category": "Cryptography & Hashing",
+  "algorithm": "Minisign/Signify trusted-comment and prehashed Ed25519 verifier",
+  "data_structure": "Base64 key/signature struct and BLAKE2b-512 prehash verifier",
+  "description": "Parses Minisign public keys and signature files, throwing Wasm exceptions on key-ID mismatch or signature forgery.",
+  "language": "C++",
+  "compiler": "clang++ 18.1.8 (wasm32, -O3) + wasm-merge (exceptions)",
+  "opt_profile": "llvm-18",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "Monocypher",
+    "version": "4.0.2",
+    "repository": "https://github.com/LoupVaillant/Monocypher",
+    "license": "BSD-2-Clause OR CC0-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4490686487679405468"
+  ],
+  "license": "MIT"
+}

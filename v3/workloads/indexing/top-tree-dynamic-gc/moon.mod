@@ -1,0 +1,5 @@
+name = "glorp/top_tree_dynamic_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Alstrup Top Tree maintaining dynamic graph diameters, centers, and path-median aggregates via rake and compress operations on WasmGC"

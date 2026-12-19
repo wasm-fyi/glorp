@@ -1,0 +1,30 @@
+{
+  "name": "ar-unix-archive",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Unix `ar` (`!<arch>\\n`) 60-byte static-library archive header codec",
+  "data_structure": "60-byte ASCII header builder with GNU long-filename `//` string table",
+  "description": "Writes and parses `.a` static library archives supporting BSD `#1/` and GNU `//` long member name tables.",
+  "language": "C",
+  "compiler": "clang 20.1.8 (wasm32, -O3 -mextended-const) + wasm-merge (extended-const)",
+  "opt_profile": "llvm-20",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5612280947075551311"
+  ],
+  "license": "MIT"
+}

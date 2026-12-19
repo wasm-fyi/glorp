@@ -1,0 +1,21 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    RUSTC="$(rustup which rustc)" "$(rustup which cargo)" build --release --target wasm32-unknown-unknown
+    wasm-tools parse src/shp_mem64_exn.wat -o shp_mem64_exn.wasm
+    wasm-merge target/wasm32-unknown-unknown/release/shapefile_shp_shx.wasm main shp_mem64_exn.wasm shp_rt --all-features -o out.wasm
+    rm -rf target shp_mem64_exn.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo clean
+    rm -f out.wasm shp_mem64_exn.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

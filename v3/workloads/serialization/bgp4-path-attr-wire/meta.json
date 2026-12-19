@@ -1,0 +1,35 @@
+{
+  "name": "bgp4-path-attr-wire",
+  "category": "Serialization & Data Formats",
+  "algorithm": "RFC 4271 BGP-4 UPDATE NLRI prefix and path-attribute wire codec",
+  "data_structure": "Optional/Transitive flag table, AS_PATH segments, and MP_REACH_NLRI",
+  "description": "Encodes and strictly validates BGP-4 UPDATE messages including 4-byte AS_PATH segments and IPv6 MP_REACH_NLRI prefixes.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -Os -mtail-call) + wasm-merge (multi-memory)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "multi-memory",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7266536567102749617"
+  ],
+  "license": "MIT"
+}

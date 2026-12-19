@@ -1,0 +1,33 @@
+{
+  "name": "k8s-etcd-mvcc-codec",
+  "category": "Serialization & Data Formats",
+  "algorithm": "etcd MVCC KeyValue revision Protobuf+BoltDB record serializer",
+  "data_structure": "WasmGC revision tuple `(main, sub)` and multi-memory key-index page",
+  "description": "Encodes and decodes versioned etcd MVCC key-revision records and lease-expiry metadata across separated `multi-memory` banks.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc, non-lto) + wasm-merge (multi-memory)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multi-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13113921406126869229"
+  ],
+  "license": "MIT"
+}

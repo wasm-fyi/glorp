@@ -1,0 +1,31 @@
+{
+  "name": "csp-arc-consist-vm",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Solves finite-domain CSPs (Sudoku/N-Queens/scheduling) via AC-3 constraint propagation and `branch-hinting` domain checks.",
+  "algorithm": "Constraint-satisfaction AC-3 domain-pruning bytecode VM",
+  "data_structure": "64-bit domain bitsets and work-queue arc-consistency propagation",
+  "language": "C++",
+  "compiler": "clang++ 18.1.8 (--target=wasm32 -O3 -std=c++20) + wasm-merge (branch-hinting, exceptions)",
+  "opt_profile": "llvm-18",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1128876410665414030"
+  ],
+  "license": "MIT"
+}

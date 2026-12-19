@@ -1,0 +1,42 @@
+{
+  "name": "timescale-hypertable",
+  "category": "Databases & Query Engines",
+  "description": "Chunk-partitioned time-series hypertable manager routing inserts to bounded time chunks and incrementally refreshing continuous aggregate rollups.",
+  "algorithm": "Time-chunk hypertable + continuous agg rollup",
+  "data_structure": "Chunk catalog + per-chunk B+Tree + materialized watermarks",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2 -msimd128 -mrelaxed-simd -mtail-call -mextended-const -mbulk-memory)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "lz4",
+      "version": "v1.10.0",
+      "repository": "https://github.com/lz4/lz4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4499549946772921641"
+  ],
+  "license": "MIT"
+}

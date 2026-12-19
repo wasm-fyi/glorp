@@ -1,0 +1,31 @@
+{
+  "name": "actor-to-wasm3-lower",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Lowers actor spawn/send/become primitives into multi-memory-isolated state pointers and return_call behavior switches.",
+  "algorithm": "Actor message-passing compiler targeting multi-memory and tail-call",
+  "data_structure": "Mailbox buffer-offset assigner placing actor state in isolated multi-memory",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mtail-call + wasm-merge multi-memory)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/actor_lower.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1114649979"
+  ],
+  "license": "MIT"
+}

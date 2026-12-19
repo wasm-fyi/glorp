@@ -1,0 +1,32 @@
+{
+  "name": "fits-header-80col",
+  "category": "Serialization & Data Formats",
+  "algorithm": "NASA FITS 2880-byte block and 80-column ASCII keyword-card serializer",
+  "data_structure": "36-card 2880-byte padded header block and big-endian data array packer",
+  "description": "Formats and parses FITS astronomical `SIMPLE`/`BITPIX`/`NAXIS` 80-column keyword cards and 2880-byte padded blocks.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3, -mrelaxed-simd, -mbulk-memory) + wasm-merge (branch-hinting)",
+  "opt_profile": "llvm-23",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7118648712656112774"
+  ],
+  "license": "MIT"
+}

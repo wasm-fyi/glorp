@@ -1,0 +1,31 @@
+{
+  "name": "factor-quotations-vm",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Executes Factor-style concatenative programs applying first-class WasmGC quotations via return_call combinators (call, dip, keep, bi, bi*, bi@, if, times, while, curry, compose, map, reduce).",
+  "language": "WAT",
+  "compiler": "wasm-tools parse + wasm-opt -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6493454827959286858"
+  ],
+  "license": "MIT"
+}

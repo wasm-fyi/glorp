@@ -1,0 +1,38 @@
+{
+  "name": "bsc-qlfc-blocksort",
+  "category": "Compression & Archiving",
+  "description": "Replaces Move-to-Front after BWT with Quantized Local Frequency Coding to capture smooth recency rank distributions.",
+  "algorithm": "LibBSC-style Quantized Local Frequency Coding (QLFC) post-BWT stage",
+  "data_structure": "Exponential recency-rank estimator and static-probability range coder",
+  "language": "C++",
+  "compiler": "clang++ 20.1.8 (wasm32, -O3 -std=c++20 -mextended-const) + wasm-merge",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "bzip2 (BZ2_blockSort)",
+      "version": "1.0.8",
+      "repository": "https://sourceware.org/bzip2/",
+      "license": "bzip2-1.0.6"
+    },
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2025375008777365857"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "loop-fusion-fission",
+  "description": "Fuses adjacent producer-consumer loops with compatible bounds when dependence direction vectors permit, splits cache-overpressured loops via fission, and verifies numerical equivalence using Wasm 3.0 relaxed-simd, branch-hinting, and bulk-memory.",
+  "category": "Compilers, IR & Analyzers",
+  "algorithm": "Dependence-legal loop fusion and cache-conflict loop fission pass",
+  "data_structure": "Iteration-space dependence direction vector and fused-body IR rewriter",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mbulk-memory) + wasm-merge (branch-hinting)",
+  "opt_profile": "llvm-23",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/loop_pass.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17436908810238416712"
+  ],
+  "license": "MIT"
+}

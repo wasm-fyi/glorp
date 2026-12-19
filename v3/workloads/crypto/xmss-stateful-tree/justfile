@@ -1,0 +1,19 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    moon build --release --target wasm-gc
+    cp _build/wasm-gc/release/build/xmss_stateful_tree.wasm out.wasm
+    rm -rf _build
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf _build target out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

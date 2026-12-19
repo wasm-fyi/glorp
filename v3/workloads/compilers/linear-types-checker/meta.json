@@ -1,0 +1,33 @@
+{
+  "name": "linear-types-checker",
+  "description": "Enforces single-use affine and session-type linear channel and file-handle invariants across branches and closures using WasmGC state graphs, linear-context delta maps, and Wasm 3.0 try_table/throw/throw_ref exceptions on double-use or leaks.",
+  "category": "Compilers, IR & Analyzers",
+  "algorithm": "Affine/session-type linearity resource checker with WasmGC state graphs",
+  "data_structure": "WasmGC linear-context delta map and exceptions double-use/leak diagnostics",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --mm:none) -> clang 20.1.8 + wasm-merge (WasmGC, exceptions)",
+  "opt_profile": "llvm-20",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/checker.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10783043814754428766"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "exr-piz-wavelet-hdr",
+  "category": "Image Processing",
+  "description": "OpenEXR PIZ lossless HDR compressor applying 2D integer Haar wavelets over IEEE-754 half-float channels followed by canonical Huffman coding.",
+  "algorithm": "OpenEXR 16-bit half-float Haar wavelet + Huffman",
+  "data_structure": "2D integer half-float Haar planes + 65K bitmap + Huff",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -Oz -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12238727675619772393"
+  ],
+  "license": "MIT"
+}

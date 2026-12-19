@@ -1,0 +1,33 @@
+{
+  "name": "dram-ddr4-bank-sim",
+  "category": "Emulators & Virtual Machines",
+  "description": "Cycle-accurate DDR4 SDRAM bank-group timing simulator modeling row-buffer hits/conflicts, tFAW 4-activate windows, and tRFC refresh stalls.",
+  "algorithm": "Bank-group FSM enforcing tRCD/tRP/tCAS/tFAW",
+  "data_structure": "4 bank groups x 4 banks + open-row latches + cmd queue",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11051807979284749944"
+  ],
+  "license": "MIT"
+}

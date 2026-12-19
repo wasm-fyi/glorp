@@ -1,0 +1,31 @@
+{
+  "name": "gradual-type-casts",
+  "description": "Inserts higher-order runtime type casts with positive and negative blame labels at statically and dynamically typed module boundaries, lowering wrappers to WasmGC ref.test, br_on_cast, call_ref, and extended-const blame tables.",
+  "category": "Compilers, IR & Analyzers",
+  "algorithm": "Gradual typing blame-tracking cast insertion lowering to WasmGC ref.test",
+  "data_structure": "Wrapped-function blame-label casts and ref.test/br_on_cast boundary guards",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O2 -mextended-const) + wasm-merge (WasmGC)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "typed-function-references",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/cast_insert.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6679062179408210382"
+  ],
+  "license": "MIT"
+}

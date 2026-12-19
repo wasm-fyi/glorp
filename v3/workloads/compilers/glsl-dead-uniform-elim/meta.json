@@ -1,0 +1,31 @@
+{
+  "name": "glsl-dead-uniform-elim",
+  "description": "Traces live pixel/vertex shader outputs backward using multi-memory lane-liveness masks and branch-hinted worklist propagation to eliminate unused uniform bindings, algebraic swizzles, and dead .rgba vector components.",
+  "category": "Compilers, IR & Analyzers",
+  "algorithm": "Shader AST/IR dead uniform, unused output, and algebraic swizzle pass",
+  "data_structure": "Backward-slice liveness over shader stage outputs and .xyzw lane masks",
+  "language": "C",
+  "compiler": "clang 18.1.8 (wasm32, -O3) + wasm-merge (branch-hinting, multi-memory)",
+  "opt_profile": "llvm-18",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/shader_pass.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17674388167536058715"
+  ],
+  "license": "MIT"
+}

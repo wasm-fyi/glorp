@@ -1,0 +1,36 @@
+{
+  "name": "x509-asn1-gc-chain",
+  "category": "Cryptography & Hashing",
+  "description": "Parses X.509 v3 DER certificate chains directly into WasmGC object graphs and verifies signatures, basicConstraints, and time bounds.",
+  "algorithm": "X.509 certificate chain ASN.1 DER validator in WasmGC structs",
+  "data_structure": "WasmGC X.509 extension/Name/Validity structs and Ed25519 signature checks",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17954813424993029176"
+  ],
+  "license": "MIT"
+}

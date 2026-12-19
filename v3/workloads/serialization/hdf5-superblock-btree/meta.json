@@ -1,0 +1,40 @@
+{
+  "name": "hdf5-superblock-btree",
+  "category": "Serialization & Data Formats",
+  "algorithm": "HDF5 v2 superblock, fractal-heap, and B-tree v2 dataset codec",
+  "data_structure": "64-bit file-offset B-tree v2 nodes in `memory64` and chunk-filter headers",
+  "description": "Reads and writes HDF5 superblock v2 headers, B-tree v2 chunk indices, and multidimensional dataset layouts in `memory64`.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O2) + wasm-merge (memory64, multi-memory)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "lz4",
+      "version": "v1.10.0",
+      "repository": "https://github.com/lz4/lz4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10662177256590172063"
+  ],
+  "license": "MIT"
+}

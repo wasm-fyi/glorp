@@ -1,0 +1,32 @@
+{
+  "name": "perl-parrot-pmc-vm",
+  "category": "Virtual Machines & Interpreters",
+  "algorithm": "Parrot/MoarVM polymorphic PMC vtable register VM in WasmGC",
+  "data_structure": "WasmGC `PMC` vtable structs (`typed-function-references`) and register frames",
+  "description": "Dispatches multi-type register operations across polymorphic PMC vtables represented with WasmGC structs and `call_ref`.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -Oz) + wasm-merge (gc, typed-function-references, reference-types)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4613805361336060996"
+  ],
+  "license": "MIT"
+}

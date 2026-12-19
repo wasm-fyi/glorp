@@ -1,0 +1,5 @@
+name = "glorp/color_transfer_reinhard"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Reinhard l-alpha-beta decorrelated color transfer and Iterative Sliced Wasserstein optimal transport grading on WasmGC"

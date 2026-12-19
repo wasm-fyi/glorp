@@ -1,0 +1,36 @@
+{
+  "name": "e2lsh-gaussian-bucket",
+  "category": "Search, Indexing & Probabilistic Structures",
+  "algorithm": "p-stable Gaussian L2 LSH multi-table buckets",
+  "data_structure": "L x K Gaussian projection vectors + chained buckets",
+  "description": "Euclidean E2LSH index hashing high-dimensional vectors via p-stable Gaussian dot-products into multi-probe bucket tables.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -Oz -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const) + wasm-merge (branch-hinting)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5920482957172121024"
+  ],
+  "license": "MIT"
+}

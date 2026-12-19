@@ -1,0 +1,32 @@
+{
+  "name": "buff-bounded-float",
+  "category": "Compression & Archiving",
+  "description": "Truncates IEEE-754 float mantissas to user-specified decimal precision and slices bits across `memory64` columns.",
+  "algorithm": "BUFF bounded-precision floating-point columnar bit-slicer",
+  "data_structure": "Fixed-precision binary exponent divider and bit-column packer in `memory64`",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "llvm-20",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9511116444021835960"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "branch-hint-pgo-pass",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Ingests simulated edge-profile counts and emits canonical Wasm `metadata.code.branch_hint` annotations for hot branches.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16479121898599530552"
+  ],
+  "license": "MIT"
+}

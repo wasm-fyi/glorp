@@ -1,0 +1,49 @@
+{
+  "name": "delta-lake-parquet-log",
+  "category": "Databases & Query Engines",
+  "description": "Lakehouse ACID transaction log engine reconciling add/remove file actions, optimistic conflict detection, and min/max file pruning.",
+  "algorithm": "JSON/checkpoint snapshot log + file-skipping",
+  "data_structure": "Ordered commit action log + partition/Z-order stats",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23.1.7 (wasm64)",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "yyjson",
+      "version": "0.10.0",
+      "repository": "https://github.com/ibireme/yyjson",
+      "license": "MIT"
+    },
+    {
+      "name": "lz4",
+      "version": "1.10.0",
+      "repository": "https://github.com/lz4/lz4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5810805639325473888"
+  ],
+  "license": "MIT"
+}

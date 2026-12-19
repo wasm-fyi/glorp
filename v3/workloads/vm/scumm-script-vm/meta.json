@@ -1,0 +1,31 @@
+{
+  "name": "scumm-script-vm",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Executes cooperative multi-script adventure-game bytecode supporting script priority overrides, object verbs, and room cutscenes.",
+  "algorithm": "SCUMM-style multi-thread adventure-script cooperative bytecode VM",
+  "data_structure": "Script slot table, freeze/cutscene bitmasks, and variable-arg bytecode stack",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -Os -mtail-call) + wasm-merge (multi-memory, tail-call)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/scumm_vm.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3450113980"
+  ],
+  "license": "MIT"
+}

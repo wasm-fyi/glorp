@@ -1,0 +1,38 @@
+{
+  "name": "skinny-128-tweakey",
+  "category": "Cryptography & Hashing",
+  "description": "Implements the 40-round tweakable SKINNY-128-384+ block cipher in Romulus-N authenticated encryption mode.",
+  "algorithm": "SKINNY-128-384+ tweakable block cipher in Romulus-N AEAD",
+  "data_structure": "3x128-bit TK1/TK2/TK3 LFSR tweakey schedule and 8-bit S-box array",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (memory64, multi-memory)",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-memory",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16582284652500078283"
+  ],
+  "license": "MIT"
+}

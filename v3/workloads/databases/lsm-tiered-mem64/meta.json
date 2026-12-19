@@ -1,0 +1,43 @@
+{
+  "name": "lsm-tiered-mem64",
+  "category": "Databases & Query Engines",
+  "description": "Universal/size-tiered LSM-Tree storage engine managing multi-gigabyte sorted SSTable runs and write-amplification budgets in Wasm 3.0 memory64.",
+  "algorithm": "Size-tiered universal compaction in memory64",
+  "data_structure": "Memory64 sorted run arena + fractional cascading pointers",
+  "language": "C",
+  "compiler": "clang 23 (wasm64, -O3 +simd128 +relaxed-simd +bulk-memory +extended-const)",
+  "opt_profile": "-O3",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "lz4",
+      "version": "v1.10.0",
+      "repository": "https://github.com/lz4/lz4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "memory64",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15529058433610552990"
+  ],
+  "license": "MIT"
+}

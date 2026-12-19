@@ -1,0 +1,32 @@
+{
+  "name": "sql-to-vector-ir",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Compiles relational filter/join/aggregation plans into batched vectorized VM bytecode exploiting `relaxed-simd` operations.",
+  "algorithm": "SQL-to-vectorized-bytecode compiler targeting `relaxed-simd` pipelines",
+  "data_structure": "Vectorized pipeline DAG lowering scans/filters/hash-aggs to `relaxed-simd` ops",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -std=c++20 -msimd128 -mrelaxed-simd -mextended-const -mbulk-memory)",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "extended-const",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14886468688523192042"
+  ],
+  "license": "MIT"
+}

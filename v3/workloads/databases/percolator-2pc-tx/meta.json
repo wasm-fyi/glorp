@@ -1,0 +1,33 @@
+{
+  "name": "percolator-2pc-tx",
+  "category": "Databases & Query Engines",
+  "description": "Google Percolator distributed transaction emulator managing primary lock selection, async secondary cleanups, and snapshot read-locks.",
+  "algorithm": "Percolator distributed 2PC lock/write column sim",
+  "data_structure": "Primary/secondary lock records + timestamp oracle",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release -d:danger --mm:none) -> clang 23 (wasm32, -O3 -msimd128 -mrelaxed-simd -mextended-const)",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16275863267709550633"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "deforestation-fusion",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Fuses chained map/filter/fold stream pipelines via foldr/build shortcut deforestation to avoid allocating intermediate lists.",
+  "algorithm": "Shortcut foldr/build stream deforestation fusion pass in WasmGC",
+  "data_structure": "WasmGC producer/consumer fusion rewriter eliminating intermediate list cells",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz + wasm-merge WasmGC)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/fusion.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "869715426"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "mem64-pointer-lower",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Lowers 64-bit pointer arithmetic and struct field offsets into native `memory64` addressing modes with static alignment proofs.",
+  "algorithm": "64-bit pointer lowering and bounds-elision compiler pass for `memory64`",
+  "data_structure": "64-bit base+offset address-mode matcher emitting `i64.load`/`i64.store`",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3, std.hash.Wyhash)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "exceptions",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15541999714251545574"
+  ],
+  "license": "MIT"
+}

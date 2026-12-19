@@ -1,0 +1,21 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    RUSTC="$(rustup which rustc)" "$(rustup which cargo)" build --release --target wasm32-unknown-unknown
+    wasm-tools parse src/tailref_rt.wat -o tailref_rt.wasm
+    wasm-merge target/wasm32-unknown-unknown/release/cps_tailcall_lower.wasm main tailref_rt.wasm tailref_rt --enable-tail-call --enable-reference-types --enable-gc --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int --enable-multivalue -o out.wasm
+    rm -rf target tailref_rt.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    "$(rustup which cargo)" clean
+    rm -f out.wasm tailref_rt.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

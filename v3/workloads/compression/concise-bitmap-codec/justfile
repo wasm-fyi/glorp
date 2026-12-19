@@ -1,0 +1,25 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo build --release --target wasm32-unknown-unknown
+    wasm-tools parse src/concise_exn.wat -o concise_exn.wasm
+    wasm-merge target/wasm32-unknown-unknown/release/concise_bitmap_codec.wasm env concise_exn.wasm env \
+        --enable-exception-handling --enable-extended-const --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals --enable-multivalue --enable-reference-types \
+        -o out.wasm
+    rm -rf target concise_exn.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo clean
+    rm -f out.wasm concise_exn.wasm
+
+info:
+    @ls -lh out.wasm 2>/dev/null || echo "out.wasm not built"
+    @wasm-tools stats out.wasm 2>/dev/null || true

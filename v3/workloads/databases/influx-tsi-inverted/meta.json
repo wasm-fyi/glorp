@@ -1,0 +1,60 @@
+{
+  "name": "influx-tsi-inverted",
+  "category": "Databases & Query Engines",
+  "description": "InfluxDB Time-Series Index (TSI) engine resolving high-cardinality tag predicate intersections into series IDs over memory64.",
+  "algorithm": "TSI roaring tag index + memory64 series file",
+  "data_structure": "Series-ID log + tag-key/value roaring posting bitmaps",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, non-lto, +simd128 +relaxed-simd) + wasm-merge (memory64 series file)",
+  "opt_profile": "release-O3",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "roaring",
+      "version": "0.10.12",
+      "repository": "https://github.com/RoaringBitmap/roaring-rs",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "rustc-hash",
+      "version": "2.1.5",
+      "repository": "https://github.com/rust-lang/rustc-hash",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "byteorder",
+      "version": "1.5.1",
+      "repository": "https://github.com/BurntSushi/byteorder",
+      "license": "Unlicense OR MIT"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10729676755157264232"
+  ],
+  "license": "MIT"
+}

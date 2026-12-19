@@ -1,0 +1,32 @@
+{
+  "name": "ndjson-mem64-index",
+  "category": "Text, Parsing & Lexing",
+  "description": "Indexes massive NDJSON log dumps in `memory64` computing 64-bit record byte-offsets and validating top-level object delimiters.",
+  "algorithm": "Memory64 NDJSON log indexer building 64-bit line-start offset arrays",
+  "data_structure": "64-bit line offset table in `memory64` with `relaxed-simd` newline extraction",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe + relaxed-simd)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.hash.XxHash64)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1444347566568651288"
+  ],
+  "license": "MIT"
+}

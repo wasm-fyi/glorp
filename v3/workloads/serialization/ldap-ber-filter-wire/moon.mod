@@ -1,0 +1,5 @@
+name = "glorp/ldap_ber_filter_wire"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "RFC 4511 LDAP v3 BER SearchRequest/SearchResult/ModifyRequest wire codec and RFC 4515 filter parser"

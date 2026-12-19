@@ -1,0 +1,36 @@
+{
+  "name": "ssh-ed25519-wirekey",
+  "category": "Cryptography & Hashing",
+  "description": "Decodes OpenSSH SSHSIG armored blobs into WasmGC structs and verifies namespace-scoped Ed25519 signatures.",
+  "algorithm": "OpenSSH wire-format key/signature parser and Ed25519 verifier",
+  "data_structure": "Length-prefixed wire reader in WasmGC and Ed25519 check",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3775961946514094162"
+  ],
+  "license": "MIT"
+}

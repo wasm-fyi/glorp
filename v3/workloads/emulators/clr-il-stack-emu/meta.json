@@ -1,0 +1,37 @@
+{
+  "name": "clr-il-stack-emu",
+  "category": "CPU & Hardware Emulators",
+  "description": "CLR Common Intermediate Language (.NET IL) stack VM supporting generics instantiation, ref-struct spans, and Wasm 3.0 exception-handling blocks.",
+  "algorithm": "CIL verification + WasmGC boxed/unboxed eval",
+  "data_structure": "WasmGC object/value structs + EH try/finally stack",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13973472138096653835"
+  ],
+  "license": "MIT"
+}

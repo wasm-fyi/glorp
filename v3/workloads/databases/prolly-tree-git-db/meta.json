@@ -1,0 +1,35 @@
+{
+  "name": "prolly-tree-git-db",
+  "category": "Databases & Query Engines",
+  "description": "Dolt/Noms-style content-addressed Prolly Tree database combining B-Tree search with rolling-hash chunk boundaries for structural diff and merge.",
+  "algorithm": "Content-addressed rolling-hash Prolly Tree",
+  "data_structure": "WasmGC content-addressed chunk nodes + Buzhash splitter",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "158535629888570096"
+  ],
+  "license": "MIT"
+}

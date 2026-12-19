@@ -1,0 +1,41 @@
+{
+  "name": "retinex-msrcr-enhance",
+  "category": "Image Processing",
+  "description": "Multi-Scale Retinex with Color Restoration (MSRCR) dynamically compressing shadows and correcting illumination color casts.",
+  "algorithm": "Multi-Scale Retinex with Color Restoration",
+  "data_structure": "3-scale log-Gaussian ratio planes + gain/offset norm",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "stb",
+      "version": "master",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1967729902089806506"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "extended-const-eval",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Folds static base+offset address computations in global initializers and active data segments using Wasm `extended-const`.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (1.260.0)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14820716476057977873"
+  ],
+  "license": "MIT"
+}

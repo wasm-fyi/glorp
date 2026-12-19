@@ -1,0 +1,32 @@
+{
+  "name": "babybear-merkle-stark",
+  "category": "Cryptography & Hashing",
+  "algorithm": "31-bit BabyBear extension field F_p^4 NTT and Merkle prover",
+  "data_structure": "Degree-4 irreducible polynomial vector and Poseidon2 Merkle tree",
+  "description": "Computes 1024-point NTTs over the 31-bit BabyBear quartic extension field using relaxed-simd i32x4 modular reduction.",
+  "language": "C",
+  "compiler": "clang 20.1.8 (wasm32, -O3 -msimd128 -mrelaxed-simd -mbulk-memory) + wasm-merge (exceptions)",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "exceptions",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9106405207274548025"
+  ],
+  "license": "MIT"
+}

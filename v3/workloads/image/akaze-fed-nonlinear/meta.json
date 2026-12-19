@@ -1,0 +1,37 @@
+{
+  "name": "akaze-fed-nonlinear",
+  "category": "Image Processing",
+  "description": "AKAZE nonlinear scale-space keypoint detector driven by Fast Explicit Diffusion (FED) cycles and Modified-Local Difference Binary descriptors.",
+  "algorithm": "AKAZE Fast Explicit Diffusion + M-LDB binary",
+  "data_structure": "Non-linear Perona-Malik pyramid + Hessian extrema",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2560868528609583100"
+  ],
+  "license": "MIT"
+}

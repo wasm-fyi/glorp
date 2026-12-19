@@ -1,0 +1,31 @@
+{
+  "name": "sift-dog-extrema",
+  "category": "Image Codecs & Processing",
+  "description": "Lowe SIFT invariant keypoint detector locating sub-pixel 3D Difference-of-Gaussians extrema and extracting 128-element orientation histograms.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O2",
+  "complexity": "mega",
+  "upstream": {
+    "name": "stb_perlin",
+    "version": "0.6",
+    "repository": "https://github.com/nothings/stb",
+    "license": "MIT / Unlicense"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16719943543146651808"
+  ],
+  "license": "MIT"
+}

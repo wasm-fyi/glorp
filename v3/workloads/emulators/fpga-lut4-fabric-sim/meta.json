@@ -1,0 +1,38 @@
+{
+  "name": "fpga-lut4-fabric-sim",
+  "category": "CPU & Hardware Emulators",
+  "description": "Cycle-accurate 4-LUT FPGA fabric simulator routing clock-domain signals through programmable switchboxes, carry chains, and dual-port block RAMs.",
+  "algorithm": "Event-driven 4-LUT + carry-chain + BRAM netlist",
+  "data_structure": "64x64 CLB grid + switchbox routing muxes + event wheel",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "zig-std",
+      "version": "0.17.1",
+      "repository": "https://github.com/ziglang/zig",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10967521385161169001"
+  ],
+  "license": "MIT"
+}

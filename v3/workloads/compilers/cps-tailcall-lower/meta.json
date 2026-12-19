@@ -1,0 +1,31 @@
+{
+  "name": "cps-tailcall-lower",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Transforms mutual tail-recursive continuation-passing IR into direct return_call/return_call_ref Wasm 3.0 sequences.",
+  "algorithm": "CPS-to-return_call lowering pass guaranteeing O(1) stack recursion",
+  "data_structure": "Tail-position call verifier rewriting CPS tail applications to Wasm return_call",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, non-lto, +tail-call)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "wasm-encoder + bumpalo + smallvec + rustc-hash + xxhash-rust",
+    "version": "0.247.0 / 3.20 / 1.16 / 2.1 / 0.8",
+    "repository": "https://github.com/bytecodealliance/wasm-tools",
+    "license": "Apache-2.0 WITH LLVM-exception"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2466901644"
+  ],
+  "license": "MIT"
+}

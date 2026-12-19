@@ -1,0 +1,33 @@
+{
+  "name": "curry-narrowing-vm",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Evaluates functional-logic Curry programs combining lazy functional reduction with non-deterministic narrowing via WasmGC graphs.",
+  "algorithm": "Functional-logic Curry lazy narrowing and residuation bytecode VM",
+  "data_structure": "WasmGC logic-variable choice nodes and `exceptions` backtracking search",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, opt-level=3, lto) + wasm-merge (WasmGC, exceptions)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxhash-rust",
+    "version": "0.8",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10622877425677082487"
+  ],
+  "license": "MIT"
+}

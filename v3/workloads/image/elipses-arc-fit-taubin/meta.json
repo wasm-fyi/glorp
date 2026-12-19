@@ -1,0 +1,36 @@
+{
+  "name": "elipses-arc-fit-taubin",
+  "category": "Image Processing",
+  "description": "Fast industrial ellipse detector grouping directional edge arcs and fitting unbiased geometric ellipses via Taubin's algebraic solver.",
+  "algorithm": "Arc-support grouping + Taubin algebraic ellipse fit",
+  "data_structure": "Curvature-linked edge arcs + 6x6 generalized eig",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8494256789105824740"
+  ],
+  "license": "MIT"
+}

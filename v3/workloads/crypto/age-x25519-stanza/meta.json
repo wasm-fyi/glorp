@@ -1,0 +1,31 @@
+{
+  "name": "age-x25519-stanza",
+  "category": "Cryptography & Hashing",
+  "algorithm": "age file format X25519 stanza unwrapper and STREAM-ChaChaPoly",
+  "data_structure": "ASCII stanza header parser, HKDF-SHA256 wrap, and 64KB STREAM chunks",
+  "description": "Unwraps age X25519 recipient stanzas and decrypts STREAM-ChaCha20-Poly1305 chunks with Wasm exceptions on header corruption.",
+  "language": "Rust",
+  "compiler": "rustc (wasm32-unknown-unknown, opt-level=3, +tail-call) + wasm-merge (exceptions)",
+  "opt_profile": "llvm-20",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "curve25519-dalek + chacha20poly1305 + hmac + sha2 + base64 + subtle + xxhash-rust",
+    "version": "4.1 / 0.10 / 0.12 / 0.10 / 0.22 / 2.6 / 0.8",
+    "repository": "https://github.com/dalek-cryptography/curve25519-dalek",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9292929892832987891"
+  ],
+  "license": "MIT"
+}

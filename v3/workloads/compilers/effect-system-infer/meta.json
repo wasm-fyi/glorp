@@ -1,0 +1,46 @@
+{
+  "name": "effect-system-infer",
+  "description": "Infers principal types and polymorphic effect rows (<IO, State<S> | e>) for programs with algebraic effect handlers using WasmGC extensible effect-row union-find nodes and Rémy row unification.",
+  "category": "Compilers, IR & Analyzers",
+  "algorithm": "Row-polymorphic algebraic effect-and-handler type inference in WasmGC",
+  "data_structure": "WasmGC extensible effect-row union-find nodes and Rémy row unification",
+  "language": "C",
+  "compiler": "clang 18.1.8 (wasm32, -O3) + wasm-merge (WasmGC)",
+  "opt_profile": "llvm-18",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "cJSON",
+    "version": "v1.7.18",
+    "repository": "https://github.com/DaveGamble/cJSON",
+    "license": "MIT"
+  },
+  "upstreams": [
+    {
+      "name": "cJSON",
+      "version": "v1.7.18",
+      "repository": "https://github.com/DaveGamble/cJSON",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/infer.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4831560437289632349"
+  ],
+  "license": "MIT"
+}

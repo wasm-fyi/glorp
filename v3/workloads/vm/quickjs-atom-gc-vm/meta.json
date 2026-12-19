@@ -1,0 +1,33 @@
+{
+  "name": "quickjs-atom-gc-vm",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Interprets compact JavaScript bytecode using interned property atoms, WasmGC extensible property arrays, and `exceptions` unwinding.",
+  "algorithm": "QuickJS-inspired atom-interned JS bytecode VM on WasmGC hidden structs",
+  "data_structure": "WasmGC property-shape map, interned atom table, and `exceptions` `try/catch`",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (ReleaseSmall, --runtime stub --noAssert) + wasm-merge (WasmGC, exceptions, typed-function-references)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "788452131"
+  ],
+  "license": "MIT"
+}

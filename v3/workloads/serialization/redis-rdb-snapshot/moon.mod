@@ -1,0 +1,5 @@
+name = "glorp/redis_rdb_snapshot"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Redis RDB v11 binary snapshot serializer and verifier with listpack/intset/LZF encodings in WasmGC"

@@ -1,0 +1,23 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    zig build -Doptimize=ReleaseSafe
+    wasm-tools parse src/buddy_hint64.wat -o buddy_hint64.wasm
+    wasm-merge zig-out/bin/buddy-slab-mem64.wasm main buddy_hint64.wasm buddy_hint \
+        --enable-memory64 --enable-multimemory --enable-bulk-memory --enable-simd \
+        --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals \
+        --enable-multivalue --enable-reference-types --enable-extended-const -o out.wasm
+    rm -rf .zig-cache zig-out buddy_hint64.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf zig-out .zig-cache out.wasm buddy_hint64.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

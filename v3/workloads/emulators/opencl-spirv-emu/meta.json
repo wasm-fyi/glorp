@@ -1,0 +1,37 @@
+{
+  "name": "opencl-spirv-emu",
+  "category": "CPU & Hardware Emulators",
+  "description": "SPIR-V compute kernel emulator executing workgroup threads across barrier synchronizations with isolated shared-local and global memory spaces.",
+  "algorithm": "Workgroup barrier + SPIR-V SSA kernel interpreter",
+  "data_structure": "WasmGC SSA value frame + multi-memory local/global slabs",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7133366730629538904"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/x509_asn1_gc_chain"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "X.509 v3 DER certificate chain ASN.1 parser and Ed25519 chain validator in WasmGC structs"

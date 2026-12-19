@@ -1,0 +1,36 @@
+{
+  "name": "hot-height-opt-trie",
+  "category": "Search, Indexing & Probabilistic Structures",
+  "algorithm": "HOT compound-node bitmask span + relaxed-SIMD",
+  "data_structure": "BiNode/SpanNode compound layouts + PEXT-like masks",
+  "description": "Height-Optimized Trie (HOT) packing multiple binary Patricia nodes into fixed-fanout compound nodes searched via relaxed-SIMD.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release -d:danger --mm:none) -> clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "nim-release-danger",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5353843390820523150"
+  ],
+  "license": "MIT"
+}

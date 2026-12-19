@@ -1,0 +1,30 @@
+{
+  "name": "lzend-random-access",
+  "category": "Compression & Archiving",
+  "description": "LZ-End random-access grammar-LZ77 compressor using a suffix-sorted reversed-text array SA(T^rev) with dynamic marked-phrase-end range queries, isolating the factor-end-aligned phrase table in a dedicated Wasm 3.0 multi-memory segment.",
+  "algorithm": "LZ-End random-access grammar-LZ77 compressor",
+  "data_structure": "Suffix-sorted reverse-text array and factor-end-aligned phrase table",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (-std=c++20 -O3 -flto) + wasm-ld --lto-O3 + wasm-merge (multi-memory)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14386882256357379946"
+  ],
+  "license": "MIT"
+}

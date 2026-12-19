@@ -1,0 +1,35 @@
+{
+  "name": "halide-schedule-tile-mem64",
+  "category": "Image Processing",
+  "description": "Halide-style tiled producer-consumer image-processing pipeline computing blur->sharpen->remap stages inside cache-resident memory64 tiles.",
+  "algorithm": "Tiled producer-consumer stencil schedule (mem64)",
+  "data_structure": "Memory64 tile-cached 32x32 ring buffers + relaxed-SIMD",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23.1.7 (wasm64, -mrelaxed-simd) + wasm-ld -mwasm64",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3329350241779157195"
+  ],
+  "license": "MIT"
+}

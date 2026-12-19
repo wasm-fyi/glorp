@@ -1,0 +1,33 @@
+{
+  "name": "ivf-rabitq-binary",
+  "category": "Indexing & Data Structures",
+  "description": "RaBitQ unbiased randomized vector quantization index estimating inner products via bitwise popcount and fast single-float correction.",
+  "algorithm": "RaBitQ randomized quantized bit-packed L2/IP",
+  "data_structure": "Orthogonal rotation + binary/4-bit code popcnt estimator",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release -d:danger --mm:none) -> clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mextended-const)",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7886505707777876402"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,21 @@
+[package]
+name = "ibm-s360-mainframe"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+bitflags = "2.13.2"
+crc32fast = { version = "1.5.6", default-features = false }
+xxhash-rust = { version = "0.8.21", features = ["xxh3"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

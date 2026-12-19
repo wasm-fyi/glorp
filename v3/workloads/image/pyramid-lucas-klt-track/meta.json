@@ -1,0 +1,34 @@
+{
+  "name": "pyramid-lucas-klt-track",
+  "category": "Image Processing",
+  "description": "Kanade-Lucas-Tomasi (KLT) multi-frame video feature tracker combining Shi-Tomasi re-seeding, pyramidal LK tracking, and affine outlier rejection.",
+  "algorithm": "Multi-frame KLT feature tracker + affine verify",
+  "data_structure": "Active feature pool + forward-backward error check",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const -mtail-call)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "stb_perlin + xxHash",
+    "version": "0.6 / v0.8.2",
+    "repository": "https://github.com/nothings/stb ; https://github.com/Cyan4973/xxHash",
+    "license": "MIT OR Unlicense ; BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "141578894247633428"
+  ],
+  "license": "MIT"
+}

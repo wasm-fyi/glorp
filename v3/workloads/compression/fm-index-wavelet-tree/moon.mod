@@ -1,0 +1,5 @@
+name = "glorp/fm_index_wavelet_tree"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Compressed full-text FM-Index over WasmGC Wavelet Tree with RRR bitvector rank tables"

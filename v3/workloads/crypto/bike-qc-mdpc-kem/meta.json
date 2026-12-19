@@ -1,0 +1,53 @@
+{
+  "name": "bike-qc-mdpc-kem",
+  "category": "Cryptography & Hashing",
+  "algorithm": "BIKE Level-1 QC-MDPC Black-Gray-Flip decoder KEM",
+  "data_structure": "12323-bit sparse-cyclic parity vectors and `branch-hinting` BGF bit-flipper",
+  "description": "Decodes QC-MDPC syndromes via Black-Gray-Flip iterative thresholding using `branch-hinting` on syndrome-weight convergence.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, -C opt-level=s) + wasm-merge (branch-hinting, extended-const, tail-call)",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "sha3",
+      "version": "0.10.9",
+      "repository": "https://github.com/RustCrypto/hashes",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "blake3",
+      "version": "1.8.9",
+      "repository": "https://github.com/BLAKE3-team/BLAKE3",
+      "license": "CC0-1.0 OR Apache-2.0"
+    },
+    {
+      "name": "rand_chacha",
+      "version": "0.3.1",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "extended-const",
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16198578199356501727"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "dwarf-gc-die-tree",
+  "category": "Text, Parsing & Lexing",
+  "description": "Decodes DWARF v5 `.debug_abbrev` and `.debug_info` trees from `memory64` sections into navigable WasmGC debug-entry hierarchies.",
+  "algorithm": "DWARF v5 `.debug_info` DIE abbreviation/attribute parser into WasmGC",
+  "data_structure": "WasmGC `AbbrevTable` and nested `DIE` tree with `memory64` `.debug_str` refs",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -flto=full -O3) + clang -flto + wasm-merge (WasmGC, memory64)",
+  "opt_profile": "lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "memory64",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17782534732436704532"
+  ],
+  "license": "MIT"
+}

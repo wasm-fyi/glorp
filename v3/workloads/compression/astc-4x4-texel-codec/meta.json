@@ -1,0 +1,31 @@
+{
+  "name": "astc-4x4-texel-codec",
+  "category": "Compression & Archiving",
+  "description": "Encodes 4x4 RGBA texels using multi-partition weight decimation and BISE radix-3/5/2 bit-packing with `branch-hinting`.",
+  "algorithm": "ASTC 4x4 bounded-error LDR texture encoder with BISE packing",
+  "data_structure": "Bounded Integer Sequence Encoding (BISE) trit/quint packer and partition LUT",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3 + wasm-merge multi-memory + branch-hinting)",
+  "opt_profile": "llvm-20",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glam + bytemuck + smallvec + xxhash-rust",
+    "version": "0.29.3 / 1.25.2 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3014466972"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "stun-turn-rfc5389",
+  "category": "Serialization & Data Formats",
+  "algorithm": "RFC 5389 STUN/TURN magic-cookie attribute codec with XOR-MAPPED-ADDRESS",
+  "data_structure": "20-byte STUN header, 4-byte padded TLV, and CRC32 FINGERPRINT verifier",
+  "description": "Encodes STUN binding requests/responses, XOR-obfuscates mapped IPv4/IPv6 addresses, and verifies MESSAGE-INTEGRITY/FINGERPRINT.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3) + wasm-merge (gc, exceptions, reference-types)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "zlib",
+    "version": "1.3.1",
+    "repository": "https://github.com/madler/zlib",
+    "license": "Zlib"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "exceptions",
+    "reference-types",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8479528073337453751"
+  ],
+  "license": "MIT"
+}

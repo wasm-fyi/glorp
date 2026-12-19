@@ -1,0 +1,32 @@
+{
+  "name": "relaxed-simd-codegen",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Lowers numerical inner-loop IR into `f32x4.relaxed_madd`, `i32x4.relaxed_dot_i8x16_i7x16_add`, and `relaxed_laneselect` ops.",
+  "algorithm": "Auto-vectorizing codegen pass emitting `relaxed-simd` FMA/trunc instructions",
+  "data_structure": "Pattern-matching lowering `(a*b+c)` and saturating casts to `relaxed-simd`",
+  "language": "C++",
+  "compiler": "clang++ 18.1.8 (--target=wasm32 -O3 -std=c++20 -msimd128 -mrelaxed-simd -mtail-call -mbulk-memory)",
+  "opt_profile": "llvm-18",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "225406826313169087"
+  ],
+  "license": "MIT"
+}

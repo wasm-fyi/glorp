@@ -1,0 +1,5 @@
+name = "glorp/typescript_subset_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "TypeScript-subset lexer, Pratt+RD parser, and generic structural type analyzer targeting Wasm 3.0 GC"

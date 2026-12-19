@@ -1,0 +1,23 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    zig build
+    wasm-tools parse src/ndjson_rsimd.wat -o ndjson_rsimd.wasm
+    wasm-merge zig-out/bin/ndjson-mem64-index.wasm main ndjson_rsimd.wasm ndjson_rsimd \
+        --enable-memory64 --enable-relaxed-simd --enable-simd \
+        --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals --enable-multivalue --enable-reference-types -o out.wasm
+    rm -rf .zig-cache zig-out ndjson_rsimd.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf zig-out .zig-cache ndjson_rsimd.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm3 out.wasm 2>/dev/null || true; fi

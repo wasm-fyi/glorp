@@ -1,0 +1,141 @@
+(module
+  (import "env" "memory" (memory $mem0 1))
+  ;; Isolated secondary memory $rib_mem (4 pages = 256 KiB):
+  ;; 0x0000..0x0FFF : 256-entry Path Attribute Spec Table (16 bytes per attr_type):
+  ;;                  [0]: known (0/1), [4]: expected_flags, [8]: min_len, [12]: max_len
+  ;; 0x1000..0x3FFFF: Adj-RIB-In validated prefix route table (64 bytes per route)
+  (memory $rib_mem 4)
+
+  (global $route_count (mut i32) (i32.const 0))
+
+  (func (export "bgp_mm_reset")
+    (global.set $route_count (i32.const 0))
+    (memory.fill $rib_mem (i32.const 0) (i32.const 0) (i32.const 0x4000))
+  )
+
+  (func (export "bgp_mm_set_attr_spec")
+    (param $code i32) (param $known i32) (param $exp_flags i32) (param $min_len i32) (param $max_len i32)
+    (local $off i32)
+    (local.set $off (i32.shl (i32.and (local.get $code) (i32.const 0xFF)) (i32.const 4)))
+    (i32.store $rib_mem (local.get $off) (local.get $known))
+    (i32.store $rib_mem (i32.add (local.get $off) (i32.const 4)) (local.get $exp_flags))
+    (i32.store $rib_mem (i32.add (local.get $off) (i32.const 8)) (local.get $min_len))
+    (i32.store $rib_mem (i32.add (local.get $off) (i32.const 12)) (local.get $max_len))
+  )
+
+  ;; Validates attribute flags and length against $rib_mem spec table.
+  ;; Returns 0 if ok, <0 on violation.
+  (func (export "bgp_mm_check_attr") (param $code i32) (param $flags i32) (param $len i32) (result i32)
+    (local $off i32)
+    (local $known i32)
+    (local $exp_flags i32)
+    (local $min_len i32)
+    (local $max_len i32)
+    ;; Lower 4 flag bits (0x0F) must be zero per RFC 4271
+    (if (i32.ne (i32.and (local.get $flags) (i32.const 0x0F)) (i32.const 0))
+      (then (return (i32.const -1)))
+    )
+    (local.set $off (i32.shl (i32.and (local.get $code) (i32.const 0xFF)) (i32.const 4)))
+    (local.set $known (i32.load $rib_mem (local.get $off)))
+    (if (i32.eqz (local.get $known))
+      (then
+        ;; Unknown well-known (Optional=0) is an error; unknown optional is allowed
+        (if (i32.eqz (i32.and (local.get $flags) (i32.const 0x80)))
+          (then (return (i32.const -2)))
+        )
+        (return (i32.const 0))
+      )
+    )
+    (local.set $exp_flags (i32.load $rib_mem (i32.add (local.get $off) (i32.const 4))))
+    ;; Check Optional (0x80) and Transitive (0x40) bits match canonical spec
+    (if (i32.ne (i32.and (local.get $flags) (i32.const 0xC0)) (i32.and (local.get $exp_flags) (i32.const 0xC0)))
+      (then (return (i32.const -3)))
+    )
+    ;; Well-known attributes (Optional=0) must never have Partial bit (0x20) set
+    (if (i32.and
+          (i32.eqz (i32.and (local.get $flags) (i32.const 0x80)))
+          (i32.ne (i32.and (local.get $flags) (i32.const 0x20)) (i32.const 0)))
+      (then (return (i32.const -4)))
+    )
+    (local.set $min_len (i32.load $rib_mem (i32.add (local.get $off) (i32.const 8))))
+    (local.set $max_len (i32.load $rib_mem (i32.add (local.get $off) (i32.const 12))))
+    (if (i32.lt_u (local.get $len) (local.get $min_len))
+      (then (return (i32.const -5)))
+    )
+    (if (i32.gt_u (local.get $len) (local.get $max_len))
+      (then (return (i32.const -6)))
+    )
+    (i32.const 0)
+  )
+
+  ;; Upsert a validated IPv4/IPv6 prefix into $rib_mem Adj-RIB-In (0x1000 + idx*64)
+  (func (export "bgp_mm_upsert_route")
+    (param $afi i32) (param $plen i32) (param $prefix_ptr i32)
+    (param $nh_ptr i32) (param $nh_len i32) (param $as_hash i64)
+    (param $local_pref i32) (param $med i32) (param $active i32)
+    (result i32)
+    (local $idx i32)
+    (local $slot i32)
+    (local $nbytes i32)
+    (local.set $idx (global.get $route_count))
+    (if (i32.ge_u (local.get $idx) (i32.const 2048))
+      (then (return (i32.const -1)))
+    )
+    (local.set $slot (i32.add (i32.const 0x1000) (i32.shl (local.get $idx) (i32.const 6))))
+    (i32.store $rib_mem (local.get $slot) (local.get $afi))
+    (i32.store $rib_mem (i32.add (local.get $slot) (i32.const 4)) (local.get $plen))
+    (i32.store $rib_mem (i32.add (local.get $slot) (i32.const 8)) (local.get $local_pref))
+    (i32.store $rib_mem (i32.add (local.get $slot) (i32.const 12)) (local.get $med))
+    (i32.store $rib_mem (i32.add (local.get $slot) (i32.const 16)) (local.get $active))
+    (i32.store $rib_mem (i32.add (local.get $slot) (i32.const 20)) (local.get $nh_len))
+    (i64.store $rib_mem (i32.add (local.get $slot) (i32.const 24)) (local.get $as_hash))
+    (local.set $nbytes (i32.shr_u (i32.add (local.get $plen) (i32.const 7)) (i32.const 3)))
+    (if (i32.gt_u (local.get $nbytes) (i32.const 16))
+      (then (local.set $nbytes (i32.const 16)))
+    )
+    (if (i32.gt_u (local.get $nbytes) (i32.const 0))
+      (then
+        (memory.copy $rib_mem $mem0 (i32.add (local.get $slot) (i32.const 32)) (local.get $prefix_ptr) (local.get $nbytes))
+      )
+    )
+    (if (i32.gt_u (local.get $nh_len) (i32.const 0))
+      (then
+        (memory.copy $rib_mem $mem0 (i32.add (local.get $slot) (i32.const 48)) (local.get $nh_ptr)
+          (select (i32.const 16) (local.get $nh_len) (i32.gt_u (local.get $nh_len) (i32.const 16))))
+      )
+    )
+    (global.set $route_count (i32.add (local.get $idx) (i32.const 1)))
+    (local.get $idx)
+  )
+
+  (func (export "bgp_mm_route_count") (result i32)
+    (global.get $route_count)
+  )
+
+  ;; Tail-recursive FNV-1a digest over all Adj-RIB-In entries in $rib_mem
+  (func $rib_digest_step (param $idx i32) (param $n i32) (param $h i64) (result i64)
+    (local $slot i32)
+    (local $k i32)
+    (if (i32.ge_u (local.get $idx) (local.get $n))
+      (then (return (local.get $h)))
+    )
+    (local.set $slot (i32.add (i32.const 0x1000) (i32.shl (local.get $idx) (i32.const 6))))
+    (local.set $k (i32.const 0))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_u (local.get $k) (i32.const 64)))
+        (local.set $h
+          (i64.mul
+            (i64.xor (local.get $h) (i64.load $rib_mem (i32.add (local.get $slot) (local.get $k))))
+            (i64.const 1099511628211)))
+        (local.set $k (i32.add (local.get $k) (i32.const 8)))
+        (br $lp)
+      )
+    )
+    (return_call $rib_digest_step (i32.add (local.get $idx) (i32.const 1)) (local.get $n) (local.get $h))
+  )
+
+  (func (export "bgp_mm_digest_rib") (result i64)
+    (return_call $rib_digest_step (i32.const 0) (global.get $route_count) (i64.const -3750763034362895579))
+  )
+)

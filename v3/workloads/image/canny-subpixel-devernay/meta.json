@@ -1,0 +1,37 @@
+{
+  "name": "canny-subpixel-devernay",
+  "category": "Image Processing",
+  "description": "Devernay sub-pixel edge detector fitting parabolic maxima across gradient directions and linking exact sub-pixel edge chains on WasmGC.",
+  "algorithm": "Devernay parabolic sub-pixel edge chain (WasmGC)",
+  "data_structure": "WasmGC polyline edge-chain nodes + parabolic fit",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13238623628431578360"
+  ],
+  "license": "MIT"
+}

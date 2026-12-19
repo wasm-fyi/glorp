@@ -1,0 +1,32 @@
+{
+  "name": "redis-rdb-snapshot",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Redis RDB v11 binary snapshot serializer with listpack/ziplist encodings",
+  "data_structure": "Length-encoded integer/LZF-string writer and WasmGC keyspace dictionary",
+  "description": "Writes and verifies Redis RDB snapshot streams supporting sorted-set skiplists, hash listpacks, and CRC64 footers.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "235800984428746387"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "jxl-vardct-lf-ac",
+  "category": "Image Codecs & Processing",
+  "description": "JPEG XL VarDCT lossy transform pipeline supporting mixed 8x8/16x16/32x32 DCTs, Chroma-from-Luma (CfL) prediction, and adaptive quantization.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -std=c++20 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O3",
+  "complexity": "mega",
+  "upstream": {
+    "name": "stb_perlin + qoi",
+    "version": "stb_perlin 0.6 / qoi 1.0",
+    "repository": "https://github.com/nothings/stb, https://github.com/phoboslab/qoi",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9588324026043604693"
+  ],
+  "license": "MIT"
+}

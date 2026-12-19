@@ -1,0 +1,32 @@
+{
+  "name": "diameter-avp-wire",
+  "category": "Serialization & Data Formats",
+  "algorithm": "RFC 6733 Diameter binary header and 4-byte-padded AVP wire codec",
+  "data_structure": "Mandatory/Vendor-specific AVP flag table and WasmGC AVP tree",
+  "description": "Packs and validates Diameter AAA Diameter-Message packets enforcing mandatory AVP flags and 4-byte padding alignment.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4744349783898289749"
+  ],
+  "license": "MIT"
+}

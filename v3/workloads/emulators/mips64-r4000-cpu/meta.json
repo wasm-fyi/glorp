@@ -1,0 +1,33 @@
+{
+  "name": "mips64-r4000-cpu",
+  "category": "CPU & Hardware Emulators",
+  "description": "MIPS64 R4000 CPU emulator supporting 64-bit DADD/DMULT/DDIV, paired-page 48-entry JTLB misses, and LL/SC atomic synchronization.",
+  "algorithm": "64-bit MIPS III + 48-entry odd/even joint TLB",
+  "data_structure": "32 x 64-bit GPRs + 48 dual-page TLB + LL/SC bit",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release -d:danger --mm:none) -> clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mextended-const)",
+  "opt_profile": "nim-release-danger",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12459138139236949567"
+  ],
+  "license": "MIT"
+}

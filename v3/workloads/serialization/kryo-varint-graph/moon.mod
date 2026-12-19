@@ -1,0 +1,5 @@
+name = "glorp/kryo_varint_graph"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Kryo-style registered-class and reference-preserving cyclic WasmGC object graph serializer"

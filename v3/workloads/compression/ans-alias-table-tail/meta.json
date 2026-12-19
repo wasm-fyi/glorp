@@ -1,0 +1,33 @@
+{
+  "name": "ans-alias-table-tail",
+  "category": "Compression & Archiving",
+  "description": "Eliminates binary search during rANS decoding using Walker alias tables and `tail-call` symbol-class continuations.",
+  "algorithm": "Alias-table rANS decoder driven by `return_call` state dispatch",
+  "data_structure": "Walker alias probability table and `typed-function-references` state handlers",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +tail_call + wasm-merge typed-function-references)",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.hash.XxHash64)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "typed-function-references",
+    "tail-call",
+    "memory64",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3455332308"
+  ],
+  "license": "MIT"
+}

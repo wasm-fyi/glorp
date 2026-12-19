@@ -1,0 +1,33 @@
+{
+  "name": "html5-tailcall-tok",
+  "category": "Text, Parsing & Lexing",
+  "description": "Drives HTML5 tokenization across state boundaries with zero loop-switch overhead via mutual `return_call` state functions.",
+  "algorithm": "Chunked HTML5 tokenizer driven by mutual `return_call` state transitions",
+  "data_structure": "80-state `typed-function-references` dispatch table and WasmGC token list",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release) + wasm-merge + wasm-opt -Os (gc, typed-function-references, tail-call)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4760351304544973793"
+  ],
+  "license": "MIT"
+}

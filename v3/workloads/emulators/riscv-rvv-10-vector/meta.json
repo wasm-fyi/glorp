@@ -1,0 +1,33 @@
+{
+  "name": "riscv-rvv-10-vector",
+  "category": "Emulators & Architecture Simulators",
+  "description": "RISC-V Vector (RVV 1.0) extension emulator implementing fractional/grouped LMUL register striping, tail/mask policies, and relaxed-SIMD reductions.",
+  "algorithm": "Vector-length-agnostic VSETVL + LMUL chainer",
+  "data_structure": "32 vector regs (VLEN=256) + vtype/vl/vstart CSRs",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (asc-optimize-stub +simd +relaxed-simd +bulk-memory +sign-extension +nontrapping-f2i +reference-types +multi-value)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7384000635033166894"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "macho-loadcmd-writer",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Apple Mach-O 64-bit header, load commands, and LC_SYMTAB serializer",
+  "data_structure": "Mach-O `mach_header_64`, segment/section64 structs, and `memory64` offset patcher",
+  "description": "Builds and parses Mach-O 64-bit universal/single-arch headers and `LC_SEGMENT_64` load commands in `memory64`.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10436426349674644972"
+  ],
+  "license": "MIT"
+}

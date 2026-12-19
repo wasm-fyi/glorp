@@ -1,0 +1,32 @@
+{
+  "name": "rust-path-type-ast",
+  "category": "Text, Parsing & Lexing",
+  "algorithm": "Rust turbofish path, trait-bound, and generic-type syntax parser",
+  "data_structure": "WasmGC `PathSegment`/`GenericArg`/`WherePredicate` algebraic types",
+  "description": "Parses complex Rust type paths (`<T as Iterator>::Item`, `impl Fn(&'a str) -> Result<_, E>`) into WasmGC ASTs.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4039483131041242053"
+  ],
+  "license": "MIT"
+}

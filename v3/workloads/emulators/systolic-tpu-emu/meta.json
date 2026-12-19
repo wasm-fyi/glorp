@@ -1,0 +1,38 @@
+{
+  "name": "systolic-tpu-emu",
+  "category": "CPU & Hardware Emulators",
+  "description": "16x16 TPU-style systolic matrix multiplier emulator streaming diagonal activation wavefronts using Wasm 3.0 relaxed-SIMD i16/f32 dot products.",
+  "algorithm": "2D weight-stationary systolic MAC wavefront",
+  "data_structure": "16x16 PE grid + unified SRAM buffer + accumulator",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0",
+  "opt_profile": "wat-handwritten",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "relaxed-simd",
+    "branch-hinting",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2549466789"
+  ],
+  "license": "MIT"
+}

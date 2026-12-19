@@ -1,0 +1,31 @@
+{
+  "name": "aria-128-involution",
+  "category": "Cryptography & Hashing",
+  "algorithm": "KS X 1213 ARIA-128/256 involutional SPN block cipher",
+  "data_structure": "4 alternating S-boxes and 16x16 binary diffusion matrix with branch-hinting",
+  "description": "Runs 12-round ARIA-128 involutional substitution-diffusion encryption and decryption sharing a single round pipeline.",
+  "language": "Rust",
+  "compiler": "rustc (wasm32-unknown-unknown, opt-level=3, +extended-const) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxhash-rust",
+    "version": "0.8",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8261325620436902811"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "cose-sign1-cbor",
+  "category": "Cryptography & Hashing",
+  "algorithm": "RFC 9052 COSE_Sign1 CBOR attestation verifier in WasmGC",
+  "data_structure": "WasmGC CBOR Sig_structure builder and ES256/EdDSA verification dispatch",
+  "description": "Decodes CBOR-encoded COSE_Sign1 WebAuthn/hardware attestation envelopes and verifies `Sig_structure` signatures using Wasm `exceptions`.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2252069982015699575"
+  ],
+  "license": "MIT"
+}

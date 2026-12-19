@@ -1,0 +1,31 @@
+{
+  "name": "syslog-rfc5424-scan",
+  "category": "Text, Parsing & Lexing",
+  "algorithm": "RFC 5424 structured-data Syslog message parser with branch-hinting",
+  "data_structure": "Priority/version/timestamp header extractor and `[sd-id k=\"v\"]` param list",
+  "description": "Parses RFC 5424 Syslog messages including PRI facility/severity decoding and escaped `SD-PARAM` structured-data blocks.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -Os -mtail-call) + wasm-merge (exceptions)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2238905917811309088"
+  ],
+  "license": "MIT"
+}

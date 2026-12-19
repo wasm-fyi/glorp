@@ -1,0 +1,32 @@
+{
+  "name": "pe-coff-section-codec",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Windows PE/COFF header, data directories, and `.idata` table codec",
+  "data_structure": "DOS stub, COFF header, OptionalHeader64, and RVA-to-file-offset resolver",
+  "description": "Serializes and inspects PE32+ COFF executables, import/export RVA tables, and base-relocation blocks in `memory64`.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall) + wasm-merge (memory64, exceptions)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.sha2, std.hash.Crc32)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "exceptions",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13820531799730230103"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "argon2-mem64-1gib",
+  "category": "Cryptography & Hashing",
+  "algorithm": "Multi-GB memory64 Argon2d/Argon2i arena key derivation",
+  "data_structure": "64-bit segment-addressed 1KB block arena in memory64",
+  "description": "Executes memory-hard password hashing across multi-gigabyte-capable memory64 address spaces without 32-bit pointer wrapping.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23 (wasm64, +tail-call,+bulk-memory)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11103724412115958726"
+  ],
+  "license": "MIT"
+}

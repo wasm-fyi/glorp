@@ -1,0 +1,31 @@
+{
+  "name": "wasm-devirt-callref",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Tracks `ref.func` definitions across Wasm 3.0 IR and devirtualizes single-target `call_ref`/`return_call_ref` calls.",
+  "algorithm": "Whole-program Wasm 3.0 `call_ref` devirtualizer for monomorphic funcrefs",
+  "data_structure": "Type-index flow graph replacing singleton `call_ref` sites with direct `call`",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mtail-call, non-lto + wasm-merge typed-function-references)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3207803700"
+  ],
+  "license": "MIT"
+}

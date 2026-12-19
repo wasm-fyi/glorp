@@ -1,0 +1,5 @@
+name = "glorp/matroska_ebml_codec"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Matroska/WebM EBML VINT, schema registry, unknown-size streaming, and SimpleBlock lacing codec in WasmGC"

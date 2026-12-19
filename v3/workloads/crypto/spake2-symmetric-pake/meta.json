@@ -1,0 +1,37 @@
+{
+  "name": "spake2-symmetric-pake",
+  "category": "Cryptography & Hashing",
+  "description": "Executes symmetric SPAKE2 password key exchange over Ed25519 with explicit small-subgroup checks and key confirmation.",
+  "algorithm": "RFC 9382 SPAKE2 symmetric password-authenticated key exchange",
+  "data_structure": "Ed25519 M/N blinding points and SHA-256 confirmation MAC transcript",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2) + wasm-merge (typed-function-references, extended-const)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "monocypher",
+    "version": "4.0.2",
+    "repository": "https://github.com/LoupVaillant/Monocypher",
+    "license": "BSD-2-Clause OR CC0-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "typed-function-references",
+    "extended-const",
+    "reference-types",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2653008799"
+  ],
+  "license": "MIT"
+}

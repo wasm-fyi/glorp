@@ -1,0 +1,32 @@
+{
+  "name": "radius-avp-rfc2865",
+  "category": "Serialization & Data Formats",
+  "algorithm": "RFC 2865 RADIUS packet and Vendor-Specific Attribute (VSA) codec",
+  "data_structure": "20-byte authenticator frame and 253-byte max AVP length validator",
+  "description": "Encodes and decodes RADIUS Access-Request/Accept packets and nested Vendor-Specific Attributes with typed Wasm `exceptions`.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (memory64, exceptions)",
+  "opt_profile": "llvm-23",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Md5)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "memory64",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9136618917073457961"
+  ],
+  "license": "MIT"
+}

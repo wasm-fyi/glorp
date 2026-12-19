@@ -1,0 +1,33 @@
+{
+  "name": "typescript-subset-gc",
+  "description": "Parses TypeScript interfaces, union/intersection types, generics, and async/await functions directly into typed WasmGC AST structs.",
+  "category": "Text, Parsing & Lexing",
+  "algorithm": "TypeScript-subset lexer and Pratt+RD parser into typed WasmGC ASTs",
+  "data_structure": "WasmGC algebraic AST nodes (Interface, Union, Generic, ArrowFn) and exceptions",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "lto",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9755909563437456005"
+  ],
+  "license": "MIT"
+}

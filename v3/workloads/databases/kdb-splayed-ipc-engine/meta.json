@@ -1,0 +1,61 @@
+{
+  "name": "kdb-splayed-ipc-engine",
+  "category": "Databases & Query Engines",
+  "description": "Kdb+-inspired tick-database engine executing vectorized temporal asof-join (aj) and window-join (wj) operations over splayed quote/trade tables.",
+  "algorithm": "Columnar splayed tick DB + asof-join (aj) / wj",
+  "data_structure": "Contiguous typed vector columns + sorted timestamp index",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, lto=true, +simd128 +relaxed-simd +tail-call) + wasm-merge (exceptions + tail-call)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "repository": "https://github.com/Lokathor/bytemuck",
+      "license": "Zlib OR Apache-2.0 OR MIT"
+    },
+    {
+      "name": "byteorder",
+      "version": "1.5.1",
+      "repository": "https://github.com/BurntSushi/byteorder",
+      "license": "Unlicense OR MIT"
+    },
+    {
+      "name": "rustc-hash",
+      "version": "2.1.5",
+      "repository": "https://github.com/rust-lang/rustc-hash",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16404157287541840311"
+  ],
+  "license": "MIT"
+}

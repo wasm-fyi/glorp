@@ -1,0 +1,34 @@
+{
+  "name": "jpegxl-ans-modular",
+  "category": "Image Processing",
+  "description": "JPEG XL Modular lossless/near-lossless image codec implementing Squeeze multi-resolution transforms, MA context trees, and rANS entropy coding.",
+  "algorithm": "JPEG XL Modular MA-tree + Squeeze + rANS",
+  "data_structure": "Meta-adaptive decision tree + rANS alias table",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O2",
+  "complexity": "mega",
+  "upstream": {
+    "name": "stb (stb_perlin) + xxHash",
+    "version": "master / v0.8.2",
+    "repository": "https://github.com/nothings/stb ; https://github.com/Cyan4973/xxHash",
+    "license": "MIT OR Unlicense ; BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5434412699614718977"
+  ],
+  "license": "MIT"
+}

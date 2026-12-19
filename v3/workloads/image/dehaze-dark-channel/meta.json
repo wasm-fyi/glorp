@@ -1,0 +1,43 @@
+{
+  "name": "dehaze-dark-channel",
+  "category": "Image Processing",
+  "description": "Single-image atmospheric haze removal implementing He's Dark Channel Prior, airlight estimation, and guided-filter transmission refinement.",
+  "algorithm": "He Dark Channel Prior + guided transmission map",
+  "data_structure": "Min-filter patch map + atmospheric airlight estimator",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=fat -C target-feature=+simd128,+relaxed-simd,+bulk-memory,+extended-const,+tail-call)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5324122666196857509"
+  ],
+  "license": "MIT"
+}

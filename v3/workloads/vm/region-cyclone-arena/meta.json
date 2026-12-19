@@ -1,0 +1,32 @@
+{
+  "name": "region-cyclone-arena",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Executes region-annotated allocations (`letregion r in ...`) inside `memory64` slab arenas reclaimed in constant time at scope exit.",
+  "algorithm": "Tofte-Talpin lexical region-based memory management runtime",
+  "data_structure": "Region handle stack with `memory64` page-slab bumping and O(1) region drop",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23.1.7 (wasm64, -mtail-call)",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5689445941516710267"
+  ],
+  "license": "MIT"
+}

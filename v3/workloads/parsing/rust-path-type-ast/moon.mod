@@ -1,0 +1,5 @@
+name = "glorp/rust_path_type_ast"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Rust turbofish path, trait-bound, and generic-type syntax parser into WasmGC ASTs"

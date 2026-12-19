@@ -1,0 +1,33 @@
+{
+  "name": "xml-schema-gc-dom",
+  "description": "Constructs garbage-collected XML DOM trees with xmlns prefix scoping and validates element content models throwing Wasm exceptions.",
+  "category": "Text, Parsing & Lexing",
+  "algorithm": "Namespace-aware XML 1.0 + XSD subset validator building WasmGC DOMs",
+  "data_structure": "WasmGC Element/Attr/Text tree and exceptions on well-formedness errors",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9354566029401963515"
+  ],
+  "license": "MIT"
+}

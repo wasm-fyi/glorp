@@ -1,0 +1,32 @@
+{
+  "name": "asn1-oer-octet-codec",
+  "category": "Serialization & Data Formats",
+  "algorithm": "ITU-T X.696 ASN.1 Octet Encoding Rules (COER) automotive/V2X codec",
+  "data_structure": "Byte-aligned canonical OER encoder with `branch-hinting` on length extensions",
+  "description": "Serializes IEEE 1609.2 / V2X messages in Canonical OER format using `branch-hinting` for fast deterministic byte alignment.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.sha2, std.hash.XxHash64)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "memory64",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13625163649309029291"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/suffix_automaton_lz77"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Online Suffix Automaton (SAM) exact longest-factor LZ77 parser on WasmGC"

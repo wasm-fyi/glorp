@@ -1,0 +1,32 @@
+{
+  "name": "llvm-ir-text-parser",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses textual LLVM IR (`.ll`) functions, typed SSA values, `phi` nodes, and `getelementptr` instructions into WasmGC IR graphs.",
+  "algorithm": "LLVM IR textual assembly (`.ll`) SSA instruction parser in WasmGC",
+  "data_structure": "WasmGC `Function`/`BasicBlock`/`Instruction` structs and SSA forward-ref map",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8003041567831787491"
+  ],
+  "license": "MIT"
+}

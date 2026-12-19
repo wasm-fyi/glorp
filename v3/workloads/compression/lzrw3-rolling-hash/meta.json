@@ -1,0 +1,32 @@
+{
+  "name": "lzrw3-rolling-hash",
+  "category": "Compression & Archiving",
+  "description": "Ross Williams LZRW3 stateless-hash-update block compressor and decompressor in Zig targeting Wasm 3.0 memory64, isolating the 4096-entry 64-bit dictionary pointer table inside a dedicated multi-memory segment with bulk-memory reset.",
+  "algorithm": "Ross Williams LZRW3 stateless-hash-update block compressor",
+  "data_structure": "4096-entry pointer array and multi-memory scratch buffer",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall) + wasm-merge (multi-memory, memory64, bulk-memory)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "memory64",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6995313587808008641"
+  ],
+  "license": "MIT"
+}

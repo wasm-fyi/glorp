@@ -1,0 +1,36 @@
+{
+  "name": "tvl1-optical-flow",
+  "category": "Image Codecs & Processing",
+  "description": "Variational TV-L1 dense optical flow solver preserving sharp motion discontinuities via iterative primal-dual gradient descent.",
+  "algorithm": "Zach-Pock-Bischof TV-L1 primal-dual optical flow",
+  "data_structure": "Dual vector fields p1/p2 + warp linearization pyramid",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "822928901478801566"
+  ],
+  "license": "MIT"
+}

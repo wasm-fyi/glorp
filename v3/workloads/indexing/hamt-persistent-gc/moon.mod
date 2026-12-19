@@ -1,0 +1,5 @@
+name = "glorp/hamt_persistent_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Bagwell 32-way bitmap-indexed persistent HAMT compiled to WasmGC structs and arrays"

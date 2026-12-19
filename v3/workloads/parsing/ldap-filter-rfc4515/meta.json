@@ -1,0 +1,32 @@
+{
+  "name": "ldap-filter-rfc4515",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses parenthesized Polish-notation LDAP search filters with hex-escaped assertions (`\\2a`) into WasmGC ASTs.",
+  "algorithm": "RFC 4515 LDAP search filter parser (`(&(objectClass=user)(!(cn=*x*)))`)",
+  "data_structure": "WasmGC `And`/`Or`/`Not`/`Approx`/`Substr` recursive filter AST",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --runtime stub --noAssert) + wasm-merge + wasm-opt -O3 (gc, typed-function-references)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3226226117"
+  ],
+  "license": "MIT"
+}

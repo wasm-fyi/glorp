@@ -1,0 +1,42 @@
+{
+  "name": "mill-belt-cpu-emu",
+  "category": "CPU & Hardware Emulators",
+  "description": "Mill-architecture belt-machine CPU emulator shifting results onto a fixed-depth temporal belt with metadata NaR/None speculation tags.",
+  "algorithm": "Fixed-length rotating operand belt + scratchpad",
+  "data_structure": "16-slot temporal belt + spiller + split-stream decoder",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=s lto +simd128 +relaxed-simd +bulk-memory +extended-const +tail-call)",
+  "opt_profile": "release-Os",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "bitflags",
+      "version": "2.13.2",
+      "repository": "https://github.com/bitflags/bitflags",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1334965739049744103"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,21 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    RUSTC="$(rustup which rustc)" "$(rustup which cargo)" build --release --target wasm32-unknown-unknown
+    wasm-tools parse src/morsel_tailcall.wat -o morsel_tailcall.wasm
+    wasm-merge target/wasm32-unknown-unknown/release/hyper_morsel_jit.wasm main morsel_tailcall.wasm morsel_rt --enable-gc --enable-tail-call --enable-reference-types --enable-simd --enable-relaxed-simd --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int --enable-multivalue --enable-extended-const --enable-mutable-globals -o out.wasm
+    rm -rf target morsel_tailcall.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo clean
+    rm -f out.wasm morsel_tailcall.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm 2>/dev/null || true; fi

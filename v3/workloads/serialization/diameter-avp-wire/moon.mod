@@ -1,0 +1,5 @@
+name = "glorp/diameter_avp_wire"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "RFC 6733 Diameter binary header and 4-byte-padded AVP wire codec in WasmGC"

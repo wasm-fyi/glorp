@@ -1,0 +1,31 @@
+{
+  "name": "regex-nfa-exn-timeout",
+  "category": "Text, Parsing & Lexing",
+  "description": "Evaluates PCRE-subset backreference regexes safely by throwing a Wasm `exception` if ReDoS backtracking exceeds step budget.",
+  "algorithm": "Bounded-backtracking regex matcher throwing Wasm exception on step limit",
+  "data_structure": "Step-budget counter and typed `BacktrackLimitExceeded` Wasm `exception`",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --mm:none) -> clang 23 (-O3) + wasm-merge (exceptions, multi-memory)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/regex_engine.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4448096385919171915"
+  ],
+  "license": "MIT"
+}

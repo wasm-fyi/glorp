@@ -1,0 +1,36 @@
+{
+  "name": "learned-rmi-index",
+  "category": "Databases & Query Engines",
+  "description": "Kraska Recursive Model Index (RMI) predicting sorted key positions via piecewise linear CDF models followed by bounded exponential search.",
+  "algorithm": "2-stage Recursive Model Index (RMI) + exp search",
+  "data_structure": "Linear-regression root/leaf models + sorted key array",
+  "language": "WAT",
+  "compiler": "wasm-tools parse (wat-handwritten)",
+  "opt_profile": "wat-handwritten",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "relaxed-simd",
+    "branch-hinting",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15606650876437093353"
+  ],
+  "license": "MIT"
+}

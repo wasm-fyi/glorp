@@ -1,0 +1,34 @@
+{
+  "name": "interval-skip-list",
+  "category": "Indexing & Data Structures",
+  "algorithm": "Hanson Interval Skip List with marker propagation",
+  "data_structure": "Skip List forward towers + canonical span markers",
+  "description": "Hanson Interval Skip List placing interval-ID markers on maximally spanning forward edges for O(log N + k) stabbing queries.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const) + wasm-merge (exceptions)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13164013667995801835"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "verkle-ipa-banderwagon",
+  "category": "Cryptography & Hashing",
+  "description": "Verifies multi-opening Verkle trie IPA proofs over Banderwagon using relaxed-simd field-limb accumulation and branch-hinting.",
+  "algorithm": "Verkle tree Inner-Product Argument (IPA) multiproof verifier",
+  "data_structure": "Banderwagon elliptic curve points and barycentric Lagrange evaluation grid",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mbulk-memory) + wasm-merge (branch-hinting)",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "BLAKE3",
+    "version": "1.5.5",
+    "repository": "https://github.com/BLAKE3-team/BLAKE3",
+    "license": "Apache-2.0 OR CC0-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting",
+    "bulk-memory",
+    "simd",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8339899775047216216"
+  ],
+  "license": "MIT"
+}

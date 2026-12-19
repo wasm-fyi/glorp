@@ -1,0 +1,32 @@
+{
+  "name": "fm-index-wavelet-tree",
+  "category": "Compression & Archiving",
+  "description": "Builds a compressed full-text Ferragina-Manzini FM-Index over a pointer-based recursive WasmGC Wavelet Tree with RRR (Raman-Raman-Raman) compressed bitvector rank tables, supporting backward-search count, sampled-SA locate, inverse-LF substring extract, and 2D alphabet-range counting.",
+  "algorithm": "Ferragina-Manzini FM-Index over WasmGC Wavelet Tree",
+  "data_structure": "Recursive WasmGC Wavelet Tree nodes with RRR bitvector rank tables",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O2",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3632547892"
+  ],
+  "license": "MIT"
+}

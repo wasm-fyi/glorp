@@ -1,0 +1,34 @@
+{
+  "name": "paq8-context-mixer",
+  "category": "Compression & Archiving",
+  "description": "Combines heterogeneous bit-level context predictors via online logistic-regression mixing and bitwise arithmetic coding using relaxed-simd.",
+  "language": "C",
+  "compiler": "clang 20.1.8 (wasm32, -O3 -msimd128 -mrelaxed-simd -mtail-call -mbulk-memory)",
+  "opt_profile": "llvm-20",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "simd",
+    "tail-call",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3490874821814417351"
+  ],
+  "license": "MIT"
+}

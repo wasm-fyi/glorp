@@ -1,0 +1,33 @@
+{
+  "name": "dart-isolate-gc-vm",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Executes strongly-typed OOP bytecode using WasmGC nominal subtypes for `is`/`as` casts and isolated `multi-memory` message ports.",
+  "algorithm": "Typed-class object VM mapping Dart isolates and generics onto WasmGC",
+  "data_structure": "WasmGC nominal class hierarchy (`br_on_cast`) and `multi-memory` isolate ports",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, opt-level=3, lto) + wasm-merge (WasmGC, multi-memory)",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxhash-rust",
+    "version": "0.8",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multi-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13105633081117549920"
+  ],
+  "license": "MIT"
+}

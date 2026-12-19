@@ -1,0 +1,32 @@
+{
+  "name": "sparql-triple-query",
+  "category": "Text, Parsing & Lexing",
+  "algorithm": "W3C SPARQL 1.1 RDF triple-pattern and `OPTIONAL`/`FILTER` query parser",
+  "data_structure": "WasmGC `TriplePattern`/`GraphGroup`/`FilterExpr` AST and prefix URI map",
+  "description": "Parses SPARQL `SELECT`/`CONSTRUCT` queries, `PREFIX` declarations, property paths (`foaf:knows+`), and `FILTER` expressions.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O3",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1841271979151388266"
+  ],
+  "license": "MIT"
+}

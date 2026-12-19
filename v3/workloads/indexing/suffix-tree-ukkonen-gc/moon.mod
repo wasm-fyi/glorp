@@ -1,0 +1,5 @@
+name = "glorp/suffix_tree_ukkonen_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Ukkonen's O(n) online Suffix Tree builder representing implicit/explicit nodes, edge slices, and suffix links directly as WasmGC managed structs"

@@ -1,0 +1,39 @@
+{
+  "name": "dbus-wire-align-codec",
+  "category": "Serialization & Data Formats",
+  "algorithm": "D-Bus binary wire message marshaler with 8-byte signature alignment",
+  "data_structure": "Recursive type-signature parser (a{sv}u) and alignment-enforcing Wasm exceptions",
+  "description": "Marshals and validates D-Bus messages tracking dynamic container padding and throwing typed Wasm exceptions on signature violations.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3) + wasm-merge (exceptions, branch-hinting)",
+  "opt_profile": "llvm-18",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "byteorder + smallvec + xxhash-rust",
+    "version": "1.5.0 / 1.16.6 / 0.8.21",
+    "repository": "https://github.com/BurntSushi/byteorder",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "branch-hinting",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13391873195656067673"
+  ],
+  "license": "MIT"
+}

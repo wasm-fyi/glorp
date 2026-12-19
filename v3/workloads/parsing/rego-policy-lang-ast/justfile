@@ -1,0 +1,26 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    asc src/index.ts --config asconfig.json --target release --use abort=src/abort/abort
+    wasm-tools parse src/rego_gc_ast.wat -o rego_gc_ast.wasm
+    wasm-merge build_as.wasm env rego_gc_ast.wasm rego_gc \
+        --enable-gc --enable-reference-types --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals --enable-multivalue -o merged.wasm
+    wasm-opt -Oz --enable-gc --enable-reference-types --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals --enable-multivalue merged.wasm -o out.wasm
+    rm -f build_as.wasm rego_gc_ast.wasm merged.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -f build_as.wasm rego_gc_ast.wasm merged.wasm out.wasm
+
+info:
+    @ls -lh out.wasm 2>/dev/null || echo "out.wasm not built"
+    @wasm-tools validate --features=wasm3 out.wasm 2>/dev/null && echo "wasm3: valid" || true

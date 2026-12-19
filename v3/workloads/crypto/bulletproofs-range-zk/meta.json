@@ -1,0 +1,34 @@
+{
+  "name": "bulletproofs-range-zk",
+  "category": "Cryptography & Hashing",
+  "algorithm": "Bulletproofs 64-bit inner-product zero-knowledge range proof verifier",
+  "data_structure": "Ristretto255 generator vector, logarithmic folding rounds, and transcript",
+  "description": "Verifies logarithmic-size Bulletproofs 64-bit confidential value range proofs via single multi-exponentiation check in `memory64`.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 20.1.8 (wasm64, -O3) + wasm-ld -mwasm64",
+  "opt_profile": "llvm-20",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "BLAKE3",
+    "version": "1.5.5",
+    "repository": "https://github.com/BLAKE3-team/BLAKE3",
+    "license": "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "extended-const",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7936165533795647615"
+  ],
+  "license": "MIT"
+}

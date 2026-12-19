@@ -1,0 +1,31 @@
+{
+  "name": "netlink-nlattr-tlv",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Linux Netlink `nlmsghdr` and nested `nlattr` 4-byte TLV codec",
+  "data_structure": "4-byte aligned TLV iterator and `multi-memory` kernel/user ring buffers",
+  "description": "Constructs and parses Linux rtnetlink route/interface attribute streams across separated `multi-memory` message rings.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3) + wasm-merge (multi-memory, branch-hinting)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2312376140326237097"
+  ],
+  "license": "MIT"
+}

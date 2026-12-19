@@ -1,0 +1,36 @@
+{
+  "name": "hyperminhash-sketch",
+  "category": "Search, Indexing & Probabilistic Structures",
+  "algorithm": "6-bit HLL + b-bit MinHash joint Jaccard/card",
+  "data_structure": "Packed 16-bit (reg, b-hash) bucket array",
+  "description": "HyperMinHash sketch simultaneously estimating set cardinality and Jaccard similarity with log-log space efficiency.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -Os -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const) + wasm-merge (branch-hinting)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5165092815070020218"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "hoare-vcgen-verifier",
+  "description": "Computes Dijkstra weakest-precondition verification conditions from pre/post-annotated imperative ASTs parsed via yyjson, using a WasmGC first-order logic AST, loop-invariant splitter, capture-avoiding substitution, and quantifier simplifier.",
+  "category": "Compilers, IR & Analyzers",
+  "algorithm": "Weakest-precondition Hoare-logic Verification Condition Generator (VCGen)",
+  "data_structure": "WasmGC first-order logic formula AST, loop-invariant splitter, and quantifier simplifier",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O2) + wasm-merge (WasmGC)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "yyjson",
+    "version": "0.10.0",
+    "repository": "https://github.com/ibireme/yyjson",
+    "license": "MIT"
+  },
+  "upstreams": [
+    {
+      "name": "yyjson",
+      "version": "0.10.0",
+      "repository": "https://github.com/ibireme/yyjson",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/vcgen.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4543969996074850140"
+  ],
+  "license": "MIT"
+}

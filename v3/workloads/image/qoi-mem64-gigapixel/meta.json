@@ -1,0 +1,36 @@
+{
+  "name": "qoi-mem64-gigapixel",
+  "category": "Image Processing",
+  "description": "Tiled gigapixel QOI image encoder/decoder addressing >4GB uncompressed raster planes and streaming tile chunks in Wasm 3.0 memory64.",
+  "algorithm": "Tiled memory64 streaming gigapixel QOI codec",
+  "data_structure": "Memory64 tile directory + 64-bit pixel slab",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast) + wasm-merge (memory64, multi-memory)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp (QOI spec)",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2326182796561132667"
+  ],
+  "license": "MIT"
+}

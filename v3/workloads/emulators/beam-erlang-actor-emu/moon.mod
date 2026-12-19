@@ -1,0 +1,5 @@
+name = "glorp/beam_erlang_actor_emu"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Erlang BEAM process VM running cooperative-preemptive actor reductions, pattern-matched selective mailbox receives, and zero-stack tail calls on WasmGC"

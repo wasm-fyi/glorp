@@ -1,0 +1,33 @@
+{
+  "name": "uri-branch-hint-scan",
+  "description": "Parses HTTP/HTTPS URIs optimizing ASCII unreserved/alphanumeric scan loops with branch-hinting against rare percent-escapes.",
+  "category": "Text, Parsing & Lexing",
+  "algorithm": "High-speed RFC 3986 URI parser with branch-hinting on ASCII fast paths",
+  "data_structure": "Component slice struct annotated with branch-hinting for common unreserved chars",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "gc",
+    "extended-const",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10306769691501794281"
+  ],
+  "license": "MIT"
+}

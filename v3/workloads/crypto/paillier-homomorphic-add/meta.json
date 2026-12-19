@@ -1,0 +1,32 @@
+{
+  "name": "paillier-homomorphic-add",
+  "category": "Cryptography & Hashing",
+  "algorithm": "Paillier partially homomorphic encryption for encrypted tallies",
+  "data_structure": "2048-bit n^2 Montgomery modular multiplier and L-function extractor",
+  "description": "Encrypts votes, multiplies ciphertexts homomorphically to sum plaintexts modulo n, and decrypts aggregate tallies.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.ff, std.math.big.int, std.crypto.hash.Blake3)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "branch-hinting",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1052006713646751895"
+  ],
+  "license": "MIT"
+}

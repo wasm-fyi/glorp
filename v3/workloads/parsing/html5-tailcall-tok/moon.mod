@@ -1,0 +1,5 @@
+name = "glorp/html5_tailcall_tok"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Chunked HTML5 tokenizer driven by mutual return_call state transitions"

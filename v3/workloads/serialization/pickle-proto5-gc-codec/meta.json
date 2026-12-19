@@ -1,0 +1,33 @@
+{
+  "name": "pickle-proto5-gc-codec",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Python Pickle Protocol 5 out-of-band buffer and memo-table codec",
+  "data_structure": "WasmGC `Memo` hash map, `FRAME` stack VM, and `multi-memory` out-of-band buffers",
+  "description": "Executes Pickle Protocol 5 stack opcodes building cyclic WasmGC object graphs while routing `PickleBuffer` blobs into `multi-memory`.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc) + wasm-merge (multi-memory) + wasm-opt -O3",
+  "opt_profile": "lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multi-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "275960107409525127"
+  ],
+  "license": "MIT"
+}

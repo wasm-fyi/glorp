@@ -1,0 +1,5 @@
+name = "glorp/opencl_spirv_emu"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Cleanroom SPIR-V compute kernel emulator with workgroup barrier scheduling and isolated memory spaces on WasmGC"

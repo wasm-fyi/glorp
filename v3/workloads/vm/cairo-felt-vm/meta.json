@@ -1,0 +1,32 @@
+{
+  "name": "cairo-felt-vm",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Executes Cairo `ap`/`fp`/`pc` trace instructions over 252-bit prime-field `felt` words in `memory64` verifying trace continuity.",
+  "algorithm": "StarkWare Cairo prime-field (2^251+17*2^192+1) read-only execution VM",
+  "data_structure": "4x64-bit prime-field segments in `memory64` with non-deterministic hint holes",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -Os) + clang 23.1.7 (wasm64 -Os) + wasm-merge (memory64, branch-hinting, bulk-memory)",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "BLAKE3 + xxHash",
+    "version": "1.5.5 / v0.8.2",
+    "repository": "https://github.com/BLAKE3-team/BLAKE3",
+    "license": "Apache-2.0 OR CC0-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "branch-hinting",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15183598394625630016"
+  ],
+  "license": "MIT"
+}

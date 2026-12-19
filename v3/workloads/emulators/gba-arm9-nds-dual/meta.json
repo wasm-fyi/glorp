@@ -1,0 +1,48 @@
+{
+  "name": "gba-arm9-nds-dual",
+  "category": "CPU & Hardware Emulators",
+  "description": "Nintendo DS dual-processor ARM9/ARM7 emulator synchronizing interleaved instruction quanta over hardware 16-word IPC FIFOs and ITCM/DTCM scratchpads.",
+  "algorithm": "Lockstep ARM946E-S + ARM7TDMI + IPC FIFO",
+  "data_structure": "Dual CPU contexts + 16-entry IPC FIFO + TCM",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 lto +simd128 +relaxed-simd +bulk-memory +extended-const +tail-call)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "bitflags",
+      "version": "2.13.2",
+      "repository": "https://github.com/bitflags/bitflags",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17136561119427387782"
+  ],
+  "license": "MIT"
+}

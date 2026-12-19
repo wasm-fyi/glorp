@@ -1,0 +1,33 @@
+{
+  "name": "matroska-ebml-codec",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Matroska/WebM EBML variable-length VINT element tree serializer",
+  "data_structure": "EBML schema ID registry in WasmGC and `tail-call` recursive element parser",
+  "description": "Encodes and decodes Matroska/WebM EBML Master/Binary/Float elements using `tail-call` container recursion and unknown-size streaming.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-merge (tail-call) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8401073112174009898"
+  ],
+  "license": "MIT"
+}

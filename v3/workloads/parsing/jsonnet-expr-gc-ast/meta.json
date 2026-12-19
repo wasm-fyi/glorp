@@ -1,0 +1,32 @@
+{
+  "name": "jsonnet-expr-gc-ast",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses Jsonnet templates supporting `local` bindings, `+:` deep-merge field modifiers, `self`/`super`, and array comprehensions.",
+  "algorithm": "Google Jsonnet configuration language parser (`local`, `+:` merge, comprehensions)",
+  "data_structure": "WasmGC `ObjectField`/`LocalBind`/`Comprehension` AST nodes",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-Os --runtime stub --noAssert) + wasm-merge + wasm-opt -Os (gc, typed-function-references)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3441816005"
+  ],
+  "license": "MIT"
+}

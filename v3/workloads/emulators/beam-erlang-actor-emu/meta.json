@@ -1,0 +1,37 @@
+{
+  "name": "beam-erlang-actor-emu",
+  "category": "CPU & Hardware Emulators",
+  "description": "Erlang BEAM process VM running cooperative-preemptive actor reductions, pattern-matched selective mailbox receives, and zero-stack tail calls.",
+  "algorithm": "Preemptive reduction-counted actor scheduler",
+  "data_structure": "WasmGC process mailboxes + tail-call X/Y registers",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2587560820593701877"
+  ],
+  "license": "MIT"
+}

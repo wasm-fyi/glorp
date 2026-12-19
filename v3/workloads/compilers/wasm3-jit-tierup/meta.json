@@ -1,0 +1,33 @@
+{
+  "name": "wasm3-jit-tierup",
+  "category": "Compilers & Analyzers",
+  "description": "Baseline Wasm-to-Wasm 3.0 optimizing recompiler featuring a tail-called binary decoder, structured CFG lifter with Cooper-Harvey-Kennedy dominators and natural loop discovery, PGO stack-machine profiler, tail-call promotion (`return_call`/`return_call_indirect`), `extended-const` offset folding, PGO `branch-hinting` annotator (`metadata.code.branch_hint`), peephole DCE, and structural Wasm 3.0 binary re-emitter/validator.",
+  "language": "C",
+  "compiler": "clang 23 (wasm32, -Oz -mtail-call -mextended-const -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-Oz",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "extended-const",
+    "branch-hinting",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9573128193091833321"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "js-eventloop-microtask",
+  "category": "Virtual Machines & Interpreters",
+  "algorithm": "Macrotask + microtask promise-queue event-loop runtime simulator",
+  "data_structure": "WasmGC promise-reaction closure queues via `typed-function-references`",
+  "description": "Drives deterministic HTML/JS event-loop ticks draining nested microtask queues between macrotask timer/IO callbacks.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --mm:none) -> clang 23.1.7 (-O2) + wasm-merge (gc, typed-function-references, reference-types)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12039984794074070295"
+  ],
+  "license": "MIT"
+}

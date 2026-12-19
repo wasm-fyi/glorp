@@ -1,0 +1,30 @@
+{
+  "name": "miniml-to-wasmgc",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Compiles Mini-ML programs with Hindley-Milner inference, algebraic data types, and closures directly into runnable Wasm 3.0 GC binaries.",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown, -C opt-level=2, wasm3)",
+  "opt_profile": "-O2",
+  "complexity": "mega",
+  "upstream": {
+    "name": "wasm-encoder + wasmparser + xxhash-rust",
+    "version": "0.255.0 + 0.255.0 + 0.8.21",
+    "repository": "https://github.com/bytecodealliance/wasm-tools",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7821753276176716032"
+  ],
+  "license": "MIT"
+}

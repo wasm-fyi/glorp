@@ -1,0 +1,32 @@
+{
+  "name": "ldap-ber-filter-wire",
+  "category": "Serialization & Data Formats",
+  "algorithm": "RFC 4511 LDAP v3 BER SearchRequest/SearchResult wire codec",
+  "data_structure": "Application-tagged BER encoder and recursive WasmGC `Filter` AST",
+  "description": "Serializes LDAP v3 bind, search-filter, and modify requests between WasmGC query ASTs and application-tagged BER packets.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -O3 --converge",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11291380055936428627"
+  ],
+  "license": "MIT"
+}

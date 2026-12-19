@@ -1,0 +1,5 @@
+name = "glorp/cose_sign1_cbor"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "RFC 9052 COSE_Sign1 CBOR attestation verifier (ES256 + EdDSA) in WasmGC"

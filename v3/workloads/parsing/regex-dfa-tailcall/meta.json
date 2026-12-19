@@ -1,0 +1,31 @@
+{
+  "name": "regex-dfa-tailcall",
+  "category": "Text, Parsing & Lexing",
+  "algorithm": "Compiled regex DFA where states dispatch via `return_call_indirect`",
+  "data_structure": "`typed-function-references` state function table and `tail-call` transitions",
+  "description": "Executes compiled regular expression DFAs by jumping directly between per-state Wasm functions via `return_call_indirect`.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse + wasm-opt -O3",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3937339699"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/zx0_optimal_backward"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "ZX0 optimal backward-DP byte-level LZ77 compressor targeting Wasm 3.0 GC"

@@ -1,0 +1,33 @@
+{
+  "name": "lsd-line-segment-det",
+  "category": "Image Processing",
+  "description": "Line Segment Detector (LSD) growing aligned level-line regions and validating line segments via a-contrario Number of False Alarms (NFA).",
+  "algorithm": "Von Gioi LSD region-grow + Helmholtz NFA validator",
+  "data_structure": "Level-line angle field + pseudo-ordered pixel bins",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O3 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "stb_perlin + xxHash",
+    "version": "0.6 / v0.8.2",
+    "repository": "https://github.com/nothings/stb ; https://github.com/Cyan4973/xxHash",
+    "license": "MIT OR Unlicense ; BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17594205698423096956"
+  ],
+  "license": "MIT"
+}

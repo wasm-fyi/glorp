@@ -1,0 +1,33 @@
+{
+  "name": "sql-postgres-gc-ast",
+  "category": "Text, Parsing & Lexing",
+  "algorithm": "PostgreSQL DDL/DML/Window-function parser with WasmGC AST and exceptions",
+  "data_structure": "WasmGC `SelectStmt`/`WindowSpec`/`CTE` nodes and line/col syntax `exceptions`",
+  "description": "Parses PostgreSQL queries (`OVER (PARTITION BY ...)`, `LATERAL`, `RETURNING`, JSONB `->`) into WasmGC ASTs with typed error recovery.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "non-lto",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8846082182975299660"
+  ],
+  "license": "MIT"
+}

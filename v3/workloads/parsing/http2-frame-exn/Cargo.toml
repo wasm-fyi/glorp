@@ -1,0 +1,20 @@
+[package]
+name = "http2-frame-exn"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+bytes = { version = "1.12", default-features = false }
+xxhash-rust = { version = "0.8.21", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = 2
+lto = false
+codegen-units = 1
+panic = "abort"
+strip = true

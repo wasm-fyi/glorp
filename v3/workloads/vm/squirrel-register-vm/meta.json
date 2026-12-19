@@ -1,0 +1,31 @@
+{
+  "name": "squirrel-register-vm",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Executes Squirrel-style 32-bit register opcodes with cooperative generators, weak refs, and `return_call_indirect` opcode dispatch.",
+  "algorithm": "Squirrel embedded game-scripting register VM with `return_call` dispatch",
+  "data_structure": "Register frame stack, table/class delegate chain, and `typed-function-references`",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=s, +tail-call +typed-function-references)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "rustc-hash + bumpalo + smallvec + bitflags + xxhash-rust",
+    "version": "2.1 / 3.20 / 1.16 / 2.13 / 0.8",
+    "repository": "https://github.com/rust-lang/rustc-hash",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18120023294046395363"
+  ],
+  "license": "MIT"
+}

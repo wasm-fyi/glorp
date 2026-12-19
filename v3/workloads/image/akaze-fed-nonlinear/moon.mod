@@ -1,0 +1,5 @@
+name = "glorp/akaze_fed_nonlinear"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "AKAZE nonlinear scale-space keypoint detector with Fast Explicit Diffusion and M-LDB descriptors on WasmGC"

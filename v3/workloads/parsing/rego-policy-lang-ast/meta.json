@@ -1,0 +1,32 @@
+{
+  "name": "rego-policy-lang-ast",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses OPA Rego policy modules including partial rules, set/object comprehensions, and `every` universal quantifiers.",
+  "algorithm": "OPA Rego Datalog policy parser (`package`, `import`, `every`, comprehensions)",
+  "data_structure": "WasmGC `Rule`/`Expr`/`Term` AST and `some x in y` unification nodes",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-Oz --runtime stub --noAssert) + wasm-merge (WasmGC, typed-function-references) + wasm-opt -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9961487229546527334"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/mermaid_flowchart_ast"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Mermaid flowchart TD/LR node/edge/subgraph DSL parser into typed Wasm 3.0 GC graph models"

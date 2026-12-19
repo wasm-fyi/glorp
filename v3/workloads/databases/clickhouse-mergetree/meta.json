@@ -1,0 +1,41 @@
+{
+  "name": "clickhouse-mergetree",
+  "category": "Databases & Query Engines",
+  "description": "ClickHouse MergeTree storage engine binary-searching sparse primary-key granule marks and merging immutable sorted data parts.",
+  "algorithm": "Sparse primary-key granule index + part merge",
+  "data_structure": "8192-row granule marks + wide/compact column parts",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "lz4",
+      "version": "1.10.0",
+      "repository": "https://github.com/lz4/lz4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5639516348290011267"
+  ],
+  "license": "MIT"
+}

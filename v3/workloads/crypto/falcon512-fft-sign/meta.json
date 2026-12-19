@@ -1,0 +1,33 @@
+{
+  "name": "falcon512-fft-sign",
+  "category": "Cryptography & Hashing",
+  "description": "Executes Falcon-512 Fast Fourier Orthogonalization and Klein-Gentry discrete Gaussian sampling using relaxed-simd f64x2.relaxed_madd.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mbulk-memory)",
+  "opt_profile": "llvm-23",
+  "complexity": "mega",
+  "upstream": {
+    "name": "BLAKE3",
+    "version": "1.5.5",
+    "repository": "https://github.com/BLAKE3-team/BLAKE3",
+    "license": "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting",
+    "bulk-memory",
+    "simd",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17082206352866071306"
+  ],
+  "license": "MIT"
+}

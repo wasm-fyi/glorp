@@ -1,0 +1,41 @@
+{
+  "name": "michelson-typed-stack",
+  "category": "Virtual Machines & Interpreters",
+  "algorithm": "Tezos Michelson statically-typed stack smart-contract VM",
+  "data_structure": "WasmGC typed stack cells (`Mutez`/`Pair`/`Map`/`Lambda`) and overflow `exceptions`",
+  "description": "Typechecks and executes Tezos Michelson stack transformations (`DIP`, `DUP`, `PAIR`, `UNPAIR`) raising Wasm `exceptions` on mutez overflow.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2) + wasm-merge (gc, typed-function-references, exceptions, reference-types)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "BLAKE3",
+      "version": "1.5.5",
+      "repository": "https://github.com/BLAKE3-team/BLAKE3",
+      "license": "Apache-2.0 OR CC0-1.0"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17579498097631830189"
+  ],
+  "license": "MIT"
+}

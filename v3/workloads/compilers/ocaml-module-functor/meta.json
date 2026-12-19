@@ -1,0 +1,52 @@
+{
+  "name": "ocaml-module-functor",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Elaborates ML modules, abstract signatures, `with type` constraints, and higher-order functors checking applicative type identity.",
+  "algorithm": "ML applicative/generative module-system and functor elaborator in WasmGC",
+  "data_structure": "WasmGC signature/structure environments, `with type` sharing, and stamp generator",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, lto + wasm-merge WasmGC)",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "wasm-encoder + wasmparser",
+      "version": "0.255.0",
+      "repository": "https://github.com/bytecodealliance/wasm-tools",
+      "license": "Apache-2.0 WITH LLVM-exception"
+    },
+    {
+      "name": "bumpalo",
+      "version": "3.20.4",
+      "repository": "https://github.com/fitzgen/bumpalo",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.0",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17791325164630199027"
+  ],
+  "license": "MIT"
+}

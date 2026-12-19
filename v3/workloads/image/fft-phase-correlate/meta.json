@@ -1,0 +1,33 @@
+{
+  "name": "fft-phase-correlate",
+  "category": "Image Processing",
+  "description": "Sub-pixel image registration engine recovering translation via FFT phase correlation and scale/rotation via log-polar Fourier-Mellin transforms.",
+  "algorithm": "FFT normalized cross-power + log-polar align",
+  "data_structure": "2D FFT spectrum + Hanning window + peak subpixel fit",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -Os -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "kissfft",
+    "version": "131.1.0",
+    "repository": "https://github.com/mborgerding/kissfft",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5756167183814834351"
+  ],
+  "license": "MIT"
+}

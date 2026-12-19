@@ -1,0 +1,37 @@
+{
+  "name": "hqc128-codebased-kem",
+  "category": "Cryptography & Hashing",
+  "algorithm": "HQC-128 quasi-cyclic code-based post-quantum KEM",
+  "data_structure": "Concatenated Reed-Muller + Reed-Solomon decoder and cyclic binary poly mul",
+  "description": "Implements HQC-128 quasi-cyclic syndrome encryption/decryption with concatenated RM+RS error correction over `memory64`.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.sha3)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "exceptions",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11600866414189771846"
+  ],
+  "license": "MIT"
+}

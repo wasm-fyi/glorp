@@ -1,0 +1,25 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    zig build -Doptimize=ReleaseSmall
+    wasm-tools parse src/pe_exn.wat -o pe_exn.wasm
+    wasm-merge zig-out/bin/pe-coff-section-codec.wasm env pe_exn.wasm env \
+        --enable-memory64 --enable-exception-handling --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals \
+        --enable-multivalue --enable-reference-types --enable-extended-const \
+        -o out.wasm
+    rm -rf .zig-cache zig-out pe_exn.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf zig-out .zig-cache pe_exn.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

@@ -1,0 +1,40 @@
+{
+  "name": "buddy-slab-mem64",
+  "category": "Virtual Machines & Interpreters",
+  "algorithm": "Binary buddy + power-of-two slab allocator runtime in memory64",
+  "data_structure": "Order-0..20 buddy coalesce bitmaps and per-size-class slab caches in `memory64`",
+  "description": "Manages multi-GB-capable `memory64` heaps by splitting and coalescing buddy blocks alongside fast O(1) slab caches.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe) + wasm-merge (memory64, branch-hinting, bulk-memory)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "branch-hinting",
+    "bulk-memory",
+    "multi-memory",
+    "simd",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1339877784667200484"
+  ],
+  "license": "MIT"
+}

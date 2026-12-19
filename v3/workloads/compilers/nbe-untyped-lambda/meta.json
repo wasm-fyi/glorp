@@ -1,0 +1,32 @@
+{
+  "name": "nbe-untyped-lambda",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Normalizes open lambda terms to unique beta-eta normal forms using WasmGC semantic evaluation and fresh-name readback.",
+  "algorithm": "Normalization-by-Evaluation (NbE) beta-eta normalizer in WasmGC",
+  "data_structure": "WasmGC semantic closure/neutral domain and fresh-level de Bruijn readback",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 + wasm-merge WasmGC)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16003216814587569422"
+  ],
+  "license": "MIT"
+}

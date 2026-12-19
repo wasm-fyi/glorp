@@ -1,0 +1,19 @@
+[package]
+name = "icon-goal-directed-vm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+xxhash-rust = { version = "0.8", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

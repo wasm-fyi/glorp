@@ -1,0 +1,33 @@
+{
+  "name": "system-f-sub-checker",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Typechecks System F_<: terms with bounded universal quantification and contravariant subtyping over immutable WasmGC AST nodes.",
+  "algorithm": "System F_<: bounded-polymorphism typechecker on WasmGC immutable ASTs",
+  "data_structure": "WasmGC `TyAll`/`TyArr`/`TyTop` structs and kernel/full subtyping `tail-call` check",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -mtail-call, non-lto + wasm-merge WasmGC)",
+  "opt_profile": "non-lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2225764719"
+  ],
+  "license": "MIT"
+}

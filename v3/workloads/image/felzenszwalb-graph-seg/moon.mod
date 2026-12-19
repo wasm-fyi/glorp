@@ -1,0 +1,5 @@
+name = "glorp/felzenszwalb_graph_seg"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Felzenszwalb-Huttenlocher graph-based image segmentation on Wasm 3.0 GC"

@@ -1,0 +1,31 @@
+{
+  "name": "kuznyechik-gost-cipher",
+  "category": "Cryptography & Hashing",
+  "algorithm": "GOST R 34.12-2015 Kuznyechik 128-bit SPN block cipher",
+  "data_structure": "16x256 precomputed linear-S-box LS-transformation tables in multi-memory",
+  "description": "Implements the 10-round Kuznyechik Feistel key schedule and GF(2^8) linear-transform encryption isolated in multi-memory.",
+  "language": "C++",
+  "compiler": "clang++ 18.1.8 (wasm32, -O3) + wasm-merge (multi-memory, branch-hinting)",
+  "opt_profile": "llvm-18",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10297502045357660602"
+  ],
+  "license": "MIT"
+}

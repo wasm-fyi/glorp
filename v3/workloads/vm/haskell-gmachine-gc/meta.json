@@ -1,0 +1,33 @@
+{
+  "name": "haskell-gmachine-gc",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Executes lazy supercombinator graph reduction (`S`, `K`, `I`, user defs) by updating WasmGC spine application nodes in place.",
+  "algorithm": "Graph-reduction G-machine evaluating supercombinators on WasmGC graphs",
+  "data_structure": "WasmGC `App`/`Fun`/`Int` graph nodes rewritten in place via `tail-call`",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -std=c++20 -mtail-call) + wasm-merge (WasmGC, tail-call)",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7683655880379936412"
+  ],
+  "license": "MIT"
+}

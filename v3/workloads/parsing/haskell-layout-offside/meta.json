@@ -1,0 +1,32 @@
+{
+  "name": "haskell-layout-offside",
+  "category": "Text, Parsing & Lexing",
+  "description": "Transforms indentation-sensitive Haskell `do`/`let`/`where`/`of` blocks into explicit braces/semicolons and builds WasmGC ASTs.",
+  "algorithm": "Haskell 2010 layout offside-rule lexer and expression/pattern parser",
+  "data_structure": "Column-indentation layout stack, `where`/`let`/`do` virtual `{;}` inserter",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release) + wasm-opt -O3 --converge (lto)",
+  "opt_profile": "lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9909316200647085123"
+  ],
+  "license": "MIT"
+}

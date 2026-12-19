@@ -1,0 +1,42 @@
+{
+  "name": "b-epsilon-tree-db",
+  "category": "Databases & Query Engines",
+  "description": "Write-optimized Bε-Tree storage engine buffering insert/upsert/delete messages at internal nodes and flushing heaviest child buffers in batches.",
+  "algorithm": "Buffered Bε-Tree with cascading message flush",
+  "data_structure": "64-bit paged Bε nodes (pivots + child message buffers)",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C lto=fat -C target-feature=+simd128,+relaxed-simd,+bulk-memory,+extended-const,+tail-call)",
+  "opt_profile": "release-O3",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "license": "MIT OR Apache-2.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12158435107616098920"
+  ],
+  "license": "MIT"
+}

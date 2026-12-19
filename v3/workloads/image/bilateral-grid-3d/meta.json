@@ -1,0 +1,36 @@
+{
+  "name": "bilateral-grid-3d",
+  "category": "Image Processing",
+  "description": "3D Bilateral Grid real-time edge-aware processor splatting pixels into a coarse 3D intensity grid, applying 3D separable blur, and slicing back.",
+  "algorithm": "Paris-Durand 3D bilateral grid splat/blur/slice",
+  "data_structure": "3D (x, y, luma) homogeneous voxel grid + trilinear",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse, Wasm 3.0 handwritten)",
+  "opt_profile": "wat-handwritten",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "relaxed-simd",
+    "branch-hinting",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3147830548"
+  ],
+  "license": "MIT"
+}

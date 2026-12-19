@@ -1,0 +1,32 @@
+{
+  "name": "turbopfor-relaxed-pack",
+  "category": "Compression & Entropy Coding",
+  "description": "Packs and unpacks integer blocks with branchless relaxed-simd masks and branch-hinting on all-zero constant blocks.",
+  "algorithm": "TurboPFor-inspired variable-bitwidth block packer with relaxed-simd",
+  "data_structure": "128-int bit-lane kernel using relaxed-simd and branch-hinting",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release -d:danger --mm:none) -> clang 18.1.8 (wasm32, -O3 -msimd128 -mrelaxed-simd -mbulk-memory) + wasm-merge (branch-hinting)",
+  "opt_profile": "llvm-18",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "branch-hinting",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1602438435347699287"
+  ],
+  "license": "MIT"
+}

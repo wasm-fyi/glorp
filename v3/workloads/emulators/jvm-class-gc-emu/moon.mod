@@ -1,0 +1,5 @@
+name = "glorp/jvm_class_gc_emu"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Cleanroom JVM constant-pool linker and bytecode interpreter on WasmGC"

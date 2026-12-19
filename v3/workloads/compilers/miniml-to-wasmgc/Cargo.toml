@@ -1,0 +1,21 @@
+[package]
+name = "miniml-to-wasmgc"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+wasm-encoder = { version = "0.255.0", default-features = false }
+wasmparser = { version = "0.255.0", default-features = false, features = ["validate", "features", "prefer-btree-collections"] }
+xxhash-rust = { version = "0.8.21", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = 2
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

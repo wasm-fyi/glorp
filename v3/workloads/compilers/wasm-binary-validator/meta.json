@@ -1,0 +1,33 @@
+{
+  "name": "wasm-binary-validator",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Validates Wasm 3.0 binary modules verifying `gc` subtype compatibility, `try_table` catch signatures, `memory64` i64 indices, and `tail-call` stacks.",
+  "algorithm": "Streaming Wasm 3.0 validator for WasmGC, `try_table`, `return_call`, `memory64`",
+  "data_structure": "Polymorphic operand/control stack, `rec` subtyping table, and `exceptions` traps",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -Os) + clang -Os + wasm-merge (WasmGC, exceptions, tail-call)",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4008282769"
+  ],
+  "license": "MIT"
+}

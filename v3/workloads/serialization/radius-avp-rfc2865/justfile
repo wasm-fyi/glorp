@@ -1,0 +1,25 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    zig build -Doptimize=ReleaseFast
+    wasm-tools parse src/radius_exn.wat -o radius_exn.wasm
+    wasm-merge zig-out/bin/radius-avp-rfc2865.wasm env radius_exn.wasm env \
+        --enable-memory64 --enable-exception-handling --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals \
+        --enable-multivalue --enable-reference-types --enable-extended-const \
+        -o out.wasm
+    rm -rf .zig-cache zig-out radius_exn.wasm
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf zig-out .zig-cache radius_exn.wasm out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

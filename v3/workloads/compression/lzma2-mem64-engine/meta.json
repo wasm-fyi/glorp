@@ -1,0 +1,37 @@
+{
+  "name": "lzma2-mem64-engine",
+  "category": "Compression & Archiving",
+  "description": "Executes chunked LZMA2 compression with incompressible-chunk passthrough and BT4 binary-tree search across memory64 buffers.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "branch-hinting",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "extended-const",
+    "simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1763118033941331511"
+  ],
+  "license": "MIT"
+}

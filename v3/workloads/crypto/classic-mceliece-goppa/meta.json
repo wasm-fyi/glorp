@@ -1,0 +1,37 @@
+{
+  "name": "classic-mceliece-goppa",
+  "category": "Cryptography & Hashing",
+  "algorithm": "Classic McEliece-348864 Goppa-code decoder and Benes network",
+  "data_structure": "64x3488 binary parity-check matrix in `memory64` and Berlekamp syndrome solver",
+  "description": "Decodes Classic McEliece Niederreiter ciphertexts using Goppa polynomial Patterson decoding and `memory64` systematic matrices.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, LLVM 23)",
+  "opt_profile": "llvm-23",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.sha3.Shake256)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "extended-const",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12329317854828629225"
+  ],
+  "license": "MIT"
+}

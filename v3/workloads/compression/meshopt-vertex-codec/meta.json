@@ -1,0 +1,40 @@
+{
+  "name": "meshopt-vertex-codec",
+  "category": "Compression & Entropy Coding",
+  "description": "Compresses 3D vertex buffers via transposed byte-plane zigzag deltas and encodes triangle index strips using a 16-slot vertex cache.",
+  "algorithm": "Meshoptimizer vertex-attribute delta+shuffle and index-FIFO codec",
+  "data_structure": "16-entry vertex FIFO ring and byte-plane zigzag delta encoder",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -mbulk-memory, non-lto + wasm-merge exceptions)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "meshoptimizer",
+      "version": "v0.21",
+      "repository": "https://github.com/zeux/meshoptimizer",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "exceptions",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3671449666800309411"
+  ],
+  "license": "MIT"
+}

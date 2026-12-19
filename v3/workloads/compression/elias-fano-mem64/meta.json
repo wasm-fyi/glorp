@@ -1,0 +1,32 @@
+{
+  "name": "elias-fano-mem64",
+  "category": "Compression & Archiving",
+  "description": "Quasi-succinct Elias-Fano monotone 64-bit sequence compressor with two-level select-1/select-0 directories in Wasm 3.0 memory64, bulk-memory bitarray operations, and Wasm 3.0 try_table/throw validation guards.",
+  "algorithm": "Quasi-succinct Elias-Fano monotone 64-bit sequence compression",
+  "data_structure": "64-bit upper-bit unary array with select-1 directory in memory64",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23 (wasm64) + wasm-merge (memory64, exceptions, bulk-memory)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "exceptions",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16798393360705118751"
+  ],
+  "license": "MIT"
+}

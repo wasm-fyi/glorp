@@ -1,0 +1,41 @@
+{
+  "name": "bc7-mode-search-simd",
+  "category": "Compression & Archiving",
+  "description": "Evaluates BC7 block compression modes 0–7 with partition clustering and endpoint refinement accelerated by `relaxed-simd` FMA/dot ops.",
+  "algorithm": "BC7 4x4 RGBA texture block compressor searching modes 0–7",
+  "data_structure": "Partition-shape LUTs and `relaxed-simd` 4x4 endpoint PCA fitter",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -std=c++20 -msimd128 -mrelaxed-simd -mextended-const -mbulk-memory)",
+  "opt_profile": "llvm-23",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "stb_perlin",
+      "version": "0.6",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "extended-const",
+    "bulk-memory",
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3348460249596033561"
+  ],
+  "license": "MIT"
+}

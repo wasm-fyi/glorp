@@ -1,0 +1,32 @@
+{
+  "name": "elf-mem64-symtab",
+  "category": "Text, Parsing & Lexing",
+  "description": "Inspects >4GB ELF64 binaries in `memory64` resolving `.symtab`/`.dynsym` strings and `.rela.*` relocations with bounds `exceptions`.",
+  "algorithm": "Memory64 ELF64 symbol-table and relocation parser for >4GB binaries",
+  "data_structure": "64-bit section-offset cursor in `memory64` and `exceptions` on corrupt headers",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -Os) + clang 23 (wasm64) + wasm-merge + wasm-opt -Os (memory64, exceptions, bulk-memory)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "memory64",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7135871535972825766"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "density-chameleon-codec",
+  "category": "Compression & Archiving",
+  "description": "Packs 32-bit words using a 1-bit-per-word match-signature header and `multi-memory` separated dictionary table.",
+  "algorithm": "Density Chameleon dictionary-hash fast block compressor",
+  "data_structure": "64K-entry 4-byte hash dictionary and 32-bit signature bitmap header",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O2) + wasm-merge (memory64, multi-memory)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "memory64",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17042330322284148983"
+  ],
+  "license": "MIT"
+}

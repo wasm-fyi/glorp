@@ -1,0 +1,21 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    RUSTC="$(rustup which rustc)" "$(rustup which cargo)" build --release --target wasm32-unknown-unknown
+    wasm-tools parse src/ipc_exn_tailcall.wat -o ipc_exn_tailcall.wasm
+    wasm-merge target/wasm32-unknown-unknown/release/kdb_splayed_ipc_engine.wasm main ipc_exn_tailcall.wasm kdb_rt --all-features -o out.wasm
+    rm -rf target ipc_exn_tailcall.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo clean
+    rm -f out.wasm ipc_exn_tailcall.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm 2>/dev/null || true; fi

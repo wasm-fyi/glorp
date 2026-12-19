@@ -1,0 +1,25 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    mkdir -p obj
+    asc src/index.ts --config asconfig.json --target release --use abort=src/abort/abort
+    wasm-tools parse src/gc_rt.wat -o obj/gc_rt.wasm
+    wasm-merge obj/as_part.wasm as obj/gc_rt.wasm gc_vm \
+        --enable-gc --enable-exception-handling --enable-reference-types \
+        --enable-relaxed-simd --enable-simd --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-multivalue --enable-mutable-globals -o out.wasm
+    rm -rf obj
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf obj out.wasm
+
+info:
+    @ls -lh out.wasm 2>/dev/null || echo "out.wasm not built"
+    @wasm-tools stats out.wasm 2>/dev/null || true

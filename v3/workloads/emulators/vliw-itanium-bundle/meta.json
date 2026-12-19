@@ -1,0 +1,35 @@
+{
+  "name": "vliw-itanium-bundle",
+  "category": "CPU & Hardware Emulators",
+  "description": "Itanium-style VLIW EPIC emulator unpacking 128-bit 3-slot bundles, predicated execution, NaT deferred-exception propagation, and ALAT check.",
+  "algorithm": "128-bit 3-slot EPIC bundle + NaT speculation",
+  "data_structure": "128 GRs + 64 predicates + NaT bits + ALAT",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -Oz -msimd128 -mrelaxed-simd -mextended-const -mbulk-memory)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13216124254172717590"
+  ],
+  "license": "MIT"
+}

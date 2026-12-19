@@ -1,0 +1,33 @@
+{
+  "name": "kd-segment-hull-idx",
+  "category": "Indexing & Data Structures",
+  "description": "2D Segment-KD hybrid tree indexing axis-aligned rectangles for fast point-stabbing and window-intersection counting.",
+  "algorithm": "2D Kd-Segment Tree for orthogonal ray-stabbing",
+  "data_structure": "Hierarchical x/y slab tree + canonical segment lists",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (asc-optimize-stub +simd +relaxed-simd +bulk-memory +sign-extension +nontrapping-f2i +reference-types +multi-value)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14929931386504161813"
+  ],
+  "license": "MIT"
+}

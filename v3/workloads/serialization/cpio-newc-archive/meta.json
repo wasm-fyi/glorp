@@ -1,0 +1,35 @@
+{
+  "name": "cpio-newc-archive",
+  "category": "Serialization & Data Formats",
+  "algorithm": "SVR4 cpio (newc 070701) ASCII-hex initramfs archive header codec",
+  "data_structure": "110-byte fixed ASCII-hex inode header and 4-byte nul-padded payload writer",
+  "description": "Assembles and extracts Linux initramfs cpio newc archives enforcing 4-byte alignment and TRAILER!!! sentinel handling.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -flto -mtail-call) + wasm-merge (multi-memory)",
+  "opt_profile": "lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "zlib",
+    "version": "v1.3.1",
+    "repository": "https://github.com/madler/zlib",
+    "license": "Zlib"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "tail-call",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5606312965105654051"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "suffix-automaton-lz77",
+  "category": "Compression & Entropy Coding",
+  "description": "Maintains an online Suffix Automaton in WasmGC structs to compute exact longest-previous-factor LZ77 decompositions in linear time.",
+  "algorithm": "Online Suffix Automaton (SAM) exact longest-factor LZ77 parser",
+  "data_structure": "WasmGC suffix-link DAWG nodes with 256-transition sparse edge lists",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15450551386501723304"
+  ],
+  "license": "MIT"
+}

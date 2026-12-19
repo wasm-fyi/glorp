@@ -1,0 +1,36 @@
+{
+  "name": "lmdb-cow-btree-mem64",
+  "category": "Databases & Query Engines",
+  "description": "LMDB-style memory-mapped Copy-on-Write B+Tree storing dual alternating meta-pages and lock-free MVCC reader snapshots in Wasm 3.0 memory64.",
+  "algorithm": "Shadow-paged Copy-on-Write B+Tree in memory64",
+  "data_structure": "Dual meta-pages + CoW B+Tree slabs + MVCC reader table",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "726514711746864458"
+  ],
+  "license": "MIT"
+}

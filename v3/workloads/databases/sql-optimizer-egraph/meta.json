@@ -1,0 +1,35 @@
+{
+  "name": "sql-optimizer-egraph",
+  "category": "Databases & Query Engines",
+  "description": "Equality-saturation relational algebra optimizer building e-graphs of equivalent join/filter/project expressions on WasmGC and extracting lowest-cost plans.",
+  "algorithm": "Equality-saturation e-graph relational rewriter",
+  "data_structure": "WasmGC e-classes/e-nodes + union-find + cost extractor",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "mega",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14149629979408498359"
+  ],
+  "license": "MIT"
+}

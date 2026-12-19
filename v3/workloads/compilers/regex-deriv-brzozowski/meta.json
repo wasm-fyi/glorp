@@ -1,0 +1,32 @@
+{
+  "name": "regex-deriv-brzozowski",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Compiles extended regular expressions with intersection and complement directly to minimal DFAs via Brzozowski symbolic derivatives.",
+  "algorithm": "Brzozowski algebraic regex-derivative DFA compiler in WasmGC",
+  "data_structure": "Hash-consed WasmGC regex AST (`Alt`, `Seq`, `Star`, `And`, `Not`) with ACI norm",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto + wasm-merge WasmGC)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "287729647122734064"
+  ],
+  "license": "MIT"
+}

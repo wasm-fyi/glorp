@@ -1,0 +1,33 @@
+{
+  "name": "ocaml-zinc-gc-machine",
+  "category": "Virtual Machines & Interpreters",
+  "algorithm": "Xavier Leroy ZINC abstract machine on WasmGC closures and tail-calls",
+  "data_structure": "WasmGC closure blocks, accumulator/env/stack, and `return_call` curried `APPLY`",
+  "description": "Implements the OCaml ZINC abstract machine using WasmGC closure allocations, mark-free curried over-application, and `tail-call` `APPTERM`.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O2 --runtime stub --noAssert, non-lto) + wasm-merge (gc, typed-function-references, tail-call, reference-types)",
+  "opt_profile": "non-lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1033751196"
+  ],
+  "license": "MIT"
+}

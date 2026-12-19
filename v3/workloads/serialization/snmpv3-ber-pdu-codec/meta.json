@@ -1,0 +1,35 @@
+{
+  "name": "snmpv3-ber-pdu-codec",
+  "category": "Serialization & Data Formats",
+  "algorithm": "RFC 3414 SNMPv3 USM scoped-PDU ASN.1 BER serializer",
+  "data_structure": "Engine-boot/time USM header and WasmGC VarBind OID/value list",
+  "description": "Encodes and decodes SNMPv3 authenticated/encrypted scoped PDUs with VarBind OID resolution and typed Wasm `exceptions`.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc) + wasm-merge (exceptions) + wasm-opt -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types",
+    "tail-call",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6878969769454399959"
+  ],
+  "license": "MIT"
+}

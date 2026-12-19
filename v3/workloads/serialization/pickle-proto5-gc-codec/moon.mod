@@ -1,0 +1,5 @@
+name = "glorp/pickle_proto5_gc_codec"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Python Pickle Protocol 5 stack VM, cyclic WasmGC object graph codec, and multi-memory out-of-band buffer engine"

@@ -1,0 +1,33 @@
+{
+  "name": "shamir-gc-secret-tree",
+  "category": "Cryptography & Hashing",
+  "algorithm": "Generalized threshold access-tree secret sharing over WasmGC",
+  "data_structure": "WasmGC Threshold(k, children) algebraic tree and Lagrange solver",
+  "description": "Evaluates hierarchical M-of-N organizational threshold policies represented as WasmGC ASTs with tail-call share reconstruction.",
+  "language": "MoonBit",
+  "compiler": "moon (wasm-gc) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core (bigint, hashmap)",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14773504313057048479"
+  ],
+  "license": "MIT"
+}

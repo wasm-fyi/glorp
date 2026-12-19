@@ -1,0 +1,37 @@
+{
+  "name": "color-transfer-reinhard",
+  "category": "Image Processing",
+  "description": "Iterative Sliced Wasserstein optimal-transport color grading transferring exact 3D color distributions between reference and target images.",
+  "algorithm": "Reinhard lαβ + 1D Sliced Wasserstein optimal",
+  "data_structure": "1D sorted projection histograms + lαβ decorrelation",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3764312387295971824"
+  ],
+  "license": "MIT"
+}

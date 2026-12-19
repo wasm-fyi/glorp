@@ -1,0 +1,24 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo build --release --target wasm32-unknown-unknown
+    wasm-tools parse src/apng_slabs.wat -o apng_slabs.wasm
+    wasm-merge target/wasm32-unknown-unknown/release/png_apng_interlaced_adam7.wasm main apng_slabs.wasm apng_slabs \
+        --enable-multimemory --enable-relaxed-simd --enable-simd --enable-bulk-memory \
+        --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals \
+        --enable-multivalue --enable-reference-types --enable-extended-const -o out.wasm
+    rm -rf target apng_slabs.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo clean
+    rm -f out.wasm apng_slabs.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm 2>/dev/null || true; fi

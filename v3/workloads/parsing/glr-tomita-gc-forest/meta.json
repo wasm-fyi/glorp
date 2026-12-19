@@ -1,0 +1,32 @@
+{
+  "name": "glr-tomita-gc-forest",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses ambiguous context-free grammars by forking Graph-Structured Stacks in WasmGC and merging common subtrees into an SPPF.",
+  "algorithm": "Tomita Generalized LR (GLR) parser producing WasmGC SPPF parse forests",
+  "data_structure": "WasmGC Graph-Structured Stack (GSS) nodes and Shared Packed Parse Forest",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11827263194046811548"
+  ],
+  "license": "MIT"
+}

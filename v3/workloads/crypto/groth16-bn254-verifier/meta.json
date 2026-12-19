@@ -1,0 +1,39 @@
+{
+  "name": "groth16-bn254-verifier",
+  "category": "Cryptography & Hashing",
+  "description": "Verifies Groth16 zero-knowledge proofs over BN254 using multi-scalar IC accumulation and a 3-pairing product check in memory64.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "tail-call",
+    "bulk-memory",
+    "simd",
+    "relaxed-simd",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16592205635142575439"
+  ],
+  "license": "MIT"
+}

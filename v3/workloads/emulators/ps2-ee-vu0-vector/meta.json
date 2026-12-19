@@ -1,0 +1,37 @@
+{
+  "name": "ps2-ee-vu0-vector",
+  "category": "Emulators & Architecture Simulators",
+  "description": "PlayStation 2 Emotion Engine VU0 emulator executing simultaneous upper FMAC/clip and lower load/branch VLIW instruction pairs via relaxed-SIMD.",
+  "algorithm": "Dual upper/lower 64-bit VLIW 4xfloat vector",
+  "data_structure": "32 x vec4f + 16 VI regs + CLIP/MAC flags (relaxed-SIMD)",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -Os -msimd128 -mrelaxed-simd -mtail-call -mextended-const -mbulk-memory)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12754886103397217682"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "sha256-tailcall-merkle",
+  "category": "Cryptography & Hashing",
+  "description": "Walks binary Merkle authentication paths to the root via zero-stack return_call recursion and branch-hinting.",
+  "language": "WAT",
+  "compiler": "wasm-tools parse + wasm-opt -O3",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7622880866870526239"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "spanner-truetime-mvcc",
+  "category": "Databases & Query Engines",
+  "description": "Spanner-inspired TrueTime external-consistency transaction engine enforcing commit-wait intervals to guarantee linearizable snapshot reads.",
+  "algorithm": "TrueTime [earliest, latest] commit-wait verifier",
+  "data_structure": "Bounded-uncertainty clock + MVCC lock-free snapshot",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (handwritten Wasm 3.0 WAT)",
+  "opt_profile": "wat-handwritten",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "relaxed-simd",
+    "branch-hinting",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8620457031429396270"
+  ],
+  "license": "MIT"
+}

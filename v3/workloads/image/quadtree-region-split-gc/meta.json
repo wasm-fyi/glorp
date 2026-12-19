@@ -1,0 +1,37 @@
+{
+  "name": "quadtree-region-split-gc",
+  "category": "Image Processing",
+  "description": "Hierarchical Quadtree split-and-merge image segmenter maintaining a dynamic Region Adjacency Graph (RAG) on WasmGC object references.",
+  "algorithm": "WasmGC Region Adjacency Graph split-and-merge",
+  "data_structure": "WasmGC quadtree & RAG neighbor edge objects",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17824651995740390681"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,19 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    moon build --release --target wasm-gc
+    cp _build/wasm-gc/release/build/art_gc_persistent.wasm out.wasm
+    rm -rf _build
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf _build target out.wasm
+
+info:
+    @ls -lh out.wasm 2>/dev/null || echo "out.wasm not built"
+    @wasm-tools stats out.wasm 2>/dev/null || true

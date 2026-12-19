@@ -1,0 +1,33 @@
+{
+  "name": "racket-zo-bytecode",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Executes Racket-like bytecode supporting dynamic continuation marks (`with-continuation-mark`) and delimited prompt aborts.",
+  "algorithm": "Racket-style continuation-mark and prompt-delimited bytecode VM",
+  "data_structure": "WasmGC mark-frame key-value list and Wasm `exceptions` prompt-abort tags",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -flto) + wasm-merge (WasmGC, exceptions, typed-function-references)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/zo_vm.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12240931123757511792"
+  ],
+  "license": "MIT"
+}

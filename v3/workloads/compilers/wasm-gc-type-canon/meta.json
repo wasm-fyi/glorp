@@ -1,0 +1,32 @@
+{
+  "name": "wasm-gc-type-canon",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Canonicalizes iso-recursive WasmGC type groups across module boundaries and verifies transitive `sub` declarations in O(1).",
+  "algorithm": "Iso-recursive WasmGC `rec` type-group canonicalizer and subtype checker",
+  "data_structure": "Canonical hash-consed `rec`-group DAG and `sub`/`final` hierarchy matrix",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=3, + wasm-merge WasmGC)",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "wasm-encoder + wasmparser + rustc-hash + smallvec + xxhash-rust",
+    "version": "0.255.0 / 0.255.0 / 2.1 / 1.16 / 0.8.21",
+    "repository": "https://github.com/bytecodealliance/wasm-tools",
+    "license": "Apache-2.0 WITH LLVM-exception"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1155053383"
+  ],
+  "license": "MIT"
+}

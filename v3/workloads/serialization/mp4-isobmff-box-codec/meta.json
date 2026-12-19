@@ -1,0 +1,33 @@
+{
+  "name": "mp4-isobmff-box-codec",
+  "category": "Serialization & Data Formats",
+  "algorithm": "ISO Base Media File Format (MP4/ISOBMFF) hierarchical box codec",
+  "data_structure": "WasmGC `Box` tree (`ftyp`/`moov`/`trak`/`moof`/`mdat`) with `exceptions` on corrupt sizes",
+  "description": "Serializes and parses fragmented MP4 (`fMP4`) box hierarchies into WasmGC ASTs with 64-bit `largesize` boxes and Wasm `exceptions`.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc) + wasm-merge (exceptions) + wasm-opt -O2",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2771743543450226220"
+  ],
+  "license": "MIT"
+}

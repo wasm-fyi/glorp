@@ -1,0 +1,32 @@
+{
+  "name": "avif-obu-entropy-parser",
+  "category": "Compression & Archiving",
+  "description": "Encodes and decodes 2-to-16-ary video syntax symbols using adaptive cumulative distribution functions updated via `relaxed-simd`.",
+  "algorithm": "AV1-style multi-symbol CDF arithmetic entropy coder",
+  "data_structure": "16-symbol adaptive CDF arrays updated with `relaxed-simd` branchless scaling",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release -d:danger --mm:none) -> clang 23.1.7 (wasm32, -O3 -flto -msimd128 -mrelaxed-simd -mtail-call)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1505191166"
+  ],
+  "license": "MIT"
+}

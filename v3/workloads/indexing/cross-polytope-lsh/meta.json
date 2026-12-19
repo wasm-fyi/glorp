@@ -1,0 +1,36 @@
+{
+  "name": "cross-polytope-lsh",
+  "category": "Indexing & Data Structures",
+  "description": "FALCONN Cross-Polytope LSH engine applying Fast Walsh-Hadamard pseudo-random rotations to hash unit-sphere vectors in O(D log D) time.",
+  "algorithm": "FALCONN Fast Hadamard cross-polytope angular LSH",
+  "data_structure": "3-round FWHT pseudo-random rotation + argmax +/- axis",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -O3 -std=c++20 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16205866251282141208"
+  ],
+  "license": "MIT"
+}

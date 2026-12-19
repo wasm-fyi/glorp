@@ -1,0 +1,5 @@
+name = "glorp/quadtree_region_split_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Hierarchical Quadtree split-and-merge image segmenter with Region Adjacency Graph on Wasm 3.0 GC"

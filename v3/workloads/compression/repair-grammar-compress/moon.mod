@@ -1,0 +1,5 @@
+name = "glorp/repair_grammar_compress"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Larsson-Moffat Re-Pair recursive most-frequent digram grammar compressor on WasmGC"

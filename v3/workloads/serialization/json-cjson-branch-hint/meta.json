@@ -1,0 +1,39 @@
+{
+  "name": "json-cjson-branch-hint",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Fast-path JSON string/record emitter using branch-hinting",
+  "data_structure": "ASCII unescaped-run scanner annotated with `branch-hinting` fast paths",
+  "description": "Serializes large JSON arrays rapidly by annotating ASCII printable runs with `branch-hinting` and batching `memory.copy`.",
+  "language": "C++",
+  "compiler": "clang++ 18.1.8 (wasm32, -O3) + wasm-merge (branch-hinting, multi-memory)",
+  "opt_profile": "llvm-18",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "cJSON",
+      "version": "v1.7.18",
+      "repository": "https://github.com/DaveGamble/cJSON",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15153562925975786119"
+  ],
+  "license": "MIT"
+}

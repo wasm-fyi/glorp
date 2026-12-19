@@ -1,0 +1,34 @@
+{
+  "name": "hbm2-mc-arbiter",
+  "category": "CPU & Hardware Emulators",
+  "description": "HBM2 multi-channel memory controller simulator scheduling First-Ready First-Come-First-Served (FR-FCFS) batches with read/write turnarounds.",
+  "algorithm": "8-channel FR-FCFS out-of-order DRAM scheduler",
+  "data_structure": "8 independent pseudo-channels + 64-entry read/write queues",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -Oz -msimd128 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7385119835732583799"
+  ],
+  "license": "MIT"
+}

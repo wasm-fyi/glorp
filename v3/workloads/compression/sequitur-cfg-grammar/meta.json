@@ -1,0 +1,32 @@
+{
+  "name": "sequitur-cfg-grammar",
+  "category": "Compression & Entropy Coding",
+  "description": "Infers a hierarchical context-free grammar online while enforcing digram uniqueness and rule utility invariants on WasmGC objects.",
+  "algorithm": "Nevill-Manning Sequitur online CFG inference compressor",
+  "data_structure": "WasmGC doubly-linked symbol guard rings and digram hash table",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13652130515497299451"
+  ],
+  "license": "MIT"
+}

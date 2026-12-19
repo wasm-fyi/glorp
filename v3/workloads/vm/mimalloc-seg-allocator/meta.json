@@ -1,0 +1,32 @@
+{
+  "name": "mimalloc-seg-allocator",
+  "category": "Virtual Machines & Interpreters",
+  "algorithm": "Sharded thread-local free-list segment/page runtime allocator",
+  "data_structure": "2MB segment headers, 64KB page bitmaps, and delayed-free atomic-style lists",
+  "description": "Simulates high-churn small-object allocation and cross-thread-style delayed deallocation across segmented free lists in `memory64`.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall) + wasm-merge (memory64, exceptions, bulk-memory)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Zig stdlib",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "exceptions",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15634261389780237985"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/xml_schema_gc_dom"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Namespace-aware XML 1.0 parser, WasmGC DOM tree, and XSD 1.0 subset schema compiler & validator"

@@ -1,0 +1,33 @@
+{
+  "name": "koka-algebraic-eff-vm",
+  "category": "Virtual Machines & Interpreters",
+  "algorithm": "Evidence-passing algebraic-effects VM with WasmGC handlers and exceptions",
+  "data_structure": "WasmGC evidence-vector frames, prompt markers, and multi-shot continuation clones",
+  "description": "Evaluates Koka-style algebraic effects (`ask`, `state`, `yield`, `abort`) via WasmGC evidence passing and Wasm `exceptions`.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O2 --runtime stub --noAssert) + wasm-merge (gc, typed-function-references, exceptions, reference-types)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2561356598"
+  ],
+  "license": "MIT"
+}

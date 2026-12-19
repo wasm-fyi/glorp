@@ -1,0 +1,26 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    moon build --release --target wasm-gc
+    wasm-tools parse src/snmp_exn.wat -o snmp_exn.wasm
+    wasm-merge _build/wasm-gc/release/build/snmpv3_ber_pdu_codec.wasm glorp/snmpv3_ber_pdu_codec snmp_exn.wasm snmp_exn \
+        --enable-gc --enable-reference-types --enable-exception-handling --enable-tail-call \
+        --enable-multivalue --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals -o merged.wasm
+    wasm-opt -Oz --enable-gc --enable-reference-types --enable-exception-handling --enable-tail-call \
+        --enable-multivalue --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals merged.wasm -o out.wasm
+    rm -rf _build snmp_exn.wasm merged.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf _build target out.wasm snmp_exn.wasm merged.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

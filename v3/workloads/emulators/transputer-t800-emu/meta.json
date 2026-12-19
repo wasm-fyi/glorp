@@ -1,0 +1,35 @@
+{
+  "name": "transputer-t800-emu",
+  "category": "Emulators & Architecture Simulators",
+  "description": "INMOS T800 Transputer emulator running hardware-scheduled dual-priority processes communicating via blocking synchronous Occam link channels.",
+  "algorithm": "3-register evaluation stack + 4 CSP link channels",
+  "data_structure": "Areg/Breg/Creg stack + high/low priority process queues",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release -d:danger --mm:none) -> clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15171590808510603371"
+  ],
+  "license": "MIT"
+}

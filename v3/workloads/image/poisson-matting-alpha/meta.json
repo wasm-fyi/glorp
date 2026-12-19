@@ -1,0 +1,33 @@
+{
+  "name": "poisson-matting-alpha",
+  "category": "Image Processing",
+  "description": "Poisson natural image matting estimating soft sub-pixel alpha mattes from user trimaps by solving the Poisson equation on foreground-background gradients.",
+  "algorithm": "Global/Local Poisson alpha matting solver",
+  "data_structure": "Trimap FG/BG mask + iterative Poisson boundary solver",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 -C target-feature=+simd128,+relaxed-simd,+bulk-memory,+extended-const)",
+  "opt_profile": "release-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "nalgebra + libm + xxhash-rust",
+    "version": "0.33.3 / 0.2.16 / 0.8.21",
+    "repository": "https://github.com/dimforge/nalgebra ; https://github.com/rust-lang/libm ; https://github.com/DoumanAsh/xxhash-rust",
+    "license": "Apache-2.0 OR MIT ; BSL-1.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17671540508358721605"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "wasm-v3-self-interp",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Interprets guest WebAssembly modules isolating guest memory in a separate `multi-memory` bank and dispatching ops via `tail-call`.",
+  "algorithm": "Self-hosted Wasm 3.0 interpreter using tail-call and multi-memory guest",
+  "data_structure": "Guest linear memory isolated in `multi-memory` bank 1 and `return_call` dispatch",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release -d:danger --mm:none --opt:speed) -> clang 23.1.7 + wasm-merge (tail-call, multi-memory)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15057623676176022275"
+  ],
+  "license": "MIT"
+}

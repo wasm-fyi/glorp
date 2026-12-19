@@ -1,0 +1,37 @@
+{
+  "name": "jvm-class-gc-emu",
+  "category": "CPU & Hardware Emulators",
+  "description": "Cleanroom JVM bytecode interpreter executing virtual dispatch, interface tables, try/catch exception unwinding, and heap objects natively on WasmGC.",
+  "algorithm": "JVM constant-pool linker + WasmGC object heap",
+  "data_structure": "WasmGC class/instance structs + operand stack frames",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9596121374185011380"
+  ],
+  "license": "MIT"
+}

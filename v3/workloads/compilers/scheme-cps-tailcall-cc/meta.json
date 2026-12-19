@@ -1,0 +1,31 @@
+{
+  "name": "scheme-cps-tailcall-cc",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Compiles R5RS Scheme via CPS conversion into Wasm 3.0 modules using `gc` closures and guaranteed-tail-call `return_call`.",
+  "language": "C++",
+  "compiler": "clang++ 23 (wasm32, -std=c++20 -Os -mtail-call)",
+  "opt_profile": "-Os",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17273505561105828289"
+  ],
+  "license": "MIT"
+}

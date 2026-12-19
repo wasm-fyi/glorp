@@ -1,0 +1,100 @@
+(module
+  (import "env" "memory" (memory $mem i64 1))
+
+  (tag $tag_bad_magic (param i32 i32))
+  (tag $tag_rva_unmapped (param i32))
+
+  (func $validate_pe_inner (param $ptr i64) (param $len i64) (result i32)
+    (local $dos_magic i32)
+    (local $lfanew i32)
+    (local $pe_sig i32)
+    (local $opt_magic i32)
+    (local $num_sec i32)
+
+    (if (i64.lt_u (local.get $len) (i64.const 256))
+      (then (throw $tag_bad_magic (i32.const 0) (i32.wrap_i64 (local.get $len))))
+    )
+
+    (local.set $dos_magic (i32.load16_u $mem (local.get $ptr)))
+    (if (i32.ne (local.get $dos_magic) (i32.const 0x5A4D))
+      (then (throw $tag_bad_magic (i32.const 0) (local.get $dos_magic)))
+    )
+
+    (local.set $lfanew (i32.load $mem (i64.add (local.get $ptr) (i64.const 60))))
+    (if (i64.gt_u (i64.add (i64.extend_i32_u (local.get $lfanew)) (i64.const 264)) (local.get $len))
+      (then (throw $tag_bad_magic (i32.const 60) (local.get $lfanew)))
+    )
+
+    (local.set $pe_sig (i32.load $mem (i64.add (local.get $ptr) (i64.extend_i32_u (local.get $lfanew)))))
+    (if (i32.ne (local.get $pe_sig) (i32.const 0x00004550))
+      (then (throw $tag_bad_magic (local.get $lfanew) (local.get $pe_sig)))
+    )
+
+    (local.set $num_sec (i32.load16_u $mem (i64.add (local.get $ptr) (i64.extend_i32_u (i32.add (local.get $lfanew) (i32.const 6))))))
+    (local.set $opt_magic (i32.load16_u $mem (i64.add (local.get $ptr) (i64.extend_i32_u (i32.add (local.get $lfanew) (i32.const 24))))))
+    (if (i32.ne (local.get $opt_magic) (i32.const 0x020B))
+      (then (throw $tag_bad_magic (i32.add (local.get $lfanew) (i32.const 24)) (local.get $opt_magic)))
+    )
+
+    (local.get $num_sec)
+  )
+
+  ;; Guarded PE32+ header validator: returns num_sections >= 0 if valid, or negative error code on caught Wasm exception
+  (func (export "pe_guard_validate_headers") (param $ptr i64) (param $len i64) (result i32)
+    (local $off i32)
+    (local $val i32)
+    (block $on_bad (result i32 i32)
+      (try_table (catch $tag_bad_magic $on_bad)
+        (return (call $validate_pe_inner (local.get $ptr) (local.get $len)))
+      )
+    )
+    (local.set $val)
+    (local.set $off)
+    (i32.sub (i32.const -10000) (i32.xor (local.get $off) (i32.and (local.get $val) (i32.const 0xFFFF))))
+  )
+
+  (func $rva_to_off_inner (param $sec_ptr i64) (param $num_sec i32) (param $rva i32) (result i32)
+    (local $i i32)
+    (local $cur i64)
+    (local $vsize i32)
+    (local $vaddr i32)
+    (local $raw_size i32)
+    (local $raw_ptr i32)
+    (local $span i32)
+
+    (local.set $i (i32.const 0))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_s (local.get $i) (local.get $num_sec)))
+        (local.set $cur (i64.add (local.get $sec_ptr) (i64.extend_i32_u (i32.mul (local.get $i) (i32.const 40)))))
+        (local.set $vsize (i32.load $mem (i64.add (local.get $cur) (i64.const 8))))
+        (local.set $vaddr (i32.load $mem (i64.add (local.get $cur) (i64.const 12))))
+        (local.set $raw_size (i32.load $mem (i64.add (local.get $cur) (i64.const 16))))
+        (local.set $raw_ptr (i32.load $mem (i64.add (local.get $cur) (i64.const 20))))
+        (local.set $span (select (local.get $vsize) (local.get $raw_size) (i32.gt_u (local.get $vsize) (local.get $raw_size))))
+        (if (i32.and
+              (i32.ge_u (local.get $rva) (local.get $vaddr))
+              (i32.lt_u (local.get $rva) (i32.add (local.get $vaddr) (local.get $span))))
+          (then
+            (return (i32.add (local.get $raw_ptr) (i32.sub (local.get $rva) (local.get $vaddr))))
+          )
+        )
+        (local.set $i (i32.add (local.get $i) (i32.const 1)))
+        (br $lp)
+      )
+    )
+    (throw $tag_rva_unmapped (local.get $rva))
+  )
+
+  ;; Guarded RVA -> file offset resolver using Wasm 3.0 try_table + catch
+  (func (export "pe_guard_rva_to_offset") (param $sec_ptr i64) (param $num_sec i32) (param $rva i32) (result i32)
+    (local $bad_rva i32)
+    (block $on_unmapped (result i32)
+      (try_table (catch $tag_rva_unmapped $on_unmapped)
+        (return (call $rva_to_off_inner (local.get $sec_ptr) (local.get $num_sec) (local.get $rva)))
+      )
+    )
+    (local.set $bad_rva)
+    (i32.sub (i32.const -1) (i32.and (local.get $bad_rva) (i32.const 0x0FFFFFFF)))
+  )
+)

@@ -1,0 +1,35 @@
+{
+  "name": "hdr-debevec-radiance",
+  "category": "Image Processing",
+  "description": "Debevec-Malik HDR radiometric calibrator recovering nonlinear camera response curves from bracketed exposures via SVD and merging float radiance maps.",
+  "algorithm": "Debevec-Malik SVD response curve + HDR merge",
+  "data_structure": "256-entry g(Z) linear least-squares SVD + hat weights",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "262233000555163534"
+  ],
+  "license": "MIT"
+}

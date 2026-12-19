@@ -1,0 +1,32 @@
+{
+  "name": "repair-grammar-compress",
+  "category": "Compression & Entropy Coding",
+  "description": "Repeatedly replaces the most frequent symbol pair with a fresh non-terminal in WasmGC lists until no pair occurs twice.",
+  "algorithm": "Larsson-Moffat Re-Pair recursive most-frequent digram grammar",
+  "data_structure": "WasmGC doubly-linked token list and bucketed frequency priority queue",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3369759348997439240"
+  ],
+  "license": "MIT"
+}

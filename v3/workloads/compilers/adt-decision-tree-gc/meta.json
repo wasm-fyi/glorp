@@ -1,0 +1,32 @@
+{
+  "name": "adt-decision-tree-gc",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Compiles nested algebraic pattern matches into optimal decision trees minimizing redundant br_on_cast WasmGC runtime checks.",
+  "algorithm": "Pattern-matrix-to-decision-tree compiler emitting WasmGC br_on_cast",
+  "data_structure": "WasmGC Switch/CastTest/Leaf decision tree with minimal tag tests",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz + wasm-merge WasmGC)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/decision_tree.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4169143593"
+  ],
+  "license": "MIT"
+}

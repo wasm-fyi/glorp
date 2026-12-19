@@ -1,0 +1,37 @@
+{
+  "name": "wayland-wire-msg",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Wayland binary IPC wire protocol message packer and dispatcher",
+  "data_structure": "32-bit object/opcode header, 4-byte padded strings, and `typed-function-references`",
+  "description": "Encodes and dispatches Wayland display protocol messages (`wl_surface`, `wl_shm`) directly to `typed-function-references` handlers.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 + clang 23.1.7 (wasm32, -O2, non-lto) + wasm-merge (typed-function-references, extended-const)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "typed-function-references",
+    "extended-const",
+    "reference-types",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15139013251234626597"
+  ],
+  "license": "MIT"
+}

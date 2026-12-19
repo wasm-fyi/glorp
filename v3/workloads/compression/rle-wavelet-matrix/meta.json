@@ -1,0 +1,32 @@
+{
+  "name": "rle-wavelet-matrix",
+  "category": "Compression & Entropy Coding",
+  "description": "Supports rank, select, and range-quantile queries over large-alphabet sequences via a compact WasmGC Wavelet Matrix.",
+  "algorithm": "Run-length compressed Wavelet Matrix for rank/select/quantile",
+  "data_structure": "WasmGC level-bitvector array with zero-count prefix offsets",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11033164458431339537"
+  ],
+  "license": "MIT"
+}

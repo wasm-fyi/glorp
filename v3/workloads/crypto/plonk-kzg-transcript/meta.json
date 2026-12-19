@@ -1,0 +1,31 @@
+{
+  "name": "plonk-kzg-transcript",
+  "category": "Cryptography & Hashing",
+  "algorithm": "PLONK custom-gate polynomial verifier with Merlin/Keccak transcript",
+  "data_structure": "Lagrange-basis selector commitments and linearization polynomial evaluator",
+  "description": "Evaluates PLONK permutation/gate identity polynomials at Fiat-Shamir challenges and checks batched KZG opening equations.",
+  "language": "C",
+  "compiler": "clang 18.1.8 (wasm32, -O3) + wasm-merge (branch-hinting, multi-memory)",
+  "opt_profile": "llvm-18",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "branch-hinting",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1142515927428240526"
+  ],
+  "license": "MIT"
+}

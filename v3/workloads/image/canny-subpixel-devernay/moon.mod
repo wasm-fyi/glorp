@@ -1,0 +1,5 @@
+name = "glorp/canny_subpixel_devernay"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Devernay parabolic sub-pixel edge detector and polyline edge-chain linker on WasmGC"

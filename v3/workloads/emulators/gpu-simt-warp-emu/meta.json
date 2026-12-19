@@ -1,0 +1,33 @@
+{
+  "name": "gpu-simt-warp-emu",
+  "category": "CPU & Hardware Emulators",
+  "description": "SIMT GPU compute warp emulator executing 32-lane lockstep scalar/vector PTX-like ops with IPDOM reconvergence stacks and bank-conflicted shared memory.",
+  "algorithm": "32-thread SIMT warp + IPDOM divergence stack",
+  "data_structure": "32-lane warp vector regs + active mask + shared SRAM",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17830761109601375377"
+  ],
+  "license": "MIT"
+}

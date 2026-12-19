@@ -1,0 +1,38 @@
+{
+  "name": "riscv-rv64imac-mem64",
+  "category": "CPU & Hardware Emulators",
+  "description": "64-bit RISC-V RV64IMAC system emulator with compressed RVC expansion, atomic LR/SC/AMO ops, and Sv39 paging backed by Wasm 3.0 memory64.",
+  "algorithm": "RV64IMAC + Sv39 3-level MMU in memory64",
+  "data_structure": "32 x 64-bit GPRs + 4KB-paged memory64 RAM + TLB",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "zig-std",
+      "version": "0.17.1",
+      "repository": "https://github.com/ziglang/zig",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16144047598104378943"
+  ],
+  "license": "MIT"
+}

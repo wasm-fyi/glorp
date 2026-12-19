@@ -1,0 +1,33 @@
+{
+  "name": "satin-concurrent-gc",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Maintains incremental tri-color SATB invariants during simulated mutator steps without long stop-the-world pauses.",
+  "algorithm": "Tri-color SATB (Snapshot-At-The-Beginning) incremental GC runtime",
+  "data_structure": "Write-barrier SATB mark buffer and `multi-memory` isolated mutator/GC metadata",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O3, non-lto) + wasm-merge (WasmGC, multi-memory, typed-function-references)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "multi-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/satb_collector.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1949593933981948436"
+  ],
+  "license": "MIT"
+}

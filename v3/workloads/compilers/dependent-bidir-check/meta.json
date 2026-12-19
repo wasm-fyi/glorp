@@ -1,0 +1,32 @@
+{
+  "name": "dependent-bidir-check",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Typechecks dependent Pi-types and inductive vectors by normalizing terms in a WasmGC NbE domain and checking alpha-equivalence.",
+  "algorithm": "Martin-Löf dependent typechecker via Normalization-by-Evaluation in WasmGC",
+  "data_structure": "WasmGC semantic domain (VPi/VLam/VNeutral) and quote-back NbE evaluator",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (LLVM 23.1.1, wasm32-unknown-unknown, opt-level=3, lto + wasm-merge WasmGC)",
+  "opt_profile": "llvm-23",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "wasm-encoder + bumpalo + smallvec + rustc-hash + xxhash-rust",
+    "version": "0.247.0 / 3.20 / 1.16 / 2.1 / 0.8",
+    "repository": "https://github.com/bytecodealliance/wasm-tools",
+    "license": "Apache-2.0 WITH LLVM-exception"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1291798180"
+  ],
+  "license": "MIT"
+}

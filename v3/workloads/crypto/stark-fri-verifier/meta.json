@@ -1,0 +1,35 @@
+{
+  "name": "stark-fri-verifier",
+  "category": "Cryptography & Hashing",
+  "description": "Verifies STARK FRI folding rounds, AIR boundary/transition quotients, and Merkle decommitments over the 64-bit Goldilocks field.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "mega",
+  "upstream": {
+    "name": "Zig Standard Library (std.crypto.hash.Blake3)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "exceptions",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11735973889244449511"
+  ],
+  "license": "MIT"
+}

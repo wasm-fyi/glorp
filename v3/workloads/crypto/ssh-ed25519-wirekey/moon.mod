@@ -1,0 +1,5 @@
+name = "glorp/ssh_ed25519_wirekey"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "OpenSSH SSHSIG armored wire-format key/signature parser and Ed25519 verifier in WasmGC"

@@ -1,0 +1,34 @@
+{
+  "name": "bc7-mode-partition-enc",
+  "description": "DirectX BC7 (BPTC) high-quality GPU texture encoder searching all 8 partition/bit-precision modes using relaxed-SIMD FMA error metrics.",
+  "category": "Image & Texture Compression",
+  "algorithm": "BPTC BC7 modes 0-7 partition & PCA (relaxed-SIMD)",
+  "data_structure": "4x4 RGBA block + 64-partition masks + relaxed-SIMD SSD",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release -d:danger --mm:none) -> clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "nim-release-danger",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6000299746151800835"
+  ],
+  "license": "MIT"
+}

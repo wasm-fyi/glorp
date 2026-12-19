@@ -1,0 +1,32 @@
+{
+  "name": "aes-gcm-exn-tamper",
+  "category": "Cryptography & Hashing",
+  "description": "Enforces fail-closed AEAD decryption by throwing a typed Wasm exception and zeroing plaintext buffers upon GMAC tag mismatch.",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse) + wasm-opt 130 (-O2, gc + typed-function-references + exceptions)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "exceptions",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10204919"
+  ],
+  "license": "MIT"
+}

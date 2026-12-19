@@ -1,0 +1,35 @@
+{
+  "name": "scann-anisotropic-vq",
+  "category": "Databases & Query Engines",
+  "description": "ScaNN anisotropic vector quantization engine weighting parallel residual error over orthogonal error and scoring candidates via relaxed-SIMD.",
+  "algorithm": "Anisotropic VQ score-aware + relaxed-SIMD LUT",
+  "data_structure": "Subspace codebooks + parallel/orthogonal error weights",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm32, -std=c++20 -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const -mbulk-memory)",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2670838980052684211"
+  ],
+  "license": "MIT"
+}

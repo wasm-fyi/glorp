@@ -1,0 +1,5 @@
+name = "glorp/json5_comments_gc_ast"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "JSON5 parser producing WasmGC ASTs with typed exceptions"

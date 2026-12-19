@@ -1,0 +1,33 @@
+{
+  "name": "zx0-optimal-backward",
+  "category": "Compression & Archiving",
+  "algorithm": "ZX0 optimal backward-DP byte-level LZ77 compressor",
+  "data_structure": "Elias-gamma offset/length cost table and WasmGC chain-node history",
+  "description": "Computes globally optimal LZ77 parses using backwards dynamic programming over Elias-gamma bit-costs and tail-call emission.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7712692084073217873"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "asn1-per-packed-codec",
+  "category": "Serialization & Data Formats",
+  "algorithm": "ITU-T X.691 ASN.1 Packed Encoding Rules (UPER) bit-level codec",
+  "data_structure": "Bit-aligned constrained-integer range packer in WasmGC schema descriptors",
+  "description": "Encodes constrained ASN.1 schemas at the minimum theoretical bit level via UPER bit-packing driven by WasmGC schema objects.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8825880033668945283"
+  ],
+  "license": "MIT"
+}

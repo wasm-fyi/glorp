@@ -1,0 +1,5 @@
+name = "glorp/critbit_tree_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Bernstein Crit-bit binary radix trie in MoonBit targeting Wasm 3.0 GC"

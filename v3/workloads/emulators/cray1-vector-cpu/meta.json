@@ -1,0 +1,34 @@
+{
+  "name": "cray1-vector-cpu",
+  "description": "Cray-1 vector supercomputer emulator modeling 64-element vector registers, functional-unit chaining, vector-mask compression, and stride gathers.",
+  "category": "Emulators & Architecture Simulators",
+  "algorithm": "8x64 vector-register chaining & mask merge",
+  "data_structure": "8 x 64-element V-regs + VL/VM + 8 S/A/B/T banks",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release -d:danger --mm:none) -> clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "nim-release-danger",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1375609442465006498"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/lisp_machine_cadr"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "MIT CADR Lisp Machine emulator evaluating CDR-coded lists, microcoded type-dispatch traps, and Baker-style incremental pointers on WasmGC"

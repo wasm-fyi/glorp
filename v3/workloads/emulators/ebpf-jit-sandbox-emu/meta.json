@@ -1,0 +1,34 @@
+{
+  "name": "ebpf-jit-sandbox-emu",
+  "description": "Linux eBPF sandbox VM performing static CFG DAG/bounds verification followed by 64-bit eBPF packet-filter and ring-buffer execution.",
+  "category": "Emulators & Architecture Simulators",
+  "algorithm": "64-bit 11-reg eBPF VM + abstract-interp verifier",
+  "data_structure": "11 x 64-bit regs + 512B stack + BPF map helpers",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release -d:danger --mm:none) -> clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8080015985585247083"
+  ],
+  "license": "MIT"
+}

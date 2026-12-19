@@ -1,0 +1,35 @@
+{
+  "name": "rocksdb-blobdb-gc",
+  "category": "Databases & Query Engines",
+  "description": "RocksDB BlobDB garbage-collection engine tracking blob-file live byte ratios during SST compaction and rewriting fragmented blob slabs.",
+  "algorithm": "BlobDB integrated SST + blob-file space reclaim",
+  "data_structure": "Multi-memory SST index + blob slab + live-ratio GC map",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (asc-optimize-stub +simd +relaxed-simd +bulk-memory +sign-extension +nontrapping-f2i +reference-types +multi-value)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "multi-memory",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14551400565081866168"
+  ],
+  "license": "MIT"
+}

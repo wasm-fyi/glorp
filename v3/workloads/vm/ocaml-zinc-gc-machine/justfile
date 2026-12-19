@@ -1,0 +1,21 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    asc src/index.ts --config asconfig.json --target release --use abort=src/abort/abort
+    wasm-tools parse src/zinc_gc_tc.wat -o zinc_gc_tc.wasm
+    wasm-merge --enable-gc --enable-reference-types --enable-tail-call --enable-multivalue --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals \
+        as_part.wasm env zinc_gc_tc.wasm env -o out.wasm
+    rm -f as_part.wasm zinc_gc_tc.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -f as_part.wasm zinc_gc_tc.wasm out.wasm
+
+info:
+    @ls -lh out.wasm 2>/dev/null || echo "out.wasm not built"
+    @wasm-tools validate --features=wasm3 out.wasm 2>/dev/null && echo "wasm3: valid" || true

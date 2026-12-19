@@ -1,0 +1,35 @@
+{
+  "name": "felzenszwalb-graph-seg",
+  "category": "Image Processing",
+  "description": "Felzenszwalb-Huttenlocher graph-based image segmentation merging pixels along Kruskal MST edges when internal component differences permit on WasmGC.",
+  "algorithm": "Felzenszwalb-Huttenlocher MST region merging",
+  "data_structure": "WasmGC union-find components + sorted edge list",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18404577437131804228"
+  ],
+  "license": "MIT"
+}

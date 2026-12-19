@@ -1,0 +1,5 @@
+name = "glorp/cypher_property_graph"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "OpenCypher-subset property graph query engine with CSR edge-joins and WasmGC property maps"

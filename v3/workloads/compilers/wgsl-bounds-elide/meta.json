@@ -1,0 +1,31 @@
+{
+  "name": "wgsl-bounds-elide",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Proves WGSL `@builtin(global_invocation_id)` buffer accesses in-bounds statically to elide runtime clamping instructions.",
+  "algorithm": "WGSL compute-shader array-bounds safety pass using WasmGC intervals",
+  "data_structure": "Workgroup-ID range constraints and affine subscript proof checker",
+  "language": "C",
+  "compiler": "clang 20.1.8 (llvm-20, --target=wasm32 -O3 -mextended-const + wasm-merge multi-memory)",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3288659870"
+  ],
+  "license": "MIT"
+}

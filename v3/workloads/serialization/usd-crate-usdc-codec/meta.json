@@ -1,0 +1,39 @@
+{
+  "name": "usd-crate-usdc-codec",
+  "category": "Serialization & Data Formats",
+  "description": "Pixar OpenUSD Crate (.usdc v0.8.0) binary scene-graph serializer and reader with deduplicated token/string/field/fieldset/path/spec tables, OpenUSD integer delta coding, LZ4 block compression, 64-bit ValueRep encoding, and memory64 TOC.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "simd",
+    "relaxed-simd",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16692699684862976291"
+  ],
+  "license": "MIT"
+}

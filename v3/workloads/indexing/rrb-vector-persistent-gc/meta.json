@@ -1,0 +1,35 @@
+{
+  "name": "rrb-vector-persistent-gc",
+  "category": "Indexing & Data Structures",
+  "description": "Bagwell-Rompf Relaxed Radix Balanced (RRB) Tree supporting O(1)-ish append, O(log32 N) random access, and O(log N) slice/concatenation on WasmGC.",
+  "algorithm": "Relaxed Radix Balanced persistent vector (WasmGC)",
+  "data_structure": "Size-table relaxed 32-way WasmGC nodes + tail buffer",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17928459291639156456"
+  ],
+  "license": "MIT"
+}

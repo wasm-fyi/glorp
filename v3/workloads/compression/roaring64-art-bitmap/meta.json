@@ -1,0 +1,32 @@
+{
+  "name": "roaring64-art-bitmap",
+  "category": "Compression & Entropy Coding",
+  "description": "Compresses sparse 64-bit integer sets using a WasmGC Adaptive Radix Tree mapping 48-bit prefixes to Roaring leaf containers.",
+  "algorithm": "64-bit Roaring bitmap with Adaptive Radix Tree (ART) directory",
+  "data_structure": "WasmGC ART-4/16/48/256 high-48-bit index pointing to 16-bit containers",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13636817106693826247"
+  ],
+  "license": "MIT"
+}

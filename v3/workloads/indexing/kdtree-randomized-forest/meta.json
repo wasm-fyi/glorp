@@ -1,0 +1,34 @@
+{
+  "name": "kdtree-randomized-forest",
+  "category": "Indexing & Data Structures",
+  "description": "FLANN-style randomized KD-Tree forest splitting along randomly chosen top-5 highest-variance dimensions with shared best-bin-first search.",
+  "algorithm": "FLANN randomized top-variance KD-Tree forest",
+  "data_structure": "4 randomized KD-Trees + shared priority-queue best-bin",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (asc-optimize-stub +simd +relaxed-simd +bulk-memory +sign-extension +nontrapping-f2i +reference-types +multi-value)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14883274554321927501"
+  ],
+  "license": "MIT"
+}

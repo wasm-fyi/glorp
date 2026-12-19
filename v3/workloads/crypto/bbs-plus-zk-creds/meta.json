@@ -1,0 +1,32 @@
+{
+  "name": "bbs-plus-zk-creds",
+  "category": "Cryptography & Hashing",
+  "algorithm": "BBS+ selective-disclosure anonymous credential verifier on BLS12-381",
+  "data_structure": "Signature-proof Schnorr challenge transcript and multi-message G1 commitment",
+  "description": "Verifies zero-knowledge proofs of knowledge of BBS+ signatures while keeping undisclosed credential attributes hidden.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --mm:none) -> clang 23.1.7 + wasm-merge (gc, multi-memory, reference-types)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "multi-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10620704927209210992"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "snobol4-pattern-vm",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Executes SNOBOL4 first-class pattern values (`FENCE`, `ABORT`, `ARBNO`, conditional assignment) using `tail-call` continuation passing.",
+  "algorithm": "SNOBOL4 backtracking string-pattern-matching and cursor VM",
+  "data_structure": "WasmGC pattern-tree combinators (`ARB`, `BAL`, `LEN`) and `tail-call` backtrack",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -Os -mtail-call) + wasm-merge (WasmGC, tail-call, typed-function-references)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/snobol_vm.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5768018339182759658"
+  ],
+  "license": "MIT"
+}

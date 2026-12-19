@@ -1,0 +1,33 @@
+{
+  "name": "ziv-lempel-lz77-idx",
+  "category": "Indexing & Data Structures",
+  "description": "LZ77 self-index supporting exact pattern search directly over Lempel-Ziv parsed phrases using 2D range reporting.",
+  "algorithm": "LZ77 self-index + 2D orthogonal phrase grid",
+  "data_structure": "LZ77 trie + 2D wavelet range-reporting phrase map",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release -d:danger) + clang 23 (wasm32, simd128, relaxed-simd)",
+  "opt_profile": "nim-release-danger",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16875745614411819316"
+  ],
+  "license": "MIT"
+}

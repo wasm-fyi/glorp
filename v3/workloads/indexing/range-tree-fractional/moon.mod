@@ -1,0 +1,5 @@
+name = "glorp/range_tree_fractional"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "2D Layered Range Tree with Chazelle fractional cascading on Wasm 3.0 GC"

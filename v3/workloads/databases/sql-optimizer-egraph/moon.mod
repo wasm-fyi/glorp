@@ -1,0 +1,5 @@
+name = "glorp/sql_optimizer_egraph"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Equality-saturation relational algebra optimizer building e-graphs on Wasm 3.0 GC"

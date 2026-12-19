@@ -1,0 +1,36 @@
+{
+  "name": "htj2k-fbloc-coder",
+  "category": "Image Processing",
+  "description": "High-Throughput JPEG 2000 (HTJ2K) block coder fusing MEL run-length coding, Variable Length Coding (VLC), and magnitude-sign passes.",
+  "algorithm": "HTJ2K FBCOT Mel-coder + VLC + MagSgn bitplanes",
+  "data_structure": "2x2 quad-coded EBCOT codeblocks + VLC tables",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse, Wasm 3.0 handwritten)",
+  "opt_profile": "wat-handwritten",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "relaxed-simd",
+    "branch-hinting",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2586140701"
+  ],
+  "license": "MIT"
+}

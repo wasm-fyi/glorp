@@ -1,0 +1,29 @@
+{
+  "name": "golomb-tailcall-stream",
+  "category": "Compression & Serialization",
+  "description": "Streaming adaptive Golomb-Rice predictive residual codec in handcrafted WAT whose incremental chunk-boundary decoder is structured as a 5-phase tail-call state-continuation machine using Wasm 3.0 `typed-function-references` (`call_ref`, `return_call_ref`, non-null typed funcref globals/tables) and `tail-call` (`return_call`).",
+  "language": "WAT",
+  "compiler": "wasm-tools parse + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "typed-function-references",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "644261137"
+  ],
+  "license": "MIT"
+}

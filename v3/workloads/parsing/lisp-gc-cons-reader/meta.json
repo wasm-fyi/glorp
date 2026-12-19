@@ -1,0 +1,32 @@
+{
+  "name": "lisp-gc-cons-reader",
+  "category": "Text, Parsing & Lexing",
+  "description": "Reads nested Lisp forms directly into garbage-collected WasmGC cons-cell chains without linear-memory manual freeing.",
+  "algorithm": "S-expression reader allocating true WasmGC `(car, cdr)` cons cells",
+  "data_structure": "WasmGC `Cons`/`Symbol`/`Vector` GC types and symbol-intern hash map",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm-gc)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8328768908676242261"
+  ],
+  "license": "MIT"
+}

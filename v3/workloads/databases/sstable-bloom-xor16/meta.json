@@ -1,0 +1,33 @@
+{
+  "name": "sstable-bloom-xor16",
+  "category": "Databases & Query Engines",
+  "description": "Static Xor16 / Binary Fuse filter constructor performing hypergraph 3-wise peeling and reverse assignment for 0.0015% FP SSTable lookups.",
+  "algorithm": "3-wise peeling Xor16 / Binary Fuse builder",
+  "data_structure": "3-hash peeling stack + 16-bit fingerprint array",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (asc-O3s-stub +simd +relaxed-simd +bulk-memory +sign-extension +nontrapping-f2i +reference-types +multi-value)",
+  "opt_profile": "asc-O3s-stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8332850272582051149"
+  ],
+  "license": "MIT"
+}

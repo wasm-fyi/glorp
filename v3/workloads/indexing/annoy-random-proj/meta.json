@@ -1,0 +1,67 @@
+{
+  "name": "annoy-random-proj",
+  "category": "Indexing & Data Structures",
+  "description": "Annoy-style approximate nearest-neighbor forest recursively bisecting vector sets by random two-point hyperplanes in Wasm 3.0 memory64.",
+  "algorithm": "Random-projection hyperplane forest in memory64",
+  "data_structure": "Memory64 split-hyperplane trees + priority queue search",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 + wasm-merge (wasm32 + memory64 slab, release -O3)",
+  "opt_profile": "release-O3",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "rand_chacha",
+      "version": "0.3.1",
+      "repository": "https://github.com/rust-random/rand",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "ordered-float",
+      "version": "4.6.0",
+      "repository": "https://github.com/reem/rust-ordered-float",
+      "license": "MIT"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "repository": "https://github.com/Lokathor/bytemuck",
+      "license": "Zlib OR Apache-2.0 OR MIT"
+    },
+    {
+      "name": "rustc-hash",
+      "version": "2.1.5",
+      "repository": "https://github.com/rust-lang/rustc-hash",
+      "license": "Apache-2.0 OR MIT"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "memory64",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1655560469777712964"
+  ],
+  "license": "MIT"
+}

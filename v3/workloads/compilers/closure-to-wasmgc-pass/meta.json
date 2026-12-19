@@ -1,0 +1,33 @@
+{
+  "name": "closure-to-wasmgc-pass",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Lowers higher-order IR closures into typed WasmGC environment structs invoked directly via call_ref and return_call_ref.",
+  "algorithm": "Closure-conversion pass lowering lambdas to WasmGC structs + call_ref",
+  "data_structure": "WasmGC environment struct descriptors and typed-function-references tables",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -mtail-call + wasm-merge WasmGC)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/closure_conv.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4264136495"
+  ],
+  "license": "MIT"
+}

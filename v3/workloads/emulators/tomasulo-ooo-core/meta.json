@@ -1,0 +1,34 @@
+{
+  "name": "tomasulo-ooo-core",
+  "description": "Out-of-order superscalar processor simulator executing register renaming, Tomasulo wakeup/select, Load-Store Queue forwarding, and precise ROB commit.",
+  "category": "Emulators & Architecture Simulators",
+  "algorithm": "Tomasulo reservation stations + 64-entry ROB",
+  "data_structure": "RAT rename table + RS/ROB/LSQ + CDB broadcast bus",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (asc-optimize-stub +simd +relaxed-simd +bulk-memory +sign-extension +nontrapping-f2i +reference-types +multi-value)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5014394305843500824"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "python-mem64-arena-vm",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Executes Python-subset bytecode over large >4GB-capable `memory64` object arenas using `tail-call` direct-threaded opcode dispatch.",
+  "algorithm": "64-bit-addressable Python bytecode VM running >4GB workloads in memory64",
+  "data_structure": "64-bit object arena in `memory64`, `return_call_indirect` opcode threading, and dict/list ops",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe, +tail_call +bulk_memory)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "memory64",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15480756369887194030"
+  ],
+  "license": "MIT"
+}

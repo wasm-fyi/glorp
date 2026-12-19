@@ -1,0 +1,32 @@
+{
+  "name": "mpegts-188-packet",
+  "category": "Serialization & Data Formats",
+  "algorithm": "ISO/IEC 13818-1 MPEG-TS 188-byte packet, adaptation field, and PAT/PMT",
+  "data_structure": "Fixed 188-byte `0x47`-sync frame with `relaxed-simd` PCR bit-unpacking",
+  "description": "Packs and demuxes 188-byte MPEG Transport Stream packets, PCR adaptation timestamps, and CRC32-checked PAT/PMT tables.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:size) -> clang 23.1.7 (-Oz -mrelaxed-simd) + wasm-merge",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "multi-memory",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2915672889039527970"
+  ],
+  "license": "MIT"
+}

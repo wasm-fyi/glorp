@@ -1,0 +1,33 @@
+{
+  "name": "wasm-in-wasm-interp",
+  "description": "Wasm-in-Wasm 1.0 interpreter built in WAT using `return_call_indirect` tail-call dispatch to execute embedded Wasm MVP modules with zero host overhead.",
+  "category": "Emulators & Architecture Simulators",
+  "algorithm": "Direct-threaded tail-call Wasm 1.0 interpreter",
+  "data_structure": "Linear value/control stacks + return_call dispatch",
+  "language": "WAT",
+  "compiler": "wasm-tools parse 1.260.0 (wat-handwritten, Wasm 3.0 tail-call + typed-function-references + multi-value + branch-hinting)",
+  "opt_profile": "wat-handwritten",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "typed-function-references",
+    "multi-value",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1612180169"
+  ],
+  "license": "MIT"
+}

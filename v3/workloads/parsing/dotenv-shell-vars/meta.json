@@ -1,0 +1,30 @@
+{
+  "name": "dotenv-shell-vars",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses `.env` environment files supporting `export` prefixes, multiline quoted values, and `${VAR:-fallback}` expansion.",
+  "algorithm": "`.env` file parser with single/double/backtick quotes and `${VAR:-default}`",
+  "data_structure": "Variable-interpolation resolver in `multi-memory` environment bank",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O2) + wasm-merge (multi-memory)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10848740561344896389"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "clickhouse-native-col",
+  "category": "Serialization & Data Formats",
+  "algorithm": "ClickHouse Native columnar block wire format serializer",
+  "data_structure": "Column-major type serializers (LowCardinality, Nullable, Array) in memory64",
+  "description": "Streams ClickHouse Native columnar blocks with nested offset arrays, null-maps, and LowCardinality dictionaries in memory64.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "llvm-23",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Zig stdlib (std.hash.CityHash64, std.hash.XxHash64)",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "extended-const",
+    "bulk-memory",
+    "simd",
+    "relaxed-simd",
+    "tail-call",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6826933556554450988"
+  ],
+  "license": "MIT"
+}

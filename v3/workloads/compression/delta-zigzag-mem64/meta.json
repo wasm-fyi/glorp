@@ -1,0 +1,32 @@
+{
+  "name": "delta-zigzag-mem64",
+  "category": "Compression & Archiving",
+  "description": "Encodes multi-GB monotonic 64-bit timestamp sequences in `memory64` using second-order deltas and ZigZag varints.",
+  "algorithm": "64-bit delta-of-delta + ZigZag streaming encoder in memory64",
+  "data_structure": "64-bit monotonic timestamp buffer in `memory64` with `relaxed-simd` diffs",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3, non-lto) + clang 23.1.7 (wasm64, -mrelaxed-simd)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "relaxed-simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "600520416636363139"
+  ],
+  "license": "MIT"
+}

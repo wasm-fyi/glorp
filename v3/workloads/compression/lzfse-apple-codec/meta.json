@@ -1,0 +1,31 @@
+{
+  "name": "lzfse-apple-codec",
+  "category": "Compression & Archiving",
+  "description": "Apple LZFSE hybrid compressor and decoder combining 4-way interleaved FSE literal streams, 3-state L/M/D FSE machines (bvx2), byte-aligned LZVN blocks (bvxn), raw fallback (bvx-), Wasm 3.0 musttail return_call block dispatch, and branch-hinting fast paths.",
+  "algorithm": "Apple LZFSE finite-state entropy + LZVN hybrid block compressor",
+  "data_structure": "Dual FSE literal/LMD state machines and LZ77 match-distance tables",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mtail-call) + wasm-merge (tail-call, branch-hinting)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13854151946756871891"
+  ],
+  "license": "MIT"
+}

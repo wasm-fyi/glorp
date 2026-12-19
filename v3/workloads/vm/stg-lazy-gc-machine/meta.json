@@ -1,0 +1,33 @@
+{
+  "name": "stg-lazy-gc-machine",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Evaluates lazy Haskell-style STG code by entering WasmGC thunks via `tail-call`, pushing update frames, and blackholing cycles.",
+  "algorithm": "GHC Spineless Tagless G-machine (STG) updating WasmGC thunk blackholes",
+  "data_structure": "WasmGC `Thk`/`Con`/`Pap` heap objects and `return_call` continuation entry",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (-O3 --runtime stub --noAssert) + wasm-merge (gc, typed-function-references, tail-call)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5768622996225824682"
+  ],
+  "license": "MIT"
+}

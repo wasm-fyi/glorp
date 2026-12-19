@@ -1,0 +1,33 @@
+{
+  "name": "local-laplacian-hdr",
+  "category": "Image Processing",
+  "description": "Fast Local Laplacian Filter enhancing local micro-contrast and compressing HDR dynamic range without bright/dark edge halos.",
+  "algorithm": "Paris-Hasinoff Fast Local Laplacian remap",
+  "data_structure": "Remapped intensity-sampled Laplacian pyramid stack",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "stb_perlin + xxHash",
+    "version": "0.6 / v0.8.2",
+    "repository": "https://github.com/nothings/stb ; https://github.com/Cyan4973/xxHash",
+    "license": "MIT OR Unlicense ; BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15599600922598207171"
+  ],
+  "license": "MIT"
+}

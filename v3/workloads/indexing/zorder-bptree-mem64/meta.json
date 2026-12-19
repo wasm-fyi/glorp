@@ -1,0 +1,35 @@
+{
+  "name": "zorder-bptree-mem64",
+  "category": "Indexing, Search & Information Retrieval",
+  "description": "Bayer UB-Tree (Universal B-Tree) indexing multi-dimensional cubes along Z-order curves in memory64 with exact Z-region jump pruning.",
+  "algorithm": "UB-Tree Z-order B+Tree with Z-region next-jump",
+  "data_structure": "Memory64 B+Tree + arbitrary-dim Z-address BIGMIN",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + wasm-opt -O3",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1561300794386787451"
+  ],
+  "license": "MIT"
+}

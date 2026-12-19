@@ -1,0 +1,27 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    moon build --release --target wasm-gc
+    wasm-opt -O3 --enable-gc --enable-reference-types --enable-tail-call \
+        --enable-multivalue --enable-bulk-memory --enable-sign-ext \
+        --enable-nontrapping-float-to-int --enable-mutable-globals \
+        _build/wasm-gc/release/build/wasm_custom_section_io.wasm -o main_opt.wasm
+    wasm-tools parse src/wasm_io_v3.wat -o wasm_io_v3.wasm
+    wasm-merge main_opt.wasm glorp/wasm_custom_section_io wasm_io_v3.wasm wasm_io_v3 \
+        --enable-gc --enable-reference-types --enable-exception-handling --enable-tail-call \
+        --enable-multivalue --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int \
+        --enable-mutable-globals -o out.wasm
+    rm -rf _build main_opt.wasm wasm_io_v3.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf _build target out.wasm main_opt.wasm wasm_io_v3.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

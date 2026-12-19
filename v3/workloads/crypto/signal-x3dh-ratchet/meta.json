@@ -1,0 +1,37 @@
+{
+  "name": "signal-x3dh-ratchet",
+  "category": "Cryptography & Hashing",
+  "description": "Advances Signal Double Ratchet DH and symmetric chains while confining long-term and ephemeral keys inside non-exported multi-memory.",
+  "algorithm": "Signal X3DH + Double Ratchet in isolated multi-memory key bank",
+  "data_structure": "Root/sending/receiving HKDF chains isolated in multi-memory segment 1",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=s) + wasm-merge (multi-memory, exceptions)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "curve25519-dalek + ed25519-dalek + chacha20poly1305 + sha2 + hmac + zeroize",
+    "version": "4.1.3 / 2.2.0 / 0.10.1 / 0.10.9 / 0.12.1 / 1.9.2",
+    "repository": "https://github.com/dalek-cryptography/curve25519-dalek",
+    "license": "BSD-3-Clause OR Apache-2.0 OR MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "multi-memory",
+    "exceptions",
+    "reference-types",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1022101270603177558"
+  ],
+  "license": "MIT"
+}

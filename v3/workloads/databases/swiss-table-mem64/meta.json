@@ -1,0 +1,35 @@
+{
+  "name": "swiss-table-mem64",
+  "category": "Databases & Query Engines",
+  "description": "64-bit memory64 SwissTable key-value store executing relaxed-SIMD 16-way control-byte probing and incremental resize over large memory arenas.",
+  "algorithm": "Memory64 SwissTable with relaxed-SIMD group probe",
+  "data_structure": "64-bit offset bucket table + 16-byte ctrl metadata",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm64, -std=c++20 -O2 -msimd128 -mrelaxed-simd -mtail-call -mextended-const -mbulk-memory)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "memory64",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14492744389622854587"
+  ],
+  "license": "MIT"
+}

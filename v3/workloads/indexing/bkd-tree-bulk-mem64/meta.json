@@ -1,0 +1,39 @@
+{
+  "name": "bkd-tree-bulk-mem64",
+  "category": "Indexing & Data Structures",
+  "description": "Procopiuc Bkd-Tree dynamizing static bulk-loaded spatial KD-Trees via logarithmic-method merging in Wasm 3.0 memory64.",
+  "algorithm": "Logarithmic dynamization Bkd-Tree forest (mem64)",
+  "data_structure": "2^i-sized static KD-Tree forest in memory64 slabs",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm64, -O3 -msimd128 -mrelaxed-simd -mtail-call -mextended-const)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "memory64",
+    "tail-call",
+    "exceptions",
+    "branch-hinting"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "51804294841547628"
+  ],
+  "license": "MIT"
+}

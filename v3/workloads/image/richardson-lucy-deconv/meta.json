@@ -1,0 +1,38 @@
+{
+  "name": "richardson-lucy-deconv",
+  "category": "Image Processing",
+  "description": "Damped Richardson-Lucy iterative blind/non-blind image deconvolution restoring motion-blurred and out-of-focus images with ringing suppression.",
+  "algorithm": "Accelerated Richardson-Lucy PSF deconvolution",
+  "data_structure": "2D FFT convolution planes + damped Lucy update",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "tail-call",
+    "extended-const",
+    "multi-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2865258064421641435"
+  ],
+  "license": "MIT"
+}

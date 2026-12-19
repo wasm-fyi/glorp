@@ -1,0 +1,5 @@
+name = "glorp/smalltalk_bluebook_vm_emul_v3"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Smalltalk-80 BlueBook bytecode VM utilizing WasmGC object headers, block closures, and polymorphic inline caches (PIC)"

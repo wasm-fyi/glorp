@@ -1,0 +1,5 @@
+name = "glorp/wavelet_trie_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Grossi Wavelet Trie indexing dynamic sequences of variable-length bit-strings with rank, select, and prefix-count operations on WasmGC"

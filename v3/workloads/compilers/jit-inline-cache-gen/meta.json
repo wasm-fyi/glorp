@@ -1,0 +1,32 @@
+{
+  "name": "jit-inline-cache-gen",
+  "description": "Synthesizes compact polymorphic inline-cache dispatch bytecode using WasmGC br_on_cast shape guards and typed call_ref, and executes 4-entry PIC fallback chains with monomorphic/polymorphic/megamorphic promotion.",
+  "category": "Compilers, IR & Analyzers",
+  "algorithm": "Dynamic-language polymorphic inline-cache br_on_cast stub generator",
+  "data_structure": "WasmGC shape-check stub emitter generating 4-entry PIC fallback chains",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2) + wasm-merge (WasmGC)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/pic_emitter.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5725691577264064717"
+  ],
+  "license": "MIT"
+}

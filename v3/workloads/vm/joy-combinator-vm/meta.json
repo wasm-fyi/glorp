@@ -1,0 +1,33 @@
+{
+  "name": "joy-combinator-vm",
+  "category": "Virtual Machines & Interpreters",
+  "description": "Evaluates pure Joy stack programs manipulating first-class quoted lists with `tail-call` combinator recursion.",
+  "algorithm": "Joy concatenative functional stack-quotations evaluator",
+  "data_structure": "WasmGC linked quotation lists and `linrec`/`binrec`/`ifte` combinators",
+  "language": "C",
+  "compiler": "clang 20.1.8 (--target=wasm32 -O3 -mtail-call) + wasm-merge (WasmGC, tail-call)",
+  "opt_profile": "llvm-20",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2177366726"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "utf8-relaxed-simd",
+  "description": "Validates UTF-8 byte sequences and counts Unicode scalar values using relaxed-simd swizzles and relaxed_laneselect.",
+  "category": "Text, Parsing & Lexing",
+  "algorithm": "UTF-8 surrogate/overlong validator exploiting relaxed-simd laneselect",
+  "data_structure": "16-byte relaxed-simd i8x16.relaxed_laneselect range-check pipeline",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse) + wasm-opt 130 (-O2)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "relaxed-simd",
+    "extended-const",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11052504502137946054"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "cdc6600-scoreboard",
+  "category": "Emulators & Architecture Simulators",
+  "description": "CDC 6600 mainframe emulator implementing Thornton's dynamic instruction scoreboard for RAW/WAR/WAW hazards across 10 independent functional units.",
+  "algorithm": "Thornton scoreboard hazard tracker + 10 PPUs",
+  "data_structure": "8 X/A/B register sets + scoreboard unit table",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (asc-optimize-stub +simd +relaxed-simd +bulk-memory +sign-extension +nontrapping-f2i +reference-types +multi-value)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11542037909247759291"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "dhcp-options-tlv",
+  "category": "Serialization & Data Formats",
+  "algorithm": "RFC 2131/3315 DHCPv4 BOOTP options TLV and overload-file codec",
+  "data_structure": "Option-82 sub-option TLV builder and branch-hinting pad/end handling",
+  "description": "Serializes and parses DHCPv4 BOOTP headers and chained variable-length option TLVs with strict length-check exceptions.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, opt-level=2) + wasm-merge (exceptions, branch-hinting)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "byteorder + xxhash-rust",
+    "version": "1.5.1 / 0.8.21",
+    "repository": "https://github.com/BurntSushi/byteorder",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "branch-hinting",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value",
+    "reference-types",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13791039468298757577"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "spectral-matting-lap",
+  "category": "Image Codecs & Processing",
+  "description": "Levin Closed-Form Alpha Matting solving a sparse Matting Laplacian linear system via Preconditioned Conjugate Gradient.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const -mtail-call)",
+  "opt_profile": "-O3",
+  "complexity": "mega",
+  "upstream": {
+    "name": "stb_perlin",
+    "version": "0.6",
+    "repository": "https://github.com/nothings/stb",
+    "license": "MIT / Unlicense"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "simd128",
+    "relaxed-simd",
+    "bulk-memory",
+    "extended-const",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "781969653546987932"
+  ],
+  "license": "MIT"
+}

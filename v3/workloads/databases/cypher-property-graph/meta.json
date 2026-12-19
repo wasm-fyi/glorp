@@ -1,0 +1,35 @@
+{
+  "name": "cypher-property-graph",
+  "category": "Databases & Query Engines",
+  "description": "OpenCypher-subset property graph query engine executing variable-length path patterns, label filtering, and property projections on WasmGC.",
+  "algorithm": "CSR edge-join + WasmGC node/edge property maps",
+  "data_structure": "Typed WasmGC vertex/edge structs + CSR adj indices",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm-gc)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "moonbitlang/core",
+    "version": "0.1.20261207",
+    "repository": "https://github.com/moonbitlang/core",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3735879683"
+  ],
+  "license": "MIT"
+}

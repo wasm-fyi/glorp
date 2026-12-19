@@ -1,0 +1,31 @@
+{
+  "name": "crle-chunk-rle-exn",
+  "category": "Compression & Archiving",
+  "description": "Decodes run-length frames while raising typed Wasm `exceptions` immediately upon truncated runs or output-buffer overrun.",
+  "algorithm": "Strict Chunked RLE decoder with Wasm exception overflow traps",
+  "data_structure": "Bounded-length packet reader and typed `exception` mismatch tags",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm32, -O2, -mtail-call) + wasm-merge (exceptions, tail-call)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17537257030288213861"
+  ],
+  "license": "MIT"
+}

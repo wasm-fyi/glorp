@@ -1,0 +1,5 @@
+name = "glorp/llvm_ir_text_parser"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Textual LLVM IR (.ll) SSA instruction parser and CFG/phi/GEP analyzer targeting Wasm 3.0 GC"

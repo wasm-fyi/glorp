@@ -1,0 +1,37 @@
+{
+  "name": "critbit-tree-gc",
+  "category": "Indexing & Data Structures",
+  "description": "Bernstein Crit-bit binary radix trie discriminating variable-length byte strings at the exact first differing bit using WasmGC nodes.",
+  "algorithm": "Bernstein Crit-bit byte/bit radix tree (WasmGC)",
+  "data_structure": "WasmGC internal crit-bit nodes + leaf string refs",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (wasm-gc, --release)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "typed-function-references",
+    "tail-call",
+    "exceptions",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12784346796386519676"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,5 @@
+name = "glorp/datalog_semi_naive"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Bottom-up semi-naive stratified Datalog fixpoint engine with indexed trie joins on Wasm 3.0 GC"
