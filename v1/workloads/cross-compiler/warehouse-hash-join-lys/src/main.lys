@@ -1,0 +1,78 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Build-side chaining and grouped fact/dimension aggregation with duplicate keys.
+val heads = bytes(4096 as u32)
+val links = bytes(12288 as u32)
+val sku = bytes(12288 as u32)
+val price = bytes(12288 as u32)
+val totals = bytes(384 as u32)
+val counts = bytes(384 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var week = 0
+  loop {
+    if ((week < 18) == false) { break }
+    var i = 0
+    loop {
+      if ((i < 1024) == false) { break }
+      i32.store(heads.ptr as ref, -1, (i * 4) as u32)
+      i = i + 1
+      continue
+    }
+    i = 0
+    loop {
+      if ((i < 96) == false) { break }
+      i32.store(totals.ptr as ref, 0, (i * 4) as u32)
+      i32.store(counts.ptr as ref, 0, (i * 4) as u32)
+      i = i + 1
+      continue
+    }
+    i = 0
+    loop {
+      if ((i < 3072) == false) { break }
+      var key = (i * 853 + (i / 9) * 149 + week * 67) % 2707
+      var slot = (key * 677) % 1024
+      i32.store(sku.ptr as ref, key, (i * 4) as u32)
+      i32.store(price.ptr as ref, (i * 557 + week * 17) % 1909 + 1, (i * 4) as u32)
+      i32.store(links.ptr as ref, i32.load(heads.ptr as ref, (slot * 4) as u32), (i * 4) as u32)
+      i32.store(heads.ptr as ref, i, (slot * 4) as u32)
+      i = i + 1
+      continue
+    }
+    i = 0
+    loop {
+      if ((i < 8192) == false) { break }
+      var key = (i * 619 + (i / 21) * 411 + week * 107) % 3019
+      var quantity = ((i * 17) % 23) + 1
+      var record = i32.load(heads.ptr as ref, ((key * 677) % 1024 * 4) as u32)
+      var region = (i / 63) % 12
+      loop {
+        if ((record >= 0) == false) { break }
+        if (i32.load(sku.ptr as ref, (record * 4) as u32) == key) {
+          var group = region * 8 + (record * 11 + week) % 8
+          i32.store(totals.ptr as ref, i32.load(totals.ptr as ref, (group * 4) as u32) + i32.load(price.ptr as ref, (record * 4) as u32) * quantity, (group * 4) as u32)
+          i32.store(counts.ptr as ref, i32.load(counts.ptr as ref, (group * 4) as u32) + 1, (group * 4) as u32)
+        }
+        record = i32.load(links.ptr as ref, (record * 4) as u32)
+        continue
+      }
+      i = i + 1
+      continue
+    }
+    i = 0
+    loop {
+      if ((i < 96) == false) { break }
+      digest = mix(digest, i32.load(totals.ptr as ref, (i * 4) as u32))
+      digest = mix(digest, i32.load(counts.ptr as ref, (i * 4) as u32))
+      i = i + 1
+      continue
+    }
+    week = week + 1
+    continue
+  }
+  digest
+}

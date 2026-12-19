@@ -1,0 +1,105 @@
+module Workload
+from "array" include Array
+from "runtime/unsafe/wasmi32" include WasmI32
+
+// All fixture operands and quotients fit in Grain's immediate Number range.
+@unsafe
+let idiv = (a: Number, b: Number) => {
+  use WasmI32.{ (>>), (<<), (/), (|) }
+  let dividend = WasmI32.fromGrain(a) >> 1n
+  let divisor = WasmI32.fromGrain(b) >> 1n
+  WasmI32.toGrain(((dividend / divisor) << 1n) | 1n): Number
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Aho-Corasick matching over symbol streams with inherited suffix matches.
+let edge = Array.make(16384, 0)
+let fallback_links = Array.make(1024, 0)
+let output = Array.make(1024, 0)
+let queue = Array.make(1024, 0)
+let symbol = (word, offset, dictionary) => {
+  return ((idiv(word, (offset + 1))) * 37 + (word % (offset + 3)) * 53 + offset * dictionary) % 16
+}
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut dictionary = 0
+  while (dictionary < 16) {
+    let mut i = 0
+    while (i < 16384) {
+      Array.set(i, 0, edge)
+      i = i + 1
+    }
+    i = 0
+    while (i < 1024) {
+      Array.set(i, 0, fallback_links)
+      Array.set(i, 0, output)
+      i = i + 1
+    }
+    let mut nodes = 1
+    let mut word = 0
+    while (word < 96) {
+      let mut length = 2 + (word + dictionary) % 8
+      let mut pos = 0
+      let mut state = 0
+      while (pos < length) {
+        let mut key = state * 16 + symbol(word, pos, dictionary)
+        if (edge[key] == 0) {
+          Array.set(key, nodes, edge)
+          nodes = nodes + 1
+        }
+        state = edge[key]
+        pos = pos + 1
+      }
+      Array.set(state, output[state] + word + 1, output)
+      word = word + 1
+    }
+    let mut read = 0
+    let mut written = 0
+    i = 0
+    while (i < 16) {
+      if (edge[i] != 0) {
+        Array.set(written, edge[i], queue)
+        written = written + 1
+      }
+      i = i + 1
+    }
+    while (read < written) {
+      let mut node = queue[read]
+      read = read + 1
+      i = 0
+      while (i < 16) {
+        let mut slot = node * 16 + i
+        let mut next = edge[slot]
+        let mut fallback = edge[fallback_links[node] * 16 + i]
+        if (next == 0) {
+          Array.set(slot, fallback, edge)
+        } else {
+          Array.set(next, fallback, fallback_links)
+          Array.set(next, output[next] + output[fallback], output)
+          Array.set(written, next, queue)
+          written = written + 1
+        }
+        i = i + 1
+      }
+    }
+    let mut state = 0
+    i = 0
+    while (i < 16384) {
+      let mut slot = i % 29
+      let mut word = (idiv(i, 29) * 37 + dictionary * 13) % 96
+      let mut ch = (idiv((i * 893 + (idiv(i, 7)) * 71), 13)) % 16
+      if (slot < 2 + (word + dictionary) % 8) {
+        ch = symbol(word, slot, dictionary)
+      }
+      state = edge[state * 16 + ch]
+      digest = mix(digest, output[state])
+      i = i + 1
+    }
+    dictionary = dictionary + 1
+  }
+  return digest
+}

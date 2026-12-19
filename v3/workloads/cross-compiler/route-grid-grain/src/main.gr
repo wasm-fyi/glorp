@@ -1,0 +1,68 @@
+module Workload
+from "array" include Array
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Dijkstra routing over a directed cost grid with intermittent blocked roads.
+let dist = Array.make(768, 0)
+let todo = Array.make(768, 0)
+let relax = (here, there, weight) => {
+  if (todo[there] == 0 && dist[here] + weight < dist[there]) {
+    Array.set(there, dist[here] + weight, dist)
+  }
+  return 0
+}
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut source = 0
+  while (source < 8) {
+    let mut i = 0
+    while (i < 768) {
+      Array.set(i, 100000, dist)
+      Array.set(i, 0, todo)
+      i = i + 1
+    }
+    Array.set(source * 91, 0, dist)
+    let mut work = 0
+    while (work < 768) {
+      let mut here = (0 - 1)
+      let mut best = 100000
+      i = 0
+      while (i < 768) {
+        if (todo[i] == 0 && dist[i] < best) {
+          here = i
+          best = dist[i]
+        }
+        i = i + 1
+      }
+      if (here < 0) {
+        break
+      }
+      Array.set(here, 1, todo)
+      let mut cost = (here * 97 + source * 11) % 31
+      if (here % 32 != 0 && cost != 5) {
+        ignore(relax(here, here - 1, cost + 1))
+      }
+      if (here % 32 != 31 && cost != 7) {
+        ignore(relax(here, here + 1, cost + 3))
+      }
+      if (here >= 32 && cost != 11) {
+        ignore(relax(here, here - 32, (cost * 3) % 19 + 2))
+      }
+      if (here < 736 && cost != 13) {
+        ignore(relax(here, here + 32, (cost * 7) % 23 + 1))
+      }
+      work = work + 1
+    }
+    i = 0
+    while (i < 768) {
+      digest = mix(digest, dist[i])
+      i = i + 1
+    }
+    source = source + 1
+  }
+  return digest
+}

@@ -1,0 +1,33 @@
+{
+  "name": "warehouse-hash-join-onyx",
+  "description": "Build-side chaining and grouped fact/dimension aggregation with duplicate keys.",
+  "category": "Cross-Compiler Suites",
+  "language": "Onyx",
+  "compiler": "onyx v2611-beta",
+  "backend_family": "onyx-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "onyx-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "warehouse-hash-join",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.onyx",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15999026"
+  ],
+  "license": "MIT"
+}

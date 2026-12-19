@@ -1,0 +1,72 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Stable sort, binary-search predecessor index, DP and optimal job reconstruction.
+global mut start: Array<i32> = Array::<i32>::new(384);
+global mut finish: Array<i32> = Array::<i32>::new(384);
+global mut reward: Array<i32> = Array::<i32>::new(384);
+global mut prev: Array<i32> = Array::<i32>::new(384);
+global mut optimum: Array<i32> = Array::<i32>::new(385);
+global mut take: Array<i32> = Array::<i32>::new(384);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut calendar = 0;
+  while (calendar < 60) {
+    let mut i = 0;
+    while (i < 384) {
+      let mut s = (i * 941 + (i / 17) * 53 + calendar * 829) % 4096;
+      let mut e = s + (i * i + calendar * 23) % 127 + 1;
+      let mut w = (i * 127 + calendar * (i % 19)) % 281 + 1;
+      let mut j = i;
+      while (j > 0 && finish[j - 1] > e) {
+        finish.set(j, finish[j - 1]);
+        reward.set(j, reward[j - 1]);
+        start.set(j, start[j - 1]);
+        j = j - 1;
+      }
+      finish.set(j, e);
+      reward.set(j, w);
+      start.set(j, s);
+      i = i + 1;
+    }
+    optimum.set(0, 0);
+    i = 0;
+    while (i < 384) {
+      let mut lo = 0;
+      let mut hi = i;
+      while (lo < hi) {
+        let mut mid = (lo + hi) / 2;
+        if (finish[mid] <= start[i]) {
+          lo = mid + 1;
+        } else {
+          hi = mid;
+        }
+      }
+      prev.set(i, lo);
+      let mut gain = reward[i] + optimum[lo];
+      take.set(i, 0);
+      optimum.set(i + 1, optimum[i]);
+      if (gain > optimum[i]) {
+        take.set(i, 1);
+        optimum.set(i + 1, gain);
+      }
+      i = i + 1;
+    }
+    i = 384;
+    digest = mix(digest, optimum[i]);
+    while (i > 0) {
+      let mut j = i - 1;
+      if (take[j] != 0) {
+        digest = mix(digest, start[j]);
+        digest = mix(digest, finish[j]);
+        i = prev[j];
+      } else {
+        i = j;
+      }
+    }
+    calendar = calendar + 1;
+  }
+  return digest;
+}

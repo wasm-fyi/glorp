@@ -1,0 +1,8 @@
+build:
+    clang --target=wasm32 -mcpu=mvp -O3 -fno-builtin -nostdlib -Wl,--no-entry -Wl,--export=benchmark -Wl,--strip-all src/main.c -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -f out.wasm

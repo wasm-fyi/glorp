@@ -1,0 +1,33 @@
+{
+  "name": "telemetry-lzss-wx",
+  "description": "Greedy LZSS over a 256-byte window with 4..31 byte overlapping matches.",
+  "category": "Cross-Compiler Suites",
+  "language": "WX",
+  "compiler": "wx 0.10.0",
+  "backend_family": "wx-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "wx-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "telemetry-lzss",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wx",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6290221"
+  ],
+  "license": "MIT"
+}

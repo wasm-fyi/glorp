@@ -1,0 +1,98 @@
+#[memory_limits{ min_pages: 3, max_pages: 3 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Union-find labeling of islands in tiled categorical terrain with per-region bounds.
+const label_base: u32 = 0;
+const size_base: u32 = 38400;
+const mins_base: u32 = 76800;
+const maxs_base: u32 = 115200;
+func root(x: i32) -> i32 {
+  local mut node: i32 = x;
+  loop {
+    if (!(scratch_cell(label_base, node).* != node)) { break };
+    scratch_cell(label_base, node).* = scratch_cell(label_base, scratch_cell(label_base, node).*).*;
+    node = scratch_cell(label_base, node).*;
+  };
+  return node;
+}
+func merge(first: i32, second: i32) -> i32 {
+  local mut a: i32 = root(first);
+  local mut b: i32 = root(second);
+  if (a != b) {
+    if (scratch_cell(size_base, b).* > scratch_cell(size_base, a).* || (scratch_cell(size_base, b).* == scratch_cell(size_base, a).* && b < a)) {
+      local mut temp: i32 = a;
+      a = b;
+      b = temp;
+    };
+    scratch_cell(label_base, b).* = a;
+    scratch_cell(size_base, a).* = scratch_cell(size_base, a).* + scratch_cell(size_base, b).*;
+    if (scratch_cell(mins_base, b).* < scratch_cell(mins_base, a).*) {
+      scratch_cell(mins_base, a).* = scratch_cell(mins_base, b).*;
+    };
+    if (scratch_cell(maxs_base, b).* > scratch_cell(maxs_base, a).*) {
+      scratch_cell(maxs_base, a).* = scratch_cell(maxs_base, b).*;
+    };
+  };
+  return 0;
+}
+func land(p: i32, season: i32) -> i32 {
+  local mut x: i32 = p % 120;
+  local mut y: i32 = p / 120;
+  return (((x / 9) * (y / 7) * 5 + (x * 79 + y * 43 + season * 37) % 53) % 37) / 17;
+}
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut season: i32 = 0;
+  loop {
+    if (!(season < 30)) { break };
+    local mut p: i32 = 0;
+    loop {
+      if (!(p < 9600)) { break };
+      scratch_cell(label_base, p).* = p;
+      scratch_cell(size_base, p).* = 1;
+      scratch_cell(mins_base, p).* = p;
+      scratch_cell(maxs_base, p).* = p;
+      p = p + 1;
+    };
+    p = 0;
+    loop {
+      if (!(p < 9600)) { break };
+      local mut h: i32 = land(p, season);
+      if (h != 0) {
+        if (p % 120 != 0 && land(p - 1, season) == h) {
+          _ = merge(p, p - 1);
+        };
+        if (p >= 120 && land(p - 120, season) == h) {
+          _ = merge(p, p - 120);
+        };
+      };
+      p = p + 1;
+    };
+    p = 0;
+    loop {
+      if (!(p < 9600)) { break };
+      if (land(p, season) != 0) {
+        local mut r: i32 = root(p);
+        if (p == scratch_cell(mins_base, r).*) {
+          digest = mix(digest, p);
+          digest = mix(digest, scratch_cell(size_base, r).*);
+          digest = mix(digest, scratch_cell(maxs_base, r).*);
+        };
+      };
+      p = p + 1;
+    };
+    season = season + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

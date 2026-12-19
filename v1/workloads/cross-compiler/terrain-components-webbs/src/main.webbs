@@ -1,0 +1,93 @@
+default_memory 3 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Union-find labeling of islands in tiled categorical terrain with per-region bounds.
+label: ptr i32 = 0
+size: ptr i32 = 9600
+mins: ptr i32 = 19200
+maxs: ptr i32 = 28800
+root: fn (x: i32) i32 {
+  node: i32 = x
+  loop {
+    if ((label[node] != node) == 0) break
+    label[node] = label[label[node]]
+    node = label[node]
+  }
+  return node
+}
+merge: fn (first: i32, second: i32) i32 {
+  a: i32 = root(first)
+  b: i32 = root(second)
+  if (a != b) {
+    if (size[b] > size[a] or (size[b] == size[a] and b < a)) {
+      temp: i32 = a
+      a = b
+      b = temp
+    }
+    label[b] = a
+    size[a] = size[a] + size[b]
+    if (mins[b] < mins[a]) {
+      mins[a] = mins[b]
+    }
+    if (maxs[b] > maxs[a]) {
+      maxs[a] = maxs[b]
+    }
+  }
+  return 0
+}
+land: fn (p: i32, season: i32) i32 {
+  x: i32 = p % 120
+  y: i32 = p / 120
+  return (((x / 9) * (y / 7) * 5 + (x * 79 + y * 43 + season * 37) % 53) % 37) / 17
+}
+benchmark: fn () i32 {
+  digest: i32 = 17
+  season: i32 = 0
+  loop {
+    if ((season < 30) == 0) break
+    p: i32 = 0
+    loop {
+      if ((p < 9600) == 0) break
+      label[p] = p
+      size[p] = 1
+      mins[p] = p
+      maxs[p] = p
+      p = p + 1
+    }
+    p = 0
+    loop {
+      if ((p < 9600) == 0) break
+      h: i32 = land(p, season)
+      if (h != 0) {
+        if (p % 120 != 0 and land(p - 1, season) == h) {
+          merge(p, p - 1)
+        }
+        if (p >= 120 and land(p - 120, season) == h) {
+          merge(p, p - 120)
+        }
+      }
+      p = p + 1
+    }
+    p = 0
+    loop {
+      if ((p < 9600) == 0) break
+      if (land(p, season) != 0) {
+        r: i32 = root(p)
+        if (p == mins[r]) {
+          digest = mix(digest, p)
+          digest = mix(digest, size[r])
+          digest = mix(digest, maxs[r])
+        }
+      }
+      p = p + 1
+    }
+    season = season + 1
+  }
+  return digest
+}
+
+export benchmark

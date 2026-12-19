@@ -1,0 +1,74 @@
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Stable sort, binary-search predecessor index, DP and optimal job reconstruction.
+const start: i32[] = 0;
+const finish: i32[] = 1536;
+const reward: i32[] = 3072;
+const prev: i32[] = 4608;
+const optimum: i32[] = 6144;
+const take: i32[] = 7684;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let calendar: i32 = 0;
+  while (calendar < 60) {
+    let i: i32 = 0;
+    while (i < 384) {
+      let s: i32 = (i * 941 + (i / 17) * 53 + calendar * 829) % 4096;
+      let e: i32 = s + (i * i + calendar * 23) % 127 + 1;
+      let w: i32 = (i * 127 + calendar * (i % 19)) % 281 + 1;
+      let j: i32 = i;
+      while (j > 0 && finish[j - 1] > e) {
+        finish[j] = finish[j - 1];
+        reward[j] = reward[j - 1];
+        start[j] = start[j - 1];
+        j = j - 1;
+      }
+      finish[j] = e;
+      reward[j] = w;
+      start[j] = s;
+      i = i + 1;
+    }
+    optimum[0] = 0;
+    i = 0;
+    while (i < 384) {
+      let lo: i32 = 0;
+      let hi: i32 = i;
+      while (lo < hi) {
+        let mid: i32 = (lo + hi) / 2;
+        if (finish[mid] <= start[i]) {
+          lo = mid + 1;
+        } else {
+          hi = mid;
+        }
+      }
+      prev[i] = lo;
+      let gain: i32 = reward[i] + optimum[lo];
+      take[i] = 0;
+      optimum[i + 1] = optimum[i];
+      if (gain > optimum[i]) {
+        take[i] = 1;
+        optimum[i + 1] = gain;
+      }
+      i = i + 1;
+    }
+    i = 384;
+    digest = mix(digest, optimum[i]);
+    while (i > 0) {
+      let j: i32 = i - 1;
+      if (take[j] != 0) {
+        digest = mix(digest, start[j]);
+        digest = mix(digest, finish[j]);
+        i = prev[j];
+      } else {
+        i = j;
+      }
+    }
+    calendar = calendar + 1;
+  }
+  return digest;
+}

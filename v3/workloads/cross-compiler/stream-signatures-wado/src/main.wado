@@ -1,0 +1,92 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Aho-Corasick matching over symbol streams with inherited suffix matches.
+global mut edge: Array<i32> = Array::<i32>::new(16384);
+global mut fail: Array<i32> = Array::<i32>::new(1024);
+global mut output: Array<i32> = Array::<i32>::new(1024);
+global mut queue: Array<i32> = Array::<i32>::new(1024);
+fn symbol(word: i32, offset: i32, dictionary: i32) -> i32 {
+  return ((word / (offset + 1)) * 37 + (word % (offset + 3)) * 53 + offset * dictionary) % 16;
+}
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut dictionary = 0;
+  while (dictionary < 16) {
+    let mut i = 0;
+    while (i < 16384) {
+      edge.set(i, 0);
+      i = i + 1;
+    }
+    i = 0;
+    while (i < 1024) {
+      fail.set(i, 0);
+      output.set(i, 0);
+      i = i + 1;
+    }
+    let mut nodes = 1;
+    let mut word = 0;
+    while (word < 96) {
+      let mut length = 2 + (word + dictionary) % 8;
+      let mut pos = 0;
+      let mut state = 0;
+      while (pos < length) {
+        let mut key = state * 16 + symbol(word, pos, dictionary);
+        if (edge[key] == 0) {
+          edge.set(key, nodes);
+          nodes = nodes + 1;
+        }
+        state = edge[key];
+        pos = pos + 1;
+      }
+      output.set(state, output[state] + word + 1);
+      word = word + 1;
+    }
+    let mut read = 0;
+    let mut written = 0;
+    i = 0;
+    while (i < 16) {
+      if (edge[i] != 0) {
+        queue.set(written, edge[i]);
+        written = written + 1;
+      }
+      i = i + 1;
+    }
+    while (read < written) {
+      let mut node = queue[read];
+      read = read + 1;
+      i = 0;
+      while (i < 16) {
+        let mut slot = node * 16 + i;
+        let mut next = edge[slot];
+        let mut fallback = edge[fail[node] * 16 + i];
+        if (next == 0) {
+          edge.set(slot, fallback);
+        } else {
+          fail.set(next, fallback);
+          output.set(next, output[next] + output[fallback]);
+          queue.set(written, next);
+          written = written + 1;
+        }
+        i = i + 1;
+      }
+    }
+    let mut state = 0;
+    i = 0;
+    while (i < 16384) {
+      let mut slot = i % 29;
+      let mut word = (i / 29 * 37 + dictionary * 13) % 96;
+      let mut ch = ((i * 893 + (i / 7) * 71) / 13) % 16;
+      if (slot < 2 + (word + dictionary) % 8) {
+        ch = symbol(word, slot, dictionary);
+      }
+      state = edge[state * 16 + ch];
+      digest = mix(digest, output[state]);
+      i = i + 1;
+    }
+    dictionary = dictionary + 1;
+  }
+  return digest;
+}

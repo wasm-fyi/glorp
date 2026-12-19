@@ -1,0 +1,98 @@
+#[memory_limits{ min_pages: 12, max_pages: 12 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Weighted edit distance and edit-script reconstruction for document revisions.
+const left_base: u32 = 0;
+const right_base: u32 = 1280;
+const score_base: u32 = 2484;
+const step_base: u32 = 391536;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut revision: i32 = 0;
+  loop {
+    if (!(revision < 12)) { break };
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 320)) { break };
+      scratch_cell(left_base, i).* = ((i / 7) * 8191 + i * 131 + revision * (i % 43)) % 79;
+      i = i + 1;
+    };
+    local mut j: i32 = 0;
+    loop {
+      if (!(j < 301)) { break };
+      scratch_cell(right_base, j).* = scratch_cell(left_base, j + (j / 63) * 3).*;
+      if ((j + revision) % 11 == 0) {
+        scratch_cell(right_base, j).* = (scratch_cell(right_base, j).* + j) % 79;
+      };
+      j = j + 1;
+    };
+    i = 0;
+    loop {
+      if (!(i <= 320)) { break };
+      scratch_cell(score_base, i * 302).* = i * 3;
+      scratch_cell(step_base, i * 302).* = 1;
+      i = i + 1;
+    };
+    j = 0;
+    loop {
+      if (!(j <= 301)) { break };
+      scratch_cell(score_base, j).* = j * 4;
+      scratch_cell(step_base, j).* = 2;
+      j = j + 1;
+    };
+    i = 1;
+    loop {
+      if (!(i <= 320)) { break };
+      j = 1;
+      loop {
+        if (!(j <= 301)) { break };
+        local mut cell: i32 = i * 302 + j;
+        local mut subCost: i32 = 6;
+        if (scratch_cell(left_base, i - 1).* == scratch_cell(right_base, j - 1).*) {
+          subCost = 0;
+        };
+        local mut best: i32 = scratch_cell(score_base, cell - 303).* + subCost;
+        local mut move: i32 = 0;
+        if (scratch_cell(score_base, cell - 302).* + 3 < best) {
+          best = scratch_cell(score_base, cell - 302).* + 3;
+          move = 1;
+        };
+        if (scratch_cell(score_base, cell - 1).* + 4 < best) {
+          best = scratch_cell(score_base, cell - 1).* + 4;
+          move = 2;
+        };
+        scratch_cell(score_base, cell).* = best;
+        scratch_cell(step_base, cell).* = move;
+        j = j + 1;
+      };
+      i = i + 1;
+    };
+    i = 320;
+    j = 301;
+    digest = mix(digest, scratch_cell(score_base, i * 302 + j).*);
+    loop {
+      if (!(i != 0 || j != 0)) { break };
+      local mut move: i32 = scratch_cell(step_base, i * 302 + j).*;
+      digest = mix(digest, move);
+      if (move != 2) {
+        i = i - 1;
+      };
+      if (move != 1) {
+        j = j - 1;
+      };
+    };
+    revision = revision + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

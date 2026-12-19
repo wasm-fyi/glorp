@@ -1,0 +1,87 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Stable sort, binary-search predecessor index, DP and optimal job reconstruction.
+const start_base: u32 = 0;
+const finish_base: u32 = 1536;
+const reward_base: u32 = 3072;
+const prev_base: u32 = 4608;
+const optimum_base: u32 = 6144;
+const take_base: u32 = 7684;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut calendar: i32 = 0;
+  loop {
+    if (!(calendar < 60)) { break };
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 384)) { break };
+      local mut s: i32 = (i * 941 + (i / 17) * 53 + calendar * 829) % 4096;
+      local mut e: i32 = s + (i * i + calendar * 23) % 127 + 1;
+      local mut w: i32 = (i * 127 + calendar * (i % 19)) % 281 + 1;
+      local mut j: i32 = i;
+      loop {
+        if (!(j > 0 && scratch_cell(finish_base, j - 1).* > e)) { break };
+        scratch_cell(finish_base, j).* = scratch_cell(finish_base, j - 1).*;
+        scratch_cell(reward_base, j).* = scratch_cell(reward_base, j - 1).*;
+        scratch_cell(start_base, j).* = scratch_cell(start_base, j - 1).*;
+        j = j - 1;
+      };
+      scratch_cell(finish_base, j).* = e;
+      scratch_cell(reward_base, j).* = w;
+      scratch_cell(start_base, j).* = s;
+      i = i + 1;
+    };
+    scratch_cell(optimum_base, 0).* = 0;
+    i = 0;
+    loop {
+      if (!(i < 384)) { break };
+      local mut lo: i32 = 0;
+      local mut hi: i32 = i;
+      loop {
+        if (!(lo < hi)) { break };
+        local mut mid: i32 = (lo + hi) / 2;
+        if (scratch_cell(finish_base, mid).* <= scratch_cell(start_base, i).*) {
+          lo = mid + 1;
+        } else {
+          hi = mid;
+        };
+      };
+      scratch_cell(prev_base, i).* = lo;
+      local mut gain: i32 = scratch_cell(reward_base, i).* + scratch_cell(optimum_base, lo).*;
+      scratch_cell(take_base, i).* = 0;
+      scratch_cell(optimum_base, i + 1).* = scratch_cell(optimum_base, i).*;
+      if (gain > scratch_cell(optimum_base, i).*) {
+        scratch_cell(take_base, i).* = 1;
+        scratch_cell(optimum_base, i + 1).* = gain;
+      };
+      i = i + 1;
+    };
+    i = 384;
+    digest = mix(digest, scratch_cell(optimum_base, i).*);
+    loop {
+      if (!(i > 0)) { break };
+      local mut j: i32 = i - 1;
+      if (scratch_cell(take_base, j).* != 0) {
+        digest = mix(digest, scratch_cell(start_base, j).*);
+        digest = mix(digest, scratch_cell(finish_base, j).*);
+        i = scratch_cell(prev_base, j).*;
+      } else {
+        i = j;
+      };
+    };
+    calendar = calendar + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

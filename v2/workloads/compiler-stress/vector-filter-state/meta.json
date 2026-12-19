@@ -1,0 +1,28 @@
+{
+  "name": "vector-filter-state",
+  "description": "A 40-channel fixed-point filter with SIMD, GP and floating-point loop state, tuple merges and page-boundary aliasing.",
+  "language": "WAT",
+  "category": "Compiler Stress",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "backend_family": "wat-handcrafted",
+  "backend_kind": "handcrafted",
+  "intermediate_representation": "wat",
+  "runtime_model": "linear-memory",
+  "provenance": "adversarial-stress",
+  "complexity": "heavy",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "multi-value",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/generate.py",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3069600163"
+  ],
+  "license": "MIT"
+}

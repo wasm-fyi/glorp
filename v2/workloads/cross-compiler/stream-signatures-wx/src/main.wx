@@ -1,0 +1,110 @@
+#[memory_limits{ min_pages: 2, max_pages: 2 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Aho-Corasick matching over symbol streams with inherited suffix matches.
+const edge_base: u32 = 0;
+const fail_base: u32 = 65536;
+const output_base: u32 = 69632;
+const queue_base: u32 = 73728;
+func symbol(word: i32, offset: i32, dictionary: i32) -> i32 {
+  return ((word / (offset + 1)) * 37 + (word % (offset + 3)) * 53 + offset * dictionary) % 16;
+}
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut dictionary: i32 = 0;
+  loop {
+    if (!(dictionary < 16)) { break };
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 16384)) { break };
+      scratch_cell(edge_base, i).* = 0;
+      i = i + 1;
+    };
+    i = 0;
+    loop {
+      if (!(i < 1024)) { break };
+      scratch_cell(fail_base, i).* = 0;
+      scratch_cell(output_base, i).* = 0;
+      i = i + 1;
+    };
+    local mut nodes: i32 = 1;
+    local mut word: i32 = 0;
+    loop {
+      if (!(word < 96)) { break };
+      local mut length: i32 = 2 + (word + dictionary) % 8;
+      local mut pos: i32 = 0;
+      local mut state: i32 = 0;
+      loop {
+        if (!(pos < length)) { break };
+        local mut key: i32 = state * 16 + symbol(word, pos, dictionary);
+        if (scratch_cell(edge_base, key).* == 0) {
+          scratch_cell(edge_base, key).* = nodes;
+          nodes = nodes + 1;
+        };
+        state = scratch_cell(edge_base, key).*;
+        pos = pos + 1;
+      };
+      scratch_cell(output_base, state).* = scratch_cell(output_base, state).* + word + 1;
+      word = word + 1;
+    };
+    local mut read: i32 = 0;
+    local mut written: i32 = 0;
+    i = 0;
+    loop {
+      if (!(i < 16)) { break };
+      if (scratch_cell(edge_base, i).* != 0) {
+        scratch_cell(queue_base, written).* = scratch_cell(edge_base, i).*;
+        written = written + 1;
+      };
+      i = i + 1;
+    };
+    loop {
+      if (!(read < written)) { break };
+      local mut node: i32 = scratch_cell(queue_base, read).*;
+      read = read + 1;
+      i = 0;
+      loop {
+        if (!(i < 16)) { break };
+        local mut slot: i32 = node * 16 + i;
+        local mut next: i32 = scratch_cell(edge_base, slot).*;
+        local mut fallback: i32 = scratch_cell(edge_base, scratch_cell(fail_base, node).* * 16 + i).*;
+        if (next == 0) {
+          scratch_cell(edge_base, slot).* = fallback;
+        } else {
+          scratch_cell(fail_base, next).* = fallback;
+          scratch_cell(output_base, next).* = scratch_cell(output_base, next).* + scratch_cell(output_base, fallback).*;
+          scratch_cell(queue_base, written).* = next;
+          written = written + 1;
+        };
+        i = i + 1;
+      };
+    };
+    local mut state: i32 = 0;
+    i = 0;
+    loop {
+      if (!(i < 16384)) { break };
+      local mut slot: i32 = i % 29;
+      local mut word: i32 = (i / 29 * 37 + dictionary * 13) % 96;
+      local mut ch: i32 = ((i * 893 + (i / 7) * 71) / 13) % 16;
+      if (slot < 2 + (word + dictionary) % 8) {
+        ch = symbol(word, slot, dictionary);
+      };
+      state = scratch_cell(edge_base, state * 16 + ch).*;
+      digest = mix(digest, scratch_cell(output_base, state).*);
+      i = i + 1;
+    };
+    dictionary = dictionary + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

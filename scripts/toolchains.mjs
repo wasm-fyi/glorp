@@ -93,6 +93,28 @@ export function detectToolchains() {
     wasmtime: { path: wasmtime, version: wasmtime ? tryCmd(wasmtime, ['--version']) : null },
     d8: { path: d8, version: d8 ? tryCmd(d8, ['-e', 'print("v8 " + version())']) : null },
   };
+  const local = path.join(home, '.local/share/glorp-toolchains');
+  const expanded = {
+    onyx: ['onyx/bin/onyx', ['version']],
+    v3c: ['virgil/bin/v3c', ['-version']],
+    wa: ['wa/wa/bin/wa', ['-v']],
+    wx: ['wx/wx', ['--version']],
+    grain: ['grain/grain', ['--version']],
+    wado: ['wado/wado-darwin-arm64/wado', ['--version']],
+    dart: [null, ['--version']],
+    moc: ['motoko/moc', ['--version']],
+    'kotlinc-wasm': ['kotlin/kotlinc/bin/kotlinc-wasm', ['-version']],
+    lfortran: ['lfortran/bin/lfortran', ['--version']],
+    wasm_of_ocaml: ['opam/glorp/bin/wasm_of_ocaml', ['--version']],
+    porf: ['porffor-direct/porf', ['--version']],
+    vivi: ['vivi/target/release/vivi', ['--version']],
+    lys: ['lys/dist/bin.js', ['--version']],
+    mvn: ['maven/bin/mvn', ['--version']],
+  };
+  for (const [name, [fallback, args]] of Object.entries(expanded)) {
+    const executable = which(name) ?? (fallback ? which(name, [path.join(local, fallback)]) : null);
+    tools[name] = { path: executable, version: executable ? tryCmd(executable, args) : null };
+  }
   return tools;
 }
 

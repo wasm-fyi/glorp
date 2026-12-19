@@ -1,0 +1,105 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Greedy LZSS over a 256-byte window with 4..31 byte overlapping matches.
+const input_base: u32 = 0;
+const output_base: u32 = 16384;
+const tokens_base: u32 = 32768;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut batch: i32 = 0;
+  loop {
+    if (!(batch < 10)) { break };
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 4096)) { break };
+      local mut channel: i32 = (i / 19) % 6;
+      scratch_cell(input_base, i).* = ((i % 19) * 59 + channel * 41 + batch) % 251;
+      if (i % 277 < 11) {
+        scratch_cell(input_base, i).* = (i * 199 + batch * 143) % 251;
+      };
+      i = i + 1;
+    };
+    i = 0;
+    local mut used: i32 = 0;
+    loop {
+      if (!(i < 4096)) { break };
+      local mut best: i32 = 3;
+      local mut offset: i32 = 0;
+      local mut distance: i32 = 1;
+      loop {
+        if (!(distance <= 256 && distance <= i)) { break };
+        if (scratch_cell(input_base, i - distance).* == scratch_cell(input_base, i).*) {
+          local mut length: i32 = 1;
+          loop {
+            if (!(length < 31 && i + length < 4096 && scratch_cell(input_base, i + length - distance).* == scratch_cell(input_base, i + length).*)) { break };
+            length = length + 1;
+          };
+          if (length > best) {
+            best = length;
+            offset = distance;
+          };
+        };
+        distance = distance + 1;
+      };
+      if (offset == 0) {
+        scratch_cell(tokens_base, used).* = scratch_cell(input_base, i).*;
+        used = used + 1;
+        i = i + 1;
+      } else {
+        scratch_cell(tokens_base, used).* = 256 + best;
+        scratch_cell(tokens_base, used + 1).* = offset;
+        used = used + 2;
+        i = i + best;
+      };
+    };
+    local mut pos: i32 = 0;
+    i = 0;
+    loop {
+      if (!(i < used)) { break };
+      local mut token: i32 = scratch_cell(tokens_base, i).*;
+      digest = mix(digest, token);
+      i = i + 1;
+      if (token < 256) {
+        scratch_cell(output_base, pos).* = token;
+        pos = pos + 1;
+      } else {
+        local mut distance: i32 = scratch_cell(tokens_base, i).*;
+        digest = mix(digest, distance);
+        i = i + 1;
+        local mut left: i32 = token - 256;
+        loop {
+          if (!(left > 0)) { break };
+          scratch_cell(output_base, pos).* = scratch_cell(output_base, pos - distance).*;
+          pos = pos + 1;
+          left = left - 1;
+        };
+      };
+    };
+    if (pos != 4096) {
+      return -1;
+    };
+    i = 0;
+    loop {
+      if (!(i < pos)) { break };
+      if (scratch_cell(output_base, i).* != scratch_cell(input_base, i).*) {
+        return -1;
+      };
+      digest = mix(digest, scratch_cell(output_base, i).*);
+      i = i + 1;
+    };
+    batch = batch + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

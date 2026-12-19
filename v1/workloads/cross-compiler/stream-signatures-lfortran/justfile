@@ -1,0 +1,10 @@
+build:
+    lfortran --backend=wasm src/main.f90 -o raw.wasm
+    wasm-opt raw.wasm --mvp-features --remove-exports --pass-arg=remove-exports@_start --remove-unused-module-elements --strip-debug -o out.wasm
+    rm -f raw.wasm raw.wasm.js
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -f out.wasm raw.wasm raw.wasm.js

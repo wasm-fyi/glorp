@@ -1,0 +1,15 @@
+build:
+    mkdir -p .build
+    ocamlc -w -21 -no-check-prims -c -o .build/workload.cmo src/main.ml
+    ocamlc -no-check-prims -o .build/workload.byte .build/workload.cmo
+    wasm_of_ocaml --enable wasi src/primitive.wat .build/workload.byte -o .build/workload.js
+    wasm-tools parse src/abi.wat -o .build/abi.wasm
+    wasm-merge .build/workload.assets/code.wasm ocaml .build/abi.wasm wasi_snapshot_preview1 --all-features --disable-custom-descriptors -o out.wasm
+    rm -rf .build
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -f out.wasm
+    rm -rf .build

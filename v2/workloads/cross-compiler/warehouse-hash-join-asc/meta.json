@@ -1,0 +1,33 @@
+{
+  "name": "warehouse-hash-join-asc",
+  "description": "Build-side chaining and grouped fact/dimension aggregation with duplicate keys.",
+  "category": "Cross-Compiler Suites",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21",
+  "backend_family": "binaryen-asc",
+  "backend_kind": "binaryen",
+  "intermediate_representation": "binaryen-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "warehouse-hash-join",
+  "complexity": "medium",
+  "upstream": {
+    "name": "AssemblyScript stub runtime",
+    "version": "0.28.21",
+    "repository": "https://github.com/AssemblyScript/assemblyscript",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15999026"
+  ],
+  "license": "MIT"
+}

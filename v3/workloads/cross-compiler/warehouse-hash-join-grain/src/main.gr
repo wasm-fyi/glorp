@@ -1,0 +1,76 @@
+module Workload
+from "array" include Array
+from "runtime/unsafe/wasmi32" include WasmI32
+
+// All fixture operands and quotients fit in Grain's immediate Number range.
+@unsafe
+let idiv = (a: Number, b: Number) => {
+  use WasmI32.{ (>>), (<<), (/), (|) }
+  let dividend = WasmI32.fromGrain(a) >> 1n
+  let divisor = WasmI32.fromGrain(b) >> 1n
+  WasmI32.toGrain(((dividend / divisor) << 1n) | 1n): Number
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Build-side chaining and grouped fact/dimension aggregation with duplicate keys.
+let heads = Array.make(1024, 0)
+let links = Array.make(3072, 0)
+let sku = Array.make(3072, 0)
+let price = Array.make(3072, 0)
+let totals = Array.make(96, 0)
+let counts = Array.make(96, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut week = 0
+  while (week < 18) {
+    let mut i = 0
+    while (i < 1024) {
+      Array.set(i, (0 - 1), heads)
+      i = i + 1
+    }
+    i = 0
+    while (i < 96) {
+      Array.set(i, 0, totals)
+      Array.set(i, 0, counts)
+      i = i + 1
+    }
+    i = 0
+    while (i < 3072) {
+      let mut key = (i * 853 + (idiv(i, 9)) * 149 + week * 67) % 2707
+      let mut slot = (key * 677) % 1024
+      Array.set(i, key, sku)
+      Array.set(i, (i * 557 + week * 17) % 1909 + 1, price)
+      Array.set(i, heads[slot], links)
+      Array.set(slot, i, heads)
+      i = i + 1
+    }
+    i = 0
+    while (i < 8192) {
+      let mut key = (i * 619 + (idiv(i, 21)) * 411 + week * 107) % 3019
+      let mut quantity = ((i * 17) % 23) + 1
+      let mut row_id = heads[(key * 677) % 1024]
+      let mut region = (idiv(i, 63)) % 12
+      while (row_id >= 0) {
+        if (sku[row_id] == key) {
+          let mut group = region * 8 + (row_id * 11 + week) % 8
+          Array.set(group, totals[group] + price[row_id] * quantity, totals)
+          Array.set(group, counts[group] + 1, counts)
+        }
+        row_id = links[row_id]
+      }
+      i = i + 1
+    }
+    i = 0
+    while (i < 96) {
+      digest = mix(digest, totals[i])
+      digest = mix(digest, counts[i])
+      i = i + 1
+    }
+    week = week + 1
+  }
+  return digest
+}

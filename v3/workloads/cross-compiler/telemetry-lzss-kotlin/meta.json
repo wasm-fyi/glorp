@@ -1,0 +1,36 @@
+{
+  "name": "telemetry-lzss-kotlin",
+  "description": "Greedy LZSS over a 256-byte window with 4..31 byte overlapping matches.",
+  "category": "Cross-Compiler Suites",
+  "language": "Kotlin",
+  "compiler": "kotlinc-wasm 2.5.0 + Binaryen 130",
+  "backend_family": "kotlin-wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "kotlin-ir",
+  "runtime_model": "wasm-gc+linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "telemetry-lzss",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Kotlin standard library",
+    "version": "2.5.0",
+    "repository": "https://github.com/JetBrains/kotlin",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.kt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6290221"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

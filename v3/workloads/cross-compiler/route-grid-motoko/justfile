@@ -1,0 +1,14 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    moc --release -wasi-system-api -c src/main.mo -o raw.wasm
+    wasm-tools print raw.wasm | node ../../../../scripts/motoko-core.mjs | wasm-tools parse -o core.wasm
+    wasm-tools parse src/abi.wat -o abi.wasm
+    wasm-merge core.wasm motoko abi.wasm wasi_snapshot_preview1 --all-features -o out.wasm
+    rm -f raw.wasm core.wasm abi.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -f out.wasm raw.wasm core.wasm abi.wasm

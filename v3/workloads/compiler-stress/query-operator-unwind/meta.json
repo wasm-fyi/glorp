@@ -1,0 +1,29 @@
+{
+  "name": "query-operator-unwind",
+  "description": "A polymorphic query pipeline with subtype casts, typed and table-based tail dispatch, and nested exception recovery.",
+  "language": "WAT",
+  "category": "Compiler Stress",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "backend_family": "wat-handcrafted",
+  "backend_kind": "handcrafted",
+  "intermediate_representation": "wat",
+  "runtime_model": "wasm-gc",
+  "provenance": "adversarial-stress",
+  "complexity": "heavy",
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "tail-call",
+    "typed-function-references",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2243184025"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,76 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Dijkstra routing over a directed cost grid with intermittent blocked roads.
+val dist = bytes(3072 as u32)
+val todo = bytes(3072 as u32)
+fun relax(here: i32, there: i32, weight: i32): i32 = {
+  if (i32.load(todo.ptr as ref, (there * 4) as u32) == 0 && i32.load(dist.ptr as ref, (here * 4) as u32) + weight < i32.load(dist.ptr as ref, (there * 4) as u32)) {
+    i32.store(dist.ptr as ref, i32.load(dist.ptr as ref, (here * 4) as u32) + weight, (there * 4) as u32)
+  }
+  0
+}
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var source = 0
+  loop {
+    if ((source < 8) == false) { break }
+    var i = 0
+    loop {
+      if ((i < 768) == false) { break }
+      i32.store(dist.ptr as ref, 100000, (i * 4) as u32)
+      i32.store(todo.ptr as ref, 0, (i * 4) as u32)
+      i = i + 1
+      continue
+    }
+    i32.store(dist.ptr as ref, 0, (source * 91 * 4) as u32)
+    var work = 0
+    loop {
+      if ((work < 768) == false) { break }
+      var here = -1
+      var best = 100000
+      i = 0
+      loop {
+        if ((i < 768) == false) { break }
+        if (i32.load(todo.ptr as ref, (i * 4) as u32) == 0 && i32.load(dist.ptr as ref, (i * 4) as u32) < best) {
+          here = i
+          best = i32.load(dist.ptr as ref, (i * 4) as u32)
+        }
+        i = i + 1
+        continue
+      }
+      if (here < 0) {
+        break
+      }
+      i32.store(todo.ptr as ref, 1, (here * 4) as u32)
+      var cost = (here * 97 + source * 11) % 31
+      if (here % 32 != 0 && cost != 5) {
+        val discarded = relax(here, here - 1, cost + 1)
+      }
+      if (here % 32 != 31 && cost != 7) {
+        val discarded = relax(here, here + 1, cost + 3)
+      }
+      if (here >= 32 && cost != 11) {
+        val discarded = relax(here, here - 32, (cost * 3) % 19 + 2)
+      }
+      if (here < 736 && cost != 13) {
+        val discarded = relax(here, here + 32, (cost * 7) % 23 + 1)
+      }
+      work = work + 1
+      continue
+    }
+    i = 0
+    loop {
+      if ((i < 768) == false) { break }
+      digest = mix(digest, i32.load(dist.ptr as ref, (i * 4) as u32))
+      i = i + 1
+      continue
+    }
+    source = source + 1
+    continue
+  }
+  digest
+}

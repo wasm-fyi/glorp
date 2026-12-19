@@ -1,0 +1,96 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Union-find labeling of islands in tiled categorical terrain with per-region bounds.
+val label = bytes(38400 as u32)
+val size = bytes(38400 as u32)
+val mins = bytes(38400 as u32)
+val maxs = bytes(38400 as u32)
+fun root(x: i32): i32 = {
+  var node = x
+  loop {
+    if ((i32.load(label.ptr as ref, (node * 4) as u32) != node) == false) { break }
+    i32.store(label.ptr as ref, i32.load(label.ptr as ref, (i32.load(label.ptr as ref, (node * 4) as u32) * 4) as u32), (node * 4) as u32)
+    node = i32.load(label.ptr as ref, (node * 4) as u32)
+    continue
+  }
+  node
+}
+fun merge(first: i32, second: i32): i32 = {
+  var a = root(first)
+  var b = root(second)
+  if (a != b) {
+    if (i32.load(size.ptr as ref, (b * 4) as u32) > i32.load(size.ptr as ref, (a * 4) as u32) || (i32.load(size.ptr as ref, (b * 4) as u32) == i32.load(size.ptr as ref, (a * 4) as u32) && b < a)) {
+      var temp = a
+      a = b
+      b = temp
+    }
+    i32.store(label.ptr as ref, a, (b * 4) as u32)
+    i32.store(size.ptr as ref, i32.load(size.ptr as ref, (a * 4) as u32) + i32.load(size.ptr as ref, (b * 4) as u32), (a * 4) as u32)
+    if (i32.load(mins.ptr as ref, (b * 4) as u32) < i32.load(mins.ptr as ref, (a * 4) as u32)) {
+      i32.store(mins.ptr as ref, i32.load(mins.ptr as ref, (b * 4) as u32), (a * 4) as u32)
+    }
+    if (i32.load(maxs.ptr as ref, (b * 4) as u32) > i32.load(maxs.ptr as ref, (a * 4) as u32)) {
+      i32.store(maxs.ptr as ref, i32.load(maxs.ptr as ref, (b * 4) as u32), (a * 4) as u32)
+    }
+  }
+  0
+}
+fun land(p: i32, season: i32): i32 = {
+  var x = p % 120
+  var y = p / 120
+  val height = (((x / 9) * (y / 7) * 5 + (x * 79 + y * 43 + season * 37) % 53) % 37) / 17
+  height
+}
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var season = 0
+  loop {
+    if ((season < 30) == false) { break }
+    var p = 0
+    loop {
+      if ((p < 9600) == false) { break }
+      i32.store(label.ptr as ref, p, (p * 4) as u32)
+      i32.store(size.ptr as ref, 1, (p * 4) as u32)
+      i32.store(mins.ptr as ref, p, (p * 4) as u32)
+      i32.store(maxs.ptr as ref, p, (p * 4) as u32)
+      p = p + 1
+      continue
+    }
+    p = 0
+    loop {
+      if ((p < 9600) == false) { break }
+      var h = land(p, season)
+      if (h != 0) {
+        if (p % 120 != 0 && land(p - 1, season) == h) {
+          val discarded = merge(p, p - 1)
+        }
+        if (p >= 120 && land(p - 120, season) == h) {
+          val discarded = merge(p, p - 120)
+        }
+      }
+      p = p + 1
+      continue
+    }
+    p = 0
+    loop {
+      if ((p < 9600) == false) { break }
+      if (land(p, season) != 0) {
+        var r = root(p)
+        if (p == i32.load(mins.ptr as ref, (r * 4) as u32)) {
+          digest = mix(digest, p)
+          digest = mix(digest, i32.load(size.ptr as ref, (r * 4) as u32))
+          digest = mix(digest, i32.load(maxs.ptr as ref, (r * 4) as u32))
+        }
+      }
+      p = p + 1
+      continue
+    }
+    season = season + 1
+    continue
+  }
+  digest
+}

@@ -1,0 +1,63 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Build-side chaining and grouped fact/dimension aggregation with duplicate keys.
+global mut heads: Array<i32> = Array::<i32>::new(1024);
+global mut links: Array<i32> = Array::<i32>::new(3072);
+global mut sku: Array<i32> = Array::<i32>::new(3072);
+global mut price: Array<i32> = Array::<i32>::new(3072);
+global mut totals: Array<i32> = Array::<i32>::new(96);
+global mut counts: Array<i32> = Array::<i32>::new(96);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut week = 0;
+  while (week < 18) {
+    let mut i = 0;
+    while (i < 1024) {
+      heads.set(i, -1);
+      i = i + 1;
+    }
+    i = 0;
+    while (i < 96) {
+      totals.set(i, 0);
+      counts.set(i, 0);
+      i = i + 1;
+    }
+    i = 0;
+    while (i < 3072) {
+      let mut key = (i * 853 + (i / 9) * 149 + week * 67) % 2707;
+      let mut slot = (key * 677) % 1024;
+      sku.set(i, key);
+      price.set(i, (i * 557 + week * 17) % 1909 + 1);
+      links.set(i, heads[slot]);
+      heads.set(slot, i);
+      i = i + 1;
+    }
+    i = 0;
+    while (i < 8192) {
+      let mut key = (i * 619 + (i / 21) * 411 + week * 107) % 3019;
+      let mut quantity = ((i * 17) % 23) + 1;
+      let mut record = heads[(key * 677) % 1024];
+      let mut region = (i / 63) % 12;
+      while (record >= 0) {
+        if (sku[record] == key) {
+          let mut group = region * 8 + (record * 11 + week) % 8;
+          totals.set(group, totals[group] + price[record] * quantity);
+          counts.set(group, counts[group] + 1);
+        }
+        record = links[record];
+      }
+      i = i + 1;
+    }
+    i = 0;
+    while (i < 96) {
+      digest = mix(digest, totals[i]);
+      digest = mix(digest, counts[i]);
+      i = i + 1;
+    }
+    week = week + 1;
+  }
+  return digest;
+}

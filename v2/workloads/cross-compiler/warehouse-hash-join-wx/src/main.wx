@@ -1,0 +1,79 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Build-side chaining and grouped fact/dimension aggregation with duplicate keys.
+const heads_base: u32 = 0;
+const links_base: u32 = 4096;
+const sku_base: u32 = 16384;
+const price_base: u32 = 28672;
+const totals_base: u32 = 40960;
+const counts_base: u32 = 41344;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut week: i32 = 0;
+  loop {
+    if (!(week < 18)) { break };
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 1024)) { break };
+      scratch_cell(heads_base, i).* = -1;
+      i = i + 1;
+    };
+    i = 0;
+    loop {
+      if (!(i < 96)) { break };
+      scratch_cell(totals_base, i).* = 0;
+      scratch_cell(counts_base, i).* = 0;
+      i = i + 1;
+    };
+    i = 0;
+    loop {
+      if (!(i < 3072)) { break };
+      local mut key: i32 = (i * 853 + (i / 9) * 149 + week * 67) % 2707;
+      local mut slot: i32 = (key * 677) % 1024;
+      scratch_cell(sku_base, i).* = key;
+      scratch_cell(price_base, i).* = (i * 557 + week * 17) % 1909 + 1;
+      scratch_cell(links_base, i).* = scratch_cell(heads_base, slot).*;
+      scratch_cell(heads_base, slot).* = i;
+      i = i + 1;
+    };
+    i = 0;
+    loop {
+      if (!(i < 8192)) { break };
+      local mut key: i32 = (i * 619 + (i / 21) * 411 + week * 107) % 3019;
+      local mut quantity: i32 = ((i * 17) % 23) + 1;
+      local mut record: i32 = scratch_cell(heads_base, (key * 677) % 1024).*;
+      local mut region: i32 = (i / 63) % 12;
+      loop {
+        if (!(record >= 0)) { break };
+        if (scratch_cell(sku_base, record).* == key) {
+          local mut group: i32 = region * 8 + (record * 11 + week) % 8;
+          scratch_cell(totals_base, group).* = scratch_cell(totals_base, group).* + scratch_cell(price_base, record).* * quantity;
+          scratch_cell(counts_base, group).* = scratch_cell(counts_base, group).* + 1;
+        };
+        record = scratch_cell(links_base, record).*;
+      };
+      i = i + 1;
+    };
+    i = 0;
+    loop {
+      if (!(i < 96)) { break };
+      digest = mix(digest, scratch_cell(totals_base, i).*);
+      digest = mix(digest, scratch_cell(counts_base, i).*);
+      i = i + 1;
+    };
+    week = week + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

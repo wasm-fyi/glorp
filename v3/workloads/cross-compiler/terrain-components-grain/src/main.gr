@@ -1,0 +1,97 @@
+module Workload
+from "array" include Array
+from "runtime/unsafe/wasmi32" include WasmI32
+
+// All fixture operands and quotients fit in Grain's immediate Number range.
+@unsafe
+let idiv = (a: Number, b: Number) => {
+  use WasmI32.{ (>>), (<<), (/), (|) }
+  let dividend = WasmI32.fromGrain(a) >> 1n
+  let divisor = WasmI32.fromGrain(b) >> 1n
+  WasmI32.toGrain(((dividend / divisor) << 1n) | 1n): Number
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Union-find labeling of islands in tiled categorical terrain with per-region bounds.
+let label = Array.make(9600, 0)
+let size = Array.make(9600, 0)
+let mins = Array.make(9600, 0)
+let maxs = Array.make(9600, 0)
+let root = (x) => {
+  let mut node = x
+  while (label[node] != node) {
+    Array.set(node, label[label[node]], label)
+    node = label[node]
+  }
+  return node
+}
+let merge = (first, second) => {
+  let mut a = root(first)
+  let mut b = root(second)
+  if (a != b) {
+    if (size[b] > size[a] || (size[b] == size[a] && b < a)) {
+      let mut temp = a
+      a = b
+      b = temp
+    }
+    Array.set(b, a, label)
+    Array.set(a, size[a] + size[b], size)
+    if (mins[b] < mins[a]) {
+      Array.set(a, mins[b], mins)
+    }
+    if (maxs[b] > maxs[a]) {
+      Array.set(a, maxs[b], maxs)
+    }
+  }
+  return 0
+}
+let land = (p, season) => {
+  let mut x = p % 120
+  let mut y = idiv(p, 120)
+  return idiv((((idiv(x, 9)) * (idiv(y, 7)) * 5 + (x * 79 + y * 43 + season * 37) % 53) % 37), 17)
+}
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut season = 0
+  while (season < 30) {
+    let mut p = 0
+    while (p < 9600) {
+      Array.set(p, p, label)
+      Array.set(p, 1, size)
+      Array.set(p, p, mins)
+      Array.set(p, p, maxs)
+      p = p + 1
+    }
+    p = 0
+    while (p < 9600) {
+      let mut h = land(p, season)
+      if (h != 0) {
+        if (p % 120 != 0 && land(p - 1, season) == h) {
+          ignore(merge(p, p - 1))
+        }
+        if (p >= 120 && land(p - 120, season) == h) {
+          ignore(merge(p, p - 120))
+        }
+      }
+      p = p + 1
+    }
+    p = 0
+    while (p < 9600) {
+      if (land(p, season) != 0) {
+        let mut r = root(p)
+        if (p == mins[r]) {
+          digest = mix(digest, p)
+          digest = mix(digest, size[r])
+          digest = mix(digest, maxs[r])
+        }
+      }
+      p = p + 1
+    }
+    season = season + 1
+  }
+  return digest
+}
