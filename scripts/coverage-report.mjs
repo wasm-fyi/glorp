@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
+import { coreSections, functionBodySizes, linearMemories } from './core-module.mjs';
 
 const execFileAsync = promisify(execFile);
 const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -172,39 +173,92 @@ async function analyzeWasm(item) {
     maxBuffer: 64 * 1024 * 1024,
   });
 
+  const sections = coreSections(fs.readFileSync(item.wasmPath));
+  const memories = linearMemories(sections);
+  const sizes = functionBodySizes(sections);
   const opcodes = new Set();
-  // Match standard Wasm opcode tokens in WAT output
-  const re = /\b([a-z][a-z0-9]*(?:\.[a-z0-9_]+)?|br_if|br_table|call_indirect|call_ref|return_call|return_call_indirect|return_call_ref|br_on_null|br_on_non_null|br_on_cast|br_on_cast_fail|try_table|throw_ref|unreachable|nop|block|loop|if|else|return|call|drop|select|throw)\b/g;
-  let m;
-  while ((m = re.exec(stdout)) !== null) {
-    opcodes.add(m[1]);
+  const bigrams = new Map();
+  let body = false;
+  let previous;
+  let depth = 0;
+  let maxDepth = 0;
+  let maxFanout = 0;
+  let maxInstructions = 0;
+  let instructions = 0;
+  let extendedConst = false;
+  for (const line of stdout.split('\n')) {
+    if (line.startsWith('  (func ')) {
+      body = true;
+      previous = undefined;
+      depth = 0;
+      instructions = 0;
+    } else if (line === '  )') {
+      body = false;
+    } else if (body) {
+      const match = /^\s+([a-z][\w.]*)\b([^;]*)/.exec(line);
+      if (!match) continue;
+      const [, op, operands] = match;
+      opcodes.add(op);
+      if (previous) {
+        const pair = `${previous} ${op}`;
+        bigrams.set(pair, (bigrams.get(pair) ?? 0) + 1);
+      }
+      previous = op;
+      maxInstructions = Math.max(maxInstructions, ++instructions);
+      if (['block', 'loop', 'if', 'try_table', 'try'].includes(op)) maxDepth = Math.max(maxDepth, ++depth);
+      if (op === 'end') depth--;
+      if (op === 'br_table') {
+        // The final operand is the default label, and is also a possible destination.
+        maxFanout = Math.max(maxFanout, operands.trim().split(/\s+/).length);
+      }
+    } else if (/^  \((?:global|data|elem|table)\b/.test(line)) {
+      const initializer = line.replace(/"(?:[^"\\]|\\.)*"|\(;.*?;\)|\$[^\s()]+/g, '');
+      for (const token of initializer.match(/\b[a-z][\w.]*\b/g) ?? []) {
+        if (INITIALIZER_OPCODES.has(token)) opcodes.add(token);
+        if (/^i(?:32|64)\.(?:add|sub|mul)$/.test(token)) extendedConst = true;
+      }
+    }
   }
-
-  const memDecls = (stdout.match(/^\s*\(memory\s+(?:\$[^\s]+\s+)?\(;\d+;\)/gm) || []).length;
-  const hasMultiMemory = memDecls >= 2;
-  const hasMemory64 = /^\s*\(memory\s+(?:\$[^\s]+\s+)?\(;\d+;\)\s+i64\b/m.test(stdout);
-  const hasMultiValue = /\(result\s+(?:i32|i64|f32|f64|v128|\(ref[^)]*\)|\w+ref)\s+(?:i32|i64|f32|f64|v128|\(ref[^)]*\)|\w+ref)/.test(stdout);
-  const hasMutableGlobalExport = /^\s*\(global\b[^\n]*\(mut\b/m.test(stdout);
-  const hasBranchHint = /@metadata\.code\.branch_hint/.test(stdout);
-  const hasExtendedConst = /^\s*\((?:global|data|elem)\b[^\n]*\b(?:i32|i64)\.(?:add|sub|mul)\b/m.test(stdout);
-  const hasSubtyping = /^\s*\((?:sub|rec)\b/m.test(stdout) || /\(type\b[^\n]*\(sub\b/.test(stdout);
 
   return {
     ...item,
+    meta,
     bytes,
     language: meta.language || 'Unknown',
-    compiler: meta.compiler || 'Unknown',
     opcodes,
+    bigrams,
+    complexity: {
+      nesting_depth: maxDepth,
+      br_table_fanout: maxFanout,
+      defined_functions: sizes.length,
+      largest_function_bytes: sizes.reduce((a, b) => Math.max(a, b), 0),
+      largest_function_instructions: maxInstructions,
+    },
     structural: {
-      multiMemory: hasMultiMemory,
-      memory64: hasMemory64,
-      multiValue: hasMultiValue,
-      mutableGlobal: hasMutableGlobalExport,
-      branchHinting: hasBranchHint,
-      extendedConst: hasExtendedConst,
-      gcSubtyping: hasSubtyping,
+      multiMemory: memories.length > 1,
+      memory64: memories.some(m => m.address === 'i64'),
+      multiValue: /\(result\s+(?:i32|i64|f32|f64|v128|\(ref[^)]*\)|\w+ref)\s+(?:i32|i64|f32|f64|v128|\(ref[^)]*\)|\w+ref)/.test(stdout),
+      mutableGlobal: exportedMutableGlobal(stdout),
+      branchHinting: /^\s*\(@metadata\.code\.branch_hint/m.test(stdout),
+      extendedConst,
+      gcSubtyping: /^\s*\(type\s+[^\n]*\(sub\s+(?:final\s+)?(?:\$[^\s()]+|\d+)\s+\(/m.test(stdout),
+      tailCall: WASM3_PROPOSALS['tail-call'].some(op => opcodes.has(op)),
+      exceptions: WASM3_PROPOSALS.exceptions.some(op => opcodes.has(op)),
     },
   };
+}
+
+const INITIALIZER_OPCODES = new Set([
+  'i32.const', 'i64.const', 'f32.const', 'f64.const', 'v128.const', 'global.get',
+  'ref.null', 'ref.func', 'struct.new', 'struct.new_default', 'array.new', 'array.new_default',
+  'array.new_fixed', 'ref.i31', 'i32.add', 'i32.sub', 'i32.mul', 'i64.add', 'i64.sub', 'i64.mul',
+]);
+
+function exportedMutableGlobal(wat) {
+  const globals = [...wat.matchAll(/^  \(global\s+(\$[^\s()]+\s+)?\(;([0-9]+);\)\s+\(mut\s/gm)];
+  const mutable = new Set(globals.flatMap(([, name, index]) => name ? [name.trim(), index] : [index]));
+  return [...wat.matchAll(/^  \(export\s+"(?:[^"\\]|\\.)*"\s+\(global\s+([^\s)]+)\)\)/gm)]
+    .some(([, global]) => mutable.has(global));
 }
 
 async function runPool(items, concurrency, fn) {
@@ -222,44 +276,65 @@ async function runPool(items, concurrency, fn) {
   return out;
 }
 
-async function auditTier(tier) {
-  const items = discoverTierWorkloads(tier);
-  const analyses = await runPool(items, Math.min(os.cpus().length, 10), analyzeWasm);
+const DISTRIBUTIONS = ['backend_family', 'backend_kind', 'runtime_model', 'provenance'];
+const INTERACTIONS = ['multiMemory', 'memory64', 'gcSubtyping', 'tailCall', 'exceptions'];
+
+function summarize(tier, analyses, includeBigrams) {
   const allOps = new Set();
   const langCounts = {};
   const catCounts = {};
+  const distribution = Object.fromEntries(DISTRIBUTIONS.map(key => [key, {}]));
+  const interactions = Object.fromEntries(INTERACTIONS.map(a => [a, Object.fromEntries(INTERACTIONS.map(b => [b, 0]))]));
+  const pairs = new Map();
   const sizes = [];
   const structCounts = {
     multiMemory: 0, memory64: 0, multiValue: 0, mutableGlobal: 0,
-    branchHinting: 0, extendedConst: 0, gcSubtyping: 0,
+    branchHinting: 0, extendedConst: 0, gcSubtyping: 0, tailCall: 0, exceptions: 0,
+  };
+  const increment = (counts, key) => { counts[key] = (counts[key] ?? 0) + 1; };
+  const quantiles = (values) => {
+    const sorted = values.sort((a, b) => a - b);
+    return sorted.length ? {
+      min: sorted[0], p50: sorted[Math.floor(sorted.length * 0.5)],
+      p90: sorted[Math.floor(sorted.length * 0.9)], max: sorted.at(-1),
+      total: sorted.reduce((a, b) => a + b, 0),
+    } : null;
   };
 
   for (const a of analyses) {
     for (const op of a.opcodes) allOps.add(op);
-    langCounts[a.language] = (langCounts[a.language] || 0) + 1;
-    catCounts[a.cat] = (catCounts[a.cat] || 0) + 1;
+    increment(langCounts, a.language);
+    increment(catCounts, a.cat);
+    for (const field of DISTRIBUTIONS) increment(distribution[field], a.meta[field] ?? 'unknown');
+    for (const [pair, occurrences] of a.bigrams) {
+      const counts = pairs.get(pair) ?? { occurrences: 0, modules: 0 };
+      counts.occurrences += occurrences;
+      counts.modules++;
+      pairs.set(pair, counts);
+    }
     sizes.push(a.bytes);
     for (const k of Object.keys(structCounts)) {
       if (a.structural[k]) structCounts[k]++;
     }
+    for (const left of INTERACTIONS.filter(k => a.structural[k])) {
+      for (const right of INTERACTIONS.filter(k => a.structural[k])) interactions[left][right]++;
+    }
   }
-  sizes.sort((a, b) => a - b);
-
+  const bigrams = [...pairs].map(([pair, counts]) => ({ pair, ...counts }))
+    .sort((a, b) => b.occurrences - a.occurrences || a.pair.localeCompare(b.pair));
   const report = {
     tier,
     count: analyses.length,
     languages: langCounts,
     categories: catCounts,
-    size_bytes: sizes.length
-      ? {
-          min: sizes[0],
-          p50: sizes[Math.floor(sizes.length * 0.5)],
-          p90: sizes[Math.floor(sizes.length * 0.9)],
-          max: sizes[sizes.length - 1],
-          total: sizes.reduce((a, b) => a + b, 0),
-        }
-      : null,
+    ...distribution,
+    size_bytes: quantiles(sizes),
     structural: structCounts,
+    feature_interactions: interactions,
+    complexity: Object.fromEntries(Object.keys(analyses[0]?.complexity ?? {}).map(key => [
+      key, quantiles(analyses.map(a => a.complexity[key])),
+    ])),
+    opcode_bigrams: { distinct: pairs.size, pairs: includeBigrams ? bigrams : bigrams.slice(0, 12) },
     coverage: {},
   };
 
@@ -275,12 +350,12 @@ async function auditTier(tier) {
   };
 
   checkList('wasm1-mvp', WASM1_OPCODES);
-  if (tier === 'v2' || tier === 'v3') {
+  if (tier !== 'v1') {
     for (const [prop, list] of Object.entries(WASM2_PROPOSALS)) {
       checkList(prop, list);
     }
   }
-  if (tier === 'v3') {
+  if (tier === 'v3' || tier === 'overall') {
     for (const [prop, list] of Object.entries(WASM3_PROPOSALS)) {
       checkList(prop, list);
     }
@@ -295,16 +370,21 @@ async function main() {
   const targetTiers = tiers.length ? tiers : ['v1', 'v2', 'v3'];
 
   const full = {};
+  const analyses = [];
   for (const t of targetTiers) {
-    full[t] = await auditTier(t);
+    const items = await runPool(discoverTierWorkloads(t), Math.min(os.cpus().length, 10), analyzeWasm);
+    full[t] = summarize(t, items, jsonMode);
+    analyses.push(...items);
   }
+  const highest = targetTiers.toSorted().at(-1);
+  full.overall = { ...summarize(highest, analyses, jsonMode), tier: 'overall' };
 
   if (jsonMode) {
     console.log(JSON.stringify(full, null, 2));
     return;
   }
 
-  for (const t of targetTiers) {
+  for (const t of [...targetTiers, 'overall']) {
     const r = full[t];
     console.log(`\n==================== ${t.toUpperCase()} (${r.count} workloads) ====================`);
     if (r.size_bytes) {
@@ -314,6 +394,19 @@ async function main() {
     console.log('Languages:', Object.entries(r.languages).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}:${v}`).join(', ') || '(none)');
     console.log('Categories:', Object.keys(r.categories).length, 'active');
     console.log('Structural features:', Object.entries(r.structural).filter(([, v]) => v > 0).map(([k, v]) => `${k}:${v}`).join(', ') || '(none)');
+    for (const field of DISTRIBUTIONS) {
+      console.log(`${field}: ${Object.entries(r[field]).map(([k, n]) => `${k}=${n}`).join(', ')}`);
+    }
+    console.log('Complexity (p50 / p90 / max):');
+    for (const [metric, { p50, p90, max }] of Object.entries(r.complexity)) {
+      console.log(`  ${metric}: ${p50} / ${p90} / ${max}`);
+    }
+    console.log('Feature interactions (modules):');
+    console.table(r.feature_interactions);
+    console.log(`Opcode bigrams: ${r.opcode_bigrams.distinct} distinct static pairs`);
+    for (const { pair, occurrences, modules } of r.opcode_bigrams.pairs) {
+      console.log(`  ${pair}: ${occurrences} occurrences across ${modules} modules`);
+    }
     console.log('Opcode coverage:');
     for (const [name, c] of Object.entries(r.coverage)) {
       console.log(`  ${name.padEnd(28)} ${String(c.hit).padStart(3)}/${String(c.total).padEnd(3)} (${c.pct}%)`);

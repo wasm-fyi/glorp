@@ -1,0 +1,48 @@
+name: Verify corpus
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned Wasm verification tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://storage.googleapis.com/chromium-v8/official/canary/v8-linux64-rel-16.2.67.zip -o v8.zip
+          curl -fsSL --retry 3 https://github.com/bytecodealliance/wasmtime/releases/download/v46.0.1/wasmtime-v46.0.1-x86_64-linux.tar.xz -o wasmtime.tar.xz
+          curl -fsSL --retry 3 https://github.com/bytecodealliance/wasm-tools/releases/download/v1.260.0/wasm-tools-1.260.0-x86_64-linux.tar.gz -o wasm-tools.tar.gz
+          sha256sum -c <<'CHECKSUMS'
+          48e492ef4c3f5f58e16776c7b3a81b07d244ed1f078c02dfaaf9f2e8c70c808a  v8.zip
+          9ae0b17ea298bcc52277a8208d6ab7fae8e1a89579672f9d82f9d86c116edb62  wasmtime.tar.xz
+          2112785b5cf397dc348002988ce65c4db48fea728543eb18e4df21f674c7fcdc  wasm-tools.tar.gz
+          CHECKSUMS
+          unzip -q v8.zip -d v8
+          tar xf wasmtime.tar.xz
+          tar xf wasm-tools.tar.gz
+          printf '%s\n' "$RUNNER_TEMP/v8" "$RUNNER_TEMP/wasmtime-v46.0.1-x86_64-linux" \
+            "$RUNNER_TEMP/wasm-tools-1.260.0-x86_64-linux" >> "$GITHUB_PATH"
+      - name: Verify tier and export checksums with V8 and Wasmtime
+        run: node scripts/verify.mjs --all -j 12 --quiet --report=ci-verification-report.json
+      - name: Probe post-warm-up memory stability of the new suites
+        run: |
+          node scripts/verify.mjs v{1,2,3}/workloads/cross-compiler v{1,2,3}/workloads/compiler-stress \
+            -j 12 --quiet --memory-stability --report=ci-memory-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corpus-verification
+          path: ci-*-report.json

@@ -104,6 +104,13 @@ function collectTier(tier) {
         description: meta.description,
         language: meta.language,
         compiler: meta.compiler,
+        backend_family: meta.backend_family,
+        backend_kind: meta.backend_kind,
+        intermediate_representation: meta.intermediate_representation,
+        runtime_model: meta.runtime_model,
+        provenance: meta.provenance,
+        ...(meta.additional_backend_families && { additional_backend_families: meta.additional_backend_families }),
+        ...(meta.cross_compiler_group && { cross_compiler_group: meta.cross_compiler_group }),
         upstream: meta.upstream || {
           name: 'glorp',
           version: '1.0.0',

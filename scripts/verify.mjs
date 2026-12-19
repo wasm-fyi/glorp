@@ -15,6 +15,9 @@
  *   4. Wasmtime single-instance double-invocation determinism (via --preload harness).
  *   5. Exact bit-for-bit agreement between V8, Wasmtime, call #1, call #2, and meta.json expected.
  */
+import { createHash } from 'node:crypto';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { coreSections, hasImports, linearMemories, oracleTarget } from './core-module.mjs';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -22,7 +25,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
-const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 function runAsync(cmd, args, opts = {}) {
   return execFileAsync(cmd, args, {
@@ -41,6 +44,7 @@ async function runCheck(cmd, args, opts = {}) {
     return {
       ok: false,
       code: err.code ?? 1,
+      exited: typeof err.code === 'number' && !err.killed,
       stdout: err.stdout ?? '',
       stderr: err.stderr ?? err.message ?? '',
     };
@@ -86,120 +90,125 @@ function discoverWorkloads(targets) {
   return [...new Set(found)].sort();
 }
 
-function formatArgsForD8(args) {
-  return JSON.stringify(args || []);
-}
-
-async function runV8Oracle(wasmPath, exportName, args, tier) {
+async function runV8Oracle(wasmPath, exportName, args, probe) {
   const js = `
-const bytes = readbuffer(${JSON.stringify(wasmPath)});
-const mod = new WebAssembly.Module(bytes);
-const imports = WebAssembly.Module.imports(mod);
-if (imports.length !== 0) {
-  print(JSON.stringify({ ok: false, error: "non-zero imports: " + JSON.stringify(imports) }));
-  quit(1);
+const mod = new WebAssembly.Module(readbuffer(${JSON.stringify(wasmPath)}));
+if (WebAssembly.Module.imports(mod).length !== 0) throw new Error("non-zero imports");
+const { exports } = new WebAssembly.Instance(mod);
+const fn = exports[${JSON.stringify(exportName)}];
+if (typeof fn !== "function") throw new Error("missing benchmark export");
+const args = ${JSON.stringify(args)}.map(a => a?.type === "i64" ? BigInt(a.value) : a);
+const memories = ${JSON.stringify(probe.memories.map(m => m.name))};
+const pages = () => memories.map(name => (exports[name].buffer.byteLength / 65536).toString());
+const first = fn(...args);
+const kind = typeof first === "bigint" ? "i64" : "i32";
+const normalize = kind === "i64" ? v => BigInt.asUintN(64, v).toString() : v => (v >>> 0).toString();
+const checksum = normalize(first);
+for (let i = 1; i < ${probe.warmup}; i++) {
+  if (normalize(fn(...args)) !== checksum) throw new Error("non-deterministic warm-up checksum");
 }
-const inst = new WebAssembly.Instance(mod);
-const fn = inst.exports[${JSON.stringify(exportName)}];
-if (typeof fn !== "function") {
-  print(JSON.stringify({ ok: false, error: "missing export function: " + ${JSON.stringify(exportName)} }));
-  quit(1);
+const before = pages();
+for (let i = 0; i < ${probe.calls}; i++) {
+  if (normalize(fn(...args)) !== checksum) throw new Error("non-deterministic benchmark checksum");
 }
-const rawArgs = ${formatArgsForD8(args)};
-const callArgs = rawArgs.map(a => (typeof a === "object" && a !== null && a.type === "i64") ? BigInt(a.value) : a);
-const r1 = fn(...callArgs);
-const r2 = fn(...callArgs);
-const kind = typeof r1 === "bigint" ? "i64" : (typeof r1 === "number" ? "i32" : typeof r1);
-const norm = (v) => kind === "i64" ? BigInt.asUintN(64, v).toString() : (kind === "i32" ? (v >>> 0).toString() : String(v));
-const s1 = norm(r1);
-const s2 = norm(r2);
-print(JSON.stringify({ ok: true, kind, call1: s1, call2: s2, idempotent: s1 === s2 }));
+print(JSON.stringify({ kind, checksum, before, after: pages() }));
 `;
-  const d8Args = [];
-  if (tier === 'v3') {
-    // V8 15.3 enables Wasm 3.0 features by default; keep clean flags
-  }
-  d8Args.push('-e', js);
-  const res = await runCheck('d8', d8Args, { timeout: 60000 });
-  const lines = res.stdout.trim().split('\n').filter(Boolean);
-  const last = lines[lines.length - 1] || '';
-  try {
-    const parsed = JSON.parse(last);
-    if (!parsed.ok) return { ok: false, error: parsed.error || res.stderr || res.stdout };
-    return parsed;
-  } catch {
-    return { ok: false, error: `d8 failed (rc=${res.code}): ${res.stderr || res.stdout}` };
-  }
+  const res = await runCheck('d8', ['-e', js]);
+  if (!res.ok) throw new Error(`d8 failed (rc=${res.code}): ${res.stderr || res.stdout}`);
+  return JSON.parse(res.stdout.trim());
 }
 
-async function runWasmtimeOracle(wasmPath, exportName, args, retKind, tier) {
+async function runWasmtimeOracle(wasmPath, exportName, args, retKind, tier, probe) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'glorp-wt-'));
   try {
-    const paramDecls = (args || []).map((a) =>
-      typeof a === 'object' && a !== null && a.type === 'i64' ? '(param i64)' : '(param i32)'
-    ).join(' ');
-    const argInstrs = (args || []).map((a) =>
-      typeof a === 'object' && a !== null && a.type === 'i64'
-        ? `(i64.const ${a.value})`
-        : `(i32.const ${a})`
-    ).join(' ');
-
+    const params = args.map(a => a?.type === 'i64' ? '(param i64)' : '(param i32)').join(' ');
+    const values = args.map(a => a?.type === 'i64' ? `(i64.const ${a.value})` : `(i32.const ${a})`).join(' ');
+    const memories = probe.memories.map(({ name, address, min, max, shared }, i) =>
+      `(import "target" "${name}" (memory $m${i} ${address === 'i64' ? 'i64 ' : ''}${min}${max === undefined ? '' : ` ${max}`}${shared ? ' shared' : ''}))`
+    ).join('\n');
+    const memoryResults = probe.memories.map(() => 'i64').join(' ');
+    const memorySizes = probe.memories.map(({ address }, i) => {
+      const size = `(memory.size $m${i})`;
+      return address === 'i64' ? size : `(i64.extend_i32_u ${size})`;
+    }).join('\n');
+    const check = `(if (${retKind}.ne (call $bench ${values}) (local.get $first)) (then unreachable))`;
     const wat = `(module
-  (import "target" ${JSON.stringify(exportName)} (func $bench ${paramDecls} (result ${retKind})))
-  (func (export "run_twice") (result ${retKind} ${retKind})
-    (local $a ${retKind})
-    (local $b ${retKind})
-    (local.set $a (call $bench ${argInstrs}))
-    (local.set $b (call $bench ${argInstrs}))
-    (local.get $a)
-    (local.get $b)
-  )
-)
-`;
+      (import "target" ${JSON.stringify(exportName)} (func $bench ${params} (result ${retKind})))
+      ${memories}
+      (func (export "verify") (result ${retKind} ${memoryResults} ${memoryResults})
+        (local $first ${retKind})
+        (local.set $first (call $bench ${values}))
+        ${Array(probe.warmup - 1).fill(check).join('\n')}
+        (local.get $first)
+        ${memorySizes}
+        ${Array(probe.calls).fill(check).join('\n')}
+        ${memorySizes}
+      )
+    )`;
     const watPath = path.join(tmpDir, 'harness.wat');
-    const harnessWasm = path.join(tmpDir, 'harness.wasm');
     fs.writeFileSync(watPath, wat);
-    const parseRes = await runCheck('wasm-tools', ['parse', watPath, '-o', harnessWasm]);
-    if (!parseRes.ok) {
-      return { ok: false, error: `harness parse failed: ${parseRes.stderr}` };
-    }
 
-    const wtArgs = ['run'];
-    if (tier === 'v1') {
-      // multi-value needed only for the harness itself, target is already validated with wasm1
-      wtArgs.push('-W', 'multi-value=y');
-    } else if (tier === 'v2') {
-      wtArgs.push('-W', 'multi-value=y,simd=y,bulk-memory=y,reference-types=y');
-    } else {
-      wtArgs.push(
-        '-W',
-        'multi-value=y,simd=y,relaxed-simd=y,bulk-memory=y,reference-types=y,function-references=y,gc=y,tail-call=y,exceptions=y,multi-memory=y,memory64=y,extended-const=y,branch-hinting=y'
-      );
+    const features = 'multi-value=y,simd=y,bulk-memory=y,reference-types=y';
+    const wasm3 = 'relaxed-simd=y,function-references=y,gc=y,tail-call=y,exceptions=y,multi-memory=y,memory64=y,extended-const=y,branch-hinting=y';
+    const wtArgs = ['run', '-W', tier === 'v3' ? `${features},${wasm3}` : features,
+      '--preload', `target=${wasmPath}`, '--invoke', 'verify', watPath];
+    const res = await runCheck('wasmtime', wtArgs);
+    if (!res.ok) throw new Error(`wasmtime failed (rc=${res.code}): ${res.stderr || res.stdout}`);
+    const vals = res.stdout.trim().split(/\r?\n/).map(s => s.trim());
+    const n = probe.memories.length;
+    if (vals.length !== 1 + 2 * n || vals.some(v => !/^-?\d+$/.test(v))) {
+      throw new Error(`unexpected wasmtime output: ${JSON.stringify(res.stdout)}`);
     }
-    wtArgs.push('--preload', `target=${wasmPath}`, '--invoke', 'run_twice', harnessWasm);
-
-    const res = await runCheck('wasmtime', wtArgs, { timeout: 60000 });
-    if (!res.ok) {
-      return { ok: false, error: `wasmtime failed (rc=${res.code}): ${res.stderr || res.stdout}` };
-    }
-    const vals = res.stdout
-      .trim()
-      .split(/\r?\n/)
-      .map((s) => s.trim())
-      .filter((s) => /^-?\d+$/.test(s));
-    if (vals.length < 2) {
-      return { ok: false, error: `unexpected wasmtime output: ${JSON.stringify(res.stdout)}` };
-    }
-    const bits = retKind === 'i64' ? 64 : 32;
-    const call1 = BigInt.asUintN(bits, BigInt(vals[0])).toString();
-    const call2 = BigInt.asUintN(bits, BigInt(vals[1])).toString();
-    return { ok: true, kind: retKind, call1, call2, idempotent: call1 === call2 };
+    return {
+      checksum: BigInt.asUintN(retKind === 'i64' ? 64 : 32, BigInt(vals[0])).toString(),
+      before: vals.slice(1, 1 + n),
+      after: vals.slice(1 + n),
+    };
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 }
 
-export async function verifyWorkload(workloadDir, { recordExpected = false } = {}) {
+function validateArgs(args) {
+  if (!Array.isArray(args)) throw new Error('args must be an array');
+  for (const a of args) {
+    if (a?.type === 'i64' && /^-?\d+$/.test(a.value) &&
+        BigInt(a.value) >= -(1n << 63n) && BigInt(a.value) < (1n << 64n)) continue;
+    if (Number.isInteger(a) && a >= -(2 ** 31) && a < 2 ** 32) continue;
+    throw new Error('args must contain only i32 integers or typed i64 integers');
+  }
+}
+
+async function runOracles(wasmPath, bytes, tier, exportName, args, memoryCalls) {
+  const sections = coreSections(bytes);
+  if (hasImports(sections)) throw new Error('non-zero imports');
+  const memories = memoryCalls ? linearMemories(sections) : [];
+  const probe = { warmup: memoryCalls ? 4 : 1, calls: memoryCalls || 1, memories: [] };
+  let temp;
+  try {
+    const instrumented = oracleTarget(bytes, sections, memories, exportName);
+    if (instrumented.bytes !== bytes) {
+      exportName = instrumented.exportName;
+      probe.memories = instrumented.memories;
+      temp = fs.mkdtempSync(path.join(os.tmpdir(), 'glorp-memory-'));
+      wasmPath = path.join(temp, 'target.wasm');
+      fs.writeFileSync(wasmPath, instrumented.bytes);
+    }
+    const v8 = await runV8Oracle(wasmPath, exportName, args, probe);
+    const wt = await runWasmtimeOracle(wasmPath, exportName, args, v8.kind, tier, probe);
+    if (v8.checksum !== wt.checksum) throw new Error(`V8 vs Wasmtime mismatch: ${v8.checksum} vs ${wt.checksum}`);
+    for (const [engine, result] of [['V8', v8], ['Wasmtime', wt]]) {
+      if (result.after.some((pages, i) => pages !== result.before[i])) {
+        throw new Error(`${engine} linear memory grew after warm-up: ${result.before} -> ${result.after} pages`);
+      }
+    }
+    return { checksum: v8.checksum, kind: v8.kind, memories: memories.length };
+  } finally {
+    if (temp) fs.rmSync(temp, { recursive: true, force: true });
+  }
+}
+
+export async function verifyWorkload(workloadDir, { recordExpected = false, memoryCalls = 0 } = {}) {
   const absDir = path.resolve(workloadDir);
   const relDir = path.relative(REPO_ROOT, absDir);
   const tier = inferTier(absDir);
@@ -219,60 +228,47 @@ export async function verifyWorkload(workloadDir, { recordExpected = false } = {
   const exportName = meta.export || 'benchmark';
   const args = meta.args || [];
 
-  // 1. Strict Wasm version tier validation
-  if (tier === 'v1') {
-    const v1 = await runCheck('wasm-tools', ['validate', '--features=wasm1', wasmPath]);
-    if (!v1.ok) return { ok: false, id: relDir, error: `v1 wasm-tools validate --features=wasm1 failed: ${v1.stderr.trim()}` };
-  } else if (tier === 'v2') {
-    const v2 = await runCheck('wasm-tools', ['validate', '--features=wasm2', wasmPath]);
-    if (!v2.ok) return { ok: false, id: relDir, error: `v2 wasm-tools validate --features=wasm2 failed: ${v2.stderr.trim()}` };
-    const v1 = await runCheck('wasm-tools', ['validate', '--features=wasm1', wasmPath]);
-    if (v1.ok) return { ok: false, id: relDir, error: 'v2 binary unexpectedly passed --features=wasm1 (must actively use Wasm 2.0 features!)' };
-  } else if (tier === 'v3') {
-    const v3 = await runCheck('wasm-tools', ['validate', '--features=wasm3', wasmPath]);
-    if (!v3.ok) return { ok: false, id: relDir, error: `v3 wasm-tools validate --features=wasm3 failed: ${v3.stderr.trim()}` };
-    const v2 = await runCheck('wasm-tools', ['validate', '--features=wasm2', wasmPath]);
-    if (v2.ok) return { ok: false, id: relDir, error: 'v3 binary unexpectedly passed --features=wasm2 (must actively use Wasm 3.0 features!)' };
+  if (meta.abi !== 'core' || meta.imports !== 'none') {
+    return { ok: false, id: relDir, tier, error: 'metadata must declare abi: core and imports: none' };
   }
 
-  // 2. V8 (d8) oracle (also checks zero imports and export existence)
-  const v8 = await runV8Oracle(wasmPath, exportName, args, tier);
-  if (!v8.ok) return { ok: false, id: relDir, error: `V8 oracle: ${v8.error}` };
-  if (v8.kind !== 'i32' && v8.kind !== 'i64') {
-    return { ok: false, id: relDir, error: `export ${exportName} must return i32 or i64, got ${v8.kind}` };
-  }
-  if (!v8.idempotent) {
-    return { ok: false, id: relDir, error: `V8 non-idempotent: call1=${v8.call1} vs call2=${v8.call2}` };
+  function fail(error) { return { ok: false, id: relDir, tier, error }; }
+
+  const version = Number(tier.slice(1));
+  const validate = level => runCheck('wasm-tools', ['validate', `--features=wasm${level}`, wasmPath]);
+  const current = await validate(version);
+  if (!current.ok) return fail(`wasm${version} validation: ${current.stderr.trim()}`);
+  if (version > 1) {
+    const prior = await validate(version - 1);
+    if (prior.ok || !prior.exited) return fail(`did not establish rejection by wasm${version - 1}: ${prior.stderr.trim()}`);
   }
 
-  // 3. Wasmtime oracle (double invocation on same instance via --preload)
-  const wt = await runWasmtimeOracle(wasmPath, exportName, args, v8.kind, tier);
-  if (!wt.ok) return { ok: false, id: relDir, error: `Wasmtime oracle: ${wt.error}` };
-  if (!wt.idempotent) {
-    return { ok: false, id: relDir, error: `Wasmtime non-idempotent: call1=${wt.call1} vs call2=${wt.call2}` };
-  }
-
-  // 4. Dual-oracle bit-exact agreement
-  if (v8.call1 !== wt.call1) {
-    return { ok: false, id: relDir, error: `V8 vs Wasmtime MISMATCH: V8=${v8.call1} vs Wasmtime=${wt.call1}` };
+  const bytes = fs.readFileSync(wasmPath);
+  let oracle;
+  try {
+    validateArgs(args);
+    oracle = await runOracles(wasmPath, bytes, tier, exportName, args, memoryCalls);
+  } catch (error) {
+    return fail(error.message);
   }
 
   // 5. Expected checksum verification or recording
   if (recordExpected) {
-    meta.expected = [v8.call1];
+    meta.expected = [oracle.checksum];
     fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n');
   } else {
     const exp = Array.isArray(meta.expected) ? String(meta.expected[0] ?? '') : '';
     if (!exp) {
-      return { ok: false, id: relDir, error: `meta.json missing expected checksum (got ${v8.call1} on both V8 & Wasmtime)` };
+      return { ok: false, id: relDir, error: `meta.json missing expected checksum (got ${oracle.checksum} on both V8 & Wasmtime)` };
     }
-    if (exp !== v8.call1) {
-      return { ok: false, id: relDir, error: `checksum mismatch: expected=${exp}, actual=${v8.call1}` };
+    if (exp !== oracle.checksum) {
+      return { ok: false, id: relDir, error: `checksum mismatch: expected=${exp}, actual=${oracle.checksum}` };
     }
   }
 
-  const size = fs.statSync(wasmPath).size;
-  return { ok: true, id: relDir, tier, checksum: v8.call1, kind: v8.kind, bytes: size };
+  return { ok: true, id: relDir, tier, ...oracle, bytes: bytes.length,
+    sha256: createHash('sha256').update(bytes).digest('hex'),
+    backend: meta.backend_family, compiler: meta.compiler };
 }
 
 async function runPool(items, concurrency, worker) {
@@ -289,51 +285,81 @@ async function runPool(items, concurrency, worker) {
   return results;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+async function writeReport(file, results, { memoryCalls, all }) {
+  const versions = Object.fromEntries(await Promise.all(['d8', 'wasmtime', 'wasm-tools'].map(async tool => {
+    const result = await runCheck(tool, ['--version']);
+    return [tool, result.ok ? (result.stdout || result.stderr).trim() : null];
+  })));
+  const stats = rs => ({ passed: rs.filter(r => r.ok).length, failed: rs.filter(r => !r.ok).length });
+  const compilerDeclarations = {};
+  const inventory = createHash('sha256');
+  for (const r of results) {
+    if (r.ok) {
+      inventory.update(`${r.id}\0${r.sha256}\0${r.checksum}\n`);
+      const entries = compilerDeclarations[r.backend ?? 'unknown'] ??= {};
+      entries[r.compiler ?? 'unknown'] = (entries[r.compiler ?? 'unknown'] ?? 0) + 1;
+    }
+  }
+  const report = {
+    schema: 1,
+    scope: all ? 'all' : 'selection',
+    platform: `${process.platform}-${process.arch}`,
+    tools: versions,
+    calls_per_instance: memoryCalls ? 4 + memoryCalls : 2,
+    memory_probe: memoryCalls ? { warmup_calls: 4, measured_calls: memoryCalls,
+      modules_with_memory: results.filter(r => r.ok && r.memories > 0).length } : null,
+    total: stats(results),
+    tiers: Object.fromEntries(['v1', 'v2', 'v3'].map(tier => [tier, stats(results.filter(r => r.id.startsWith(tier + '/')))])),
+    passed_inventory_sha256: inventory.digest('hex'),
+    compiler_declarations: compilerDeclarations,
+    failures: results.filter(r => !r.ok),
+  };
+  fs.writeFileSync(file, JSON.stringify(report, null, 2) + '\n');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const argv = process.argv.slice(2);
   let recordExpected = false;
   let quiet = false;
+  let report;
+  let memoryCalls = 0;
   let concurrency = Math.max(2, Math.min(os.cpus().length, 10));
   const targets = [];
+
+  function integer(value, min, max) {
+    if (!/^\d+$/.test(value) || Number(value) < min || Number(value) > max) throw new Error(`Invalid count: ${value}`);
+    return Number(value);
+  }
 
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--record-expected') recordExpected = true;
     else if (a === '--quiet' || a === '-q') quiet = true;
-    else if (a === '-j' && argv[i + 1]) concurrency = parseInt(argv[++i], 10) || concurrency;
-    else if (a.startsWith('-j')) concurrency = parseInt(a.slice(2), 10) || concurrency;
+    else if (a === '--report') report = 'verification-report.json';
+    else if (a.startsWith('--report=')) report = a.slice('--report='.length);
+    else if (a === '--memory-stability') memoryCalls = 16;
+    else if (a.startsWith('--memory-stability=')) memoryCalls = integer(a.slice('--memory-stability='.length), 2, 256);
+    else if (a === '-j') concurrency = integer(argv[++i], 1, 256);
+    else if (/^-j\d+$/.test(a)) concurrency = integer(a.slice(2), 1, 256);
+    else if (a.startsWith('-') && a !== '--all') throw new Error(`Unknown option: ${a}`);
     else targets.push(a);
   }
   if (targets.length === 0) targets.push('--all');
 
   const dirs = discoverWorkloads(targets);
-  if (dirs.length === 0) {
-    console.error('No workloads found for targets:', targets.join(' '));
-    process.exit(1);
-  }
+  if (dirs.length === 0) throw new Error(`No workloads found for ${targets.join(' ')}`);
 
   const t0 = Date.now();
-  let passed = 0;
-  let failed = 0;
-  const failures = [];
-
-  await runPool(dirs, concurrency, async (dir) => {
-    const r = await verifyWorkload(dir, { recordExpected });
-    if (r.ok) {
-      passed++;
-      if (!quiet) {
-        console.log(`PASS  ${r.id}  [${r.kind}=${r.checksum}]  (${r.bytes} B)`);
-      }
-    } else {
-      failed++;
-      failures.push(r);
-      console.error(`FAIL  ${r.id}  ${r.error}`);
-    }
+  const results = await runPool(dirs, concurrency, async (dir) => {
+    const r = await verifyWorkload(dir, { recordExpected, memoryCalls });
+    if (!r.ok) console.error(`FAIL  ${r.id}  ${r.error}`);
+    else if (!quiet) console.log(`PASS  ${r.id}  [${r.kind}=${r.checksum}]  (${r.bytes} B)`);
+    return r;
   });
-
+  const passed = results.filter(r => r.ok).length;
+  const failed = results.length - passed;
   const elapsed = ((Date.now() - t0) / 1000).toFixed(2);
-  console.log(`\nVerified ${passed + failed} workloads in ${elapsed}s: ${passed} passed, ${failed} failed.`);
-  if (failed > 0) {
-    process.exit(1);
-  }
+  console.log(`\nVerified ${results.length} workloads in ${elapsed}s: ${passed} passed, ${failed} failed.`);
+  if (report) await writeReport(report, results, { memoryCalls, all: targets.includes('--all') });
+  if (failed) process.exitCode = 1;
 }
