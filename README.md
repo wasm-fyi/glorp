@@ -25,7 +25,7 @@ It uses **dozens of real open-source libraries** separated into specific Wasm 1.
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-headers/toolchains.svg#still">
-    <img src=".github/readme-headers/toolchains.svg" width="100%" alt="C and C++ (Clang and LLVM), Rust (rustc and Cargo), Zig, AssemblyScript (asc and Binaryen), MoonBit (moon), Go (TinyGo), Odin, C3 (c3c), Nim (with Clang), D (LDC), and WebAssembly Text (wasm-tools and WABT)">
+    <img src=".github/readme-headers/toolchains.svg" width="100%" alt="C and C++ (Clang and LLVM), Rust (rustc and Cargo), Zig, AssemblyScript (asc and Binaryen), MoonBit (moon), Go (TinyGo), Odin, C3 (c3c), Nim (with Clang), D (LDC), WebAssembly Text (wasm-tools and WABT), Virgil, Grain, Fortran, Motoko, Onyx, Porffor, Kotlin, Dart, OCaml, and Hoot">
   </picture>
 </p>
 
