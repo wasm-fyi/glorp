@@ -9,7 +9,6 @@
 <p align="center">
   <a href="https://wasm.fyi">website</a> ·
   <a href="https://github.com/wasm-fyi/wasm.fyi">wasm.fyi</a> ·
-  <a href="https://github.com/wasm-fyi/oscorp">oscorp</a> ·
   <a href="DESIGN.md">design</a> ·
   <a href="BLUEPRINT.md">blueprint</a> ·
   <a href="NOTICE">notice</a> ·
@@ -31,7 +30,7 @@ It pairs three strict WebAssembly specification tiers (`v1` Wasm 1.0 MVP, `v2` W
 - **Wide complexity and binary-size distribution.** Spans lightweight focused parsers/codecs/spec-corners (1–8 KiB), medium algorithms and pipelines (8–45 KiB), heavy multi-file subsystems (45–150 KiB), and mega real-world engines (150 KiB–1+ MiB).
 - **12 languages & diverse compiler backends.** Balanced across **C** (`clang` LLVM 18/20/23), **C++** (`clang++`), **Rust** (`rustc`/`cargo`), **Zig** (`wasm32` & `wasm64`), **AssemblyScript** (`asc`/Binaryen), **MoonBit** (`--target wasm` & `--target wasm-gc`), **Go** (`tinygo`), **Odin**, **C3**, **Nim**, **D** (`ldc2`), and **WAT** (`wasm-tools parse`), across varied optimization profiles (`-O2`, `-O3`, `-Os`, `-Oz`, `ReleaseFast`, `ReleaseSmall`, `ReleaseSafe`, LTO, non-LTO).
 - **Pure core ABI & dual-oracle determinism.** Every binary has `abi: "core"` and `imports: "none"`, embeds deterministic inputs, returns an exact `u32`/`u64` checksum verifying the full computed output, and is verified twice in a single instance against both **V8 (`d8`)** and **Wasmtime (`wasmtime`)** for bit-exact agreement and idempotency.
-- **Drop-in `wasm.fyi` schema 2 compatibility.** Emits per-tier (`v1/`, `v2/`, `v3/`) and combined root `manifest.json` and `catalog.json` following `wasm.fyi` schema 2, and works directly with [`oscorp`](https://github.com/wasm-fyi/oscorp) batch diversification.
+- **Drop-in `wasm.fyi` schema 2 compatibility.** Emits per-tier (`v1/`, `v2/`, `v3/`) and combined root `manifest.json` and `catalog.json` following `wasm.fyi` schema 2.
 
 ## Suite composition
 
