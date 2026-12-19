@@ -33,16 +33,16 @@ It uses **dozens of real open-source libraries** separated into specific Wasm 1.
 
 | Tier | Wasm Spec | Workloads | Languages | Compiled `.wasm` | Median / Max Size | Spec Opcode Coverage |
 |---|---|---:|---:|---:|---:|---|
-| `v1/` | Wasm 1.0 (MVP) | 1,000 | 11 | 19.3 MiB | 11.3 KiB / 388.9 KiB | **171/171 (100%)** MVP |
-| `v2/` | Wasm 2.0 | 1,000 | 12 | 25.2 MiB | 13.8 KiB / 784.4 KiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
-| `v3/` | Wasm 3.0 | 1,000 | 9 | 33.7 MiB | 19.3 KiB / 953.4 KiB | **495/495 (100%)** MVP + 2.0 + GC + Funcref + Tail-call + Exn + Relaxed-SIMD (+ 260 `memory64`, 133 `multiMemory`, 128 `branchHinting`, 95 `extendedConst`, 308 `gcSubtyping`) |
-| **Total** | **1.0 + 2.0 + 3.0** | **3,000** | **12** | **78.2 MiB** | **1.3 KiB – 953.4 KiB** | **100% across all 3 tiers · 29 domains · 39 vendored libs + 296 upstream attributions** |
+| `v1/` | Wasm 1.0 (MVP) | 1,053 | 18 | 20.6 MiB | 10.6 KiB / 763.7 KiB | **171/171 (100%)** MVP |
+| `v2/` | Wasm 2.0 | 1,025 | 14 | 26.6 MiB | 13.7 KiB / 784.4 KiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
+| `v3/` | Wasm 3.0 | 1,065 | 17 | 36.9 MiB | 19.4 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
+| **Total** | **1.0 + 2.0 + 3.0** | **3,143** | **29** | **84.1 MiB** | **0.6 KiB – 953.4 KiB** | **100% across all 3 tiers · 32 domains · 27 primary backend families** |
 
-See [`BLUEPRINT.md`](BLUEPRINT.md) and [`workloads.jsonl`](workloads.jsonl) for the complete 3,000-workload category, language, complexity, and feature matrix.
+The corpus includes 139 ports across eight cross-compiler groups, a freestanding Vivi ECS simulation and three compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
 
 ## Build & usage
 
-Requires `just`, `node`, `wasm-tools`, `wasmtime`, `d8` (V8), and the language toolchains listed in `just doctor`.
+Requires `just`, `node`, `wasm-tools`, `wasmtime`, and `d8` (V8). Build recipes use the [pinned producer toolchains](docs/TOOLCHAINS.md).
 
 ```sh
 # Check local compiler and reference runtime availability
@@ -58,7 +58,10 @@ just verify
 # Regenerate per-tier and combined wasm.fyi schema 2 manifests & catalogs
 just manifest
 
-# Audit opcode, proposal, language, category, and binary-size coverage
+# Generate a verification report with tool versions and corpus checksums
+node scripts/verify.mjs --all -j 12 --report
+
+# Audit static opcode pairs, module structure and producer coverage
 just coverage --missing
 ```
 
@@ -66,9 +69,9 @@ Inside any standalone workload folder `v{1,2,3}/workloads/<category>/<name>/`:
 
 ```sh
 just build                  # Reproducibly build out.wasm from source
-just verify                 # Validate tier compliance + run V8 & Wasmtime twice in one instance
+just verify                 # Validate tier compliance and run both engines
 just clean                  # Clean intermediate build artifacts
-just info                   # Print workload metadata
+cat meta.json               # View workload metadata
 ```
 
 ## Licensing & attribution

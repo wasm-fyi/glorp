@@ -21,19 +21,21 @@ function collectUpstreams() {
         const metaPath = path.join(catDir, name, 'meta.json');
         if (!fs.existsSync(metaPath)) continue;
         const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-        const u = meta.upstream;
-        if (!u || !u.name || u.name === 'glorp') continue;
-        const key = `${u.name}@${u.version || ''}`;
-        if (!upstreams.has(key)) {
-          upstreams.set(key, {
-            name: u.name,
-            version: u.version || 'unspecified',
-            repository: u.repository || '',
-            license: u.license || meta.license || 'MIT',
-            workloads: [],
-          });
+        const records = Array.isArray(meta.upstream) ? meta.upstream : [meta.upstream];
+        for (const u of records) {
+          if (!u || !u.name || u.name === 'glorp') continue;
+          const key = `${u.name}@${u.version || ''}`;
+          if (!upstreams.has(key)) {
+            upstreams.set(key, {
+              name: u.name,
+              version: u.version || 'unspecified',
+              repository: u.repository || '',
+              license: u.license || meta.license || 'MIT',
+              workloads: [],
+            });
+          }
+          upstreams.get(key).workloads.push(`${tier}/${cat}/${name}`);
         }
-        upstreams.get(key).workloads.push(`${tier}/${cat}/${name}`);
       }
     }
   }
@@ -73,6 +75,7 @@ function main() {
     '- **V8 Project** — `d8` / V8 WebAssembly engine (dual-reference execution oracle).',
     '- **WebAssembly Community Group** — WebAssembly 1.0 (MVP), 2.0, and 3.0 specifications.',
     '- **Compiler & Language Toolchains** — LLVM / Clang (`clang`, `clang++`, `wasm-ld`), Rust (`rustc`, `cargo`), Zig (`zig`), AssemblyScript (`asc`, Binaryen), MoonBit (`moon`), TinyGo (`tinygo`, Go), Odin (`odin`), C3 (`c3c`), Nim (`nim`), LDC (`ldc2`), and WABT (`wat2wasm`).',
+    '- **Additional producers** — [Onyx](https://github.com/onyx-lang/onyx), [Virgil](https://github.com/titzer/virgil), [Wa](https://github.com/wa-lang/wa), [WX](https://github.com/wxlanguage/wx), [Walt](https://github.com/ballercat/walt), [WebBS](https://github.com/mx-scissortail/WebBS), [Lys](https://github.com/lys-lang/lys), [LFortran](https://github.com/lfortran/lfortran), [Grain](https://github.com/grain-lang/grain), [Wado](https://github.com/wado-lang/wado), [Kotlin](https://github.com/JetBrains/kotlin), [Dart](https://github.com/dart-lang/sdk), [Motoko](https://github.com/caffeinelabs/motoko), [Porffor](https://github.com/CanadaHonk/porffor), [Wasm_of_ocaml](https://github.com/ocsigen/js_of_ocaml), [TeaVM](https://github.com/konsoletyper/teavm), and [Vivi](https://github.com/esengine/vivi). Versions and core ABI adaptations are recorded in [docs/TOOLCHAINS.md](docs/TOOLCHAINS.md).',
     '',
     '## Vendored Open-Source C/C++ Libraries (`vendor/`)',
     '',

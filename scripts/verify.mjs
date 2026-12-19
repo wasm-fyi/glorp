@@ -3,7 +3,8 @@
  * glorp strict tier validator & V8 + Wasmtime dual-oracle verifier.
  *
  * Usage:
- *   node scripts/verify.mjs <workload-dir | tier-dir | --all> [--record-expected] [-j N] [--quiet]
+ *   node scripts/verify.mjs <workload-dir | tier-dir | --all> [-j N] [--quiet]
+ *     [--record-expected] [--report[=FILE]] [--memory-stability[=CALLS]]
  *
  * Enforces:
  *   1. Strict Wasm version tier compliance:
@@ -11,9 +12,10 @@
  *      - v2: passes --features=wasm2 AND rejects under --features=wasm1
  *      - v3: passes --features=wasm3 AND rejects under --features=wasm2
  *   2. Zero imports (pure core ABI, imports: "none").
- *   3. V8 (d8) single-instance double-invocation determinism.
- *   4. Wasmtime single-instance double-invocation determinism (via --preload harness).
- *   5. Exact bit-for-bit agreement between V8, Wasmtime, call #1, call #2, and meta.json expected.
+ *   3. V8 (d8) determinism across repeated calls in one instance.
+ *   4. Wasmtime determinism across repeated calls in one instance (via --preload).
+ *   5. Exact integer bit patterns from both engines and the declared checksum.
+ *   6. Optional post-warm-up page-count stability for every linear memory.
  */
 import { createHash } from 'node:crypto';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -26,6 +28,22 @@ import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
 const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
+
+function findExecutable(name) {
+  for (const directory of (process.env.PATH ?? '').split(path.delimiter)) {
+    const file = path.resolve(directory, name);
+    try {
+      fs.accessSync(file, fs.constants.X_OK);
+      return file;
+    } catch {
+      // Continue searching PATH.
+    }
+  }
+  return name;
+}
+
+// Official d8 distributions resolve their ICU data relative to argv[0].
+const D8 = findExecutable('d8');
 
 function runAsync(cmd, args, opts = {}) {
   return execFileAsync(cmd, args, {
@@ -46,7 +64,7 @@ async function runCheck(cmd, args, opts = {}) {
       code: err.code ?? 1,
       exited: typeof err.code === 'number' && !err.killed,
       stdout: err.stdout ?? '',
-      stderr: err.stderr ?? err.message ?? '',
+      stderr: err.stderr || err.message || '',
     };
   }
 }
@@ -113,7 +131,7 @@ for (let i = 0; i < ${probe.calls}; i++) {
 }
 print(JSON.stringify({ kind, checksum, before, after: pages() }));
 `;
-  const res = await runCheck('d8', ['-e', js]);
+  const res = await runCheck(D8, ['-e', js]);
   if (!res.ok) throw new Error(`d8 failed (rc=${res.code}): ${res.stderr || res.stdout}`);
   return JSON.parse(res.stdout.trim());
 }
@@ -287,7 +305,7 @@ async function runPool(items, concurrency, worker) {
 
 async function writeReport(file, results, { memoryCalls, all }) {
   const versions = Object.fromEntries(await Promise.all(['d8', 'wasmtime', 'wasm-tools'].map(async tool => {
-    const result = await runCheck(tool, ['--version']);
+    const result = await runCheck(tool === 'd8' ? D8 : tool, ['--version']);
     return [tool, result.ok ? (result.stdout || result.stderr).trim() : null];
   })));
   const stats = rs => ({ passed: rs.filter(r => r.ok).length, failed: rs.filter(r => !r.ok).length });

@@ -35,11 +35,13 @@ jobs:
           tar xf wasm-tools.tar.gz
           printf '%s\n' "$RUNNER_TEMP/v8" "$RUNNER_TEMP/wasmtime-v46.0.1-x86_64-linux" \
             "$RUNNER_TEMP/wasm-tools-1.260.0-x86_64-linux" >> "$GITHUB_PATH"
+      - name: Check cross-compiler reference results
+        run: node scripts/cross-compiler/check.mjs
       - name: Verify tier and export checksums with V8 and Wasmtime
         run: node scripts/verify.mjs --all -j 12 --quiet --report=ci-verification-report.json
       - name: Probe post-warm-up memory stability of the new suites
         run: |
-          node scripts/verify.mjs v{1,2,3}/workloads/cross-compiler v{1,2,3}/workloads/compiler-stress \
+          node scripts/verify.mjs v{1,2,3}/workloads/cross-compiler v{1,2,3}/workloads/compiler-stress v1/workloads/ecs \
             -j 12 --quiet --memory-stability --report=ci-memory-report.json
       - uses: actions/upload-artifact@v4
         if: always()

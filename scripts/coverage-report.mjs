@@ -286,6 +286,7 @@ function summarize(tier, analyses, includeBigrams) {
   const distribution = Object.fromEntries(DISTRIBUTIONS.map(key => [key, {}]));
   const interactions = Object.fromEntries(INTERACTIONS.map(a => [a, Object.fromEntries(INTERACTIONS.map(b => [b, 0]))]));
   const pairs = new Map();
+  const auxiliaryBackends = {};
   const sizes = [];
   const structCounts = {
     multiMemory: 0, memory64: 0, multiValue: 0, mutableGlobal: 0,
@@ -306,6 +307,7 @@ function summarize(tier, analyses, includeBigrams) {
     increment(langCounts, a.language);
     increment(catCounts, a.cat);
     for (const field of DISTRIBUTIONS) increment(distribution[field], a.meta[field] ?? 'unknown');
+    for (const family of a.meta.additional_backend_families ?? []) increment(auxiliaryBackends, family);
     for (const [pair, occurrences] of a.bigrams) {
       const counts = pairs.get(pair) ?? { occurrences: 0, modules: 0 };
       counts.occurrences += occurrences;
@@ -328,6 +330,7 @@ function summarize(tier, analyses, includeBigrams) {
     languages: langCounts,
     categories: catCounts,
     ...distribution,
+    additional_backend_families: auxiliaryBackends,
     size_bytes: quantiles(sizes),
     structural: structCounts,
     feature_interactions: interactions,
@@ -397,6 +400,7 @@ async function main() {
     for (const field of DISTRIBUTIONS) {
       console.log(`${field}: ${Object.entries(r[field]).map(([k, n]) => `${k}=${n}`).join(', ')}`);
     }
+    console.log('Additional producers:', r.additional_backend_families);
     console.log('Complexity (p50 / p90 / max):');
     for (const [metric, { p50, p90, max }] of Object.entries(r.complexity)) {
       console.log(`  ${metric}: ${p50} / ${p90} / ${max}`);

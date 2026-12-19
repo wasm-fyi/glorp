@@ -1,0 +1,38 @@
+# Toolchains
+
+Each admitted backend builds a core Wasm module from the workload's own source tree. Layout, target flags and ABI adapters live in its `justfile`. Install the pinned compiler on `PATH` before building. The checked-in binaries require only Wasmtime, V8 and wasm-tools for verification.
+
+## Admitted direct producers
+
+| Producer | Pin | Tier and build requirements |
+|---|---|---|
+| [Onyx](https://github.com/onyx-lang/onyx/releases/tag/v2611-beta) | v2611-beta | V1. Use the macOS arm64 compiler-only archive and set `ONYX_PATH` to its extracted root. The custom runtime needs no host services. |
+| [Virgil](https://github.com/titzer/virgil/tree/78a59a0f5fae9404abe0ec498fb3e9054077650c) | `78a59a0f5fae9404abe0ec498fb3e9054077650c` | V1. Put the source tree's `bin` directory and a JDK on `PATH` for the bootstrap launcher on macOS arm64. |
+| [Wa](https://github.com/wa-lang/wa/releases/tag/v1.8.0) | 1.8.0 | V2. Use the `unknown` platform and the bundled runtime. |
+| [WX](https://github.com/wxlanguage/wx/releases/tag/v0.10.0) | 0.10.0 | V2. The backend emits typed loops and a fixed scratch memory. |
+| [Walt](https://www.npmjs.com/package/walt-compiler/v/0.21.0) | 0.21.0 | V1. Run `npm install` in the standalone project before `just build`. |
+| [Lys](https://github.com/lys-lang/lys/tree/2157e77771cd2722f466dbb98468450edd4891a2) | 0.1.11-beta.0, `2157e77771cd2722f466dbb98468450edd4891a2` | V1. Build the checkout with `npm ci` and use its `dist/bin.js` as `lys`. Routing, terrain and hash join meet the independent checksums. Other ports encountered wrong results or a bounds trap and were left out. |
+| [WebBS](https://github.com/mx-scissortail/WebBS/tree/49ff8f184126bf9abbaf1899781daad475de4be1) | `49ff8f184126bf9abbaf1899781daad475de4be1` | V1. Set `WEBBS_COMPILER` to the checkout's `compiler` directory. The build script resolves the compiler's browser-style imports locally. |
+| [LFortran](https://github.com/lfortran/lfortran/releases/tag/v0.71.0) | 0.71.0 | V1. The conda-forge arm64 build supports the native `--backend=wasm`. Removing the WASI command entry leaves the scalar benchmark export and prunes host calls. Homebrew Flang 23.1.7 rejected wasm32 during target lowering. |
+| [Grain](https://github.com/grain-lang/grain/releases/tag/grain-v0.7.3) | 0.7.3 | V3. Uses Grain's array and number libraries. The adapter decodes the tagged immediate result and traps on fatal diagnostic I/O. |
+| [Wado](https://github.com/wado-lang/wado/releases/tag/v0.0.55) | 0.0.55 | V3. Build the library world, unbundle the core modules and link the generated allocator locally. The component serves as a build intermediate. |
+| [Porffor direct Wasm](https://github.com/CanadaHonk/porffor/tree/ba4813d21a5b1f013d2beaf9973ae25d84c340c1) | 0.61.12, `ba4813d21a5b1f013d2beaf9973ae25d84c340c1` | V3. Install the pinned source checkout's dependencies with `npm install --omit optional --ignore-scripts` and add that checkout to `PATH`. The newer alpha 27 and 28 CLI builds route native output through C. The pinned compiler emits Wasm directly and the adapter unwraps its result pair. Explicitly sized backing buffers support the larger fixtures. |
+| [Dart standalone](https://dart.dev/tools/dart-compile) | Dart SDK 3.14.3 | V3. `dart compile wasm --standalone -O4` followed by a version-checked adapter for the decimal checksum channel. The adapter keeps the execution in core Wasm and traps on unsupported runtime services. |
+| [Kotlin/Wasm](https://github.com/JetBrains/kotlin/releases/tag/v2.5.0) | Kotlin 2.5.0 | V3. Put `kotlinc-wasm` on `PATH` and set `KOTLIN_WASM_STDLIB` to [the WASI klib](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-wasm-wasi/2.5.0/kotlin-stdlib-wasm-wasi-2.5.0.klib). The scalar export runs without the optional entropy service. |
+| [Motoko](https://github.com/caffeinelabs/motoko/releases/tag/2.3.1) | 2.3.1, source `0kc39ppp-h001zh21-1dbdasnl-20f85h9n` | V3. A version-checked adapter retains one-time initialization and exports the compiler's small-integer result. Any diagnostic I/O traps inside the module. |
+| [Wasm_of_ocaml](https://ocaml.org/p/wasm_of_ocaml-compiler/6.5.0) | OCaml 5.5.1 and wasm_of_ocaml-compiler 6.5.0 | V3. Install the compiler with opam. The WASI build registers an OCaml closure once and invokes it for every benchmark call. A core adapter contains the linear memory services and uses a fixed seed for runtime initialization. |
+| [TeaVM](https://github.com/konsoletyper/teavm/tree/0.17.0) | 0.17.0, JDK 25.0.4, Maven 3.9.12 | V3. Use the Java bytecode-to-WasmGC backend. Keeping the numeric export and pruning the browser entry removes the JS runtime dependencies. The adapter supplies the module's linear memory. |
+| [Vivi](https://github.com/esengine/vivi/tree/e48c19b0933c2c51d02f70cb6bc8879ee6f367db) | `e48c19b0933c2c51d02f70cb6bc8879ee6f367db` | V1. Build the `vivi-cli` Cargo package. The freight yard runs native ECS systems and uses a core adapter to read the checksum from the guest's mailbox. |
+
+The cross-compiler matrix also uses Clang 23.1.7 and AssemblyScript 0.28.21. Packaging uses Binaryen 130 and wasm-tools 1.260.0. The availability of a backend in a historical tier does not imply that its latest compiler can rebuild those artifacts byte-for-byte. The shipped modules and their declared producer versions are the verification targets.
+
+## Other evaluated targets
+
+| Target | Result |
+|---|---|
+| [Hoot](https://spritely.institute/hoot/) | Hoot 0.10.0 built on Guile 3.0.12, but the standalone compiler failed even on a two-line R7RS program. At optimization levels 1 and 2 the backend rejected the `neg` CPS primitive. At level 0 it rejected `call-with-values`. The older 0.6.0 build also failed to lower a Guile primitive. |
+| [Wasmin](https://github.com/renatoathaydes/wasmin) | Resolved the legacy dependencies using Dart 2.19.6. The upstream factorial example failed with `unknown variable: n`, and a zero-argument export following the documented syntax also failed during parsing. |
+| [Forest](https://github.com/forest-lang/forest-compiler) | Stack LTS 14.18 requires GHC 8.6.5. After disabling the repository’s Nix setup, Stack returned S-9443 because it has no macOS arm64 distribution for that release. The core ABI remains unverified. |
+| [Coi](https://github.com/coi/coi) | The compiler built on macOS arm64. Its CLI exposes `--cc-only` and `--keep-cc` for its C++ output, and its final WebAssembly pipeline compiles that C++. This path falls outside the direct-backend scope. |
+
+The JVM slot uses TeaVM and the OCaml slot uses wasm_of_ocaml. Standalone artifacts include their full workload sources and pin the necessary compiler/runtime source in the table above.

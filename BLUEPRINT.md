@@ -1,43 +1,141 @@
-# glorp Master Blueprint — 3,000 Real-World WebAssembly Workloads
+# glorp Blueprint — 3,143 WebAssembly Workloads
 
-Machine-readable dedup registry: [`workloads.jsonl`](workloads.jsonl) (3,000 unique slugs, 0 collisions).
+The [workload registry](workloads.jsonl) lists every standalone project. The [toolchain notes](docs/TOOLCHAINS.md) record producer pins and core ABI adaptations.
 
 ## Tier & Complexity Distribution
 
-| Tier | Wasm Spec | Total | Lightweight | Medium | Heavy | Mega (Fat) |
-|---|---|---:|---:|---:|---:|---:|
-| `v1/` | Wasm 1.0 (MVP) | 1000 | 396 | 431 | 133 | 40 |
-| `v2/` | Wasm 2.0 | 1000 | 203 | 536 | 189 | 72 |
-| `v3/` | Wasm 3.0 | 1000 | 144 | 387 | 337 | 132 |
-| **Total** | **All Tiers** | **3,000** | **743** | **1354** | **659** | **244** |
+| Tier | Wasm Spec | Total | Lightweight | Medium | Heavy | Mega | Other |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `v1/` | Wasm 1.0 | 1,053 | 375 | 434 | 136 | 35 | 73 |
+| `v2/` | Wasm 2.0 | 1,025 | 200 | 544 | 195 | 69 | 17 |
+| `v3/` | Wasm 3.0 | 1,065 | 144 | 426 | 358 | 132 | 5 |
 
-## Language & Compiler Matrix
+Other includes legacy complexity labels and entries without a complexity field.
+
+## Backend Families
+
+`backend_family` identifies the primary producer. `backend_kind` records the compilation path and `intermediate_representation` names the main IR. Nim goes through C and Clang. A separately compiled WAT adapter is listed in `additional_backend_families` wherever it contributes executable Wasm. The table counts each module once.
+
+| Backend family | Kind | v1 | v2 | v3 | Total |
+|---|---|---:|---:|---:|---:|
+| `binaryen-asc` | binaryen | 98 | 97 | 47 | 242 |
+| `dart2wasm-gc` | direct | 0 | 0 | 8 | 8 |
+| `grain-binaryen` | binaryen | 0 | 0 | 8 | 8 |
+| `kotlin-wasm-gc` | direct | 0 | 0 | 8 | 8 |
+| `lfortran-wasm` | direct | 8 | 0 | 0 | 8 |
+| `llvm-c3c` | llvm | 96 | 86 | 0 | 182 |
+| `llvm-clang` | llvm, transpiled | 303 | 267 | 343 | 913 |
+| `llvm-ldc` | llvm | 96 | 86 | 59 | 241 |
+| `llvm-odin` | llvm | 97 | 87 | 0 | 184 |
+| `llvm-rustc` | llvm | 100 | 91 | 117 | 308 |
+| `llvm-tinygo` | llvm | 99 | 88 | 0 | 187 |
+| `llvm-zig` | llvm | 99 | 90 | 136 | 325 |
+| `lys-native` | direct | 3 | 0 | 0 | 3 |
+| `moonbit-native` | direct | 0 | 88 | 220 | 308 |
+| `motoko-moc` | direct | 0 | 0 | 8 | 8 |
+| `onyx-native` | direct | 8 | 0 | 0 | 8 |
+| `porffor-native` | direct | 0 | 0 | 8 | 8 |
+| `teavm-wasm-gc` | direct | 0 | 0 | 8 | 8 |
+| `virgil-v3c` | direct | 8 | 0 | 0 | 8 |
+| `vivi-native` | direct | 1 | 0 | 0 | 1 |
+| `wa-native` | direct | 0 | 8 | 0 | 8 |
+| `wado-native` | direct | 0 | 0 | 8 | 8 |
+| `walt-native` | direct | 8 | 0 | 0 | 8 |
+| `wasm_of_ocaml` | direct | 0 | 0 | 8 | 8 |
+| `wat-handcrafted` | handcrafted | 21 | 29 | 79 | 129 |
+| `webbs-native` | direct | 8 | 0 | 0 | 8 |
+| `wx-native` | direct | 0 | 8 | 0 | 8 |
+
+## Runtime Models and Provenance
+
+Runtime models describe the emitted storage types. Modules with both GC objects and linear memory use `wasm-gc+linear-memory`. An upstream library attribution can describe the main algorithm or a linked supporting routine. Cross-compiler and stress labels describe the fixture’s purpose and can coexist with a separate upstream attribution.
+
+| Runtime model | v1 | v2 | v3 | Total |
+|---|---:|---:|---:|---:|
+| `linear-memory` | 1053 | 1024 | 710 | 2787 |
+| `no-managed-storage` | 0 | 1 | 0 | 1 |
+| `wasm-gc` | 0 | 0 | 125 | 125 |
+| `wasm-gc+linear-memory` | 0 | 0 | 230 | 230 |
+
+| Provenance | v1 | v2 | v3 | Total |
+|---|---:|---:|---:|---:|
+| upstream-library | 197 | 268 | 774 | 1239 |
+| derived-benchmark | 804 | 732 | 226 | 1762 |
+| cross-compiler | 51 | 24 | 64 | 139 |
+| adversarial-stress | 1 | 1 | 1 | 3 |
+
+## Cross-Compiler Groups
+
+Every port uses the same deterministic fixture and a checksum computed independently by the [Python reference models](scripts/cross-compiler/reference.py). The [reference check](scripts/cross-compiler/check.mjs) compares those values with every group declaration. The regular verifier checks the actual binaries with V8 and Wasmtime.
+
+| Group | Fixture | Backends | Expected i32 |
+|---|---|---:|---:|
+| `document-edit-path` | Weighted edit distance and edit-script reconstruction for document revisions. | 17 | 594885 |
+| `image-edge-histogram` | Sobel gradients, non-maximum suppression and orientation histograms. | 17 | 6271460 |
+| `route-grid` | Dijkstra routing over a directed cost grid with intermittent blocked roads. | 18 | 11601025 |
+| `stream-signatures` | Aho-Corasick matching over symbol streams with inherited suffix matches. | 17 | 5966995 |
+| `telemetry-lzss` | Greedy LZSS over a 256-byte window with 4..31 byte overlapping matches. | 17 | 6290221 |
+| `terrain-components` | Union-find labeling of islands in tiled categorical terrain with per-region bounds. | 18 | 3652409 |
+| `warehouse-hash-join` | Build-side chaining and grouped fact/dimension aggregation with duplicate keys. | 18 | 15999026 |
+| `weighted-calendar` | Stable sort, binary-search predecessor index, DP and optimal job reconstruction. | 17 | 10363262 |
+
+## Compiler Stress
+
+- V1 packet dispatch exercises a 192-class branch table, deep structured control flow, cyclic validation and guarded numeric traps.
+- V2 signal filtering carries integer, floating-point and SIMD state through multi-value loops. A bounded memory grow is followed by a partially overlapping copy across the old page boundary.
+- V3 query execution combines a GC subtype hierarchy, branching casts, indirect and typed-reference tail calls, exception capture and rethrow.
+
+## Coverage Audit
+
+`node scripts/coverage-report.mjs --json` reports all static instruction pairs within function bodies, their occurrence counts and their module counts. It also reports encoded function body sizes, instruction counts, nesting, branch-table targets and pairwise feature co-occurrence. Static pair counts describe the binaries. Hotness depends on runtime execution.
+
+## Language Matrix
 
 | Language | v1 | v2 | v3 | Total |
 |---|---:|---:|---:|---:|
-| AssemblyScript | 98 | 89 | 47 | 234 |
-| C | 100 | 91 | 157 | 348 |
+| AssemblyScript | 98 | 97 | 47 | 242 |
+| C | 108 | 91 | 157 | 356 |
 | C++ | 99 | 90 | 136 | 325 |
 | C3 | 96 | 86 | 0 | 182 |
 | D | 96 | 86 | 59 | 241 |
+| Dart | 0 | 0 | 8 | 8 |
+| Fortran | 8 | 0 | 0 | 8 |
 | Go (TinyGo) | 99 | 88 | 0 | 187 |
+| Grain | 0 | 0 | 8 | 8 |
+| Java | 0 | 0 | 8 | 8 |
+| JavaScript | 0 | 0 | 8 | 8 |
+| Kotlin | 0 | 0 | 8 | 8 |
+| Lys | 3 | 0 | 0 | 3 |
 | MoonBit | 0 | 88 | 220 | 308 |
+| Motoko | 0 | 0 | 8 | 8 |
 | Nim | 96 | 86 | 50 | 232 |
+| OCaml | 0 | 0 | 8 | 8 |
 | Odin | 97 | 87 | 0 | 184 |
+| Onyx | 8 | 0 | 0 | 8 |
 | Rust | 100 | 91 | 117 | 308 |
-| WAT | 20 | 28 | 78 | 126 |
+| Virgil | 8 | 0 | 0 | 8 |
+| Vivi | 1 | 0 | 0 | 1 |
+| Wa | 0 | 8 | 0 | 8 |
+| Wado | 0 | 0 | 8 | 8 |
+| Walt | 8 | 0 | 0 | 8 |
+| WAT | 21 | 29 | 79 | 129 |
+| WebBS | 8 | 0 | 0 | 8 |
+| WX | 0 | 8 | 0 | 8 |
 | Zig | 99 | 90 | 136 | 325 |
 
-## Category Matrix (29 Domains)
+## Category Matrix (32 Domains)
 
 | Category | v1 | v2 | v3 | Total |
 |---|---:|---:|---:|---:|
 | `audio` | 35 | 35 | 35 | 105 |
 | `bioinformatics` | 34 | 34 | 34 | 102 |
+| `compiler-stress` | 1 | 1 | 1 | 3 |
 | `compilers` | 35 | 35 | 35 | 105 |
 | `compression` | 35 | 35 | 35 | 105 |
+| `cross-compiler` | 51 | 24 | 64 | 139 |
 | `crypto` | 35 | 35 | 35 | 105 |
 | `databases` | 35 | 35 | 35 | 105 |
+| `ecs` | 1 | 0 | 0 | 1 |
 | `edge` | 34 | 34 | 34 | 102 |
 | `emulators` | 35 | 35 | 35 | 105 |
 | `finance` | 34 | 34 | 34 | 102 |
