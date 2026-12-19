@@ -1,0 +1,32 @@
+{
+  "name": "mips32-r3000-cpu",
+  "description": "MIPS R3000A 32-bit RISC CPU emulator modeling load/branch delay slots, unaligned LWL/LWR memory ops, and COP0 exception handling.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1389097229764363512"
+  ],
+  "license": "MIT"
+}

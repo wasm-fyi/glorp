@@ -1,0 +1,33 @@
+{
+  "name": "ownership-move-check",
+  "description": "Move-semantics and partial-initialization dataflow verifier tracking per-field initialization state lattices (Init/Moved/MaybeInit) across branches and elaborating conditional Drop flags.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -lto:thin -o:speed +simd128,bulk-memory,sign-ext,nontrapping-fptoint,reference-types,multivalue) + wasm-opt -O3",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5358611359577795325"
+  ],
+  "license": "MIT"
+}

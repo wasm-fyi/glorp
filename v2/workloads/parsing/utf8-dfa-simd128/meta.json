@@ -1,0 +1,31 @@
+{
+  "name": "utf8-dfa-simd128",
+  "category": "Text, Parsing & Lexing",
+  "description": "Validates UTF-8 byte streams at 16 bytes per SIMD iteration checking overlongs, surrogates, and >U+10FFFF using i8x16.swizzle.",
+  "algorithm": "Keiser-Lemire vectorized UTF-8 validator and codepoint counter",
+  "data_structure": "i8x16.swizzle 3-LUT state validator and ASCII fast-path bitmask",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm2.json -opt=s -scheduler=none -gc=leaking)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Go standard library (unicode/utf8) + Keiser-Lemire UTF-8 SIMD",
+    "version": "1.26.0",
+    "repository": "https://github.com/simdjson/simdjson",
+    "license": "BSD-3-Clause / Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5996274541069887920"
+  ],
+  "license": "MIT"
+}

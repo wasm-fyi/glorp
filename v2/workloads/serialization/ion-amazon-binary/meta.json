@@ -1,0 +1,31 @@
+{
+  "name": "ion-amazon-binary",
+  "description": "Encodes and decodes Amazon Ion binary streams including $ion_symbol_table imports, arbitrary-precision decimals, and annotations.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Amazon Ion 1.0 binary symbol-table and high-precision decimal codec",
+  "data_structure": "Local/shared symbol-table dictionary, VarUInt/VarInt cursors, and NOP pads",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, wasm2.json -opt=2 -gc=leaking)",
+  "opt_profile": "lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6429139243561374309"
+  ],
+  "license": "MIT"
+}

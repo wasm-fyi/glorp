@@ -1,0 +1,31 @@
+{
+  "name": "nix-expr-lang-ast",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses Nix expressions handling recursive attribute sets (`rec { ... }`), `with` scopes, `inherit` lists, and antiquoted paths.",
+  "algorithm": "Nix expression language lexer and parser (attrsets, let..in, antiquote)",
+  "data_structure": "Nested `${...}` stack lexer and Nix recursive-attrset AST builder",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msign-ext -mnontrapping-fptoint -msimd128 -mbulk-memory)",
+  "opt_profile": "non-lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14444072551066930403"
+  ],
+  "license": "MIT"
+}

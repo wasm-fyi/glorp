@@ -1,0 +1,32 @@
+{
+  "name": "varint-gb-group4",
+  "category": "Compression & Archiving",
+  "description": "Group Varint (Varint-GB) 4-integer encoder and branchless SIMD128 i8x16.swizzle decoder using a 256-entry 16-byte permutation mask table",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (wasm2.json -opt=2 -scheduler=none -gc=leaking +simd128)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.go",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "368592675205840357"
+  ],
+  "license": "MIT"
+}

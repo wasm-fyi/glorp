@@ -1,0 +1,29 @@
+{
+  "name": "base85-z85-ascii85",
+  "category": "Serialization & Data Formats",
+  "description": "Converts binary frames to and from Z85 and Ascii85 printable text with overflow protection on > 2^32-1 quintuplets.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--opt:size) + clang 23.1.7 (--target=wasm32 -Oz -flto -mmultivalue -mreference-types) + wasm-opt -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4418757245903284445"
+  ],
+  "license": "MIT"
+}

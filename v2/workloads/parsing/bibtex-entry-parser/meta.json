@@ -1,0 +1,31 @@
+{
+  "name": "bibtex-entry-parser",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses BibTeX bibliography files handling nested `{...}`/\"...\" field values, `#` string concatenation, and `@string` macros.",
+  "algorithm": "BibTeX `@article`/`@inproceedings` brace-balanced field parser",
+  "data_structure": "Brace-depth counter, `@string` macro table, and `and`-separated author splitter",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=shared/tinygo/wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9875533714621545093"
+  ],
+  "license": "MIT"
+}

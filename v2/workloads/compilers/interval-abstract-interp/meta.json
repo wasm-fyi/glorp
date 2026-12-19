@@ -1,0 +1,34 @@
+{
+  "name": "interval-abstract-interp",
+  "description": "Cousot reduced-product interval [lo, hi] and congruence (a mod m) abstract interpreter with threshold widening, descending narrowing, branch-guard refinement, and static array bounds-check elimination.",
+  "category": "Compilers & Static Analysis",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types) + wasm-opt -O2",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3974664259694041394"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "png-paeth-filter-simd",
+  "category": "Compression",
+  "description": "Selects optimal per-scanline PNG filters via simd128 sum-of-absolute-differences, compresses with miniz zlib DEFLATE, and reconstructs decoded RGBA rows.",
+  "language": "C",
+  "compiler": "clang 20.1.8 (/opt/homebrew/opt/llvm@20/bin/clang --target=wasm32 -O3 -msimd128)",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "miniz",
+    "version": "3.0.2",
+    "repository": "https://github.com/richgel999/miniz",
+    "license": "MIT"
+  },
+  "source": "src/main.c",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10480943119678502816"
+  ],
+  "license": "MIT"
+}

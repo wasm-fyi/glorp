@@ -1,0 +1,31 @@
+{
+  "name": "wyhash-64-digest",
+  "category": "Cryptography & Hashing",
+  "description": "Hashes short and bulk byte arrays via `mum` 64x64->128-bit XOR-fold mixing with full avalanche verification.",
+  "algorithm": "Wyhash v4 64-bit ultra-fast non-cryptographic hash and PRNG",
+  "data_structure": "128-bit mum-mix secret constants and `bulk-memory` tail read",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:bulk-memory,sign-ext,nontrapping-fptoint,reference-types,multivalue -o:speed)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "wyhash",
+    "version": "final4",
+    "repository": "https://github.com/wangyi-fudan/wyhash",
+    "license": "Unlicense"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8308282052642217125"
+  ],
+  "license": "MIT"
+}

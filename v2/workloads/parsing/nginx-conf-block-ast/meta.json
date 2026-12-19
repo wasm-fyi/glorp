@@ -1,0 +1,51 @@
+{
+  "name": "nginx-conf-block-ast",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses NGINX configuration blocks (`http`, `server`, `location`, `upstream`), variable interpolations, and directive arguments.",
+  "algorithm": "NGINX hierarchical directive/location/upstream config parser",
+  "data_structure": "Block-tree arena, regex `location ~*` modifiers, and quoted-arg lexer",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown -C opt-level=3 +simd128 +bulk-memory +reference-types)",
+  "opt_profile": "llvm-18",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "regex-lite",
+      "version": "0.1.9",
+      "repository": "https://github.com/rust-lang/regex",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "rustc-hash",
+      "version": "2.1.5",
+      "repository": "https://github.com/rust-lang/rustc-hash",
+      "license": "MIT OR Apache-2.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14982503850169844733"
+  ],
+  "license": "MIT"
+}

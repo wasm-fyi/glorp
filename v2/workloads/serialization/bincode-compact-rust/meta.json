@@ -1,0 +1,29 @@
+{
+  "name": "bincode-compact-rust",
+  "category": "Serialization & Data Formats",
+  "description": "Serializes nested structs, enums, and slices into compact little-endian byte streams accelerating POD vectors via memory.copy.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128 +bulk-memory)",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10796506570703486493"
+  ],
+  "license": "MIT"
+}

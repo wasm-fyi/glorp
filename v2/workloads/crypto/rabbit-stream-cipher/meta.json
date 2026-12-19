@@ -1,0 +1,30 @@
+{
+  "name": "rabbit-stream-cipher",
+  "category": "Cryptography",
+  "description": "Generates keystreams via coupled non-linear g-function squaring in Rabbit with simd128 4-lane state updates.",
+  "algorithm": "RFC 4503 Rabbit 128-bit synchronous stream cipher",
+  "data_structure": "8x32-bit state variables, 8 counter variables, and carry bit",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 -Os -> clang 23.1.7 (--target=wasm32 -Oz -msimd128)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1740734289686213773"
+  ],
+  "license": "MIT"
+}

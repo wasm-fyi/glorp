@@ -1,0 +1,35 @@
+{
+  "name": "xtensa-lx6-cpu",
+  "description": "Tensilica Xtensa LX6 microcontroller emulator supporting CALL4/8/12 register window rotation, zero-overhead hardware loops, and 16-bit narrow ops.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -O3 lto +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "453646664721646480"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "blosc2-shuffle-codec",
+  "description": "Blosc2 multi-filter columnar chunk & superchunk engine featuring Wasm simd128 16-byte transposed byte-shuffle and bit-shuffle lanes, SIMD delta filtering, saturating float-to-int quantization, BloscLZ + vendored LZ4/LZ4HC inner block compressors, and XXH64 frame integrity verification.",
+  "category": "Compression & Archiving",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (LLVM wasm32 -std=c++20 -O2 -msimd128 -mnontrapping-fptoint)",
+  "opt_profile": "-O2",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "lz4",
+      "version": "v1.10.0",
+      "repository": "https://github.com/lz4/lz4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "nontrapping-fptoint",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14102912963656402866"
+  ],
+  "license": "MIT"
+}

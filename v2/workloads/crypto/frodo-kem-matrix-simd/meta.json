@@ -1,0 +1,29 @@
+{
+  "name": "frodo-kem-matrix-simd",
+  "category": "Cryptography & Hashing",
+  "description": "Computes FrodoKEM-640 secret-matrix products AS+E using simd128 16-bit multiply-add lanes and CDT Gaussian sampling.",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown -C opt-level=z +simd128 +multivalue)",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "sha3",
+    "version": "0.10.9",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5637768303713293060"
+  ],
+  "license": "MIT"
+}

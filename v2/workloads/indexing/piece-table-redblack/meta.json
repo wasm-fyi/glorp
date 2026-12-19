@@ -1,0 +1,34 @@
+{
+  "name": "piece-table-redblack",
+  "description": "VSCode-style Red-Black Piece Table text-editor index maintaining immutable undo snapshots and O(log N) line/column coordinate lookups.",
+  "category": "Indexing & Text Structures",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -flto -msimd128 -mbulk-memory -msign-ext) + wasm-opt -Os --converge",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8769845615881505014"
+  ],
+  "license": "MIT"
+}

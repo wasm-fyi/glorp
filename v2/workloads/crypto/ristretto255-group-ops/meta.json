@@ -1,0 +1,31 @@
+{
+  "name": "ristretto255-group-ops",
+  "category": "Cryptography",
+  "description": "Implements canonical Ristretto255 encode/decode/elligator-map and Pippenger multi-scalar multiplication over 64-point batches.",
+  "algorithm": "Ristretto255 prime-order group encoding and Pippenger MSM",
+  "data_structure": "Precomputed extended-Edwards bucket array for Pippenger multi-scalar mul",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 +simd128 +bulk-memory) + wasm-opt -O3",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "244045642004372903"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "sb16-opl3-ymf262",
+  "description": "Yamaha YMF262 OPL3 sound chip emulator supporting 18 channels, 4-operator FM synthesis pairings, 8 waveform shapes, and 4-channel stereo routing.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown, -C opt-level=3 -C lto=true +simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint,+mutable-globals,+multivalue,+reference-types)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxhash-rust",
+    "version": "0.8.21",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9998613383199185435"
+  ],
+  "license": "MIT"
+}

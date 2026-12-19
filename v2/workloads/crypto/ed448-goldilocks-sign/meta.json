@@ -1,0 +1,29 @@
+{
+  "name": "ed448-goldilocks-sign",
+  "category": "Cryptography & Hashing",
+  "description": "Executes 448-bit Ed448 scalar multiplication exploiting Karatsuba Goldilocks prime reduction and SHAKE256 signing.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mbulk-memory -msign-ext)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16450935217999028022"
+  ],
+  "license": "MIT"
+}

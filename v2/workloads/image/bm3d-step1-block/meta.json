@@ -1,0 +1,33 @@
+{
+  "name": "bm3d-step1-block",
+  "category": "Image Codecs & Processing",
+  "description": "BM3D Stage-1 collaborative denoiser grouping similar 8x8 patches into 3D stacks, applying 2D-DCT + 1D-Haar transforms, and hard-thresholding.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "117460718345148504"
+  ],
+  "license": "MIT"
+}

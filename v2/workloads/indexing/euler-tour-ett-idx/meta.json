@@ -1,0 +1,33 @@
+{
+  "name": "euler-tour-ett-idx",
+  "category": "Indexing",
+  "description": "Dynamic Euler Tour Tree (ETT) maintaining connectivity and subtree aggregates across arbitrary forest edge link and cut mutations.",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.c3",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "940287961814391577"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,19 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    export PATH="$(dirname "$(rustup which cargo)"):$PATH" && cargo build --release --target wasm32-unknown-unknown
+    cp target/wasm32-unknown-unknown/release/lsm_leveled_compaction.wasm out.wasm
+    rm -rf target
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf target out.wasm
+
+info:
+    @cat meta.json
+    @ls -lh out.wasm 2>/dev/null || echo "out.wasm not built"

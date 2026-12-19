@@ -1,0 +1,30 @@
+{
+  "name": "numpy-npy-npz-codec",
+  "description": "Reads and writes NumPy .npy headers supporting structured dtypes, Fortran/C memory layouts, and 64-byte alignment padding.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "NumPy .npy v1/v2/v3 dtype/shape serializer and C/F-order writer",
+  "data_structure": "Magic \\x93NUMPY header formatter and bulk-memory strided array writer",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --noAssert --runtime stub --enable bulk-memory)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12669364342551369768"
+  ],
+  "license": "MIT"
+}

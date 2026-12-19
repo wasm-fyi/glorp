@@ -1,0 +1,35 @@
+{
+  "name": "cascades-memo-opt",
+  "category": "Databases & Query Engines",
+  "description": "Cascades top-down cost-based SQL query optimizer exploring logical rewrite and physical implementation rules with branch-and-bound pruning.",
+  "algorithm": "Volcano/Cascades memoized logical/physical rules",
+  "data_structure": "Equivalence group memo + physical property enforcers",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSafe +simd128+bulk_memory+sign_ext+nontrapping_fptoint+mutable_globals+multivalue+reference_types)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8883342536876352135"
+  ],
+  "license": "MIT"
+}

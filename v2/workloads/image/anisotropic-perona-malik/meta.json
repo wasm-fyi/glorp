@@ -1,0 +1,33 @@
+{
+  "name": "anisotropic-perona-malik",
+  "description": "Perona-Malik anisotropic diffusion PDE solver preserving sharp edges while smoothing flat regions via vectorized 8-neighbor flux updates.",
+  "category": "Image Codecs & Processing",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 1 --converge --noAssert --runtime stub, wasm2 +simd128)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7712756705934971986"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "crdt-lww-ew-map",
+  "category": "Databases & Storage",
+  "description": "Delta-state Conflict-Free Replicated Data Type (CRDT) database map supporting causal Observed-Remove sets and Last-Write-Wins nested registers.",
+  "algorithm": "Causal dot-context OR-Set & LWW-Register merge",
+  "data_structure": "Version vector causal context + tombstoned dot-map",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -flto -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) + wasm-opt -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18042363414869059833"
+  ],
+  "license": "MIT"
+}

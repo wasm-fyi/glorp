@@ -1,0 +1,31 @@
+{
+  "name": "sha256-4way-simd",
+  "category": "Cryptography & Hashing",
+  "description": "Hashes four independent buffers concurrently in `i32x4` SIMD lanes, computing 4x SHA-256 digests per compression loop.",
+  "algorithm": "4-way interleaved multi-buffer SHA-256 via simd128",
+  "data_structure": "4-lane `i32x4` transposed message schedule and state registers",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mattr=+simd128,+bulk-memory -O2)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5213242940294908297"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "kangarootwelve-xof",
+  "category": "Cryptography",
+  "description": "Computes fast 12-round Keccak tree hashes and variable-length XOF streams compliant with IETF KangarooTwelve.",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23 (wasm32 -O3 -mbulk-memory -msign-ext)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18232656657635337345"
+  ],
+  "license": "MIT"
+}

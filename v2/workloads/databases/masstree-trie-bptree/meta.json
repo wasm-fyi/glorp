@@ -1,0 +1,43 @@
+{
+  "name": "masstree-trie-bptree",
+  "category": "Databases & Query Engines",
+  "description": "Masstree hybrid trie-of-B+Trees index handling arbitrarily long keys by slicing keys into 8-byte chunks per B+Tree layer.",
+  "algorithm": "8-byte slice trie of B+Tree layers",
+  "data_structure": "Layered order-15 B+Tree nodes keyed by 64-bit slices",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -O3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +multivalue +reference-types)",
+  "opt_profile": "release-O3",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13117063518386703523"
+  ],
+  "license": "MIT"
+}

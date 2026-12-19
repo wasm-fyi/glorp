@@ -1,0 +1,31 @@
+{
+  "name": "dns-zonefile-bind",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses BIND9 master zone files handling multiline parenthesized SOA records, `@` origin substitution, and escaped TXT strings.",
+  "algorithm": "BIND9 DNS master zone file parser (`$ORIGIN`, `$TTL`, SOA, MX, TXT)",
+  "data_structure": "Directive state (`$ORIGIN`, `$TTL`), relative-name expander, and RR list",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=shared/tinygo/wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3913096759645029397"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "simd-swizzle-peephole",
+  "description": "Vector-shuffle canonicalizer composing chained i8x16.swizzle and i8x16.shuffle masks into single-step lane permutations while recognizing identity, zero, splat, and sign-extension patterns.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -msimd128 -msign-ext -mbulk-memory) + wasm-opt -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "sign-ext",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15437389565946379445"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "auto-vectorize-loop",
+  "description": "Inner-loop dependence-distance analyzer and simd128 vectorizer using affine array-subscript GCD/Banerjee dependence tests and scalar epilogue splitting",
+  "category": "Compilers & Static Analysis",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSmall +simd128 +nontrapping_fptoint)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5734116499336344004"
+  ],
+  "license": "MIT"
+}

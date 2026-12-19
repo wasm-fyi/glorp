@@ -1,0 +1,30 @@
+{
+  "name": "shader-spirv-compute",
+  "description": "Simulates 4-wide SIMD shader subgroups executing SPIR-V SSA arithmetic, `dot`, `mix`, and `ControlBarrier` shared-memory sync.",
+  "algorithm": "SPIR-V compute-shader 4-wide subgroup VM via f32x4 simd128",
+  "data_structure": "4-invocation `f32x4` lockstep lanes, shared workgroup array, and barrier sync",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mattr=+simd128,+bulk-memory -O3) + llvm@20 clang + wasm-ld",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7714380388217477718"
+  ],
+  "license": "MIT"
+}

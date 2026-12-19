@@ -1,0 +1,34 @@
+{
+  "name": "byte-stream-split-simd",
+  "category": "Compression & Archiving",
+  "description": "Separates mantissa and exponent bytes of IEEE-754 arrays into contiguous streams using simd128 matrix transposition.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --noAssert --runtime stub --enable simd,reference-types)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11202679951566947849"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "bitcoin-script-stack",
+  "description": "Executes Bitcoin Tapscript opcodes enforcing minimal-push rules, disabled-opcode checks, timelock verification, and clean-stack invariants.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -lto:thin -mllvm -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint -o:speed) + wasm-opt -O3",
+  "opt_profile": "lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16226887312209269125"
+  ],
+  "license": "MIT"
+}

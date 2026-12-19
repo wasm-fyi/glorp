@@ -1,0 +1,33 @@
+{
+  "name": "lucas-kanade-flow",
+  "category": "Image Codecs & Processing",
+  "description": "Bouguet Pyramidal Lucas-Kanade sparse optical flow tracker solving iterative 2x2 Gauss-Newton sub-pixel displacements for tracked features.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 1 --converge --noAssert --runtime stub +simd)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3606015900379725693"
+  ],
+  "license": "MIT"
+}

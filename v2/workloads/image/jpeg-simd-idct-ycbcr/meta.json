@@ -1,0 +1,33 @@
+{
+  "name": "jpeg-simd-idct-ycbcr",
+  "category": "Image Codecs & Processing",
+  "description": "SIMD128 JPEG acceleration kernel computing vectorized 8x8 integer inverse DCTs and converting 4:2:0 YCbCr blocks directly to RGBA8.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3202246444324825814"
+  ],
+  "license": "MIT"
+}

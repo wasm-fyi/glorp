@@ -1,0 +1,29 @@
+{
+  "name": "fixedpoint-q15-dsp-vm",
+  "description": "Executes deterministic Q15/Q31 control-loop bytecode using saturating-float-to-int conversions and sign-extension clamping.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse) + wasm-opt -O2 (--enable-sign-ext --enable-nontrapping-float-to-int)",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5729026922629676929"
+  ],
+  "license": "MIT"
+}

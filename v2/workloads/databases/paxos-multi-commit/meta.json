@@ -1,0 +1,55 @@
+{
+  "name": "paxos-multi-commit",
+  "category": "Databases & Query Engines",
+  "description": "Multi-Paxos replicated database log engine coordinating ballot preemption, Phase-1b state recovery, and pipelined Phase-2a consensus.",
+  "algorithm": "Multi-Paxos Phase-1b/2b quorum & hole fill",
+  "data_structure": "Ballot-numbered acceptor state + sliding commit window",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -O3 LTO +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +multivalue +reference-types)",
+  "opt_profile": "release-O3-lto",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "rustc-hash",
+      "version": "2.1.5",
+      "repository": "https://github.com/rust-lang/rustc-hash",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3459613729616861575"
+  ],
+  "license": "MIT"
+}

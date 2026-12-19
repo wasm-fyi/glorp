@@ -1,0 +1,34 @@
+{
+  "name": "masked-vbyte-decoder",
+  "category": "Compression",
+  "description": "Decodes standard LEB128 varint streams in parallel by extracting high-bit continuations with i8x16.bitmask and shuffling lanes.",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 -msimd128 -flto) + wasm-opt -O3",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "reference-types",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "917106839"
+  ],
+  "license": "MIT"
+}

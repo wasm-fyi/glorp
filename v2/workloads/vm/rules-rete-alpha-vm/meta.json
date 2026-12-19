@@ -1,0 +1,31 @@
+{
+  "name": "rules-rete-alpha-vm",
+  "description": "Matches streaming fact assertions/retractions through a compiled Rete alpha/beta network and fires prioritized rule activations.",
+  "algorithm": "Rete-network production-rule VM with simd128 alpha-memory filters",
+  "data_structure": "Alpha-filter bitmasks, beta-join hash tokens, and conflict-set agenda heap",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint,multivalue,reference-types -o:size -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13392217461997204001"
+  ],
+  "license": "MIT"
+}

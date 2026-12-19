@@ -1,0 +1,31 @@
+{
+  "name": "safetensors-header-align",
+  "description": "Builds SafeTensors metadata headers and validates contiguous non-overlapping tensor byte-offsets across multi-dtype weights.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "HuggingFace SafeTensors JSON directory builder and interval validator",
+  "data_structure": "Tensor-offset interval sorter and 8-byte header size validator",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +reference-types +multi-value, LLVM)",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6149719280958599473"
+  ],
+  "license": "MIT"
+}

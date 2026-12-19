@@ -1,0 +1,31 @@
+{
+  "name": "http11-pico-simd",
+  "category": "Text, Parsing & Lexing",
+  "description": "Validates HTTP header field tokens and locates `\\r\\n` boundaries 16 bytes at a time via `simd128` range comparisons.",
+  "algorithm": "picohttpparser-style simd128 HTTP header-name and CRLF scanner",
+  "data_structure": "`i8x16` CTL/CRLF range check and `multi-value` `(status, consumed)` returns",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc -d:danger --opt:speed) -> clang 23.1.7 (--target=wasm32 -O3 -flto -msimd128 -mmultivalue)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11580007349953377206"
+  ],
+  "license": "MIT"
+}

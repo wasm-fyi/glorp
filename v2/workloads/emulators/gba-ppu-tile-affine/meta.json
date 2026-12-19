@@ -1,0 +1,35 @@
+{
+  "name": "gba-ppu-tile-affine",
+  "description": "Game Boy Advance PPU compositor rendering 4 tiled/affine backgrounds, 128 OAM sprites, window clipping regions, and 16-step alpha blending.",
+  "category": "CPU & Hardware Emulators",
+  "algorithm": "Multi-layer 4BG + affine + alpha scanline",
+  "data_structure": "96KB VRAM + 1KB OAM/Palette + WIN0/1/OBJ masks",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128 +bulk_memory +sign_ext +nontrapping_fptoint +multivalue +reference_types)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6717335155006532166"
+  ],
+  "license": "MIT"
+}

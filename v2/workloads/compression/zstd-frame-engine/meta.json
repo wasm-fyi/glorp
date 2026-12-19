@@ -1,0 +1,32 @@
+{
+  "name": "zstd-frame-engine",
+  "description": "Implements Zstandard frame encoding and decoding with FSE-compressed sequence tables, Huffman literal blocks, 3-repeat-offset LZ77 windows, xxHash64 frame checksums, dictionary compression, and SIMD128 hash-chain matching.",
+  "category": "Compression & Archiving",
+  "language": "C",
+  "compiler": "clang 18.1.8 (--target=wasm32 -O3 -msimd128 -mreference-types -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue)",
+  "upstream": {
+    "name": "zstd",
+    "version": "v1.5.7",
+    "repository": "https://github.com/facebook/zstd",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10899366927228333111"
+  ],
+  "license": "MIT"
+}

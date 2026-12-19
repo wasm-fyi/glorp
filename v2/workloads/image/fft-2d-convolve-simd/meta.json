@@ -1,0 +1,32 @@
+{
+  "name": "fft-2d-convolve-simd",
+  "category": "Image Codecs & Processing",
+  "description": "2D Radix-2 Cooley-Tukey FFT spectral image processor executing large-kernel point-spread convolution and Wiener deblurring via SIMD128.",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "tinygo-opt-2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "127392217256571156"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "interaction-net-vm",
+  "description": "Evaluates optimal lambda-calculus sharing reductions by rewriting active agent pairs in a symmetric Interaction Net graph.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msign-ext -mnontrapping-fptoint -mbulk-memory -mmultivalue -mreference-types -mmutable-globals) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12690704955820893769"
+  ],
+  "license": "MIT"
+}

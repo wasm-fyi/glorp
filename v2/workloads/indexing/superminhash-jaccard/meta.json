@@ -1,0 +1,34 @@
+{
+  "name": "superminhash-jaccard",
+  "category": "Indexing",
+  "description": "Ertl SuperMinHash producing unbiased Jaccard similarity signatures in a single permutation pass with lower variance than standard MinHash.",
+  "algorithm": "Unbiased 1-perm SuperMinHash LSH estimator",
+  "data_structure": "Fisher-Yates shuffled register array + J-estimation",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=shared/tinygo/wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "tinygo-opt-z",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13638339741633250672"
+  ],
+  "license": "MIT"
+}

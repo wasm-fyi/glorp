@@ -1,0 +1,45 @@
+{
+  "name": "promql-metric-parser",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses PromQL queries (rate(http_requests_total{code=~\"5..\"}[5m])) with offset modifiers, binary vector matching, and subqueries.",
+  "algorithm": "Prometheus PromQL instant/range vector and aggregation expr parser",
+  "data_structure": "Metric selector AST, regex label matchers, and by/without modifiers",
+  "language": "C++",
+  "compiler": "clang++ 20.1.8 (--target=wasm32 -O3 -std=c++20 -msimd128 -mnontrapping-fptoint)",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "tiny-regex-c + xxHash",
+    "version": "master + v0.8.2",
+    "repository": "https://github.com/kokke/tiny-regex-c",
+    "license": "Unlicense"
+  },
+  "third_party": [
+    {
+      "name": "tiny-regex-c",
+      "version": "master",
+      "repository": "https://github.com/kokke/tiny-regex-c",
+      "license": "Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9282779813678879305"
+  ],
+  "license": "MIT"
+}

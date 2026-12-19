@@ -1,0 +1,30 @@
+{
+  "name": "symbolic-exec-bounds",
+  "description": "Bounded symbolic execution path explorer with Z3-lite interval constraint propagation, branch-and-bound feasibility solver, SIMD128 box narrowing, and concrete panic counterexample verification.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10719697172707884391"
+  ],
+  "license": "MIT"
+}

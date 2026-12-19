@@ -1,0 +1,31 @@
+{
+  "name": "glsl-pp-macro-expand",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses GLSL shader preamble directives (`#version 450 core`, `#extension`, `#pragma`) and strips C/C++ comments.",
+  "algorithm": "GLSL `#version`/`#extension`/`#define` shader directive parser",
+  "data_structure": "Version-profile struct, extension-behavior enum, and macro token list",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 2 --shrinkLevel 0 --noAssert --runtime stub, Wasm 2.0 +sign-extension +nontrapping-f2i)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12881335001310131029"
+  ],
+  "license": "MIT"
+}

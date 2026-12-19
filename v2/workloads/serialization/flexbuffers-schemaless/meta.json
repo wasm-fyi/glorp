@@ -1,0 +1,29 @@
+{
+  "name": "flexbuffers-schemaless",
+  "category": "Serialization & Data Formats",
+  "description": "Encodes self-describing schemaless documents into bit-width-minimized FlexBuffers typed vectors and sorted key maps.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -flto -msimd128 -mbulk-memory) + wasm-opt -O3",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "yyjson + xxHash",
+    "version": "0.10.0 + v0.8.2",
+    "repository": "https://github.com/ibireme/yyjson",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5155025764998768659"
+  ],
+  "license": "MIT"
+}

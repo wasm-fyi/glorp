@@ -1,0 +1,35 @@
+{
+  "name": "zone-map-minmax-prune",
+  "category": "Databases & Query Engines",
+  "description": "Analytical storage zone-map pruner skipping entire row groups via min/max interval arithmetic, null counts, and per-group Bloom filters.",
+  "algorithm": "Row-group min/max/null + Bloom block pruner",
+  "data_structure": "Row-group statistics header array + zone-map evaluator",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msimd128 -mbulk-memory -msign-ext) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6786239223501511913"
+  ],
+  "license": "MIT"
+}

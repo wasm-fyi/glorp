@@ -1,0 +1,33 @@
+{
+  "name": "inliner-cost-benefit",
+  "description": "Priority-worklist call-site inlining optimizer scoring constant-argument specialization and dead-branch elimination gains against code-size bloat under -Os size budgets, with before/after interpreter equivalence checking.",
+  "category": "Compilers & Static Analysis",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -msign-ext -mnontrapping-fptoint -mbulk-memory -mmultivalue -mreference-types -mmutable-globals) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-ext",
+    "nontrapping-fptoint",
+    "bulk-memory",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3512597258375558120"
+  ],
+  "license": "MIT"
+}

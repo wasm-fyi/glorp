@@ -1,0 +1,35 @@
+{
+  "name": "morsel-push-pipeline",
+  "category": "Databases & Query Engines",
+  "description": "Vectorized push-based morsel query execution engine chaining table scan, SIMD filter, hash probe, and aggregate sinks with zero tuple copies.",
+  "algorithm": "Push-based morsel pipeline + late materialization",
+  "data_structure": "1024-tuple morsel chunks + compiled filter/agg sinks",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 llc (-O3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +reference-types +multivalue)",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13726907098229563466"
+  ],
+  "license": "MIT"
+}

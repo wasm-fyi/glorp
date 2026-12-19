@@ -1,0 +1,34 @@
+{
+  "name": "jump-threading-cfg",
+  "description": "Path-sensitive correlated-value jump-threading CFG pass tracking edge predicates across dominator/phi paths and duplicating small blocks to bypass redundant conditional branches.",
+  "category": "Compilers & Static Analysis",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint,reference-types,multivalue -o:speed, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7787410044674144478"
+  ],
+  "license": "MIT"
+}

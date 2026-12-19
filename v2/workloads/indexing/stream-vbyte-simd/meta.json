@@ -1,0 +1,35 @@
+{
+  "name": "stream-vbyte-simd",
+  "category": "Indexing",
+  "description": "Stream-VByte integer compressor separating 2-bit byte-length tags from data bytes to decode 4 integers per SIMD128 i8x16.swizzle.",
+  "algorithm": "Separated 2-bit control + SIMD128 shuffle decode",
+  "data_structure": "Packed control-byte stream + 16-entry pshufb LUT",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=shared/tinygo/wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "tinygo-opt-z",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9783555528089303298"
+  ],
+  "license": "MIT"
+}

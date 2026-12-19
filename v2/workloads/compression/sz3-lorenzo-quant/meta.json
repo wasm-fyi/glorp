@@ -1,0 +1,32 @@
+{
+  "name": "sz3-lorenzo-quant",
+  "category": "Compression & Archiving",
+  "description": "SZ3 error-bounded scientific array compression via adaptive 1st/2nd-order 2D Lorenzo predictor, linear-scaling quantizer bin array, outlier table, and SIMD128 residual scanner",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSafe +simd128 +nontrapping-fptoint +reference-types)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.zig",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "reference-types",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18106583126285688187"
+  ],
+  "license": "MIT"
+}

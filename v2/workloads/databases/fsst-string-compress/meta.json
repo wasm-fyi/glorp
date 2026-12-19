@@ -1,0 +1,35 @@
+{
+  "name": "fsst-string-compress",
+  "category": "Databases & Query Engines",
+  "description": "FSST (Fast Static Symbol Table) database string compressor achieving random-access single-string decompression at high throughput.",
+  "algorithm": "Fast Static Symbol Table 1-8 byte dictionary",
+  "data_structure": "256-entry symbol table + 255-slot escape byte stream",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc -d:danger --opt:speed) -> clang 23.1.7 (--target=wasm32 -O3 -flto -msimd128)",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14248242002754067728"
+  ],
+  "license": "MIT"
+}

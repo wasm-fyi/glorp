@@ -1,0 +1,34 @@
+{
+  "name": "dead-store-elim-mem",
+  "description": "MemorySSA-backed Dead Store Elimination (DSE) constructing MemoryDef/MemoryUse/MemoryPhi chains and post-dominance kill walkers with SIMD128 byte-coverage masks",
+  "category": "Compilers & Static Analysis",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 2 --converge --noAssert --runtime stub, wasm2)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-f2i",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7264698353988157932"
+  ],
+  "license": "MIT"
+}

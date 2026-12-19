@@ -1,0 +1,45 @@
+{
+  "name": "pem-x509-armor-scan",
+  "category": "Text, Parsing & Lexing",
+  "description": "Locates multi-certificate PEM headers and footers in raw streams using simd128 dash detection and validates label matching.",
+  "algorithm": "PEM -----BEGIN ...----- boundary scanner using simd128 dash search",
+  "data_structure": "i8x16.eq('-') dash-run detector and Base64 block span extractor",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -O3 +simd128 +sign-extension)",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "base64 + xxhash-rust",
+    "version": "0.22.1 + 0.8.21",
+    "repository": "https://github.com/marshallpierce/rust-base64",
+    "license": "MIT OR Apache-2.0"
+  },
+  "third_party": [
+    {
+      "name": "base64",
+      "version": "0.22.1",
+      "repository": "https://github.com/marshallpierce/rust-base64",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11257623296489717654"
+  ],
+  "license": "MIT"
+}

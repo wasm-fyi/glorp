@@ -1,0 +1,31 @@
+{
+  "name": "zfp-block-transform",
+  "category": "Compression & Archiving",
+  "description": "ZFP 3D floating-point compression using 4x4x4 orthogonal lifting transform, negabinary exponent alignment, and embedded group-testing bitplane coding",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --strip --target wasm)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.mbt",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2676602507"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "pedersen-commitment-p256",
+  "category": "Cryptography",
+  "description": "Commits to secret integer vectors with blinding factors under Pedersen commitments and verifies homomorphic linear combinations.",
+  "algorithm": "Hiding/binding Pedersen vector commitment over P-256",
+  "data_structure": "Independent generator table (G_i, H) and Shamir-trick accumulator",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 2 --noAssert --runtime stub +simd +reference-types)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4256941973524359323"
+  ],
+  "license": "MIT"
+}

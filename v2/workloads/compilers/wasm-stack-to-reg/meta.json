@@ -1,0 +1,31 @@
+{
+  "name": "wasm-stack-to-reg",
+  "description": "WebAssembly stack-bytecode lifter reconstructing structured SSA IR with explicit multi-value block parameters, polymorphic unreachable tracking, SSA verification, and dead-code pruning.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSmall +bulk-memory +multivalue +simd128)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value",
+    "simd",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8109147188755909498"
+  ],
+  "license": "MIT"
+}

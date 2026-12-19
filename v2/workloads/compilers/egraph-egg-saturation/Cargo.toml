@@ -1,0 +1,21 @@
+[package]
+name = "egraph-egg-saturation"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+rustc-hash = "2.1.5"
+smallvec = "1.16.6"
+xxhash-rust = { version = "0.8.21", features = ["xxh3"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

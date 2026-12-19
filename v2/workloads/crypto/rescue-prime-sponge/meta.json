@@ -1,0 +1,31 @@
+{
+  "name": "rescue-prime-sponge",
+  "category": "Cryptography",
+  "description": "Evaluates Rescue-Prime forward and backward power-map S-box rounds with Cauchy MDS matrix diffusion.",
+  "algorithm": "Rescue-Prime arithmetization-oriented sponge with inverse S-boxes",
+  "data_structure": "Goldilocks field state array and alpha/alpha^-1 power chains",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding +sign_ext +nontrapping_fptoint -OReleaseFast, LLVM 23)",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17807572441334697661"
+  ],
+  "license": "MIT"
+}

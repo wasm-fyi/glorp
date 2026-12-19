@@ -1,0 +1,32 @@
+{
+  "name": "pcie-tlp-root-complex",
+  "description": "PCIe Gen3 root complex and endpoint fabric simulator routing Memory Read/Write TLPs with flow-control credits, ECRC-32, and split completions.",
+  "category": "CPU & Hardware Emulators",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15276369667210861089"
+  ],
+  "license": "MIT"
+}

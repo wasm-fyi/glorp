@@ -1,0 +1,33 @@
+{
+  "name": "ethereum-evm-256-vm",
+  "description": "Executes Ethereum EVM bytecode over a 1024-deep 256-bit stack with quadratic memory expansion, Cancun MCOPY and transient storage, SIGNEXTEND, CREATE2 Keccak-256 deployment, and EIP-2929 gas accounting.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -O3 +bulk-memory +sign-extension)",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "RustCrypto sha3",
+    "version": "0.10.9",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-value",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16829236389948152432"
+  ],
+  "license": "MIT"
+}

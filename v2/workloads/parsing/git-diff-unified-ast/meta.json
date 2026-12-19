@@ -1,0 +1,31 @@
+{
+  "name": "git-diff-unified-ast",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses multi-file `git diff` outputs extracting mode changes, renames, similarity indices, and structured `+`/`-`/context hunks.",
+  "algorithm": "Unified `git diff` hunk header, rename metadata, and line-delta parser",
+  "data_structure": "File-diff descriptor list, `@@ -a,b +c,d @@` parser, and binary-patch flag",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O2 freestanding -mbulk-memory -msign-ext -msimd128)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3565619164894535730"
+  ],
+  "license": "MIT"
+}

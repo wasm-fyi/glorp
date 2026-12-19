@@ -1,0 +1,34 @@
+{
+  "name": "lzx-cab-window-codec",
+  "category": "Compression",
+  "description": "Decodes LZX archive blocks using pretree-encoded main/length/aligned-offset Huffman trees and bulk-memory window shifts.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm) + wasm-opt -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "simd",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2497230549"
+  ],
+  "license": "MIT"
+}

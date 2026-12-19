@@ -1,0 +1,31 @@
+{
+  "name": "sqlite-explain-plan",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses SQLite DDL schema statements extracting column affinities, composite primary keys, foreign-key actions, and index defs.",
+  "algorithm": "SQLite CREATE TABLE DDL constraint extractor and schema catalog",
+  "data_structure": "Column/table constraint AST (PRIMARY KEY, FOREIGN KEY, CHECK, GENERATED)",
+  "language": "C",
+  "compiler": "clang 20.1.8 (--target=wasm32 -O3 -std=c11 -msimd128 -mreference-types)",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14137043402707139651"
+  ],
+  "license": "MIT"
+}

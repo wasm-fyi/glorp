@@ -1,0 +1,31 @@
+{
+  "name": "postcard-embedded-wire",
+  "description": "Serializes compact embedded RPC frames combining ZigZag/varint encoding with zero-overhead COBS delimiter framing.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Postcard COBS+varint no_std RPC wire serializer",
+  "data_structure": "LEB128 varint encoder paired with COBS framing and multi-value status",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --converge --noAssert --runtime stub) + wasm-opt -O3 --converge",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "saturating-float-to-int",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "650658891484734578"
+  ],
+  "license": "MIT"
+}

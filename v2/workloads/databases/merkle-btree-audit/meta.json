@@ -1,0 +1,34 @@
+{
+  "name": "merkle-btree-audit",
+  "category": "Databases & Query Engines",
+  "description": "Cryptographically authenticated Merkle B+Tree database generating compact logarithmic inclusion and non-inclusion proofs for range queries.",
+  "algorithm": "Authenticated Merkle B+Tree + inclusion proof",
+  "data_structure": "SHA-256/BLAKE3 hashed B+Tree pages + sibling proof path",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "tinygo-opt-2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Go standard library (crypto/sha256)",
+    "version": "1.26.0",
+    "repository": "https://github.com/golang/go",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17795144797647391752"
+  ],
+  "license": "MIT"
+}

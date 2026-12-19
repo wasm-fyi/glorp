@@ -1,0 +1,29 @@
+{
+  "name": "ecies-hkdf-aesgcm",
+  "category": "Cryptography & Hashing",
+  "description": "Wraps ephemeral X25519 ECDH key exchange with HKDF-SHA256 and AES-128-GCM into a self-contained hybrid encryption envelope.",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 / go 1.26.0 (-target=wasm2.json -opt=2 -scheduler=none -gc=leaking, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "Go standard library (crypto/ecdh, crypto/aes, crypto/cipher, crypto/hmac, crypto/sha256)",
+    "version": "1.26.0",
+    "repository": "https://github.com/golang/go",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13062502091598697676"
+  ],
+  "license": "MIT"
+}

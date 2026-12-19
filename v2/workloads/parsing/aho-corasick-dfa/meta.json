@@ -1,0 +1,31 @@
+{
+  "name": "aho-corasick-dfa",
+  "category": "Text, Parsing & Lexing",
+  "description": "Constructs a compiled Aho-Corasick automaton over hundreds of keywords and scans text in single-pass O(n + matches) time.",
+  "algorithm": "Aho-Corasick multi-pattern string-matching automaton",
+  "data_structure": "Compressed trie nodes, BFS failure-link array, and dictionary-suffix links",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128 +multi-value, LLVM)",
+  "opt_profile": "llvm-20",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16843430050506686486"
+  ],
+  "license": "MIT"
+}

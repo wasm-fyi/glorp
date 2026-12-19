@@ -1,0 +1,32 @@
+{
+  "name": "regalloc2-ion-ssa",
+  "description": "Cranelift regalloc2-inspired backtracking SSA live-bundle allocator with liveness intervals, spill-cost priority heap, conflict eviction, range splitting, spill-slot coloring, and parallel-move cycle resolution.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none) -> clang 18.1.8 (--target=wasm32 -O3 -mmultivalue -mreference-types -msimd128 -mbulk-memory -msign-ext) + wasm-opt -O3",
+  "opt_profile": "llvm-18",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value",
+    "simd",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14042511331645868608"
+  ],
+  "license": "MIT"
+}

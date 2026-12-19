@@ -1,0 +1,31 @@
+{
+  "name": "ntru-hrss-poly-mul",
+  "category": "Cryptography",
+  "description": "Performs NTRU-HRSS701 polynomial ring multiplication, ternary inversion mod 3 and mod 2^13, and Fujisaki-Okamoto KEM check.",
+  "algorithm": "NTRU-HRSS polynomial ring multiplication over Z_q[x]/(x^701-1)",
+  "data_structure": "Toom-Cook 4-way + Karatsuba polynomial buffer with i16x8 SIMD limbs",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding +simd128 +bulk_memory -OReleaseFast, LLVM 23)",
+  "opt_profile": "llvm-23",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3294601804921301240"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "poseidon2-bn254-hash",
+  "category": "Cryptography",
+  "description": "Computes Poseidon2 permutation hashes (t=3, x^5 S-box) over the BN254 scalar field for zero-knowledge Merkle proofs.",
+  "algorithm": "Poseidon2 ZK-friendly algebraic sponge over BN254 scalar field",
+  "data_structure": "4-limb Montgomery Fp state vector and MDS/internal diagonal matrices",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=3 lto +simd128 +nontrapping-fptoint)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "sha3",
+    "version": "0.10.9",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2217020138968033755"
+  ],
+  "license": "MIT"
+}

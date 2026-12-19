@@ -1,0 +1,31 @@
+{
+  "name": "wasm-relocate-linker",
+  "description": "WebAssembly static linker for relocatable .o object modules parsing linking and reloc.* custom sections via wasmparser, resolving strong/weak symbols, laying out merged code/data/table sections, patching 5-byte LEB128 and i32 R_WASM_* relocations, and emitting linked Wasm via wasm-encoder.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown lto +simd128 +reference-types)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "wasmparser + wasm-encoder + xxhash-rust",
+    "version": "0.245.1 + 0.245.1 + 0.8.21",
+    "repository": "https://github.com/bytecodealliance/wasm-tools",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "reference-types",
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10425724332437124566"
+  ],
+  "license": "MIT"
+}

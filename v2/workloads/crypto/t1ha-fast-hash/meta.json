@@ -1,0 +1,31 @@
+{
+  "name": "t1ha-fast-hash",
+  "category": "Cryptography & Hashing",
+  "description": "Computes high-throughput `t1ha2_atonce128` digests verified against canonical reference vectors across misaligned inputs.",
+  "algorithm": "Positive Technologies `t1ha2` 64/128-bit fast portable hash",
+  "data_structure": "Dual 64-bit state accumulators and `sign-extension` tail loaders",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mattr=+simd128,+sign-ext -Oz)",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "t1ha",
+    "version": "2.1.3",
+    "repository": "https://github.com/erthink/t1ha",
+    "license": "Zlib"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16887576114281877403"
+  ],
+  "license": "MIT"
+}

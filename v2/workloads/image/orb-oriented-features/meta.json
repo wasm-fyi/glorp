@@ -1,0 +1,33 @@
+{
+  "name": "orb-oriented-features",
+  "category": "Image Codecs & Processing",
+  "description": "ORB (Oriented FAST and Rotated BRIEF) feature extractor and brute-force cross-check descriptor matcher operating over a 4-octave SIMD128 Gaussian image pyramid.",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:speed +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "odin-o2-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9260587456073879103"
+  ],
+  "license": "MIT"
+}

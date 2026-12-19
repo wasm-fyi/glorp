@@ -1,0 +1,31 @@
+{
+  "name": "rkyv-relative-ptr",
+  "description": "Archives arbitrary nested structs and hash tables into relocatable relative-pointer buffers verified before zero-copy access.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "rkyv-style relative-pointer zero-copy archived graph serializer",
+  "data_structure": "Topological scratch allocator, 32-bit relative offsets, and alignment verifier",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 2 --converge --noAssert --runtime stub)",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9183605904575222592"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "duckdb-alp-float",
+  "category": "Databases & Query Engines",
+  "description": "DuckDB-style Adaptive Lossless Floating-Point (ALP) encoder converting decimal-origin floats into bit-packed integers with SIMD128 vector decoding.",
+  "algorithm": "Adaptive Lossless Floating-Point (ALP) codec",
+  "data_structure": "1024-float chunks + decimal-power scale + FOR exceptions",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint,+reference-types -O3)",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7461771866040988672"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "arrow-ipc-batch-codec",
+  "description": "Writes and reads Apache Arrow IPC RecordBatch and DictionaryBatch binary streams with FlatBuffers metadata framing, 64-byte aligned buffer vectors, simd128 null-bitmap packing and popcnt validation, simd128 offset monotonicity verification, LZ4 body compression, and bulk-memory copies.",
+  "category": "Serialization & Data Formats",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown --release lto=fat +simd128 +bulk-memory)",
+  "opt_profile": "lto",
+  "complexity": "mega",
+  "upstream": {
+    "name": "lz4_flex + xxhash-rust",
+    "version": "0.11.7 / 0.8.21",
+    "repository": "https://github.com/PSeitz/lz4_flex",
+    "license": "MIT / BSL-1.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4458707284193895864"
+  ],
+  "license": "MIT"
+}

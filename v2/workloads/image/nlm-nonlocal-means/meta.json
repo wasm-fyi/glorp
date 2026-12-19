@@ -1,0 +1,33 @@
+{
+  "name": "nlm-nonlocal-means",
+  "category": "Image Codecs & Processing",
+  "description": "Non-Local Means (NLM) image denoiser accelerating 5x5 patch-similarity weights via shifted Summed-Area Tables, exponential weight LUT, and SIMD128 weighted pixel accumulation.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -Os +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "release-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxhash-rust",
+    "version": "0.8.21",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1477044720890323661"
+  ],
+  "license": "MIT"
+}

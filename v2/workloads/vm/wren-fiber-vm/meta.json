@@ -1,0 +1,29 @@
+{
+  "name": "wren-fiber-vm",
+  "description": "Interprets Wren-style bytecode supporting lightweight Fiber.yield/call stack switches and single-inheritance method dispatch.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -Xclang -target-abi -Xclang experimental-mv -mreference-types -mmutable-globals, nostdlib)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Wren",
+    "version": "0.4.0",
+    "repository": "https://github.com/wren-lang/wren",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10557707352311785438"
+  ],
+  "license": "MIT"
+}

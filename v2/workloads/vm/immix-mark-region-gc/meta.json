@@ -1,0 +1,34 @@
+{
+  "name": "immix-mark-region-gc",
+  "description": "Immix mark-region generational garbage collector with 32KB blocks partitioned into 128-byte lines, simd128 hole-finding line scanner, generational write barriers, reference-types type-descriptor tracing, and opportunistic evacuation defragmentation.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-Os --emit-llvm) + clang 23.1.7 (-Os -flto -msimd128 -mreference-types) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7025591835656348262"
+  ],
+  "license": "MIT"
+}

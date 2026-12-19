@@ -1,0 +1,16 @@
+set shell := ["zsh", "-cu"]
+
+build:
+    moon build --release --target wasm
+    cp _build/wasm/release/build/xor_filter_fingerprint.wasm out.wasm
+    rm -rf _build target
+
+verify:
+    node ../../../../scripts/verify.mjs .
+
+clean:
+    rm -rf _build target out.wasm
+
+info:
+    @cat meta.json
+    @ls -lh out.wasm 2>/dev/null || echo "out.wasm not built"

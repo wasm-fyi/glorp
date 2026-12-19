@@ -1,0 +1,33 @@
+{
+  "name": "tage-branch-predictor",
+  "description": "TAGE dynamic branch predictor simulator using folded geometric global-history hashes, useful-bit aging, and provider/altpred confidence updates.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc -d:useMalloc --opt:size) -> clang 23.1.7 (--target=wasm32 -Oz -msimd128) + wasm-opt -Os",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9776345319041305131"
+  ],
+  "license": "MIT"
+}

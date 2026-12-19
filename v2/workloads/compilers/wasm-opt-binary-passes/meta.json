@@ -1,0 +1,34 @@
+{
+  "name": "wasm-opt-binary-passes",
+  "description": "Binaryen-style WebAssembly 2.0 binary (.wasm) decoder, stack-to-expression IR lifter, multi-pass optimizer (SIMD128 constant folding, algebraic simplification, local-CSE, simplify-locals with local.tee fusion & compaction, dead-code vacuum), binary re-encoder, and round-trip semantic verifier.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSmall +simd128 +bulk-memory)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12981320308765768291"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "btree-cursor-bytecode",
+  "description": "Executes low-level storage cursor opcodes (Seek, Next, InsertLeaf, SplitPage) over 4KB slotted B+Tree pages accelerating intra-page key lookup with simd128 and bulk-memory.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O2 -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13266356409754404928"
+  ],
+  "license": "MIT"
+}

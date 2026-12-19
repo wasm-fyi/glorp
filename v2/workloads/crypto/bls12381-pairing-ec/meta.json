@@ -1,0 +1,32 @@
+{
+  "name": "bls12381-pairing-ec",
+  "description": "Computes optimal Ate pairings e(P, Q) on BLS12-381 over 6-limb Montgomery Fp/Fp2/Fp6/Fp12 extension field towers including sparse 014 Miller loop line evaluations, Granger-Scott cyclotomic final exponentiation, BLS aggregate signature batch verification, and KZG polynomial opening verification.",
+  "category": "Cryptography & Hashing",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm) + wasm-opt 130 (-O3 LTO)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value",
+    "simd128",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9297487604734924102"
+  ],
+  "license": "MIT"
+}

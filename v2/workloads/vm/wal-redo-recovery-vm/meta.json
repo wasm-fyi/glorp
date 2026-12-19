@@ -1,0 +1,51 @@
+{
+  "name": "wal-redo-recovery-vm",
+  "description": "Replays database Write-Ahead Log physiological redo/CLR records in order to reconstruct consistent buffer-pool pages after crash.",
+  "algorithm": "ARIES-style database WAL redo/undo recovery VM using bulk-memory",
+  "data_structure": "Dirty-page table, transaction log-record scanner, and `memory.copy` page redo",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "Rust",
+  "compiler": "rustc (wasm32-unknown-unknown opt-level=s +bulk-memory +reference-types)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "lz4_flex",
+      "version": "0.14.2",
+      "repository": "https://github.com/PSeitz/lz4_flex",
+      "license": "MIT"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17054067671638026906"
+  ],
+  "license": "MIT"
+}

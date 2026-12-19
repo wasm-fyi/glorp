@@ -1,0 +1,33 @@
+{
+  "name": "cranelift-egraph-ae",
+  "description": "Acyclic e-graph (aegraph) mid-end GVN, LICM, and algebraic simplifier with scoped union-nodes, multi-value block parameters, and skeleton CFG elaboration",
+  "category": "Compilers & Static Analysis",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:size +sign-ext +multivalue +simd128)",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Cranelift (wasmtime)",
+    "version": "29.0.0",
+    "repository": "https://github.com/bytecodealliance/wasmtime",
+    "license": "Apache-2.0 WITH LLVM-exception"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-extension",
+    "multi-value",
+    "simd128",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7491933994657673030"
+  ],
+  "license": "MIT"
+}

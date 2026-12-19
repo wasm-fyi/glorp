@@ -1,0 +1,35 @@
+{
+  "name": "arrow-ipc-batch",
+  "category": "Databases & Query Engines",
+  "description": "Apache Arrow IPC RecordBatch evaluator processing null validity bitmaps, dictionary batches, and variable-length string slices with SIMD128.",
+  "algorithm": "Zero-copy Arrow RecordBatch validity & offset scan",
+  "data_structure": "64B-aligned validity bitmaps + variable Utf8 offset buffers",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 freestanding -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue)",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15807209712609426632"
+  ],
+  "license": "MIT"
+}

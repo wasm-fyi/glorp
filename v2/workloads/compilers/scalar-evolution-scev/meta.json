@@ -1,0 +1,31 @@
+{
+  "name": "scalar-evolution-scev",
+  "description": "LLVM-style Scalar Evolution (SCEV) chain-of-recurrence analyzer classifying scalar induction variables as affine and quadratic AddRec chains {base,+,step} to solve closed-form trip counts and wrap checks.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking) + wasm-opt -O3",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "simd",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7320746256981730046"
+  ],
+  "license": "MIT"
+}

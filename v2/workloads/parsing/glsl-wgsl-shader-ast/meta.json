@@ -1,0 +1,29 @@
+{
+  "name": "glsl-wgsl-shader-ast",
+  "description": "Parses WebGPU Shading Language modules (`@vertex`/`@fragment`, `struct`, `var<uniform>`, matrix ops) resolving template brackets.",
+  "category": "Text, Parsing & Lexing",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=shared/tinygo/wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14875904546262320197"
+  ],
+  "license": "MIT"
+}

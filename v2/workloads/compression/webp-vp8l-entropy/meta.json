@@ -1,0 +1,40 @@
+{
+  "name": "webp-vp8l-entropy",
+  "category": "Compression & Archiving",
+  "description": "WebP lossless (VP8L) codec engine with Predictor, Cross-Color, SIMD128 Subtract-Green, and Color-Indexing transforms, ARGB color-cache hash table, meta-Huffman tile grid, and 5-tree canonical prefix coding",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release lto +simd128 +reference-types)",
+  "upstream": [
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "source": "src/lib.rs",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11862727418756676868"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "dds-bc1-dxt1-codec",
+  "category": "Image Codecs & Processing",
+  "description": "GPU block-compressed BC1/BC3 (DXT1/DXT5) texture codec optimizing 4x4 color endpoints via principal-axis refinement and SIMD128 index quantization.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 +simd128 +bulk-memory +sign-ext)",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11558314466684837418"
+  ],
+  "license": "MIT"
+}

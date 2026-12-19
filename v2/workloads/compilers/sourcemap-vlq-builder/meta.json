@@ -1,0 +1,31 @@
+{
+  "name": "sourcemap-vlq-builder",
+  "description": "Generates valid SourceMap v3 mappings strings from compiler line-table records via relative Base64-VLQ encoding, builds line-offset indices, and verifies binary-search position lookups.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint,reference-types -o:speed)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-extension",
+    "reference-types",
+    "simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5045290344373853890"
+  ],
+  "license": "MIT"
+}

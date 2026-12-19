@@ -1,0 +1,31 @@
+{
+  "name": "svg-path-d-coords",
+  "category": "Text, Parsing & Lexing",
+  "description": "Tokenizes compressed SVG path strings including implicit repeated coordinates and arc flag single-digits (a25,25-30 0150,-25).",
+  "algorithm": "SVG <path d=\"...\"> command and coordinate stream parser",
+  "data_structure": "Absolute/relative command FSM (M/L/H/V/C/S/Q/T/A/Z) and implicit lineto",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +bulk_memory +sign_ext, LLVM)",
+  "opt_profile": "llvm-20",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "705992759157248037"
+  ],
+  "license": "MIT"
+}

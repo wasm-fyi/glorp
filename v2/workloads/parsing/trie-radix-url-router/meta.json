@@ -1,0 +1,31 @@
+{
+  "name": "trie-radix-url-router",
+  "category": "Text, Parsing & Lexing",
+  "description": "Builds a compressed radix tree of HTTP route patterns and extracts :id and *filepath parameters in zero allocations.",
+  "algorithm": "Radix-tree HTTP URL router compiler and :param/*catchall matcher",
+  "data_structure": "Compressed Patricia radix-tree nodes sorted by static/param/wildcard priority",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 2 --converge --noAssert --runtime stub, wasm2)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15611524218908492360"
+  ],
+  "license": "MIT"
+}

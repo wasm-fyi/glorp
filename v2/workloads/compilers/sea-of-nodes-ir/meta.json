@@ -1,0 +1,31 @@
+{
+  "name": "sea-of-nodes-ir",
+  "description": "Cliff Click Sea-of-Nodes ideal-graph optimizer with iterative peephole idealization, commutative Global Value Numbering (GVN), Global Code Motion (GCM) via dominator-tree early/late scheduling, and multi-value DivMod projections.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, -target=wasm2.json -opt=s -scheduler=none -gc=leaking) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "multi-value",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5797665654454830125"
+  ],
+  "license": "MIT"
+}

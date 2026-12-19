@@ -1,0 +1,31 @@
+{
+  "name": "csv-simd128-indexer",
+  "category": "Text, Parsing & Lexing",
+  "description": "Indexes RFC 4180 CSV field and row boundaries in parallel by computing in-quote masks via `simd128` and extracting unquoted commas.",
+  "algorithm": "Two-stage SIMD CSV parser with quote-parity XOR and comma bitmasks",
+  "data_structure": "`simd128` quote-state prefix-XOR mask and 16-bit field-end offset index",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:speed -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint,multivalue,reference-types)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15885257936967124382"
+  ],
+  "license": "MIT"
+}

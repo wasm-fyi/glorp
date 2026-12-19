@@ -1,0 +1,42 @@
+{
+  "name": "rope-bplus-text-idx",
+  "description": "Balanced B+Tree Rope text buffer index tracking byte, UTF-8 codepoint, and line-break metrics for O(log N) editor slicing and seek.",
+  "category": "Indexing & Text Structures",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release-O3 +simd128 +bulk-memory +reference-types)",
+  "opt_profile": "release-O3",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13058710452361059932"
+  ],
+  "license": "MIT"
+}

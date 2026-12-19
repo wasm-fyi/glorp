@@ -1,0 +1,32 @@
+{
+  "name": "geobuf-delta-tile",
+  "description": "Encodes GIS polygon and polyline tiles into Mapbox Vector Tile zigzag delta command streams with deduplicated key/value tables.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Mapbox Vector Tile (MVT) quantized zigzag delta geometry serializer",
+  "data_structure": "Command-integer (MoveTo/LineTo/ClosePath) encoder and 4096-grid quantizer",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -msimd128 -mnontrapping-fptoint -mreference-types, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "yyjson + xxHash",
+    "version": "0.10.0 / v0.8.2",
+    "repository": "https://github.com/ibireme/yyjson",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "saturating-float-to-int",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17903633138586979647"
+  ],
+  "license": "MIT"
+}

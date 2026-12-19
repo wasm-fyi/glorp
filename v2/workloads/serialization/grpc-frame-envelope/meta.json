@@ -1,0 +1,31 @@
+{
+  "name": "grpc-frame-envelope",
+  "description": "Frames gRPC message streams with compression flags, grpc-status percent encoding, and grpc-timeout unit normalization.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "gRPC 5-byte length-prefixed envelope and percent-metadata codec",
+  "data_structure": "Compressed-flag + big-endian u32 header and HTTP/2 -bin Base64 metadata",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (--target wasm32 --use-stdlib=no -Os) + clang 23.1.7 (-Oz -msimd128 -mmultivalue)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1785334224859023311"
+  ],
+  "license": "MIT"
+}

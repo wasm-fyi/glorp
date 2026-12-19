@@ -1,0 +1,33 @@
+{
+  "name": "webp-vp8l-lossless",
+  "category": "Image Processing",
+  "description": "WebP VP8L lossless image decoder applying spatial predictors, cross-color green correlation, color-cache indexing, and distance-coded LZ77.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 1 --converge --noAssert --runtime stub, wasm2)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13461540761187123202"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "hcl-terraform-expr",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses Terraform HCL v2 configuration blocks, dynamic blocks, `for` comprehensions, and interpolated string templates.",
+  "algorithm": "HashiCorp HCL v2 block, heredoc, and `for`/`splat` expression parser",
+  "data_structure": "Indented-heredoc `<<-` trimmer, template `${...}` lexer, and expr AST",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -flto=full -O3 -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint)",
+  "opt_profile": "lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6388023502708672069"
+  ],
+  "license": "MIT"
+}

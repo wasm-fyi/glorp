@@ -1,0 +1,31 @@
+{
+  "name": "xor-filter-fingerprint",
+  "category": "Compression & Archiving",
+  "description": "Static 8-bit XOR filter construction via 3-hash hypergraph peeling queue, reverse-order fingerprint assignment, packed word storage, and zero false-negative verification",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.mbt",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3591666425"
+  ],
+  "license": "MIT"
+}

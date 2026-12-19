@@ -1,0 +1,29 @@
+{
+  "name": "flatbuffers-zero-copy",
+  "description": "Constructs zero-copy FlatBuffers with a backward-growing builder and XXH32 vtable deduplicator, performs strict DAG/bounds verification with Wasm reference-types dispatch, executes LookupByKey binary search, and mutates scalar and struct fields in place.",
+  "category": "Serialization & Data Formats",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Os -mbulk-memory -mreference-types)",
+  "opt_profile": "-Os",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14661152087294254642"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "mlir-dialect-lower",
+  "description": "Multi-level progressive MLIR-style dialect lowering engine converting linalg tensor contractions (fill, conv2d, matmul, bias_relu, quantize) into scf.for loop nests and arith/memref scalar IR via a greedy pattern-conversion driver.",
+  "category": "Compilers & Static Analysis",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "nontrapping-fptoint",
+    "reference-types",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3112348590391116769"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "raw-bayer-demosaic",
+  "category": "Image Processing",
+  "description": "Malvar-He-Cutler high-quality 5x5 gradient-corrected linear Bayer RGGB demosaicer implemented with SIMD128.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "moon-release-wasm",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "560916866648355243"
+  ],
+  "license": "MIT"
+}

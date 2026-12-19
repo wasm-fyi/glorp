@@ -1,0 +1,32 @@
+{
+  "name": "jpeg-baseline-codec",
+  "category": "Image Codecs & Processing",
+  "description": "Baseline JPEG encoder and decoder implementing RGB<->YCbCr 4:2:0 chroma subsampling, integer AAN DCT/IDCT, and canonical DHT Huffman coding.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "moon-release-wasm",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3298918692912625406"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "aes-xts-disk-cipher",
+  "category": "Cryptography & Hashing",
+  "description": "Encrypts 512-byte storage sectors with AES-128-XTS, handling ciphertext stealing on partial blocks and simd128 tweak doubling.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "tiny-AES-c",
+    "version": "master",
+    "repository": "https://github.com/kokke/tiny-AES-c",
+    "license": "Unlicense"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10641693842518595693"
+  ],
+  "license": "MIT"
+}

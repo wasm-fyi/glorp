@@ -1,0 +1,29 @@
+{
+  "name": "ruby-yarv-iseq-vm",
+  "description": "Interprets YARV-style stack opcodes (opt_send_without_block, invokeblock, splatarray) with global-epoch inline method caching.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128 +bulk_memory +sign_ext +nontrapping_fptoint +multivalue +reference_types)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4406284579499092087"
+  ],
+  "license": "MIT"
+}

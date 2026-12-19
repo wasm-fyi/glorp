@@ -1,0 +1,35 @@
+{
+  "name": "vector-ivf-pq",
+  "category": "Databases & Query Engines",
+  "description": "IVF-PQ approximate nearest-neighbor vector database index using SIMD128 lookup-table accumulation over 8-subspace product-quantized codes.",
+  "algorithm": "Inverted File + 8-subvector Product Quantization",
+  "data_structure": "Coarse k-means centroids + asymmetric distance LUT",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --converge --noAssert --runtime stub, wasm2)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12605772503587548787"
+  ],
+  "license": "MIT"
+}

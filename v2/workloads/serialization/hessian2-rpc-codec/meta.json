@@ -1,0 +1,31 @@
+{
+  "name": "hessian2-rpc-codec",
+  "description": "Serializes cyclic object graphs and typed maps in Hessian 2.0 format using compact type-definition and object backreferences.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Caucho Hessian 2.0 compact binary object-graph RPC serializer",
+  "data_structure": "Type/class/object reference integer tables for cyclic graph serialization",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, wasm2.json -opt=2 -gc=leaking)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-extension",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4643391460503644573"
+  ],
+  "license": "MIT"
+}

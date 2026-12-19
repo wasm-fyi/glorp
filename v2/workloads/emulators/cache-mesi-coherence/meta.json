@@ -1,0 +1,34 @@
+{
+  "name": "cache-mesi-coherence",
+  "description": "4-core symmetric multiprocessor cache coherence simulator enforcing MESI state transitions, BusRd/BusRdX snooping, writebacks, and false-sharing stats.",
+  "category": "CPU & Hardware Emulators",
+  "algorithm": "4-core L1/L2 snoop MESI protocol FSM",
+  "data_structure": "4 x 64-set 4-way cache lines + shared coherence bus",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "moon-release-wasm",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9625954031033950389"
+  ],
+  "license": "MIT"
+}

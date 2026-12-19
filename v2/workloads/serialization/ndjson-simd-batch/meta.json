@@ -1,0 +1,31 @@
+{
+  "name": "ndjson-simd-batch",
+  "description": "Batches structured records into NDJSON streams and validates single-line record boundaries using simd128 byte masks.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Newline-delimited JSON (NDJSON) batch serializer with simd128 masking",
+  "data_structure": "i8x16 newline/quote bitmask scanner and bulk-memory line copier",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory)",
+  "opt_profile": "llvm-23",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "yyjson + xxHash",
+    "version": "0.10.0 / v0.8.2",
+    "repository": "https://github.com/ibireme/yyjson",
+    "license": "MIT / BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13806022826852277649"
+  ],
+  "license": "MIT"
+}

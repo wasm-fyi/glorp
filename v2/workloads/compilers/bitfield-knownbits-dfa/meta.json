@@ -1,0 +1,34 @@
+{
+  "name": "bitfield-knownbits-dfa",
+  "description": "Demanded-bits and KnownBits (zero, one) bitwise IR simplifier with forward carry propagation and backward mask/sign-extension collapsing",
+  "category": "Compilers & Static Analysis",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -Os +bulk-memory +sign-ext)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "simd",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7437030954683739899"
+  ],
+  "license": "MIT"
+}

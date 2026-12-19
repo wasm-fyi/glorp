@@ -1,0 +1,29 @@
+{
+  "name": "regex-dfa-simd-vm",
+  "description": "Maps 16 input bytes at a time to DFA equivalence classes via simd128 shuffles before stepping compiled state transitions.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release) -> clang 18.1.8 (--target=wasm32 -O3 -msimd128 -mreference-types) + wasm-opt -O3",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2084641397460338363"
+  ],
+  "license": "MIT"
+}

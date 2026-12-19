@@ -1,0 +1,34 @@
+{
+  "name": "gshare-btb-predictor",
+  "description": "Hybrid GShare branch predictor unit simulating 2-bit saturating counters, 2-way set-associative Branch Target Buffer, and Return Address Stack.",
+  "category": "CPU & Hardware Emulators",
+  "algorithm": "XOR GHR-PC PHT + 2-way BTB + 16-entry RAS",
+  "data_structure": "4096-entry 2-bit PHT + 256-entry BTB + call stack",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:bulk-memory,sign-ext,nontrapping-fptoint,reference-types -o:size -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "odin-size-freestanding",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9286580284603221833"
+  ],
+  "license": "MIT"
+}

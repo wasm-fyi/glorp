@@ -1,0 +1,29 @@
+{
+  "name": "qoi-image-codec",
+  "category": "Compression",
+  "description": "Compresses RGBA pixels in one pass using index-hash hits, 2-bit channel deltas, and run-length tags with bulk-memory image buffers.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm) + wasm-opt -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.mbt",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8073246607492124041"
+  ],
+  "license": "MIT"
+}

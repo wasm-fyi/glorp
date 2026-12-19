@@ -1,0 +1,35 @@
+{
+  "name": "soda-bloom-ribbon",
+  "category": "Databases & Query Engines",
+  "description": "Ribbon Filter (Rapid Incremental Boolean Banding) compact SSTable membership index built via incremental Gaussian elimination using Wasm 2.0 ops.",
+  "algorithm": "Gaussian-elimination linear-system Ribbon filter",
+  "data_structure": "128-bit banded linear equation solver + 8-bit result",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse)",
+  "opt_profile": "wat-handwritten",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10962730237881075810"
+  ],
+  "license": "MIT"
+}

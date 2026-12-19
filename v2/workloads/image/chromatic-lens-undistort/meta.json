@@ -1,0 +1,33 @@
+{
+  "name": "chromatic-lens-undistort",
+  "category": "Image Codecs & Processing",
+  "description": "Brown-Conrady camera lens undistortion and lateral chromatic aberration corrector written in WAT using Wasm 2.0 SIMD128 & saturating float-to-int.",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse, handwritten WAT)",
+  "opt_profile": "wat-handwritten",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14611199804736038891"
+  ],
+  "license": "MIT"
+}

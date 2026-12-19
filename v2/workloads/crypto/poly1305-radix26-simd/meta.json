@@ -1,0 +1,31 @@
+{
+  "name": "poly1305-radix26-simd",
+  "category": "Cryptography",
+  "description": "Processes two 16-byte Poly1305 message blocks simultaneously using Horner-rule r^2 precomputation and simd128 lanes.",
+  "algorithm": "2-block parallel radix-2^26 Poly1305 MAC with key powers",
+  "data_structure": "Precomputed (r, r^2) radix-2^26 vectors in i64x2 accumulators",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding +simd128 +sign_ext -OReleaseFast, LLVM 23)",
+  "opt_profile": "llvm-23",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "567085039610640469"
+  ],
+  "license": "MIT"
+}

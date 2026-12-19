@@ -1,0 +1,19 @@
+[package]
+name = "pem-x509-armor-scan"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+base64 = { version = "0.22.1", default-features = false, features = ["alloc"] }
+xxhash-rust = { version = "0.8.21", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

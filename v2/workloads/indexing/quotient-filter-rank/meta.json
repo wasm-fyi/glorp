@@ -1,0 +1,42 @@
+{
+  "name": "quotient-filter-rank",
+  "description": "Bender Quotient Filter maintaining sorted runs via linear cluster shifting and supporting cache-local merges without re-hashing.",
+  "category": "Indexing & Text Structures",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown release-Oz +simd128 +bulk-memory +reference-types)",
+  "opt_profile": "release-Oz",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "rustc-hash",
+      "version": "2.1.5",
+      "repository": "https://github.com/rust-lang/rustc-hash",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "682851573229140614"
+  ],
+  "license": "MIT"
+}

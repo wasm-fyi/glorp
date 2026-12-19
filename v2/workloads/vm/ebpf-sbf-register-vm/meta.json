@@ -1,0 +1,43 @@
+{
+  "name": "ebpf-sbf-register-vm",
+  "description": "Verifies and executes 64-bit eBPF/SBF ALU64, jump, and helper-call instructions enforcing per-instruction compute budgets and bounds.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C",
+  "compiler": "clang 20.1.8 (--target=wasm32 -O3 -mnontrapping-fptoint -mmultivalue -Xclang -target-abi -Xclang experimental-mv, nostdlib)",
+  "opt_profile": "llvm-20",
+  "complexity": "mega",
+  "upstream": {
+    "name": "BLAKE3",
+    "version": "1.5.5",
+    "repository": "https://github.com/BLAKE3-team/BLAKE3",
+    "license": "Apache-2.0 OR CC0-1.0"
+  },
+  "third_party": [
+    {
+      "name": "BLAKE3",
+      "version": "1.5.5",
+      "repository": "https://github.com/BLAKE3-team/BLAKE3",
+      "license": "Apache-2.0 OR CC0-1.0"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "saturating-float-to-int",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14565701488863143670"
+  ],
+  "license": "MIT"
+}

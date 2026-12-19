@@ -1,0 +1,31 @@
+{
+  "name": "sqlite-record-varint",
+  "category": "Serialization & Data Formats",
+  "description": "Encodes and decodes SQLite B-tree cell payloads using SQLite's big-endian 64-bit varints and serial-type column descriptors.",
+  "algorithm": "SQLite B-tree record header serial-type varint and payload codec",
+  "data_structure": "Big-endian 1/2/3/4/6/8-byte integer packer and 9-byte Huffman-free varints",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release) -> clang 23.1.7 (--target=wasm32 -Os -msimd128 -mmultivalue, nostdlib)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13120399985826542035"
+  ],
+  "license": "MIT"
+}

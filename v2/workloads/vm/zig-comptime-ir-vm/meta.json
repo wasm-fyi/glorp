@@ -1,0 +1,29 @@
+{
+  "name": "zig-comptime-ir-vm",
+  "description": "Evaluates Zig-style comptime integer/struct IR instructions folding constant branches and returning multi-value status tuples.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 1 --converge --noAssert --runtime stub) + wasm-opt -Os",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7788560920860452339"
+  ],
+  "license": "MIT"
+}

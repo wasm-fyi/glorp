@@ -1,0 +1,29 @@
+{
+  "name": "merkle-patricia-trie",
+  "category": "Cryptography",
+  "description": "Inserts key-value pairs into a hexary Merkle Patricia Trie, computes the state root, and verifies MPT inclusion/exclusion proofs.",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, wasm2.json -opt=2 -gc=leaking)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10498898912674141212"
+  ],
+  "license": "MIT"
+}

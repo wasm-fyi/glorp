@@ -1,0 +1,35 @@
+{
+  "name": "columnar-bitweaving",
+  "category": "Databases & Storage",
+  "description": "BitWeaving/H columnar accelerator executing single-instruction bit-parallel inequality predicates across packed sub-word integer codes via SIMD128.",
+  "algorithm": "BitWeaving/H horizontal bit-parallel SIMD scan",
+  "data_structure": "Bit-sliced word groups with delimiter guard bits",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types)",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4854195377133669471"
+  ],
+  "license": "MIT"
+}

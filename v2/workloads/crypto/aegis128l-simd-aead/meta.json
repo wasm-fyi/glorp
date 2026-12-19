@@ -1,0 +1,30 @@
+{
+  "name": "aegis128l-simd-aead",
+  "category": "Cryptography & Hashing",
+  "description": "AEGIS-128L authenticated encryption with associated data (AEAD) processing 32 bytes per step using SIMD128 GF((2^4)^2) i8x16.swizzle AES-round updates",
+  "language": "Odin",
+  "compiler": "odin 2026-12 (freestanding_wasm32 -o:speed +simd128 +bulk-memory)",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.odin",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "reference-types",
+    "sign-ext",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11582176554735493502"
+  ],
+  "license": "MIT"
+}

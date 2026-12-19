@@ -1,0 +1,31 @@
+{
+  "name": "teddy-simd-multipath",
+  "category": "Text, Parsing & Lexing",
+  "description": "Matches up to 64 short literal patterns simultaneously using i8x16.swizzle low/high nibble bitmask intersections.",
+  "algorithm": "Teddy SIMD multi-pattern nibble-mask scanner (8–64 patterns)",
+  "data_structure": "Low/high 4-bit i8x16.swizzle bucket masks and candidate verification",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 +simd128 +bulk-memory, non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10891304276665764844"
+  ],
+  "license": "MIT"
+}

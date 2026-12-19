@@ -1,0 +1,34 @@
+{
+  "name": "avx-style-simd-hash-probe",
+  "category": "Databases & Storage",
+  "description": "Vectorized 4-way SIMD128 hash-join probe engine comparing 4 candidate keys per cycle with Robin Hood variance-capped linear probing.",
+  "algorithm": "4-way SIMD128 key-tag probe + Robin Hood hash",
+  "data_structure": "Bucketized hash slots + 32-bit key/payload arrays",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "tinygo-opt-2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11722784812425206135"
+  ],
+  "license": "MIT"
+}

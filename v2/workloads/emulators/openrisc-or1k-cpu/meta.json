@@ -1,0 +1,32 @@
+{
+  "name": "openrisc-or1k-cpu",
+  "description": "OpenRISC 1000 CPU emulator executing ORBIS32 arithmetic, branch delay slots, 64-bit MAC accumulator, and Special Purpose Register timers.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:speed +bulk-memory +sign-ext +nontrapping-fptoint +multivalue)",
+  "opt_profile": "odin-o2-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18023647358072192001"
+  ],
+  "license": "MIT"
+}

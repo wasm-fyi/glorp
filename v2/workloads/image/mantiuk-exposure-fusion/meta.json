@@ -1,0 +1,33 @@
+{
+  "name": "mantiuk-exposure-fusion",
+  "category": "Image Codecs & Processing",
+  "description": "Mertens multi-exposure HDR fusion combining bracketed exposures via contrast, saturation, and well-exposedness weights across 5-level Laplacian pyramids with SIMD128 vectorization.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1028559631727267187"
+  ],
+  "license": "MIT"
+}

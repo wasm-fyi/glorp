@@ -1,0 +1,32 @@
+{
+  "name": "nand-ftl-wear-level",
+  "description": "NAND Flash Translation Layer (FTL) simulator maintaining L2P mapping tables, valid-page bitmaps, greedy garbage collection, and static wear leveling.",
+  "category": "CPU & Hardware Emulators",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub +bulk-memory +sign-extension +nontrapping-f2i)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7791449052262529572"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "atari-pokey-chip",
+  "description": "Atari POKEY audio and I/O chip emulator synthesizing polynomial-counter distortion tones, 16-bit paired timers, and high-pass channel filtering.",
+  "category": "CPU & Hardware Emulators",
+  "algorithm": "Poly4/5/17 LFSR noise + linked 16-bit timers",
+  "data_structure": "4 AUDF/AUDC channels + 17-bit polynomial shift reg",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSmall +simd128 +bulk_memory +sign_ext +nontrapping_fptoint +multivalue +reference_types)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "873412196512055013"
+  ],
+  "license": "MIT"
+}

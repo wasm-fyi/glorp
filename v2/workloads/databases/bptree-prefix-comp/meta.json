@@ -1,0 +1,35 @@
+{
+  "name": "bptree-prefix-comp",
+  "category": "Databases & Storage",
+  "description": "Prefix-compressed B+Tree index storing common page key prefixes and 4-byte head-hints inside slot pointers for cache-resident binary search.",
+  "algorithm": "Fence-key prefix compression + head-byte indirection",
+  "data_structure": "4KB B+Tree pages with 16-bit prefix-truncated key hints",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:danger) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) + wasm-opt -O3",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17477457940155802891"
+  ],
+  "license": "MIT"
+}

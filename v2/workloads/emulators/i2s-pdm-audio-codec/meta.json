@@ -1,0 +1,33 @@
+{
+  "name": "i2s-pdm-audio-codec",
+  "description": "Embedded MEMS PDM microphone & I2S codec controller decimating 3.072 MHz 1-bit PDM streams into 48 kHz 24-bit PCM frames via SIMD128.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -flto -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8858371574621461631"
+  ],
+  "license": "MIT"
+}

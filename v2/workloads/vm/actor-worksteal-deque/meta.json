@@ -1,0 +1,31 @@
+{
+  "name": "actor-worksteal-deque",
+  "category": "Virtual Machines & Bytecode Engines",
+  "description": "Simulates N worker schedulers executing fine-grained fork-join tasks by popping LIFO locally and stealing FIFO from peers.",
+  "algorithm": "Multi-worker Chase-Lev work-stealing task runtime with bulk-memory",
+  "data_structure": "Lock-free-style circular Chase-Lev task deques and `bulk-memory` frame steals",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-betterC +bulk-memory +reference-types) + llvm@18 wasm-ld + wasm-opt -O3",
+  "opt_profile": "llvm-18",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8162232044337813192"
+  ],
+  "license": "MIT"
+}

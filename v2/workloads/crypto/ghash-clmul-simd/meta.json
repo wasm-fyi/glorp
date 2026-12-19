@@ -1,0 +1,29 @@
+{
+  "name": "ghash-clmul-simd",
+  "category": "Cryptography",
+  "description": "Evaluates carryless GF(2^128) polynomial multiplication in constant time using i8x16.swizzle 4-bit lookup tables.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub --enable simd)",
+  "opt_profile": "lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12838367466637971480"
+  ],
+  "license": "MIT"
+}

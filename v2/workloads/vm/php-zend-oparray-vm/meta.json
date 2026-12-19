@@ -1,0 +1,28 @@
+{
+  "name": "php-zend-oparray-vm",
+  "description": "Executes 3-address T temporary-variable opcodes over copy-on-write PHP-style hybrid packed/associative arrays.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 0 --converge --runtime stub, ReleaseSafe, wasm2)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13227041573872521339"
+  ],
+  "license": "MIT"
+}

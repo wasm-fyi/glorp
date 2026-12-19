@@ -1,0 +1,29 @@
+{
+  "name": "move-resource-vm",
+  "description": "Statically verifies no-copy/no-drop linear resource abilities in bytecode before executing module calls and global state moves.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go 1.26.0, -target=wasm2.json -opt=2 -scheduler=none -gc=leaking) + wasm-opt -O3",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6345885033749507328"
+  ],
+  "license": "MIT"
+}

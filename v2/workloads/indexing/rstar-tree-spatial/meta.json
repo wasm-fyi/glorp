@@ -1,0 +1,34 @@
+{
+  "name": "rstar-tree-spatial",
+  "description": "R*-Tree dynamic spatial index minimizing bounding-box area, margin, and overlap with 30% forced reinsertion on node overflow.",
+  "category": "Indexing & Text Structures",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (wasm32 --use-stdlib=no -O3) -> llc 23.1.7 (+simd128 +bulk-memory +sign-ext) + wasm-opt -O3",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12736167951487860434"
+  ],
+  "license": "MIT"
+}

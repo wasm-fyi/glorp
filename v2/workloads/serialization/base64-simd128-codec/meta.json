@@ -1,0 +1,29 @@
+{
+  "name": "base64-simd128-codec",
+  "category": "Serialization & Data Formats",
+  "description": "Encodes and decodes Base64/Base64URL at 16 bytes per SIMD iteration using i8x16.swizzle lookup tables and strict validation.",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-O1 --safe=yes) + clang 23.1.7 (--target=wasm32 -O3 -msimd128 -flto) + wasm-opt -O3",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3431807943"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "swiss-table-kv",
+  "category": "Databases & Query Engines",
+  "description": "SwissTable open-addressing database hash index matching 16 one-byte H2 fingerprint tags in parallel using a single SIMD128 comparison.",
+  "algorithm": "16-slot SIMD128 H2 control-byte probing",
+  "data_structure": "Aligned 16-byte H2 ctrl metadata + interleaved KV slots",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O3 -msimd128 -mbulk-memory -msign-ext) + wasm-opt -O3",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12549234623793622958"
+  ],
+  "license": "MIT"
+}

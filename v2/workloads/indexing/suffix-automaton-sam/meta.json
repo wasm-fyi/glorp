@@ -1,0 +1,35 @@
+{
+  "name": "suffix-automaton-sam",
+  "category": "Indexing",
+  "description": "Incremental linear-time Suffix Automaton (SAM) recognizing all suffixes and computing distinct substrings and longest common substrings.",
+  "algorithm": "Blumer linear-time Suffix Automaton (SAM)",
+  "data_structure": "DFA state pool with suffix-link + len + endpos counts",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseSafe +simd128+bulk_memory+sign_ext+nontrapping_fptoint+mutable_globals+multivalue+reference_types)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3905815459277976584"
+  ],
+  "license": "MIT"
+}

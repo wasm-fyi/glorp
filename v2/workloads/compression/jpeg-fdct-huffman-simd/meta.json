@@ -1,0 +1,34 @@
+{
+  "name": "jpeg-fdct-huffman-simd",
+  "category": "Compression",
+  "description": "Transforms 8x8 image blocks with simd128 Loeffler integer DCT, quantizes AC/DC coefficients, and emits zigzag Huffman bitstreams.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --converge --noAssert --runtime stub) + wasm-opt -O3",
+  "opt_profile": "lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd",
+    "nontrapping-fptoint",
+    "reference-types",
+    "bulk-memory",
+    "sign-ext",
+    "multivalue",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "119958517"
+  ],
+  "license": "MIT"
+}

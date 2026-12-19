@@ -1,0 +1,33 @@
+{
+  "name": "h3-hex-grid-index",
+  "category": "Indexing",
+  "description": "Hierarchical hexagonal spatial grid index supporting geo-to-hex snapping, k-ring spiral traversal, and parent-child cell compaction.",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint -o:speed)",
+  "opt_profile": "odin-o2-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.odin",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3808815484182398200"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "gift-cofb-aead",
+  "category": "Cryptography",
+  "description": "Executes the 40-round bitsliced GIFT-128 block cipher in Combined Feedback (COFB) mode using simd128 bit-permutation ops.",
+  "language": "C++",
+  "compiler": "clang++ 23 (LLVM wasm32 -O3 -flto -msimd128 -mbulk-memory)",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15320852957273459148"
+  ],
+  "license": "MIT"
+}

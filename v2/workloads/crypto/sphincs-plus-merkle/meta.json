@@ -1,0 +1,31 @@
+{
+  "name": "sphincs-plus-merkle",
+  "category": "Cryptography & Hashing",
+  "description": "Generates and verifies stateless SLH-DSA post-quantum signatures using WOTS+, FORS trees, and multi-layer XMSS hypertrees.",
+  "algorithm": "FIPS 205 SLH-DSA (SPHINCS+-SHAKE-128f) stateless hash signature",
+  "data_structure": "WOTS+ chain state, FORS few-time subtrees, and hypertree auth paths",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mnontrapping-fptoint -mreference-types)",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "saturating-float-to-int",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7023511977616781010"
+  ],
+  "license": "MIT"
+}

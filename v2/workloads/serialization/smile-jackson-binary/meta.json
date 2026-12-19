@@ -1,0 +1,31 @@
+{
+  "name": "smile-jackson-binary",
+  "category": "Serialization & Data Formats",
+  "description": "Serializes repetitive JSON object streams using Jackson Smile shared-string backreference tables and compact 7-bit ASCII modes.",
+  "algorithm": "Jackson Smile shared-key/value backreference binary JSON codec",
+  "data_structure": "64-slot/1024-slot key and string value ring tables with 7-bit UTF-8 framing",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:bulk-memory,sign-ext,nontrapping-fptoint,reference-types,multivalue -o:speed)",
+  "opt_profile": "non-lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16360848604838750944"
+  ],
+  "license": "MIT"
+}

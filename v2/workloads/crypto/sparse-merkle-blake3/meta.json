@@ -1,0 +1,31 @@
+{
+  "name": "sparse-merkle-blake3",
+  "category": "Cryptography & Hashing",
+  "description": "Updates 256-bit key-addressed Sparse Merkle Trees in O(256) hashes and validates compressed multi-proof siblings.",
+  "algorithm": "256-depth Sparse Merkle Tree with default-zero caching",
+  "data_structure": "256-entry empty-subtree hash cache and compact node hash map",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint,reference-types,multivalue -o:speed)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14366838370436306500"
+  ],
+  "license": "MIT"
+}

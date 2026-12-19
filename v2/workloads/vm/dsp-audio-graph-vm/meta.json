@@ -1,0 +1,31 @@
+{
+  "name": "dsp-audio-graph-vm",
+  "description": "Evaluates a topologically sorted modular audio synthesizer node-graph VM (PolyBLEP oscillators, ADSR envelopes, biquad filters, delay lines, soft-clipper, and KissFFT spectral metering) over 128-sample f32x4 SIMD audio bus buffers.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C",
+  "compiler": "clang 18.1.8 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "llvm-18",
+  "complexity": "medium",
+  "upstream": {
+    "name": "kissfft",
+    "version": "131.1.0",
+    "repository": "https://github.com/mborgerding/kissfft",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2936803567492219452"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "orc-stripe-reader",
+  "category": "Databases & Query Engines",
+  "description": "Apache ORC columnar stripe reader decoding all four RLEv2 integer sub-encodings and boolean present streams into flat analytical batches.",
+  "algorithm": "ORC RLEv2 sub-encodings (Short/Direct/Patched/Delta)",
+  "data_structure": "Stripe footer + present bitmask + RLEv2 stream decoder",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --noAssert --runtime stub, wasm2)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Apache ORC (RLEv2 format)",
+    "version": "1.9",
+    "repository": "https://github.com/apache/orc",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17176037780390581565"
+  ],
+  "license": "MIT"
+}

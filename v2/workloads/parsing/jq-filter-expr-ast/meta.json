@@ -1,0 +1,39 @@
+{
+  "name": "jq-filter-expr-ast",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses `jq` query expressions including `.foo[]`, `|`, `..`, `select(...)`, and dynamic key-value object construction.",
+  "algorithm": "jq JSON query language parser (pipes, recursive descent `..`, filters)",
+  "data_structure": "Pipeline filter AST, object-builder key expressions, and try-catch ops",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint)",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "yyjson",
+      "version": "0.10.0",
+      "repository": "https://github.com/ibireme/yyjson",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17760558232524028041"
+  ],
+  "license": "MIT"
+}

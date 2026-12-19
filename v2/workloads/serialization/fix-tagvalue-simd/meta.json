@@ -1,0 +1,29 @@
+{
+  "name": "fix-tagvalue-simd",
+  "category": "Serialization & Data Formats",
+  "description": "Scans |/SOH and = delimiters in parallel with simd128 bitmasks and verifies FIX 4.4 CheckSum modulo 256.",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (go1.26.0 -target=wasm2.json -opt=2 -scheduler=none -gc=leaking)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7232943679306970912"
+  ],
+  "license": "MIT"
+}

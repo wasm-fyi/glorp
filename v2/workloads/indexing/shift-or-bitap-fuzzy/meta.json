@@ -1,0 +1,33 @@
+{
+  "name": "shift-or-bitap-fuzzy",
+  "description": "Shift-Or / Bitap bit-parallel approximate matcher locating all k-mismatch and k-edit occurrences in a single linear pass.",
+  "category": "Indexing & Text Structures",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "moon-release-wasm",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9529369127353603269"
+  ],
+  "license": "MIT"
+}

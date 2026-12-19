@@ -1,0 +1,33 @@
+{
+  "name": "block-max-wand-idx",
+  "category": "Indexing & Search",
+  "description": "Block-Max WAND (BMW) top-K full-text retrieval engine skipping entire 128-document blocks whose upper-bound BM25 sum falls below heap threshold.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 1 --converge --noAssert --runtime stub, wasm2)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2771606399192186506"
+  ],
+  "license": "MIT"
+}

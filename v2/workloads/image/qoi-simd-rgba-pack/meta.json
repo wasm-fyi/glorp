@@ -1,0 +1,33 @@
+{
+  "name": "qoi-simd-rgba-pack",
+  "category": "Image Codecs & Processing",
+  "description": "SIMD128 RGBA pixel preprocessing pipeline performing BGRA<->RGBA byte swizzling, alpha premultiplication, and vectorized QOI delta encoding cross-checked against upstream qoi_decode.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "qoi",
+    "version": "master",
+    "repository": "https://github.com/phoboslab/qoi",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8531987420033045099"
+  ],
+  "license": "MIT"
+}

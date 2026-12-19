@@ -1,0 +1,32 @@
+{
+  "name": "superh-sh2-cpu",
+  "description": "Hitachi SH-2 32-bit RISC CPU emulator implementing delayed branches, 32x32->64-bit MAC loops, PC-relative literal loads, and division unit steps.",
+  "category": "CPU & Hardware Emulators",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "moon-release-wasm",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8604167333449932756"
+  ],
+  "license": "MIT"
+}

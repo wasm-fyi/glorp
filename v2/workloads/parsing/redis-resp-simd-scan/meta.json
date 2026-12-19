@@ -1,0 +1,30 @@
+{
+  "name": "redis-resp-simd-scan",
+  "description": "Scans pipelined Redis RESP command buffers for `\\r\\n` boundaries using `simd128` comparisons without per-byte branching.",
+  "category": "Text, Parsing & Lexing",
+  "language": "WAT",
+  "compiler": "wasm-tools 1.260.0 (parse) + wasm-opt 130 (-Oz, Wasm 2.0)",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wat",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12238900393828743406"
+  ],
+  "license": "MIT"
+}

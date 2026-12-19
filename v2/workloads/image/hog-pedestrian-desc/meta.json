@@ -1,0 +1,41 @@
+{
+  "name": "hog-pedestrian-desc",
+  "category": "Image Codecs & Processing",
+  "description": "Dalal-Triggs Histogram of Oriented Gradients (HOG) feature extractor computing bilinear orientation voting and L2-Hys normalized blocks.",
+  "language": "Rust",
+  "compiler": "rustc 1.98.1 (wasm32-unknown-unknown release -O3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "release-O3",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "375988201241366786"
+  ],
+  "license": "MIT"
+}

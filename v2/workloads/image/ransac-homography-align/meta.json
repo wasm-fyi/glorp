@@ -1,0 +1,33 @@
+{
+  "name": "ransac-homography-align",
+  "category": "Image Codecs & Processing",
+  "description": "RANSAC planar homography estimator solving normalized 4-point Direct Linear Transforms via 9x9 Jacobi SVD, scoring inliers with SIMD128, and warping source images with bilinear filtering.",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -O3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14149785673762364086"
+  ],
+  "license": "MIT"
+}

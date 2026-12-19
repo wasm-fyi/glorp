@@ -1,0 +1,33 @@
+{
+  "name": "marisa-patricia-trie",
+  "category": "Indexing & Search",
+  "description": "MARISA-style recursive PATRICIA trie storing edge strings inside nested sub-tries for compact bidirectional string-to-ID mapping.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --opt:speed --mm:arc) -> clang 23.1.7 (--target=wasm32 -O3 -flto -msimd128 -mbulk-memory)",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.nim",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1782553269921521092"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "cel-policy-eval-vm",
+  "description": "Evaluates compiled Google Common Expression Language (CEL) authorization policies over typed stacks, comprehension frames, and regex/time builtins.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --shrinkLevel 0 --converge --noAssert --runtime stub, wasm2)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "saturating-float-to-int",
+    "reference-types",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1654225413836671596"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "worst-case-optimal-join",
+  "category": "Databases & Query Engines",
+  "description": "Worst-Case Optimal Join (Leapfrog Triejoin) engine evaluating cyclic triangle and clique graph queries in O(AGM-bound) time without intermediate blowup.",
+  "algorithm": "Leapfrog Triejoin multi-way ordered iterators",
+  "data_structure": "Sorted trie iterators per attribute + galloping seek",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimizeLevel 3 --converge --noAssert --runtime stub, wasm2)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8406067476087325842"
+  ],
+  "license": "MIT"
+}

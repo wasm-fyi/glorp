@@ -1,0 +1,29 @@
+{
+  "name": "graphql-spec-parser",
+  "description": "Parses full GraphQL queries, mutations, fragments, and SDL type definitions (`interface`, `union`, `input`) with strict spec rules.",
+  "category": "Text, Parsing & Lexing",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint,reference-types -o:size -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12421354935518811986"
+  ],
+  "license": "MIT"
+}

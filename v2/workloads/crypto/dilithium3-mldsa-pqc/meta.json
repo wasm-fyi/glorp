@@ -1,0 +1,31 @@
+{
+  "name": "dilithium3-mldsa-pqc",
+  "category": "Cryptography & Hashing",
+  "description": "Executes ML-DSA-65 lattice signing with deterministic rejection sampling, hint bit-packing, and `simd128` NTT verification.",
+  "algorithm": "NIST FIPS 204 ML-DSA-65 (Dilithium) lattice signature scheme",
+  "data_structure": "6x5 polynomial matrix over Z_q (q=8380417), NTT cache, and rejection sampler",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm32 -Oz -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types)",
+  "opt_profile": "-Oz",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3043896359819389720"
+  ],
+  "license": "MIT"
+}

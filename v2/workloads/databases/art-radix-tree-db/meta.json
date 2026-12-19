@@ -1,0 +1,35 @@
+{
+  "name": "art-radix-tree-db",
+  "category": "Databases & Storage",
+  "description": "Adaptive Radix Tree (ART) database index dynamically resizing Node4/16/48/256 nodes and accelerating Node16 key scans with SIMD128.",
+  "algorithm": "Adaptive Node4/16/48/256 with SIMD128 Node16",
+  "data_structure": "Variable-fanout ART nodes + path-compressed prefixes",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +multivalue +reference-types)",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1625599966913841814"
+  ],
+  "license": "MIT"
+}

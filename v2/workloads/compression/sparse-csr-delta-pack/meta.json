@@ -1,0 +1,28 @@
+{
+  "name": "sparse-csr-delta-pack",
+  "category": "Compression",
+  "description": "Shrinks sparse matrix column indices by computing adjacent column deltas per row and packing into tight bit-widths.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.mbt",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9180322909515886165"
+  ],
+  "license": "MIT"
+}

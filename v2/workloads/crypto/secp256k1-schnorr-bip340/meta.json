@@ -1,0 +1,31 @@
+{
+  "name": "secp256k1-schnorr-bip340",
+  "category": "Cryptography",
+  "description": "Signs and batch-verifies BIP-340 Schnorr signatures on secp256k1 using GLV split-scalar Straus multi-scalar multiplication.",
+  "algorithm": "Bitcoin BIP-340 Schnorr signature & batch verifier over secp256k1",
+  "data_structure": "5x52-bit field elements, GLV lambda endomorphism, and tagged SHA-256",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none) -> clang 18.1.8 (--target=wasm32 -O3 +simd128 +multivalue) + wasm-opt -O3",
+  "opt_profile": "llvm-18",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14231632864435753643"
+  ],
+  "license": "MIT"
+}

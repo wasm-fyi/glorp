@@ -1,0 +1,33 @@
+{
+  "name": "sparc-v8-windowed",
+  "description": "SPARC v8 32-bit CPU emulator modeling overlapping 24-register sliding windows, window-overflow/underflow traps, and tagged TADDcc instructions.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release -d:danger) -> clang 18.1.8 (--target=wasm32 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types) + wasm-opt -O3",
+  "opt_profile": "nim-release-danger",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11978165211961583496"
+  ],
+  "license": "MIT"
+}

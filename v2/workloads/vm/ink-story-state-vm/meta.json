@@ -1,0 +1,33 @@
+{
+  "name": "ink-story-state-vm",
+  "description": "Steps through interactive-fiction Ink-style narrative knot/stitch bytecode evaluating conditional choices, callstack tunnels/threads, glue whitespace trimming, variable assignments, and visit counts.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-O3 --emit-llvm) + clang 23.1.7 (--target=wasm32 -O3 -fno-lto -mbulk-memory)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14904744737050606085"
+  ],
+  "license": "MIT"
+}

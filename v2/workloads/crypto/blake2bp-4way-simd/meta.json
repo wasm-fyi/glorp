@@ -1,0 +1,29 @@
+{
+  "name": "blake2bp-4way-simd",
+  "category": "Cryptography & Hashing",
+  "description": "Implements RFC 7693 BLAKE2bp 4-leaf parallel tree hashing using simd128 vectorized G-mixing and bulk-memory leaf staging.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -msimd128 -mbulk-memory)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15084446370634277308"
+  ],
+  "license": "MIT"
+}

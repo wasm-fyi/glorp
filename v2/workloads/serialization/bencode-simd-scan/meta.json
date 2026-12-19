@@ -1,0 +1,29 @@
+{
+  "name": "bencode-simd-scan",
+  "category": "Serialization & Data Formats",
+  "description": "Indexes Bencode container nesting depths and byte-string spans in linear time with simd128 delimiter masks.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown --release lto=true +simd128 +reference-types)",
+  "opt_profile": "llvm-18",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxhash-rust",
+    "version": "0.8.21",
+    "repository": "https://github.com/DoumanAsh/xxhash-rust",
+    "license": "BSL-1.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2640052679975103884"
+  ],
+  "license": "MIT"
+}

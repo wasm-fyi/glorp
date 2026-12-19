@@ -1,0 +1,31 @@
+{
+  "name": "xoodyak-cyclist-aead",
+  "category": "Cryptography & Hashing",
+  "description": "Implements the 12-round Xoodoo permutation natively across three `i32x4` SIMD planes in Cyclist authenticated encryption mode.",
+  "algorithm": "Xoodyak Cyclist mode 384-bit permutation AEAD and hash",
+  "data_structure": "3x4 32-bit Xoodoo `v128` plane matrix",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -Os -msimd128 -mbulk-memory)",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3120880724389614017"
+  ],
+  "license": "MIT"
+}

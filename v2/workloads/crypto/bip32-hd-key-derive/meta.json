@@ -1,0 +1,28 @@
+{
+  "name": "bip32-hd-key-derive",
+  "category": "Cryptography & Hashing",
+  "description": "Derives hardened and normal child keypaths (m/44'/0'/0'/0/0) from a 512-bit master seed with multi-value status returns.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -Oz -mmultivalue -Xclang -target-abi -Xclang experimental-mv)",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "monocypher",
+    "version": "4.0.2",
+    "repository": "https://github.com/LoupVaillant/Monocypher",
+    "license": "BSD-2-Clause OR CC0-1.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11626610555362918020"
+  ],
+  "license": "MIT"
+}

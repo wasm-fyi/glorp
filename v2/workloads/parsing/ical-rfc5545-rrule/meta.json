@@ -1,0 +1,31 @@
+{
+  "name": "ical-rfc5545-rrule",
+  "category": "Text, Parsing & Lexing",
+  "description": "Unfolds RFC 5545 iCalendar streams, parses `VEVENT` properties, and expands `RRULE` recurrence schedules.",
+  "algorithm": "RFC 5545 iCalendar line-unfolding parser and `RRULE` recurrence solver",
+  "data_structure": "CRLF+space unfolder, `VEVENT`/`VTIMEZONE` tree, and `FREQ`/`BYDAY` mask",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -o:speed -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint)",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1130826953999066853"
+  ],
+  "license": "MIT"
+}

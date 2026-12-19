@@ -1,0 +1,29 @@
+{
+  "name": "kzg-polynomial-commit",
+  "category": "Cryptography",
+  "description": "Commits to degree-255 polynomials over finite fields, computes quotient polynomials at challenge points, and verifies KZG openings.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --shrinkLevel 2 --noAssert --runtime stub)",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1672898652924750472"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "fast-corner-brief",
+  "category": "Image Codecs & Processing",
+  "description": "Rosten FAST-9 corner detector paired with rotation-steered 256-bit BRIEF binary descriptors and Hamming-distance popcount matching.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release -d:danger) -> clang 23.1.7 (--target=wasm32 -O3 -msimd128) + wasm-opt -O3",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3550930216688002383"
+  ],
+  "license": "MIT"
+}

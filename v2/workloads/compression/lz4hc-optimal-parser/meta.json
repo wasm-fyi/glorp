@@ -1,0 +1,34 @@
+{
+  "name": "lz4hc-optimal-parser",
+  "category": "Compression",
+  "description": "Finds minimal-byte LZ4 block encodings via deep hash-chain candidate search and dynamic-programming parse optimization.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (--release --target wasm)",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "bulk-memory",
+    "simd",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "916243269"
+  ],
+  "license": "MIT"
+}

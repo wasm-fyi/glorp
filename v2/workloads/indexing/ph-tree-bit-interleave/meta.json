@@ -1,0 +1,47 @@
+{
+  "name": "ph-tree-bit-interleave",
+  "category": "Indexing & Search",
+  "description": "PH-Tree multi-dimensional spatial index storing bit-interleaved coordinates in PATRICIA-like prefix hypercubes with bounded tree depth.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown -Os +simd128 +bulk-memory +reference-types)",
+  "opt_profile": "release-Os",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "rustc-hash",
+      "version": "2.1.5",
+      "repository": "https://github.com/rust-lang/rustc-hash",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "source": "src/lib.rs",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9178196586782387954"
+  ],
+  "license": "MIT"
+}

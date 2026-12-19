@@ -1,0 +1,33 @@
+{
+  "name": "poisson-seamless-clone",
+  "category": "Image Codecs & Processing",
+  "description": "Pérez Poisson gradient-domain seamless image cloning engine solving the discrete 2D Poisson equation via 2-level multigrid warm-start and SIMD128 Red-Black SOR over masked normal and mixed-gradient fields.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "stb",
+    "version": "master",
+    "repository": "https://github.com/nothings/stb",
+    "license": "MIT OR Unlicense"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14088154455061835346"
+  ],
+  "license": "MIT"
+}

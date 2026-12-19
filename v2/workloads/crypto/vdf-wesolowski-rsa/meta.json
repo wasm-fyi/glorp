@@ -1,0 +1,31 @@
+{
+  "name": "vdf-wesolowski-rsa",
+  "category": "Cryptography & Hashing",
+  "description": "Executes T sequential modular squarings in an RSA-2048 group, generates a short Wesolowski proof, and verifies it in O(log T).",
+  "algorithm": "Wesolowski Verifiable Delay Function sequential squaring and verifier",
+  "data_structure": "2048-bit Montgomery squaring loop and prime-challenge Fiat-Shamir prover",
+  "language": "Go (TinyGo)",
+  "compiler": "tinygo 0.41.1 (Go 1.26.0, wasm2.json -opt=z -scheduler=none -gc=leaking)",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "226237246896042369"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "roaring-rle-container",
+  "category": "Compression",
+  "description": "Dynamically converts 16-bit chunk containers between sorted arrays, SIMD-popcount bitsets, and RLE spans to minimize footprint.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mattr=+simd128 -O3 non-lto)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.d",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1280246406535355109"
+  ],
+  "license": "MIT"
+}

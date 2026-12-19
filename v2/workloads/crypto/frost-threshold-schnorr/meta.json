@@ -1,0 +1,29 @@
+{
+  "name": "frost-threshold-schnorr",
+  "category": "Cryptography & Hashing",
+  "description": "Generates threshold Schnorr partial signatures across t signers, detects malicious shares, and aggregates valid group signatures.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O2 -mnontrapping-fptoint -mreference-types)",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "monocypher",
+    "version": "4.0.2",
+    "repository": "https://github.com/LoupVaillant/Monocypher",
+    "license": "BSD-2-Clause OR CC0-1.0"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "saturating-float-to-int",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12850829073234795303"
+  ],
+  "license": "MIT"
+}

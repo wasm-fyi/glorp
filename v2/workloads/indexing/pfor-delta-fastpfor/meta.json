@@ -1,0 +1,32 @@
+{
+  "name": "pfor-delta-fastpfor",
+  "category": "Indexing & Search",
+  "description": "FastPFOR patched Frame-of-Reference posting-list compressor storing rare outlier high bits in per-page exception pools.",
+  "language": "MoonBit",
+  "compiler": "moon 0.1.20261207 (moon build --release --target wasm)",
+  "opt_profile": "moon-release-wasm",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.mbt",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1062374733466833457"
+  ],
+  "license": "MIT"
+}

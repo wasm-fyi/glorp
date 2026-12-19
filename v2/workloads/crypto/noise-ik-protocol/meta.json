@@ -1,0 +1,29 @@
+{
+  "name": "noise-ik-protocol",
+  "category": "Cryptography",
+  "description": "Drives a mutual-authentication Noise IK handshake encrypting static keys and payloads into forward-secret transport sessions.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -Os +sign-ext +nontrapping-fptoint)",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15259206425602798895"
+  ],
+  "license": "MIT"
+}

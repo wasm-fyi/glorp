@@ -1,0 +1,35 @@
+{
+  "name": "rtree-bulk-str",
+  "category": "Databases & Query Engines",
+  "description": "Sort-Tile-Recursive (STR) bulk-loaded R-Tree spatial database index achieving high page utilization and fast window/intersection queries.",
+  "algorithm": "Sort-Tile-Recursive (STR) R-Tree bulk packer",
+  "data_structure": "Paged MBR bounding-box hierarchy + slab allocator",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm32-freestanding ReleaseFast +simd128 +bulk_memory +sign_ext +nontrapping_fptoint +mutable_globals +multivalue +reference_types)",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7878239599100257106"
+  ],
+  "license": "MIT"
+}

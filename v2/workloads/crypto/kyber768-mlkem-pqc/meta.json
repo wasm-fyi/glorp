@@ -1,0 +1,31 @@
+{
+  "name": "kyber768-mlkem-pqc",
+  "category": "Cryptography & Hashing",
+  "description": "Implements ML-KEM-768 keygen, encapsulation, and decapsulation with Cooley-Tukey/Gentleman-Sande NTT accelerated by `simd128`.",
+  "algorithm": "NIST FIPS 203 ML-KEM-768 (Kyber) post-quantum lattice KEM",
+  "data_structure": "3x256 polynomial vector over R_q (q=3329), NTT zeta table, and SHAKE128/256",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 (-target:freestanding_wasm32 -target-features:simd128,bulk-memory,sign-ext,nontrapping-fptoint,reference-types -o:size -no-bounds-check -disable-assert -no-entry-point)",
+  "opt_profile": "-Os",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16654750331345150941"
+  ],
+  "license": "MIT"
+}

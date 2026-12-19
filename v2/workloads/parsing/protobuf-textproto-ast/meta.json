@@ -1,0 +1,31 @@
+{
+  "name": "protobuf-textproto-ast",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses .proto schema definitions (syntax = \"proto3\", oneof, service) alongside human-readable TextFormat messages.",
+  "algorithm": "Protobuf .proto v3 IDL and TextFormat parser",
+  "data_structure": "Message/oneof/map/rpc AST arena and C-style escaped string concatenator",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none --opt:size) -> clang 23.1.7 (--target=wasm32 -Oz -mbulk-memory -msign-ext) + wasm-opt -Oz",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13003134473218085621"
+  ],
+  "license": "MIT"
+}

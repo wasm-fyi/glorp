@@ -1,0 +1,33 @@
+{
+  "name": "palindromic-eertree",
+  "category": "Indexing & Search",
+  "description": "Eertree (Palindromic Tree) indexing all distinct palindromic substrings and their occurrence frequencies in O(N) online time.",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub -O3s +simd +bulk-memory)",
+  "opt_profile": "asc-O3s-stub",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/index.ts",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11815821656104641412"
+  ],
+  "license": "MIT"
+}

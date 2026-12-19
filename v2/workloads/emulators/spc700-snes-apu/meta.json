@@ -1,0 +1,32 @@
+{
+  "name": "spc700-snes-apu",
+  "description": "Sony SPC700 + S-DSP SNES audio subsystem decoding 4-bit BRR ADPCM samples, Gaussian 4-point pitch interpolation, and feedback echo FIR filter.",
+  "category": "CPU & Hardware Emulators",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub --enable simd,bulk-memory,sign-extension,nontrapping-f2i,reference-types,multi-value,mutable-globals)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9191076274676950471"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "wasm-call-graph-dce",
+  "description": "Whole-module WebAssembly reachability tree-shaker (wasm-metadce style) parsing binary sections via wasmparser, building export/start/table/elem dependency graphs, running BFS mark-sweep pruning, and re-encoding tree-shaken Wasm via wasm-encoder.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (wasm32-unknown-unknown non-lto +reference-types +simd128)",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "wasmparser + wasm-encoder + xxhash-rust",
+    "version": "0.245.1 + 0.245.1 + 0.8.21",
+    "repository": "https://github.com/bytecodealliance/wasm-tools",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "reference-types",
+    "simd",
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "765356211945558927"
+  ],
+  "license": "MIT"
+}

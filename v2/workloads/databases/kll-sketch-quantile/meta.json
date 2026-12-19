@@ -1,0 +1,35 @@
+{
+  "name": "kll-sketch-quantile",
+  "category": "Databases & Query Engines",
+  "description": "Karnin-Lang-Liberty (KLL) streaming quantile sketch guaranteeing worst-case additive rank error in optimal O(1/eps * sqrt(log)) space.",
+  "algorithm": "Randomized hierarchical KLL compactor stack",
+  "data_structure": "Variable-capacity exponential level arrays",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -flto -msimd128)",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2035966136419955261"
+  ],
+  "license": "MIT"
+}

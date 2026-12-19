@@ -1,0 +1,32 @@
+{
+  "name": "riscv-rv32im-cpu",
+  "description": "RISC-V RV32IM emulator implementing compressed instruction-free 32-bit ISA, hardware MUL/DIV/REM, ECALL/EBREAK traps, and M-mode CSRs.",
+  "category": "CPU & Hardware Emulators",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O2 -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types -mmutable-globals)",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1490887222234990216"
+  ],
+  "license": "MIT"
+}

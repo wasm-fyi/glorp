@@ -1,0 +1,32 @@
+{
+  "name": "pdp10-ka10-36bit",
+  "description": "DEC PDP-10 KA10 mainframe CPU emulator executing 36-bit halfword instructions, arbitrary-width byte pointer LDB/DPB ops, and PUSHJ stack calls.",
+  "category": "CPU & Hardware Emulators",
+  "language": "AssemblyScript",
+  "compiler": "asc 0.28.21 (--optimize --noAssert --runtime stub --enable simd,bulk-memory,sign-extension,nontrapping-f2i,reference-types,multi-value,mutable-globals)",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13997706801208655199"
+  ],
+  "license": "MIT"
+}
