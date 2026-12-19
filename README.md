@@ -16,12 +16,18 @@
   <a href="https://github.com/sponsors/JairusSW">sponsor</a>
 </p>
 
-`glorp` (**General purpose, Large set of cORPora**) is a bunch of real-world WebAssembly 1.0 / 2.0 / 3.0 benchmark and conformance corpora** built for [wasm.fyi](https://wasm.fyi) and general use by runtime authors to improve their runtimes.
+`glorp` (**General purpose, Large set of cORPora**) is a bunch of real-world WebAssembly 1.0 / 2.0 / 3.0 benchmark and conformance corpora built for [wasm.fyi](https://wasm.fyi) and general use by runtime authors to improve their runtimes.
 
 It uses **dozens of real open-source libraries** separated into specific Wasm 1.0, 2.0, and 3.0 collections. The goal is to provide a genuinely hard correctness and performance bar for WebAssembly compilers and runtimes alike.
 
-<center text here that's like "Featuring corpora from the following tools">
-<here, have a scrolling animated svg of all the compilers and languages' logos>
+<p align="center"><strong>Featuring corpora built with these languages and tools</strong></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-headers/toolchains.svg#still">
+    <img src=".github/readme-headers/toolchains.svg" width="100%" alt="C and C++ (Clang and LLVM), Rust (rustc and Cargo), Zig, AssemblyScript (asc and Binaryen), MoonBit (moon), Go (TinyGo), Odin, C3 (c3c), Nim (with Clang), D (LDC), and WebAssembly Text (wasm-tools and WABT)">
+  </picture>
+</p>
 
 ## Suite composition
 
