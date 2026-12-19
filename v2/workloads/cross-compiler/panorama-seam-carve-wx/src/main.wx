@@ -1,0 +1,131 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Removes six minimum-energy vertical seams from each of eight grayscale panoramas.
+const pixels_base: u32 = 0;
+const costs_base: u32 = 20480;
+const parents_base: u32 = 40960;
+const seam_base: u32 = 61440;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut frame: i32 = 0;
+  loop {
+    if (!(frame < 8)) { break };
+    local mut y: i32 = 0;
+    loop {
+      if (!(y < 64)) { break };
+      local mut x: i32 = 0;
+      loop {
+        if (!(x < 80)) { break };
+        scratch_cell(pixels_base, y * 80 + x).* = (x * x + y * 31 + x * y * 3 + (x / 11) * (y / 9) * 17 + frame * (101 + x)) % 256;
+        x = x + 1;
+      };
+      y = y + 1;
+    };
+    local mut width: i32 = 80;
+    loop {
+      if (!(width > 74)) { break };
+      y = 0;
+      loop {
+        if (!(y < 64)) { break };
+        local mut x: i32 = 0;
+        loop {
+          if (!(x < width)) { break };
+          local mut p: i32 = y * 80 + x;
+          local mut l: i32 = p;
+          local mut r: i32 = p;
+          local mut u: i32 = p;
+          local mut d: i32 = p;
+          if (x > 0) {
+            l = p - 1;
+          };
+          if (x + 1 < width) {
+            r = p + 1;
+          };
+          if (y > 0) {
+            u = p - 80;
+          };
+          if (y < 63) {
+            d = p + 80;
+          };
+          local mut gx: i32 = scratch_cell(pixels_base, r).* - scratch_cell(pixels_base, l).*;
+          local mut gy: i32 = scratch_cell(pixels_base, d).* - scratch_cell(pixels_base, u).*;
+          local mut energy: i32 = gx * gx + gy * gy;
+          local mut parent: i32 = x;
+          if (y > 0) {
+            if (x > 0) {
+              parent = x - 1;
+            };
+            if (scratch_cell(costs_base, u).* < scratch_cell(costs_base, y * 80 - 80 + parent).*) {
+              parent = x;
+            };
+            if (x + 1 < width) {
+              if (scratch_cell(costs_base, u + 1).* < scratch_cell(costs_base, y * 80 - 80 + parent).*) {
+                parent = x + 1;
+              };
+            };
+            energy = energy + scratch_cell(costs_base, y * 80 - 80 + parent).*;
+          };
+          scratch_cell(costs_base, p).* = energy;
+          scratch_cell(parents_base, p).* = parent;
+          x = x + 1;
+        };
+        y = y + 1;
+      };
+      local mut best: i32 = 0;
+      local mut candidate: i32 = 1;
+      loop {
+        if (!(candidate < width)) { break };
+        if (scratch_cell(costs_base, 5040 + candidate).* < scratch_cell(costs_base, 5040 + best).*) {
+          best = candidate;
+        };
+        candidate = candidate + 1;
+      };
+      digest = mix(digest, scratch_cell(costs_base, 5040 + best).* % 16777213);
+      y = 64;
+      loop {
+        if (!(y > 0)) { break };
+        y = y - 1;
+        scratch_cell(seam_base, y).* = best;
+        best = scratch_cell(parents_base, y * 80 + best).*;
+      };
+      y = 0;
+      loop {
+        if (!(y < 64)) { break };
+        local mut x: i32 = scratch_cell(seam_base, y).*;
+        digest = mix(digest, x);
+        loop {
+          if (!(x + 1 < width)) { break };
+          scratch_cell(pixels_base, y * 80 + x).* = scratch_cell(pixels_base, y * 80 + x + 1).*;
+          x = x + 1;
+        };
+        y = y + 1;
+      };
+      width = width - 1;
+    };
+    y = 0;
+    loop {
+      if (!(y < 64)) { break };
+      local mut x: i32 = 0;
+      loop {
+        if (!(x < width)) { break };
+        digest = mix(digest, scratch_cell(pixels_base, y * 80 + x).*);
+        x = x + 1;
+      };
+      y = y + 1;
+    };
+    frame = frame + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

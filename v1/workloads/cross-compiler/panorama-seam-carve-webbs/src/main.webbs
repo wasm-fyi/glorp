@@ -1,0 +1,142 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Removes six minimum-energy vertical seams from each of eight grayscale panoramas.
+pixels: ptr i32 = 0
+costs: ptr i32 = 5120
+parents: ptr i32 = 10240
+seam: ptr i32 = 15360
+benchmark: fn () i32 {
+  digest: i32 = 0
+  frame: i32 = 0
+  y: i32 = 0
+  x: i32 = 0
+  width: i32 = 0
+  p: i32 = 0
+  l: i32 = 0
+  r: i32 = 0
+  u: i32 = 0
+  d: i32 = 0
+  gx: i32 = 0
+  gy: i32 = 0
+  energy: i32 = 0
+  parent: i32 = 0
+  best: i32 = 0
+  candidate: i32 = 0
+  digest = 17
+  frame = 0
+  loop {
+    if ((frame < 8) == 0) break
+    y = 0
+    loop {
+      if ((y < 64) == 0) break
+      x = 0
+      loop {
+        if ((x < 80) == 0) break
+        pixels[y * 80 + x] = (x * x + y * 31 + x * y * 3 + (x / 11) * (y / 9) * 17 + frame * (101 + x)) % 256
+        x = x + 1
+      }
+      y = y + 1
+    }
+    width = 80
+    loop {
+      if ((width > 74) == 0) break
+      y = 0
+      loop {
+        if ((y < 64) == 0) break
+        x = 0
+        loop {
+          if ((x < width) == 0) break
+          p = y * 80 + x
+          l = p
+          r = p
+          u = p
+          d = p
+          if (x > 0) {
+            l = p - 1
+          }
+          if (x + 1 < width) {
+            r = p + 1
+          }
+          if (y > 0) {
+            u = p - 80
+          }
+          if (y < 63) {
+            d = p + 80
+          }
+          gx = pixels[r] - pixels[l]
+          gy = pixels[d] - pixels[u]
+          energy = gx * gx + gy * gy
+          parent = x
+          if (y > 0) {
+            if (x > 0) {
+              parent = x - 1
+            }
+            if (costs[u] < costs[y * 80 - 80 + parent]) {
+              parent = x
+            }
+            if (x + 1 < width) {
+              if (costs[u + 1] < costs[y * 80 - 80 + parent]) {
+                parent = x + 1
+              }
+            }
+            energy = energy + costs[y * 80 - 80 + parent]
+          }
+          costs[p] = energy
+          parents[p] = parent
+          x = x + 1
+        }
+        y = y + 1
+      }
+      best = 0
+      candidate = 1
+      loop {
+        if ((candidate < width) == 0) break
+        if (costs[5040 + candidate] < costs[5040 + best]) {
+          best = candidate
+        }
+        candidate = candidate + 1
+      }
+      digest = mix(digest, costs[5040 + best] % 16777213)
+      y = 64
+      loop {
+        if ((y > 0) == 0) break
+        y = y - 1
+        seam[y] = best
+        best = parents[y * 80 + best]
+      }
+      y = 0
+      loop {
+        if ((y < 64) == 0) break
+        x = seam[y]
+        digest = mix(digest, x)
+        loop {
+          if ((x + 1 < width) == 0) break
+          pixels[y * 80 + x] = pixels[y * 80 + x + 1]
+          x = x + 1
+        }
+        y = y + 1
+      }
+      width = width - 1
+    }
+    y = 0
+    loop {
+      if ((y < 64) == 0) break
+      x = 0
+      loop {
+        if ((x < width) == 0) break
+        digest = mix(digest, pixels[y * 80 + x])
+        x = x + 1
+      }
+      y = y + 1
+    }
+    frame = frame + 1
+  }
+  return digest
+}
+
+export benchmark

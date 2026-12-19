@@ -1,0 +1,103 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Stable radix ordering and parcel weight reconciliation across 24 distribution centers.
+val parcel_keys = bytes(8192 as u32)
+val parcel_weights = bytes(8192 as u32)
+val sorted_keys = bytes(8192 as u32)
+val sorted_weights = bytes(8192 as u32)
+val buckets = bytes(128 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var depot = 0
+  loop {
+    if ((depot < 24) == false) { break }
+    var i = 0
+    loop {
+      if ((i < 2048) == false) { break }
+      var destination = (i * i + depot * 13 + (i / 19) * 17) % 113
+      var service = (i * 13 + depot * 7 + i / 37) % 6
+      i32.store(parcel_keys.ptr as ref, 128 * service + destination, ((i) * 4) as u32)
+      i32.store(parcel_weights.ptr as ref, (i * 31 + (i / 13) * 17 + depot * 13) % 983 + 17, ((i) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    var radix = 1
+    loop {
+      if ((radix <= 32) == false) { break }
+      var bucket = 0
+      loop {
+        if ((bucket < 32) == false) { break }
+        i32.store(buckets.ptr as ref, 0, ((bucket) * 4) as u32)
+        bucket = bucket + 1
+        continue
+      }
+      i = 0
+      loop {
+        if ((i < 2048) == false) { break }
+        var pass_key = i32.load(parcel_keys.ptr as ref, ((i) * 4) as u32)
+        bucket = (pass_key / radix) % 32
+        i32.store(buckets.ptr as ref, i32.load(buckets.ptr as ref, ((bucket) * 4) as u32) + 1, ((bucket) * 4) as u32)
+        i = i + 1
+        continue
+      }
+      bucket = 0
+      var offset = 0
+      loop {
+        if ((bucket < 32) == false) { break }
+        var count = i32.load(buckets.ptr as ref, ((bucket) * 4) as u32)
+        i32.store(buckets.ptr as ref, offset, ((bucket) * 4) as u32)
+        offset = offset + count
+        bucket = bucket + 1
+        continue
+      }
+      i = 0
+      loop {
+        if ((i < 2048) == false) { break }
+        var pass_key = i32.load(parcel_keys.ptr as ref, ((i) * 4) as u32)
+        bucket = (pass_key / radix) % 32
+        offset = i32.load(buckets.ptr as ref, ((bucket) * 4) as u32)
+        i32.store(sorted_keys.ptr as ref, i32.load(parcel_keys.ptr as ref, ((i) * 4) as u32), ((offset) * 4) as u32)
+        i32.store(sorted_weights.ptr as ref, i32.load(parcel_weights.ptr as ref, ((i) * 4) as u32), ((offset) * 4) as u32)
+        i32.store(buckets.ptr as ref, offset + 1, ((bucket) * 4) as u32)
+        i = i + 1
+        continue
+      }
+      i = 0
+      loop {
+        if ((i < 2048) == false) { break }
+        i32.store(parcel_keys.ptr as ref, i32.load(sorted_keys.ptr as ref, ((i) * 4) as u32), ((i) * 4) as u32)
+        i32.store(parcel_weights.ptr as ref, i32.load(sorted_weights.ptr as ref, ((i) * 4) as u32), ((i) * 4) as u32)
+        i = i + 1
+        continue
+      }
+      radix = radix * 32
+      continue
+    }
+    var weight = 0
+    var prev = i32.load(parcel_keys.ptr as ref, ((0) * 4) as u32)
+    i = 0
+    loop {
+      if ((i < 2048) == false) { break }
+      var key = i32.load(parcel_keys.ptr as ref, ((i) * 4) as u32)
+      if (key != prev) {
+        digest = mix(digest, prev)
+        digest = mix(digest, weight)
+        weight = 0
+        prev = key
+      }
+      weight = weight + i32.load(parcel_weights.ptr as ref, ((i) * 4) as u32)
+      digest = mix(digest, i32.load(parcel_weights.ptr as ref, ((i) * 4) as u32))
+      i = i + 1
+      continue
+    }
+    digest = mix(digest, prev)
+    digest = mix(digest, weight)
+    depot = depot + 1
+    continue
+  }
+  digest
+}

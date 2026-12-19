@@ -203,9 +203,73 @@ def terrain_components():
             yield max(group)
 
 
+def parcel_radix_dispatch():
+    from itertools import groupby
+    for depot in range(24):
+        parcels = []
+        for index in range(2048):
+            destination = (index ** 2 + 13 * depot + 17 * (index // 19)) % 113
+            service = (13 * index + 7 * depot + index // 37) % 6
+            weight = (31 * index + 17 * (index // 13) + 13 * depot) % 983 + 17
+            parcels.append(((service, destination), weight))
+        parcels.sort(key=lambda parcel: parcel[0])
+        for (service, destination), group in groupby(parcels, key=lambda parcel: parcel[0]):
+            weights = [weight for _, weight in group]
+            yield from weights
+            yield 128 * service + destination
+            yield sum(weights)
+
+
+def panorama_seam_carve():
+    for frame in range(8):
+        grid = [[(x ** 2 + 31 * y + 3 * x * y + 17 * (x // 11) * (y // 9)
+                  + frame * (101 + x)) % 256 for x in range(80)] for y in range(64)]
+        for width in range(80, 74, -1):
+            paths = [(0, ())] * width
+            for y, row in enumerate(grid):
+                above, below = grid[max(0, y - 1)], grid[min(63, y + 1)]
+                next_paths = []
+                for x in range(width):
+                    energy = (row[min(width - 1, x + 1)] - row[max(0, x - 1)]) ** 2
+                    energy += (below[x] - above[x]) ** 2
+                    cost, path = min(paths[max(0, x - 1):x + 2], key=lambda item: item[0])
+                    next_paths.append((cost + energy, path + (x,)))
+                paths = next_paths
+            cost, path = min(paths, key=lambda item: item[0])
+            yield cost % 16_777_213
+            yield from path
+            for row, x in zip(grid, path):
+                del row[x]
+        for row in grid:
+            yield from row
+
+
+def link_graph_rank():
+    for crawl in range(8):
+        outgoing = [
+            [(page // 24) * 24 + (7 * page + 5 * edge + crawl) % 24 if edge < 3
+             else (13 * page + 31 * edge ** 2 + edge * (crawl + 47) + 11 * crawl) % 768
+             for edge in range((7 * page + page // 11 + 3 * crawl) % 10)]
+            for page in range(768)
+        ]
+        sinks = [page for page, links in enumerate(outgoing) if not links]
+        incoming = [[] for _ in outgoing]
+        for source, links in enumerate(outgoing):
+            for destination in links:
+                incoming[destination].append((source, len(links)))
+        scores = [10_000] * 768
+        for _ in range(36):
+            dangling = sum(scores[page] for page in sinks)
+            scores = [1300 + (sum(scores[source] // degree for source, degree in edges)
+                              + dangling // 768) * 87 // 100 for edges in incoming]
+            yield dangling
+        yield from scores
+
+
 if __name__ == '__main__':
     import sys
     sys.setrecursionlimit(4000)
     models = (route_grid, document_edit_path, telemetry_lzss, image_edge_histogram,
-              warehouse_hash_join, weighted_calendar, stream_signatures, terrain_components)
+              warehouse_hash_join, weighted_calendar, stream_signatures, terrain_components,
+              parcel_radix_dispatch, panorama_seam_carve, link_graph_rank)
     print(json.dumps({fn.__name__.replace('_', '-'): str(checksum(fn())) for fn in models}, indent=2))

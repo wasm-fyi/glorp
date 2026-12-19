@@ -1,0 +1,92 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds compressed adjacency for eight site crawls and computes fixed-point link rank.
+const offsets_base: u32 = 0;
+const links_base: u32 = 3076;
+const rank_scores_base: u32 = 30724;
+const next_scores_base: u32 = 33796;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut crawl: i32 = 0;
+  loop {
+    if (!(crawl < 8)) { break };
+    local mut page: i32 = 0;
+    local mut used: i32 = 0;
+    loop {
+      if (!(page < 768)) { break };
+      scratch_cell(offsets_base, page).* = used;
+      local mut degree: i32 = (page * 7 + page / 11 + crawl * 3) % 10;
+      local mut j: i32 = 0;
+      loop {
+        if (!(j < degree)) { break };
+        local mut neighbor: i32 = (page * 13 + j * j * 31 + j * (crawl + 47) + crawl * 11) % 768;
+        if (j < 3) {
+          neighbor = (page / 24) * 24 + (page * 7 + j * 5 + crawl) % 24;
+        };
+        scratch_cell(links_base, used).* = neighbor;
+        used = used + 1;
+        j = j + 1;
+      };
+      scratch_cell(rank_scores_base, page).* = 10000;
+      page = page + 1;
+    };
+    scratch_cell(offsets_base, 768).* = used;
+    local mut round: i32 = 0;
+    loop {
+      if (!(round < 36)) { break };
+      local mut dangling: i32 = 0;
+      page = 0;
+      loop {
+        if (!(page < 768)) { break };
+        scratch_cell(next_scores_base, page).* = 0;
+        page = page + 1;
+      };
+      page = 0;
+      loop {
+        if (!(page < 768)) { break };
+        local mut j: i32 = scratch_cell(offsets_base, page).*;
+        local mut edge_end: i32 = scratch_cell(offsets_base, page + 1).*;
+        if (j == edge_end) {
+          dangling = dangling + scratch_cell(rank_scores_base, page).*;
+        } else {
+          local mut share: i32 = scratch_cell(rank_scores_base, page).* / (edge_end - j);
+          loop {
+            if (!(j < edge_end)) { break };
+            local mut neighbor: i32 = scratch_cell(links_base, j).*;
+            scratch_cell(next_scores_base, neighbor).* = scratch_cell(next_scores_base, neighbor).* + share;
+            j = j + 1;
+          };
+        };
+        page = page + 1;
+      };
+      page = 0;
+      loop {
+        if (!(page < 768)) { break };
+        scratch_cell(rank_scores_base, page).* = 1300 + (scratch_cell(next_scores_base, page).* + dangling / 768) * 87 / 100;
+        page = page + 1;
+      };
+      digest = mix(digest, dangling);
+      round = round + 1;
+    };
+    page = 0;
+    loop {
+      if (!(page < 768)) { break };
+      digest = mix(digest, scratch_cell(rank_scores_base, page).*);
+      page = page + 1;
+    };
+    crawl = crawl + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

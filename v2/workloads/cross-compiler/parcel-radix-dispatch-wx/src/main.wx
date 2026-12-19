@@ -1,0 +1,100 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Stable radix ordering and parcel weight reconciliation across 24 distribution centers.
+const parcel_keys_base: u32 = 0;
+const parcel_weights_base: u32 = 8192;
+const sorted_keys_base: u32 = 16384;
+const sorted_weights_base: u32 = 24576;
+const buckets_base: u32 = 32768;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut depot: i32 = 0;
+  loop {
+    if (!(depot < 24)) { break };
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 2048)) { break };
+      local mut destination: i32 = (i * i + depot * 13 + (i / 19) * 17) % 113;
+      local mut service: i32 = (i * 13 + depot * 7 + i / 37) % 6;
+      scratch_cell(parcel_keys_base, i).* = 128 * service + destination;
+      scratch_cell(parcel_weights_base, i).* = (i * 31 + (i / 13) * 17 + depot * 13) % 983 + 17;
+      i = i + 1;
+    };
+    local mut radix: i32 = 1;
+    loop {
+      if (!(radix <= 32)) { break };
+      local mut bucket: i32 = 0;
+      loop {
+        if (!(bucket < 32)) { break };
+        scratch_cell(buckets_base, bucket).* = 0;
+        bucket = bucket + 1;
+      };
+      i = 0;
+      loop {
+        if (!(i < 2048)) { break };
+        bucket = (scratch_cell(parcel_keys_base, i).* / radix) % 32;
+        scratch_cell(buckets_base, bucket).* = scratch_cell(buckets_base, bucket).* + 1;
+        i = i + 1;
+      };
+      bucket = 0;
+      local mut offset: i32 = 0;
+      loop {
+        if (!(bucket < 32)) { break };
+        local mut count: i32 = scratch_cell(buckets_base, bucket).*;
+        scratch_cell(buckets_base, bucket).* = offset;
+        offset = offset + count;
+        bucket = bucket + 1;
+      };
+      i = 0;
+      loop {
+        if (!(i < 2048)) { break };
+        bucket = (scratch_cell(parcel_keys_base, i).* / radix) % 32;
+        offset = scratch_cell(buckets_base, bucket).*;
+        scratch_cell(sorted_keys_base, offset).* = scratch_cell(parcel_keys_base, i).*;
+        scratch_cell(sorted_weights_base, offset).* = scratch_cell(parcel_weights_base, i).*;
+        scratch_cell(buckets_base, bucket).* = offset + 1;
+        i = i + 1;
+      };
+      i = 0;
+      loop {
+        if (!(i < 2048)) { break };
+        scratch_cell(parcel_keys_base, i).* = scratch_cell(sorted_keys_base, i).*;
+        scratch_cell(parcel_weights_base, i).* = scratch_cell(sorted_weights_base, i).*;
+        i = i + 1;
+      };
+      radix = radix * 32;
+    };
+    local mut weight: i32 = 0;
+    local mut prev: i32 = scratch_cell(parcel_keys_base, 0).*;
+    i = 0;
+    loop {
+      if (!(i < 2048)) { break };
+      local mut key: i32 = scratch_cell(parcel_keys_base, i).*;
+      if (key != prev) {
+        digest = mix(digest, prev);
+        digest = mix(digest, weight);
+        weight = 0;
+        prev = key;
+      };
+      weight = weight + scratch_cell(parcel_weights_base, i).*;
+      digest = mix(digest, scratch_cell(parcel_weights_base, i).*);
+      i = i + 1;
+    };
+    digest = mix(digest, prev);
+    digest = mix(digest, weight);
+    depot = depot + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

@@ -1,0 +1,129 @@
+// Dispatch renewable power, batteries and loads on 32 islanded distribution buses.
+component Connection {
+    bus: i32
+    priority: i32
+}
+component Solar {
+    rated: i32
+    shade: i32
+}
+component Battery {
+    energy: i32
+    capacity: i32
+    rate: i32
+}
+component Meter {
+    base: i32
+    outage: i32
+    delivered: i32
+}
+
+global tick_index: i32 = 0
+global digest: i32 = 17
+
+system Populate {
+    let i: i32 = 0
+    while i < 3072 {
+        spawn {
+            Connection { bus: i % 32, priority: (i / 32) % 3 }
+            Solar { rated: (i * 13) % 61, shade: (i * 17) % 32 }
+            Battery { energy: (i * 7) % 49, capacity: 49 + i % 43, rate: 3 + i % 11 }
+            Meter { base: 2 + (i * 7) % 31, outage: 0, delivered: 0 }
+        }
+        i = i + 1
+    }
+}
+
+system OpenBuses {
+    let bus: i32 = 0
+    while bus < 32 {
+        mem_store_i32(1048580 + 4 * bus, 0)
+        bus = bus + 1
+    }
+    digest = 17 + tick_index
+}
+
+system CollectPower {
+    query { read Connection, read Solar, write Battery }
+    each(connection: Connection, panel: Solar, battery: Battery) {
+        let cloud: i32 = (connection.bus * 7 + tick_index * 29 + (tick_index / 9) * 3) % 73
+        let sunlight: i32 = 100 - cloud - panel.shade
+        let available: i32 = 0
+        if sunlight > 0 {
+            available = panel.rated * sunlight / 100
+        }
+        if cloud > 50 {
+            let discharge: i32 = battery.rate
+            if discharge > battery.energy {
+                discharge = battery.energy
+            }
+            battery.energy = battery.energy - discharge
+            available = available + discharge
+        }
+        let address: i32 = 1048580 + 4 * connection.bus
+        mem_store_i32(address, mem_load_i32(address) + available)
+    }
+}
+
+system ServeCritical {
+    query { read Connection, write Meter }
+    each(connection: Connection, meter: Meter) {
+        meter.delivered = 0
+        if connection.priority == 0 {
+            let demand: i32 = meter.base + (tick_index * 7 + connection.bus) % 12
+            let address: i32 = 1048580 + 4 * connection.bus
+            let available: i32 = mem_load_i32(address)
+            if demand > available {
+                demand = available
+                meter.outage = meter.outage + 1
+            }
+            meter.delivered = demand
+            mem_store_i32(address, available - demand)
+        }
+    }
+}
+
+system ServeRemaining {
+    query { read Connection, write Meter }
+    each(connection: Connection, meter: Meter) {
+        if connection.priority != 0 {
+            let demand: i32 = meter.base + (tick_index * 7 + connection.bus) % 12
+            let address: i32 = 1048580 + 4 * connection.bus
+            let available: i32 = mem_load_i32(address)
+            if demand > available {
+                demand = available
+                meter.outage = meter.outage + 1
+            }
+            meter.delivered = demand
+            mem_store_i32(address, available - demand)
+        }
+    }
+}
+
+system StoreSurplus {
+    query { read Connection, write Battery, read Meter }
+    each(connection: Connection, battery: Battery, meter: Meter) {
+        let address: i32 = 1048580 + 4 * connection.bus
+        let available: i32 = mem_load_i32(address)
+        let charge: i32 = battery.capacity - battery.energy
+        if charge > battery.rate {
+            charge = battery.rate
+        }
+        if charge > available {
+            charge = available
+        }
+        battery.energy = battery.energy + charge
+        mem_store_i32(address, available - charge)
+        digest = (digest * 31 + battery.energy * 13 + meter.outage * 17 + meter.delivered * 7) % 16777213
+    }
+}
+
+system CloseBuses {
+    mem_store_i32(1048576, digest)
+    tick_index = tick_index + 1
+}
+
+world Microgrid {
+    init { Populate }
+    systems { OpenBuses, CollectPower, ServeCritical, ServeRemaining, StoreSurplus, CloseBuses }
+}

@@ -1,0 +1,135 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Removes six minimum-energy vertical seams from each of eight grayscale panoramas.
+val pixels = bytes(20480 as u32)
+val costs = bytes(20480 as u32)
+val parents = bytes(20480 as u32)
+val seam = bytes(256 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var frame = 0
+  loop {
+    if ((frame < 8) == false) { break }
+    var y = 0
+    loop {
+      if ((y < 64) == false) { break }
+      var x = 0
+      loop {
+        if ((x < 80) == false) { break }
+        i32.store(pixels.ptr as ref, (x * x + y * 31 + x * y * 3 + (x / 11) * (y / 9) * 17 + frame * (101 + x)) % 256, ((y * 80 + x) * 4) as u32)
+        x = x + 1
+        continue
+      }
+      y = y + 1
+      continue
+    }
+    var width = 80
+    loop {
+      if ((width > 74) == false) { break }
+      y = 0
+      loop {
+        if ((y < 64) == false) { break }
+        var x = 0
+        loop {
+          if ((x < width) == false) { break }
+          var p = y * 80 + x
+          var l = p
+          var r = p
+          var u = p
+          var d = p
+          if (x > 0) {
+            l = p - 1
+          }
+          if (x + 1 < width) {
+            r = p + 1
+          }
+          if (y > 0) {
+            u = p - 80
+          }
+          if (y < 63) {
+            d = p + 80
+          }
+          var gx = i32.load(pixels.ptr as ref, ((r) * 4) as u32) - i32.load(pixels.ptr as ref, ((l) * 4) as u32)
+          var gy = i32.load(pixels.ptr as ref, ((d) * 4) as u32) - i32.load(pixels.ptr as ref, ((u) * 4) as u32)
+          var energy = gx * gx + gy * gy
+          var parent = x
+          if (y > 0) {
+            if (x > 0) {
+              parent = x - 1
+            }
+            if (i32.load(costs.ptr as ref, ((u) * 4) as u32) < i32.load(costs.ptr as ref, ((y * 80 - 80 + parent) * 4) as u32)) {
+              parent = x
+            }
+            if (x + 1 < width) {
+              if (i32.load(costs.ptr as ref, ((u + 1) * 4) as u32) < i32.load(costs.ptr as ref, ((y * 80 - 80 + parent) * 4) as u32)) {
+                parent = x + 1
+              }
+            }
+            energy = energy + i32.load(costs.ptr as ref, ((y * 80 - 80 + parent) * 4) as u32)
+          }
+          i32.store(costs.ptr as ref, energy, ((p) * 4) as u32)
+          i32.store(parents.ptr as ref, parent, ((p) * 4) as u32)
+          x = x + 1
+          continue
+        }
+        y = y + 1
+        continue
+      }
+      var best = 0
+      var candidate = 1
+      loop {
+        if ((candidate < width) == false) { break }
+        if (i32.load(costs.ptr as ref, ((5040 + candidate) * 4) as u32) < i32.load(costs.ptr as ref, ((5040 + best) * 4) as u32)) {
+          best = candidate
+        }
+        candidate = candidate + 1
+        continue
+      }
+      digest = mix(digest, i32.load(costs.ptr as ref, ((5040 + best) * 4) as u32) % 16777213)
+      y = 64
+      loop {
+        if ((y > 0) == false) { break }
+        y = y - 1
+        i32.store(seam.ptr as ref, best, ((y) * 4) as u32)
+        best = i32.load(parents.ptr as ref, ((y * 80 + best) * 4) as u32)
+        continue
+      }
+      y = 0
+      loop {
+        if ((y < 64) == false) { break }
+        var x = i32.load(seam.ptr as ref, ((y) * 4) as u32)
+        digest = mix(digest, x)
+        loop {
+          if ((x + 1 < width) == false) { break }
+          i32.store(pixels.ptr as ref, i32.load(pixels.ptr as ref, ((y * 80 + x + 1) * 4) as u32), ((y * 80 + x) * 4) as u32)
+          x = x + 1
+          continue
+        }
+        y = y + 1
+        continue
+      }
+      width = width - 1
+      continue
+    }
+    y = 0
+    loop {
+      if ((y < 64) == false) { break }
+      var x = 0
+      loop {
+        if ((x < width) == false) { break }
+        digest = mix(digest, i32.load(pixels.ptr as ref, ((y * 80 + x) * 4) as u32))
+        x = x + 1
+        continue
+      }
+      y = y + 1
+      continue
+    }
+    frame = frame + 1
+    continue
+  }
+  digest
+}

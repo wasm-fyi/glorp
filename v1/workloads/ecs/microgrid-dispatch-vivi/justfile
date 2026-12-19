@@ -1,0 +1,11 @@
+build:
+    vivi build src/main.vivi --max-entities 4096 -o grid.wasm
+    wasm-tools parse src/abi.wat -o abi.wasm
+    wasm-merge grid.wasm grid abi.wasm adapter --mvp-features -o out.wasm
+    rm -f grid.wasm abi.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm grid.wasm abi.wasm

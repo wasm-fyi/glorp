@@ -1,0 +1,74 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds compressed adjacency for eight site crawls and computes fixed-point link rank.
+global mut offsets: Array<i32> = Array::<i32>::new(769);
+global mut links: Array<i32> = Array::<i32>::new(6912);
+global mut rank_scores: Array<i32> = Array::<i32>::new(768);
+global mut next_scores: Array<i32> = Array::<i32>::new(768);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut crawl = 0;
+  while (crawl < 8) {
+    let mut page = 0;
+    let mut used = 0;
+    while (page < 768) {
+      offsets.set(page, used);
+      let mut degree = (page * 7 + page / 11 + crawl * 3) % 10;
+      let mut j = 0;
+      while (j < degree) {
+        let mut neighbor = (page * 13 + j * j * 31 + j * (crawl + 47) + crawl * 11) % 768;
+        if (j < 3) {
+          neighbor = (page / 24) * 24 + (page * 7 + j * 5 + crawl) % 24;
+        }
+        links.set(used, neighbor);
+        used = used + 1;
+        j = j + 1;
+      }
+      rank_scores.set(page, 10000);
+      page = page + 1;
+    }
+    offsets.set(768, used);
+    let mut round = 0;
+    while (round < 36) {
+      let mut dangling = 0;
+      page = 0;
+      while (page < 768) {
+        next_scores.set(page, 0);
+        page = page + 1;
+      }
+      page = 0;
+      while (page < 768) {
+        let mut j = offsets[page];
+        let mut edge_end = offsets[page + 1];
+        if (j == edge_end) {
+          dangling = dangling + rank_scores[page];
+        } else {
+          let mut share = rank_scores[page] / (edge_end - j);
+          while (j < edge_end) {
+            let mut neighbor = links[j];
+            next_scores.set(neighbor, next_scores[neighbor] + share);
+            j = j + 1;
+          }
+        }
+        page = page + 1;
+      }
+      page = 0;
+      while (page < 768) {
+        rank_scores.set(page, 1300 + (next_scores[page] + dangling / 768) * 87 / 100);
+        page = page + 1;
+      }
+      digest = mix(digest, dangling);
+      round = round + 1;
+    }
+    page = 0;
+    while (page < 768) {
+      digest = mix(digest, rank_scores[page]);
+      page = page + 1;
+    }
+    crawl = crawl + 1;
+  }
+  return digest;
+}
