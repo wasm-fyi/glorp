@@ -1,4 +1,4 @@
-# glorp Blueprint — 11,969 WebAssembly Workloads
+# glorp Blueprint — 12,033 WebAssembly Workloads
 
 The [workload registry](workloads.jsonl) lists every standalone project. The [toolchain notes](docs/TOOLCHAINS.md) record producer pins and core ABI adaptations.
 
@@ -18,11 +18,11 @@ The next producer portfolios use that checkpoint's rounded mean of 157 workloads
 |---|---|---:|---:|
 | Stock Go | 1.0 | 157 | 0 |
 | Stock Go | 2.0 | 157 | 0 |
-| V | 1.0 | 128 | 29 |
-| V | 2.0 | 128 | 29 |
+| V | 1.0 | 157 | 0 |
+| V | 2.0 | 157 | 0 |
 | Scala.js | 3.0 | 115 | 67 |
 | Swift | 1.0 | 108 | 49 |
-| Swift | 2.0 | 68 | 89 |
+| Swift | 2.0 | 74 | 83 |
 | Swift | 3.0 | 107 | 75 |
 | Free Pascal | 1.0 | 116 | 41 |
 | Free Pascal | 2.0 | 115 | 42 |
@@ -37,8 +37,8 @@ The next producer portfolios use that checkpoint's rounded mean of 157 workloads
 
 | Tier | Wasm Spec | Total | Lightweight | Medium | Heavy | Mega | Other |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `v1/` | Wasm 1.0 | 3,968 | 522 | 2811 | 450 | 107 | 78 |
-| `v2/` | Wasm 2.0 | 3,989 | 529 | 2689 | 558 | 154 | 59 |
+| `v1/` | Wasm 1.0 | 3,997 | 522 | 2839 | 450 | 108 | 78 |
+| `v2/` | Wasm 2.0 | 4,024 | 529 | 2721 | 560 | 155 | 59 |
 | `v3/` | Wasm 3.0 | 4,012 | 461 | 2601 | 691 | 212 | 47 |
 
 Other includes legacy complexity labels and entries without a complexity field.
@@ -64,7 +64,7 @@ Other includes legacy complexity labels and entries without a complexity field.
 | `llvm-ldc` | llvm | 257 | 281 | 303 | 841 |
 | `llvm-odin` | llvm | 263 | 237 | 0 | 500 |
 | `llvm-rustc` | llvm | 220 | 198 | 293 | 711 |
-| `llvm-swift` | llvm | 108 | 68 | 107 | 283 |
+| `llvm-swift` | llvm | 108 | 74 | 107 | 289 |
 | `llvm-tinygo` | llvm | 251 | 208 | 0 | 459 |
 | `llvm-zig` | llvm | 263 | 281 | 364 | 908 |
 | `lys-native` | direct | 115 | 64 | 0 | 179 |
@@ -76,7 +76,7 @@ Other includes legacy complexity labels and entries without a complexity field.
 | `scalajs-wasm-gc` | direct | 0 | 0 | 115 | 115 |
 | `teavm-wasm-gc` | direct | 0 | 0 | 101 | 101 |
 | `teavm-wasm-linear` | direct | 113 | 113 | 0 | 226 |
-| `v-native` | direct | 128 | 128 | 0 | 256 |
+| `v-native` | direct | 157 | 157 | 0 | 314 |
 | `virgil-v3c` | direct | 115 | 0 | 89 | 204 |
 | `vivi-native` | direct | 101 | 0 | 0 | 101 |
 | `wa-native` | direct | 0 | 115 | 0 | 115 |
@@ -94,7 +94,7 @@ Runtime models describe the emitted storage types. Modules with both GC objects 
 
 | Runtime model | v1 | v2 | v3 | Total |
 |---|---:|---:|---:|---:|
-| `linear-memory` | 3967 | 3987 | 2488 | 10442 |
+| `linear-memory` | 3996 | 4022 | 2488 | 10506 |
 | `no-managed-storage` | 1 | 2 | 1 | 4 |
 | `wasm-gc` | 0 | 0 | 1107 | 1107 |
 | `wasm-gc+linear-memory` | 0 | 0 | 416 | 416 |
@@ -102,8 +102,8 @@ Runtime models describe the emitted storage types. Modules with both GC objects 
 | Provenance | v1 | v2 | v3 | Total |
 |---|---:|---:|---:|---:|
 | adversarial-stress | 2 | 2 | 2 | 6 |
-| cross-compiler | 2410 | 2052 | 2025 | 6487 |
-| derived-benchmark | 1254 | 1459 | 925 | 3638 |
+| cross-compiler | 2411 | 2059 | 2025 | 6495 |
+| derived-benchmark | 1282 | 1487 | 925 | 3694 |
 | upstream-library | 302 | 476 | 1060 | 1838 |
 
 ## Cross-Compiler Groups
@@ -128,7 +128,7 @@ Every port uses the same deterministic fixture and a checksum computed independe
 | `courier-depot-shift-gating` | Smooths per-depot dispatch demand under volume windows, short retry queues and hysteretic staffing limits. | 27 | 42 | 4299492 |
 | `coverage-distance-transform` | Computes exact nearest-hub squared distances with separable one-dimensional lower envelopes. | 36 | 53 | 7554899 |
 | `crew-skill-cover` | Finds minimum-cost maintenance crews for required skill masks using snapshot dynamic programming. | 36 | 68 | 11751598 |
-| `decision-forest-inference` | Executes a fixed-point decision forest over equipment readings with missing-value routing and class aggregation. | 36 | 61 | 3865810 |
+| `decision-forest-inference` | Executes a fixed-point decision forest over equipment readings with missing-value routing and class aggregation. | 36 | 62 | 3865810 |
 | `dependency-cycle-index` | Finds strongly connected package dependency groups using iterative post-order traversal and a compressed transpose. | 35 | 63 | 380323 |
 | `device-bin-assignment` | Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials. | 35 | 53 | 15598919 |
 | `distribution-meter-window-rollup` | Reduces metered charging sessions into district tariff ledgers and reports interval deltas. | 35 | 68 | 2572803 |
@@ -137,7 +137,7 @@ Every port uses the same deterministic fixture and a checksum computed independe
 | `document-suffix-index` | Builds a suffix automaton for symbolized document blocks and checks streaming substring membership. | 36 | 66 | 2150609 |
 | `document-window-keyword-cover` | Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates. | 36 | 67 | 4768113 |
 | `elevation-water-retention` | Computes fill levels and stormwater storage for tiled terrain with a boundary-seeded priority flood. | 36 | 53 | 4920025 |
-| `elevator-bank-directional-dispatch` | Assigns pickup calls across an elevator bank using route direction, car readiness and empty-travel costs. | 20 | 29 | 8204156 |
+| `elevator-bank-directional-dispatch` | Assigns pickup calls across an elevator bank using route direction, car readiness and empty-travel costs. | 20 | 30 | 8204156 |
 | `exchange-call-auction` | Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking. | 33 | 60 | 9957666 |
 | `fabric-spanning-tree` | Builds a minimum-cost fiber network from bucketed survey links with path-compressed disjoint sets. | 36 | 68 | 1332114 |
 | `facility-skyline-envelope` | Extracts an industrial floor obstruction skyline using linked interval events and a bounded height multiset. | 36 | 54 | 4207302 |
@@ -160,7 +160,7 @@ Every port uses the same deterministic fixture and a checksum computed independe
 | `mesh-polygon-clip` | Clips survey mesh triangles to map tiles and accumulates conserved signed polygon area. | 35 | 64 | 6307497 |
 | `morphological-mask-cleanup` | Removes speckle and bridges small gaps in binary coverage masks with alternating cross stencils. | 36 | 67 | 10302093 |
 | `multiplex-walsh-spectrum` | Decodes multiplexed instrument channels and ranks dominant Walsh coefficients over synchronized sample blocks. | 35 | 66 | 11760850 |
-| `music-voicing-path-selection` | Chooses playable four-part chord voicings with phrase anchors, hand-span limits, and smooth movement. | 24 | 40 | 8736405 |
+| `music-voicing-path-selection` | Chooses playable four-part chord voicings with phrase anchors, hand-span limits, and smooth movement. | 25 | 42 | 8736405 |
 | `netlist-ternary-propagation` | Propagates ternary test patterns across combinational netlists and records changed outputs at successive vectors. | 34 | 50 | 7424540 |
 | `orchard-irrigation-timing` | Integrates water usage and threshold driven valve duty in a multi-zone orchard across varying soil retention. | 27 | 40 | 12816469 |
 | `packet-gap-reassembly` | Reassembles overlapping out-of-order byte ranges with contiguous delivery and duplicate tracking. | 35 | 66 | 11879918 |
@@ -173,7 +173,7 @@ Every port uses the same deterministic fixture and a checksum computed independe
 | `pigment-separation-halftone` | Applies serpentine quantization and diffuses neighboring pigment errors across coarse scanned graphics. | 28 | 41 | 9278641 |
 | `pipe-network-maxflow` | Resolves bounded municipal pipe throughput with residual augmenting paths and saturated outlet accounting. | 35 | 66 | 8520427 |
 | `point-grid-radius-search` | Uses a bucketed planar index to answer density and nearest-distance queries for survey point clouds. | 35 | 66 | 11515737 |
-| `preemptive-ticket-dispatch` | Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion. | 35 | 60 | 1035902 |
+| `preemptive-ticket-dispatch` | Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion. | 35 | 61 | 1035902 |
 | `print-farm-job-routing` | Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages. | 36 | 65 | 7815621 |
 | `publisher-serial-pagination-reserve` | Allocates recurring journal advertisements to fixed page sections while balancing late editorial reservations. | 27 | 40 | 130242 |
 | `query-predicate-rpn` | Interprets signed comparisons and nullable three-valued predicates over batched observation records. | 34 | 49 | 9663694 |
@@ -213,8 +213,8 @@ Every port uses the same deterministic fixture and a checksum computed independe
 | `terrain-horizon-energy` | Computes directional terrain shadows and direct solar exposure from integer horizon envelopes. | 34 | 58 | 3743522 |
 | `texture-atlas-placement` | Packs sprite rectangles into texture pages by skyline search with rotation and contact-based tie-breaking. | 34 | 65 | 13267812 |
 | `texture-mip-sampler` | Builds two image mip levels and evaluates subpixel bilinear samples along deterministic camera paths. | 33 | 49 | 7263953 |
-| `thermal-scan-adaptive-gain` | Calibrates thermal scanlines and routes masked hotspots through a separate gain curve before summing energy by sensor band. | 32 | 52 | 14791227 |
-| `tile-haar-denoise` | Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images. | 35 | 52 | 6929992 |
+| `thermal-scan-adaptive-gain` | Calibrates thermal scanlines and routes masked hotspots through a separate gain curve before summing energy by sensor band. | 32 | 53 | 14791227 |
+| `tile-haar-denoise` | Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images. | 35 | 53 | 6929992 |
 | `tiled-matrix-accumulation` | Multiplies signed sensor calibration matrices in blocked order and folds row totals and extrema. | 35 | 66 | 15184663 |
 | `time-window-event-join` | Joins observations across timestamp streams with a sliding keyed window and independent value sums. | 34 | 65 | 11740400 |
 | `timetable-min-plus` | Computes minimum interchange costs for every pair of stops across commuter timetable snapshots. | 35 | 52 | 3515217 |
@@ -226,7 +226,7 @@ Every port uses the same deterministic fixture and a checksum computed independe
 | `warehouse-pick-route` | Builds warehouse picking tours using nearest-neighbor seeding and bounded first-improvement two-opt. | 34 | 57 | 1308257 |
 | `wayfinding-label-placement` | Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding. | 35 | 61 | 652941 |
 | `weighted-calendar` | Stable sort, binary-search predecessor index, DP and optimal job reconstruction. | 34 | 51 | 10363262 |
-| `work-stealing-scheduler` | Replays a dynamically expanding job stream across worker deques with bounded work stealing and deterministic placement. | 35 | 59 | 12152040 |
+| `work-stealing-scheduler` | Replays a dynamically expanding job stream across worker deques with bounded work stealing and deterministic placement. | 35 | 60 | 12152040 |
 
 ## Compiler Stress
 

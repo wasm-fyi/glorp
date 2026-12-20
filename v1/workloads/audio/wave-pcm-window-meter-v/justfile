@@ -1,0 +1,10 @@
+build:
+    "${V_WASM:-v}" -enable-globals -b wasm -prod -o profile.wasm src/main.v
+    wasm-opt profile.wasm --all-features --disable-custom-descriptors --disable-memory64 --disable-multimemory --llvm-memory-copy-fill-lowering --llvm-nontrapping-fptoint-lowering --signext-lowering -o out.wasm
+    rm -f profile.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm profile.wasm

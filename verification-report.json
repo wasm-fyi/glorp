@@ -10,16 +10,16 @@
   "calls_per_instance": 2,
   "memory_probe": null,
   "total": {
-    "passed": 11969,
+    "passed": 12033,
     "failed": 0
   },
   "tiers": {
     "v1": {
-      "passed": 3968,
+      "passed": 3997,
       "failed": 0
     },
     "v2": {
-      "passed": 3989,
+      "passed": 4024,
       "failed": 0
     },
     "v3": {
@@ -27,7 +27,7 @@
       "failed": 0
     }
   },
-  "passed_inventory_sha256": "f9e5c87895a1f7653928aa104d6268804cd1f8ff367e6e3ad72d7e8831139707",
+  "passed_inventory_sha256": "b519377c0332efefb3dfa8472f42fdb1b70344a9a5c7fa8136d355c33c2d5ad2",
   "compiler_declarations": {
     "llvm-zig": {
       "Zig 0.17.1 (LLVM backend), scalar MVP profile": 67,
@@ -1812,6 +1812,11 @@
       "nim 2.4.4 (--cpu:wasm32 --os:standalone --mm:none) + clang 23.1.7 (-O3 -mtail-call -mmultivalue) + wasm-merge (try_table, tail-call, multivalue)": 1,
       "clang++ 23.1.7 (wasm32, -std=c++20 -Os -mtail-call -mbulk-memory -msign-ext)": 1
     },
+    "v-native": {
+      "V 0.5.3 c5e0272 and Binaryen 130": 42,
+      "V 0.5.3 c5e0272 and Binaryen 130 + Binaryen 130": 115,
+      "V 0.5.3 c5e0272": 157
+    },
     "llvm-odin": {
       "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:aggressive -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features": 3,
       "Odin dev-709b1cf51; scalar MVP with Binaryen 130": 67,
@@ -2374,11 +2379,6 @@
       "rustc 1.98.1 (wasm32-unknown-unknown, opt-level=z, +simd128+relaxed-simd+nontrapping-fptoint)": 1,
       "rustc (wasm32-unknown-unknown, opt-level=z, lto=true, +simd128+relaxed-simd+tail-call+extended-const)": 1
     },
-    "v-native": {
-      "V 0.5.3 c5e0272 and Binaryen 130": 14,
-      "V 0.5.3 c5e0272 and Binaryen 130 + Binaryen 130": 114,
-      "V 0.5.3 c5e0272": 128
-    },
     "moonbit-native": {
       "MoonBit 0.1.20261207 (454d7df) and Binaryen 130": 179,
       "MoonBit 0.1.20261207 (454d7df) and Binaryen 130 MVP lowering": 111,
@@ -2458,7 +2458,7 @@
     },
     "llvm-swift": {
       "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130": 67,
-      "Swift 6.3.3 with bundled Clang and LLD 23.1.7": 216
+      "Swift 6.3.3 with bundled Clang and LLD 23.1.7": 222
     },
     "teavm-wasm-linear": {
       "TeaVM 0.11.0 linear-memory backend, JDK 21.0.13.1, Maven 3.9.12 and Binaryen 130": 226
