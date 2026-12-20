@@ -1,0 +1,108 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds a deterministic Huffman tree for telemetry symbols and traverses its emitted prefix codes.
+global mut weights: Array<i32> = Array::<i32>::new(128);
+global mut parent_node: Array<i32> = Array::<i32>::new(128);
+global mut left_child: Array<i32> = Array::<i32>::new(128);
+global mut right_child: Array<i32> = Array::<i32>::new(128);
+global mut active: Array<i32> = Array::<i32>::new(128);
+global mut path_bits: Array<i32> = Array::<i32>::new(64);
+global mut symbols: Array<i32> = Array::<i32>::new(1024);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut segment = 0;
+  while (segment < 30) {
+    let mut i = 0;
+    while (i < 128) {
+      active.set(i, 0);
+      weights.set(i, 0);
+      parent_node.set(i, 0);
+      i = i + 1;
+    }
+    i = 0;
+    while (i < 1024) {
+      let mut symbol = (i * 71 + segment * 17 + (i / 19) * 13) % 64;
+      if (i % 7 < 4) {
+        symbol = (i * 3 + segment * 11 + (i / 13) * 17) % 19;
+      }
+      symbols.set(i, symbol);
+      weights.set(symbol, weights[symbol] + 1);
+      active.set(symbol, 1);
+      i = i + 1;
+    }
+    let mut used = 64;
+    let mut creating = 1;
+    let mut root = 0;
+    while (creating > 0) {
+      let mut first = 128;
+      let mut second = 128;
+      let mut first_cost = 2048;
+      let mut second_cost = 2048;
+      i = 0;
+      while (i < used) {
+        if (active[i] == 1) {
+          let mut cost = weights[i];
+          if (cost < first_cost) {
+            second_cost = first_cost;
+            second = first;
+            first_cost = cost;
+            first = i;
+          } else if (cost < second_cost) {
+            second_cost = cost;
+            second = i;
+          }
+        }
+        i = i + 1;
+      }
+      if (second == 128) {
+        creating = 0;
+        root = first;
+      } else {
+        weights.set(used, first_cost + second_cost);
+        parent_node.set(first, used);
+        parent_node.set(second, used);
+        left_child.set(used, first);
+        right_child.set(used, second);
+        active.set(first, 0);
+        active.set(second, 0);
+        active.set(used, 1);
+        used = used + 1;
+      }
+    }
+    let mut bit_count = 0;
+    i = 0;
+    while (i < 1024) {
+      let mut symbol = symbols[i];
+      let mut depth = 0;
+      let mut node_id = symbol;
+      while (node_id != root) {
+        let mut parent = parent_node[node_id];
+        let mut branch = 0;
+        if (right_child[parent] == node_id) {
+          branch = 1;
+        }
+        path_bits.set(depth, branch);
+        depth = depth + 1;
+        node_id = parent;
+      }
+      bit_count = bit_count + depth;
+      node_id = root;
+      while (depth > 0) {
+        depth = depth - 1;
+        if (path_bits[depth] == 0) {
+          node_id = left_child[node_id];
+        } else {
+          node_id = right_child[node_id];
+        }
+      }
+      digest = mix(digest, node_id);
+      i = i + 1;
+    }
+    digest = mix(digest, bit_count);
+    segment = segment + 1;
+  }
+  return digest;
+}

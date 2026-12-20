@@ -1,0 +1,36 @@
+{
+  "name": "tile-local-tone-curve-porffor",
+  "description": "Equalizes unevenly lit scans with clipped per-tile histograms and bilinear tone-curve interpolation.",
+  "category": "Image Processing",
+  "language": "JavaScript",
+  "compiler": "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130",
+  "backend_family": "porffor-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "porffor-wasm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Porffor runtime",
+    "version": "0.61.12",
+    "repository": "https://github.com/CanadaHonk/porffor",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "exceptions",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.js",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4054074"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

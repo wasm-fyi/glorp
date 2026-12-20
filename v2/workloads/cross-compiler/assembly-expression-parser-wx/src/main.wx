@@ -1,0 +1,90 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Parses nested assembly expressions into checked material costs, leaf counts and component depth.
+const token_stream_base: u32 = 0;
+const costs_base: u32 = 32768;
+const leaves_base: u32 = 33280;
+const multiplier_base: u32 = 33792;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut plant: i32 = 0;
+  loop {
+    if (!(plant < 30)) { break };
+    local mut used: i32 = 0;
+    local mut batch: i32 = 0;
+    loop {
+      if (!(batch < 128)) { break };
+      local mut layers: i32 = 1 + (batch * 37 + plant * 13) % 9;
+      local mut level: i32 = 0;
+      loop {
+        if (!(level < layers)) { break };
+        local mut count: i32 = 1 + (batch * 7 + level * 17 + plant * 13) % 3;
+        scratch_cell(token_stream_base, used).* = 1000 + count;
+        scratch_cell(token_stream_base, used + 1).* = 13 + (batch * 19 + level * 31 + plant * 43) % 113;
+        used = used + 2;
+        level = level + 1;
+      };
+      level = layers;
+      loop {
+        if (!(level > 0)) { break };
+        level = level - 1;
+        scratch_cell(token_stream_base, used).* = 21 + (batch * 17 + level * 13 + plant * 37) % 107;
+        scratch_cell(token_stream_base, used + 1).* = 0;
+        used = used + 2;
+      };
+      batch = batch + 1;
+    };
+    local mut pos: i32 = 0;
+    local mut depth: i32 = 0;
+    local mut most_nested: i32 = 0;
+    local mut total_cost: i32 = 0;
+    local mut total_leaves: i32 = 0;
+    loop {
+      if (!(pos < used)) { break };
+      local mut token: i32 = scratch_cell(token_stream_base, pos).*;
+      if (token >= 1000) {
+        scratch_cell(costs_base, depth).* = 0;
+        scratch_cell(leaves_base, depth).* = 0;
+        scratch_cell(multiplier_base, depth).* = token - 1000;
+        depth = depth + 1;
+        if (depth > most_nested) {
+          most_nested = depth;
+        };
+      } else if (token == 0) {
+        depth = depth - 1;
+        local mut product: i32 = scratch_cell(costs_base, depth).* * scratch_cell(multiplier_base, depth).*;
+        local mut count: i32 = scratch_cell(leaves_base, depth).* * scratch_cell(multiplier_base, depth).*;
+        if (depth == 0) {
+          total_cost = total_cost + product;
+          total_leaves = total_leaves + count;
+          digest = mix(digest, product);
+          digest = mix(digest, count);
+        } else {
+          scratch_cell(costs_base, depth - 1).* = scratch_cell(costs_base, depth - 1).* + product;
+          scratch_cell(leaves_base, depth - 1).* = scratch_cell(leaves_base, depth - 1).* + count;
+        };
+      } else {
+        scratch_cell(costs_base, depth - 1).* = scratch_cell(costs_base, depth - 1).* + token;
+        scratch_cell(leaves_base, depth - 1).* = scratch_cell(leaves_base, depth - 1).* + 1;
+      };
+      pos = pos + 1;
+    };
+    digest = mix(digest, total_cost % 16777213);
+    digest = mix(digest, total_leaves);
+    digest = mix(digest, most_nested);
+    plant = plant + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

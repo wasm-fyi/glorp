@@ -1,0 +1,154 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Evaluates five lossless image row predictors, records residual choices, and reconstructs filtered scanlines.
+val original = bytes(16384 as u32)
+val residuals = bytes(16384 as u32)
+val restored = bytes(16384 as u32)
+val modes = bytes(256 as u32)
+fun image_predictor(mode: i32, a: i32, b: i32, c: i32): i32 = {
+  var value = 0
+  if (mode == 1) {
+    value = a
+  } else if (mode == 2) {
+    value = b
+  } else if (mode == 3) {
+    value = (a + b) / 2
+  } else if (mode == 4) {
+    var guess = a + b - c
+    var da = guess - a
+    var db = guess - b
+    var dc = guess - c
+    if (da < 0) {
+      da = 0 - da
+    }
+    if (db < 0) {
+      db = 0 - db
+    }
+    if (dc < 0) {
+      dc = 0 - dc
+    }
+    value = c
+    if (da <= db && da <= dc) {
+      value = a
+    } else if (db <= dc) {
+      value = b
+    }
+  }
+  value
+}
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var frame = 0
+  loop {
+    if ((frame < 24) == false) { break }
+    var pixel = 0
+    loop {
+      if ((pixel < 4096) == false) { break }
+      var x = pixel % 64
+      var y = pixel / 64
+      var pattern = (x * 31 + y * 43 + (x / 9) * (y / 7) * 71 + frame * 41) % 256
+      if ((x / 16 + y / 17 + frame) % 3 == 0) {
+        pattern = (x * 13 + y * 7 + frame * 17) % 256
+      }
+      i32.store(original.ptr as ref, pattern, ((pixel) * 4) as u32)
+      pixel = pixel + 1
+      continue
+    }
+    var row = 0
+    loop {
+      if ((row < 64) == false) { break }
+      var mode = 0
+      var chosen = 0
+      var winning = 100000
+      loop {
+        if ((mode < 5) == false) { break }
+        var col = 0
+        var cost = 0
+        loop {
+          if ((col < 64) == false) { break }
+          pixel = row * 64 + col
+          var a = 0
+          var b = 0
+          var c = 0
+          if (col > 0) {
+            a = i32.load(original.ptr as ref, ((pixel - 1) * 4) as u32)
+          }
+          if (row > 0) {
+            b = i32.load(original.ptr as ref, ((pixel - 64) * 4) as u32)
+            if (col > 0) {
+              c = i32.load(original.ptr as ref, ((pixel - 65) * 4) as u32)
+            }
+          }
+          var prediction = image_predictor(mode, a, b, c)
+          var error_value = (i32.load(original.ptr as ref, ((pixel) * 4) as u32) - prediction + 256) % 256
+          if (error_value > 127) {
+            error_value = 256 - error_value
+          }
+          cost = cost + error_value
+          col = col + 1
+          continue
+        }
+        if (cost < winning) {
+          winning = cost
+          chosen = mode
+        }
+        mode = mode + 1
+        continue
+      }
+      i32.store(modes.ptr as ref, chosen, ((row) * 4) as u32)
+      digest = mix(digest, chosen)
+      var col = 0
+      loop {
+        if ((col < 64) == false) { break }
+        pixel = row * 64 + col
+        var a = 0
+        var b = 0
+        var c = 0
+        if (col > 0) {
+          a = i32.load(original.ptr as ref, ((pixel - 1) * 4) as u32)
+        }
+        if (row > 0) {
+          b = i32.load(original.ptr as ref, ((pixel - 64) * 4) as u32)
+          if (col > 0) {
+            c = i32.load(original.ptr as ref, ((pixel - 65) * 4) as u32)
+          }
+        }
+        var prediction = image_predictor(chosen, a, b, c)
+        i32.store(residuals.ptr as ref, (i32.load(original.ptr as ref, ((pixel) * 4) as u32) - prediction + 256) % 256, ((pixel) * 4) as u32)
+        col = col + 1
+        continue
+      }
+      row = row + 1
+      continue
+    }
+    pixel = 0
+    loop {
+      if ((pixel < 4096) == false) { break }
+      var a = 0
+      var b = 0
+      var c = 0
+      if (pixel % 64 > 0) {
+        a = i32.load(restored.ptr as ref, ((pixel - 1) * 4) as u32)
+      }
+      if (pixel >= 64) {
+        b = i32.load(restored.ptr as ref, ((pixel - 64) * 4) as u32)
+        if (pixel % 64 > 0) {
+          c = i32.load(restored.ptr as ref, ((pixel - 65) * 4) as u32)
+        }
+      }
+      var mode = i32.load(modes.ptr as ref, ((pixel / 64) * 4) as u32)
+      var prediction = image_predictor(mode, a, b, c)
+      i32.store(restored.ptr as ref, (i32.load(residuals.ptr as ref, ((pixel) * 4) as u32) + prediction) % 256, ((pixel) * 4) as u32)
+      digest = mix(digest, i32.load(restored.ptr as ref, ((pixel) * 4) as u32))
+      pixel = pixel + 1
+      continue
+    }
+    frame = frame + 1
+    continue
+  }
+  digest
+}

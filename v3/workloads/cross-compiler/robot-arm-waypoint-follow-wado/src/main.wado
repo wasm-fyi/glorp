@@ -1,0 +1,108 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Tracks planar waypoints with a three-link arm using discrete coordinate descent and joint-motion costs.
+global mut sine_samples: Array<i32> = Array::<i32>::new(24);
+
+fn arm_sine(angle: i32) -> i32 {
+  return sine_samples[(angle + 72) % 24];
+}
+fn arm_error(first: i32, second: i32, last: i32, x: i32, y: i32) -> i32 {
+  let mut a1 = first;
+  let mut a2 = first + second;
+  let mut a3 = first + second + last;
+  let mut dx = (arm_sine(a1 + 6) * 83 + arm_sine(a2 + 6) * 61 + arm_sine(a3 + 6) * 43) / 1024 - x;
+  let mut dy = (arm_sine(a1) * 83 + arm_sine(a2) * 61 + arm_sine(a3) * 43) / 1024 - y;
+  return dx * dx + dy * dy;
+}
+export fn benchmark() -> i32 {
+  sine_samples[0] = 0;
+  sine_samples[1] = 265;
+  sine_samples[2] = 512;
+  sine_samples[3] = 724;
+  sine_samples[4] = 887;
+  sine_samples[5] = 989;
+  sine_samples[6] = 1024;
+  sine_samples[7] = 989;
+  sine_samples[8] = 887;
+  sine_samples[9] = 724;
+  sine_samples[10] = 512;
+  sine_samples[11] = 265;
+  sine_samples[12] = 0;
+  sine_samples[13] = -265;
+  sine_samples[14] = -512;
+  sine_samples[15] = -724;
+  sine_samples[16] = -887;
+  sine_samples[17] = -989;
+  sine_samples[18] = -1024;
+  sine_samples[19] = -989;
+  sine_samples[20] = -887;
+  sine_samples[21] = -724;
+  sine_samples[22] = -512;
+  sine_samples[23] = -265;
+  let mut digest = 17;
+  let mut cell = 0;
+  while (cell < 34) {
+    let mut a = 0;
+    let mut b = 0;
+    let mut c = 0;
+    let mut waypoint = 0;
+    while (waypoint < 160) {
+      let mut x = (waypoint * 71 + (waypoint / 17) * 19 + cell * 83) % 273 - 136;
+      let mut y = (waypoint * 119 + (waypoint / 11) * 31 + cell * 53) % 273 - 136;
+      let mut error_value = arm_error(a, b, c, x, y);
+      let mut trial = 0;
+      while (trial < 9) {
+        let mut candidate = 0;
+        let mut winner = 0;
+        let mut best = error_value;
+        while (candidate < 6) {
+          let mut direction = 1;
+          if (candidate % 2 == 0) {
+            direction = -1;
+          }
+          let mut aa = a;
+          let mut bb = b;
+          let mut cc = c;
+          if (candidate < 2) {
+            aa = a + direction;
+          } else if (candidate < 4) {
+            bb = b + direction;
+          } else {
+            cc = c + direction;
+          }
+          let mut score = arm_error(aa, bb, cc, x, y) + 1;
+          if (score < best) {
+            best = score;
+            winner = candidate + 1;
+          }
+          candidate = candidate + 1;
+        }
+        if (winner > 0) {
+          let mut adjustment = 1;
+          if (winner % 2 == 1) {
+            adjustment = -1;
+          }
+          if (winner <= 2) {
+            a = (a + 24 + adjustment) % 24;
+          } else if (winner <= 4) {
+            b = (b + 24 + adjustment) % 24;
+          } else {
+            c = (c + 24 + adjustment) % 24;
+          }
+          error_value = best - 1;
+        } else {
+          trial = 9;
+        }
+        trial = trial + 1;
+      }
+      digest = mix(digest, a * 576 + b * 24 + c);
+      digest = mix(digest, error_value);
+      waypoint = waypoint + 1;
+    }
+    cell = cell + 1;
+  }
+  return digest;
+}

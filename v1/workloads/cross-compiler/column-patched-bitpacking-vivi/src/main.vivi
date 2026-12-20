@@ -1,0 +1,124 @@
+// Encodes narrow integer data pages with block bit widths and a sparse table of full-width exceptions.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 32 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let page: i32 = fixture.index
+      let pos: i32 = 0
+      while pos < 2048 {
+        let value: i32 = ((((pos * 73) + (page * 97)) + ((pos / 31) * 191)) % (31 + (29 * (((pos / 128) + page) % 13))))
+        if (((pos * 31) + (page * 13)) % 97) < 4 {
+          value = ((value + 5300) + (((pos * 131) + (page * 173)) % 32768))
+        }
+        mem_store_i32(1048580 + 4 * (pos), value)
+        pos = (pos + 1)
+      }
+      let block_id: i32 = 0
+      let used: i32 = 0
+      let total_width: i32 = 0
+      let write_index: i32 = 0
+      let accumulator: i32 = 0
+      let factor: i32 = 1
+      while block_id < 32 {
+        let index: i32 = (block_id * 64)
+        let width: i32 = 0
+        let power: i32 = 1
+        let more: i32 = 1
+        while more > 0 {
+          let spikes: i32 = 0
+          let sample: i32 = 0
+          while sample < 64 {
+            if mem_load_i32(1048580 + 4 * ((index + sample))) >= power {
+              spikes = (spikes + 1)
+            }
+            sample = (sample + 1)
+          }
+          if spikes <= 8 {
+            more = 0
+          } else {
+            width = (width + 1)
+            power = (power * 2)
+          }
+        }
+        mem_store_i32(1056772 + 4 * (block_id), power)
+        total_width = (total_width + (64 * width))
+        let sample_2: i32 = 0
+        while sample_2 < 64 {
+          let value_2: i32 = mem_load_i32(1048580 + 4 * ((index + sample_2)))
+          accumulator = (accumulator + ((value_2 % power) * factor))
+          factor = (factor * power)
+          while factor >= 256 {
+            mem_store_i32(1056904 + 4 * (write_index), (accumulator % 256))
+            accumulator = (accumulator / 256)
+            factor = (factor / 256)
+            write_index = (write_index + 1)
+          }
+          if value_2 >= power {
+            mem_store_i32(1073288 + 4 * (used), value_2)
+            mem_store_i32(1081480 + 4 * (used), (index + sample_2))
+            used = (used + 1)
+          }
+          sample_2 = (sample_2 + 1)
+        }
+        block_id = (block_id + 1)
+      }
+      if factor > 1 {
+        mem_store_i32(1056904 + 4 * (write_index), accumulator)
+      }
+      digest = mix(digest, total_width)
+      digest = mix(digest, used)
+      pos = 0
+      let next_patch: i32 = 0
+      let read_index: i32 = 0
+      accumulator = 0
+      factor = 1
+      while pos < 2048 {
+        let width_index: i32 = (pos / 64)
+        let power_2: i32 = mem_load_i32(1056772 + 4 * (width_index))
+        while factor < power_2 {
+          accumulator = (accumulator + (mem_load_i32(1056904 + 4 * (read_index)) * factor))
+          factor = (factor * 256)
+          read_index = (read_index + 1)
+        }
+        let value_3: i32 = (accumulator % power_2)
+        accumulator = (accumulator / power_2)
+        factor = (factor / power_2)
+        if next_patch < used {
+          if mem_load_i32(1081480 + 4 * (next_patch)) == pos {
+            value_3 = mem_load_i32(1073288 + 4 * (next_patch))
+            next_patch = (next_patch + 1)
+          }
+        }
+        digest = mix(digest, value_3)
+        pos = (pos + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

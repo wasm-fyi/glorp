@@ -1,0 +1,95 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds a static bounding-volume tree and enumerates candidate occluders for fixed-point visibility rays.
+global mut min_x: Array<i32> = Array::<i32>::new(512);
+global mut max_x: Array<i32> = Array::<i32>::new(512);
+global mut min_y: Array<i32> = Array::<i32>::new(512);
+global mut max_y: Array<i32> = Array::<i32>::new(512);
+global mut pending: Array<i32> = Array::<i32>::new(512);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut scene = 0;
+  while (scene < 26) {
+    let mut item = 0;
+    while (item < 256) {
+      let mut sector_x = (item / 16) % 4;
+      let mut sector_y = (item / 64) % 4;
+      let mut x = sector_x * 128 + (item * 97 + scene * 71) % 113;
+      let mut y = sector_y * 128 + (item * 71 + scene * 97) % 113;
+      min_x.set(256 + item, x);
+      min_y.set(256 + item, y);
+      max_x.set(256 + item, x + 4 + (item * 43 + scene * 17) % 29);
+      max_y.set(256 + item, y + 4 + (item * 37 + scene * 23) % 25);
+      item = item + 1;
+    }
+    let mut node_id = 255;
+    while (node_id > 0) {
+      let mut left = 2 * node_id;
+      let mut right = left + 1;
+      min_x.set(node_id, min_x[left]);
+      min_y.set(node_id, min_y[left]);
+      max_x.set(node_id, max_x[left]);
+      max_y.set(node_id, max_y[left]);
+      if (min_x[right] < min_x[node_id]) {
+        min_x.set(node_id, min_x[right]);
+      }
+      if (min_y[right] < min_y[node_id]) {
+        min_y.set(node_id, min_y[right]);
+      }
+      if (max_x[right] > max_x[node_id]) {
+        max_x.set(node_id, max_x[right]);
+      }
+      if (max_y[right] > max_y[node_id]) {
+        max_y.set(node_id, max_y[right]);
+      }
+      node_id = node_id - 1;
+    }
+    let mut ray_id = 0;
+    while (ray_id < 320) {
+      let mut x = (ray_id * 29 + scene * 47) % 99;
+      let mut y = (ray_id * 31 + scene * 67 + (ray_id / 17) * 13) % 512;
+      let mut slope = (ray_id * 53 + scene * 23) % 145 - 72;
+      let mut hits = 0;
+      let mut hit_ids = 0;
+      pending.set(0, 1);
+      let mut depth = 1;
+      while (depth > 0) {
+        depth = depth - 1;
+        node_id = pending[depth];
+        let mut start_x = min_x[node_id];
+        let mut stop_x = max_x[node_id];
+        if (x > start_x) {
+          start_x = x;
+        }
+        if (start_x <= stop_x) {
+          let mut at_start = 64 * y + slope * (start_x - x);
+          let mut at_stop = 64 * y + slope * (stop_x - x);
+          let mut bottom = at_start;
+          let mut top = at_stop;
+          if (at_start > at_stop) {
+            bottom = at_stop;
+            top = at_start;
+          }
+          if (top >= 64 * min_y[node_id] && bottom <= 64 * max_y[node_id]) {
+            if (node_id >= 256) {
+              hits = hits + 1;
+              hit_ids = hit_ids + node_id - 255;
+            } else {
+              pending.set(depth, 2 * node_id + 1);
+              pending.set(depth + 1, 2 * node_id);
+              depth = depth + 2;
+            }
+          }
+        }
+      }
+      digest = mix(digest, hits);
+      digest = mix(digest, hit_ids);
+      ray_id = ray_id + 1;
+    }
+    scene = scene + 1;
+  }
+  return digest;
+}

@@ -1,0 +1,111 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Runs a quantized vision layer with grouped convolution, bias, activation and spatial max pooling.
+val pixels = bytes(6912 as u32)
+val weights = bytes(648 as u32)
+val features = bytes(11616 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var image_id = 0
+  loop {
+    if ((image_id < 24) == false) { break }
+    var pos = 0
+    loop {
+      if ((pos < 1728) == false) { break }
+      var channel = pos % 3
+      var x = (pos / 3) % 24
+      var y = pos / 72
+      i32.store(pixels.ptr as ref, (x * 71 + y * 43 + (x / 7) * (y / 5) * 11 + image_id * 37 + channel * 53) % 127 - 63, ((pos) * 4) as u32)
+      pos = pos + 1
+      continue
+    }
+    pos = 0
+    loop {
+      if ((pos < 162) == false) { break }
+      i32.store(weights.ptr as ref, (pos * 19 + image_id * 3 + (pos / 17) * 7) % 17 - 8, ((pos) * 4) as u32)
+      pos = pos + 1
+      continue
+    }
+    var y = 0
+    loop {
+      if ((y < 22) == false) { break }
+      var x = 0
+      loop {
+        if ((x < 22) == false) { break }
+        var output_channel = 0
+        loop {
+          if ((output_channel < 6) == false) { break }
+          var sum = (output_channel * 71 + image_id * 31) % 256 - 128
+          var channel = 0
+          loop {
+            if ((channel < 3) == false) { break }
+            if (channel % 2 == output_channel % 2) {
+              var index = 0
+              loop {
+                if ((index < 9) == false) { break }
+                var source_pos = (y + index / 3) * 72 + (x + index % 3) * 3 + channel
+                var filter_pos = output_channel * 27 + channel * 9 + index
+                sum = sum + i32.load(pixels.ptr as ref, ((source_pos) * 4) as u32) * i32.load(weights.ptr as ref, ((filter_pos) * 4) as u32)
+                index = index + 1
+                continue
+              }
+            }
+            channel = channel + 1
+            continue
+          }
+          sum = sum / 16
+          if (sum < 0) {
+            sum = 0
+          }
+          if (sum > 255) {
+            sum = 255
+          }
+          i32.store(features.ptr as ref, sum, (((y * 22 + x) * 6 + output_channel) * 4) as u32)
+          output_channel = output_channel + 1
+          continue
+        }
+        x = x + 1
+        continue
+      }
+      y = y + 1
+      continue
+    }
+    y = 0
+    loop {
+      if ((y < 22) == false) { break }
+      var x = 0
+      loop {
+        if ((x < 22) == false) { break }
+        var channel = 0
+        loop {
+          if ((channel < 6) == false) { break }
+          var p = (y * 22 + x) * 6 + channel
+          var value = i32.load(features.ptr as ref, ((p) * 4) as u32)
+          if (i32.load(features.ptr as ref, ((p + 6) * 4) as u32) > value) {
+            value = i32.load(features.ptr as ref, ((p + 6) * 4) as u32)
+          }
+          if (i32.load(features.ptr as ref, ((p + 132) * 4) as u32) > value) {
+            value = i32.load(features.ptr as ref, ((p + 132) * 4) as u32)
+          }
+          if (i32.load(features.ptr as ref, ((p + 138) * 4) as u32) > value) {
+            value = i32.load(features.ptr as ref, ((p + 138) * 4) as u32)
+          }
+          digest = mix(digest, value)
+          channel = channel + 1
+          continue
+        }
+        x = x + 2
+        continue
+      }
+      y = y + 2
+      continue
+    }
+    image_id = image_id + 1
+    continue
+  }
+  digest
+}

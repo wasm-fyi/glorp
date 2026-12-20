@@ -1,0 +1,108 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Runs a quantized vision layer with grouped convolution, bias, activation and spatial max pooling.
+const pixels_base: u32 = 0;
+const weights_base: u32 = 6912;
+const features_base: u32 = 7560;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut image_id: i32 = 0;
+  loop {
+    if (!(image_id < 24)) { break };
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 1728)) { break };
+      local mut channel: i32 = pos % 3;
+      local mut x: i32 = (pos / 3) % 24;
+      local mut y: i32 = pos / 72;
+      scratch_cell(pixels_base, pos).* = (x * 71 + y * 43 + (x / 7) * (y / 5) * 11 + image_id * 37 + channel * 53) % 127 - 63;
+      pos = pos + 1;
+    };
+    pos = 0;
+    loop {
+      if (!(pos < 162)) { break };
+      scratch_cell(weights_base, pos).* = (pos * 19 + image_id * 3 + (pos / 17) * 7) % 17 - 8;
+      pos = pos + 1;
+    };
+    local mut y: i32 = 0;
+    loop {
+      if (!(y < 22)) { break };
+      local mut x: i32 = 0;
+      loop {
+        if (!(x < 22)) { break };
+        local mut output_channel: i32 = 0;
+        loop {
+          if (!(output_channel < 6)) { break };
+          local mut sum: i32 = (output_channel * 71 + image_id * 31) % 256 - 128;
+          local mut channel: i32 = 0;
+          loop {
+            if (!(channel < 3)) { break };
+            if (channel % 2 == output_channel % 2) {
+              local mut index: i32 = 0;
+              loop {
+                if (!(index < 9)) { break };
+                local mut source_pos: i32 = (y + index / 3) * 72 + (x + index % 3) * 3 + channel;
+                local mut filter_pos: i32 = output_channel * 27 + channel * 9 + index;
+                sum = sum + scratch_cell(pixels_base, source_pos).* * scratch_cell(weights_base, filter_pos).*;
+                index = index + 1;
+              };
+            };
+            channel = channel + 1;
+          };
+          sum = sum / 16;
+          if (sum < 0) {
+            sum = 0;
+          };
+          if (sum > 255) {
+            sum = 255;
+          };
+          scratch_cell(features_base, (y * 22 + x) * 6 + output_channel).* = sum;
+          output_channel = output_channel + 1;
+        };
+        x = x + 1;
+      };
+      y = y + 1;
+    };
+    y = 0;
+    loop {
+      if (!(y < 22)) { break };
+      local mut x: i32 = 0;
+      loop {
+        if (!(x < 22)) { break };
+        local mut channel: i32 = 0;
+        loop {
+          if (!(channel < 6)) { break };
+          local mut p: i32 = (y * 22 + x) * 6 + channel;
+          local mut value: i32 = scratch_cell(features_base, p).*;
+          if (scratch_cell(features_base, p + 6).* > value) {
+            value = scratch_cell(features_base, p + 6).*;
+          };
+          if (scratch_cell(features_base, p + 132).* > value) {
+            value = scratch_cell(features_base, p + 132).*;
+          };
+          if (scratch_cell(features_base, p + 138).* > value) {
+            value = scratch_cell(features_base, p + 138).*;
+          };
+          digest = mix(digest, value);
+          channel = channel + 1;
+        };
+        x = x + 2;
+      };
+      y = y + 2;
+    };
+    image_id = image_id + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

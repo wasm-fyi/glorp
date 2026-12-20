@@ -1,0 +1,91 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Extracts nondominated capacity options across cost, latency and energy using an ordered dominance index.
+let list_head = Array.make(128, 0)
+let list_next = Array.make(1025, 0)
+let latency = Array.make(1025, 0)
+let energy = Array.make(1025, 0)
+let min_energy = Array.make(128, 0)
+let accepted = Array.make(1025, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut scenario = 0
+  while (scenario < 38) {
+    let mut price = 0
+    while (price < 128) {
+      Array.set(price, 0, list_head)
+      Array.set(price, 256, min_energy)
+      price = price + 1
+    }
+    let mut item = 1
+    while (item <= 1024) {
+      price = (item * 47 + quot(item, 19) * 31 + scenario * 53) % 128
+      Array.set(item, (item * 13 + quot(item, 29) * 17 + scenario * 79) % 128, latency)
+      Array.set(item, (item * 37 + quot(item, 11) * 13 + scenario * 43) % 256, energy)
+      Array.set(item, list_head[price], list_next)
+      Array.set(price, item, list_head)
+      Array.set(item, 0, accepted)
+      item = item + 1
+    }
+    price = 0
+    while (price < 128) {
+      item = list_head[price]
+      while (item > 0) {
+        let mut delay = latency[item]
+        let mut watts = energy[item]
+        let mut can_take = 1
+        let mut delay_cut = 0
+        while (delay_cut <= delay) {
+          if (min_energy[delay_cut] <= watts) {
+            can_take = 0
+          }
+          delay_cut = delay_cut + 1
+        }
+        let mut neighbor = list_head[price]
+        while (neighbor > 0 && can_take > 0) {
+          let mut friend_delay = latency[neighbor]
+          let mut friend_watts = energy[neighbor]
+          if (friend_delay <= delay && friend_watts <= watts) {
+            if (friend_delay < delay || friend_watts < watts) {
+              can_take = 0
+            }
+          }
+          neighbor = list_next[neighbor]
+        }
+        Array.set(item, can_take, accepted)
+        item = list_next[item]
+      }
+      item = list_head[price]
+      while (item > 0) {
+        let mut delay = latency[item]
+        let mut watts = energy[item]
+        if (watts < min_energy[delay]) {
+          Array.set(delay, watts, min_energy)
+        }
+        item = list_next[item]
+      }
+      price = price + 1
+    }
+    item = 1
+    while (item <= 1024) {
+      if (accepted[item] == 1) {
+        digest = mix(digest, item)
+        digest = mix(digest, latency[item] * 256 + energy[item])
+      }
+      item = item + 1
+    }
+    digest = mix(digest, scenario)
+    scenario = scenario + 1
+  }
+  return digest
+}

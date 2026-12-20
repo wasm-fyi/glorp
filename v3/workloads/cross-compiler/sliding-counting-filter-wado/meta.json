@@ -1,0 +1,34 @@
+{
+  "name": "sliding-counting-filter-wado",
+  "description": "Tracks duplicate sensor sessions with three counting-filter projections and an exact active-window audit.",
+  "category": "Cross-Compiler Suites",
+  "language": "Wado",
+  "compiler": "wado 0.0.55 + Binaryen 130",
+  "backend_family": "wado-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "wado-hir / wado-wir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "sliding-counting-filter",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Wado standard library",
+    "version": "0.0.55",
+    "repository": "https://github.com/wado-lang/wado",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wado",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5077513"
+  ],
+  "license": "MIT"
+}

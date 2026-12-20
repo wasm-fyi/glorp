@@ -1,0 +1,146 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Evaluates five lossless image row predictors, records residual choices, and reconstructs filtered scanlines.
+let original = Array.make(4096, 0)
+let residuals = Array.make(4096, 0)
+let restored = Array.make(4096, 0)
+let modes = Array.make(64, 0)
+let image_predictor = (mode, a, b, c) => {
+  let mut value = 0
+  if (mode == 1) {
+    value = a
+  } else if (mode == 2) {
+    value = b
+  } else if (mode == 3) {
+    value = quot(a + b, 2)
+  } else if (mode == 4) {
+    let mut guess = a + b - c
+    let mut da = guess - a
+    let mut db = guess - b
+    let mut dc = guess - c
+    if (da < 0) {
+      da = 0 - da
+    }
+    if (db < 0) {
+      db = 0 - db
+    }
+    if (dc < 0) {
+      dc = 0 - dc
+    }
+    value = c
+    if (da <= db && da <= dc) {
+      value = a
+    } else if (db <= dc) {
+      value = b
+    }
+  }
+  return value
+}
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut frame = 0
+  while (frame < 24) {
+    let mut pixel = 0
+    while (pixel < 4096) {
+      let mut x = pixel % 64
+      let mut y = quot(pixel, 64)
+      let mut pattern = (x * 31 + y * 43 + quot(x, 9) * quot(y, 7) * 71 + frame * 41) % 256
+      if ((quot(x, 16) + quot(y, 17) + frame) % 3 == 0) {
+        pattern = (x * 13 + y * 7 + frame * 17) % 256
+      }
+      Array.set(pixel, pattern, original)
+      pixel = pixel + 1
+    }
+    let mut row = 0
+    while (row < 64) {
+      let mut mode = 0
+      let mut chosen = 0
+      let mut winning = 100000
+      while (mode < 5) {
+        let mut col = 0
+        let mut cost = 0
+        while (col < 64) {
+          pixel = row * 64 + col
+          let mut a = 0
+          let mut b = 0
+          let mut c = 0
+          if (col > 0) {
+            a = original[pixel - 1]
+          }
+          if (row > 0) {
+            b = original[pixel - 64]
+            if (col > 0) {
+              c = original[pixel - 65]
+            }
+          }
+          let mut prediction = image_predictor(mode, a, b, c)
+          let mut error_value = (original[pixel] - prediction + 256) % 256
+          if (error_value > 127) {
+            error_value = 256 - error_value
+          }
+          cost = cost + error_value
+          col = col + 1
+        }
+        if (cost < winning) {
+          winning = cost
+          chosen = mode
+        }
+        mode = mode + 1
+      }
+      Array.set(row, chosen, modes)
+      digest = mix(digest, chosen)
+      let mut col = 0
+      while (col < 64) {
+        pixel = row * 64 + col
+        let mut a = 0
+        let mut b = 0
+        let mut c = 0
+        if (col > 0) {
+          a = original[pixel - 1]
+        }
+        if (row > 0) {
+          b = original[pixel - 64]
+          if (col > 0) {
+            c = original[pixel - 65]
+          }
+        }
+        let mut prediction = image_predictor(chosen, a, b, c)
+        Array.set(pixel, (original[pixel] - prediction + 256) % 256, residuals)
+        col = col + 1
+      }
+      row = row + 1
+    }
+    pixel = 0
+    while (pixel < 4096) {
+      let mut a = 0
+      let mut b = 0
+      let mut c = 0
+      if (pixel % 64 > 0) {
+        a = restored[pixel - 1]
+      }
+      if (pixel >= 64) {
+        b = restored[pixel - 64]
+        if (pixel % 64 > 0) {
+          c = restored[pixel - 65]
+        }
+      }
+      let mut mode = modes[quot(pixel, 64)]
+      let mut prediction = image_predictor(mode, a, b, c)
+      Array.set(pixel, (residuals[pixel] + prediction) % 256, restored)
+      digest = mix(digest, restored[pixel])
+      pixel = pixel + 1
+    }
+    frame = frame + 1
+  }
+  return digest
+}

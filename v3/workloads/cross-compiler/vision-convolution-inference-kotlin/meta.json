@@ -1,0 +1,36 @@
+{
+  "name": "vision-convolution-inference-kotlin",
+  "description": "Runs a quantized vision layer with grouped convolution, bias, activation and spatial max pooling.",
+  "category": "Cross-Compiler Suites",
+  "language": "Kotlin",
+  "compiler": "kotlinc-wasm 2.5.0 + Binaryen 130",
+  "backend_family": "kotlin-wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "kotlin-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "vision-convolution-inference",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Kotlin standard library",
+    "version": "2.5.0",
+    "repository": "https://github.com/JetBrains/kotlin",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.kt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1540948"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

@@ -1,0 +1,111 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion.
+let queue_head = Array.make(8, 0)
+let queue_tail = Array.make(8, 0)
+let remaining = Array.make(8193, 0)
+let arrival = Array.make(8193, 0)
+let next_ticket = Array.make(8193, 0)
+let promoted = Array.make(8193, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut desk = 0
+  while (desk < 34) {
+    let mut queue_id = 0
+    while (queue_id < 8) {
+      Array.set(queue_id, 0, queue_head)
+      Array.set(queue_id, 0, queue_tail)
+      queue_id = queue_id + 1
+    }
+    let mut next_id = 1
+    let mut tick = 0
+    let mut finished = 0
+    let mut waiting = 0
+    while (tick < 4880) {
+      if ((tick * 19 + desk * 17) % 13 < 4) {
+        let mut ticket = next_id
+        next_id = next_id + 1
+        queue_id = (ticket * 71 + quot(ticket, 17) * 53 + desk * 31) % 8
+        Array.set(ticket, 1 + (ticket * 43 + desk * 17) % 13, remaining)
+        Array.set(ticket, tick, arrival)
+        Array.set(ticket, 0, promoted)
+        Array.set(ticket, 0, next_ticket)
+        if (queue_head[queue_id] == 0) {
+          Array.set(queue_id, ticket, queue_head)
+        } else {
+          let mut tail_pos = queue_tail[queue_id]
+          Array.set(tail_pos, ticket, next_ticket)
+        }
+        Array.set(queue_id, ticket, queue_tail)
+      }
+      queue_id = 7
+      while (queue_id > 0) {
+        let mut ticket = queue_head[queue_id]
+        if (ticket > 0 && tick - arrival[ticket] > 240 - 17 * queue_id) {
+          Array.set(queue_id, next_ticket[ticket], queue_head)
+          if (queue_head[queue_id] == 0) {
+            Array.set(queue_id, 0, queue_tail)
+          }
+          Array.set(ticket, 0, next_ticket)
+          Array.set(ticket, promoted[ticket] + 1, promoted)
+          let mut faster = queue_id - 1
+          if (queue_head[faster] == 0) {
+            Array.set(faster, ticket, queue_head)
+          } else {
+            let mut tail_pos = queue_tail[faster]
+            Array.set(tail_pos, ticket, next_ticket)
+          }
+          Array.set(faster, ticket, queue_tail)
+        }
+        queue_id = queue_id - 1
+      }
+      queue_id = 0
+      let mut scheduled = 0
+      while (queue_id < 8 && scheduled == 0) {
+        if (queue_head[queue_id] != 0) {
+          scheduled = queue_id + 1
+        }
+        queue_id = queue_id + 1
+      }
+      if (scheduled > 0) {
+        queue_id = scheduled - 1
+        let mut ticket = queue_head[queue_id]
+        Array.set(ticket, remaining[ticket] - 1, remaining)
+        Array.set(queue_id, next_ticket[ticket], queue_head)
+        if (queue_head[queue_id] == 0) {
+          Array.set(queue_id, 0, queue_tail)
+        }
+        if (remaining[ticket] == 0) {
+          finished = finished + 1
+          waiting = waiting + tick - arrival[ticket]
+          digest = mix(digest, ticket)
+          digest = mix(digest, promoted[ticket])
+        } else {
+          Array.set(ticket, 0, next_ticket)
+          if (queue_head[queue_id] == 0) {
+            Array.set(queue_id, ticket, queue_head)
+          } else {
+            let mut tail_pos = queue_tail[queue_id]
+            Array.set(tail_pos, ticket, next_ticket)
+          }
+          Array.set(queue_id, ticket, queue_tail)
+        }
+      }
+      tick = tick + 1
+    }
+    digest = mix(digest, finished)
+    digest = mix(digest, waiting)
+    desk = desk + 1
+  }
+  return digest
+}

@@ -1,0 +1,113 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Sweeps geofence rectangles to compute union area and boundary length over a raster coordinate domain.
+val change_head = bytes(1028 as u32)
+val event_next = bytes(4100 as u32)
+val event_lower = bytes(4100 as u32)
+val event_upper = bytes(4100 as u32)
+val coverage_units = bytes(768 as u32)
+val previous_mask = bytes(768 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var zone = 0
+  loop {
+    if ((zone < 30) == false) { break }
+    var x = 0
+    loop {
+      if ((x <= 256) == false) { break }
+      i32.store(change_head.ptr as ref, 0, ((x) * 4) as u32)
+      x = x + 1
+      continue
+    }
+    var y = 0
+    loop {
+      if ((y < 192) == false) { break }
+      i32.store(coverage_units.ptr as ref, 0, ((y) * 4) as u32)
+      i32.store(previous_mask.ptr as ref, 0, ((y) * 4) as u32)
+      y = y + 1
+      continue
+    }
+    var item = 0
+    loop {
+      if ((item < 512) == false) { break }
+      var left = (item * 73 + (item / 17) * 47 + zone * 37) % 256
+      var lower = (item * 31 + (item / 19) * 13 + zone * 71) % 192
+      var right = left + 1 + (item * 19 + zone * 17) % 27
+      var upper = lower + 1 + (item * 83 + zone * 41) % 19
+      if (right > 256) {
+        right = 256
+      }
+      if (upper > 192) {
+        upper = 192
+      }
+      var opening = item * 2 + 1
+      var closing = opening + 1
+      i32.store(event_next.ptr as ref, i32.load(change_head.ptr as ref, ((left) * 4) as u32), ((opening) * 4) as u32)
+      i32.store(event_lower.ptr as ref, lower, ((opening) * 4) as u32)
+      i32.store(event_upper.ptr as ref, upper, ((opening) * 4) as u32)
+      i32.store(change_head.ptr as ref, opening, ((left) * 4) as u32)
+      i32.store(event_next.ptr as ref, i32.load(change_head.ptr as ref, ((right) * 4) as u32), ((closing) * 4) as u32)
+      i32.store(event_lower.ptr as ref, lower, ((closing) * 4) as u32)
+      i32.store(event_upper.ptr as ref, upper, ((closing) * 4) as u32)
+      i32.store(change_head.ptr as ref, closing, ((right) * 4) as u32)
+      item = item + 1
+      continue
+    }
+    var area = 0
+    var perimeter = 0
+    x = 0
+    loop {
+      if ((x <= 256) == false) { break }
+      var event_id = i32.load(change_head.ptr as ref, ((x) * 4) as u32)
+      loop {
+        if ((event_id > 0) == false) { break }
+        y = i32.load(event_lower.ptr as ref, ((event_id) * 4) as u32)
+        var upper = i32.load(event_upper.ptr as ref, ((event_id) * 4) as u32)
+        var direction = 1
+        if (event_id % 2 == 0) {
+          direction = -1
+        }
+        loop {
+          if ((y < upper) == false) { break }
+          i32.store(coverage_units.ptr as ref, i32.load(coverage_units.ptr as ref, ((y) * 4) as u32) + direction, ((y) * 4) as u32)
+          y = y + 1
+          continue
+        }
+        event_id = i32.load(event_next.ptr as ref, ((event_id) * 4) as u32)
+        continue
+      }
+      y = 0
+      var below = 0
+      loop {
+        if ((y < 192) == false) { break }
+        var state = 0
+        if (i32.load(coverage_units.ptr as ref, ((y) * 4) as u32) > 0) {
+          state = 1
+        }
+        if (state != below) {
+          perimeter = perimeter + 1
+        }
+        if (state != i32.load(previous_mask.ptr as ref, ((y) * 4) as u32)) {
+          perimeter = perimeter + 1
+        }
+        i32.store(previous_mask.ptr as ref, state, ((y) * 4) as u32)
+        below = state
+        area = area + state
+        y = y + 1
+        continue
+      }
+      perimeter = perimeter + below
+      x = x + 1
+      continue
+    }
+    digest = mix(digest, area)
+    digest = mix(digest, perimeter)
+    zone = zone + 1
+    continue
+  }
+  digest
+}

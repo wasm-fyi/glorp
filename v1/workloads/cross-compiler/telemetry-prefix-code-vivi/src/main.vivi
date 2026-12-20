@@ -1,0 +1,125 @@
+// Builds a deterministic Huffman tree for telemetry symbols and traverses its emitted prefix codes.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 30 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let segment: i32 = fixture.index
+      let i: i32 = 0
+      while i < 128 {
+        mem_store_i32(1050628 + 4 * (i), 0)
+        mem_store_i32(1048580 + 4 * (i), 0)
+        mem_store_i32(1049092 + 4 * (i), 0)
+        i = (i + 1)
+      }
+      i = 0
+      while i < 1024 {
+        let symbol: i32 = ((((i * 71) + (segment * 17)) + ((i / 19) * 13)) % 64)
+        if (i % 7) < 4 {
+          symbol = ((((i * 3) + (segment * 11)) + ((i / 13) * 17)) % 19)
+        }
+        mem_store_i32(1051396 + 4 * (i), symbol)
+        mem_store_i32(1048580 + 4 * (symbol), (mem_load_i32(1048580 + 4 * (symbol)) + 1))
+        mem_store_i32(1050628 + 4 * (symbol), 1)
+        i = (i + 1)
+      }
+      let used: i32 = 64
+      let creating: i32 = 1
+      let root: i32 = 0
+      while creating > 0 {
+        let first: i32 = 128
+        let second: i32 = 128
+        let first_cost: i32 = 2048
+        let second_cost: i32 = 2048
+        i = 0
+        while i < used {
+          if mem_load_i32(1050628 + 4 * (i)) == 1 {
+            let cost: i32 = mem_load_i32(1048580 + 4 * (i))
+            if cost < first_cost {
+              second_cost = first_cost
+              second = first
+              first_cost = cost
+              first = i
+            } else {
+              if cost < second_cost {
+                second_cost = cost
+                second = i
+              }
+            }
+          }
+          i = (i + 1)
+        }
+        if second == 128 {
+          creating = 0
+          root = first
+        } else {
+          mem_store_i32(1048580 + 4 * (used), (first_cost + second_cost))
+          mem_store_i32(1049092 + 4 * (first), used)
+          mem_store_i32(1049092 + 4 * (second), used)
+          mem_store_i32(1049604 + 4 * (used), first)
+          mem_store_i32(1050116 + 4 * (used), second)
+          mem_store_i32(1050628 + 4 * (first), 0)
+          mem_store_i32(1050628 + 4 * (second), 0)
+          mem_store_i32(1050628 + 4 * (used), 1)
+          used = (used + 1)
+        }
+      }
+      let bit_count: i32 = 0
+      i = 0
+      while i < 1024 {
+        let symbol_2: i32 = mem_load_i32(1051396 + 4 * (i))
+        let depth: i32 = 0
+        let node_id: i32 = symbol_2
+        while node_id != root {
+          let parent: i32 = mem_load_i32(1049092 + 4 * (node_id))
+          let branch: i32 = 0
+          if mem_load_i32(1050116 + 4 * (parent)) == node_id {
+            branch = 1
+          }
+          mem_store_i32(1051140 + 4 * (depth), branch)
+          depth = (depth + 1)
+          node_id = parent
+        }
+        bit_count = (bit_count + depth)
+        node_id = root
+        while depth > 0 {
+          depth = (depth - 1)
+          if mem_load_i32(1051140 + 4 * (depth)) == 0 {
+            node_id = mem_load_i32(1049604 + 4 * (node_id))
+          } else {
+            node_id = mem_load_i32(1050116 + 4 * (node_id))
+          }
+        }
+        digest = mix(digest, node_id)
+        i = (i + 1)
+      }
+      digest = mix(digest, bit_count)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

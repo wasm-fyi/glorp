@@ -1,0 +1,120 @@
+// Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 34 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let desk: i32 = fixture.index
+      let queue_id: i32 = 0
+      while queue_id < 8 {
+        mem_store_i32(1048580 + 4 * (queue_id), 0)
+        mem_store_i32(1048612 + 4 * (queue_id), 0)
+        queue_id = (queue_id + 1)
+      }
+      let next_id: i32 = 1
+      let tick: i32 = 0
+      let finished: i32 = 0
+      let waiting: i32 = 0
+      while tick < 4880 {
+        if (((tick * 19) + (desk * 17)) % 13) < 4 {
+          let ticket: i32 = next_id
+          next_id = (next_id + 1)
+          queue_id = ((((ticket * 71) + ((ticket / 17) * 53)) + (desk * 31)) % 8)
+          mem_store_i32(1048644 + 4 * (ticket), (1 + (((ticket * 43) + (desk * 17)) % 13)))
+          mem_store_i32(1081416 + 4 * (ticket), tick)
+          mem_store_i32(1146960 + 4 * (ticket), 0)
+          mem_store_i32(1114188 + 4 * (ticket), 0)
+          if mem_load_i32(1048580 + 4 * (queue_id)) == 0 {
+            mem_store_i32(1048580 + 4 * (queue_id), ticket)
+          } else {
+            let tail_pos: i32 = mem_load_i32(1048612 + 4 * (queue_id))
+            mem_store_i32(1114188 + 4 * (tail_pos), ticket)
+          }
+          mem_store_i32(1048612 + 4 * (queue_id), ticket)
+        }
+        queue_id = 7
+        while queue_id > 0 {
+          let ticket_2: i32 = mem_load_i32(1048580 + 4 * (queue_id))
+          if (ticket_2 > 0 and (tick - mem_load_i32(1081416 + 4 * (ticket_2))) > (240 - (17 * queue_id))) {
+            mem_store_i32(1048580 + 4 * (queue_id), mem_load_i32(1114188 + 4 * (ticket_2)))
+            if mem_load_i32(1048580 + 4 * (queue_id)) == 0 {
+              mem_store_i32(1048612 + 4 * (queue_id), 0)
+            }
+            mem_store_i32(1114188 + 4 * (ticket_2), 0)
+            mem_store_i32(1146960 + 4 * (ticket_2), (mem_load_i32(1146960 + 4 * (ticket_2)) + 1))
+            let faster: i32 = (queue_id - 1)
+            if mem_load_i32(1048580 + 4 * (faster)) == 0 {
+              mem_store_i32(1048580 + 4 * (faster), ticket_2)
+            } else {
+              let tail_pos_2: i32 = mem_load_i32(1048612 + 4 * (faster))
+              mem_store_i32(1114188 + 4 * (tail_pos_2), ticket_2)
+            }
+            mem_store_i32(1048612 + 4 * (faster), ticket_2)
+          }
+          queue_id = (queue_id - 1)
+        }
+        queue_id = 0
+        let scheduled: i32 = 0
+        while (queue_id < 8 and scheduled == 0) {
+          if mem_load_i32(1048580 + 4 * (queue_id)) != 0 {
+            scheduled = (queue_id + 1)
+          }
+          queue_id = (queue_id + 1)
+        }
+        if scheduled > 0 {
+          queue_id = (scheduled - 1)
+          let ticket_3: i32 = mem_load_i32(1048580 + 4 * (queue_id))
+          mem_store_i32(1048644 + 4 * (ticket_3), (mem_load_i32(1048644 + 4 * (ticket_3)) - 1))
+          mem_store_i32(1048580 + 4 * (queue_id), mem_load_i32(1114188 + 4 * (ticket_3)))
+          if mem_load_i32(1048580 + 4 * (queue_id)) == 0 {
+            mem_store_i32(1048612 + 4 * (queue_id), 0)
+          }
+          if mem_load_i32(1048644 + 4 * (ticket_3)) == 0 {
+            finished = (finished + 1)
+            waiting = ((waiting + tick) - mem_load_i32(1081416 + 4 * (ticket_3)))
+            digest = mix(digest, ticket_3)
+            digest = mix(digest, mem_load_i32(1146960 + 4 * (ticket_3)))
+          } else {
+            mem_store_i32(1114188 + 4 * (ticket_3), 0)
+            if mem_load_i32(1048580 + 4 * (queue_id)) == 0 {
+              mem_store_i32(1048580 + 4 * (queue_id), ticket_3)
+            } else {
+              let tail_pos_3: i32 = mem_load_i32(1048612 + 4 * (queue_id))
+              mem_store_i32(1114188 + 4 * (tail_pos_3), ticket_3)
+            }
+            mem_store_i32(1048612 + 4 * (queue_id), ticket_3)
+          }
+        }
+        tick = (tick + 1)
+      }
+      digest = mix(digest, finished)
+      digest = mix(digest, waiting)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

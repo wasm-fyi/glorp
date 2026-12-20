@@ -1,0 +1,109 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds a static bounding-volume tree and enumerates candidate occluders for fixed-point visibility rays.
+const min_x_base: u32 = 0;
+const max_x_base: u32 = 2048;
+const min_y_base: u32 = 4096;
+const max_y_base: u32 = 6144;
+const pending_base: u32 = 8192;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut scene: i32 = 0;
+  loop {
+    if (!(scene < 26)) { break };
+    local mut item: i32 = 0;
+    loop {
+      if (!(item < 256)) { break };
+      local mut sector_x: i32 = (item / 16) % 4;
+      local mut sector_y: i32 = (item / 64) % 4;
+      local mut x: i32 = sector_x * 128 + (item * 97 + scene * 71) % 113;
+      local mut y: i32 = sector_y * 128 + (item * 71 + scene * 97) % 113;
+      scratch_cell(min_x_base, 256 + item).* = x;
+      scratch_cell(min_y_base, 256 + item).* = y;
+      scratch_cell(max_x_base, 256 + item).* = x + 4 + (item * 43 + scene * 17) % 29;
+      scratch_cell(max_y_base, 256 + item).* = y + 4 + (item * 37 + scene * 23) % 25;
+      item = item + 1;
+    };
+    local mut node_id: i32 = 255;
+    loop {
+      if (!(node_id > 0)) { break };
+      local mut left: i32 = 2 * node_id;
+      local mut right: i32 = left + 1;
+      scratch_cell(min_x_base, node_id).* = scratch_cell(min_x_base, left).*;
+      scratch_cell(min_y_base, node_id).* = scratch_cell(min_y_base, left).*;
+      scratch_cell(max_x_base, node_id).* = scratch_cell(max_x_base, left).*;
+      scratch_cell(max_y_base, node_id).* = scratch_cell(max_y_base, left).*;
+      if (scratch_cell(min_x_base, right).* < scratch_cell(min_x_base, node_id).*) {
+        scratch_cell(min_x_base, node_id).* = scratch_cell(min_x_base, right).*;
+      };
+      if (scratch_cell(min_y_base, right).* < scratch_cell(min_y_base, node_id).*) {
+        scratch_cell(min_y_base, node_id).* = scratch_cell(min_y_base, right).*;
+      };
+      if (scratch_cell(max_x_base, right).* > scratch_cell(max_x_base, node_id).*) {
+        scratch_cell(max_x_base, node_id).* = scratch_cell(max_x_base, right).*;
+      };
+      if (scratch_cell(max_y_base, right).* > scratch_cell(max_y_base, node_id).*) {
+        scratch_cell(max_y_base, node_id).* = scratch_cell(max_y_base, right).*;
+      };
+      node_id = node_id - 1;
+    };
+    local mut ray_id: i32 = 0;
+    loop {
+      if (!(ray_id < 320)) { break };
+      local mut x: i32 = (ray_id * 29 + scene * 47) % 99;
+      local mut y: i32 = (ray_id * 31 + scene * 67 + (ray_id / 17) * 13) % 512;
+      local mut slope: i32 = (ray_id * 53 + scene * 23) % 145 - 72;
+      local mut hits: i32 = 0;
+      local mut hit_ids: i32 = 0;
+      scratch_cell(pending_base, 0).* = 1;
+      local mut depth: i32 = 1;
+      loop {
+        if (!(depth > 0)) { break };
+        depth = depth - 1;
+        node_id = scratch_cell(pending_base, depth).*;
+        local mut start_x: i32 = scratch_cell(min_x_base, node_id).*;
+        local mut stop_x: i32 = scratch_cell(max_x_base, node_id).*;
+        if (x > start_x) {
+          start_x = x;
+        };
+        if (start_x <= stop_x) {
+          local mut at_start: i32 = 64 * y + slope * (start_x - x);
+          local mut at_stop: i32 = 64 * y + slope * (stop_x - x);
+          local mut bottom: i32 = at_start;
+          local mut top: i32 = at_stop;
+          if (at_start > at_stop) {
+            bottom = at_stop;
+            top = at_start;
+          };
+          if (top >= 64 * scratch_cell(min_y_base, node_id).* && bottom <= 64 * scratch_cell(max_y_base, node_id).*) {
+            if (node_id >= 256) {
+              hits = hits + 1;
+              hit_ids = hit_ids + node_id - 255;
+            } else {
+              scratch_cell(pending_base, depth).* = 2 * node_id + 1;
+              scratch_cell(pending_base, depth + 1).* = 2 * node_id;
+              depth = depth + 2;
+            };
+          };
+        };
+      };
+      digest = mix(digest, hits);
+      digest = mix(digest, hit_ids);
+      ray_id = ray_id + 1;
+    };
+    scene = scene + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

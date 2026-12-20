@@ -1,0 +1,125 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Builds a deterministic Huffman tree for telemetry symbols and traverses its emitted prefix codes.
+val weights = bytes(512 as u32)
+val parent_node = bytes(512 as u32)
+val left_child = bytes(512 as u32)
+val right_child = bytes(512 as u32)
+val active = bytes(512 as u32)
+val path_bits = bytes(256 as u32)
+val symbols = bytes(4096 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var segment = 0
+  loop {
+    if ((segment < 30) == false) { break }
+    var i = 0
+    loop {
+      if ((i < 128) == false) { break }
+      i32.store(active.ptr as ref, 0, ((i) * 4) as u32)
+      i32.store(weights.ptr as ref, 0, ((i) * 4) as u32)
+      i32.store(parent_node.ptr as ref, 0, ((i) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    i = 0
+    loop {
+      if ((i < 1024) == false) { break }
+      var symbol = (i * 71 + segment * 17 + (i / 19) * 13) % 64
+      if (i % 7 < 4) {
+        symbol = (i * 3 + segment * 11 + (i / 13) * 17) % 19
+      }
+      i32.store(symbols.ptr as ref, symbol, ((i) * 4) as u32)
+      i32.store(weights.ptr as ref, i32.load(weights.ptr as ref, ((symbol) * 4) as u32) + 1, ((symbol) * 4) as u32)
+      i32.store(active.ptr as ref, 1, ((symbol) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    var used = 64
+    var creating = 1
+    var root = 0
+    loop {
+      if ((creating > 0) == false) { break }
+      var first = 128
+      var second = 128
+      var first_cost = 2048
+      var second_cost = 2048
+      i = 0
+      loop {
+        if ((i < used) == false) { break }
+        if (i32.load(active.ptr as ref, ((i) * 4) as u32) == 1) {
+          var cost = i32.load(weights.ptr as ref, ((i) * 4) as u32)
+          if (cost < first_cost) {
+            second_cost = first_cost
+            second = first
+            first_cost = cost
+            first = i
+          } else if (cost < second_cost) {
+            second_cost = cost
+            second = i
+          }
+        }
+        i = i + 1
+        continue
+      }
+      if (second == 128) {
+        creating = 0
+        root = first
+      } else {
+        i32.store(weights.ptr as ref, first_cost + second_cost, ((used) * 4) as u32)
+        i32.store(parent_node.ptr as ref, used, ((first) * 4) as u32)
+        i32.store(parent_node.ptr as ref, used, ((second) * 4) as u32)
+        i32.store(left_child.ptr as ref, first, ((used) * 4) as u32)
+        i32.store(right_child.ptr as ref, second, ((used) * 4) as u32)
+        i32.store(active.ptr as ref, 0, ((first) * 4) as u32)
+        i32.store(active.ptr as ref, 0, ((second) * 4) as u32)
+        i32.store(active.ptr as ref, 1, ((used) * 4) as u32)
+        used = used + 1
+      }
+      continue
+    }
+    var bit_count = 0
+    i = 0
+    loop {
+      if ((i < 1024) == false) { break }
+      var symbol = i32.load(symbols.ptr as ref, ((i) * 4) as u32)
+      var depth = 0
+      var node_id = symbol
+      loop {
+        if ((node_id != root) == false) { break }
+        var parent = i32.load(parent_node.ptr as ref, ((node_id) * 4) as u32)
+        var branch = 0
+        if (i32.load(right_child.ptr as ref, ((parent) * 4) as u32) == node_id) {
+          branch = 1
+        }
+        i32.store(path_bits.ptr as ref, branch, ((depth) * 4) as u32)
+        depth = depth + 1
+        node_id = parent
+        continue
+      }
+      bit_count = bit_count + depth
+      node_id = root
+      loop {
+        if ((depth > 0) == false) { break }
+        depth = depth - 1
+        if (i32.load(path_bits.ptr as ref, ((depth) * 4) as u32) == 0) {
+          node_id = i32.load(left_child.ptr as ref, ((node_id) * 4) as u32)
+        } else {
+          node_id = i32.load(right_child.ptr as ref, ((node_id) * 4) as u32)
+        }
+        continue
+      }
+      digest = mix(digest, node_id)
+      i = i + 1
+      continue
+    }
+    digest = mix(digest, bit_count)
+    segment = segment + 1
+    continue
+  }
+  digest
+}

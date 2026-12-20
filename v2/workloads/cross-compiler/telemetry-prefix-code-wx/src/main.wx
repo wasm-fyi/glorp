@@ -1,0 +1,125 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds a deterministic Huffman tree for telemetry symbols and traverses its emitted prefix codes.
+const weights_base: u32 = 0;
+const parent_node_base: u32 = 512;
+const left_child_base: u32 = 1024;
+const right_child_base: u32 = 1536;
+const active_base: u32 = 2048;
+const path_bits_base: u32 = 2560;
+const symbols_base: u32 = 2816;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut segment: i32 = 0;
+  loop {
+    if (!(segment < 30)) { break };
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 128)) { break };
+      scratch_cell(active_base, i).* = 0;
+      scratch_cell(weights_base, i).* = 0;
+      scratch_cell(parent_node_base, i).* = 0;
+      i = i + 1;
+    };
+    i = 0;
+    loop {
+      if (!(i < 1024)) { break };
+      local mut symbol: i32 = (i * 71 + segment * 17 + (i / 19) * 13) % 64;
+      if (i % 7 < 4) {
+        symbol = (i * 3 + segment * 11 + (i / 13) * 17) % 19;
+      };
+      scratch_cell(symbols_base, i).* = symbol;
+      scratch_cell(weights_base, symbol).* = scratch_cell(weights_base, symbol).* + 1;
+      scratch_cell(active_base, symbol).* = 1;
+      i = i + 1;
+    };
+    local mut used: i32 = 64;
+    local mut creating: i32 = 1;
+    local mut root: i32 = 0;
+    loop {
+      if (!(creating > 0)) { break };
+      local mut first: i32 = 128;
+      local mut second: i32 = 128;
+      local mut first_cost: i32 = 2048;
+      local mut second_cost: i32 = 2048;
+      i = 0;
+      loop {
+        if (!(i < used)) { break };
+        if (scratch_cell(active_base, i).* == 1) {
+          local mut cost: i32 = scratch_cell(weights_base, i).*;
+          if (cost < first_cost) {
+            second_cost = first_cost;
+            second = first;
+            first_cost = cost;
+            first = i;
+          } else if (cost < second_cost) {
+            second_cost = cost;
+            second = i;
+          };
+        };
+        i = i + 1;
+      };
+      if (second == 128) {
+        creating = 0;
+        root = first;
+      } else {
+        scratch_cell(weights_base, used).* = first_cost + second_cost;
+        scratch_cell(parent_node_base, first).* = used;
+        scratch_cell(parent_node_base, second).* = used;
+        scratch_cell(left_child_base, used).* = first;
+        scratch_cell(right_child_base, used).* = second;
+        scratch_cell(active_base, first).* = 0;
+        scratch_cell(active_base, second).* = 0;
+        scratch_cell(active_base, used).* = 1;
+        used = used + 1;
+      };
+    };
+    local mut bit_count: i32 = 0;
+    i = 0;
+    loop {
+      if (!(i < 1024)) { break };
+      local mut symbol: i32 = scratch_cell(symbols_base, i).*;
+      local mut depth: i32 = 0;
+      local mut node_id: i32 = symbol;
+      loop {
+        if (!(node_id != root)) { break };
+        local mut parent: i32 = scratch_cell(parent_node_base, node_id).*;
+        local mut branch: i32 = 0;
+        if (scratch_cell(right_child_base, parent).* == node_id) {
+          branch = 1;
+        };
+        scratch_cell(path_bits_base, depth).* = branch;
+        depth = depth + 1;
+        node_id = parent;
+      };
+      bit_count = bit_count + depth;
+      node_id = root;
+      loop {
+        if (!(depth > 0)) { break };
+        depth = depth - 1;
+        if (scratch_cell(path_bits_base, depth).* == 0) {
+          node_id = scratch_cell(left_child_base, node_id).*;
+        } else {
+          node_id = scratch_cell(right_child_base, node_id).*;
+        };
+      };
+      digest = mix(digest, node_id);
+      i = i + 1;
+    };
+    digest = mix(digest, bit_count);
+    segment = segment + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

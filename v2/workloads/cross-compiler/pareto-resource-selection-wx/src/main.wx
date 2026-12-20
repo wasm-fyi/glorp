@@ -1,0 +1,102 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Extracts nondominated capacity options across cost, latency and energy using an ordered dominance index.
+const list_head_base: u32 = 0;
+const list_next_base: u32 = 512;
+const latency_base: u32 = 4612;
+const energy_base: u32 = 8712;
+const min_energy_base: u32 = 12812;
+const accepted_base: u32 = 13324;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut scenario: i32 = 0;
+  loop {
+    if (!(scenario < 38)) { break };
+    local mut price: i32 = 0;
+    loop {
+      if (!(price < 128)) { break };
+      scratch_cell(list_head_base, price).* = 0;
+      scratch_cell(min_energy_base, price).* = 256;
+      price = price + 1;
+    };
+    local mut item: i32 = 1;
+    loop {
+      if (!(item <= 1024)) { break };
+      price = (item * 47 + (item / 19) * 31 + scenario * 53) % 128;
+      scratch_cell(latency_base, item).* = (item * 13 + (item / 29) * 17 + scenario * 79) % 128;
+      scratch_cell(energy_base, item).* = (item * 37 + (item / 11) * 13 + scenario * 43) % 256;
+      scratch_cell(list_next_base, item).* = scratch_cell(list_head_base, price).*;
+      scratch_cell(list_head_base, price).* = item;
+      scratch_cell(accepted_base, item).* = 0;
+      item = item + 1;
+    };
+    price = 0;
+    loop {
+      if (!(price < 128)) { break };
+      item = scratch_cell(list_head_base, price).*;
+      loop {
+        if (!(item > 0)) { break };
+        local mut delay: i32 = scratch_cell(latency_base, item).*;
+        local mut watts: i32 = scratch_cell(energy_base, item).*;
+        local mut can_take: i32 = 1;
+        local mut delay_cut: i32 = 0;
+        loop {
+          if (!(delay_cut <= delay)) { break };
+          if (scratch_cell(min_energy_base, delay_cut).* <= watts) {
+            can_take = 0;
+          };
+          delay_cut = delay_cut + 1;
+        };
+        local mut neighbor: i32 = scratch_cell(list_head_base, price).*;
+        loop {
+          if (!(neighbor > 0 && can_take > 0)) { break };
+          local mut friend_delay: i32 = scratch_cell(latency_base, neighbor).*;
+          local mut friend_watts: i32 = scratch_cell(energy_base, neighbor).*;
+          if (friend_delay <= delay && friend_watts <= watts) {
+            if (friend_delay < delay || friend_watts < watts) {
+              can_take = 0;
+            };
+          };
+          neighbor = scratch_cell(list_next_base, neighbor).*;
+        };
+        scratch_cell(accepted_base, item).* = can_take;
+        item = scratch_cell(list_next_base, item).*;
+      };
+      item = scratch_cell(list_head_base, price).*;
+      loop {
+        if (!(item > 0)) { break };
+        local mut delay: i32 = scratch_cell(latency_base, item).*;
+        local mut watts: i32 = scratch_cell(energy_base, item).*;
+        if (watts < scratch_cell(min_energy_base, delay).*) {
+          scratch_cell(min_energy_base, delay).* = watts;
+        };
+        item = scratch_cell(list_next_base, item).*;
+      };
+      price = price + 1;
+    };
+    item = 1;
+    loop {
+      if (!(item <= 1024)) { break };
+      if (scratch_cell(accepted_base, item).* == 1) {
+        digest = mix(digest, item);
+        digest = mix(digest, scratch_cell(latency_base, item).* * 256 + scratch_cell(energy_base, item).*);
+      };
+      item = item + 1;
+    };
+    digest = mix(digest, scenario);
+    scenario = scenario + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

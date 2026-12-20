@@ -1,0 +1,87 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Simplifies dense survey tracks by recursive splitting with an L1-scaled point-to-line error bound.
+val coordinates_y = bytes(2048 as u32)
+val selected = bytes(2048 as u32)
+val stack_left = bytes(2048 as u32)
+val stack_right = bytes(2048 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var survey = 0
+  loop {
+    if ((survey < 42) == false) { break }
+    var point = 0
+    loop {
+      if ((point < 512) == false) { break }
+      var phase = (point * (3 + survey % 5)) % 190
+      if (phase >= 95) {
+        phase = 190 - phase
+      }
+      i32.store(coordinates_y.ptr as ref, phase * (2 + (point / 113) % 3) + (point * 19 + survey * 23) % 27, ((point) * 4) as u32)
+      i32.store(selected.ptr as ref, 0, ((point) * 4) as u32)
+      point = point + 1
+      continue
+    }
+    i32.store(selected.ptr as ref, 1, ((0) * 4) as u32)
+    i32.store(selected.ptr as ref, 1, ((511) * 4) as u32)
+    i32.store(stack_left.ptr as ref, 0, ((0) * 4) as u32)
+    i32.store(stack_right.ptr as ref, 511, ((0) * 4) as u32)
+    var depth = 1
+    var tolerance = 4 + survey % 14
+    loop {
+      if ((depth > 0) == false) { break }
+      depth = depth - 1
+      var left = i32.load(stack_left.ptr as ref, ((depth) * 4) as u32)
+      var right = i32.load(stack_right.ptr as ref, ((depth) * 4) as u32)
+      var dy = i32.load(coordinates_y.ptr as ref, ((right) * 4) as u32) - i32.load(coordinates_y.ptr as ref, ((left) * 4) as u32)
+      var dx = right - left
+      var scale = dx + dy
+      if (dy < 0) {
+        scale = dx - dy
+      }
+      var furthest = 0
+      var error_value = scale * tolerance
+      point = left + 1
+      loop {
+        if ((point < right) == false) { break }
+        var vertical = i32.load(coordinates_y.ptr as ref, ((point) * 4) as u32) - i32.load(coordinates_y.ptr as ref, ((left) * 4) as u32)
+        var cross = vertical * dx - (point - left) * dy
+        if (cross < 0) {
+          cross = 0 - cross
+        }
+        if (cross > error_value) {
+          error_value = cross
+          furthest = point
+        }
+        point = point + 1
+        continue
+      }
+      if (furthest > 0) {
+        i32.store(selected.ptr as ref, 1, ((furthest) * 4) as u32)
+        i32.store(stack_left.ptr as ref, left, ((depth) * 4) as u32)
+        i32.store(stack_right.ptr as ref, furthest, ((depth) * 4) as u32)
+        i32.store(stack_left.ptr as ref, furthest, ((depth + 1) * 4) as u32)
+        i32.store(stack_right.ptr as ref, right, ((depth + 1) * 4) as u32)
+        depth = depth + 2
+      }
+      continue
+    }
+    point = 0
+    loop {
+      if ((point < 512) == false) { break }
+      if (i32.load(selected.ptr as ref, ((point) * 4) as u32) == 1) {
+        digest = mix(digest, point)
+        digest = mix(digest, i32.load(coordinates_y.ptr as ref, ((point) * 4) as u32))
+      }
+      point = point + 1
+      continue
+    }
+    survey = survey + 1
+    continue
+  }
+  digest
+}

@@ -1,0 +1,137 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds a deterministic Huffman tree for telemetry symbols and traverses its emitted prefix codes.
+weights: ptr i32 = 0
+parent_node: ptr i32 = 128
+left_child: ptr i32 = 256
+right_child: ptr i32 = 384
+active: ptr i32 = 512
+path_bits: ptr i32 = 640
+symbols: ptr i32 = 704
+benchmark: fn () i32 {
+  digest: i32 = 0
+  segment: i32 = 0
+  i: i32 = 0
+  symbol: i32 = 0
+  used: i32 = 0
+  creating: i32 = 0
+  root: i32 = 0
+  first: i32 = 0
+  second: i32 = 0
+  first_cost: i32 = 0
+  second_cost: i32 = 0
+  cost: i32 = 0
+  bit_count: i32 = 0
+  depth: i32 = 0
+  node_id: i32 = 0
+  parent: i32 = 0
+  branch: i32 = 0
+  digest = 17
+  segment = 0
+  loop {
+    if ((segment < 30) == 0) break
+    i = 0
+    loop {
+      if ((i < 128) == 0) break
+      active[i] = 0
+      weights[i] = 0
+      parent_node[i] = 0
+      i = i + 1
+    }
+    i = 0
+    loop {
+      if ((i < 1024) == 0) break
+      symbol = (i * 71 + segment * 17 + (i / 19) * 13) % 64
+      if (i % 7 < 4) {
+        symbol = (i * 3 + segment * 11 + (i / 13) * 17) % 19
+      }
+      symbols[i] = symbol
+      weights[symbol] = weights[symbol] + 1
+      active[symbol] = 1
+      i = i + 1
+    }
+    used = 64
+    creating = 1
+    root = 0
+    loop {
+      if ((creating > 0) == 0) break
+      first = 128
+      second = 128
+      first_cost = 2048
+      second_cost = 2048
+      i = 0
+      loop {
+        if ((i < used) == 0) break
+        if (active[i] == 1) {
+          cost = weights[i]
+          if (cost < first_cost) {
+            second_cost = first_cost
+            second = first
+            first_cost = cost
+            first = i
+          } else if (cost < second_cost) {
+            second_cost = cost
+            second = i
+          }
+        }
+        i = i + 1
+      }
+      if (second == 128) {
+        creating = 0
+        root = first
+      } else {
+        weights[used] = first_cost + second_cost
+        parent_node[first] = used
+        parent_node[second] = used
+        left_child[used] = first
+        right_child[used] = second
+        active[first] = 0
+        active[second] = 0
+        active[used] = 1
+        used = used + 1
+      }
+    }
+    bit_count = 0
+    i = 0
+    loop {
+      if ((i < 1024) == 0) break
+      symbol = symbols[i]
+      depth = 0
+      node_id = symbol
+      loop {
+        if ((node_id != root) == 0) break
+        parent = parent_node[node_id]
+        branch = 0
+        if (right_child[parent] == node_id) {
+          branch = 1
+        }
+        path_bits[depth] = branch
+        depth = depth + 1
+        node_id = parent
+      }
+      bit_count = bit_count + depth
+      node_id = root
+      loop {
+        if ((depth > 0) == 0) break
+        depth = depth - 1
+        if (path_bits[depth] == 0) {
+          node_id = left_child[node_id]
+        } else {
+          node_id = right_child[node_id]
+        }
+      }
+      digest = mix(digest, node_id)
+      i = i + 1
+    }
+    digest = mix(digest, bit_count)
+    segment = segment + 1
+  }
+  return digest
+}
+
+export benchmark

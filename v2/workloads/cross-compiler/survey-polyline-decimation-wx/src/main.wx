@@ -1,0 +1,90 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Simplifies dense survey tracks by recursive splitting with an L1-scaled point-to-line error bound.
+const coordinates_y_base: u32 = 0;
+const selected_base: u32 = 2048;
+const stack_left_base: u32 = 4096;
+const stack_right_base: u32 = 6144;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut survey: i32 = 0;
+  loop {
+    if (!(survey < 42)) { break };
+    local mut point: i32 = 0;
+    loop {
+      if (!(point < 512)) { break };
+      local mut phase: i32 = (point * (3 + survey % 5)) % 190;
+      if (phase >= 95) {
+        phase = 190 - phase;
+      };
+      scratch_cell(coordinates_y_base, point).* = phase * (2 + (point / 113) % 3) + (point * 19 + survey * 23) % 27;
+      scratch_cell(selected_base, point).* = 0;
+      point = point + 1;
+    };
+    scratch_cell(selected_base, 0).* = 1;
+    scratch_cell(selected_base, 511).* = 1;
+    scratch_cell(stack_left_base, 0).* = 0;
+    scratch_cell(stack_right_base, 0).* = 511;
+    local mut depth: i32 = 1;
+    local mut tolerance: i32 = 4 + survey % 14;
+    loop {
+      if (!(depth > 0)) { break };
+      depth = depth - 1;
+      local mut left: i32 = scratch_cell(stack_left_base, depth).*;
+      local mut right: i32 = scratch_cell(stack_right_base, depth).*;
+      local mut dy: i32 = scratch_cell(coordinates_y_base, right).* - scratch_cell(coordinates_y_base, left).*;
+      local mut dx: i32 = right - left;
+      local mut scale: i32 = dx + dy;
+      if (dy < 0) {
+        scale = dx - dy;
+      };
+      local mut furthest: i32 = 0;
+      local mut error_value: i32 = scale * tolerance;
+      point = left + 1;
+      loop {
+        if (!(point < right)) { break };
+        local mut vertical: i32 = scratch_cell(coordinates_y_base, point).* - scratch_cell(coordinates_y_base, left).*;
+        local mut cross: i32 = vertical * dx - (point - left) * dy;
+        if (cross < 0) {
+          cross = 0 - cross;
+        };
+        if (cross > error_value) {
+          error_value = cross;
+          furthest = point;
+        };
+        point = point + 1;
+      };
+      if (furthest > 0) {
+        scratch_cell(selected_base, furthest).* = 1;
+        scratch_cell(stack_left_base, depth).* = left;
+        scratch_cell(stack_right_base, depth).* = furthest;
+        scratch_cell(stack_left_base, depth + 1).* = furthest;
+        scratch_cell(stack_right_base, depth + 1).* = right;
+        depth = depth + 2;
+      };
+    };
+    point = 0;
+    loop {
+      if (!(point < 512)) { break };
+      if (scratch_cell(selected_base, point).* == 1) {
+        digest = mix(digest, point);
+        digest = mix(digest, scratch_cell(coordinates_y_base, point).*);
+      };
+      point = point + 1;
+    };
+    survey = survey + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

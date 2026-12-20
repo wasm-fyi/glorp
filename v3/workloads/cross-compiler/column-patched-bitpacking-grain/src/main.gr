@@ -1,0 +1,114 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Encodes narrow integer data pages with block bit widths and a sparse table of full-width exceptions.
+let input_values = Array.make(2048, 0)
+let full_width = Array.make(33, 0)
+let packed_bytes = Array.make(4096, 0)
+let patches = Array.make(2048, 0)
+let patch_signatures = Array.make(2048, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut page = 0
+  while (page < 32) {
+    let mut pos = 0
+    while (pos < 2048) {
+      let mut value = (pos * 73 + page * 97 + quot(pos, 31) * 191) % (31 + 29 * ((quot(pos, 128) + page) % 13))
+      if ((pos * 31 + page * 13) % 97 < 4) {
+        value = value + 5300 + (pos * 131 + page * 173) % 32768
+      }
+      Array.set(pos, value, input_values)
+      pos = pos + 1
+    }
+    let mut block_id = 0
+    let mut used = 0
+    let mut total_width = 0
+    let mut write_index = 0
+    let mut accumulator = 0
+    let mut factor = 1
+    while (block_id < 32) {
+      let mut index = block_id * 64
+      let mut width = 0
+      let mut power = 1
+      let mut more = 1
+      while (more > 0) {
+        let mut spikes = 0
+        let mut sample = 0
+        while (sample < 64) {
+          if (input_values[index + sample] >= power) {
+            spikes = spikes + 1
+          }
+          sample = sample + 1
+        }
+        if (spikes <= 8) {
+          more = 0
+        } else {
+          width = width + 1
+          power = power * 2
+        }
+      }
+      Array.set(block_id, power, full_width)
+      total_width = total_width + 64 * width
+      let mut sample = 0
+      while (sample < 64) {
+        let mut value = input_values[index + sample]
+        accumulator = accumulator + (value % power) * factor
+        factor = factor * power
+        while (factor >= 256) {
+          Array.set(write_index, accumulator % 256, packed_bytes)
+          accumulator = quot(accumulator, 256)
+          factor = quot(factor, 256)
+          write_index = write_index + 1
+        }
+        if (value >= power) {
+          Array.set(used, value, patches)
+          Array.set(used, index + sample, patch_signatures)
+          used = used + 1
+        }
+        sample = sample + 1
+      }
+      block_id = block_id + 1
+    }
+    if (factor > 1) {
+      Array.set(write_index, accumulator, packed_bytes)
+    }
+    digest = mix(digest, total_width)
+    digest = mix(digest, used)
+    pos = 0
+    let mut next_patch = 0
+    let mut read_index = 0
+    accumulator = 0
+    factor = 1
+    while (pos < 2048) {
+      let mut width_index = quot(pos, 64)
+      let mut power = full_width[width_index]
+      while (factor < power) {
+        accumulator = accumulator + packed_bytes[read_index] * factor
+        factor = factor * 256
+        read_index = read_index + 1
+      }
+      let mut value = accumulator % power
+      accumulator = quot(accumulator, power)
+      factor = quot(factor, power)
+      if (next_patch < used) {
+        if (patch_signatures[next_patch] == pos) {
+          value = patches[next_patch]
+          next_patch = next_patch + 1
+        }
+      }
+      digest = mix(digest, value)
+      pos = pos + 1
+    }
+    page = page + 1
+  }
+  return digest
+}

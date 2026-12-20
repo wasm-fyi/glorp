@@ -1,0 +1,87 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Tracks duplicate sensor sessions with three counting-filter projections and an exact active-window audit.
+const recent_base: u32 = 0;
+const exact_base: u32 = 1536;
+const hashed_base: u32 = 17920;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut site: i32 = 0;
+  loop {
+    if (!(site < 30)) { break };
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 1024)) { break };
+      scratch_cell(hashed_base, pos).* = 0;
+      pos = pos + 1;
+    };
+    pos = 0;
+    loop {
+      if (!(pos < 4096)) { break };
+      scratch_cell(exact_base, pos).* = 0;
+      pos = pos + 1;
+    };
+    local mut packet: i32 = 0;
+    local mut predicted: i32 = 0;
+    local mut duplicate: i32 = 0;
+    local mut false_positive: i32 = 0;
+    loop {
+      if (!(packet < 8192)) { break };
+      local mut slot: i32 = packet % 384;
+      if (packet >= 384) {
+        local mut previous_id: i32 = scratch_cell(recent_base, slot).*;
+        local mut a: i32 = (previous_id * 73 + (previous_id / 13) * 31 + site * 29) % 1024;
+        local mut b: i32 = (previous_id * 19 + (previous_id / 31) * 47 + site * 17) % 1024;
+        local mut c: i32 = (previous_id * 47 + (previous_id / 11) * 73 + site * 13) % 1024;
+        scratch_cell(hashed_base, a).* = scratch_cell(hashed_base, a).* - 1;
+        scratch_cell(hashed_base, b).* = scratch_cell(hashed_base, b).* - 1;
+        scratch_cell(hashed_base, c).* = scratch_cell(hashed_base, c).* - 1;
+        scratch_cell(exact_base, previous_id).* = scratch_cell(exact_base, previous_id).* - 1;
+      };
+      local mut device_id: i32 = (packet * 193 + (packet / 17) * 71 + site * 83) % 4096;
+      if ((packet * 71 + site * 29) % 83 < 34) {
+        device_id = (packet * 53 + (packet / 23) * 71 + site * 17) % 384;
+      };
+      local mut a: i32 = (device_id * 73 + (device_id / 13) * 31 + site * 29) % 1024;
+      local mut b: i32 = (device_id * 19 + (device_id / 31) * 47 + site * 17) % 1024;
+      local mut c: i32 = (device_id * 47 + (device_id / 11) * 73 + site * 13) % 1024;
+      if (scratch_cell(hashed_base, a).* > 0 && scratch_cell(hashed_base, b).* > 0 && scratch_cell(hashed_base, c).* > 0) {
+        predicted = predicted + 1;
+        if (scratch_cell(exact_base, device_id).* == 0) {
+          false_positive = false_positive + 1;
+        };
+      };
+      if (scratch_cell(exact_base, device_id).* > 0) {
+        duplicate = duplicate + 1;
+      };
+      scratch_cell(hashed_base, a).* = scratch_cell(hashed_base, a).* + 1;
+      scratch_cell(hashed_base, b).* = scratch_cell(hashed_base, b).* + 1;
+      scratch_cell(hashed_base, c).* = scratch_cell(hashed_base, c).* + 1;
+      scratch_cell(exact_base, device_id).* = scratch_cell(exact_base, device_id).* + 1;
+      scratch_cell(recent_base, slot).* = device_id;
+      if (packet % 67 == 0) {
+        digest = mix(digest, predicted);
+        digest = mix(digest, duplicate);
+        digest = mix(digest, false_positive);
+      };
+      packet = packet + 1;
+    };
+    digest = mix(digest, predicted);
+    digest = mix(digest, duplicate);
+    digest = mix(digest, false_positive);
+    site = site + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

@@ -1,0 +1,86 @@
+// Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 26 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let volume: i32 = fixture.index
+      let pos: i32 = 0
+      while pos < 2048 {
+        mem_store_i32(1048580 + 4 * (pos), (((((pos * 23) + ((pos / 11) * 73)) + (volume * 19)) + ((pos / 91) * volume)) % 64))
+        pos = (pos + 1)
+      }
+      let request: i32 = 0
+      while request < 80 {
+        let term: i32 = 0
+        while term < 64 {
+          mem_store_i32(1056772 + 4 * (term), 0)
+          mem_store_i32(1057028 + 4 * (term), 0)
+          term = (term + 1)
+        }
+        let remaining: i32 = (5 + (request % 11))
+        let size: i32 = remaining
+        let keyword: i32 = 0
+        while keyword < size {
+          term = (((((request * 137) + (keyword * 71)) + ((keyword / 3) * 31)) + (volume * 97)) % 64)
+          mem_store_i32(1056772 + 4 * (term), (mem_load_i32(1056772 + 4 * (term)) + 1))
+          keyword = (keyword + 1)
+        }
+        let left: i32 = 0
+        let right: i32 = 0
+        let best: i32 = 2049
+        let earliest: i32 = 2048
+        while right < 2048 {
+          term = mem_load_i32(1048580 + 4 * (right))
+          if mem_load_i32(1057028 + 4 * (term)) < mem_load_i32(1056772 + 4 * (term)) {
+            remaining = (remaining - 1)
+          }
+          mem_store_i32(1057028 + 4 * (term), (mem_load_i32(1057028 + 4 * (term)) + 1))
+          while remaining == 0 {
+            let length: i32 = ((right - left) + 1)
+            if length < best {
+              best = length
+              earliest = left
+            }
+            term = mem_load_i32(1048580 + 4 * (left))
+            mem_store_i32(1057028 + 4 * (term), (mem_load_i32(1057028 + 4 * (term)) - 1))
+            if mem_load_i32(1057028 + 4 * (term)) < mem_load_i32(1056772 + 4 * (term)) {
+              remaining = (remaining + 1)
+            }
+            left = (left + 1)
+          }
+          right = (right + 1)
+        }
+        digest = mix(digest, earliest)
+        digest = mix(digest, best)
+        request = (request + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

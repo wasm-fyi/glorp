@@ -1,0 +1,94 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix.
+val branch_zero = bytes(32768 as u32)
+val branch_one = bytes(32768 as u32)
+val gateway = bytes(32768 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var zone = 0
+  loop {
+    if ((zone < 32) == false) { break }
+    var index = 0
+    loop {
+      if ((index < 8192) == false) { break }
+      i32.store(branch_zero.ptr as ref, 0, ((index) * 4) as u32)
+      i32.store(branch_one.ptr as ref, 0, ((index) * 4) as u32)
+      i32.store(gateway.ptr as ref, 0, ((index) * 4) as u32)
+      index = index + 1
+      continue
+    }
+    var next_node = 2
+    var entry_id = 0
+    loop {
+      if ((entry_id < 432) == false) { break }
+      var address = (entry_id * 9337 + (entry_id / 17) * 9871 + zone * 9677) % 65536
+      var length = 3 + (entry_id * 37 + (entry_id / 23) * 19 + zone * 13) % 14
+      var cursor = 1
+      var power = 32768
+      var depth = 0
+      loop {
+        if ((depth < length) == false) { break }
+        var bit = (address / power) % 2
+        var child = i32.load(branch_zero.ptr as ref, ((cursor) * 4) as u32)
+        if (bit == 1) {
+          child = i32.load(branch_one.ptr as ref, ((cursor) * 4) as u32)
+        }
+        if (child == 0) {
+          child = next_node
+          next_node = next_node + 1
+          if (bit == 0) {
+            i32.store(branch_zero.ptr as ref, child, ((cursor) * 4) as u32)
+          } else {
+            i32.store(branch_one.ptr as ref, child, ((cursor) * 4) as u32)
+          }
+        }
+        cursor = child
+        power = power / 2
+        depth = depth + 1
+        continue
+      }
+      i32.store(gateway.ptr as ref, 1 + (entry_id * 113 + zone * 71) % 251, ((cursor) * 4) as u32)
+      entry_id = entry_id + 1
+      continue
+    }
+    var query_id = 0
+    loop {
+      if ((query_id < 3072) == false) { break }
+      var address = (query_id * 9311 + (query_id / 19) * 673 + zone * 397) % 65536
+      var depth = 0
+      var cursor = 1
+      var power = 32768
+      var selected = 0
+      var longest = 0
+      loop {
+        if ((cursor > 0 && depth < 16) == false) { break }
+        var bit = (address / power) % 2
+        if (bit == 0) {
+          cursor = i32.load(branch_zero.ptr as ref, ((cursor) * 4) as u32)
+        } else {
+          cursor = i32.load(branch_one.ptr as ref, ((cursor) * 4) as u32)
+        }
+        depth = depth + 1
+        if (cursor > 0) {
+          if (i32.load(gateway.ptr as ref, ((cursor) * 4) as u32) > 0) {
+            selected = i32.load(gateway.ptr as ref, ((cursor) * 4) as u32)
+            longest = depth
+          }
+        }
+        power = power / 2
+        continue
+      }
+      digest = mix(digest, selected * 32 + longest)
+      query_id = query_id + 1
+      continue
+    }
+    zone = zone + 1
+    continue
+  }
+  digest
+}

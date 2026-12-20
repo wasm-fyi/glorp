@@ -1,0 +1,115 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds a deterministic Huffman tree for telemetry symbols and traverses its emitted prefix codes.
+let weights = Array.make(128, 0)
+let parent_node = Array.make(128, 0)
+let left_child = Array.make(128, 0)
+let right_child = Array.make(128, 0)
+let active = Array.make(128, 0)
+let path_bits = Array.make(64, 0)
+let symbols = Array.make(1024, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut segment = 0
+  while (segment < 30) {
+    let mut i = 0
+    while (i < 128) {
+      Array.set(i, 0, active)
+      Array.set(i, 0, weights)
+      Array.set(i, 0, parent_node)
+      i = i + 1
+    }
+    i = 0
+    while (i < 1024) {
+      let mut symbol = (i * 71 + segment * 17 + quot(i, 19) * 13) % 64
+      if (i % 7 < 4) {
+        symbol = (i * 3 + segment * 11 + quot(i, 13) * 17) % 19
+      }
+      Array.set(i, symbol, symbols)
+      Array.set(symbol, weights[symbol] + 1, weights)
+      Array.set(symbol, 1, active)
+      i = i + 1
+    }
+    let mut used = 64
+    let mut creating = 1
+    let mut root = 0
+    while (creating > 0) {
+      let mut first = 128
+      let mut second = 128
+      let mut first_cost = 2048
+      let mut second_cost = 2048
+      i = 0
+      while (i < used) {
+        if (active[i] == 1) {
+          let mut cost = weights[i]
+          if (cost < first_cost) {
+            second_cost = first_cost
+            second = first
+            first_cost = cost
+            first = i
+          } else if (cost < second_cost) {
+            second_cost = cost
+            second = i
+          }
+        }
+        i = i + 1
+      }
+      if (second == 128) {
+        creating = 0
+        root = first
+      } else {
+        Array.set(used, first_cost + second_cost, weights)
+        Array.set(first, used, parent_node)
+        Array.set(second, used, parent_node)
+        Array.set(used, first, left_child)
+        Array.set(used, second, right_child)
+        Array.set(first, 0, active)
+        Array.set(second, 0, active)
+        Array.set(used, 1, active)
+        used = used + 1
+      }
+    }
+    let mut bit_count = 0
+    i = 0
+    while (i < 1024) {
+      let mut symbol = symbols[i]
+      let mut depth = 0
+      let mut node_id = symbol
+      while (node_id != root) {
+        let mut parent = parent_node[node_id]
+        let mut branch = 0
+        if (right_child[parent] == node_id) {
+          branch = 1
+        }
+        Array.set(depth, branch, path_bits)
+        depth = depth + 1
+        node_id = parent
+      }
+      bit_count = bit_count + depth
+      node_id = root
+      while (depth > 0) {
+        depth = depth - 1
+        if (path_bits[depth] == 0) {
+          node_id = left_child[node_id]
+        } else {
+          node_id = right_child[node_id]
+        }
+      }
+      digest = mix(digest, node_id)
+      i = i + 1
+    }
+    digest = mix(digest, bit_count)
+    segment = segment + 1
+  }
+  return digest
+}

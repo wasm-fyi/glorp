@@ -1,0 +1,125 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Encodes narrow integer data pages with block bit widths and a sparse table of full-width exceptions.
+const input_values_base: u32 = 0;
+const full_width_base: u32 = 8192;
+const packed_bytes_base: u32 = 8324;
+const patches_base: u32 = 24708;
+const patch_signatures_base: u32 = 32900;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut page: i32 = 0;
+  loop {
+    if (!(page < 32)) { break };
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 2048)) { break };
+      local mut value: i32 = (pos * 73 + page * 97 + (pos / 31) * 191) % (31 + 29 * ((pos / 128 + page) % 13));
+      if ((pos * 31 + page * 13) % 97 < 4) {
+        value = value + 5300 + (pos * 131 + page * 173) % 32768;
+      };
+      scratch_cell(input_values_base, pos).* = value;
+      pos = pos + 1;
+    };
+    local mut block_id: i32 = 0;
+    local mut used: i32 = 0;
+    local mut total_width: i32 = 0;
+    local mut write_index: i32 = 0;
+    local mut accumulator: i32 = 0;
+    local mut factor: i32 = 1;
+    loop {
+      if (!(block_id < 32)) { break };
+      local mut index: i32 = block_id * 64;
+      local mut width: i32 = 0;
+      local mut power: i32 = 1;
+      local mut more: i32 = 1;
+      loop {
+        if (!(more > 0)) { break };
+        local mut spikes: i32 = 0;
+        local mut sample: i32 = 0;
+        loop {
+          if (!(sample < 64)) { break };
+          if (scratch_cell(input_values_base, index + sample).* >= power) {
+            spikes = spikes + 1;
+          };
+          sample = sample + 1;
+        };
+        if (spikes <= 8) {
+          more = 0;
+        } else {
+          width = width + 1;
+          power = power * 2;
+        };
+      };
+      scratch_cell(full_width_base, block_id).* = power;
+      total_width = total_width + 64 * width;
+      local mut sample: i32 = 0;
+      loop {
+        if (!(sample < 64)) { break };
+        local mut value: i32 = scratch_cell(input_values_base, index + sample).*;
+        accumulator = accumulator + (value % power) * factor;
+        factor = factor * power;
+        loop {
+          if (!(factor >= 256)) { break };
+          scratch_cell(packed_bytes_base, write_index).* = accumulator % 256;
+          accumulator = accumulator / 256;
+          factor = factor / 256;
+          write_index = write_index + 1;
+        };
+        if (value >= power) {
+          scratch_cell(patches_base, used).* = value;
+          scratch_cell(patch_signatures_base, used).* = index + sample;
+          used = used + 1;
+        };
+        sample = sample + 1;
+      };
+      block_id = block_id + 1;
+    };
+    if (factor > 1) {
+      scratch_cell(packed_bytes_base, write_index).* = accumulator;
+    };
+    digest = mix(digest, total_width);
+    digest = mix(digest, used);
+    pos = 0;
+    local mut next_patch: i32 = 0;
+    local mut read_index: i32 = 0;
+    accumulator = 0;
+    factor = 1;
+    loop {
+      if (!(pos < 2048)) { break };
+      local mut width_index: i32 = pos / 64;
+      local mut power: i32 = scratch_cell(full_width_base, width_index).*;
+      loop {
+        if (!(factor < power)) { break };
+        accumulator = accumulator + scratch_cell(packed_bytes_base, read_index).* * factor;
+        factor = factor * 256;
+        read_index = read_index + 1;
+      };
+      local mut value: i32 = accumulator % power;
+      accumulator = accumulator / power;
+      factor = factor / power;
+      if (next_patch < used) {
+        if (scratch_cell(patch_signatures_base, next_patch).* == pos) {
+          value = scratch_cell(patches_base, next_patch).*;
+          next_patch = next_patch + 1;
+        };
+      };
+      digest = mix(digest, value);
+      pos = pos + 1;
+    };
+    page = page + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

@@ -1,0 +1,95 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Updates an inverted posting bitmap and answers offset ranks and selected document positions.
+const posting_base: u32 = 0;
+const block_count_base: u32 = 24576;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut index_id: i32 = 0;
+  loop {
+    if (!(index_id < 32)) { break };
+    local mut group: i32 = 0;
+    local mut total: i32 = 0;
+    loop {
+      if (!(group < 96)) { break };
+      scratch_cell(block_count_base, group).* = 0;
+      local mut local_pos: i32 = 0;
+      loop {
+        if (!(local_pos < 64)) { break };
+        local mut doc: i32 = group * 64 + local_pos;
+        local mut match_id: i32 = 0;
+        if ((doc * 83 + (doc / 17) * 193 + index_id * 71) % 109 < 37) {
+          match_id = 1;
+        };
+        scratch_cell(posting_base, doc).* = match_id;
+        scratch_cell(block_count_base, group).* = scratch_cell(block_count_base, group).* + match_id;
+        total = total + match_id;
+        local_pos = local_pos + 1;
+      };
+      group = group + 1;
+    };
+    local mut query_id: i32 = 0;
+    loop {
+      if (!(query_id < 3072)) { break };
+      local mut doc: i32 = (query_id * 193 + (query_id / 71) * 83 + index_id * 137) % 6144;
+      group = doc / 64;
+      if (query_id % 4 == 1) {
+        local mut difference: i32 = 1 - 2 * scratch_cell(posting_base, doc).*;
+        scratch_cell(posting_base, doc).* = 1 - scratch_cell(posting_base, doc).*;
+        scratch_cell(block_count_base, group).* = scratch_cell(block_count_base, group).* + difference;
+        total = total + difference;
+      } else if (query_id % 4 == 2) {
+        local mut wanted: i32 = 1 + (query_id * 181 + index_id * 173) % total;
+        group = 0;
+        local mut advancing: i32 = 1;
+        loop {
+          if (!(advancing > 0)) { break };
+          if (wanted > scratch_cell(block_count_base, group).*) {
+            wanted = wanted - scratch_cell(block_count_base, group).*;
+            group = group + 1;
+          } else {
+            advancing = 0;
+          };
+        };
+        doc = group * 64;
+        loop {
+          if (!(wanted > 0)) { break };
+          wanted = wanted - scratch_cell(posting_base, doc).*;
+          doc = doc + 1;
+        };
+        digest = mix(digest, doc - 1);
+      } else {
+        local mut earlier: i32 = 0;
+        local mut rank: i32 = 0;
+        loop {
+          if (!(earlier < group)) { break };
+          rank = rank + scratch_cell(block_count_base, earlier).*;
+          earlier = earlier + 1;
+        };
+        local mut cursor: i32 = group * 64;
+        loop {
+          if (!(cursor < doc)) { break };
+          rank = rank + scratch_cell(posting_base, cursor).*;
+          cursor = cursor + 1;
+        };
+        digest = mix(digest, rank);
+      };
+      query_id = query_id + 1;
+    };
+    digest = mix(digest, total);
+    index_id = index_id + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

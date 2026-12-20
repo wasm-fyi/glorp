@@ -1,0 +1,96 @@
+#[memory_limits{ min_pages: 2, max_pages: 2 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix.
+const branch_zero_base: u32 = 0;
+const branch_one_base: u32 = 32768;
+const gateway_base: u32 = 65536;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut zone: i32 = 0;
+  loop {
+    if (!(zone < 32)) { break };
+    local mut index: i32 = 0;
+    loop {
+      if (!(index < 8192)) { break };
+      scratch_cell(branch_zero_base, index).* = 0;
+      scratch_cell(branch_one_base, index).* = 0;
+      scratch_cell(gateway_base, index).* = 0;
+      index = index + 1;
+    };
+    local mut next_node: i32 = 2;
+    local mut entry_id: i32 = 0;
+    loop {
+      if (!(entry_id < 432)) { break };
+      local mut address: i32 = (entry_id * 9337 + (entry_id / 17) * 9871 + zone * 9677) % 65536;
+      local mut length: i32 = 3 + (entry_id * 37 + (entry_id / 23) * 19 + zone * 13) % 14;
+      local mut cursor: i32 = 1;
+      local mut power: i32 = 32768;
+      local mut depth: i32 = 0;
+      loop {
+        if (!(depth < length)) { break };
+        local mut bit: i32 = (address / power) % 2;
+        local mut child: i32 = scratch_cell(branch_zero_base, cursor).*;
+        if (bit == 1) {
+          child = scratch_cell(branch_one_base, cursor).*;
+        };
+        if (child == 0) {
+          child = next_node;
+          next_node = next_node + 1;
+          if (bit == 0) {
+            scratch_cell(branch_zero_base, cursor).* = child;
+          } else {
+            scratch_cell(branch_one_base, cursor).* = child;
+          };
+        };
+        cursor = child;
+        power = power / 2;
+        depth = depth + 1;
+      };
+      scratch_cell(gateway_base, cursor).* = 1 + (entry_id * 113 + zone * 71) % 251;
+      entry_id = entry_id + 1;
+    };
+    local mut query_id: i32 = 0;
+    loop {
+      if (!(query_id < 3072)) { break };
+      local mut address: i32 = (query_id * 9311 + (query_id / 19) * 673 + zone * 397) % 65536;
+      local mut depth: i32 = 0;
+      local mut cursor: i32 = 1;
+      local mut power: i32 = 32768;
+      local mut selected: i32 = 0;
+      local mut longest: i32 = 0;
+      loop {
+        if (!(cursor > 0 && depth < 16)) { break };
+        local mut bit: i32 = (address / power) % 2;
+        if (bit == 0) {
+          cursor = scratch_cell(branch_zero_base, cursor).*;
+        } else {
+          cursor = scratch_cell(branch_one_base, cursor).*;
+        };
+        depth = depth + 1;
+        if (cursor > 0) {
+          if (scratch_cell(gateway_base, cursor).* > 0) {
+            selected = scratch_cell(gateway_base, cursor).*;
+            longest = depth;
+          };
+        };
+        power = power / 2;
+      };
+      digest = mix(digest, selected * 32 + longest);
+      query_id = query_id + 1;
+    };
+    zone = zone + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

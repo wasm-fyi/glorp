@@ -1,0 +1,134 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Reorders sparse mesh rows with degree-sorted breadth-first passes and measures the resulting matrix bandwidth.
+let head_edge = Array.make(384, 0)
+let edge_next = Array.make(3072, 0)
+let target_node = Array.make(3072, 0)
+let degrees = Array.make(384, 0)
+let order_id = Array.make(384, 0)
+let queue = Array.make(384, 0)
+let candidates = Array.make(384, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut mesh_case = 0
+  while (mesh_case < 24) {
+    let mut vertex = 0
+    while (vertex < 384) {
+      Array.set(vertex, 0, head_edge)
+      Array.set(vertex, 0, degrees)
+      Array.set(vertex, -1, order_id)
+      vertex = vertex + 1
+    }
+    let mut edge = 0
+    vertex = 0
+    while (vertex < 384) {
+      let mut side_no = 0
+      while (side_no < 3) {
+        let mut destination = (vertex + 1 + (vertex * (side_no + 7) + mesh_case * 13 + side_no * 17) % 79) % 384
+        if (side_no == 0) {
+          destination = (vertex + 1) % 384
+        }
+        Array.set(edge, destination, target_node)
+        Array.set(edge, head_edge[vertex], edge_next)
+        Array.set(vertex, edge + 1, head_edge)
+        Array.set(edge + 1, vertex, target_node)
+        Array.set(edge + 1, head_edge[destination], edge_next)
+        Array.set(destination, edge + 2, head_edge)
+        Array.set(vertex, degrees[vertex] + 1, degrees)
+        Array.set(destination, degrees[destination] + 1, degrees)
+        edge = edge + 2
+        side_no = side_no + 1
+      }
+      vertex = vertex + 1
+    }
+    let mut root = 0
+    vertex = 1
+    while (vertex < 384) {
+      if (degrees[vertex] < degrees[root]) {
+        root = vertex
+      }
+      vertex = vertex + 1
+    }
+    let mut read_index = 0
+    let mut write_index = 1
+    Array.set(root, 0, order_id)
+    Array.set(0, root, queue)
+    while (read_index < write_index) {
+      vertex = queue[read_index]
+      edge = head_edge[vertex]
+      let mut candidate_count = 0
+      while (edge > 0) {
+        let mut neighbor = target_node[edge - 1]
+        if (order_id[neighbor] < 0) {
+          Array.set(neighbor, 0, order_id)
+          let mut position = candidate_count
+          let mut key = degrees[neighbor] * 384 + neighbor
+          let mut sorting = 1
+          while (position > 0 && sorting > 0) {
+            let mut previous_id = candidates[position - 1]
+            if (degrees[previous_id] * 384 + previous_id > key) {
+              Array.set(position, previous_id, candidates)
+              position = position - 1
+            } else {
+              sorting = 0
+            }
+          }
+          Array.set(position, neighbor, candidates)
+          candidate_count = candidate_count + 1
+        }
+        edge = edge_next[edge - 1]
+      }
+      let mut i = 0
+      while (i < candidate_count) {
+        let mut neighbor = candidates[i]
+        Array.set(neighbor, write_index, order_id)
+        Array.set(write_index, neighbor, queue)
+        write_index = write_index + 1
+        i = i + 1
+      }
+      read_index = read_index + 1
+    }
+    let mut prior_width = 0
+    let mut reordered_width = 0
+    let mut distance_sum = 0
+    vertex = 0
+    while (vertex < 384) {
+      edge = head_edge[vertex]
+      while (edge > 0) {
+        let mut neighbor = target_node[edge - 1]
+        let mut old_delta = vertex - neighbor
+        let mut new_delta = order_id[vertex] - order_id[neighbor]
+        if (old_delta < 0) {
+          old_delta = 0 - old_delta
+        }
+        if (new_delta < 0) {
+          new_delta = 0 - new_delta
+        }
+        if (old_delta > prior_width) {
+          prior_width = old_delta
+        }
+        if (new_delta > reordered_width) {
+          reordered_width = new_delta
+        }
+        distance_sum = distance_sum + new_delta
+        edge = edge_next[edge - 1]
+      }
+      vertex = vertex + 1
+    }
+    digest = mix(digest, prior_width)
+    digest = mix(digest, reordered_width)
+    digest = mix(digest, distance_sum)
+    mesh_case = mesh_case + 1
+  }
+  return digest
+}

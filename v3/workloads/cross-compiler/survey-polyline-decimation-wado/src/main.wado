@@ -1,0 +1,76 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Simplifies dense survey tracks by recursive splitting with an L1-scaled point-to-line error bound.
+global mut coordinates_y: Array<i32> = Array::<i32>::new(512);
+global mut selected: Array<i32> = Array::<i32>::new(512);
+global mut stack_left: Array<i32> = Array::<i32>::new(512);
+global mut stack_right: Array<i32> = Array::<i32>::new(512);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut survey = 0;
+  while (survey < 42) {
+    let mut point = 0;
+    while (point < 512) {
+      let mut phase = (point * (3 + survey % 5)) % 190;
+      if (phase >= 95) {
+        phase = 190 - phase;
+      }
+      coordinates_y.set(point, phase * (2 + (point / 113) % 3) + (point * 19 + survey * 23) % 27);
+      selected.set(point, 0);
+      point = point + 1;
+    }
+    selected.set(0, 1);
+    selected.set(511, 1);
+    stack_left.set(0, 0);
+    stack_right.set(0, 511);
+    let mut depth = 1;
+    let mut tolerance = 4 + survey % 14;
+    while (depth > 0) {
+      depth = depth - 1;
+      let mut left = stack_left[depth];
+      let mut right = stack_right[depth];
+      let mut dy = coordinates_y[right] - coordinates_y[left];
+      let mut dx = right - left;
+      let mut scale = dx + dy;
+      if (dy < 0) {
+        scale = dx - dy;
+      }
+      let mut furthest = 0;
+      let mut error_value = scale * tolerance;
+      point = left + 1;
+      while (point < right) {
+        let mut vertical = coordinates_y[point] - coordinates_y[left];
+        let mut cross = vertical * dx - (point - left) * dy;
+        if (cross < 0) {
+          cross = 0 - cross;
+        }
+        if (cross > error_value) {
+          error_value = cross;
+          furthest = point;
+        }
+        point = point + 1;
+      }
+      if (furthest > 0) {
+        selected.set(furthest, 1);
+        stack_left.set(depth, left);
+        stack_right.set(depth, furthest);
+        stack_left.set(depth + 1, furthest);
+        stack_right.set(depth + 1, right);
+        depth = depth + 2;
+      }
+    }
+    point = 0;
+    while (point < 512) {
+      if (selected[point] == 1) {
+        digest = mix(digest, point);
+        digest = mix(digest, coordinates_y[point]);
+      }
+      point = point + 1;
+    }
+    survey = survey + 1;
+  }
+  return digest;
+}

@@ -1,0 +1,100 @@
+// Extracts nondominated capacity options across cost, latency and energy using an ordered dominance index.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 38 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let scenario: i32 = fixture.index
+      let price: i32 = 0
+      while price < 128 {
+        mem_store_i32(1048580 + 4 * (price), 0)
+        mem_store_i32(1061392 + 4 * (price), 256)
+        price = (price + 1)
+      }
+      let item: i32 = 1
+      while item <= 1024 {
+        price = ((((item * 47) + ((item / 19) * 31)) + (scenario * 53)) % 128)
+        mem_store_i32(1053192 + 4 * (item), ((((item * 13) + ((item / 29) * 17)) + (scenario * 79)) % 128))
+        mem_store_i32(1057292 + 4 * (item), ((((item * 37) + ((item / 11) * 13)) + (scenario * 43)) % 256))
+        mem_store_i32(1049092 + 4 * (item), mem_load_i32(1048580 + 4 * (price)))
+        mem_store_i32(1048580 + 4 * (price), item)
+        mem_store_i32(1061904 + 4 * (item), 0)
+        item = (item + 1)
+      }
+      price = 0
+      while price < 128 {
+        item = mem_load_i32(1048580 + 4 * (price))
+        while item > 0 {
+          let delay: i32 = mem_load_i32(1053192 + 4 * (item))
+          let watts: i32 = mem_load_i32(1057292 + 4 * (item))
+          let can_take: i32 = 1
+          let delay_cut: i32 = 0
+          while delay_cut <= delay {
+            if mem_load_i32(1061392 + 4 * (delay_cut)) <= watts {
+              can_take = 0
+            }
+            delay_cut = (delay_cut + 1)
+          }
+          let neighbor: i32 = mem_load_i32(1048580 + 4 * (price))
+          while (neighbor > 0 and can_take > 0) {
+            let friend_delay: i32 = mem_load_i32(1053192 + 4 * (neighbor))
+            let friend_watts: i32 = mem_load_i32(1057292 + 4 * (neighbor))
+            if (friend_delay <= delay and friend_watts <= watts) {
+              if (friend_delay < delay or friend_watts < watts) {
+                can_take = 0
+              }
+            }
+            neighbor = mem_load_i32(1049092 + 4 * (neighbor))
+          }
+          mem_store_i32(1061904 + 4 * (item), can_take)
+          item = mem_load_i32(1049092 + 4 * (item))
+        }
+        item = mem_load_i32(1048580 + 4 * (price))
+        while item > 0 {
+          let delay_2: i32 = mem_load_i32(1053192 + 4 * (item))
+          let watts_2: i32 = mem_load_i32(1057292 + 4 * (item))
+          if watts_2 < mem_load_i32(1061392 + 4 * (delay_2)) {
+            mem_store_i32(1061392 + 4 * (delay_2), watts_2)
+          }
+          item = mem_load_i32(1049092 + 4 * (item))
+        }
+        price = (price + 1)
+      }
+      item = 1
+      while item <= 1024 {
+        if mem_load_i32(1061904 + 4 * (item)) == 1 {
+          digest = mix(digest, item)
+          digest = mix(digest, ((mem_load_i32(1053192 + 4 * (item)) * 256) + mem_load_i32(1057292 + 4 * (item))))
+        }
+        item = (item + 1)
+      }
+      digest = mix(digest, scenario)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

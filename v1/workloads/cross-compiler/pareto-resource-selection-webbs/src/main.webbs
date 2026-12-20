@@ -1,0 +1,108 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Extracts nondominated capacity options across cost, latency and energy using an ordered dominance index.
+list_head: ptr i32 = 0
+list_next: ptr i32 = 128
+latency: ptr i32 = 1153
+energy: ptr i32 = 2178
+min_energy: ptr i32 = 3203
+accepted: ptr i32 = 3331
+benchmark: fn () i32 {
+  digest: i32 = 0
+  scenario: i32 = 0
+  price: i32 = 0
+  item: i32 = 0
+  delay: i32 = 0
+  watts: i32 = 0
+  can_take: i32 = 0
+  delay_cut: i32 = 0
+  neighbor: i32 = 0
+  friend_delay: i32 = 0
+  friend_watts: i32 = 0
+  digest = 17
+  scenario = 0
+  loop {
+    if ((scenario < 38) == 0) break
+    price = 0
+    loop {
+      if ((price < 128) == 0) break
+      list_head[price] = 0
+      min_energy[price] = 256
+      price = price + 1
+    }
+    item = 1
+    loop {
+      if ((item <= 1024) == 0) break
+      price = (item * 47 + (item / 19) * 31 + scenario * 53) % 128
+      latency[item] = (item * 13 + (item / 29) * 17 + scenario * 79) % 128
+      energy[item] = (item * 37 + (item / 11) * 13 + scenario * 43) % 256
+      list_next[item] = list_head[price]
+      list_head[price] = item
+      accepted[item] = 0
+      item = item + 1
+    }
+    price = 0
+    loop {
+      if ((price < 128) == 0) break
+      item = list_head[price]
+      loop {
+        if ((item > 0) == 0) break
+        delay = latency[item]
+        watts = energy[item]
+        can_take = 1
+        delay_cut = 0
+        loop {
+          if ((delay_cut <= delay) == 0) break
+          if (min_energy[delay_cut] <= watts) {
+            can_take = 0
+          }
+          delay_cut = delay_cut + 1
+        }
+        neighbor = list_head[price]
+        loop {
+          if ((neighbor > 0 and can_take > 0) == 0) break
+          friend_delay = latency[neighbor]
+          friend_watts = energy[neighbor]
+          if (friend_delay <= delay and friend_watts <= watts) {
+            if (friend_delay < delay or friend_watts < watts) {
+              can_take = 0
+            }
+          }
+          neighbor = list_next[neighbor]
+        }
+        accepted[item] = can_take
+        item = list_next[item]
+      }
+      item = list_head[price]
+      loop {
+        if ((item > 0) == 0) break
+        delay = latency[item]
+        watts = energy[item]
+        if (watts < min_energy[delay]) {
+          min_energy[delay] = watts
+        }
+        item = list_next[item]
+      }
+      price = price + 1
+    }
+    item = 1
+    loop {
+      if ((item <= 1024) == 0) break
+      if (accepted[item] == 1) {
+        digest = mix(digest, item)
+        digest = mix(digest, latency[item] * 256 + energy[item])
+      }
+      item = item + 1
+    }
+    digest = mix(digest, scenario)
+    scenario = scenario + 1
+  }
+  return digest
+}
+
+export benchmark

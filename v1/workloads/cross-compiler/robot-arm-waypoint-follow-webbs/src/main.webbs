@@ -1,0 +1,132 @@
+default_memory 0 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Tracks planar waypoints with a three-link arm using discrete coordinate descent and joint-motion costs.
+arm_sine: fn (angle: i32) i32 {
+  q: i32 = (angle + 72) % 24
+  sign: i32 = 1
+  if (q >= 12) {
+    q = q - 12
+    sign = -1
+  }
+  if (q > 6) {
+    q = 12 - q
+  }
+  y: i32 = 0
+  if (q == 1) {
+    y = 265
+  } else if (q == 2) {
+    y = 512
+  } else if (q == 3) {
+    y = 724
+  } else if (q == 4) {
+    y = 887
+  } else if (q == 5) {
+    y = 989
+  } else if (q == 6) {
+    y = 1024
+  }
+  return sign * y
+}
+arm_error: fn (first: i32, second: i32, last: i32, x: i32, y: i32) i32 {
+  a1: i32 = first
+  a2: i32 = first + second
+  a3: i32 = first + second + last
+  dx: i32 = (arm_sine(a1 + 6) * 83 + arm_sine(a2 + 6) * 61 + arm_sine(a3 + 6) * 43) / 1024 - x
+  dy: i32 = (arm_sine(a1) * 83 + arm_sine(a2) * 61 + arm_sine(a3) * 43) / 1024 - y
+  return dx * dx + dy * dy
+}
+benchmark: fn () i32 {
+  digest: i32 = 0
+  cell: i32 = 0
+  a: i32 = 0
+  b: i32 = 0
+  c: i32 = 0
+  waypoint: i32 = 0
+  x: i32 = 0
+  y: i32 = 0
+  error_value: i32 = 0
+  trial: i32 = 0
+  candidate: i32 = 0
+  winner: i32 = 0
+  best: i32 = 0
+  direction: i32 = 0
+  aa: i32 = 0
+  bb: i32 = 0
+  cc: i32 = 0
+  score: i32 = 0
+  adjustment: i32 = 0
+  digest = 17
+  cell = 0
+  loop {
+    if ((cell < 34) == 0) break
+    a = 0
+    b = 0
+    c = 0
+    waypoint = 0
+    loop {
+      if ((waypoint < 160) == 0) break
+      x = (waypoint * 71 + (waypoint / 17) * 19 + cell * 83) % 273 - 136
+      y = (waypoint * 119 + (waypoint / 11) * 31 + cell * 53) % 273 - 136
+      error_value = arm_error(a, b, c, x, y)
+      trial = 0
+      loop {
+        if ((trial < 9) == 0) break
+        candidate = 0
+        winner = 0
+        best = error_value
+        loop {
+          if ((candidate < 6) == 0) break
+          direction = 1
+          if (candidate % 2 == 0) {
+            direction = -1
+          }
+          aa = a
+          bb = b
+          cc = c
+          if (candidate < 2) {
+            aa = a + direction
+          } else if (candidate < 4) {
+            bb = b + direction
+          } else {
+            cc = c + direction
+          }
+          score = arm_error(aa, bb, cc, x, y) + 1
+          if (score < best) {
+            best = score
+            winner = candidate + 1
+          }
+          candidate = candidate + 1
+        }
+        if (winner > 0) {
+          adjustment = 1
+          if (winner % 2 == 1) {
+            adjustment = -1
+          }
+          if (winner <= 2) {
+            a = (a + 24 + adjustment) % 24
+          } else if (winner <= 4) {
+            b = (b + 24 + adjustment) % 24
+          } else {
+            c = (c + 24 + adjustment) % 24
+          }
+          error_value = best - 1
+        } else {
+          trial = 9
+        }
+        trial = trial + 1
+      }
+      digest = mix(digest, a * 576 + b * 24 + c)
+      digest = mix(digest, error_value)
+      waypoint = waypoint + 1
+    }
+    cell = cell + 1
+  }
+  return digest
+}
+
+export benchmark

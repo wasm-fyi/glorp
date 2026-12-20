@@ -1,0 +1,100 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Multiplies signed sensor calibration matrices in blocked order and folds row totals and extrema.
+val left_map = bytes(12288 as u32)
+val right_map = bytes(12288 as u32)
+val product_map = bytes(9216 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var run_id = 0
+  loop {
+    if ((run_id < 18) == false) { break }
+    var pos = 0
+    loop {
+      if ((pos < 3072) == false) { break }
+      var row = pos / 64
+      var col = pos % 64
+      i32.store(left_map.ptr as ref, (47 * row + 71 * col + (row / 7) * (col / 11) * 31 + run_id * 19) % 117 - 57, ((pos) * 4) as u32)
+      i32.store(right_map.ptr as ref, (71 * row + 31 * col + (row / 9) * (col / 7) * 19 + run_id * 31) % 117 - 57, ((pos) * 4) as u32)
+      pos = pos + 1
+      continue
+    }
+    pos = 0
+    loop {
+      if ((pos < 2304) == false) { break }
+      i32.store(product_map.ptr as ref, 0, ((pos) * 4) as u32)
+      pos = pos + 1
+      continue
+    }
+    var block_row = 0
+    loop {
+      if ((block_row < 48) == false) { break }
+      var block_col = 0
+      loop {
+        if ((block_col < 48) == false) { break }
+        var block_inner = 0
+        loop {
+          if ((block_inner < 64) == false) { break }
+          var row = block_row
+          loop {
+            if ((row < block_row + 8) == false) { break }
+            var col = block_col
+            loop {
+              if ((col < block_col + 8) == false) { break }
+              var value = i32.load(product_map.ptr as ref, ((row * 48 + col) * 4) as u32)
+              var inner = block_inner
+              loop {
+                if ((inner < block_inner + 8) == false) { break }
+                value = value + i32.load(left_map.ptr as ref, ((row * 64 + inner) * 4) as u32) * i32.load(right_map.ptr as ref, ((col * 64 + inner) * 4) as u32)
+                inner = inner + 1
+                continue
+              }
+              i32.store(product_map.ptr as ref, value, ((row * 48 + col) * 4) as u32)
+              col = col + 1
+              continue
+            }
+            row = row + 1
+            continue
+          }
+          block_inner = block_inner + 8
+          continue
+        }
+        block_col = block_col + 8
+        continue
+      }
+      block_row = block_row + 8
+      continue
+    }
+    var row = 0
+    loop {
+      if ((row < 48) == false) { break }
+      var col = 0
+      var largest = 0
+      var accumulated = 0
+      loop {
+        if ((col < 48) == false) { break }
+        var value = i32.load(product_map.ptr as ref, ((row * 48 + col) * 4) as u32)
+        accumulated = accumulated + value
+        if (value < 0) {
+          value = 0 - value
+        }
+        if (value > largest) {
+          largest = value
+        }
+        col = col + 1
+        continue
+      }
+      digest = mix(digest, largest)
+      digest = mix(digest, accumulated + 11000000)
+      row = row + 1
+      continue
+    }
+    run_id = run_id + 1
+    continue
+  }
+  digest
+}

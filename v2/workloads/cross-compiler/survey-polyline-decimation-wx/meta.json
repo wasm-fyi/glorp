@@ -1,0 +1,33 @@
+{
+  "name": "survey-polyline-decimation-wx",
+  "description": "Simplifies dense survey tracks by recursive splitting with an L1-scaled point-to-line error bound.",
+  "category": "Cross-Compiler Suites",
+  "language": "WX",
+  "compiler": "wx 0.10.0",
+  "backend_family": "wx-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "wx-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "survey-polyline-decimation",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wx",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10221755"
+  ],
+  "license": "MIT"
+}

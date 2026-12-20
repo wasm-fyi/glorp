@@ -1,0 +1,103 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Extracts nondominated capacity options across cost, latency and energy using an ordered dominance index.
+val list_head = bytes(512 as u32)
+val list_next = bytes(4100 as u32)
+val latency = bytes(4100 as u32)
+val energy = bytes(4100 as u32)
+val min_energy = bytes(512 as u32)
+val accepted = bytes(4100 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var scenario = 0
+  loop {
+    if ((scenario < 38) == false) { break }
+    var price = 0
+    loop {
+      if ((price < 128) == false) { break }
+      i32.store(list_head.ptr as ref, 0, ((price) * 4) as u32)
+      i32.store(min_energy.ptr as ref, 256, ((price) * 4) as u32)
+      price = price + 1
+      continue
+    }
+    var item = 1
+    loop {
+      if ((item <= 1024) == false) { break }
+      price = (item * 47 + (item / 19) * 31 + scenario * 53) % 128
+      i32.store(latency.ptr as ref, (item * 13 + (item / 29) * 17 + scenario * 79) % 128, ((item) * 4) as u32)
+      i32.store(energy.ptr as ref, (item * 37 + (item / 11) * 13 + scenario * 43) % 256, ((item) * 4) as u32)
+      i32.store(list_next.ptr as ref, i32.load(list_head.ptr as ref, ((price) * 4) as u32), ((item) * 4) as u32)
+      i32.store(list_head.ptr as ref, item, ((price) * 4) as u32)
+      i32.store(accepted.ptr as ref, 0, ((item) * 4) as u32)
+      item = item + 1
+      continue
+    }
+    price = 0
+    loop {
+      if ((price < 128) == false) { break }
+      item = i32.load(list_head.ptr as ref, ((price) * 4) as u32)
+      loop {
+        if ((item > 0) == false) { break }
+        var delay = i32.load(latency.ptr as ref, ((item) * 4) as u32)
+        var watts = i32.load(energy.ptr as ref, ((item) * 4) as u32)
+        var can_take = 1
+        var delay_cut = 0
+        loop {
+          if ((delay_cut <= delay) == false) { break }
+          if (i32.load(min_energy.ptr as ref, ((delay_cut) * 4) as u32) <= watts) {
+            can_take = 0
+          }
+          delay_cut = delay_cut + 1
+          continue
+        }
+        var neighbor = i32.load(list_head.ptr as ref, ((price) * 4) as u32)
+        loop {
+          if ((neighbor > 0 && can_take > 0) == false) { break }
+          var friend_delay = i32.load(latency.ptr as ref, ((neighbor) * 4) as u32)
+          var friend_watts = i32.load(energy.ptr as ref, ((neighbor) * 4) as u32)
+          if (friend_delay <= delay && friend_watts <= watts) {
+            if (friend_delay < delay || friend_watts < watts) {
+              can_take = 0
+            }
+          }
+          neighbor = i32.load(list_next.ptr as ref, ((neighbor) * 4) as u32)
+          continue
+        }
+        i32.store(accepted.ptr as ref, can_take, ((item) * 4) as u32)
+        item = i32.load(list_next.ptr as ref, ((item) * 4) as u32)
+        continue
+      }
+      item = i32.load(list_head.ptr as ref, ((price) * 4) as u32)
+      loop {
+        if ((item > 0) == false) { break }
+        var delay = i32.load(latency.ptr as ref, ((item) * 4) as u32)
+        var watts = i32.load(energy.ptr as ref, ((item) * 4) as u32)
+        if (watts < i32.load(min_energy.ptr as ref, ((delay) * 4) as u32)) {
+          i32.store(min_energy.ptr as ref, watts, ((delay) * 4) as u32)
+        }
+        item = i32.load(list_next.ptr as ref, ((item) * 4) as u32)
+        continue
+      }
+      price = price + 1
+      continue
+    }
+    item = 1
+    loop {
+      if ((item <= 1024) == false) { break }
+      if (i32.load(accepted.ptr as ref, ((item) * 4) as u32) == 1) {
+        digest = mix(digest, item)
+        digest = mix(digest, i32.load(latency.ptr as ref, ((item) * 4) as u32) * 256 + i32.load(energy.ptr as ref, ((item) * 4) as u32))
+      }
+      item = item + 1
+      continue
+    }
+    digest = mix(digest, scenario)
+    scenario = scenario + 1
+    continue
+  }
+  digest
+}

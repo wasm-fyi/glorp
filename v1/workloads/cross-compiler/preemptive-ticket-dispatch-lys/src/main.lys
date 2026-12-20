@@ -1,0 +1,115 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion.
+val queue_head = bytes(32 as u32)
+val queue_tail = bytes(32 as u32)
+val remaining = bytes(32772 as u32)
+val arrival = bytes(32772 as u32)
+val next_ticket = bytes(32772 as u32)
+val promoted = bytes(32772 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var desk = 0
+  loop {
+    if ((desk < 34) == false) { break }
+    var queue_id = 0
+    loop {
+      if ((queue_id < 8) == false) { break }
+      i32.store(queue_head.ptr as ref, 0, ((queue_id) * 4) as u32)
+      i32.store(queue_tail.ptr as ref, 0, ((queue_id) * 4) as u32)
+      queue_id = queue_id + 1
+      continue
+    }
+    var next_id = 1
+    var tick = 0
+    var finished = 0
+    var waiting = 0
+    loop {
+      if ((tick < 4880) == false) { break }
+      if ((tick * 19 + desk * 17) % 13 < 4) {
+        var ticket = next_id
+        next_id = next_id + 1
+        queue_id = (ticket * 71 + (ticket / 17) * 53 + desk * 31) % 8
+        i32.store(remaining.ptr as ref, 1 + (ticket * 43 + desk * 17) % 13, ((ticket) * 4) as u32)
+        i32.store(arrival.ptr as ref, tick, ((ticket) * 4) as u32)
+        i32.store(promoted.ptr as ref, 0, ((ticket) * 4) as u32)
+        i32.store(next_ticket.ptr as ref, 0, ((ticket) * 4) as u32)
+        if (i32.load(queue_head.ptr as ref, ((queue_id) * 4) as u32) == 0) {
+          i32.store(queue_head.ptr as ref, ticket, ((queue_id) * 4) as u32)
+        } else {
+          var tail_pos = i32.load(queue_tail.ptr as ref, ((queue_id) * 4) as u32)
+          i32.store(next_ticket.ptr as ref, ticket, ((tail_pos) * 4) as u32)
+        }
+        i32.store(queue_tail.ptr as ref, ticket, ((queue_id) * 4) as u32)
+      }
+      queue_id = 7
+      loop {
+        if ((queue_id > 0) == false) { break }
+        var ticket = i32.load(queue_head.ptr as ref, ((queue_id) * 4) as u32)
+        if (ticket > 0 && tick - i32.load(arrival.ptr as ref, ((ticket) * 4) as u32) > 240 - 17 * queue_id) {
+          i32.store(queue_head.ptr as ref, i32.load(next_ticket.ptr as ref, ((ticket) * 4) as u32), ((queue_id) * 4) as u32)
+          if (i32.load(queue_head.ptr as ref, ((queue_id) * 4) as u32) == 0) {
+            i32.store(queue_tail.ptr as ref, 0, ((queue_id) * 4) as u32)
+          }
+          i32.store(next_ticket.ptr as ref, 0, ((ticket) * 4) as u32)
+          i32.store(promoted.ptr as ref, i32.load(promoted.ptr as ref, ((ticket) * 4) as u32) + 1, ((ticket) * 4) as u32)
+          var faster = queue_id - 1
+          if (i32.load(queue_head.ptr as ref, ((faster) * 4) as u32) == 0) {
+            i32.store(queue_head.ptr as ref, ticket, ((faster) * 4) as u32)
+          } else {
+            var tail_pos = i32.load(queue_tail.ptr as ref, ((faster) * 4) as u32)
+            i32.store(next_ticket.ptr as ref, ticket, ((tail_pos) * 4) as u32)
+          }
+          i32.store(queue_tail.ptr as ref, ticket, ((faster) * 4) as u32)
+        }
+        queue_id = queue_id - 1
+        continue
+      }
+      queue_id = 0
+      var scheduled = 0
+      loop {
+        if ((queue_id < 8 && scheduled == 0) == false) { break }
+        if (i32.load(queue_head.ptr as ref, ((queue_id) * 4) as u32) != 0) {
+          scheduled = queue_id + 1
+        }
+        queue_id = queue_id + 1
+        continue
+      }
+      if (scheduled > 0) {
+        queue_id = scheduled - 1
+        var ticket = i32.load(queue_head.ptr as ref, ((queue_id) * 4) as u32)
+        i32.store(remaining.ptr as ref, i32.load(remaining.ptr as ref, ((ticket) * 4) as u32) - 1, ((ticket) * 4) as u32)
+        i32.store(queue_head.ptr as ref, i32.load(next_ticket.ptr as ref, ((ticket) * 4) as u32), ((queue_id) * 4) as u32)
+        if (i32.load(queue_head.ptr as ref, ((queue_id) * 4) as u32) == 0) {
+          i32.store(queue_tail.ptr as ref, 0, ((queue_id) * 4) as u32)
+        }
+        if (i32.load(remaining.ptr as ref, ((ticket) * 4) as u32) == 0) {
+          finished = finished + 1
+          waiting = waiting + tick - i32.load(arrival.ptr as ref, ((ticket) * 4) as u32)
+          digest = mix(digest, ticket)
+          digest = mix(digest, i32.load(promoted.ptr as ref, ((ticket) * 4) as u32))
+        } else {
+          i32.store(next_ticket.ptr as ref, 0, ((ticket) * 4) as u32)
+          if (i32.load(queue_head.ptr as ref, ((queue_id) * 4) as u32) == 0) {
+            i32.store(queue_head.ptr as ref, ticket, ((queue_id) * 4) as u32)
+          } else {
+            var tail_pos = i32.load(queue_tail.ptr as ref, ((queue_id) * 4) as u32)
+            i32.store(next_ticket.ptr as ref, ticket, ((tail_pos) * 4) as u32)
+          }
+          i32.store(queue_tail.ptr as ref, ticket, ((queue_id) * 4) as u32)
+        }
+      }
+      tick = tick + 1
+      continue
+    }
+    digest = mix(digest, finished)
+    digest = mix(digest, waiting)
+    desk = desk + 1
+    continue
+  }
+  digest
+}

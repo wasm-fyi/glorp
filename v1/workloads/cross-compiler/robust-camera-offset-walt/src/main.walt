@@ -1,0 +1,82 @@
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Estimates camera translation from sparse feature correspondences with bounded-consensus scoring and a robust refinement.
+const delta_x: i32[] = 0;
+const delta_y: i32[] = 1152;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let frame: i32 = 0;
+  while (frame < 34) {
+    let original_x: i32 = (frame * 17 + 41) % 73 - 36;
+    let original_y: i32 = (frame * 19 + 71) % 85 - 42;
+    let i: i32 = 0;
+    while (i < 288) {
+      let nx: i32 = (i * 37 + frame * 31 + (i / 17) * 19) % 11 - 5;
+      let ny: i32 = (i * 47 + frame * 43 + (i / 19) * 31) % 13 - 6;
+      if ((i * 71 + frame * 13) % 97 < 27) {
+        nx = (i * 71 + frame * 13) % 119 - 59;
+        ny = (i * 37 + frame * 73) % 139 - 69;
+      }
+      delta_x[i] = original_x + nx;
+      delta_y[i] = original_y + ny;
+      i = i + 1;
+    }
+    let trial: i32 = 0;
+    let inlier_best: i32 = 0;
+    let cost_best: i32 = 10000000;
+    let pick_x: i32 = 0;
+    let pick_y: i32 = 0;
+    while (trial < 80) {
+      let candidate: i32 = (trial * 71 + frame * 31) % 288;
+      let x: i32 = delta_x[candidate];
+      let y: i32 = delta_y[candidate];
+      let count: i32 = 0;
+      let cost: i32 = 0;
+      i = 0;
+      while (i < 288) {
+        let dx: i32 = delta_x[i] - x;
+        let dy: i32 = delta_y[i] - y;
+        let error_value: i32 = dx * dx + dy * dy;
+        if (error_value <= 113) {
+          count = count + 1;
+          cost = cost + error_value;
+        }
+        i = i + 1;
+      }
+      if (count > inlier_best || (count == inlier_best && cost < cost_best)) {
+        inlier_best = count;
+        cost_best = cost;
+        pick_x = x;
+        pick_y = y;
+      }
+      trial = trial + 1;
+    }
+    let sum_x: i32 = 0;
+    let sum_y: i32 = 0;
+    i = 0;
+    while (i < 288) {
+      let x: i32 = delta_x[i];
+      let y: i32 = delta_y[i];
+      let dx: i32 = x - pick_x;
+      let dy: i32 = y - pick_y;
+      if (dx * dx + dy * dy <= 113) {
+        sum_x = sum_x + x;
+        sum_y = sum_y + y;
+      }
+      i = i + 1;
+    }
+    let center_x: i32 = sum_x / inlier_best;
+    let center_y: i32 = sum_y / inlier_best;
+    digest = mix(digest, center_x + 1024);
+    digest = mix(digest, center_y + 1024);
+    digest = mix(digest, inlier_best);
+    digest = mix(digest, cost_best);
+    frame = frame + 1;
+  }
+  return digest;
+}

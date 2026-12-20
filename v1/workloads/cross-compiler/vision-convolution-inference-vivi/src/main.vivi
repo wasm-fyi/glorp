@@ -1,0 +1,107 @@
+// Runs a quantized vision layer with grouped convolution, bias, activation and spatial max pooling.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 24 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let image_id: i32 = fixture.index
+      let pos: i32 = 0
+      while pos < 1728 {
+        let channel: i32 = (pos % 3)
+        let x: i32 = ((pos / 3) % 24)
+        let y: i32 = (pos / 72)
+        mem_store_i32(1048580 + 4 * (pos), (((((((x * 71) + (y * 43)) + (((x / 7) * (y / 5)) * 11)) + (image_id * 37)) + (channel * 53)) % 127) - 63))
+        pos = (pos + 1)
+      }
+      pos = 0
+      while pos < 162 {
+        mem_store_i32(1055492 + 4 * (pos), (((((pos * 19) + (image_id * 3)) + ((pos / 17) * 7)) % 17) - 8))
+        pos = (pos + 1)
+      }
+      let y_2: i32 = 0
+      while y_2 < 22 {
+        let x_2: i32 = 0
+        while x_2 < 22 {
+          let output_channel: i32 = 0
+          while output_channel < 6 {
+            let sum: i32 = ((((output_channel * 71) + (image_id * 31)) % 256) - 128)
+            let channel_2: i32 = 0
+            while channel_2 < 3 {
+              if (channel_2 % 2) == (output_channel % 2) {
+                let index: i32 = 0
+                while index < 9 {
+                  let source_pos: i32 = ((((y_2 + (index / 3)) * 72) + ((x_2 + (index % 3)) * 3)) + channel_2)
+                  let filter_pos: i32 = (((output_channel * 27) + (channel_2 * 9)) + index)
+                  sum = (sum + (mem_load_i32(1048580 + 4 * (source_pos)) * mem_load_i32(1055492 + 4 * (filter_pos))))
+                  index = (index + 1)
+                }
+              }
+              channel_2 = (channel_2 + 1)
+            }
+            sum = (sum / 16)
+            if sum < 0 {
+              sum = 0
+            }
+            if sum > 255 {
+              sum = 255
+            }
+            mem_store_i32(1056140 + 4 * (((((y_2 * 22) + x_2) * 6) + output_channel)), sum)
+            output_channel = (output_channel + 1)
+          }
+          x_2 = (x_2 + 1)
+        }
+        y_2 = (y_2 + 1)
+      }
+      y_2 = 0
+      while y_2 < 22 {
+        let x_3: i32 = 0
+        while x_3 < 22 {
+          let channel_3: i32 = 0
+          while channel_3 < 6 {
+            let p: i32 = ((((y_2 * 22) + x_3) * 6) + channel_3)
+            let value: i32 = mem_load_i32(1056140 + 4 * (p))
+            if mem_load_i32(1056140 + 4 * ((p + 6))) > value {
+              value = mem_load_i32(1056140 + 4 * ((p + 6)))
+            }
+            if mem_load_i32(1056140 + 4 * ((p + 132))) > value {
+              value = mem_load_i32(1056140 + 4 * ((p + 132)))
+            }
+            if mem_load_i32(1056140 + 4 * ((p + 138))) > value {
+              value = mem_load_i32(1056140 + 4 * ((p + 138)))
+            }
+            digest = mix(digest, value)
+            channel_3 = (channel_3 + 1)
+          }
+          x_3 = (x_3 + 2)
+        }
+        y_2 = (y_2 + 2)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "column-patched-bitpacking-motoko",
+  "description": "Encodes narrow integer data pages with block bit widths and a sparse table of full-width exceptions.",
+  "category": "Cross-Compiler Suites",
+  "language": "Motoko",
+  "compiler": "moc 2.3.1 + Binaryen 130",
+  "backend_family": "motoko-moc",
+  "backend_kind": "direct",
+  "intermediate_representation": "motoko-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "column-patched-bitpacking",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Motoko runtime system",
+    "version": "2.3.1",
+    "repository": "https://github.com/caffeinelabs/motoko",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mo",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1643518"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

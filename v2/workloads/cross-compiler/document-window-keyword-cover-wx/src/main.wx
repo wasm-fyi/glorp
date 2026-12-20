@@ -1,0 +1,83 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates.
+const terms_base: u32 = 0;
+const required_base: u32 = 8192;
+const seen_base: u32 = 8448;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut volume: i32 = 0;
+  loop {
+    if (!(volume < 26)) { break };
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 2048)) { break };
+      scratch_cell(terms_base, pos).* = (pos * 23 + (pos / 11) * 73 + volume * 19 + (pos / 91) * volume) % 64;
+      pos = pos + 1;
+    };
+    local mut request: i32 = 0;
+    loop {
+      if (!(request < 80)) { break };
+      local mut term: i32 = 0;
+      loop {
+        if (!(term < 64)) { break };
+        scratch_cell(required_base, term).* = 0;
+        scratch_cell(seen_base, term).* = 0;
+        term = term + 1;
+      };
+      local mut remaining: i32 = 5 + request % 11;
+      local mut size: i32 = remaining;
+      local mut keyword: i32 = 0;
+      loop {
+        if (!(keyword < size)) { break };
+        term = (request * 137 + keyword * 71 + (keyword / 3) * 31 + volume * 97) % 64;
+        scratch_cell(required_base, term).* = scratch_cell(required_base, term).* + 1;
+        keyword = keyword + 1;
+      };
+      local mut left: i32 = 0;
+      local mut right: i32 = 0;
+      local mut best: i32 = 2049;
+      local mut earliest: i32 = 2048;
+      loop {
+        if (!(right < 2048)) { break };
+        term = scratch_cell(terms_base, right).*;
+        if (scratch_cell(seen_base, term).* < scratch_cell(required_base, term).*) {
+          remaining = remaining - 1;
+        };
+        scratch_cell(seen_base, term).* = scratch_cell(seen_base, term).* + 1;
+        loop {
+          if (!(remaining == 0)) { break };
+          local mut length: i32 = right - left + 1;
+          if (length < best) {
+            best = length;
+            earliest = left;
+          };
+          term = scratch_cell(terms_base, left).*;
+          scratch_cell(seen_base, term).* = scratch_cell(seen_base, term).* - 1;
+          if (scratch_cell(seen_base, term).* < scratch_cell(required_base, term).*) {
+            remaining = remaining + 1;
+          };
+          left = left + 1;
+        };
+        right = right + 1;
+      };
+      digest = mix(digest, earliest);
+      digest = mix(digest, best);
+      request = request + 1;
+    };
+    volume = volume + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

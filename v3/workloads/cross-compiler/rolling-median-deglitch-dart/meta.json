@@ -1,0 +1,37 @@
+{
+  "name": "rolling-median-deglitch-dart",
+  "description": "Repairs short sensor impulses using two-level rolling histograms and median-centered deviation thresholds.",
+  "category": "Cross-Compiler Suites",
+  "language": "Dart",
+  "compiler": "Dart SDK 3.14.3 (dart2wasm standalone) + wasm-tools 1.260.0",
+  "backend_family": "dart2wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "dart-kernel / dart2wasm-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "rolling-median-deglitch",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Dart SDK core libraries",
+    "version": "3.14.3",
+    "repository": "https://github.com/dart-lang/sdk",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.dart",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12773132"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

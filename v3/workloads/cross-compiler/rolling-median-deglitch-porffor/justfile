@@ -1,0 +1,11 @@
+build:
+    porf wasm --module src/main.js raw.wasm
+    wasm-tools parse src/abi.wat -o abi.wasm
+    wasm-merge raw.wasm porffor abi.wasm adapter --all-features -o out.wasm
+    rm -f raw.wasm abi.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm raw.wasm abi.wasm

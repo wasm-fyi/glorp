@@ -1,0 +1,104 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Updates an inverted posting bitmap and answers offset ranks and selected document positions.
+posting: ptr i32 = 0
+block_count: ptr i32 = 6144
+benchmark: fn () i32 {
+  digest: i32 = 0
+  index_id: i32 = 0
+  group: i32 = 0
+  total: i32 = 0
+  local_pos: i32 = 0
+  doc: i32 = 0
+  match_id: i32 = 0
+  query_id: i32 = 0
+  difference: i32 = 0
+  wanted: i32 = 0
+  advancing: i32 = 0
+  earlier: i32 = 0
+  rank: i32 = 0
+  cursor: i32 = 0
+  digest = 17
+  index_id = 0
+  loop {
+    if ((index_id < 32) == 0) break
+    group = 0
+    total = 0
+    loop {
+      if ((group < 96) == 0) break
+      block_count[group] = 0
+      local_pos = 0
+      loop {
+        if ((local_pos < 64) == 0) break
+        doc = group * 64 + local_pos
+        match_id = 0
+        if ((doc * 83 + (doc / 17) * 193 + index_id * 71) % 109 < 37) {
+          match_id = 1
+        }
+        posting[doc] = match_id
+        block_count[group] = block_count[group] + match_id
+        total = total + match_id
+        local_pos = local_pos + 1
+      }
+      group = group + 1
+    }
+    query_id = 0
+    loop {
+      if ((query_id < 3072) == 0) break
+      doc = (query_id * 193 + (query_id / 71) * 83 + index_id * 137) % 6144
+      group = doc / 64
+      if (query_id % 4 == 1) {
+        difference = 1 - 2 * posting[doc]
+        posting[doc] = 1 - posting[doc]
+        block_count[group] = block_count[group] + difference
+        total = total + difference
+      } else if (query_id % 4 == 2) {
+        wanted = 1 + (query_id * 181 + index_id * 173) % total
+        group = 0
+        advancing = 1
+        loop {
+          if ((advancing > 0) == 0) break
+          if (wanted > block_count[group]) {
+            wanted = wanted - block_count[group]
+            group = group + 1
+          } else {
+            advancing = 0
+          }
+        }
+        doc = group * 64
+        loop {
+          if ((wanted > 0) == 0) break
+          wanted = wanted - posting[doc]
+          doc = doc + 1
+        }
+        digest = mix(digest, doc - 1)
+      } else {
+        earlier = 0
+        rank = 0
+        loop {
+          if ((earlier < group) == 0) break
+          rank = rank + block_count[earlier]
+          earlier = earlier + 1
+        }
+        cursor = group * 64
+        loop {
+          if ((cursor < doc) == 0) break
+          rank = rank + posting[cursor]
+          cursor = cursor + 1
+        }
+        digest = mix(digest, rank)
+      }
+      query_id = query_id + 1
+    }
+    digest = mix(digest, total)
+    index_id = index_id + 1
+  }
+  return digest
+}
+
+export benchmark

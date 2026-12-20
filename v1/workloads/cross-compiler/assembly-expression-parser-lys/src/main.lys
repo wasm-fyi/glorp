@@ -1,0 +1,87 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Parses nested assembly expressions into checked material costs, leaf counts and component depth.
+val token_stream = bytes(32768 as u32)
+val costs = bytes(512 as u32)
+val leaves = bytes(512 as u32)
+val multiplier = bytes(512 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var plant = 0
+  loop {
+    if ((plant < 30) == false) { break }
+    var used = 0
+    var batch = 0
+    loop {
+      if ((batch < 128) == false) { break }
+      var layers = 1 + (batch * 37 + plant * 13) % 9
+      var level = 0
+      loop {
+        if ((level < layers) == false) { break }
+        var count = 1 + (batch * 7 + level * 17 + plant * 13) % 3
+        i32.store(token_stream.ptr as ref, 1000 + count, ((used) * 4) as u32)
+        i32.store(token_stream.ptr as ref, 13 + (batch * 19 + level * 31 + plant * 43) % 113, ((used + 1) * 4) as u32)
+        used = used + 2
+        level = level + 1
+        continue
+      }
+      level = layers
+      loop {
+        if ((level > 0) == false) { break }
+        level = level - 1
+        i32.store(token_stream.ptr as ref, 21 + (batch * 17 + level * 13 + plant * 37) % 107, ((used) * 4) as u32)
+        i32.store(token_stream.ptr as ref, 0, ((used + 1) * 4) as u32)
+        used = used + 2
+        continue
+      }
+      batch = batch + 1
+      continue
+    }
+    var pos = 0
+    var depth = 0
+    var most_nested = 0
+    var total_cost = 0
+    var total_leaves = 0
+    loop {
+      if ((pos < used) == false) { break }
+      var token = i32.load(token_stream.ptr as ref, ((pos) * 4) as u32)
+      if (token >= 1000) {
+        i32.store(costs.ptr as ref, 0, ((depth) * 4) as u32)
+        i32.store(leaves.ptr as ref, 0, ((depth) * 4) as u32)
+        i32.store(multiplier.ptr as ref, token - 1000, ((depth) * 4) as u32)
+        depth = depth + 1
+        if (depth > most_nested) {
+          most_nested = depth
+        }
+      } else if (token == 0) {
+        depth = depth - 1
+        var product = i32.load(costs.ptr as ref, ((depth) * 4) as u32) * i32.load(multiplier.ptr as ref, ((depth) * 4) as u32)
+        var count = i32.load(leaves.ptr as ref, ((depth) * 4) as u32) * i32.load(multiplier.ptr as ref, ((depth) * 4) as u32)
+        if (depth == 0) {
+          total_cost = total_cost + product
+          total_leaves = total_leaves + count
+          digest = mix(digest, product)
+          digest = mix(digest, count)
+        } else {
+          i32.store(costs.ptr as ref, i32.load(costs.ptr as ref, ((depth - 1) * 4) as u32) + product, ((depth - 1) * 4) as u32)
+          i32.store(leaves.ptr as ref, i32.load(leaves.ptr as ref, ((depth - 1) * 4) as u32) + count, ((depth - 1) * 4) as u32)
+        }
+      } else {
+        i32.store(costs.ptr as ref, i32.load(costs.ptr as ref, ((depth - 1) * 4) as u32) + token, ((depth - 1) * 4) as u32)
+        i32.store(leaves.ptr as ref, i32.load(leaves.ptr as ref, ((depth - 1) * 4) as u32) + 1, ((depth - 1) * 4) as u32)
+      }
+      pos = pos + 1
+      continue
+    }
+    digest = mix(digest, total_cost % 16777213)
+    digest = mix(digest, total_leaves)
+    digest = mix(digest, most_nested)
+    plant = plant + 1
+    continue
+  }
+  digest
+}

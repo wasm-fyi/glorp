@@ -1,0 +1,11 @@
+build:
+    vivi build src/main.vivi --max-entities 128 -o fixture.wasm
+    wasm-tools parse src/abi.wat -o abi.wasm
+    wasm-merge fixture.wasm fixture abi.wasm adapter --mvp-features -o out.wasm
+    rm -f fixture.wasm abi.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm fixture.wasm abi.wasm

@@ -1,0 +1,87 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Classifies sampled equipment alarms with filtered readings, asymmetric thresholds and persistence timers.
+val calibration = bytes(256 as u32)
+val filtered = bytes(256 as u32)
+val state_at = bytes(256 as u32)
+val persistence = bytes(256 as u32)
+val faults = bytes(256 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var installation = 0
+  loop {
+    if ((installation < 28) == false) { break }
+    var station = 0
+    loop {
+      if ((station < 64) == false) { break }
+      i32.store(calibration.ptr as ref, 100 + (station * 97 + installation * 71) % 281, ((station) * 4) as u32)
+      i32.store(filtered.ptr as ref, i32.load(calibration.ptr as ref, ((station) * 4) as u32), ((station) * 4) as u32)
+      i32.store(state_at.ptr as ref, 0, ((station) * 4) as u32)
+      i32.store(persistence.ptr as ref, 0, ((station) * 4) as u32)
+      i32.store(faults.ptr as ref, 0, ((station) * 4) as u32)
+      station = station + 1
+      continue
+    }
+    var t = 0
+    loop {
+      if ((t < 768) == false) { break }
+      station = 0
+      loop {
+        if ((station < 64) == false) { break }
+        var phase = (t * 17 + station * 31 + installation * 71) % 157
+        var signal = i32.load(calibration.ptr as ref, ((station) * 4) as u32) + (t * 71 + (t / 27) * 19 + station * 31) % 67 - 31
+        if (phase > 91) {
+          signal = signal + 81 + (phase * 13 + station * 17) % 61
+        }
+        if ((station * 47 + installation * 37 + t * 31) % 87 < 3) {
+          i32.store(faults.ptr as ref, i32.load(faults.ptr as ref, ((station) * 4) as u32) + 1, ((station) * 4) as u32)
+        } else {
+          var smoothed = (i32.load(filtered.ptr as ref, ((station) * 4) as u32) * 3 + signal) / 4
+          i32.store(filtered.ptr as ref, smoothed, ((station) * 4) as u32)
+          var state = i32.load(state_at.ptr as ref, ((station) * 4) as u32)
+          var goal_state = state
+          var center = i32.load(calibration.ptr as ref, ((station) * 4) as u32)
+          if (state == 0 && smoothed >= center + 62) {
+            goal_state = 1
+          } else if (state == 1 && smoothed >= center + 94) {
+            goal_state = 2
+          } else if (state == 2 && smoothed < center + 75) {
+            goal_state = 1
+          } else if (state == 1 && smoothed < center + 45) {
+            goal_state = 0
+          }
+          if (state != goal_state) {
+            var timer = i32.load(persistence.ptr as ref, ((station) * 4) as u32) + 1
+            i32.store(persistence.ptr as ref, timer, ((station) * 4) as u32)
+            if (timer >= 2 + (station % 5)) {
+              i32.store(state_at.ptr as ref, goal_state, ((station) * 4) as u32)
+              i32.store(persistence.ptr as ref, 0, ((station) * 4) as u32)
+              digest = mix(digest, 192 * t + 3 * station + goal_state)
+            }
+          } else {
+            i32.store(persistence.ptr as ref, 0, ((station) * 4) as u32)
+          }
+        }
+        station = station + 1
+        continue
+      }
+      t = t + 1
+      continue
+    }
+    station = 0
+    loop {
+      if ((station < 64) == false) { break }
+      digest = mix(digest, i32.load(faults.ptr as ref, ((station) * 4) as u32))
+      digest = mix(digest, i32.load(filtered.ptr as ref, ((station) * 4) as u32))
+      station = station + 1
+      continue
+    }
+    installation = installation + 1
+    continue
+  }
+  digest
+}

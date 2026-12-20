@@ -1,0 +1,118 @@
+#[memory_limits{ min_pages: 3, max_pages: 3 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion.
+const queue_head_base: u32 = 0;
+const queue_tail_base: u32 = 32;
+const remaining_base: u32 = 64;
+const arrival_base: u32 = 32836;
+const next_ticket_base: u32 = 65608;
+const promoted_base: u32 = 98380;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut desk: i32 = 0;
+  loop {
+    if (!(desk < 34)) { break };
+    local mut queue_id: i32 = 0;
+    loop {
+      if (!(queue_id < 8)) { break };
+      scratch_cell(queue_head_base, queue_id).* = 0;
+      scratch_cell(queue_tail_base, queue_id).* = 0;
+      queue_id = queue_id + 1;
+    };
+    local mut next_id: i32 = 1;
+    local mut tick: i32 = 0;
+    local mut finished: i32 = 0;
+    local mut waiting: i32 = 0;
+    loop {
+      if (!(tick < 4880)) { break };
+      if ((tick * 19 + desk * 17) % 13 < 4) {
+        local mut ticket: i32 = next_id;
+        next_id = next_id + 1;
+        queue_id = (ticket * 71 + (ticket / 17) * 53 + desk * 31) % 8;
+        scratch_cell(remaining_base, ticket).* = 1 + (ticket * 43 + desk * 17) % 13;
+        scratch_cell(arrival_base, ticket).* = tick;
+        scratch_cell(promoted_base, ticket).* = 0;
+        scratch_cell(next_ticket_base, ticket).* = 0;
+        if (scratch_cell(queue_head_base, queue_id).* == 0) {
+          scratch_cell(queue_head_base, queue_id).* = ticket;
+        } else {
+          local mut tail_pos: i32 = scratch_cell(queue_tail_base, queue_id).*;
+          scratch_cell(next_ticket_base, tail_pos).* = ticket;
+        };
+        scratch_cell(queue_tail_base, queue_id).* = ticket;
+      };
+      queue_id = 7;
+      loop {
+        if (!(queue_id > 0)) { break };
+        local mut ticket: i32 = scratch_cell(queue_head_base, queue_id).*;
+        if (ticket > 0 && tick - scratch_cell(arrival_base, ticket).* > 240 - 17 * queue_id) {
+          scratch_cell(queue_head_base, queue_id).* = scratch_cell(next_ticket_base, ticket).*;
+          if (scratch_cell(queue_head_base, queue_id).* == 0) {
+            scratch_cell(queue_tail_base, queue_id).* = 0;
+          };
+          scratch_cell(next_ticket_base, ticket).* = 0;
+          scratch_cell(promoted_base, ticket).* = scratch_cell(promoted_base, ticket).* + 1;
+          local mut faster: i32 = queue_id - 1;
+          if (scratch_cell(queue_head_base, faster).* == 0) {
+            scratch_cell(queue_head_base, faster).* = ticket;
+          } else {
+            local mut tail_pos: i32 = scratch_cell(queue_tail_base, faster).*;
+            scratch_cell(next_ticket_base, tail_pos).* = ticket;
+          };
+          scratch_cell(queue_tail_base, faster).* = ticket;
+        };
+        queue_id = queue_id - 1;
+      };
+      queue_id = 0;
+      local mut scheduled: i32 = 0;
+      loop {
+        if (!(queue_id < 8 && scheduled == 0)) { break };
+        if (scratch_cell(queue_head_base, queue_id).* != 0) {
+          scheduled = queue_id + 1;
+        };
+        queue_id = queue_id + 1;
+      };
+      if (scheduled > 0) {
+        queue_id = scheduled - 1;
+        local mut ticket: i32 = scratch_cell(queue_head_base, queue_id).*;
+        scratch_cell(remaining_base, ticket).* = scratch_cell(remaining_base, ticket).* - 1;
+        scratch_cell(queue_head_base, queue_id).* = scratch_cell(next_ticket_base, ticket).*;
+        if (scratch_cell(queue_head_base, queue_id).* == 0) {
+          scratch_cell(queue_tail_base, queue_id).* = 0;
+        };
+        if (scratch_cell(remaining_base, ticket).* == 0) {
+          finished = finished + 1;
+          waiting = waiting + tick - scratch_cell(arrival_base, ticket).*;
+          digest = mix(digest, ticket);
+          digest = mix(digest, scratch_cell(promoted_base, ticket).*);
+        } else {
+          scratch_cell(next_ticket_base, ticket).* = 0;
+          if (scratch_cell(queue_head_base, queue_id).* == 0) {
+            scratch_cell(queue_head_base, queue_id).* = ticket;
+          } else {
+            local mut tail_pos: i32 = scratch_cell(queue_tail_base, queue_id).*;
+            scratch_cell(next_ticket_base, tail_pos).* = ticket;
+          };
+          scratch_cell(queue_tail_base, queue_id).* = ticket;
+        };
+      };
+      tick = tick + 1;
+    };
+    digest = mix(digest, finished);
+    digest = mix(digest, waiting);
+    desk = desk + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

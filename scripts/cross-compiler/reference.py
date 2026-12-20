@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent result model for glorp's cross-compiler fixtures."""
 
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import defaultdict, deque
 from functools import lru_cache
 from heapq import heappop, heappush
@@ -884,7 +884,7 @@ def facility_skyline_envelope():
 
 
 def kinematic_trajectory_resample():
-    from bisect import bisect_right
+    from bisect import bisect_left, bisect_right
     from itertools import accumulate
 
     def quot(value, divisor):
@@ -1734,6 +1734,488 @@ def warehouse_pick_route():
         yield sum(distances[a][b] for a, b in zip(route, route[1:] + route[:1]))
 
 
+def telemetry_prefix_code():
+    from collections import Counter
+    for segment in range(30):
+        source = [(3 * i + 11 * segment + 17 * (i // 13)) % 19 if i % 7 < 4
+                  else (71 * i + 17 * segment + 13 * (i // 19)) % 64 for i in range(1024)]
+        counts = Counter(source)
+        queue = []
+        for symbol, weight in counts.items():
+            heappush(queue, (weight, symbol))
+        next_id = 64
+        cost = 0
+        while len(queue) > 1:
+            first, _ = heappop(queue)
+            second, _ = heappop(queue)
+            cost += first + second
+            heappush(queue, (first + second, next_id))
+            next_id += 1
+        yield from source
+        yield cost
+
+
+def pareto_resource_selection():
+    for scenario in range(38):
+        options = [((47 * item + 31 * (item // 19) + 53 * scenario) % 128,
+                    (13 * item + 17 * (item // 29) + 79 * scenario) % 128,
+                    (37 * item + 13 * (item // 11) + 43 * scenario) % 256) for item in range(1, 1025)]
+        front = []
+        for option in sorted(set(options)):
+            price, delay, watts = option
+            if not any(p <= price and d <= delay and w <= watts for p, d, w in front):
+                front.append(option)
+        accepted = set(front)
+        for item, (price, delay, watts) in enumerate(options, start=1):
+            if (price, delay, watts) in accepted:
+                yield item
+                yield 256 * delay + watts
+        yield scenario
+
+
+def tiled_matrix_accumulation():
+    for run in range(18):
+        left = [[(47 * row + 71 * col + 31 * (row // 7) * (col // 11) + 19 * run) % 117 - 57
+                 for col in range(64)] for row in range(48)]
+        right = [[(71 * row + 31 * col + 19 * (row // 9) * (col // 7) + 31 * run) % 117 - 57
+                  for col in range(64)] for row in range(48)]
+        for vector in left:
+            output = [sum(x * y for x, y in zip(vector, other)) for other in right]
+            yield max(map(abs, output))
+            yield sum(output) + 11_000_000
+
+
+def geofence_union_area():
+    for zone in range(30):
+        occupied = set()
+        for item in range(512):
+            left = (73 * item + 47 * (item // 17) + 37 * zone) % 256
+            lower = (31 * item + 13 * (item // 19) + 71 * zone) % 192
+            right = min(256, left + 1 + (19 * item + 17 * zone) % 27)
+            upper = min(192, lower + 1 + (83 * item + 41 * zone) % 19)
+            occupied.update((x, y) for x in range(left, right) for y in range(lower, upper))
+        yield len(occupied)
+        yield sum((x + dx, y + dy) not in occupied for x, y in occupied
+                  for dx, dy in ((0, -1), (0, 1), (1, 0), (-1, 0)))
+
+
+def image_row_predictor_selection():
+    def predictor(mode, a, b, c):
+        target = a + b - c
+        nearest = min((a, b, c), key=lambda value: abs(value - target))
+        return (0, a, b, (a + b) // 2, nearest)[mode]
+
+    for frame in range(24):
+        raster = [[(13 * x + 7 * y + 17 * frame) % 256 if (x // 16 + y // 17 + frame) % 3 == 0
+                   else (31 * x + 43 * y + 71 * (x // 9) * (y // 7) + 41 * frame) % 256
+                   for x in range(64)] for y in range(64)]
+        prior = [0] * 64
+        for row in raster:
+            costs = [0] * 5
+            for a, b, c, pixel in zip([0, *row], prior, [0, *prior], row):
+                for mode in range(5):
+                    error = (pixel - predictor(mode, a, b, c)) % 256
+                    costs[mode] += min(error, 256 - error)
+            yield min(range(5), key=costs.__getitem__)
+            prior = row
+        for row in raster:
+            yield from row
+
+
+def column_patched_bitpacking():
+    for page in range(32):
+        values = [(73 * pos + 97 * page + 191 * (pos // 31)) % (31 + 29 * ((pos // 128 + page) % 13))
+                  + (5300 + (131 * pos + 173 * page) % 32768 if (31 * pos + 13 * page) % 97 < 4 else 0)
+                  for pos in range(2048)]
+        bit_count = 0
+        exceptions = 0
+        for i in range(0, 2048, 64):
+            widths = sorted(value.bit_length() for value in values[i:i + 64])
+            width = widths[55]
+            bit_count += 64 * width
+            exceptions += sum(used > width for used in widths)
+        yield bit_count
+        yield exceptions
+        yield from values
+
+
+def robot_arm_waypoint_follow():
+    sin24 = (0, 265, 512, 724, 887, 989, 1024, 989, 887, 724, 512, 265,
+             0, -265, -512, -724, -887, -989, -1024, -989, -887, -724, -512, -265)
+    def positions(angles):
+        cumulative = (angles[0], angles[0] + angles[1], sum(angles))
+        coords = [sum(length * sin24[(angle + offset) % 24] for length, angle in zip((83, 61, 43), cumulative))
+                  for offset in (6, 0)]
+        return tuple(v // 1024 if v >= 0 else -(-v // 1024) for v in coords)
+
+    for cell in range(34):
+        pose = [0, 0, 0]
+        for waypoint in range(160):
+            target = ((71 * waypoint + 19 * (waypoint // 17) + 83 * cell) % 273 - 136,
+                      (119 * waypoint + 31 * (waypoint // 11) + 53 * cell) % 273 - 136)
+            def error(angles):
+                return sum((a - b) ** 2 for a, b in zip(positions(angles), target))
+            for _ in range(9):
+                best = (error(pose), pose)
+                for joint in range(3):
+                    for move in (-1, 1):
+                        candidate = pose.copy()
+                        candidate[joint] = (candidate[joint] + move) % 24
+                        cost = error(candidate) + 1
+                        if cost < best[0]:
+                            best = cost, candidate
+                if best[1] == pose:
+                    break
+                pose = best[1]
+            yield 576 * pose[0] + 24 * pose[1] + pose[2]
+            yield error(pose)
+
+
+def document_window_keyword_cover():
+    from collections import Counter
+    for volume in range(26):
+        terms = [(23 * pos + 73 * (pos // 11) + 19 * volume + (pos // 91) * volume) % 64
+                 for pos in range(2048)]
+        occurrences = [[] for _ in range(64)]
+        for i, term in enumerate(terms):
+            occurrences[term].append(i)
+        for request in range(80):
+            required = Counter((137 * request + 71 * keyword + 31 * (keyword // 3) + 97 * volume) % 64
+                               for keyword in range(5 + request % 11))
+            best = 2049, 2048
+            for start, term in enumerate(terms):
+                if term not in required:
+                    continue
+                end = start
+                for word, needed in required.items():
+                    indexes = occurrences[word]
+                    target = bisect_left(indexes, start) + needed - 1
+                    if target >= len(indexes):
+                        break
+                    end = max(end, indexes[target])
+                else:
+                    best = min(best, (end - start + 1, start))
+            yield best[1]
+            yield best[0]
+
+
+def sliding_counting_filter():
+    from collections import Counter
+    for site in range(30):
+        window = deque()
+        exact = Counter()
+        hashes = Counter()
+        predicted = duplicate = false_positive = 0
+
+        def projections(device):
+            return ((73 * device + 31 * (device // 13) + 29 * site) % 1024,
+                    (19 * device + 47 * (device // 31) + 17 * site) % 1024,
+                    (47 * device + 73 * (device // 11) + 13 * site) % 1024)
+
+        for packet in range(8192):
+            if len(window) == 384:
+                prior = window.popleft()
+                exact[prior] -= 1
+                hashes.subtract(projections(prior))
+            device = (193 * packet + 71 * (packet // 17) + 83 * site) % 4096
+            if (71 * packet + 29 * site) % 83 < 34:
+                device = (53 * packet + 71 * (packet // 23) + 17 * site) % 384
+            projected = projections(device)
+            exists = exact[device] > 0
+            would_hit = all(hashes[value] > 0 for value in projected)
+            predicted += would_hit
+            duplicate += exists
+            false_positive += would_hit and not exists
+            window.append(device)
+            exact[device] += 1
+            hashes.update(projected)
+            if packet % 67 == 0:
+                yield predicted
+                yield duplicate
+                yield false_positive
+        yield predicted
+        yield duplicate
+        yield false_positive
+
+
+def preemptive_ticket_dispatch():
+    for desk in range(34):
+        queues = [deque() for _ in range(8)]
+        next_id = 1
+        finished = waiting = 0
+        for tick in range(4880):
+            if (19 * tick + 17 * desk) % 13 < 4:
+                tier = (71 * next_id + 53 * (next_id // 17) + 31 * desk) % 8
+                queues[tier].append([next_id, tick, 1 + (43 * next_id + 17 * desk) % 13, 0])
+                next_id += 1
+            for tier in range(7, 0, -1):
+                if queues[tier] and tick - queues[tier][0][1] > 240 - 17 * tier:
+                    ticket = queues[tier].popleft()
+                    ticket[3] += 1
+                    queues[tier - 1].append(ticket)
+            for queue in queues:
+                if not queue:
+                    continue
+                ticket = queue.popleft()
+                ticket[2] -= 1
+                if ticket[2]:
+                    queue.append(ticket)
+                else:
+                    finished += 1
+                    waiting += tick - ticket[1]
+                    yield ticket[0]
+                    yield ticket[3]
+                break
+        yield finished
+        yield waiting
+
+
+def inverted_posting_rank_select():
+    from bisect import insort
+    for index in range(32):
+        documents = [doc for doc in range(6144) if (83 * doc + 193 * (doc // 17) + 71 * index) % 109 < 37]
+        for query in range(3072):
+            doc = (193 * query + 83 * (query // 71) + 137 * index) % 6144
+            if query % 4 == 1:
+                position = bisect_left(documents, doc)
+                if position < len(documents) and documents[position] == doc:
+                    del documents[position]
+                else:
+                    insort(documents, doc)
+            elif query % 4 == 2:
+                yield documents[(181 * query + 173 * index) % len(documents)]
+            else:
+                yield bisect_left(documents, doc)
+        yield len(documents)
+
+
+def vision_convolution_inference():
+    for image in range(24):
+        tensor = [[[(71 * x + 43 * y + 11 * (x // 7) * (y // 5) + 37 * image + 53 * channel) % 127 - 63
+                    for channel in range(3)] for x in range(24)] for y in range(24)]
+        kernel = [(19 * i + 3 * image + 7 * (i // 17)) % 17 - 8 for i in range(162)]
+        convolution = []
+        for y in range(22):
+            row = []
+            for x in range(22):
+                outputs = []
+                for group in range(6):
+                    weighted = (71 * group + 31 * image) % 256 - 128
+                    for dy in range(3):
+                        for dx in range(3):
+                            weighted += sum(tensor[y + dy][x + dx][channel]
+                                            * kernel[27 * group + 9 * channel + 3 * dy + dx]
+                                            for channel in range(group % 2, 3, 2))
+                    outputs.append(min(255, max(0, weighted // 16)))
+                row.append(outputs)
+            convolution.append(row)
+        for y in range(0, 22, 2):
+            for x in range(0, 22, 2):
+                features = [convolution[y + dy][x + dx] for dy in (0, 1) for dx in (0, 1)]
+                yield from map(max, zip(*features))
+
+
+def route_prefix_longest_match():
+    for zone in range(32):
+        prefixes = [dict() for _ in range(17)]
+        for entry in range(432):
+            address = (9337 * entry + 9871 * (entry // 17) + 9677 * zone) % 65536
+            length = 3 + (37 * entry + 19 * (entry // 23) + 13 * zone) % 14
+            prefixes[length][address >> (16 - length)] = 1 + (113 * entry + 71 * zone) % 251
+        for query in range(3072):
+            address = (9311 * query + 673 * (query // 19) + 397 * zone) % 65536
+            for length in range(16, 0, -1):
+                gateway = prefixes[length].get(address >> (16 - length))
+                if gateway is not None:
+                    yield 32 * gateway + length
+                    break
+            else:
+                yield 0
+
+
+def sparse_bandwidth_reorder():
+    for mesh in range(24):
+        adjacency = [[] for _ in range(384)]
+        edges = []
+        for vertex in range(384):
+            for side in range(3):
+                destination = ((vertex + 1) if side == 0 else
+                               vertex + 1 + (vertex * (side + 7) + 13 * mesh + 17 * side) % 79) % 384
+                adjacency[vertex].append(destination)
+                adjacency[destination].append(vertex)
+                edges.append((vertex, destination))
+        degree = [len(edges_at) for edges_at in adjacency]
+        root = min(range(384), key=degree.__getitem__)
+        order = [root]
+        seen = {root}
+        for vertex in order:
+            additions = sorted(set(adjacency[vertex]) - seen, key=lambda item: (degree[item], item))
+            order.extend(additions)
+            seen.update(additions)
+        positions = {vertex: i for i, vertex in enumerate(order)}
+        differences = [abs(positions[a] - positions[b]) for a, b in edges]
+        yield max(abs(a - b) for a, b in edges)
+        yield max(differences)
+        yield 2 * sum(differences)
+
+
+def sensor_alarm_hysteresis():
+    for installation in range(28):
+        calibration = [100 + (97 * station + 71 * installation) % 281 for station in range(64)]
+        smoothed = calibration[:]
+        modes = [0] * 64
+        held = [0] * 64
+        failures = [0] * 64
+        for t in range(768):
+            for station, center in enumerate(calibration):
+                if (47 * station + 37 * installation + 31 * t) % 87 < 3:
+                    failures[station] += 1
+                    continue
+                phase = (17 * t + 31 * station + 71 * installation) % 157
+                sample = center + (71 * t + 19 * (t // 27) + 31 * station) % 67 - 31
+                if phase > 91:
+                    sample += 81 + (13 * phase + 17 * station) % 61
+                value = (3 * smoothed[station] + sample) // 4
+                smoothed[station] = value
+                previous = modes[station]
+                difference = value - center
+                if previous == 0:
+                    candidate = int(difference >= 62)
+                elif previous == 1:
+                    candidate = 2 if difference >= 94 else int(difference >= 45)
+                else:
+                    candidate = 1 if difference < 75 else 2
+                if candidate == previous:
+                    held[station] = 0
+                else:
+                    held[station] += 1
+                    if held[station] >= 2 + station % 5:
+                        modes[station] = candidate
+                        held[station] = 0
+                        yield 192 * t + 3 * station + candidate
+        for state in zip(failures, smoothed):
+            yield from state
+
+
+def robust_camera_offset():
+    for frame in range(34):
+        dx = (17 * frame + 41) % 73 - 36
+        dy = (19 * frame + 71) % 85 - 42
+        shifts = []
+        for index in range(288):
+            if (71 * index + 13 * frame) % 97 < 27:
+                a = (71 * index + 13 * frame) % 119 - 59
+                b = (37 * index + 73 * frame) % 139 - 69
+            else:
+                a = (37 * index + 31 * frame + 19 * (index // 17)) % 11 - 5
+                b = (47 * index + 43 * frame + 31 * (index // 19)) % 13 - 6
+            shifts.append((dx + a, dy + b))
+        options = []
+        for trial in range(80):
+            x, y = shifts[(71 * trial + 31 * frame) % 288]
+            inliers = [(a, b, error) for a, b in shifts if (error := (a - x) ** 2 + (b - y) ** 2) <= 113]
+            options.append((-len(inliers), sum(item[2] for item in inliers), trial, inliers))
+        negative, cost, _, inliers = min(options)
+        sx = sum(a for a, _, _ in inliers)
+        sy = sum(b for _, b, _ in inliers)
+        count = -negative
+        yield 1024 + (sx // count if sx >= 0 else -(-sx // count))
+        yield 1024 + (sy // count if sy >= 0 else -(-sy // count))
+        yield count
+        yield cost
+
+
+def assembly_expression_parser():
+    for plant in range(30):
+        total = counts = deepest = 0
+        for batch in range(128):
+            layers = 1 + (37 * batch + 13 * plant) % 9
+            cost = leaves = 0
+            deepest = max(deepest, layers)
+            for level in reversed(range(layers)):
+                multiplier = 1 + (7 * batch + 17 * level + 13 * plant) % 3
+                entry = 13 + (19 * batch + 31 * level + 43 * plant) % 113
+                exit_cost = 21 + (17 * batch + 13 * level + 37 * plant) % 107
+                cost = (entry + cost + exit_cost) * multiplier
+                leaves = (leaves + 2) * multiplier
+            yield cost
+            yield leaves
+            total += cost
+            counts += leaves
+        yield total % 16_777_213
+        yield counts
+        yield deepest
+
+
+def scene_aabb_ray_candidates():
+    for scene in range(26):
+        occluders = []
+        for item in range(256):
+            x = (item // 16 % 4) * 128 + (97 * item + 71 * scene) % 113
+            y = (item // 64 % 4) * 128 + (71 * item + 97 * scene) % 113
+            occluders.append((x, y, x + 4 + (43 * item + 17 * scene) % 29,
+                              y + 4 + (37 * item + 23 * scene) % 25))
+        for ray in range(320):
+            x = (29 * ray + 47 * scene) % 99
+            y = (31 * ray + 67 * scene + 13 * (ray // 17)) % 512
+            gradient = (53 * ray + 23 * scene) % 145 - 72
+            candidates = []
+            for item, (left, bottom, right, top) in enumerate(occluders, start=1):
+                origin = max(left, x)
+                if origin > right:
+                    continue
+                levels = [64 * y + gradient * (edge - x) for edge in (origin, right)]
+                if max(levels) >= 64 * bottom and min(levels) <= 64 * top:
+                    candidates.append(item)
+            yield len(candidates)
+            yield sum(candidates)
+
+
+def rolling_median_deglitch():
+    from bisect import insort
+    for channel in range(28):
+        current = deque()
+        ordered = []
+        events = 0
+        for index in range(4096):
+            sample = 80 + (19 * (index // 17) + 17 * channel) % 95
+            sample += (97 * index + 73 * channel) % 37 - 18
+            if (53 * index + 47 * channel + 19 * (index // 13)) % 83 < 6:
+                sample = (97 * index + 19 * channel) % 256
+            if len(current) == 128:
+                del ordered[bisect_left(ordered, current.popleft())]
+            current.append(sample)
+            insort(ordered, sample)
+            median = ordered[(len(ordered) - 1) // 2]
+            repair = abs(sample - median) > 43 + channel % 11
+            events += repair
+            yield median if repair else sample
+        yield events
+
+
+def survey_polyline_decimation():
+    for survey in range(42):
+        samples = []
+        for point in range(512):
+            phase = point * (3 + survey % 5) % 190
+            samples.append(min(phase, 190 - phase) * (2 + point // 113 % 3) + (19 * point + 23 * survey) % 27)
+
+        def split(start, stop):
+            dx, dy = stop - start, samples[stop] - samples[start]
+            threshold = (4 + survey % 14) * (dx + abs(dy))
+            if dx > 1:
+                pivot = max(range(start + 1, stop), key=lambda p: abs(dx * (samples[p] - samples[start]) - dy * (p - start)))
+                if abs(dx * (samples[pivot] - samples[start]) - dy * (pivot - start)) > threshold:
+                    yield from split(start, pivot)
+                    yield from split(pivot, stop)
+                    return
+            yield start
+
+        for point in (*split(0, 511), 511):
+            yield point
+            yield samples[point]
+
+
 if __name__ == '__main__':
     import sys
     sys.setrecursionlimit(4000)
@@ -1754,5 +2236,10 @@ if __name__ == '__main__':
               heat_exchanger_diffusion, texture_mip_sampler, work_stealing_scheduler, netlist_ternary_propagation,
               pipe_network_maxflow, texture_atlas_placement, time_window_event_join, document_suffix_index,
               catalog_cooccurrence_ranking, subpixel_depth_raster, video_block_motion_search, morphological_mask_cleanup,
-              cluster_centroid_refinement, decision_forest_inference, supply_bill_materials, warehouse_pick_route)
+              cluster_centroid_refinement, decision_forest_inference, supply_bill_materials, warehouse_pick_route,
+              telemetry_prefix_code, pareto_resource_selection, tiled_matrix_accumulation, geofence_union_area,
+              image_row_predictor_selection, column_patched_bitpacking, robot_arm_waypoint_follow, document_window_keyword_cover,
+              sliding_counting_filter, preemptive_ticket_dispatch, inverted_posting_rank_select, vision_convolution_inference,
+              route_prefix_longest_match, sparse_bandwidth_reorder, sensor_alarm_hysteresis, robust_camera_offset,
+              assembly_expression_parser, scene_aabb_ray_candidates, rolling_median_deglitch, survey_polyline_decimation)
     print(json.dumps({fn.__name__.replace('_', '-'): str(checksum(fn())) for fn in models}, indent=2))

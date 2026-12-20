@@ -1,0 +1,93 @@
+// Tracks duplicate sensor sessions with three counting-filter projections and an exact active-window audit.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 30 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let site: i32 = fixture.index
+      let pos: i32 = 0
+      while pos < 1024 {
+        mem_store_i32(1066500 + 4 * (pos), 0)
+        pos = (pos + 1)
+      }
+      pos = 0
+      while pos < 4096 {
+        mem_store_i32(1050116 + 4 * (pos), 0)
+        pos = (pos + 1)
+      }
+      let packet: i32 = 0
+      let predicted: i32 = 0
+      let duplicate: i32 = 0
+      let false_positive: i32 = 0
+      while packet < 8192 {
+        let slot: i32 = (packet % 384)
+        if packet >= 384 {
+          let previous_id: i32 = mem_load_i32(1048580 + 4 * (slot))
+          let a: i32 = ((((previous_id * 73) + ((previous_id / 13) * 31)) + (site * 29)) % 1024)
+          let b: i32 = ((((previous_id * 19) + ((previous_id / 31) * 47)) + (site * 17)) % 1024)
+          let c: i32 = ((((previous_id * 47) + ((previous_id / 11) * 73)) + (site * 13)) % 1024)
+          mem_store_i32(1066500 + 4 * (a), (mem_load_i32(1066500 + 4 * (a)) - 1))
+          mem_store_i32(1066500 + 4 * (b), (mem_load_i32(1066500 + 4 * (b)) - 1))
+          mem_store_i32(1066500 + 4 * (c), (mem_load_i32(1066500 + 4 * (c)) - 1))
+          mem_store_i32(1050116 + 4 * (previous_id), (mem_load_i32(1050116 + 4 * (previous_id)) - 1))
+        }
+        let device_id: i32 = ((((packet * 193) + ((packet / 17) * 71)) + (site * 83)) % 4096)
+        if (((packet * 71) + (site * 29)) % 83) < 34 {
+          device_id = ((((packet * 53) + ((packet / 23) * 71)) + (site * 17)) % 384)
+        }
+        let a_2: i32 = ((((device_id * 73) + ((device_id / 13) * 31)) + (site * 29)) % 1024)
+        let b_2: i32 = ((((device_id * 19) + ((device_id / 31) * 47)) + (site * 17)) % 1024)
+        let c_2: i32 = ((((device_id * 47) + ((device_id / 11) * 73)) + (site * 13)) % 1024)
+        if (mem_load_i32(1066500 + 4 * (a_2)) > 0 and mem_load_i32(1066500 + 4 * (b_2)) > 0 and mem_load_i32(1066500 + 4 * (c_2)) > 0) {
+          predicted = (predicted + 1)
+          if mem_load_i32(1050116 + 4 * (device_id)) == 0 {
+            false_positive = (false_positive + 1)
+          }
+        }
+        if mem_load_i32(1050116 + 4 * (device_id)) > 0 {
+          duplicate = (duplicate + 1)
+        }
+        mem_store_i32(1066500 + 4 * (a_2), (mem_load_i32(1066500 + 4 * (a_2)) + 1))
+        mem_store_i32(1066500 + 4 * (b_2), (mem_load_i32(1066500 + 4 * (b_2)) + 1))
+        mem_store_i32(1066500 + 4 * (c_2), (mem_load_i32(1066500 + 4 * (c_2)) + 1))
+        mem_store_i32(1050116 + 4 * (device_id), (mem_load_i32(1050116 + 4 * (device_id)) + 1))
+        mem_store_i32(1048580 + 4 * (slot), device_id)
+        if (packet % 67) == 0 {
+          digest = mix(digest, predicted)
+          digest = mix(digest, duplicate)
+          digest = mix(digest, false_positive)
+        }
+        packet = (packet + 1)
+      }
+      digest = mix(digest, predicted)
+      digest = mix(digest, duplicate)
+      digest = mix(digest, false_positive)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

@@ -1,0 +1,94 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Estimates camera translation from sparse feature correspondences with bounded-consensus scoring and a robust refinement.
+const delta_x_base: u32 = 0;
+const delta_y_base: u32 = 1152;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut frame: i32 = 0;
+  loop {
+    if (!(frame < 34)) { break };
+    local mut original_x: i32 = (frame * 17 + 41) % 73 - 36;
+    local mut original_y: i32 = (frame * 19 + 71) % 85 - 42;
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 288)) { break };
+      local mut nx: i32 = (i * 37 + frame * 31 + (i / 17) * 19) % 11 - 5;
+      local mut ny: i32 = (i * 47 + frame * 43 + (i / 19) * 31) % 13 - 6;
+      if ((i * 71 + frame * 13) % 97 < 27) {
+        nx = (i * 71 + frame * 13) % 119 - 59;
+        ny = (i * 37 + frame * 73) % 139 - 69;
+      };
+      scratch_cell(delta_x_base, i).* = original_x + nx;
+      scratch_cell(delta_y_base, i).* = original_y + ny;
+      i = i + 1;
+    };
+    local mut trial: i32 = 0;
+    local mut inlier_best: i32 = 0;
+    local mut cost_best: i32 = 10000000;
+    local mut pick_x: i32 = 0;
+    local mut pick_y: i32 = 0;
+    loop {
+      if (!(trial < 80)) { break };
+      local mut candidate: i32 = (trial * 71 + frame * 31) % 288;
+      local mut x: i32 = scratch_cell(delta_x_base, candidate).*;
+      local mut y: i32 = scratch_cell(delta_y_base, candidate).*;
+      local mut count: i32 = 0;
+      local mut cost: i32 = 0;
+      i = 0;
+      loop {
+        if (!(i < 288)) { break };
+        local mut dx: i32 = scratch_cell(delta_x_base, i).* - x;
+        local mut dy: i32 = scratch_cell(delta_y_base, i).* - y;
+        local mut error_value: i32 = dx * dx + dy * dy;
+        if (error_value <= 113) {
+          count = count + 1;
+          cost = cost + error_value;
+        };
+        i = i + 1;
+      };
+      if (count > inlier_best || (count == inlier_best && cost < cost_best)) {
+        inlier_best = count;
+        cost_best = cost;
+        pick_x = x;
+        pick_y = y;
+      };
+      trial = trial + 1;
+    };
+    local mut sum_x: i32 = 0;
+    local mut sum_y: i32 = 0;
+    i = 0;
+    loop {
+      if (!(i < 288)) { break };
+      local mut x: i32 = scratch_cell(delta_x_base, i).*;
+      local mut y: i32 = scratch_cell(delta_y_base, i).*;
+      local mut dx: i32 = x - pick_x;
+      local mut dy: i32 = y - pick_y;
+      if (dx * dx + dy * dy <= 113) {
+        sum_x = sum_x + x;
+        sum_y = sum_y + y;
+      };
+      i = i + 1;
+    };
+    local mut center_x: i32 = sum_x / inlier_best;
+    local mut center_y: i32 = sum_y / inlier_best;
+    digest = mix(digest, center_x + 1024);
+    digest = mix(digest, center_y + 1024);
+    digest = mix(digest, inlier_best);
+    digest = mix(digest, cost_best);
+    frame = frame + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

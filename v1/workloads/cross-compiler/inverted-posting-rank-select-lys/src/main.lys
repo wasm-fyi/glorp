@@ -1,0 +1,95 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Updates an inverted posting bitmap and answers offset ranks and selected document positions.
+val posting = bytes(24576 as u32)
+val block_count = bytes(384 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var index_id = 0
+  loop {
+    if ((index_id < 32) == false) { break }
+    var group = 0
+    var total = 0
+    loop {
+      if ((group < 96) == false) { break }
+      i32.store(block_count.ptr as ref, 0, ((group) * 4) as u32)
+      var local_pos = 0
+      loop {
+        if ((local_pos < 64) == false) { break }
+        var doc = group * 64 + local_pos
+        var match_id = 0
+        if ((doc * 83 + (doc / 17) * 193 + index_id * 71) % 109 < 37) {
+          match_id = 1
+        }
+        i32.store(posting.ptr as ref, match_id, ((doc) * 4) as u32)
+        i32.store(block_count.ptr as ref, i32.load(block_count.ptr as ref, ((group) * 4) as u32) + match_id, ((group) * 4) as u32)
+        total = total + match_id
+        local_pos = local_pos + 1
+        continue
+      }
+      group = group + 1
+      continue
+    }
+    var query_id = 0
+    loop {
+      if ((query_id < 3072) == false) { break }
+      var doc = (query_id * 193 + (query_id / 71) * 83 + index_id * 137) % 6144
+      group = doc / 64
+      if (query_id % 4 == 1) {
+        var difference = 1 - 2 * i32.load(posting.ptr as ref, ((doc) * 4) as u32)
+        i32.store(posting.ptr as ref, 1 - i32.load(posting.ptr as ref, ((doc) * 4) as u32), ((doc) * 4) as u32)
+        i32.store(block_count.ptr as ref, i32.load(block_count.ptr as ref, ((group) * 4) as u32) + difference, ((group) * 4) as u32)
+        total = total + difference
+      } else if (query_id % 4 == 2) {
+        var wanted = 1 + (query_id * 181 + index_id * 173) % total
+        group = 0
+        var advancing = 1
+        loop {
+          if ((advancing > 0) == false) { break }
+          if (wanted > i32.load(block_count.ptr as ref, ((group) * 4) as u32)) {
+            wanted = wanted - i32.load(block_count.ptr as ref, ((group) * 4) as u32)
+            group = group + 1
+          } else {
+            advancing = 0
+          }
+          continue
+        }
+        doc = group * 64
+        loop {
+          if ((wanted > 0) == false) { break }
+          wanted = wanted - i32.load(posting.ptr as ref, ((doc) * 4) as u32)
+          doc = doc + 1
+          continue
+        }
+        digest = mix(digest, doc - 1)
+      } else {
+        var earlier = 0
+        var rank = 0
+        loop {
+          if ((earlier < group) == false) { break }
+          rank = rank + i32.load(block_count.ptr as ref, ((earlier) * 4) as u32)
+          earlier = earlier + 1
+          continue
+        }
+        var cursor = group * 64
+        loop {
+          if ((cursor < doc) == false) { break }
+          rank = rank + i32.load(posting.ptr as ref, ((cursor) * 4) as u32)
+          cursor = cursor + 1
+          continue
+        }
+        digest = mix(digest, rank)
+      }
+      query_id = query_id + 1
+      continue
+    }
+    digest = mix(digest, total)
+    index_id = index_id + 1
+    continue
+  }
+  digest
+}

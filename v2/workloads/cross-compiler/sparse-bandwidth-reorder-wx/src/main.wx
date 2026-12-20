@@ -1,0 +1,147 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Reorders sparse mesh rows with degree-sorted breadth-first passes and measures the resulting matrix bandwidth.
+const head_edge_base: u32 = 0;
+const edge_next_base: u32 = 1536;
+const target_node_base: u32 = 13824;
+const degrees_base: u32 = 26112;
+const order_id_base: u32 = 27648;
+const queue_base: u32 = 29184;
+const candidates_base: u32 = 30720;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut mesh_case: i32 = 0;
+  loop {
+    if (!(mesh_case < 24)) { break };
+    local mut vertex: i32 = 0;
+    loop {
+      if (!(vertex < 384)) { break };
+      scratch_cell(head_edge_base, vertex).* = 0;
+      scratch_cell(degrees_base, vertex).* = 0;
+      scratch_cell(order_id_base, vertex).* = -1;
+      vertex = vertex + 1;
+    };
+    local mut edge: i32 = 0;
+    vertex = 0;
+    loop {
+      if (!(vertex < 384)) { break };
+      local mut side_no: i32 = 0;
+      loop {
+        if (!(side_no < 3)) { break };
+        local mut destination: i32 = (vertex + 1 + (vertex * (side_no + 7) + mesh_case * 13 + side_no * 17) % 79) % 384;
+        if (side_no == 0) {
+          destination = (vertex + 1) % 384;
+        };
+        scratch_cell(target_node_base, edge).* = destination;
+        scratch_cell(edge_next_base, edge).* = scratch_cell(head_edge_base, vertex).*;
+        scratch_cell(head_edge_base, vertex).* = edge + 1;
+        scratch_cell(target_node_base, edge + 1).* = vertex;
+        scratch_cell(edge_next_base, edge + 1).* = scratch_cell(head_edge_base, destination).*;
+        scratch_cell(head_edge_base, destination).* = edge + 2;
+        scratch_cell(degrees_base, vertex).* = scratch_cell(degrees_base, vertex).* + 1;
+        scratch_cell(degrees_base, destination).* = scratch_cell(degrees_base, destination).* + 1;
+        edge = edge + 2;
+        side_no = side_no + 1;
+      };
+      vertex = vertex + 1;
+    };
+    local mut root: i32 = 0;
+    vertex = 1;
+    loop {
+      if (!(vertex < 384)) { break };
+      if (scratch_cell(degrees_base, vertex).* < scratch_cell(degrees_base, root).*) {
+        root = vertex;
+      };
+      vertex = vertex + 1;
+    };
+    local mut read_index: i32 = 0;
+    local mut write_index: i32 = 1;
+    scratch_cell(order_id_base, root).* = 0;
+    scratch_cell(queue_base, 0).* = root;
+    loop {
+      if (!(read_index < write_index)) { break };
+      vertex = scratch_cell(queue_base, read_index).*;
+      edge = scratch_cell(head_edge_base, vertex).*;
+      local mut candidate_count: i32 = 0;
+      loop {
+        if (!(edge > 0)) { break };
+        local mut neighbor: i32 = scratch_cell(target_node_base, edge - 1).*;
+        if (scratch_cell(order_id_base, neighbor).* < 0) {
+          scratch_cell(order_id_base, neighbor).* = 0;
+          local mut position: i32 = candidate_count;
+          local mut key: i32 = scratch_cell(degrees_base, neighbor).* * 384 + neighbor;
+          local mut sorting: i32 = 1;
+          loop {
+            if (!(position > 0 && sorting > 0)) { break };
+            local mut previous_id: i32 = scratch_cell(candidates_base, position - 1).*;
+            if (scratch_cell(degrees_base, previous_id).* * 384 + previous_id > key) {
+              scratch_cell(candidates_base, position).* = previous_id;
+              position = position - 1;
+            } else {
+              sorting = 0;
+            };
+          };
+          scratch_cell(candidates_base, position).* = neighbor;
+          candidate_count = candidate_count + 1;
+        };
+        edge = scratch_cell(edge_next_base, edge - 1).*;
+      };
+      local mut i: i32 = 0;
+      loop {
+        if (!(i < candidate_count)) { break };
+        local mut neighbor: i32 = scratch_cell(candidates_base, i).*;
+        scratch_cell(order_id_base, neighbor).* = write_index;
+        scratch_cell(queue_base, write_index).* = neighbor;
+        write_index = write_index + 1;
+        i = i + 1;
+      };
+      read_index = read_index + 1;
+    };
+    local mut prior_width: i32 = 0;
+    local mut reordered_width: i32 = 0;
+    local mut distance_sum: i32 = 0;
+    vertex = 0;
+    loop {
+      if (!(vertex < 384)) { break };
+      edge = scratch_cell(head_edge_base, vertex).*;
+      loop {
+        if (!(edge > 0)) { break };
+        local mut neighbor: i32 = scratch_cell(target_node_base, edge - 1).*;
+        local mut old_delta: i32 = vertex - neighbor;
+        local mut new_delta: i32 = scratch_cell(order_id_base, vertex).* - scratch_cell(order_id_base, neighbor).*;
+        if (old_delta < 0) {
+          old_delta = 0 - old_delta;
+        };
+        if (new_delta < 0) {
+          new_delta = 0 - new_delta;
+        };
+        if (old_delta > prior_width) {
+          prior_width = old_delta;
+        };
+        if (new_delta > reordered_width) {
+          reordered_width = new_delta;
+        };
+        distance_sum = distance_sum + new_delta;
+        edge = scratch_cell(edge_next_base, edge - 1).*;
+      };
+      vertex = vertex + 1;
+    };
+    digest = mix(digest, prior_width);
+    digest = mix(digest, reordered_width);
+    digest = mix(digest, distance_sum);
+    mesh_case = mesh_case + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

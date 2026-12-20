@@ -1,0 +1,81 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Tracks duplicate sensor sessions with three counting-filter projections and an exact active-window audit.
+let recent = Array.make(384, 0)
+let exact = Array.make(4096, 0)
+let hashed = Array.make(1024, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut site = 0
+  while (site < 30) {
+    let mut pos = 0
+    while (pos < 1024) {
+      Array.set(pos, 0, hashed)
+      pos = pos + 1
+    }
+    pos = 0
+    while (pos < 4096) {
+      Array.set(pos, 0, exact)
+      pos = pos + 1
+    }
+    let mut packet = 0
+    let mut predicted = 0
+    let mut duplicate = 0
+    let mut false_positive = 0
+    while (packet < 8192) {
+      let mut slot = packet % 384
+      if (packet >= 384) {
+        let mut previous_id = recent[slot]
+        let mut a = (previous_id * 73 + quot(previous_id, 13) * 31 + site * 29) % 1024
+        let mut b = (previous_id * 19 + quot(previous_id, 31) * 47 + site * 17) % 1024
+        let mut c = (previous_id * 47 + quot(previous_id, 11) * 73 + site * 13) % 1024
+        Array.set(a, hashed[a] - 1, hashed)
+        Array.set(b, hashed[b] - 1, hashed)
+        Array.set(c, hashed[c] - 1, hashed)
+        Array.set(previous_id, exact[previous_id] - 1, exact)
+      }
+      let mut device_id = (packet * 193 + quot(packet, 17) * 71 + site * 83) % 4096
+      if ((packet * 71 + site * 29) % 83 < 34) {
+        device_id = (packet * 53 + quot(packet, 23) * 71 + site * 17) % 384
+      }
+      let mut a = (device_id * 73 + quot(device_id, 13) * 31 + site * 29) % 1024
+      let mut b = (device_id * 19 + quot(device_id, 31) * 47 + site * 17) % 1024
+      let mut c = (device_id * 47 + quot(device_id, 11) * 73 + site * 13) % 1024
+      if (hashed[a] > 0 && hashed[b] > 0 && hashed[c] > 0) {
+        predicted = predicted + 1
+        if (exact[device_id] == 0) {
+          false_positive = false_positive + 1
+        }
+      }
+      if (exact[device_id] > 0) {
+        duplicate = duplicate + 1
+      }
+      Array.set(a, hashed[a] + 1, hashed)
+      Array.set(b, hashed[b] + 1, hashed)
+      Array.set(c, hashed[c] + 1, hashed)
+      Array.set(device_id, exact[device_id] + 1, exact)
+      Array.set(slot, device_id, recent)
+      if (packet % 67 == 0) {
+        digest = mix(digest, predicted)
+        digest = mix(digest, duplicate)
+        digest = mix(digest, false_positive)
+      }
+      packet = packet + 1
+    }
+    digest = mix(digest, predicted)
+    digest = mix(digest, duplicate)
+    digest = mix(digest, false_positive)
+    site = site + 1
+  }
+  return digest
+}

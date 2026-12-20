@@ -1,0 +1,33 @@
+{
+  "name": "robot-arm-waypoint-follow-lfortran",
+  "description": "Tracks planar waypoints with a three-link arm using discrete coordinate descent and joint-motion costs.",
+  "category": "Cross-Compiler Suites",
+  "language": "Fortran",
+  "compiler": "LFortran 0.71.0 + Binaryen 130",
+  "backend_family": "lfortran-wasm",
+  "backend_kind": "direct",
+  "intermediate_representation": "lfortran-asr",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "robot-arm-waypoint-follow",
+  "complexity": "medium",
+  "upstream": {
+    "name": "LFortran compiler runtime helpers",
+    "version": "0.71.0",
+    "repository": "https://github.com/lfortran/lfortran",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.f90",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10467829"
+  ],
+  "license": "MIT"
+}

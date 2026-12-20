@@ -1,0 +1,113 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Sweeps geofence rectangles to compute union area and boundary length over a raster coordinate domain.
+const change_head_base: u32 = 0;
+const event_next_base: u32 = 1028;
+const event_lower_base: u32 = 5128;
+const event_upper_base: u32 = 9228;
+const coverage_units_base: u32 = 13328;
+const previous_mask_base: u32 = 14096;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut zone: i32 = 0;
+  loop {
+    if (!(zone < 30)) { break };
+    local mut x: i32 = 0;
+    loop {
+      if (!(x <= 256)) { break };
+      scratch_cell(change_head_base, x).* = 0;
+      x = x + 1;
+    };
+    local mut y: i32 = 0;
+    loop {
+      if (!(y < 192)) { break };
+      scratch_cell(coverage_units_base, y).* = 0;
+      scratch_cell(previous_mask_base, y).* = 0;
+      y = y + 1;
+    };
+    local mut item: i32 = 0;
+    loop {
+      if (!(item < 512)) { break };
+      local mut left: i32 = (item * 73 + (item / 17) * 47 + zone * 37) % 256;
+      local mut lower: i32 = (item * 31 + (item / 19) * 13 + zone * 71) % 192;
+      local mut right: i32 = left + 1 + (item * 19 + zone * 17) % 27;
+      local mut upper: i32 = lower + 1 + (item * 83 + zone * 41) % 19;
+      if (right > 256) {
+        right = 256;
+      };
+      if (upper > 192) {
+        upper = 192;
+      };
+      local mut opening: i32 = item * 2 + 1;
+      local mut closing: i32 = opening + 1;
+      scratch_cell(event_next_base, opening).* = scratch_cell(change_head_base, left).*;
+      scratch_cell(event_lower_base, opening).* = lower;
+      scratch_cell(event_upper_base, opening).* = upper;
+      scratch_cell(change_head_base, left).* = opening;
+      scratch_cell(event_next_base, closing).* = scratch_cell(change_head_base, right).*;
+      scratch_cell(event_lower_base, closing).* = lower;
+      scratch_cell(event_upper_base, closing).* = upper;
+      scratch_cell(change_head_base, right).* = closing;
+      item = item + 1;
+    };
+    local mut area: i32 = 0;
+    local mut perimeter: i32 = 0;
+    x = 0;
+    loop {
+      if (!(x <= 256)) { break };
+      local mut event_id: i32 = scratch_cell(change_head_base, x).*;
+      loop {
+        if (!(event_id > 0)) { break };
+        y = scratch_cell(event_lower_base, event_id).*;
+        local mut upper: i32 = scratch_cell(event_upper_base, event_id).*;
+        local mut direction: i32 = 1;
+        if (event_id % 2 == 0) {
+          direction = -1;
+        };
+        loop {
+          if (!(y < upper)) { break };
+          scratch_cell(coverage_units_base, y).* = scratch_cell(coverage_units_base, y).* + direction;
+          y = y + 1;
+        };
+        event_id = scratch_cell(event_next_base, event_id).*;
+      };
+      y = 0;
+      local mut below: i32 = 0;
+      loop {
+        if (!(y < 192)) { break };
+        local mut state: i32 = 0;
+        if (scratch_cell(coverage_units_base, y).* > 0) {
+          state = 1;
+        };
+        if (state != below) {
+          perimeter = perimeter + 1;
+        };
+        if (state != scratch_cell(previous_mask_base, y).*) {
+          perimeter = perimeter + 1;
+        };
+        scratch_cell(previous_mask_base, y).* = state;
+        below = state;
+        area = area + state;
+        y = y + 1;
+      };
+      perimeter = perimeter + below;
+      x = x + 1;
+    };
+    digest = mix(digest, area);
+    digest = mix(digest, perimeter);
+    zone = zone + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

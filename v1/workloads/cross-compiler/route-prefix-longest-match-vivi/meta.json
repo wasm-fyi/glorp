@@ -1,0 +1,36 @@
+{
+  "name": "route-prefix-longest-match-vivi",
+  "description": "Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix.",
+  "category": "Cross-Compiler Suites",
+  "language": "Vivi",
+  "compiler": "vivi e48c19b0933c2c51d02f70cb6bc8879ee6f367db + Binaryen 130",
+  "backend_family": "vivi-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "vivi-ast / soa-layout",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "route-prefix-longest-match",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.vivi",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2083863"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

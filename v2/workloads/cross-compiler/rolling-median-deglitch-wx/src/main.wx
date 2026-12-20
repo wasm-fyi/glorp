@@ -1,0 +1,86 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Repairs short sensor impulses using two-level rolling histograms and median-centered deviation thresholds.
+const window_base: u32 = 0;
+const histogram_base: u32 = 512;
+const buckets_base: u32 = 1536;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut channel: i32 = 0;
+  loop {
+    if (!(channel < 28)) { break };
+    local mut value: i32 = 0;
+    loop {
+      if (!(value < 256)) { break };
+      scratch_cell(histogram_base, value).* = 0;
+      value = value + 1;
+    };
+    local mut group: i32 = 0;
+    loop {
+      if (!(group < 16)) { break };
+      scratch_cell(buckets_base, group).* = 0;
+      group = group + 1;
+    };
+    local mut sample: i32 = 0;
+    local mut corrected: i32 = 0;
+    loop {
+      if (!(sample < 4096)) { break };
+      local mut center: i32 = 80 + ((sample / 17) * 19 + channel * 17) % 95;
+      local mut reading: i32 = center + (sample * 97 + channel * 73) % 37 - 18;
+      if ((sample * 53 + channel * 47 + (sample / 13) * 19) % 83 < 6) {
+        reading = (sample * 97 + channel * 19) % 256;
+      };
+      local mut cursor: i32 = sample % 128;
+      local mut count: i32 = sample + 1;
+      if (sample >= 128) {
+        local mut dropped: i32 = scratch_cell(window_base, cursor).*;
+        scratch_cell(histogram_base, dropped).* = scratch_cell(histogram_base, dropped).* - 1;
+        group = dropped / 16;
+        scratch_cell(buckets_base, group).* = scratch_cell(buckets_base, group).* - 1;
+        count = 128;
+      };
+      scratch_cell(window_base, cursor).* = reading;
+      scratch_cell(histogram_base, reading).* = scratch_cell(histogram_base, reading).* + 1;
+      group = reading / 16;
+      scratch_cell(buckets_base, group).* = scratch_cell(buckets_base, group).* + 1;
+      local mut rank: i32 = (count + 1) / 2;
+      group = 0;
+      loop {
+        if (!(rank > scratch_cell(buckets_base, group).*)) { break };
+        rank = rank - scratch_cell(buckets_base, group).*;
+        group = group + 1;
+      };
+      local mut median: i32 = 16 * group;
+      loop {
+        if (!(rank > scratch_cell(histogram_base, median).*)) { break };
+        rank = rank - scratch_cell(histogram_base, median).*;
+        median = median + 1;
+      };
+      local mut diff: i32 = reading - median;
+      if (diff < 0) {
+        diff = 0 - diff;
+      };
+      if (diff > 43 + channel % 11) {
+        corrected = corrected + 1;
+        reading = median;
+      };
+      digest = mix(digest, reading);
+      sample = sample + 1;
+    };
+    digest = mix(digest, corrected);
+    channel = channel + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

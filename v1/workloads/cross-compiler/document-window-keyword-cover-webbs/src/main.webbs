@@ -1,0 +1,91 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates.
+terms: ptr i32 = 0
+required: ptr i32 = 2048
+seen: ptr i32 = 2112
+benchmark: fn () i32 {
+  digest: i32 = 0
+  volume: i32 = 0
+  pos: i32 = 0
+  request: i32 = 0
+  term: i32 = 0
+  remaining: i32 = 0
+  size: i32 = 0
+  keyword: i32 = 0
+  left: i32 = 0
+  right: i32 = 0
+  best: i32 = 0
+  earliest: i32 = 0
+  length: i32 = 0
+  digest = 17
+  volume = 0
+  loop {
+    if ((volume < 26) == 0) break
+    pos = 0
+    loop {
+      if ((pos < 2048) == 0) break
+      terms[pos] = (pos * 23 + (pos / 11) * 73 + volume * 19 + (pos / 91) * volume) % 64
+      pos = pos + 1
+    }
+    request = 0
+    loop {
+      if ((request < 80) == 0) break
+      term = 0
+      loop {
+        if ((term < 64) == 0) break
+        required[term] = 0
+        seen[term] = 0
+        term = term + 1
+      }
+      remaining = 5 + request % 11
+      size = remaining
+      keyword = 0
+      loop {
+        if ((keyword < size) == 0) break
+        term = (request * 137 + keyword * 71 + (keyword / 3) * 31 + volume * 97) % 64
+        required[term] = required[term] + 1
+        keyword = keyword + 1
+      }
+      left = 0
+      right = 0
+      best = 2049
+      earliest = 2048
+      loop {
+        if ((right < 2048) == 0) break
+        term = terms[right]
+        if (seen[term] < required[term]) {
+          remaining = remaining - 1
+        }
+        seen[term] = seen[term] + 1
+        loop {
+          if ((remaining == 0) == 0) break
+          length = right - left + 1
+          if (length < best) {
+            best = length
+            earliest = left
+          }
+          term = terms[left]
+          seen[term] = seen[term] - 1
+          if (seen[term] < required[term]) {
+            remaining = remaining + 1
+          }
+          left = left + 1
+        }
+        right = right + 1
+      }
+      digest = mix(digest, earliest)
+      digest = mix(digest, best)
+      request = request + 1
+    }
+    volume = volume + 1
+  }
+  return digest
+}
+
+export benchmark
