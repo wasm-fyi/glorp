@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "1.0+2.0+3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T07:25:36.268Z",
-  "count": 11870,
-  "total_bytes": 947994561,
+  "generated_at": "2026-12-20T07:40:31.672Z",
+  "count": 11969,
+  "total_bytes": 1021238787,
   "categories": [
     "audio",
     "bioinformatics",
@@ -2293,6 +2293,46 @@
       "license": "MIT",
       "bytes": 4899,
       "sha256": "f596df64a5dd6a6b75b8f90b8613fed0bdcba0a1e00a886c071a610cddcbd605"
+    },
+    {
+      "id": "v1/audio/schroeder-audio-v",
+      "name": "schroeder-audio-v",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Processes a synthesized audio track using two comb filters and an all-pass diffuser.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/audio/schroeder-audio-v/out.wasm",
+      "source": "v1/workloads/audio/schroeder-audio-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5343638"
+      ],
+      "license": "MIT",
+      "bytes": 4424,
+      "sha256": "703641b978a897e8318023ca9702a4ce8c4bebd4173da09bcb93e82280ffa28e"
     },
     {
       "id": "v1/audio/subtractive-supersaw-detune",
@@ -7740,6 +7780,46 @@
       "license": "MIT",
       "bytes": 2406,
       "sha256": "244a261d24bd069de7b39fb2daea3983c48e5a30ac191b34bf04ef0fc93f4c03"
+    },
+    {
+      "id": "v1/compression/packbits-raster-row-v",
+      "name": "packbits-raster-row-v",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression",
+      "description": "Encodes raster scanlines with PackBits literal and repeated packets and validates the decoded rows.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/compression/packbits-raster-row-v/out.wasm",
+      "source": "v1/workloads/compression/packbits-raster-row-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14307030"
+      ],
+      "license": "MIT",
+      "bytes": 5886,
+      "sha256": "ae6b5f33bb817eb4634c22fbb97902ab39a5d70c9a270b8339700682c68dc8dc"
     },
     {
       "id": "v1/compression/packbits-tiff-rle",
@@ -28027,6 +28107,47 @@
       "sha256": "44e602b13d0a0cb04708eef0ee1ab24324e17b39a9747b26177f355361903616"
     },
     {
+      "id": "v1/cross-compiler/document-edit-path-v-mvp",
+      "name": "document-edit-path-v-mvp",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Weighted edit distance and edit-script reconstruction for document revisions.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130 + Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-edit-path",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/cross-compiler/document-edit-path-v-mvp/out.wasm",
+      "source": "v1/workloads/cross-compiler/document-edit-path-v-mvp/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "594885"
+      ],
+      "license": "MIT",
+      "bytes": 6303,
+      "sha256": "f13325daaaaa4fb9df952f14ba15f863a0b41b89943e5ef4d4f8a18f8e558ca5"
+    },
+    {
       "id": "v1/cross-compiler/document-edit-path-virgil",
       "name": "document-edit-path-virgil",
       "family": "cross-compiler",
@@ -32296,6 +32417,47 @@
       "license": "MIT",
       "bytes": 21140,
       "sha256": "ccabc3445ef37471817e38141e588b2e39d77edaae187cd74d412b7b84ef3e56"
+    },
+    {
+      "id": "v1/cross-compiler/exchange-call-auction-v-mvp",
+      "name": "exchange-call-auction-v-mvp",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130 + Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "exchange-call-auction",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/cross-compiler/exchange-call-auction-v-mvp/out.wasm",
+      "source": "v1/workloads/cross-compiler/exchange-call-auction-v-mvp/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9957666"
+      ],
+      "license": "MIT",
+      "bytes": 7852,
+      "sha256": "2d7cf6949a97d886cc015139ff74238253c30762e277bd7298cb72c739f045b5"
     },
     {
       "id": "v1/cross-compiler/exchange-call-auction-virgil",
@@ -70892,6 +71054,47 @@
       "sha256": "088ece0fa677a00fc0f2d3801e9d00d7f0b1e61ccebeca91850bd68c8720f8e0"
     },
     {
+      "id": "v1/cross-compiler/robot-arm-waypoint-follow-v-mvp",
+      "name": "robot-arm-waypoint-follow-v-mvp",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Tracks planar waypoints with a three-link arm using discrete coordinate descent and joint-motion costs.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130 + Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "robot-arm-waypoint-follow",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/cross-compiler/robot-arm-waypoint-follow-v-mvp/out.wasm",
+      "source": "v1/workloads/cross-compiler/robot-arm-waypoint-follow-v-mvp/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10467829"
+      ],
+      "license": "MIT",
+      "bytes": 4485,
+      "sha256": "e13507342a397062243e1e2f55b0c03710c52eea62ecbb2817f05c58f1a042b8"
+    },
+    {
       "id": "v1/cross-compiler/robot-arm-waypoint-follow-virgil",
       "name": "robot-arm-waypoint-follow-virgil",
       "family": "cross-compiler",
@@ -85824,6 +86027,47 @@
       "license": "MIT",
       "bytes": 21722,
       "sha256": "12eb0a5b8d644ae899c8950189dc20b555e15cdc3233b09c3dfe72f6a86ad620"
+    },
+    {
+      "id": "v1/cross-compiler/stream-signatures-v-mvp",
+      "name": "stream-signatures-v-mvp",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Aho-Corasick matching over symbol streams with inherited suffix matches.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130 + Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "stream-signatures",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/cross-compiler/stream-signatures-v-mvp/out.wasm",
+      "source": "v1/workloads/cross-compiler/stream-signatures-v-mvp/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5966995"
+      ],
+      "license": "MIT",
+      "bytes": 7010,
+      "sha256": "9f190c71bd66ff393f6ddb93ef5aa98abc7184a13ee55d37f8863a40eb6ef9fd"
     },
     {
       "id": "v1/cross-compiler/stream-signatures-virgil",
@@ -112695,6 +112939,126 @@
       "sha256": "9c6f8ca05ec7c780d65126fc6241b346f518de951cde057c854dc31285e0fff9"
     },
     {
+      "id": "v1/dataprocessing/duplex-imposition-v",
+      "name": "duplex-imposition-v",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Imposes multi-signature booklets for duplex printing with blank padding and binding orientation.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/dataprocessing/duplex-imposition-v/out.wasm",
+      "source": "v1/workloads/dataprocessing/duplex-imposition-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4869997"
+      ],
+      "license": "MIT",
+      "bytes": 5298,
+      "sha256": "57971db5fd20b01710fdc9f116f5be87f9acc2baf9ee9b30a7d148d36b42b217"
+    },
+    {
+      "id": "v1/dataprocessing/lot-expiry-dispatch-v",
+      "name": "lot-expiry-dispatch-v",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Dispatches lots of perishable inventory by nearest expiry and reconciles spoilage and unfilled orders.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/dataprocessing/lot-expiry-dispatch-v/out.wasm",
+      "source": "v1/workloads/dataprocessing/lot-expiry-dispatch-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6569794"
+      ],
+      "license": "MIT",
+      "bytes": 6129,
+      "sha256": "3f72f05ea8f9bd1d47fb9d975a614eaae4e4949ddf86c25d1de03671674ddda8"
+    },
+    {
+      "id": "v1/dataprocessing/subtitle-track-resolution-v",
+      "name": "subtitle-track-resolution-v",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Resolves overlapping subtitle cues by track priority and start time and records actual caption transitions.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/dataprocessing/subtitle-track-resolution-v/out.wasm",
+      "source": "v1/workloads/dataprocessing/subtitle-track-resolution-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12695949"
+      ],
+      "license": "MIT",
+      "bytes": 4891,
+      "sha256": "527a7183e4fcadbd228fb79fc6bc8821fd67c15640e490599beff1b4e07235f0"
+    },
+    {
       "id": "v1/dataprocessing/warehouse-pickup-register",
       "name": "warehouse-pickup-register",
       "family": "dataprocessing",
@@ -114320,6 +114684,46 @@
       "license": "MIT",
       "bytes": 9150,
       "sha256": "1a584c8c8982a6437f7b7cccbd5f28252b4470acafce3d3ec3a8554b0b0e610e"
+    },
+    {
+      "id": "v1/edge/quadrature-encoder-v",
+      "name": "quadrature-encoder-v",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge",
+      "description": "Decodes a quadrature encoder trace and distinguishes legal Gray transitions from skipped observations.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/edge/quadrature-encoder-v/out.wasm",
+      "source": "v1/workloads/edge/quadrature-encoder-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1247009"
+      ],
+      "license": "MIT",
+      "bytes": 4268,
+      "sha256": "044c8a6ec79d461872f196e061582da4451aeb381df1fa0d4d04b4771f6550ac"
     },
     {
       "id": "v1/edge/query-string-form-codec",
@@ -125945,6 +126349,46 @@
       "license": "MIT",
       "bytes": 23938,
       "sha256": "da3984343bb19f22d5699764676b0a0693458c7c0e063fbd43208028e7855abf"
+    },
+    {
+      "id": "v1/graphics2d/alpha-tile-compositor-v",
+      "name": "alpha-tile-compositor-v",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Composites clipped translucent views into a tile with rounded integer alpha blending.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/graphics2d/alpha-tile-compositor-v/out.wasm",
+      "source": "v1/workloads/graphics2d/alpha-tile-compositor-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5638315"
+      ],
+      "license": "MIT",
+      "bytes": 4371,
+      "sha256": "64ab9649dc4f46dc2af989ce126277125235fbcfd4e9b2b8ae6366517533d160"
     },
     {
       "id": "v1/graphics2d/bitmap-font-bdf-glyph",
@@ -141315,6 +141759,46 @@
       "sha256": "1c8bd0610098e0ad0aa253682a4614b7bcf5754f2a1d17c7d93d0c0bc88e3ed2"
     },
     {
+      "id": "v1/networking/replay-window-v",
+      "name": "replay-window-v",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Classifies stale and replayed datagrams across sixteen channels with 16-bit sequence number wraparound.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/networking/replay-window-v/out.wasm",
+      "source": "v1/workloads/networking/replay-window-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6805872"
+      ],
+      "license": "MIT",
+      "bytes": 3518,
+      "sha256": "6cba44252f061aa88c7cb1aa4141b0496813a498c30c34c4ec1cd67177b15251"
+    },
+    {
       "id": "v1/networking/resp3-redis-protocol-netw-v1",
       "name": "resp3-redis-protocol-netw-v1",
       "family": "networking",
@@ -149527,6 +150011,46 @@
       "sha256": "3e93221807a0439123d7deb612cbcf4e693e53f5c75956666387a28bda28f86f"
     },
     {
+      "id": "v1/robotics/distance-stereo-reproject-v",
+      "name": "distance-stereo-reproject-v",
+      "family": "robotics",
+      "kind": "workload",
+      "category": "Robotics",
+      "description": "Reconstructs stereo depth by filling bounded scanline gaps and reprojecting valid measurements.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/robotics/distance-stereo-reproject-v/out.wasm",
+      "source": "v1/workloads/robotics/distance-stereo-reproject-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1167894"
+      ],
+      "license": "MIT",
+      "bytes": 5365,
+      "sha256": "97dd02f5f9161563ac1f20fd96053f31b3c78485b6f1f173c544c972e4f4d1e9"
+    },
+    {
       "id": "v1/robotics/dubins-shortest-curvature-path",
       "name": "dubins-shortest-curvature-path",
       "family": "robotics",
@@ -151722,6 +152246,46 @@
       "sha256": "80c454a7d946306360c7b00784d2e468e6844715965fd6d65ded91cd5e16f370"
     },
     {
+      "id": "v1/scientific/bilinear-calibration-v",
+      "name": "bilinear-calibration-v",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Interpolates actuator corrections from temperature and effort calibration grids.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/scientific/bilinear-calibration-v/out.wasm",
+      "source": "v1/workloads/scientific/bilinear-calibration-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6919955"
+      ],
+      "license": "MIT",
+      "bytes": 3487,
+      "sha256": "58fd43bc98818f24433d68f8f7d3831c475cdd4ac9a38dbc0a2d3b125be9d2d8"
+    },
+    {
       "id": "v1/scientific/boltzmann-bgk-1d-mvp-scalar",
       "name": "boltzmann-bgk-1d-mvp-scalar",
       "family": "scientific",
@@ -152052,6 +152616,46 @@
       "license": "MIT",
       "bytes": 7503,
       "sha256": "e0f2a5555fca55600bf3b8723c65bcf6e7a0e7b347b26875831774bec41662d4"
+    },
+    {
+      "id": "v1/scientific/clock-drift-unwrap-v",
+      "name": "clock-drift-unwrap-v",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Reconstructs wrapped device clocks under skipped beacons and compares measured drift with elapsed host time.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/scientific/clock-drift-unwrap-v/out.wasm",
+      "source": "v1/workloads/scientific/clock-drift-unwrap-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5072627"
+      ],
+      "license": "MIT",
+      "bytes": 3774,
+      "sha256": "a668e29cdf44978d646115e9e055d9b99049385c827fcb1ed12afe99aaf061cc"
     },
     {
       "id": "v1/scientific/complex-hypergeometric-eval",
@@ -153574,6 +154178,46 @@
       "license": "MIT",
       "bytes": 5909,
       "sha256": "48332d3bc31bc38df3dead0369d46137bd34f3c558f273f5537ceaeced70de4b"
+    },
+    {
+      "id": "v1/scientific/triangle-downsample-v",
+      "name": "triangle-downsample-v",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Downsamples telemetry charts using the largest triangle across adjacent sample buckets.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/scientific/triangle-downsample-v/out.wasm",
+      "source": "v1/workloads/scientific/triangle-downsample-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4301576"
+      ],
+      "license": "MIT",
+      "bytes": 4200,
+      "sha256": "86f28b56d6cfe5efb583b9eab4860eb479f66f24209f047c4aa1cdefd770832f"
     },
     {
       "id": "v1/scientific/wavelet-cwt-morlet-gc",
@@ -156247,6 +156891,46 @@
       "license": "MIT",
       "bytes": 31538,
       "sha256": "8175a2608f8f61ede9bd63e7b6373addb633b38f5d2d8b81cf109d1210b02cd1"
+    },
+    {
+      "id": "v1/solvers/deadline-radio-v",
+      "name": "deadline-radio-v",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Schedules time-sliced radio transmissions by deadline, accounting for missed frames and preemptions.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/solvers/deadline-radio-v/out.wasm",
+      "source": "v1/workloads/solvers/deadline-radio-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1638851"
+      ],
+      "license": "MIT",
+      "bytes": 4435,
+      "sha256": "a8061b1848b263ad9c0e84f1c200457fc2d71e8be57eca1901544658a6728c6c"
     },
     {
       "id": "v1/solvers/differential-evolution-de",
@@ -166119,6 +166803,48 @@
       "sha256": "8ffa4bcd9a9017873e5fee75f8effd0c70561b6045dd6c6db2ea8974e3c0520b"
     },
     {
+      "id": "v2/audio/schroeder-audio-v",
+      "name": "schroeder-audio-v",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Processes a synthesized audio track using two comb filters and an all-pass diffuser.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/audio/schroeder-audio-v/out.wasm",
+      "source": "v2/workloads/audio/schroeder-audio-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5343638"
+      ],
+      "license": "MIT",
+      "bytes": 4363,
+      "sha256": "378333bcd45f5d6867bd274a3e3cc2f0ed77bc2569a6fe33264021684f6020d4"
+    },
+    {
       "id": "v2/audio/sf2-soundfont-envelope-mixer-portable-simd",
       "name": "sf2-soundfont-envelope-mixer-portable-simd",
       "family": "audio",
@@ -173024,6 +173750,48 @@
       "sha256": "8ad47ab4315a74e957f69f44d1812805599015e3ac75481fdeaa4c7b88456445"
     },
     {
+      "id": "v2/compression/packbits-raster-row-v",
+      "name": "packbits-raster-row-v",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression",
+      "description": "Encodes raster scanlines with PackBits literal and repeated packets and validates the decoded rows.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/compression/packbits-raster-row-v/out.wasm",
+      "source": "v2/workloads/compression/packbits-raster-row-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14307030"
+      ],
+      "license": "MIT",
+      "bytes": 5842,
+      "sha256": "2f235ec5deddd00b95385efca5ecd379be4861a96f1f137a81b597a3331b55fa"
+    },
+    {
       "id": "v2/compression/packbits-tiff-rle-wasm2-native",
       "name": "packbits-tiff-rle-wasm2-native",
       "family": "compression",
@@ -175450,6 +176218,61 @@
       "license": "MIT",
       "bytes": 108009,
       "sha256": "6c976345461bc6218fd9439c1e4441f716fffdd359bac628353c406f4daccd96"
+    },
+    {
+      "id": "v2/cross-compiler/antenna-beam-calibration-haskell",
+      "name": "antenna-beam-calibration-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "antenna-beam-calibration",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/antenna-beam-calibration-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/antenna-beam-calibration-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15206869"
+      ],
+      "license": "MIT",
+      "bytes": 1190344,
+      "sha256": "245b86aeea726e7e5a963d7716fde94a1ea85bd1172d673f19abce2925a0f276"
     },
     {
       "id": "v2/cross-compiler/antenna-beam-calibration-ldc-working-set-wasm2",
@@ -179860,6 +180683,61 @@
       "sha256": "134537b97314b7f5fba7d005a1e91af28a86c9c3f60cac4535e572491a576155"
     },
     {
+      "id": "v2/cross-compiler/catalog-cooccurrence-ranking-haskell",
+      "name": "catalog-cooccurrence-ranking-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds an item co-occurrence index for basket data and selects top related items for each stocked product.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "catalog-cooccurrence-ranking",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/catalog-cooccurrence-ranking-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/catalog-cooccurrence-ranking-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7939976"
+      ],
+      "license": "MIT",
+      "bytes": 1194016,
+      "sha256": "62a7c2ea8188b7e6c05f940b842d939380eac4f977eef6055b7df2424a8d0c2b"
+    },
+    {
       "id": "v2/cross-compiler/catalog-cooccurrence-ranking-ldc-wasm2",
       "name": "catalog-cooccurrence-ranking-ldc-wasm2",
       "family": "cross-compiler",
@@ -181505,6 +182383,61 @@
       "sha256": "7bacb050646facd798896f7de22031f5f7f733d14f94ad205982cb6f76cf8e62"
     },
     {
+      "id": "v2/cross-compiler/cluster-centroid-refinement-haskell",
+      "name": "cluster-centroid-refinement-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Refines three-dimensional point clusters with fixed-point Lloyd iterations and stable empty-cluster handling.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "cluster-centroid-refinement",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/cluster-centroid-refinement-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/cluster-centroid-refinement-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "537598"
+      ],
+      "license": "MIT",
+      "bytes": 1209535,
+      "sha256": "4f1d43badc7d5ea63ac3ed57ceee0cdc3f115bb1170723128d11144560c48ab1"
+    },
+    {
       "id": "v2/cross-compiler/cluster-centroid-refinement-ldc-bulk-wasm2",
       "name": "cluster-centroid-refinement-ldc-bulk-wasm2",
       "family": "cross-compiler",
@@ -182158,6 +183091,61 @@
       "sha256": "25b2f074df6d79b833ff72bc6ba62d4dfa5d845d6d0a52b8b852c99f1678ee3d"
     },
     {
+      "id": "v2/cross-compiler/column-patched-bitpacking-haskell",
+      "name": "column-patched-bitpacking-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Encodes narrow integer data pages with block bit widths and a sparse table of full-width exceptions.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "column-patched-bitpacking",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/column-patched-bitpacking-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/column-patched-bitpacking-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1643518"
+      ],
+      "license": "MIT",
+      "bytes": 1202455,
+      "sha256": "012391277a5ec23eed086aea11b1a85a8c3055cf3a56d49880952a54d51d498c"
+    },
+    {
       "id": "v2/cross-compiler/column-patched-bitpacking-moon-wasm2",
       "name": "column-patched-bitpacking-moon-wasm2",
       "family": "cross-compiler",
@@ -182579,6 +183567,61 @@
       "license": "MIT",
       "bytes": 108154,
       "sha256": "79d5bcbcc1976bbedf87e98039fe4e2143bf27797c3dc4abd561acbe5813ad87"
+    },
+    {
+      "id": "v2/cross-compiler/columnar-run-merge-haskell",
+      "name": "columnar-run-merge-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Merges independently sorted log runs with a stable tournament tree and aggregates equal timestamp buckets.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "columnar-run-merge",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/columnar-run-merge-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/columnar-run-merge-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1824725"
+      ],
+      "license": "MIT",
+      "bytes": 1196207,
+      "sha256": "3fdc20b7cb2f72b3ac29d94fca426eff5f1e83362478f94cda64c9a441e9a344"
     },
     {
       "id": "v2/cross-compiler/columnar-run-merge-ldc-working-set-wasm2",
@@ -183271,6 +184314,61 @@
       "license": "MIT",
       "bytes": 106070,
       "sha256": "6dec54d31e73df24f8e1fd47f0df82850da21f554abb7caf8a748a3e847aec1d"
+    },
+    {
+      "id": "v2/cross-compiler/constraint-color-batching-haskell",
+      "name": "constraint-color-batching-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Schedules conflicting simulation constraints into independent update batches using greedy incidence coloring.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "constraint-color-batching",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/constraint-color-batching-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/constraint-color-batching-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7956996"
+      ],
+      "license": "MIT",
+      "bytes": 1189573,
+      "sha256": "7bb83e53aafad7e98247d135528b502f68a797657b4816fc489d61efdf3f0ffe"
     },
     {
       "id": "v2/cross-compiler/constraint-color-batching-ldc-wasm2",
@@ -185027,6 +186125,61 @@
       "sha256": "c04205aac1752d2350e05b0451a2fafecd6e0a0210f74d136edf41fdd3d1eaf9"
     },
     {
+      "id": "v2/cross-compiler/coverage-distance-transform-haskell",
+      "name": "coverage-distance-transform-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes exact nearest-hub squared distances with separable one-dimensional lower envelopes.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "coverage-distance-transform",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/coverage-distance-transform-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/coverage-distance-transform-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7554899"
+      ],
+      "license": "MIT",
+      "bytes": 1201202,
+      "sha256": "2a9a8f5e6faaa46b740b65cda512c9362dc9291b330c2f5fec2f501658b8bf84"
+    },
+    {
       "id": "v2/cross-compiler/coverage-distance-transform-moon-wasm2",
       "name": "coverage-distance-transform-moon-wasm2",
       "family": "cross-compiler",
@@ -185638,6 +186791,61 @@
       "license": "MIT",
       "bytes": 107192,
       "sha256": "fec872727ddb53bf148278bec001b8b5006487074545d255ff9eed1d8b6c803d"
+    },
+    {
+      "id": "v2/cross-compiler/crew-skill-cover-haskell",
+      "name": "crew-skill-cover-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Finds minimum-cost maintenance crews for required skill masks using snapshot dynamic programming.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "crew-skill-cover",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/crew-skill-cover-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/crew-skill-cover-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11751598"
+      ],
+      "license": "MIT",
+      "bytes": 1194192,
+      "sha256": "ca812f3b800453623a5457bb929bba8acbeae982d957fb56a1fd0f6d5ad9a4b3"
     },
     {
       "id": "v2/cross-compiler/crew-skill-cover-ldc-bulk-wasm2",
@@ -186551,6 +187759,61 @@
       "license": "MIT",
       "bytes": 107415,
       "sha256": "55d65a64e47902f31d7d9eb8a3baa939d02b67e7e6e67231896fe9c1e126a1aa"
+    },
+    {
+      "id": "v2/cross-compiler/decision-forest-inference-haskell",
+      "name": "decision-forest-inference-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Executes a fixed-point decision forest over equipment readings with missing-value routing and class aggregation.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "decision-forest-inference",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/decision-forest-inference-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/decision-forest-inference-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3865810"
+      ],
+      "license": "MIT",
+      "bytes": 1197775,
+      "sha256": "ba536ba1f063c2305e3e4fb24c69bf111a8d456908bebf2edd5d5f25ac8f97be"
     },
     {
       "id": "v2/cross-compiler/decision-forest-inference-ldc-bulk-wasm2",
@@ -189789,6 +191052,61 @@
       "sha256": "11109596d88c33b36765a72bf7dd25a62575cfc9c2b814e6838b41dce530b86d"
     },
     {
+      "id": "v2/cross-compiler/district-hot-water-recirculation-haskell",
+      "name": "district-hot-water-recirculation-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves hot water delivery and return temperatures across a district ring with weather driven withdrawal.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "district-hot-water-recirculation",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/district-hot-water-recirculation-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/district-hot-water-recirculation-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15311272"
+      ],
+      "license": "MIT",
+      "bytes": 1183922,
+      "sha256": "3aea55db953b7852a29e434ed59e789cf54a23f4280b05f100f371ebaa92ec7d"
+    },
+    {
       "id": "v2/cross-compiler/district-hot-water-recirculation-ldc-wasm2",
       "name": "district-hot-water-recirculation-ldc-wasm2",
       "family": "cross-compiler",
@@ -190530,6 +191848,61 @@
       "sha256": "0b5288b3f0c398fcbeafc1e423c853739a32e93a628aecbf02dfd615cafbaa03"
     },
     {
+      "id": "v2/cross-compiler/document-edit-path-haskell",
+      "name": "document-edit-path-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Weighted edit distance and edit-script reconstruction for document revisions.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-edit-path",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/document-edit-path-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/document-edit-path-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "594885"
+      ],
+      "license": "MIT",
+      "bytes": 1195140,
+      "sha256": "55d162f4ce96b4e07ba7624f5a7be67d70026840341094d4f1fda14c72fe44f2"
+    },
+    {
       "id": "v2/cross-compiler/document-edit-path-moon-wasm2",
       "name": "document-edit-path-moon-wasm2",
       "family": "cross-compiler",
@@ -190745,6 +192118,49 @@
       "license": "MIT",
       "bytes": 21209,
       "sha256": "d83d00e4cf23351742de1ea325577b2ea8a494449178032207d60656f420d1ae"
+    },
+    {
+      "id": "v2/cross-compiler/document-edit-path-v-bulk",
+      "name": "document-edit-path-v-bulk",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Weighted edit distance and edit-script reconstruction for document revisions.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-edit-path",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/document-edit-path-v-bulk/out.wasm",
+      "source": "v2/workloads/cross-compiler/document-edit-path-v-bulk/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "594885"
+      ],
+      "license": "MIT",
+      "bytes": 6329,
+      "sha256": "f2a7bdf9dbfe46d66e2aaf26cce93dc128edc42ccbb491955f16c49ddc8c788f"
     },
     {
       "id": "v2/cross-compiler/document-edit-path-wa",
@@ -191098,6 +192514,61 @@
       "license": "MIT",
       "bytes": 108127,
       "sha256": "597dae39ff79cd861852a6451821a10ac3e16839a504236696804f0427e42079"
+    },
+    {
+      "id": "v2/cross-compiler/document-suffix-index-haskell",
+      "name": "document-suffix-index-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a suffix automaton for symbolized document blocks and checks streaming substring membership.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-suffix-index",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/document-suffix-index-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/document-suffix-index-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2150609"
+      ],
+      "license": "MIT",
+      "bytes": 1200179,
+      "sha256": "c0517ee5bf231eac3fc5f36c23a3b34395a6b464dae2426f100a7eea2cecf056"
     },
     {
       "id": "v2/cross-compiler/document-suffix-index-ldc-wasm2",
@@ -192099,6 +193570,61 @@
       "sha256": "efdf14964128379fa61beb9463106a48a42a9d6407ff54ab6c7102613fbb75d3"
     },
     {
+      "id": "v2/cross-compiler/document-window-keyword-cover-haskell",
+      "name": "document-window-keyword-cover-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-window-keyword-cover",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/document-window-keyword-cover-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/document-window-keyword-cover-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4768113"
+      ],
+      "license": "MIT",
+      "bytes": 1190067,
+      "sha256": "a02b3c698b4a4931cb6eab8155b67dd40ba0615051fc260620fab7153b4d418a"
+    },
+    {
       "id": "v2/cross-compiler/document-window-keyword-cover-ldc-wasm2",
       "name": "document-window-keyword-cover-ldc-wasm2",
       "family": "cross-compiler",
@@ -192917,6 +194443,61 @@
       "sha256": "b27441a03cb21cdca8ec1eb888335fa66a1773fcaa7e73b840534537059deadf"
     },
     {
+      "id": "v2/cross-compiler/elevation-water-retention-haskell",
+      "name": "elevation-water-retention-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes fill levels and stormwater storage for tiled terrain with a boundary-seeded priority flood.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "elevation-water-retention",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/elevation-water-retention-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/elevation-water-retention-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4920025"
+      ],
+      "license": "MIT",
+      "bytes": 1218206,
+      "sha256": "fa8ac4bf6465be2fbca7244c726eb1556427c5bb2dc045ec7d3fbfb5895a48e4"
+    },
+    {
       "id": "v2/cross-compiler/elevation-water-retention-moon-wasm2",
       "name": "elevation-water-retention-moon-wasm2",
       "family": "cross-compiler",
@@ -193338,6 +194919,61 @@
       "license": "MIT",
       "bytes": 686,
       "sha256": "04b52d080dcbc8b6abef5ee55346be97480ede6e1e8a3d2c8486c987d79ff6c0"
+    },
+    {
+      "id": "v2/cross-compiler/elevator-bank-directional-dispatch-haskell",
+      "name": "elevator-bank-directional-dispatch-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Assigns pickup calls across an elevator bank using route direction, car readiness and empty-travel costs.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "elevator-bank-directional-dispatch",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/elevator-bank-directional-dispatch-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/elevator-bank-directional-dispatch-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8204156"
+      ],
+      "license": "MIT",
+      "bytes": 1189007,
+      "sha256": "aaec7781e66b7f0ceaeeb329fc168ba553e1390bbfe92cdb69d512dcb88126bf"
     },
     {
       "id": "v2/cross-compiler/elevator-bank-directional-dispatch-lys-wasm2",
@@ -193975,6 +195611,61 @@
       "sha256": "9fe513bee8fc3b1a5681aed6c89450dd961f4d09a8c433f2f1441c74a66a25e4"
     },
     {
+      "id": "v2/cross-compiler/exchange-call-auction-haskell",
+      "name": "exchange-call-auction-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "exchange-call-auction",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/exchange-call-auction-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/exchange-call-auction-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9957666"
+      ],
+      "license": "MIT",
+      "bytes": 1204644,
+      "sha256": "03201fc6163ab164fcc98b43cafd83f05b760876ac0d0f9829ebb04450c9d9b7"
+    },
+    {
       "id": "v2/cross-compiler/exchange-call-auction-lys-wasm2",
       "name": "exchange-call-auction-lys-wasm2",
       "family": "cross-compiler",
@@ -194450,6 +196141,49 @@
       "sha256": "fb7bc433dae95d0395d2c87875eb385554ee15a2f126b9841e8bf8d436cfdc95"
     },
     {
+      "id": "v2/cross-compiler/exchange-call-auction-v-bulk",
+      "name": "exchange-call-auction-v-bulk",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "exchange-call-auction",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/exchange-call-auction-v-bulk/out.wasm",
+      "source": "v2/workloads/cross-compiler/exchange-call-auction-v-bulk/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9957666"
+      ],
+      "license": "MIT",
+      "bytes": 7905,
+      "sha256": "567550ef5e8f50a636c6b67c1eb86352c884a8039722a6293e6471a17d475e7d"
+    },
+    {
       "id": "v2/cross-compiler/exchange-call-auction-wa",
       "name": "exchange-call-auction-wa",
       "family": "cross-compiler",
@@ -194905,6 +196639,61 @@
       "license": "MIT",
       "bytes": 108848,
       "sha256": "cbc7d49f4500d898a05211f6c8bb0f5030d73456c0659826e181f5bfa318b4ab"
+    },
+    {
+      "id": "v2/cross-compiler/fabric-spanning-tree-haskell",
+      "name": "fabric-spanning-tree-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a minimum-cost fiber network from bucketed survey links with path-compressed disjoint sets.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "fabric-spanning-tree",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/fabric-spanning-tree-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/fabric-spanning-tree-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1332114"
+      ],
+      "license": "MIT",
+      "bytes": 1198008,
+      "sha256": "949bf0e7e6a94187c28197e55c09ce208914e2cd8d3bdbc4a20d49216777be71"
     },
     {
       "id": "v2/cross-compiler/fabric-spanning-tree-ldc-wasm2",
@@ -195723,6 +197512,61 @@
       "license": "MIT",
       "bytes": 106666,
       "sha256": "196bdf94a3bc5ea11462edfc2912d319fcf73ea9298a82d38505acccb38b5251"
+    },
+    {
+      "id": "v2/cross-compiler/facility-skyline-envelope-haskell",
+      "name": "facility-skyline-envelope-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts an industrial floor obstruction skyline using linked interval events and a bounded height multiset.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "facility-skyline-envelope",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/facility-skyline-envelope-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/facility-skyline-envelope-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4207302"
+      ],
+      "license": "MIT",
+      "bytes": 1192836,
+      "sha256": "0dcc354ae8de6a77386671c71103e7038ffb449554c3b31d70576554d1ec0952"
     },
     {
       "id": "v2/cross-compiler/facility-skyline-envelope-moon-wasm2",
@@ -197166,6 +199010,61 @@
       "sha256": "75456d67f36ec492334afcc783e7fa8d10a8c7d7274ac3e5005fb2f96f9688e0"
     },
     {
+      "id": "v2/cross-compiler/fleet-charge-planning-haskell",
+      "name": "fleet-charge-planning-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Plans minimum-cost fleet charging with next-cheaper station indexes and a hard battery capacity.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "fleet-charge-planning",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/fleet-charge-planning-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/fleet-charge-planning-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2321287"
+      ],
+      "license": "MIT",
+      "bytes": 1187670,
+      "sha256": "a88b216e68839294ea6d24c0aed7f17b92341df3aad1466d557a8d52e5a5e485"
+    },
+    {
       "id": "v2/cross-compiler/fleet-charge-planning-moon-wasm2",
       "name": "fleet-charge-planning-moon-wasm2",
       "family": "cross-compiler",
@@ -197777,6 +199676,61 @@
       "license": "MIT",
       "bytes": 108410,
       "sha256": "89ecf83711a0c36c349e1c0d88b129ee02d5a19e2fd8754c2f216fbd102d898b"
+    },
+    {
+      "id": "v2/cross-compiler/floorplan-box-sweep-haskell",
+      "name": "floorplan-box-sweep-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Counts intersecting service zones in building plans with bucketed start events and an active box set.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "floorplan-box-sweep",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/floorplan-box-sweep-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/floorplan-box-sweep-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4150921"
+      ],
+      "license": "MIT",
+      "bytes": 1198413,
+      "sha256": "2fbede8718eef5c21b7d72c0977035cb8a9165508e0a4939f751e87c5c84b40d"
     },
     {
       "id": "v2/cross-compiler/floorplan-box-sweep-ldc-wasm2",
@@ -198830,6 +200784,61 @@
       "sha256": "09cb7d340218c94e61c6d5b26592e8a3acbbd63eec4c52f748f445042f38d9c5"
     },
     {
+      "id": "v2/cross-compiler/font-contour-coverage-haskell",
+      "name": "font-contour-coverage-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "font-contour-coverage",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/font-contour-coverage-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/font-contour-coverage-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14916768"
+      ],
+      "license": "MIT",
+      "bytes": 1198889,
+      "sha256": "c5fb91eec7e627ab387540370fcaa3d0f31ffdafe1c78693d9cdd823b71a3211"
+    },
+    {
       "id": "v2/cross-compiler/font-contour-coverage-ldc-wasm2",
       "name": "font-contour-coverage-ldc-wasm2",
       "family": "cross-compiler",
@@ -199879,6 +201888,61 @@
       "license": "MIT",
       "bytes": 107263,
       "sha256": "ac375d69a289929c930334ce29424616f2ae82aaef1892b5776707842ba05757"
+    },
+    {
+      "id": "v2/cross-compiler/geofence-union-area-haskell",
+      "name": "geofence-union-area-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Sweeps geofence rectangles to compute union area and boundary length over a raster coordinate domain.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "geofence-union-area",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/geofence-union-area-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/geofence-union-area-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14096111"
+      ],
+      "license": "MIT",
+      "bytes": 1197639,
+      "sha256": "03e9783da86236d44392742767a08f8bad8f78b92df1e06395823ef26a9569fc"
     },
     {
       "id": "v2/cross-compiler/geofence-union-area-ldc-wasm2",
@@ -200932,6 +202996,61 @@
       "sha256": "79c2ed68e4f2b07ec3b3d166f3bf6047cb445b1c9c9f6f6a714929d563514c2b"
     },
     {
+      "id": "v2/cross-compiler/greenhouse-window-shading-haskell",
+      "name": "greenhouse-window-shading-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Integrates moving exterior shadows across a greenhouse bay and resolves competing curtain levels.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "greenhouse-window-shading",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/greenhouse-window-shading-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/greenhouse-window-shading-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5353197"
+      ],
+      "license": "MIT",
+      "bytes": 1191310,
+      "sha256": "8e8f001e4a4aa9e022880ff14255d58bbea17fb2a7ec4699c6ee90448865c97f"
+    },
+    {
       "id": "v2/cross-compiler/greenhouse-window-shading-ldc-wasm2",
       "name": "greenhouse-window-shading-ldc-wasm2",
       "family": "cross-compiler",
@@ -201866,6 +203985,61 @@
       "license": "MIT",
       "bytes": 108430,
       "sha256": "e84a60206bc81bc80477580e1e8dbf234a1e9c389b436d3ad4f200032f0dfade"
+    },
+    {
+      "id": "v2/cross-compiler/heat-exchanger-diffusion-haskell",
+      "name": "heat-exchanger-diffusion-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Advances a two-material heat exchanger with a conservative stencil, inlet conditions and buffered time steps.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "heat-exchanger-diffusion",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/heat-exchanger-diffusion-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/heat-exchanger-diffusion-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11615468"
+      ],
+      "license": "MIT",
+      "bytes": 1194906,
+      "sha256": "0987cedc72b14fc96179ecd1a76eb85b1422877a9f5a1ff1414ad926c79a3309"
     },
     {
       "id": "v2/cross-compiler/heat-exchanger-diffusion-ldc-bulk-wasm2",
@@ -202881,6 +205055,61 @@
       "license": "MIT",
       "bytes": 1919026,
       "sha256": "73750015119486fa9161a571b72d9cf5c12200cf34ca8093d7ddd5b3afbc24ba"
+    },
+    {
+      "id": "v2/cross-compiler/ice-rink-compressor-defrost-haskell",
+      "name": "ice-rink-compressor-defrost-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Models refrigeration hysteresis and staggered defrost schedules for a series of rink compressor circuits.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "ice-rink-compressor-defrost",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/ice-rink-compressor-defrost-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/ice-rink-compressor-defrost-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8035738"
+      ],
+      "license": "MIT",
+      "bytes": 1186577,
+      "sha256": "938f458bd4d094c2f1e181b5db6aedd9602ff8a8f85295a9040fff8020f81b1c"
     },
     {
       "id": "v2/cross-compiler/ice-rink-compressor-defrost-ldc-wasm2",
@@ -204626,6 +206855,61 @@
       "sha256": "9badf612ebb5af79195fcbce053bfc7f4580ebf3a0f5c7b5ae59f447d03d577a"
     },
     {
+      "id": "v2/cross-compiler/image-row-predictor-selection-haskell",
+      "name": "image-row-predictor-selection-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Evaluates five lossless image row predictors, records residual choices, and reconstructs filtered scanlines.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "image-row-predictor-selection",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/image-row-predictor-selection-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/image-row-predictor-selection-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2796109"
+      ],
+      "license": "MIT",
+      "bytes": 1203043,
+      "sha256": "be3460cc2b2ef25537d9a0f92f11acc6bd65d829a4839ebfd31500a4ad6fb9b5"
+    },
+    {
       "id": "v2/cross-compiler/image-row-predictor-selection-moon-wasm2",
       "name": "image-row-predictor-selection-moon-wasm2",
       "family": "cross-compiler",
@@ -205237,6 +207521,61 @@
       "license": "MIT",
       "bytes": 106001,
       "sha256": "9f79e0bdfbfa823158d6bc10937790e52d5e34437a97038ebcb05d02d81842d6"
+    },
+    {
+      "id": "v2/cross-compiler/instrument-exposure-rollup-haskell",
+      "name": "instrument-exposure-rollup-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/instrument-exposure-rollup-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/instrument-exposure-rollup-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 1187170,
+      "sha256": "091688688e7dfac7e027aa9fb3b128a95683b7797da58706b601cbd85d3f84bc"
     },
     {
       "id": "v2/cross-compiler/instrument-exposure-rollup-ldc-wasm2",
@@ -206299,6 +208638,61 @@
       "license": "MIT",
       "bytes": 106346,
       "sha256": "679d5358b5b691e2d9292642a0f980042ad1e3d08d90fd69376815cdef482fb9"
+    },
+    {
+      "id": "v2/cross-compiler/inventory-quantiles-haskell",
+      "name": "inventory-quantiles-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inventory-quantiles",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/inventory-quantiles-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/inventory-quantiles-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2682620"
+      ],
+      "license": "MIT",
+      "bytes": 1193469,
+      "sha256": "069b4e9d325006f6d9da8c2ce699d3997172ade576ea3a17b2ff0568961e9caa"
     },
     {
       "id": "v2/cross-compiler/inventory-quantiles-ldc-wasm2",
@@ -207624,6 +210018,61 @@
       "sha256": "466fcac5b9d1e89a049301e89103ecfd67803922f3100c9374c1f126da285170"
     },
     {
+      "id": "v2/cross-compiler/kinematic-trajectory-resample-haskell",
+      "name": "kinematic-trajectory-resample-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Resamples irregular encoder readings using monotone cubic interpolation and tracks acceleration changes.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "kinematic-trajectory-resample",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/kinematic-trajectory-resample-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/kinematic-trajectory-resample-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5927600"
+      ],
+      "license": "MIT",
+      "bytes": 1201915,
+      "sha256": "904586865c3064775afcd6448c3bd3779b41938cc8ecd81f6723ddcda1f77dfb"
+    },
+    {
       "id": "v2/cross-compiler/kinematic-trajectory-resample-ldc-working-set-wasm2",
       "name": "kinematic-trajectory-resample-ldc-working-set-wasm2",
       "family": "cross-compiler",
@@ -208444,6 +210893,61 @@
       "license": "MIT",
       "bytes": 105881,
       "sha256": "8ea3a34abab6bb8923e560c899e884288e280551b17196ed2fe31d1f60f7b7fa"
+    },
+    {
+      "id": "v2/cross-compiler/label-collation-trie-haskell",
+      "name": "label-collation-trie-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a counted radix trie for inventory label collation and answers observed-prefix queries.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "label-collation-trie",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/label-collation-trie-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/label-collation-trie-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2232311"
+      ],
+      "license": "MIT",
+      "bytes": 1187419,
+      "sha256": "91d68228ec2cefcfde23f237fd569a010a7baf146ddf8ac96d36b4cd691b67e1"
     },
     {
       "id": "v2/cross-compiler/label-collation-trie-ldc-wasm2",
@@ -211523,6 +214027,61 @@
       "sha256": "c8c2ac0179282ec1e088fd6cbd35a8db18505e471a80938c4e8af753db06b68b"
     },
     {
+      "id": "v2/cross-compiler/morphological-mask-cleanup-haskell",
+      "name": "morphological-mask-cleanup-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Removes speckle and bridges small gaps in binary coverage masks with alternating cross stencils.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "morphological-mask-cleanup",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/morphological-mask-cleanup-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/morphological-mask-cleanup-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10302093"
+      ],
+      "license": "MIT",
+      "bytes": 1194835,
+      "sha256": "4d9ed579895e781d26502f871f8381ef07552808e7fab96309ec89b76fe63dc9"
+    },
+    {
       "id": "v2/cross-compiler/morphological-mask-cleanup-ldc-bulk-wasm2",
       "name": "morphological-mask-cleanup-ldc-bulk-wasm2",
       "family": "cross-compiler",
@@ -213972,6 +216531,61 @@
       "license": "MIT",
       "bytes": 106471,
       "sha256": "ceff32d643c29e99c2b165ce6bb62fada5e451130d87c403fe5e2099f1309914"
+    },
+    {
+      "id": "v2/cross-compiler/netlist-ternary-propagation-haskell",
+      "name": "netlist-ternary-propagation-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Propagates ternary test patterns across combinational netlists and records changed outputs at successive vectors.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "netlist-ternary-propagation",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/netlist-ternary-propagation-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/netlist-ternary-propagation-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7424540"
+      ],
+      "license": "MIT",
+      "bytes": 1191991,
+      "sha256": "4c035d27f72a699b6117dba7fa71d5a92b631a3d8e7798fd881e1c5d876d8978"
     },
     {
       "id": "v2/cross-compiler/netlist-ternary-propagation-moon-wasm2",
@@ -216530,6 +219144,61 @@
       "sha256": "0c8f8671574297055171e3e839491557e49a057f25328e029d86319ded421c1e"
     },
     {
+      "id": "v2/cross-compiler/palette-channel-quantization-haskell",
+      "name": "palette-channel-quantization-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Selects a 16-color palette with weighted mixture splitting and remaps pixels by nearest color.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "palette-channel-quantization",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/palette-channel-quantization-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/palette-channel-quantization-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2772867"
+      ],
+      "license": "MIT",
+      "bytes": 1211490,
+      "sha256": "bc0862004b28aaacaa952e5d5e7be60d948634ed8696666868816e0a3523d4fc"
+    },
+    {
       "id": "v2/cross-compiler/palette-channel-quantization-ldc-wasm2",
       "name": "palette-channel-quantization-ldc-wasm2",
       "family": "cross-compiler",
@@ -217308,6 +219977,61 @@
       "license": "MIT",
       "bytes": 109516,
       "sha256": "dfd03b1f0013e7c64c29ce57dae4c76a9ecda195a95c0cb1e8ac5d9271a94053"
+    },
+    {
+      "id": "v2/cross-compiler/panorama-seam-carve-haskell",
+      "name": "panorama-seam-carve-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Removes six minimum-energy vertical seams from each of eight grayscale panoramas.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "panorama-seam-carve",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/panorama-seam-carve-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/panorama-seam-carve-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16592726"
+      ],
+      "license": "MIT",
+      "bytes": 1203149,
+      "sha256": "ac89f78de337601042c23109a445f9f888c5a8ca8dcc22bcf1f0eafb3bec357e"
     },
     {
       "id": "v2/cross-compiler/panorama-seam-carve-moon-wasm2",
@@ -218301,6 +221025,61 @@
       "license": "MIT",
       "bytes": 107885,
       "sha256": "1561b67a758c235631ecd4de1de69ae8e722ccfb37e4b672d80a7dce503e8b42"
+    },
+    {
+      "id": "v2/cross-compiler/parcel-radix-dispatch-haskell",
+      "name": "parcel-radix-dispatch-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable radix ordering and parcel weight reconciliation across 24 distribution centers.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "parcel-radix-dispatch",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/parcel-radix-dispatch-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/parcel-radix-dispatch-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929285"
+      ],
+      "license": "MIT",
+      "bytes": 1197885,
+      "sha256": "11d16fc4546952c56bdf68de29f49c4e32ebf4c7ead936917d6619ea2e94c85a"
     },
     {
       "id": "v2/cross-compiler/parcel-radix-dispatch-ldc-wasm2",
@@ -220960,6 +223739,61 @@
       "license": "MIT",
       "bytes": 105886,
       "sha256": "fd783451efa1c108daad7ec4b315290386693d558381e7bd45892b05c1cbaf68"
+    },
+    {
+      "id": "v2/cross-compiler/pigment-separation-halftone-haskell",
+      "name": "pigment-separation-halftone-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Applies serpentine quantization and diffuses neighboring pigment errors across coarse scanned graphics.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "pigment-separation-halftone",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/pigment-separation-halftone-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/pigment-separation-halftone-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9278641"
+      ],
+      "license": "MIT",
+      "bytes": 1187727,
+      "sha256": "9af703688ca472e7a1e061e7479b7b4dc1d44ba3df493db9347dbb7b9d4b69e5"
     },
     {
       "id": "v2/cross-compiler/pigment-separation-halftone-ldc-wasm2",
@@ -223854,6 +226688,61 @@
       "sha256": "476571cafc9a91a07ea59a5d7da1e9adb37e1066ef577b75f86443c77c22e8f9"
     },
     {
+      "id": "v2/cross-compiler/preemptive-ticket-dispatch-haskell",
+      "name": "preemptive-ticket-dispatch-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "preemptive-ticket-dispatch",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/preemptive-ticket-dispatch-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/preemptive-ticket-dispatch-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1035902"
+      ],
+      "license": "MIT",
+      "bytes": 1204822,
+      "sha256": "87968d389672452f2a4971a7e4f03bff5d479b03d25d15b3b498208e94a5a428"
+    },
+    {
       "id": "v2/cross-compiler/preemptive-ticket-dispatch-ldc-bulk-wasm2",
       "name": "preemptive-ticket-dispatch-ldc-bulk-wasm2",
       "family": "cross-compiler",
@@ -224694,6 +227583,61 @@
       "license": "MIT",
       "bytes": 1921010,
       "sha256": "9e35de69acc8f8a5988d20452a153f9a3310b5a972f6cc566dc713eabad53ef8"
+    },
+    {
+      "id": "v2/cross-compiler/print-farm-job-routing-haskell",
+      "name": "print-farm-job-routing-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "print-farm-job-routing",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/print-farm-job-routing-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/print-farm-job-routing-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7815621"
+      ],
+      "license": "MIT",
+      "bytes": 1231707,
+      "sha256": "12426a199d8cee0a8004d1ff97d67a9bc57af23659aa9c600c6ee722fa9992b1"
     },
     {
       "id": "v2/cross-compiler/print-farm-job-routing-ldc-wasm2",
@@ -231513,6 +234457,61 @@
       "sha256": "052fa403e6b1759d56c528719b2ddfdbb5ccf1fe01fe339e442709eeabd2619b"
     },
     {
+      "id": "v2/cross-compiler/robot-arm-waypoint-follow-haskell",
+      "name": "robot-arm-waypoint-follow-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Tracks planar waypoints with a three-link arm using discrete coordinate descent and joint-motion costs.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "robot-arm-waypoint-follow",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/robot-arm-waypoint-follow-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/robot-arm-waypoint-follow-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10467829"
+      ],
+      "license": "MIT",
+      "bytes": 1192163,
+      "sha256": "7cd8ad7387904867489dd6ce41ffbf9dfd49f8007eac64e62934979f27e02cc8"
+    },
+    {
       "id": "v2/cross-compiler/robot-arm-waypoint-follow-motoko-wasm2",
       "name": "robot-arm-waypoint-follow-motoko-wasm2",
       "family": "cross-compiler",
@@ -231643,6 +234642,49 @@
       "license": "MIT",
       "bytes": 15926,
       "sha256": "e43bcd20aeb7e6c26a15bea14ad9d1a5f90ee4cc25752023c80f45a3f0499a6d"
+    },
+    {
+      "id": "v2/cross-compiler/robot-arm-waypoint-follow-v-bulk",
+      "name": "robot-arm-waypoint-follow-v-bulk",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Tracks planar waypoints with a three-link arm using discrete coordinate descent and joint-motion costs.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "robot-arm-waypoint-follow",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/robot-arm-waypoint-follow-v-bulk/out.wasm",
+      "source": "v2/workloads/cross-compiler/robot-arm-waypoint-follow-v-bulk/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10467829"
+      ],
+      "license": "MIT",
+      "bytes": 4492,
+      "sha256": "09152c036a1ba67c0dd76e294ce46c33f82da6c514a0551ef6223d0514bf8cce"
     },
     {
       "id": "v2/cross-compiler/robot-arm-waypoint-follow-wa",
@@ -232268,6 +235310,61 @@
       "license": "MIT",
       "bytes": 106867,
       "sha256": "ba50ddb3db44c3cb428dfe0cb72e8ceade3ce3aba935346803a53c04fac0683a"
+    },
+    {
+      "id": "v2/cross-compiler/rolling-median-deglitch-haskell",
+      "name": "rolling-median-deglitch-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Repairs short sensor impulses using two-level rolling histograms and median-centered deviation thresholds.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rolling-median-deglitch",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/rolling-median-deglitch-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/rolling-median-deglitch-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12773132"
+      ],
+      "license": "MIT",
+      "bytes": 1192883,
+      "sha256": "a63f0a33e0a5067330711311468cf3e5e133b4959240a54f1e4050321479fd63"
     },
     {
       "id": "v2/cross-compiler/rolling-median-deglitch-ldc-wasm2",
@@ -233614,6 +236711,61 @@
       "license": "MIT",
       "bytes": 107498,
       "sha256": "05f266bacdd10dab27a5461c09f51b2ae2015f36eec9a27f5decc10a2b898a80"
+    },
+    {
+      "id": "v2/cross-compiler/room-sweep-allocation-haskell",
+      "name": "room-sweep-allocation-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "room-sweep-allocation",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/room-sweep-allocation-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/room-sweep-allocation-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1421701"
+      ],
+      "license": "MIT",
+      "bytes": 1193216,
+      "sha256": "65ecf77714dd1add72e89810d06efd714b398179b625510cc1b73498a488f62a"
     },
     {
       "id": "v2/cross-compiler/room-sweep-allocation-ldc-wasm2",
@@ -236077,6 +239229,61 @@
       "sha256": "db82f64923f697580fb9dcfa6b7768d5450b514bab8f79a46191a80cf91bcf45"
     },
     {
+      "id": "v2/cross-compiler/route-prefix-longest-match-haskell",
+      "name": "route-prefix-longest-match-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "route-prefix-longest-match",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/route-prefix-longest-match-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/route-prefix-longest-match-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2083863"
+      ],
+      "license": "MIT",
+      "bytes": 1191727,
+      "sha256": "559161a0a48686956fda5e5171d5a9247ac30e69bf569ffcec45daad5574c998"
+    },
+    {
       "id": "v2/cross-compiler/route-prefix-longest-match-ldc-wasm2",
       "name": "route-prefix-longest-match-ldc-wasm2",
       "family": "cross-compiler",
@@ -236982,6 +240189,61 @@
       "sha256": "a41503a38340902df062b9bb6ee98f3d55a3d3fc7d92e04feb3b39c701b264b9"
     },
     {
+      "id": "v2/cross-compiler/scan-adaptive-threshold-haskell",
+      "name": "scan-adaptive-threshold-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Binarizes unevenly illuminated document scans using integral sums, local variances and row run lengths.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "scan-adaptive-threshold",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/scan-adaptive-threshold-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/scan-adaptive-threshold-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12315165"
+      ],
+      "license": "MIT",
+      "bytes": 1201466,
+      "sha256": "62049032b4b583bfc8f1bfa246160191248330d6c6132e6eac5f6fac9a4a0b7a"
+    },
+    {
       "id": "v2/cross-compiler/scan-adaptive-threshold-ldc-bulk-wasm2",
       "name": "scan-adaptive-threshold-ldc-bulk-wasm2",
       "family": "cross-compiler",
@@ -237729,6 +240991,61 @@
       "sha256": "bf3b2b1337b08f8e697eada02e0f4b952fbac42eef67f11f00d67be1e89f1859"
     },
     {
+      "id": "v2/cross-compiler/scene-aabb-ray-candidates-haskell",
+      "name": "scene-aabb-ray-candidates-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a static bounding-volume tree and enumerates candidate occluders for fixed-point visibility rays.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "scene-aabb-ray-candidates",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/scene-aabb-ray-candidates-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/scene-aabb-ray-candidates-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2501505"
+      ],
+      "license": "MIT",
+      "bytes": 1203539,
+      "sha256": "b1d48c71dc00313a2ede39e6ddff0766e4d7528f69450045f4ab5409d4f444d2"
+    },
+    {
       "id": "v2/cross-compiler/scene-aabb-ray-candidates-moon-wasm2",
       "name": "scene-aabb-ray-candidates-moon-wasm2",
       "family": "cross-compiler",
@@ -238232,6 +241549,61 @@
       "license": "MIT",
       "bytes": 107278,
       "sha256": "e08f73a397f6a6781bd500195086dd79e3823bd2c9a5b937bc63180092423262"
+    },
+    {
+      "id": "v2/cross-compiler/sensor-alarm-hysteresis-haskell",
+      "name": "sensor-alarm-hysteresis-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Classifies sampled equipment alarms with filtered readings, asymmetric thresholds and persistence timers.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sensor-alarm-hysteresis",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/sensor-alarm-hysteresis-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/sensor-alarm-hysteresis-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8939569"
+      ],
+      "license": "MIT",
+      "bytes": 1201075,
+      "sha256": "c991771ad9396b5fc5866a4cc0fdccef23df916bc1a93d5e09094dfc0b37ece7"
     },
     {
       "id": "v2/cross-compiler/sensor-alarm-hysteresis-ldc-working-set-wasm2",
@@ -238913,6 +242285,61 @@
       "license": "MIT",
       "bytes": 106465,
       "sha256": "de12d96f7cc97c6a166136e600aff8f693175491cee6a0bc90b144de15c40908"
+    },
+    {
+      "id": "v2/cross-compiler/sensor-viterbi-haskell",
+      "name": "sensor-viterbi-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sensor-viterbi",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/sensor-viterbi-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/sensor-viterbi-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15284368"
+      ],
+      "license": "MIT",
+      "bytes": 1191304,
+      "sha256": "338585bc32a6f9c374a3f71e6ddcdee0c416821fe7abb038cecec1324e2577dd"
     },
     {
       "id": "v2/cross-compiler/sensor-viterbi-ldc-bulk-wasm2",
@@ -239752,6 +243179,61 @@
       "license": "MIT",
       "bytes": 108565,
       "sha256": "f875bf62178a2fdb682fa5bd7c26dc551bc8050f0e19ee33e458d2c6c26c3212"
+    },
+    {
+      "id": "v2/cross-compiler/sliding-counting-filter-haskell",
+      "name": "sliding-counting-filter-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Tracks duplicate sensor sessions with three counting-filter projections and an exact active-window audit.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sliding-counting-filter",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/sliding-counting-filter-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/sliding-counting-filter-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5077513"
+      ],
+      "license": "MIT",
+      "bytes": 1198057,
+      "sha256": "df01b2056d7ec32d9d88bcc8f0809e432147e09412dc470d6550fd5f86a54d1f"
     },
     {
       "id": "v2/cross-compiler/sliding-counting-filter-ldc-wasm2",
@@ -241116,6 +244598,61 @@
       "license": "MIT",
       "bytes": 105814,
       "sha256": "5cc2d05ffb928409a9006f3748c936e6614ea9fd0397b721b70ba894f89db141"
+    },
+    {
+      "id": "v2/cross-compiler/spares-package-planning-haskell",
+      "name": "spares-package-planning-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Finds minimum shipping cost across spare-part package types with stock limits and demand bands.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "spares-package-planning",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/spares-package-planning-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/spares-package-planning-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9927376"
+      ],
+      "license": "MIT",
+      "bytes": 1193528,
+      "sha256": "65b5d6bbade7f0e1b7d0efa9b5db119206b256823070b4f375e03e348e2b6025"
     },
     {
       "id": "v2/cross-compiler/spares-package-planning-moon-wasm2",
@@ -242500,6 +246037,61 @@
       "sha256": "aa268fa7127cfd864f171708b9cc631a3f07518d61a206785907401d1857c9a4"
     },
     {
+      "id": "v2/cross-compiler/sparse-normal-projection-haskell",
+      "name": "sparse-normal-projection-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Applies sparse normal equations with row weights and regularization to successive reconstruction frames.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-normal-projection",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/sparse-normal-projection-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/sparse-normal-projection-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4733366"
+      ],
+      "license": "MIT",
+      "bytes": 1200416,
+      "sha256": "31a910c6b50c916323ec9119b1cb7b5c85432f2ebdf446bddcc6ea889b4ecffd"
+    },
+    {
       "id": "v2/cross-compiler/sparse-normal-projection-ldc-working-set-wasm2",
       "name": "sparse-normal-projection-ldc-working-set-wasm2",
       "family": "cross-compiler",
@@ -243231,6 +246823,61 @@
       "sha256": "30c0dbdeb09e96cea27e36e3628c97fa426b0d34dec89d5eac2b4fb16cf08302"
     },
     {
+      "id": "v2/cross-compiler/stream-signatures-haskell",
+      "name": "stream-signatures-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Aho-Corasick matching over symbol streams with inherited suffix matches.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "stream-signatures",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/stream-signatures-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/stream-signatures-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5966995"
+      ],
+      "license": "MIT",
+      "bytes": 1200191,
+      "sha256": "5a6e2796ffd8cdeb5752f736c648bfaf902ff4866cff1a5546349a9343fa27c8"
+    },
+    {
       "id": "v2/cross-compiler/stream-signatures-lys-wasm2",
       "name": "stream-signatures-lys-wasm2",
       "family": "cross-compiler",
@@ -243704,6 +247351,49 @@
       "license": "MIT",
       "bytes": 21593,
       "sha256": "7a9d2e037e6d518be3c2aee92db19ca6009956831638ef3cbd23186767720be8"
+    },
+    {
+      "id": "v2/cross-compiler/stream-signatures-v-bulk",
+      "name": "stream-signatures-v-bulk",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Aho-Corasick matching over symbol streams with inherited suffix matches.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "stream-signatures",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/stream-signatures-v-bulk/out.wasm",
+      "source": "v2/workloads/cross-compiler/stream-signatures-v-bulk/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5966995"
+      ],
+      "license": "MIT",
+      "bytes": 7032,
+      "sha256": "43248ee3c9e5cdff19bbdbd2e613f6e6331220428c1f783aa1e7fa444cf21bdd"
     },
     {
       "id": "v2/cross-compiler/stream-signatures-wa",
@@ -244904,6 +248594,61 @@
       "license": "MIT",
       "bytes": 106868,
       "sha256": "6affb634d2914d134f0a4bb7c2515dc4b4aa6ce5a5bbb5ed70ff5f8357f523a9"
+    },
+    {
+      "id": "v2/cross-compiler/subpixel-depth-raster-haskell",
+      "name": "subpixel-depth-raster-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Rasterizes projected triangles at pixel centers using integer edges and interpolated depth.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "subpixel-depth-raster",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/subpixel-depth-raster-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/subpixel-depth-raster-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15745267"
+      ],
+      "license": "MIT",
+      "bytes": 1200191,
+      "sha256": "5a0d316ff728fa1990095bebbeb7556f6d664c00e46b17faa73d3feb8c80d315"
     },
     {
       "id": "v2/cross-compiler/subpixel-depth-raster-ldc-working-set-wasm2",
@@ -246890,6 +250635,61 @@
       "sha256": "eaf94568d0921a8eea72dfc54bd6c38aaed9ccd5eb6f2a6c86dcdb833b1f71c9"
     },
     {
+      "id": "v2/cross-compiler/telemetry-lzss-haskell",
+      "name": "telemetry-lzss-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Greedy LZSS over a 256-byte window with 4..31 byte overlapping matches.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-lzss",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/telemetry-lzss-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/telemetry-lzss-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6290221"
+      ],
+      "license": "MIT",
+      "bytes": 1195534,
+      "sha256": "49eb5f5c460c6d6808ae2ac37a82d5c83a16bdbb6d99dd76d95cfc50f3a3c7a6"
+    },
+    {
       "id": "v2/cross-compiler/telemetry-lzss-moon-wasm2",
       "name": "telemetry-lzss-moon-wasm2",
       "family": "cross-compiler",
@@ -247454,6 +251254,61 @@
       "license": "MIT",
       "bytes": 107017,
       "sha256": "2b87e2f880331c8bf1be53f53306e74e51bde9d6d9f31d1d84b3753d1ffc3635"
+    },
+    {
+      "id": "v2/cross-compiler/telemetry-prefix-code-haskell",
+      "name": "telemetry-prefix-code-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a deterministic Huffman tree for telemetry symbols and traverses its emitted prefix codes.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-prefix-code",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/telemetry-prefix-code-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/telemetry-prefix-code-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4582700"
+      ],
+      "license": "MIT",
+      "bytes": 1198424,
+      "sha256": "c155db3fcb8010db94a854ef8b30d58f26257df52a148e634c0db50b6b211541"
     },
     {
       "id": "v2/cross-compiler/telemetry-prefix-code-ldc-wasm2",
@@ -249026,6 +252881,61 @@
       "license": "MIT",
       "bytes": 109221,
       "sha256": "b6e147e72787d4d33afd5c7f5e2a25c1361ab7c4b3b7885bb1904da6665dfdb0"
+    },
+    {
+      "id": "v2/cross-compiler/terrain-components-haskell",
+      "name": "terrain-components-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Union-find labeling of islands in tiled categorical terrain with per-region bounds.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "terrain-components",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/terrain-components-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/terrain-components-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3652409"
+      ],
+      "license": "MIT",
+      "bytes": 1199336,
+      "sha256": "44373cfe3e518421efe22cbcc8e879fece0664865d9bcd120a6fcdf32fb47bcd"
     },
     {
       "id": "v2/cross-compiler/terrain-components-motoko-wasm2",
@@ -252167,6 +256077,61 @@
       "sha256": "3dfbcac674f862c2df9f03995b3d6276084498bc35024bc2514f18009c26c9eb"
     },
     {
+      "id": "v2/cross-compiler/tile-haar-denoise-haskell",
+      "name": "tile-haar-denoise-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tile-haar-denoise",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/tile-haar-denoise-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/tile-haar-denoise-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929992"
+      ],
+      "license": "MIT",
+      "bytes": 1204107,
+      "sha256": "3e7f27f869c28f8f1fb8f8b44cb161a99c89fca9abed85a067267f8637c0bdc9"
+    },
+    {
       "id": "v2/cross-compiler/tile-haar-denoise-moon-wasm2",
       "name": "tile-haar-denoise-moon-wasm2",
       "family": "cross-compiler",
@@ -252731,6 +256696,61 @@
       "license": "MIT",
       "bytes": 105978,
       "sha256": "63f5e3b5b0a553607273fbcdff642db21a809705030832d93393af775573c0d8"
+    },
+    {
+      "id": "v2/cross-compiler/tiled-matrix-accumulation-haskell",
+      "name": "tiled-matrix-accumulation-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Multiplies signed sensor calibration matrices in blocked order and folds row totals and extrema.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tiled-matrix-accumulation",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/tiled-matrix-accumulation-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/tiled-matrix-accumulation-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15184663"
+      ],
+      "license": "MIT",
+      "bytes": 1193049,
+      "sha256": "9630aa0bf73a2073414cebfd302fc5f515ceb21b8e41aa2cf2152f92aa316067"
     },
     {
       "id": "v2/cross-compiler/tiled-matrix-accumulation-ldc-wasm2",
@@ -254555,6 +258575,61 @@
       "sha256": "ac4d6552da2f324dc2cae43599a8d167816cf347b68b2d647c231cf40bfa206e"
     },
     {
+      "id": "v2/cross-compiler/timetable-min-plus-haskell",
+      "name": "timetable-min-plus-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes minimum interchange costs for every pair of stops across commuter timetable snapshots.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "timetable-min-plus",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/timetable-min-plus-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/timetable-min-plus-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3515217"
+      ],
+      "license": "MIT",
+      "bytes": 1184139,
+      "sha256": "2c4f62504d0ace66dde80d1bcc346d040f4df56877018d02a6de57432f6c34a2"
+    },
+    {
       "id": "v2/cross-compiler/timetable-min-plus-moon-wasm2",
       "name": "timetable-min-plus-moon-wasm2",
       "family": "cross-compiler",
@@ -255313,6 +259388,61 @@
       "license": "MIT",
       "bytes": 107490,
       "sha256": "31f285cb34d6c393107a88e498ec527da01bf6f6d8737503a6eab868bc744939"
+    },
+    {
+      "id": "v2/cross-compiler/vision-convolution-inference-haskell",
+      "name": "vision-convolution-inference-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Runs a quantized vision layer with grouped convolution, bias, activation and spatial max pooling.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "vision-convolution-inference",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/vision-convolution-inference-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/vision-convolution-inference-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1540948"
+      ],
+      "license": "MIT",
+      "bytes": 1197821,
+      "sha256": "4799605eb7e238497115d9b7fa284d8c5cf5f4abfc55c62157ac647750b6cda4"
     },
     {
       "id": "v2/cross-compiler/vision-convolution-inference-moon-wasm2",
@@ -256206,6 +260336,49 @@
       "license": "MIT",
       "bytes": 20482,
       "sha256": "8135b6584248e29641dbbd2b64fe4aa9ac22b1571c1709befb91c1072151d284"
+    },
+    {
+      "id": "v2/cross-compiler/voxel-interior-surface-v-bulk",
+      "name": "voxel-interior-surface-v-bulk",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Flood-fills the air around a voxel part to distinguish exposed surfaces from sealed cavities.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "voxel-interior-surface",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/voxel-interior-surface-v-bulk/out.wasm",
+      "source": "v2/workloads/cross-compiler/voxel-interior-surface-v-bulk/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15014893"
+      ],
+      "license": "MIT",
+      "bytes": 7823,
+      "sha256": "7979a00e0e3b1ad9082723ced2b2520694594248ebfa9221ef56af04e9a338e3"
     },
     {
       "id": "v2/cross-compiler/voxel-interior-surface-wa",
@@ -258595,6 +262768,49 @@
       "sha256": "3c09425d801a3738075a8f2a8f285c5eff4703ddd47032b61dd43a6d624fc828"
     },
     {
+      "id": "v2/cross-compiler/warehouse-pick-route-v-bulk",
+      "name": "warehouse-pick-route-v-bulk",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds warehouse picking tours using nearest-neighbor seeding and bounded first-improvement two-opt.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "warehouse-pick-route",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/warehouse-pick-route-v-bulk/out.wasm",
+      "source": "v2/workloads/cross-compiler/warehouse-pick-route-v-bulk/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1308257"
+      ],
+      "license": "MIT",
+      "bytes": 8519,
+      "sha256": "3562171108776988aec134fd485dded5c0a5ea1f1d5c31e0dec3cb2e1e168d52"
+    },
+    {
       "id": "v2/cross-compiler/warehouse-pick-route-wa",
       "name": "warehouse-pick-route-wa",
       "family": "cross-compiler",
@@ -258899,6 +263115,61 @@
       "license": "MIT",
       "bytes": 107409,
       "sha256": "11d6c1f9d6ea91ded7cadb1cc2abcdcf0f1e0022a781562f34a5e36e7bf83be0"
+    },
+    {
+      "id": "v2/cross-compiler/wayfinding-label-placement-haskell",
+      "name": "wayfinding-label-placement-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "wayfinding-label-placement",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/wayfinding-label-placement-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/wayfinding-label-placement-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "652941"
+      ],
+      "license": "MIT",
+      "bytes": 1201604,
+      "sha256": "7180e23f051f211ee3c04922d102e48372f894c8e0c4b8aa334b94ee2754e5f1"
     },
     {
       "id": "v2/cross-compiler/wayfinding-label-placement-ldc-wasm2",
@@ -259528,6 +263799,61 @@
       "sha256": "031ee25ab84b08eaf1efe803d8aa155b1afb096ef0162e3d613c7a504d2be08a"
     },
     {
+      "id": "v2/cross-compiler/weighted-calendar-haskell",
+      "name": "weighted-calendar-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable sort, binary-search predecessor index, DP and optimal job reconstruction.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "weighted-calendar",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/weighted-calendar-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/weighted-calendar-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10363262"
+      ],
+      "license": "MIT",
+      "bytes": 1194686,
+      "sha256": "9e220d18c6472e10d5dd257e2d128dbf1c9b6ad5306ee6671f061557ad20c862"
+    },
+    {
       "id": "v2/cross-compiler/weighted-calendar-moon-wasm2",
       "name": "weighted-calendar-moon-wasm2",
       "family": "cross-compiler",
@@ -259745,6 +264071,49 @@
       "sha256": "062ac238a361c59907b25795c3bc9edab685211a5ed6eb9b7abd93475c2a0272"
     },
     {
+      "id": "v2/cross-compiler/weighted-calendar-v-bulk",
+      "name": "weighted-calendar-v-bulk",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable sort, binary-search predecessor index, DP and optimal job reconstruction.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "weighted-calendar",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/weighted-calendar-v-bulk/out.wasm",
+      "source": "v2/workloads/cross-compiler/weighted-calendar-v-bulk/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10363262"
+      ],
+      "license": "MIT",
+      "bytes": 6999,
+      "sha256": "cd20b609d93c16480530eb643d53b6d47be96fecc1938fc49cdf47ceaedd6662"
+    },
+    {
       "id": "v2/cross-compiler/weighted-calendar-wa",
       "name": "weighted-calendar-wa",
       "family": "cross-compiler",
@@ -259950,6 +264319,61 @@
       "license": "MIT",
       "bytes": 107939,
       "sha256": "6aa33e3703b308561928fcb2575bf6c6d16b145cf1d665f94fbcd29f7722d45a"
+    },
+    {
+      "id": "v2/cross-compiler/work-stealing-scheduler-haskell",
+      "name": "work-stealing-scheduler-haskell",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Replays a dynamically expanding job stream across worker deques with bounded work stealing and deterministic placement.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "work-stealing-scheduler",
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/work-stealing-scheduler-haskell/out.wasm",
+      "source": "v2/workloads/cross-compiler/work-stealing-scheduler-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12152040"
+      ],
+      "license": "MIT",
+      "bytes": 1214408,
+      "sha256": "edeed24d1d2d6eb266ec72ee9f820d45b8d91353d3cbb910b331e5a5ff0b871c"
     },
     {
       "id": "v2/cross-compiler/work-stealing-scheduler-lys-wasm2",
@@ -260298,6 +264722,49 @@
       "license": "MIT",
       "bytes": 21609,
       "sha256": "fb8e8072615b392469ee314e9275a04b51e726106d5b45cc456d1cb6c6a4ec94"
+    },
+    {
+      "id": "v2/cross-compiler/work-stealing-scheduler-v-bulk",
+      "name": "work-stealing-scheduler-v-bulk",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Replays a dynamically expanding job stream across worker deques with bounded work stealing and deterministic placement.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "work-stealing-scheduler",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/cross-compiler/work-stealing-scheduler-v-bulk/out.wasm",
+      "source": "v2/workloads/cross-compiler/work-stealing-scheduler-v-bulk/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12152040"
+      ],
+      "license": "MIT",
+      "bytes": 7798,
+      "sha256": "da3820025ce64197778c3b2692c3b052dd396896794f7a3170b6fbad338096d7"
     },
     {
       "id": "v2/cross-compiler/work-stealing-scheduler-wa",
@@ -265691,6 +270158,132 @@
       "sha256": "e9d66d69e0845e512a71a9789593d2136ddc80b23b23bfc222b0890a0d15c697"
     },
     {
+      "id": "v2/dataprocessing/duplex-imposition-v",
+      "name": "duplex-imposition-v",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Imposes multi-signature booklets for duplex printing with blank padding and binding orientation.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/dataprocessing/duplex-imposition-v/out.wasm",
+      "source": "v2/workloads/dataprocessing/duplex-imposition-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4869997"
+      ],
+      "license": "MIT",
+      "bytes": 5312,
+      "sha256": "1898a3d06b01c285d5afe84350f223354e9c86bfa8278af25d9d9e1e01fcff51"
+    },
+    {
+      "id": "v2/dataprocessing/lot-expiry-dispatch-v",
+      "name": "lot-expiry-dispatch-v",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Dispatches lots of perishable inventory by nearest expiry and reconciles spoilage and unfilled orders.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/dataprocessing/lot-expiry-dispatch-v/out.wasm",
+      "source": "v2/workloads/dataprocessing/lot-expiry-dispatch-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6569794"
+      ],
+      "license": "MIT",
+      "bytes": 6121,
+      "sha256": "b4aea8dbdee5ee0d6a97a790db0a4db9c5cbdf0665302842970a9d08efbb0f38"
+    },
+    {
+      "id": "v2/dataprocessing/subtitle-track-resolution-v",
+      "name": "subtitle-track-resolution-v",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Resolves overlapping subtitle cues by track priority and start time and records actual caption transitions.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/dataprocessing/subtitle-track-resolution-v/out.wasm",
+      "source": "v2/workloads/dataprocessing/subtitle-track-resolution-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12695949"
+      ],
+      "license": "MIT",
+      "bytes": 4837,
+      "sha256": "7ac1d7bb35c726aa63b6fe9b16b7868e3f55bb5e8701cff2b6c743abb0e69735"
+    },
+    {
       "id": "v2/dataprocessing/warehouse-pickup-register",
       "name": "warehouse-pickup-register",
       "family": "dataprocessing",
@@ -267804,6 +272397,48 @@
       "license": "MIT",
       "bytes": 129798,
       "sha256": "3ff72e7303cc18372c60984b433c5682a6c092c5c246328966dd02b69c8133d8"
+    },
+    {
+      "id": "v2/edge/quadrature-encoder-v",
+      "name": "quadrature-encoder-v",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge",
+      "description": "Decodes a quadrature encoder trace and distinguishes legal Gray transitions from skipped observations.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/edge/quadrature-encoder-v/out.wasm",
+      "source": "v2/workloads/edge/quadrature-encoder-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1247009"
+      ],
+      "license": "MIT",
+      "bytes": 4273,
+      "sha256": "f1e26be584b51ef1564d22fbaf58940696349845b97ab86629ff95dcd13a6d74"
     },
     {
       "id": "v2/edge/rate-limit-sliding-window-wasm2-native",
@@ -283995,6 +288630,48 @@
       "license": "MIT",
       "bytes": 13435,
       "sha256": "babac6efa6977a6b782677da25f5c520f5b2fcba46083cea4687e784a93318dc"
+    },
+    {
+      "id": "v2/graphics2d/alpha-tile-compositor-v",
+      "name": "alpha-tile-compositor-v",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Composites clipped translucent views into a tile with rounded integer alpha blending.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/graphics2d/alpha-tile-compositor-v/out.wasm",
+      "source": "v2/workloads/graphics2d/alpha-tile-compositor-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5638315"
+      ],
+      "license": "MIT",
+      "bytes": 4290,
+      "sha256": "99d2e3d24106b9d1524319b492d267eae36a51e650ebb5f31cf7a56fcc8a3617"
     },
     {
       "id": "v2/graphics2d/bitmap-font-bdf-glyph-wasm2-native",
@@ -304816,6 +309493,48 @@
       "sha256": "81b7b1252d33a687bbf62a60905cbc463db442a66b9027e6cadc1bc3c24a9874"
     },
     {
+      "id": "v2/networking/replay-window-v",
+      "name": "replay-window-v",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Classifies stale and replayed datagrams across sixteen channels with 16-bit sequence number wraparound.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/networking/replay-window-v/out.wasm",
+      "source": "v2/workloads/networking/replay-window-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6805872"
+      ],
+      "license": "MIT",
+      "bytes": 3442,
+      "sha256": "4b23ee419e2faa38c5902a67362d3d4253872ac7b67c334b7b0ae766f92408d9"
+    },
+    {
       "id": "v2/networking/rtsp-rtp-interleaved-demux",
       "name": "rtsp-rtp-interleaved-demux",
       "family": "networking",
@@ -314822,6 +319541,48 @@
       "sha256": "a733975b9452dd1dd3ebb3e5787b42dc93b7759e9928e44a59ea8184096c7208"
     },
     {
+      "id": "v2/robotics/distance-stereo-reproject-v",
+      "name": "distance-stereo-reproject-v",
+      "family": "robotics",
+      "kind": "workload",
+      "category": "Robotics",
+      "description": "Reconstructs stereo depth by filling bounded scanline gaps and reprojecting valid measurements.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/robotics/distance-stereo-reproject-v/out.wasm",
+      "source": "v2/workloads/robotics/distance-stereo-reproject-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1167894"
+      ],
+      "license": "MIT",
+      "bytes": 5351,
+      "sha256": "18ab6bca3841a03e973506da52694b62495f63fded0d21e61e5ce7592cf42730"
+    },
+    {
       "id": "v2/robotics/dubins-shortest-curvature-path-wasm2-native",
       "name": "dubins-shortest-curvature-path-wasm2-native",
       "family": "robotics",
@@ -317291,6 +322052,48 @@
       "sha256": "a970356ea1a3776cfb46cbc9fd4aa0891afdfe01cec46cfb53b19a59fcbb62d2"
     },
     {
+      "id": "v2/scientific/bilinear-calibration-v",
+      "name": "bilinear-calibration-v",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Interpolates actuator corrections from temperature and effort calibration grids.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/scientific/bilinear-calibration-v/out.wasm",
+      "source": "v2/workloads/scientific/bilinear-calibration-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6919955"
+      ],
+      "license": "MIT",
+      "bytes": 3395,
+      "sha256": "b85b0677a907caec3ac5917bb484dadbb1fb3aaeca7f1401b578052937307849"
+    },
+    {
       "id": "v2/scientific/boltzmann-bgk-1d",
       "name": "boltzmann-bgk-1d",
       "family": "scientific",
@@ -317588,6 +322391,48 @@
       "license": "MIT",
       "bytes": 9350,
       "sha256": "d987fca97ef7bc415b0fd35a596a458aebbcf87f8a2d19938a6461d9db62c705"
+    },
+    {
+      "id": "v2/scientific/clock-drift-unwrap-v",
+      "name": "clock-drift-unwrap-v",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Reconstructs wrapped device clocks under skipped beacons and compares measured drift with elapsed host time.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/scientific/clock-drift-unwrap-v/out.wasm",
+      "source": "v2/workloads/scientific/clock-drift-unwrap-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5072627"
+      ],
+      "license": "MIT",
+      "bytes": 3689,
+      "sha256": "206fa28433583dd302bedc7a4361f980d5741afa1d9f83f5829757863f6149bc"
     },
     {
       "id": "v2/scientific/complex-hypergeometric-eval-native-wasm2",
@@ -319920,6 +324765,48 @@
       "license": "MIT",
       "bytes": 6731,
       "sha256": "c55834416ac69a592acc02ee6665d13f10c0960cc206446facd979a58f014b7b"
+    },
+    {
+      "id": "v2/scientific/triangle-downsample-v",
+      "name": "triangle-downsample-v",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Downsamples telemetry charts using the largest triangle across adjacent sample buckets.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/scientific/triangle-downsample-v/out.wasm",
+      "source": "v2/workloads/scientific/triangle-downsample-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4301576"
+      ],
+      "license": "MIT",
+      "bytes": 4134,
+      "sha256": "ffdc50ec5a191ed552e292891cd3db48052db48a06e5339c4dbc486632fccb52"
     },
     {
       "id": "v2/scientific/velocity-verlet-nbody",
@@ -323483,6 +328370,48 @@
       "license": "MIT",
       "bytes": 8823,
       "sha256": "9473da53214d4cf05610a0238da23ddbd72d2c086a8ab192f975ea9e3a53bbbd"
+    },
+    {
+      "id": "v2/solvers/deadline-radio-v",
+      "name": "deadline-radio-v",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Schedules time-sliced radio transmissions by deadline, accounting for missed frames and preemptions.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/solvers/deadline-radio-v/out.wasm",
+      "source": "v2/workloads/solvers/deadline-radio-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1638851"
+      ],
+      "license": "MIT",
+      "bytes": 4386,
+      "sha256": "09a24ea718a5986683b7b155a4783c0c53dc7ba16c233dafd0ad158e5b4f9c9a"
     },
     {
       "id": "v2/solvers/diff-myers-patience",

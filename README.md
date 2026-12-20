@@ -33,12 +33,12 @@ It uses **dozens of real open-source libraries** separated into specific Wasm 1.
 
 | Tier | Wasm Spec | Workloads | Languages | Compiled `.wasm` | Median / Max Size | Spec Opcode Coverage |
 |---|---|---:|---:|---:|---:|---|
-| `v1/` | Wasm 1.0 (MVP) | 3,951 | 27 | 367.9 MiB | 4.4 KiB / 5.1 MiB | **171/171 (100%)** MVP |
-| `v2/` | Wasm 2.0 | 3,907 | 28 | 395.2 MiB | 10.7 KiB / 5.1 MiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
+| `v1/` | Wasm 1.0 (MVP) | 3,968 | 27 | 368.0 MiB | 4.4 KiB / 5.1 MiB | **171/171 (100%)** MVP |
+| `v2/` | Wasm 2.0 | 3,989 | 28 | 465.0 MiB | 10.9 KiB / 5.1 MiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
 | `v3/` | Wasm 3.0 | 4,012 | 22 | 141.0 MiB | 13.5 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
-| **Total** | **1.0 + 2.0 + 3.0** | **11,870** | **37** | **904.1 MiB** | **342 B – 5.1 MiB** | **100% across all 3 tiers · 33 domains · 38 primary backend families** |
+| **Total** | **1.0 + 2.0 + 3.0** | **11,969** | **37** | **973.9 MiB** | **342 B – 5.1 MiB** | **100% across all 3 tiers · 33 domains · 38 primary backend families** |
 
-The corpus includes 6,414 ports across 115 cross-compiler groups, 101 Vivi workloads and 6 compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
+The corpus includes 6,487 ports across 115 cross-compiler groups, 101 Vivi workloads and 6 compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
 
 ## Languages
 
@@ -55,7 +55,7 @@ The corpus includes 6,414 ports across 115 cross-compiler groups, 101 Vivi workl
 | Go | Go compiled with the standard gc toolchain and WASI reactor runtime. | 157 | 157 | 0 | 314 | 1.8 MiB–5.1 MiB |
 | Go (TinyGo) | Go compiled with TinyGo for freestanding Wasm. | 251 | 208 | 0 | 459 | 1.1 KiB–227.0 KiB |
 | Grain | Functional language designed for WebAssembly. | 109 | 108 | 99 | 316 | 99.3 KiB–128.9 KiB |
-| Haskell | Pure functional language compiled with GHC’s WebAssembly backend. | 0 | 1 | 0 | 1 | 1.2 MiB |
+| Haskell | Pure functional language compiled with GHC’s WebAssembly backend. | 0 | 62 | 0 | 62 | 1.1 MiB–1.2 MiB |
 | Java | Object-oriented language compiled with TeaVM and J2Wasm. | 113 | 113 | 217 | 443 | 403 B–22.7 KiB |
 | JavaScript | Dynamic language compiled directly to Wasm with Porffor. | 0 | 110 | 100 | 210 | 2.5 KiB–39.3 KiB |
 | Kotlin | Statically typed application language with a WasmGC backend. | 0 | 0 | 101 | 101 | 112.5 KiB–113.4 KiB |
@@ -71,7 +71,7 @@ The corpus includes 6,414 ports across 115 cross-compiler groups, 101 Vivi workl
 | Scala | JVM language compiled to bare WasmGC with Scala.js. | 0 | 0 | 115 | 115 | 41.6 KiB–182.1 KiB |
 | Scheme | Lisp dialect compiled with Guile Hoot to WasmGC. | 0 | 0 | 115 | 115 | 263.3 KiB–300.2 KiB |
 | Swift | Statically typed language compiled with Embedded Swift and LLVM. | 108 | 68 | 107 | 283 | 342 B–3.0 KiB |
-| V | Systems programming language with a native SSA-to-Wasm backend. | 111 | 107 | 0 | 218 | 2.3 KiB–11.0 KiB |
+| V | Systems programming language with a native SSA-to-Wasm backend. | 128 | 128 | 0 | 256 | 2.3 KiB–11.0 KiB |
 | Virgil | Systems language with linear-memory and WasmGC backends. | 115 | 0 | 89 | 204 | 586 B–763.7 KiB |
 | Vivi | Entity-component-system language for simulation and games. | 101 | 0 | 0 | 101 | 618 B–1.5 KiB |
 | Wa | General-purpose language designed for WebAssembly. | 0 | 115 | 0 | 115 | 12.6 KiB–776.4 KiB |

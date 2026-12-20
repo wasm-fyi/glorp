@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "1.0",
   "mvp_validated": true,
-  "generated_at": "2026-12-20T07:25:36.268Z",
-  "count": 3951,
-  "total_bytes": 385763826,
+  "generated_at": "2026-12-20T07:40:31.672Z",
+  "count": 3968,
+  "total_bytes": 385849522,
   "categories": [
     "audio",
     "bioinformatics",
@@ -2293,6 +2293,46 @@
       "license": "MIT",
       "bytes": 4899,
       "sha256": "f596df64a5dd6a6b75b8f90b8613fed0bdcba0a1e00a886c071a610cddcbd605"
+    },
+    {
+      "id": "audio/schroeder-audio-v",
+      "name": "schroeder-audio-v",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Processes a synthesized audio track using two comb filters and an all-pass diffuser.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/schroeder-audio-v/out.wasm",
+      "source": "workloads/audio/schroeder-audio-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5343638"
+      ],
+      "license": "MIT",
+      "bytes": 4424,
+      "sha256": "703641b978a897e8318023ca9702a4ce8c4bebd4173da09bcb93e82280ffa28e"
     },
     {
       "id": "audio/subtractive-supersaw-detune",
@@ -7740,6 +7780,46 @@
       "license": "MIT",
       "bytes": 2406,
       "sha256": "244a261d24bd069de7b39fb2daea3983c48e5a30ac191b34bf04ef0fc93f4c03"
+    },
+    {
+      "id": "compression/packbits-raster-row-v",
+      "name": "packbits-raster-row-v",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression",
+      "description": "Encodes raster scanlines with PackBits literal and repeated packets and validates the decoded rows.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/packbits-raster-row-v/out.wasm",
+      "source": "workloads/compression/packbits-raster-row-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14307030"
+      ],
+      "license": "MIT",
+      "bytes": 5886,
+      "sha256": "ae6b5f33bb817eb4634c22fbb97902ab39a5d70c9a270b8339700682c68dc8dc"
     },
     {
       "id": "compression/packbits-tiff-rle",
@@ -28027,6 +28107,47 @@
       "sha256": "44e602b13d0a0cb04708eef0ee1ab24324e17b39a9747b26177f355361903616"
     },
     {
+      "id": "cross-compiler/document-edit-path-v-mvp",
+      "name": "document-edit-path-v-mvp",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Weighted edit distance and edit-script reconstruction for document revisions.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130 + Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-edit-path",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/document-edit-path-v-mvp/out.wasm",
+      "source": "workloads/cross-compiler/document-edit-path-v-mvp/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "594885"
+      ],
+      "license": "MIT",
+      "bytes": 6303,
+      "sha256": "f13325daaaaa4fb9df952f14ba15f863a0b41b89943e5ef4d4f8a18f8e558ca5"
+    },
+    {
       "id": "cross-compiler/document-edit-path-virgil",
       "name": "document-edit-path-virgil",
       "family": "cross-compiler",
@@ -32296,6 +32417,47 @@
       "license": "MIT",
       "bytes": 21140,
       "sha256": "ccabc3445ef37471817e38141e588b2e39d77edaae187cd74d412b7b84ef3e56"
+    },
+    {
+      "id": "cross-compiler/exchange-call-auction-v-mvp",
+      "name": "exchange-call-auction-v-mvp",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130 + Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "exchange-call-auction",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/exchange-call-auction-v-mvp/out.wasm",
+      "source": "workloads/cross-compiler/exchange-call-auction-v-mvp/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9957666"
+      ],
+      "license": "MIT",
+      "bytes": 7852,
+      "sha256": "2d7cf6949a97d886cc015139ff74238253c30762e277bd7298cb72c739f045b5"
     },
     {
       "id": "cross-compiler/exchange-call-auction-virgil",
@@ -70892,6 +71054,47 @@
       "sha256": "088ece0fa677a00fc0f2d3801e9d00d7f0b1e61ccebeca91850bd68c8720f8e0"
     },
     {
+      "id": "cross-compiler/robot-arm-waypoint-follow-v-mvp",
+      "name": "robot-arm-waypoint-follow-v-mvp",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Tracks planar waypoints with a three-link arm using discrete coordinate descent and joint-motion costs.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130 + Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "robot-arm-waypoint-follow",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/robot-arm-waypoint-follow-v-mvp/out.wasm",
+      "source": "workloads/cross-compiler/robot-arm-waypoint-follow-v-mvp/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10467829"
+      ],
+      "license": "MIT",
+      "bytes": 4485,
+      "sha256": "e13507342a397062243e1e2f55b0c03710c52eea62ecbb2817f05c58f1a042b8"
+    },
+    {
       "id": "cross-compiler/robot-arm-waypoint-follow-virgil",
       "name": "robot-arm-waypoint-follow-virgil",
       "family": "cross-compiler",
@@ -85824,6 +86027,47 @@
       "license": "MIT",
       "bytes": 21722,
       "sha256": "12eb0a5b8d644ae899c8950189dc20b555e15cdc3233b09c3dfe72f6a86ad620"
+    },
+    {
+      "id": "cross-compiler/stream-signatures-v-mvp",
+      "name": "stream-signatures-v-mvp",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Aho-Corasick matching over symbol streams with inherited suffix matches.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130 + Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "stream-signatures",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/stream-signatures-v-mvp/out.wasm",
+      "source": "workloads/cross-compiler/stream-signatures-v-mvp/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5966995"
+      ],
+      "license": "MIT",
+      "bytes": 7010,
+      "sha256": "9f190c71bd66ff393f6ddb93ef5aa98abc7184a13ee55d37f8863a40eb6ef9fd"
     },
     {
       "id": "cross-compiler/stream-signatures-virgil",
@@ -112695,6 +112939,126 @@
       "sha256": "9c6f8ca05ec7c780d65126fc6241b346f518de951cde057c854dc31285e0fff9"
     },
     {
+      "id": "dataprocessing/duplex-imposition-v",
+      "name": "duplex-imposition-v",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Imposes multi-signature booklets for duplex printing with blank padding and binding orientation.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/duplex-imposition-v/out.wasm",
+      "source": "workloads/dataprocessing/duplex-imposition-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4869997"
+      ],
+      "license": "MIT",
+      "bytes": 5298,
+      "sha256": "57971db5fd20b01710fdc9f116f5be87f9acc2baf9ee9b30a7d148d36b42b217"
+    },
+    {
+      "id": "dataprocessing/lot-expiry-dispatch-v",
+      "name": "lot-expiry-dispatch-v",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Dispatches lots of perishable inventory by nearest expiry and reconciles spoilage and unfilled orders.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/lot-expiry-dispatch-v/out.wasm",
+      "source": "workloads/dataprocessing/lot-expiry-dispatch-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6569794"
+      ],
+      "license": "MIT",
+      "bytes": 6129,
+      "sha256": "3f72f05ea8f9bd1d47fb9d975a614eaae4e4949ddf86c25d1de03671674ddda8"
+    },
+    {
+      "id": "dataprocessing/subtitle-track-resolution-v",
+      "name": "subtitle-track-resolution-v",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Resolves overlapping subtitle cues by track priority and start time and records actual caption transitions.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/subtitle-track-resolution-v/out.wasm",
+      "source": "workloads/dataprocessing/subtitle-track-resolution-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12695949"
+      ],
+      "license": "MIT",
+      "bytes": 4891,
+      "sha256": "527a7183e4fcadbd228fb79fc6bc8821fd67c15640e490599beff1b4e07235f0"
+    },
+    {
       "id": "dataprocessing/warehouse-pickup-register",
       "name": "warehouse-pickup-register",
       "family": "dataprocessing",
@@ -114320,6 +114684,46 @@
       "license": "MIT",
       "bytes": 9150,
       "sha256": "1a584c8c8982a6437f7b7cccbd5f28252b4470acafce3d3ec3a8554b0b0e610e"
+    },
+    {
+      "id": "edge/quadrature-encoder-v",
+      "name": "quadrature-encoder-v",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge",
+      "description": "Decodes a quadrature encoder trace and distinguishes legal Gray transitions from skipped observations.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/edge/quadrature-encoder-v/out.wasm",
+      "source": "workloads/edge/quadrature-encoder-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1247009"
+      ],
+      "license": "MIT",
+      "bytes": 4268,
+      "sha256": "044c8a6ec79d461872f196e061582da4451aeb381df1fa0d4d04b4771f6550ac"
     },
     {
       "id": "edge/query-string-form-codec",
@@ -125945,6 +126349,46 @@
       "license": "MIT",
       "bytes": 23938,
       "sha256": "da3984343bb19f22d5699764676b0a0693458c7c0e063fbd43208028e7855abf"
+    },
+    {
+      "id": "graphics2d/alpha-tile-compositor-v",
+      "name": "alpha-tile-compositor-v",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Composites clipped translucent views into a tile with rounded integer alpha blending.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/alpha-tile-compositor-v/out.wasm",
+      "source": "workloads/graphics2d/alpha-tile-compositor-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5638315"
+      ],
+      "license": "MIT",
+      "bytes": 4371,
+      "sha256": "64ab9649dc4f46dc2af989ce126277125235fbcfd4e9b2b8ae6366517533d160"
     },
     {
       "id": "graphics2d/bitmap-font-bdf-glyph",
@@ -141315,6 +141759,46 @@
       "sha256": "1c8bd0610098e0ad0aa253682a4614b7bcf5754f2a1d17c7d93d0c0bc88e3ed2"
     },
     {
+      "id": "networking/replay-window-v",
+      "name": "replay-window-v",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Classifies stale and replayed datagrams across sixteen channels with 16-bit sequence number wraparound.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/replay-window-v/out.wasm",
+      "source": "workloads/networking/replay-window-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6805872"
+      ],
+      "license": "MIT",
+      "bytes": 3518,
+      "sha256": "6cba44252f061aa88c7cb1aa4141b0496813a498c30c34c4ec1cd67177b15251"
+    },
+    {
       "id": "networking/resp3-redis-protocol-netw-v1",
       "name": "resp3-redis-protocol-netw-v1",
       "family": "networking",
@@ -149527,6 +150011,46 @@
       "sha256": "3e93221807a0439123d7deb612cbcf4e693e53f5c75956666387a28bda28f86f"
     },
     {
+      "id": "robotics/distance-stereo-reproject-v",
+      "name": "distance-stereo-reproject-v",
+      "family": "robotics",
+      "kind": "workload",
+      "category": "Robotics",
+      "description": "Reconstructs stereo depth by filling bounded scanline gaps and reprojecting valid measurements.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/robotics/distance-stereo-reproject-v/out.wasm",
+      "source": "workloads/robotics/distance-stereo-reproject-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1167894"
+      ],
+      "license": "MIT",
+      "bytes": 5365,
+      "sha256": "97dd02f5f9161563ac1f20fd96053f31b3c78485b6f1f173c544c972e4f4d1e9"
+    },
+    {
       "id": "robotics/dubins-shortest-curvature-path",
       "name": "dubins-shortest-curvature-path",
       "family": "robotics",
@@ -151722,6 +152246,46 @@
       "sha256": "80c454a7d946306360c7b00784d2e468e6844715965fd6d65ded91cd5e16f370"
     },
     {
+      "id": "scientific/bilinear-calibration-v",
+      "name": "bilinear-calibration-v",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Interpolates actuator corrections from temperature and effort calibration grids.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/bilinear-calibration-v/out.wasm",
+      "source": "workloads/scientific/bilinear-calibration-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6919955"
+      ],
+      "license": "MIT",
+      "bytes": 3487,
+      "sha256": "58fd43bc98818f24433d68f8f7d3831c475cdd4ac9a38dbc0a2d3b125be9d2d8"
+    },
+    {
       "id": "scientific/boltzmann-bgk-1d-mvp-scalar",
       "name": "boltzmann-bgk-1d-mvp-scalar",
       "family": "scientific",
@@ -152052,6 +152616,46 @@
       "license": "MIT",
       "bytes": 7503,
       "sha256": "e0f2a5555fca55600bf3b8723c65bcf6e7a0e7b347b26875831774bec41662d4"
+    },
+    {
+      "id": "scientific/clock-drift-unwrap-v",
+      "name": "clock-drift-unwrap-v",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Reconstructs wrapped device clocks under skipped beacons and compares measured drift with elapsed host time.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/clock-drift-unwrap-v/out.wasm",
+      "source": "workloads/scientific/clock-drift-unwrap-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5072627"
+      ],
+      "license": "MIT",
+      "bytes": 3774,
+      "sha256": "a668e29cdf44978d646115e9e055d9b99049385c827fcb1ed12afe99aaf061cc"
     },
     {
       "id": "scientific/complex-hypergeometric-eval",
@@ -153574,6 +154178,46 @@
       "license": "MIT",
       "bytes": 5909,
       "sha256": "48332d3bc31bc38df3dead0369d46137bd34f3c558f273f5537ceaeced70de4b"
+    },
+    {
+      "id": "scientific/triangle-downsample-v",
+      "name": "triangle-downsample-v",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Downsamples telemetry charts using the largest triangle across adjacent sample buckets.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/triangle-downsample-v/out.wasm",
+      "source": "workloads/scientific/triangle-downsample-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4301576"
+      ],
+      "license": "MIT",
+      "bytes": 4200,
+      "sha256": "86f28b56d6cfe5efb583b9eab4860eb479f66f24209f047c4aa1cdefd770832f"
     },
     {
       "id": "scientific/wavelet-cwt-morlet-gc",
@@ -156247,6 +156891,46 @@
       "license": "MIT",
       "bytes": 31538,
       "sha256": "8175a2608f8f61ede9bd63e7b6373addb633b38f5d2d8b81cf109d1210b02cd1"
+    },
+    {
+      "id": "solvers/deadline-radio-v",
+      "name": "deadline-radio-v",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Schedules time-sliced radio transmissions by deadline, accounting for missed frames and preemptions.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/solvers/deadline-radio-v/out.wasm",
+      "source": "workloads/solvers/deadline-radio-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1638851"
+      ],
+      "license": "MIT",
+      "bytes": 4435,
+      "sha256": "a8061b1848b263ad9c0e84f1c200457fc2d71e8be57eca1901544658a6728c6c"
     },
     {
       "id": "solvers/differential-evolution-de",
