@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T09:25:59.145Z",
-  "count": 4248,
-  "total_bytes": 164213482,
+  "generated_at": "2026-12-20T10:02:27.049Z",
+  "count": 4297,
+  "total_bytes": 167136245,
   "categories": [
     "audio",
     "bioinformatics",
@@ -2315,6 +2315,251 @@
       "sha256": "53435e121a842022d51a940ff89c317122538c363698ac1fcff919f48fcc3fad"
     },
     {
+      "id": "audio/midi-note-lifecycle-hoot",
+      "name": "midi-note-lifecycle-hoot",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Decodes standard MIDI tracks with variable-length deltas and running status to measure note lifetimes and polyphony.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "midi-note-lifecycle",
+      "derived_from_workload": "v1/audio/midi-note-lifecycle-v",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/midi-note-lifecycle-hoot/out.wasm",
+      "source": "workloads/audio/midi-note-lifecycle-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15308010"
+      ],
+      "license": "MIT",
+      "bytes": 292131,
+      "sha256": "40c9ee21516d84a5e57ee57ab224db6344bd9b5532fac98fac07f73b64021a60"
+    },
+    {
+      "id": "audio/midi-note-lifecycle-j2wasm",
+      "name": "midi-note-lifecycle-j2wasm",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Decodes standard MIDI tracks with variable-length deltas and running status to measure note lifetimes and polyphony.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "midi-note-lifecycle",
+      "derived_from_workload": "v1/audio/midi-note-lifecycle-v",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/midi-note-lifecycle-j2wasm/out.wasm",
+      "source": "workloads/audio/midi-note-lifecycle-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15308010"
+      ],
+      "license": "MIT",
+      "bytes": 1169,
+      "sha256": "ff8011e516a49b7c878b4053fa5ad9dca18162bf464e73b3077ffb61e6db9866"
+    },
+    {
+      "id": "audio/midi-note-lifecycle-scalajs",
+      "name": "midi-note-lifecycle-scalajs",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Decodes standard MIDI tracks with variable-length deltas and running status to measure note lifetimes and polyphony.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "midi-note-lifecycle",
+      "derived_from_workload": "v1/audio/midi-note-lifecycle-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/midi-note-lifecycle-scalajs/out.wasm",
+      "source": "workloads/audio/midi-note-lifecycle-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15308010"
+      ],
+      "license": "MIT",
+      "bytes": 44046,
+      "sha256": "667a14c58f511fc8b9f54bdd03d9ecccc287c1bca9e93db4a483fd15633218cb"
+    },
+    {
+      "id": "audio/midi-note-lifecycle-swift",
+      "name": "midi-note-lifecycle-swift",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Decodes standard MIDI tracks with variable-length deltas and running status to measure note lifetimes and polyphony.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "midi-note-lifecycle",
+      "derived_from_workload": "v1/audio/midi-note-lifecycle-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/midi-note-lifecycle-swift/out.wasm",
+      "source": "workloads/audio/midi-note-lifecycle-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15308010"
+      ],
+      "license": "MIT",
+      "bytes": 3408,
+      "sha256": "c6c0089e40b8a84e07df25eaa6dc94c88fe31cf09e5590f23c2b55ea4d158567"
+    },
+    {
+      "id": "audio/midi-note-lifecycle-wasocaml",
+      "name": "midi-note-lifecycle-wasocaml",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Decodes standard MIDI tracks with variable-length deltas and running status to measure note lifetimes and polyphony.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "midi-note-lifecycle",
+      "derived_from_workload": "v1/audio/midi-note-lifecycle-v",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/midi-note-lifecycle-wasocaml/out.wasm",
+      "source": "workloads/audio/midi-note-lifecycle-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15308010"
+      ],
+      "license": "MIT",
+      "bytes": 25019,
+      "sha256": "265b2c3cfabf1f5adf426b522f4fdaee95d4ebd97394400c43d162975daef35e"
+    },
+    {
       "id": "audio/midi-to-cv-mpe-interpolator-wasm64",
       "name": "midi-to-cv-mpe-interpolator-wasm64",
       "family": "audio",
@@ -3545,6 +3790,201 @@
       "sha256": "279412cedcfb7247e2acf938e4da3cffab1828bd9f806a36741ac75d091d2cfb"
     },
     {
+      "id": "audio/stereo-lookahead-peak-limiter-hoot",
+      "name": "stereo-lookahead-peak-limiter-hoot",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio",
+      "description": "Uses a monotone lookahead deque and a shared stereo envelope to limit transient peaks.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "stereo-lookahead-peak-limiter",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/stereo-lookahead-peak-limiter-hoot/out.wasm",
+      "source": "workloads/audio/stereo-lookahead-peak-limiter-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2433159"
+      ],
+      "license": "MIT",
+      "bytes": 297006,
+      "sha256": "273742309cbe7a0673b33dd9634916bbb405c4b09bc381da0d0cccf6399afea9"
+    },
+    {
+      "id": "audio/stereo-lookahead-peak-limiter-j2wasm",
+      "name": "stereo-lookahead-peak-limiter-j2wasm",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio",
+      "description": "Uses a monotone lookahead deque and a shared stereo envelope to limit transient peaks.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "stereo-lookahead-peak-limiter",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/stereo-lookahead-peak-limiter-j2wasm/out.wasm",
+      "source": "workloads/audio/stereo-lookahead-peak-limiter-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2433159"
+      ],
+      "license": "MIT",
+      "bytes": 659,
+      "sha256": "2ac4c702a2fd49af0912d551fb144d32af2ed9a467edb876e97a8c9b2152605d"
+    },
+    {
+      "id": "audio/stereo-lookahead-peak-limiter-scalajs",
+      "name": "stereo-lookahead-peak-limiter-scalajs",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio",
+      "description": "Uses a monotone lookahead deque and a shared stereo envelope to limit transient peaks.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "stereo-lookahead-peak-limiter",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/stereo-lookahead-peak-limiter-scalajs/out.wasm",
+      "source": "workloads/audio/stereo-lookahead-peak-limiter-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2433159"
+      ],
+      "license": "MIT",
+      "bytes": 43080,
+      "sha256": "f052fc71409bc74bcc4748886e088ef77bdded3c4a4a33d4c9adf3577270765b"
+    },
+    {
+      "id": "audio/stereo-lookahead-peak-limiter-swift",
+      "name": "stereo-lookahead-peak-limiter-swift",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio",
+      "description": "Uses a monotone lookahead deque and a shared stereo envelope to limit transient peaks.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "stereo-lookahead-peak-limiter",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/stereo-lookahead-peak-limiter-swift/out.wasm",
+      "source": "workloads/audio/stereo-lookahead-peak-limiter-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2433159"
+      ],
+      "license": "MIT",
+      "bytes": 1729,
+      "sha256": "031fd561435d099679195fb2c315a882b00599b13ba181ce22b55ccdb41b4e99"
+    },
+    {
       "id": "audio/stft-hann-ola-resynth-wasm64",
       "name": "stft-hann-ola-resynth-wasm64",
       "family": "audio",
@@ -3628,6 +4068,48 @@
       "license": "MIT",
       "bytes": 275373,
       "sha256": "286a4ee31cfb3c72a1816962676498d9037c25736ac75359cd89dd5f32e10dbf"
+    },
+    {
+      "id": "audio/tempo-map-render-j2wasm",
+      "name": "tempo-map-render-j2wasm",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio",
+      "description": "Renders MIDI event timestamps from piecewise tempo changes with exact fractional-microsecond carry.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/tempo-map-render-j2wasm/out.wasm",
+      "source": "workloads/audio/tempo-map-render-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6668743"
+      ],
+      "license": "MIT",
+      "bytes": 576,
+      "sha256": "294b4e20cf04dbd9af9bd650f819d6391cb00a43c7026b3c8b604d4b90cd3cb3"
     },
     {
       "id": "audio/tempo-map-render-scalajs",
@@ -4021,6 +4503,251 @@
       "license": "MIT",
       "bytes": 49246,
       "sha256": "c28d04621e8f880ed6fc6c67379bc221c41ef80b762ff265a124b1fac8db17f6"
+    },
+    {
+      "id": "audio/wave-pcm-window-meter-hoot",
+      "name": "wave-pcm-window-meter-hoot",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Parses stereo WAVE chunks and reports windowed PCM peak and RMS levels.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "wave-pcm-window-meter",
+      "derived_from_workload": "v1/audio/wave-pcm-window-meter-v",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/wave-pcm-window-meter-hoot/out.wasm",
+      "source": "workloads/audio/wave-pcm-window-meter-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12057781"
+      ],
+      "license": "MIT",
+      "bytes": 307277,
+      "sha256": "edf68aa425afddf59dab13bce33d815fc80fe8d0ed7e6abf600ba4c1538c1a12"
+    },
+    {
+      "id": "audio/wave-pcm-window-meter-j2wasm",
+      "name": "wave-pcm-window-meter-j2wasm",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Parses stereo WAVE chunks and reports windowed PCM peak and RMS levels.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "wave-pcm-window-meter",
+      "derived_from_workload": "v1/audio/wave-pcm-window-meter-v",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/wave-pcm-window-meter-j2wasm/out.wasm",
+      "source": "workloads/audio/wave-pcm-window-meter-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12057781"
+      ],
+      "license": "MIT",
+      "bytes": 1583,
+      "sha256": "dcb1f3facfe978e611ab53bc00a2f0d6f91539a396ac8bca9897a201b0561993"
+    },
+    {
+      "id": "audio/wave-pcm-window-meter-scalajs",
+      "name": "wave-pcm-window-meter-scalajs",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Parses stereo WAVE chunks and reports windowed PCM peak and RMS levels.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "wave-pcm-window-meter",
+      "derived_from_workload": "v1/audio/wave-pcm-window-meter-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/wave-pcm-window-meter-scalajs/out.wasm",
+      "source": "workloads/audio/wave-pcm-window-meter-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12057781"
+      ],
+      "license": "MIT",
+      "bytes": 44103,
+      "sha256": "43b9edb2c961e926394647601ce3efee3c148a10e55633ab162fa1f7f8187af0"
+    },
+    {
+      "id": "audio/wave-pcm-window-meter-swift",
+      "name": "wave-pcm-window-meter-swift",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Parses stereo WAVE chunks and reports windowed PCM peak and RMS levels.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "wave-pcm-window-meter",
+      "derived_from_workload": "v1/audio/wave-pcm-window-meter-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/wave-pcm-window-meter-swift/out.wasm",
+      "source": "workloads/audio/wave-pcm-window-meter-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12057781"
+      ],
+      "license": "MIT",
+      "bytes": 5057,
+      "sha256": "c95f7358b9d1879c20b93c08dfa7f2ddc677f0ddffd6806028d84596ed03b54a"
+    },
+    {
+      "id": "audio/wave-pcm-window-meter-wasocaml",
+      "name": "wave-pcm-window-meter-wasocaml",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Parses stereo WAVE chunks and reports windowed PCM peak and RMS levels.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "wave-pcm-window-meter",
+      "derived_from_workload": "v1/audio/wave-pcm-window-meter-v",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/wave-pcm-window-meter-wasocaml/out.wasm",
+      "source": "workloads/audio/wave-pcm-window-meter-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12057781"
+      ],
+      "license": "MIT",
+      "bytes": 27451,
+      "sha256": "91e55339d390574cc1cd76f5ade85ac6ddd68744186148157c71d3940847a14d"
     },
     {
       "id": "audio/wiener-spectral-subtraction",
@@ -102124,6 +102851,48 @@
       "sha256": "19ea18f08005bed4994c990292417aedb5c7bb2e6d6a042fcf6d12f674b24dca"
     },
     {
+      "id": "databases/bitemporal-ledger-query-j2wasm",
+      "name": "bitemporal-ledger-query-j2wasm",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Retrieves account balances as of independently chosen effective and publication dates using indexed version histories.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/bitemporal-ledger-query-j2wasm/out.wasm",
+      "source": "workloads/databases/bitemporal-ledger-query-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15972572"
+      ],
+      "license": "MIT",
+      "bytes": 718,
+      "sha256": "692676dafacad7b36cae957726584814bcbdc750628ea260279791c66b447703"
+    },
+    {
       "id": "databases/bitemporal-ledger-query-scalajs",
       "name": "bitemporal-ledger-query-scalajs",
       "family": "databases",
@@ -104707,6 +105476,246 @@
       "license": "MIT",
       "bytes": 45904,
       "sha256": "828272cbc88591c147fab504b19431fa850eeb84ca0ec939f3315fd0114a29a2"
+    },
+    {
+      "id": "databases/lsm-range-tombstone-compaction-hoot",
+      "name": "lsm-range-tombstone-compaction-hoot",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Compacts point versions and overlapping range tombstones into a visible sorted key index.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "lsm-range-tombstone-compaction",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/lsm-range-tombstone-compaction-hoot/out.wasm",
+      "source": "workloads/databases/lsm-range-tombstone-compaction-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3898605"
+      ],
+      "license": "MIT",
+      "bytes": 286311,
+      "sha256": "8ea73c9b0affa503a7f17fda8b9c003bfe5090d74218c8e1d1ca1fb8bd915666"
+    },
+    {
+      "id": "databases/lsm-range-tombstone-compaction-j2wasm",
+      "name": "lsm-range-tombstone-compaction-j2wasm",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Compacts point versions and overlapping range tombstones into a visible sorted key index.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "lsm-range-tombstone-compaction",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/lsm-range-tombstone-compaction-j2wasm/out.wasm",
+      "source": "workloads/databases/lsm-range-tombstone-compaction-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3898605"
+      ],
+      "license": "MIT",
+      "bytes": 843,
+      "sha256": "3dcb4bd71bf65b32405034cd5f407a2b4705d8e394c310f10fe7bcae41115cd8"
+    },
+    {
+      "id": "databases/lsm-range-tombstone-compaction-scalajs",
+      "name": "lsm-range-tombstone-compaction-scalajs",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Compacts point versions and overlapping range tombstones into a visible sorted key index.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "lsm-range-tombstone-compaction",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/lsm-range-tombstone-compaction-scalajs/out.wasm",
+      "source": "workloads/databases/lsm-range-tombstone-compaction-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3898605"
+      ],
+      "license": "MIT",
+      "bytes": 43367,
+      "sha256": "bf810d4dd61a01680991efb700b8ba2ca6ec71f2a443a365d7b2bf59e34fbc30"
+    },
+    {
+      "id": "databases/lsm-range-tombstone-compaction-swift",
+      "name": "lsm-range-tombstone-compaction-swift",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Compacts point versions and overlapping range tombstones into a visible sorted key index.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "lsm-range-tombstone-compaction",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/lsm-range-tombstone-compaction-swift/out.wasm",
+      "source": "workloads/databases/lsm-range-tombstone-compaction-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3898605"
+      ],
+      "license": "MIT",
+      "bytes": 1959,
+      "sha256": "0ab200555e16e6ba3ee74ac185621c972ceb8cb20d21fd8f2581ba2c3460b16c"
+    },
+    {
+      "id": "databases/lsm-range-tombstone-compaction-wasocaml",
+      "name": "lsm-range-tombstone-compaction-wasocaml",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Compacts point versions and overlapping range tombstones into a visible sorted key index.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "lsm-range-tombstone-compaction",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/lsm-range-tombstone-compaction-wasocaml/out.wasm",
+      "source": "workloads/databases/lsm-range-tombstone-compaction-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3898605"
+      ],
+      "license": "MIT",
+      "bytes": 23246,
+      "sha256": "74863752a6bd34cd61c1f55dba8084738a7e08c094ce7573fa3e0290e8702df0"
     },
     {
       "id": "databases/lsm-tiered-mem64",
@@ -108030,6 +109039,50 @@
       "sha256": "e86beca26f801224e18e2fa4553a0f9acbc881854d3148a084293ff436db29dd"
     },
     {
+      "id": "ecs/coldchain-depot-j2wasm",
+      "name": "coldchain-depot-j2wasm",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Allocates cooling, models spoilage and rotates 1,344 perishable inventory lots across 24 depots.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "coldchain-depot",
+      "derived_from_workload": "v1/ecs/coldchain-depot-vivi",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/coldchain-depot-j2wasm/out.wasm",
+      "source": "workloads/ecs/coldchain-depot-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16766765"
+      ],
+      "license": "MIT",
+      "bytes": 840,
+      "sha256": "0b493afec5a0f65e074df9f03d744ec7385ee86accffab82a3d8e47bfc78cd11"
+    },
+    {
       "id": "ecs/coldchain-depot-scalajs",
       "name": "coldchain-depot-scalajs",
       "family": "ecs",
@@ -108229,6 +109282,50 @@
       "license": "MIT",
       "bytes": 282572,
       "sha256": "98393d0e06a0f9a37ccb3030cd6c94d403e0e83346854d33a1026252a3919343"
+    },
+    {
+      "id": "ecs/factory-workcell-j2wasm",
+      "name": "factory-workcell-j2wasm",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Processes shared work orders, thermal limits and defect rework across 1,024 machines.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "factory-workcell",
+      "derived_from_workload": "v1/ecs/factory-workcell-vivi",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/factory-workcell-j2wasm/out.wasm",
+      "source": "workloads/ecs/factory-workcell-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15165386"
+      ],
+      "license": "MIT",
+      "bytes": 765,
+      "sha256": "be56b3727a67b2e7e52f3c0acb90fd678409d4aa031d78696f45b35affb48a9a"
     },
     {
       "id": "ecs/factory-workcell-scalajs",
@@ -108432,6 +109529,50 @@
       "sha256": "fe6ec633c526d3d19b3693977b4a3a3c0bbb006cc99060366a1876c75478691d"
     },
     {
+      "id": "ecs/freight-yard-j2wasm",
+      "name": "freight-yard-j2wasm",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "ECS freight dispatch, fuel management and inspection for 3,072 entities over 72 ticks.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "freight-yard",
+      "derived_from_workload": "v1/ecs/freight-yard-vivi",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/freight-yard-j2wasm/out.wasm",
+      "source": "workloads/ecs/freight-yard-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "786202"
+      ],
+      "license": "MIT",
+      "bytes": 783,
+      "sha256": "13b60e068c7763d14168ba16afdbbf708a2be2c11ca44d55e9c087a2ef4d9e01"
+    },
+    {
       "id": "ecs/freight-yard-scalajs",
       "name": "freight-yard-scalajs",
       "family": "ecs",
@@ -108631,6 +109772,50 @@
       "license": "MIT",
       "bytes": 284427,
       "sha256": "3a7308d7b5d57a08c096e9cdee8349090b368e6f99277f4b0ee9f7610a4bface"
+    },
+    {
+      "id": "ecs/microgrid-dispatch-j2wasm",
+      "name": "microgrid-dispatch-j2wasm",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Distributed microgrid dispatch with critical-load priority, intermittent generation and battery storage on 32 buses.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "microgrid-dispatch",
+      "derived_from_workload": "v1/ecs/microgrid-dispatch-vivi",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/microgrid-dispatch-j2wasm/out.wasm",
+      "source": "workloads/ecs/microgrid-dispatch-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13331689"
+      ],
+      "license": "MIT",
+      "bytes": 735,
+      "sha256": "878f5485e0c445deaa907b1b588aa56a5e52267ca19562ebc3a5e914b202c8ec"
     },
     {
       "id": "ecs/microgrid-dispatch-scalajs",
@@ -108834,6 +110019,50 @@
       "sha256": "97ffcf55b96ea98f98b7250aee06597076d104e41f09e30a29a1b9ef18c178c4"
     },
     {
+      "id": "ecs/reservoir-network-j2wasm",
+      "name": "reservoir-network-j2wasm",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Models staged runoff, evaporation, gate release and overflow for 1,536 connected reservoirs.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "reservoir-network",
+      "derived_from_workload": "v1/ecs/reservoir-network-vivi",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/reservoir-network-j2wasm/out.wasm",
+      "source": "workloads/ecs/reservoir-network-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15333603"
+      ],
+      "license": "MIT",
+      "bytes": 615,
+      "sha256": "2bd5963e37049422e3f21056cfbdaea468fe2995bb7dfae88d5caa41930b38cb"
+    },
+    {
       "id": "ecs/reservoir-network-scalajs",
       "name": "reservoir-network-scalajs",
       "family": "ecs",
@@ -109033,6 +110262,50 @@
       "license": "MIT",
       "bytes": 283453,
       "sha256": "c756629d1352d8b8243bd1fb83bfa5f8b966df9be3a366768d0970ebf596a8d2"
+    },
+    {
+      "id": "ecs/transit-headway-j2wasm",
+      "name": "transit-headway-j2wasm",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Schedules 384 commuter trains across 288 stations with shared passenger queues, capacity and platform headways.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "transit-headway",
+      "derived_from_workload": "v1/ecs/transit-headway-vivi",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/transit-headway-j2wasm/out.wasm",
+      "source": "workloads/ecs/transit-headway-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "632512"
+      ],
+      "license": "MIT",
+      "bytes": 762,
+      "sha256": "7fe9604b47491cfb150e8768d8af25336e5fb9309a6af881fdb0adfd0bca0a9c"
     },
     {
       "id": "ecs/transit-headway-scalajs",
@@ -125759,6 +127032,246 @@
       "sha256": "1d912733e13462618bb427661d6307e8d65bcb189573f03b2fa8d42dd6c169d5"
     },
     {
+      "id": "geometry/marching-squares-contour-lines-hoot",
+      "name": "marching-squares-contour-lines-hoot",
+      "family": "geometry",
+      "kind": "workload",
+      "category": "Geometry",
+      "description": "Extracts ordered contour segments from a gridded height field with explicit saddle resolution.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "marching-squares-contour-lines",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/geometry/marching-squares-contour-lines-hoot/out.wasm",
+      "source": "workloads/geometry/marching-squares-contour-lines-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16314862"
+      ],
+      "license": "MIT",
+      "bytes": 311199,
+      "sha256": "a61fc338f060a8f7fd0b982c4038d81341fdbd72e802507618c4e4b4dfe92b0f"
+    },
+    {
+      "id": "geometry/marching-squares-contour-lines-j2wasm",
+      "name": "marching-squares-contour-lines-j2wasm",
+      "family": "geometry",
+      "kind": "workload",
+      "category": "Geometry",
+      "description": "Extracts ordered contour segments from a gridded height field with explicit saddle resolution.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "marching-squares-contour-lines",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/geometry/marching-squares-contour-lines-j2wasm/out.wasm",
+      "source": "workloads/geometry/marching-squares-contour-lines-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16314862"
+      ],
+      "license": "MIT",
+      "bytes": 877,
+      "sha256": "36d09295b1f053121d2b44647612683839427fa1f6aec5033dbf53c9138df12a"
+    },
+    {
+      "id": "geometry/marching-squares-contour-lines-scalajs",
+      "name": "marching-squares-contour-lines-scalajs",
+      "family": "geometry",
+      "kind": "workload",
+      "category": "Geometry",
+      "description": "Extracts ordered contour segments from a gridded height field with explicit saddle resolution.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "marching-squares-contour-lines",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/geometry/marching-squares-contour-lines-scalajs/out.wasm",
+      "source": "workloads/geometry/marching-squares-contour-lines-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16314862"
+      ],
+      "license": "MIT",
+      "bytes": 43141,
+      "sha256": "5e43c5bbb4eaf3ecabefb846992867e6d520e78ada3ce13f768d62cc87e28530"
+    },
+    {
+      "id": "geometry/marching-squares-contour-lines-swift",
+      "name": "marching-squares-contour-lines-swift",
+      "family": "geometry",
+      "kind": "workload",
+      "category": "Geometry",
+      "description": "Extracts ordered contour segments from a gridded height field with explicit saddle resolution.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "marching-squares-contour-lines",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/geometry/marching-squares-contour-lines-swift/out.wasm",
+      "source": "workloads/geometry/marching-squares-contour-lines-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16314862"
+      ],
+      "license": "MIT",
+      "bytes": 3531,
+      "sha256": "55414f4cc476ee8081a52c2afac60a9aaefc46cbded04d40b27417be1d1be075"
+    },
+    {
+      "id": "geometry/marching-squares-contour-lines-wasocaml",
+      "name": "marching-squares-contour-lines-wasocaml",
+      "family": "geometry",
+      "kind": "workload",
+      "category": "Geometry",
+      "description": "Extracts ordered contour segments from a gridded height field with explicit saddle resolution.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "marching-squares-contour-lines",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/geometry/marching-squares-contour-lines-wasocaml/out.wasm",
+      "source": "workloads/geometry/marching-squares-contour-lines-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16314862"
+      ],
+      "license": "MIT",
+      "bytes": 23893,
+      "sha256": "1066461c20532342ac302b7941fd15bcf56309d910e24c17e0e12fb7edd47ae4"
+    },
+    {
       "id": "geometry/marching-tetrahedra-unambiguous-moon-wasm3",
       "name": "marching-tetrahedra-unambiguous-moon-wasm3",
       "family": "geometry",
@@ -129957,6 +131470,49 @@
       "sha256": "741b78b3937d93f8159b98e51d9475c523ada27865e4ea0509a971ed9ca1dc32"
     },
     {
+      "id": "graphics2d/polygon-mask-scanline-j2wasm",
+      "name": "polygon-mask-scanline-j2wasm",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Fills overlapping concave polygons with an even-odd scanline rasterizer and blends coverage into a luma tile.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "polygon-mask-scanline",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/polygon-mask-scanline-j2wasm/out.wasm",
+      "source": "workloads/graphics2d/polygon-mask-scanline-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16743899"
+      ],
+      "license": "MIT",
+      "bytes": 1102,
+      "sha256": "d0b94e10f9ce3e74c2e5d5eb2c9dd1b1e50a6acef1e172099e7d941324aa4a99"
+    },
+    {
       "id": "graphics2d/polygon-mask-scanline-scalajs",
       "name": "polygon-mask-scanline-scalajs",
       "family": "graphics2d",
@@ -132377,6 +133933,246 @@
       "license": "MIT",
       "bytes": 17347,
       "sha256": "ed9870867b09f01d0e96daff8eb9705a784a544db25f6779fae906610f775b0d"
+    },
+    {
+      "id": "graphs/connection-scan-journeys-hoot",
+      "name": "connection-scan-journeys-hoot",
+      "family": "graphs",
+      "kind": "workload",
+      "category": "Graphs",
+      "description": "Finds earliest transport journeys from ordered ride connections with station-specific transfer delays.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "connection-scan-journeys",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphs/connection-scan-journeys-hoot/out.wasm",
+      "source": "workloads/graphs/connection-scan-journeys-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8602352"
+      ],
+      "license": "MIT",
+      "bytes": 282247,
+      "sha256": "0d37ca4fab46d24d1d3d956b763d730bbe51e8caaa8c0cf926f759d31924c916"
+    },
+    {
+      "id": "graphs/connection-scan-journeys-j2wasm",
+      "name": "connection-scan-journeys-j2wasm",
+      "family": "graphs",
+      "kind": "workload",
+      "category": "Graphs",
+      "description": "Finds earliest transport journeys from ordered ride connections with station-specific transfer delays.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "connection-scan-journeys",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphs/connection-scan-journeys-j2wasm/out.wasm",
+      "source": "workloads/graphs/connection-scan-journeys-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8602352"
+      ],
+      "license": "MIT",
+      "bytes": 692,
+      "sha256": "4a3424b5d493e9eeab48275d458a1b6a1331727f2a36bb3e9bc8d5655dca2880"
+    },
+    {
+      "id": "graphs/connection-scan-journeys-scalajs",
+      "name": "connection-scan-journeys-scalajs",
+      "family": "graphs",
+      "kind": "workload",
+      "category": "Graphs",
+      "description": "Finds earliest transport journeys from ordered ride connections with station-specific transfer delays.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "connection-scan-journeys",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphs/connection-scan-journeys-scalajs/out.wasm",
+      "source": "workloads/graphs/connection-scan-journeys-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8602352"
+      ],
+      "license": "MIT",
+      "bytes": 43182,
+      "sha256": "0445d98df2f5afbd4bac80dfa6d22f9a699afafcb530a5943c24000b82625182"
+    },
+    {
+      "id": "graphs/connection-scan-journeys-swift",
+      "name": "connection-scan-journeys-swift",
+      "family": "graphs",
+      "kind": "workload",
+      "category": "Graphs",
+      "description": "Finds earliest transport journeys from ordered ride connections with station-specific transfer delays.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "connection-scan-journeys",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphs/connection-scan-journeys-swift/out.wasm",
+      "source": "workloads/graphs/connection-scan-journeys-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8602352"
+      ],
+      "license": "MIT",
+      "bytes": 1509,
+      "sha256": "b0e6493df462d34a3464322512a9809d3df420ef95c74e88f4869c68e565c2cd"
+    },
+    {
+      "id": "graphs/connection-scan-journeys-wasocaml",
+      "name": "connection-scan-journeys-wasocaml",
+      "family": "graphs",
+      "kind": "workload",
+      "category": "Graphs",
+      "description": "Finds earliest transport journeys from ordered ride connections with station-specific transfer delays.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "connection-scan-journeys",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphs/connection-scan-journeys-wasocaml/out.wasm",
+      "source": "workloads/graphs/connection-scan-journeys-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8602352"
+      ],
+      "license": "MIT",
+      "bytes": 22135,
+      "sha256": "54a369ad2bd20a3d5f031f008125e6a12184b4eb8e1586c11bef63166fa57148"
     },
     {
       "id": "graphs/dag-width-cops-robbers-wasm64",
@@ -135601,6 +137397,251 @@
       "license": "MIT",
       "bytes": 346911,
       "sha256": "53a8a3fb73c795c3d3c37936613d41436ad35a6b3a109c6d5838dc3e8f23a4b5"
+    },
+    {
+      "id": "image/bmp-indexed-scan-hoot",
+      "name": "bmp-indexed-scan-hoot",
+      "family": "image",
+      "kind": "workload",
+      "category": "Image Codecs & Processing",
+      "description": "Decodes palette-indexed BMP scanlines with stride padding and both row orientations.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bmp-indexed-scan",
+      "derived_from_workload": "v1/image/bmp-indexed-scan-v",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/image/bmp-indexed-scan-hoot/out.wasm",
+      "source": "workloads/image/bmp-indexed-scan-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1615237"
+      ],
+      "license": "MIT",
+      "bytes": 311358,
+      "sha256": "f54e3c77496dc2c3f5c55f89156ee0c848d40d568ddf852e5cd14237403d6a71"
+    },
+    {
+      "id": "image/bmp-indexed-scan-j2wasm",
+      "name": "bmp-indexed-scan-j2wasm",
+      "family": "image",
+      "kind": "workload",
+      "category": "Image Codecs & Processing",
+      "description": "Decodes palette-indexed BMP scanlines with stride padding and both row orientations.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bmp-indexed-scan",
+      "derived_from_workload": "v1/image/bmp-indexed-scan-v",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/image/bmp-indexed-scan-j2wasm/out.wasm",
+      "source": "workloads/image/bmp-indexed-scan-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1615237"
+      ],
+      "license": "MIT",
+      "bytes": 980,
+      "sha256": "0740189f6d5aa21ffaea2b2e337cd046cad144886b75641284aa093c1f6c3fbe"
+    },
+    {
+      "id": "image/bmp-indexed-scan-scalajs",
+      "name": "bmp-indexed-scan-scalajs",
+      "family": "image",
+      "kind": "workload",
+      "category": "Image Codecs & Processing",
+      "description": "Decodes palette-indexed BMP scanlines with stride padding and both row orientations.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bmp-indexed-scan",
+      "derived_from_workload": "v1/image/bmp-indexed-scan-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/image/bmp-indexed-scan-scalajs/out.wasm",
+      "source": "workloads/image/bmp-indexed-scan-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1615237"
+      ],
+      "license": "MIT",
+      "bytes": 43440,
+      "sha256": "dd636295b6f9539285ea71a94491e181d75170b39ba3eef923bbd3bd5c9c89bd"
+    },
+    {
+      "id": "image/bmp-indexed-scan-swift",
+      "name": "bmp-indexed-scan-swift",
+      "family": "image",
+      "kind": "workload",
+      "category": "Image Codecs & Processing",
+      "description": "Decodes palette-indexed BMP scanlines with stride padding and both row orientations.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bmp-indexed-scan",
+      "derived_from_workload": "v1/image/bmp-indexed-scan-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/image/bmp-indexed-scan-swift/out.wasm",
+      "source": "workloads/image/bmp-indexed-scan-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1615237"
+      ],
+      "license": "MIT",
+      "bytes": 4765,
+      "sha256": "d52955e09900b2fba2b654cc1bf772aff3b287d9e60382186309d4727cc092f5"
+    },
+    {
+      "id": "image/bmp-indexed-scan-wasocaml",
+      "name": "bmp-indexed-scan-wasocaml",
+      "family": "image",
+      "kind": "workload",
+      "category": "Image Codecs & Processing",
+      "description": "Decodes palette-indexed BMP scanlines with stride padding and both row orientations.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bmp-indexed-scan",
+      "derived_from_workload": "v1/image/bmp-indexed-scan-v",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/image/bmp-indexed-scan-wasocaml/out.wasm",
+      "source": "workloads/image/bmp-indexed-scan-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1615237"
+      ],
+      "license": "MIT",
+      "bytes": 24590,
+      "sha256": "08c416d9523cfc46ae2d0c0770cd42c24fbd70d4b6486b26a69bee21040703a7"
     },
     {
       "id": "image/box-blur-integral-wasm64",
@@ -145584,6 +147625,49 @@
       "license": "MIT",
       "bytes": 308965,
       "sha256": "1aa19ee3a9b49709d3c692b33ccd022b7bb8ce038fa0300b6fd191d64ff40152"
+    },
+    {
+      "id": "ml/boosted-histogram-stumps-j2wasm",
+      "name": "boosted-histogram-stumps-j2wasm",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning",
+      "description": "Trains an additive regression model by histogramming feature bins and fitting regularized decision stumps.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "boosted-histogram-stumps",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ml/boosted-histogram-stumps-j2wasm/out.wasm",
+      "source": "workloads/ml/boosted-histogram-stumps-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13826997"
+      ],
+      "license": "MIT",
+      "bytes": 1012,
+      "sha256": "39b37f9ac0ad3bf0df812dcabf66b4e5cf2d4b5012a5c74089c0e9405b8e079b"
     },
     {
       "id": "ml/boosted-histogram-stumps-scalajs",
@@ -170796,6 +172880,251 @@
       "license": "MIT",
       "bytes": 17034,
       "sha256": "e89d5776ae07315e537d14721288fcd5974818c2f09925b3e9f82cd4834562d2"
+    },
+    {
+      "id": "serialization/ascii85-page-encoding-hoot",
+      "name": "ascii85-page-encoding-hoot",
+      "family": "serialization",
+      "kind": "workload",
+      "category": "Serialization",
+      "description": "Encodes drawing streams as ASCII85, including zero-group compression and incomplete final words.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "ascii85-page-encoding",
+      "derived_from_workload": "v1/serialization/ascii85-page-encoding-v",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/serialization/ascii85-page-encoding-hoot/out.wasm",
+      "source": "workloads/serialization/ascii85-page-encoding-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4468526"
+      ],
+      "license": "MIT",
+      "bytes": 281370,
+      "sha256": "a17fa1626ebe39d3fdd6faaf9900b5ca008a8963040b5d1d3309aa3586d2e845"
+    },
+    {
+      "id": "serialization/ascii85-page-encoding-j2wasm",
+      "name": "ascii85-page-encoding-j2wasm",
+      "family": "serialization",
+      "kind": "workload",
+      "category": "Serialization",
+      "description": "Encodes drawing streams as ASCII85, including zero-group compression and incomplete final words.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "ascii85-page-encoding",
+      "derived_from_workload": "v1/serialization/ascii85-page-encoding-v",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/serialization/ascii85-page-encoding-j2wasm/out.wasm",
+      "source": "workloads/serialization/ascii85-page-encoding-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4468526"
+      ],
+      "license": "MIT",
+      "bytes": 589,
+      "sha256": "a39bef94882e67adbdd0a9a9979662ef5a041612124c91debf8b5e956e2cc923"
+    },
+    {
+      "id": "serialization/ascii85-page-encoding-scalajs",
+      "name": "ascii85-page-encoding-scalajs",
+      "family": "serialization",
+      "kind": "workload",
+      "category": "Serialization",
+      "description": "Encodes drawing streams as ASCII85, including zero-group compression and incomplete final words.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "ascii85-page-encoding",
+      "derived_from_workload": "v1/serialization/ascii85-page-encoding-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/serialization/ascii85-page-encoding-scalajs/out.wasm",
+      "source": "workloads/serialization/ascii85-page-encoding-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4468526"
+      ],
+      "license": "MIT",
+      "bytes": 42884,
+      "sha256": "e0fea1d9c369a08c715febc68b680baabf82b3c103055930f0fea2c809136f18"
+    },
+    {
+      "id": "serialization/ascii85-page-encoding-swift",
+      "name": "ascii85-page-encoding-swift",
+      "family": "serialization",
+      "kind": "workload",
+      "category": "Serialization",
+      "description": "Encodes drawing streams as ASCII85, including zero-group compression and incomplete final words.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "ascii85-page-encoding",
+      "derived_from_workload": "v1/serialization/ascii85-page-encoding-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/serialization/ascii85-page-encoding-swift/out.wasm",
+      "source": "workloads/serialization/ascii85-page-encoding-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4468526"
+      ],
+      "license": "MIT",
+      "bytes": 1586,
+      "sha256": "c5d8df3b406fd37bac38bd349831901fa0c534878e884d86ea6af94a4b01c7e2"
+    },
+    {
+      "id": "serialization/ascii85-page-encoding-wasocaml",
+      "name": "ascii85-page-encoding-wasocaml",
+      "family": "serialization",
+      "kind": "workload",
+      "category": "Serialization",
+      "description": "Encodes drawing streams as ASCII85, including zero-group compression and incomplete final words.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "ascii85-page-encoding",
+      "derived_from_workload": "v1/serialization/ascii85-page-encoding-v",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/serialization/ascii85-page-encoding-wasocaml/out.wasm",
+      "source": "workloads/serialization/ascii85-page-encoding-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4468526"
+      ],
+      "license": "MIT",
+      "bytes": 21443,
+      "sha256": "b0fbc8b7201b1b7336b749fc22a046fd9018bfa913fe3eccba081e66139adc17"
     },
     {
       "id": "serialization/asn1-oer-octet-codec",
