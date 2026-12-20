@@ -33,12 +33,12 @@ It uses **dozens of real open-source libraries** separated into specific Wasm 1.
 
 | Tier | Wasm Spec | Workloads | Languages | Compiled `.wasm` | Median / Max Size | Spec Opcode Coverage |
 |---|---|---:|---:|---:|---:|---|
-| `v1/` | Wasm 1.0 (MVP) | 4,082 | 27 | 509.7 MiB | 4.5 KiB / 7.0 MiB | **171/171 (100%)** MVP |
-| `v2/` | Wasm 2.0 | 4,189 | 28 | 830.7 MiB | 11.5 KiB / 7.0 MiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
-| `v3/` | Wasm 3.0 | 4,162 | 22 | 151.4 MiB | 13.6 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
-| **Total** | **1.0 + 2.0 + 3.0** | **12,433** | **37** | **1491.8 MiB** | **342 B – 7.0 MiB** | **100% across all 3 tiers · 33 domains · 38 primary backend families** |
+| `v1/` | Wasm 1.0 (MVP) | 4,125 | 27 | 691.7 MiB | 4.6 KiB / 7.0 MiB | **171/171 (100%)** MVP |
+| `v2/` | Wasm 2.0 | 4,236 | 28 | 1021.7 MiB | 11.8 KiB / 7.0 MiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
+| `v3/` | Wasm 3.0 | 4,221 | 22 | 154.6 MiB | 13.8 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
+| **Total** | **1.0 + 2.0 + 3.0** | **12,582** | **37** | **1868.0 MiB** | **342 B – 7.0 MiB** | **100% across all 3 tiers · 33 domains · 38 primary backend families** |
 
-The corpus includes 6,894 ports across 148 cross-compiler groups, 101 Vivi workloads and 6 compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
+The corpus includes 7,010 ports across 152 cross-compiler groups, 101 Vivi workloads and 6 compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
 
 ## Languages
 
@@ -46,7 +46,7 @@ The corpus includes 6,894 ports across 148 cross-compiler groups, 101 Vivi workl
 |---|---|---:|---:|---:|---:|---:|
 | AssemblyScript | TypeScript-like language for WebAssembly. | 216 | 178 | 48 | 442 | 1.1 KiB–31.6 KiB |
 | C | Systems language used for native libraries and standalone kernels. | 263 | 238 | 401 | 902 | 499 B–873.0 KiB |
-| C# | Managed language compiled ahead of time by the .NET Mono WASI runtime. | 21 | 41 | 0 | 62 | 5.0 MiB–7.0 MiB |
+| C# | Managed language compiled ahead of time by the .NET Mono WASI runtime. | 47 | 67 | 0 | 114 | 5.0 MiB–7.0 MiB |
 | C++ | Systems language with templates, objects, and generic libraries. | 140 | 140 | 294 | 574 | 2.4 KiB–127.6 KiB |
 | C3 | C-family systems language with an LLVM backend. | 223 | 236 | 154 | 613 | 479 B–83.1 KiB |
 | D | Systems language built here with LDC’s BetterC profile. | 257 | 281 | 303 | 841 | 445 B–950.2 KiB |
@@ -55,22 +55,22 @@ The corpus includes 6,894 ports across 148 cross-compiler groups, 101 Vivi workl
 | Go | Go compiled with the standard gc toolchain and WASI reactor runtime. | 157 | 157 | 0 | 314 | 1.8 MiB–5.1 MiB |
 | Go (TinyGo) | Go compiled with TinyGo for freestanding Wasm. | 251 | 208 | 0 | 459 | 1.1 KiB–227.0 KiB |
 | Grain | Functional language designed for WebAssembly. | 109 | 108 | 99 | 316 | 99.3 KiB–128.9 KiB |
-| Haskell | Pure functional language compiled with GHC’s WebAssembly backend. | 0 | 137 | 0 | 137 | 1.1 MiB–1.2 MiB |
-| Java | Object-oriented language compiled with TeaVM and J2Wasm. | 113 | 113 | 250 | 476 | 380 B–22.7 KiB |
+| Haskell | Pure functional language compiled with GHC’s WebAssembly backend. | 0 | 145 | 0 | 145 | 1.1 MiB–1.2 MiB |
+| Java | Object-oriented language compiled with TeaVM and J2Wasm. | 113 | 113 | 251 | 477 | 380 B–22.7 KiB |
 | JavaScript | Dynamic language compiled directly to Wasm with Porffor. | 0 | 110 | 100 | 210 | 2.5 KiB–39.3 KiB |
 | Kotlin | Statically typed application language with a WasmGC backend. | 0 | 0 | 101 | 101 | 112.5 KiB–113.4 KiB |
 | Lys | WebAssembly-focused systems programming language. | 115 | 64 | 0 | 179 | 712 B–1.6 KiB |
 | MoonBit | Statically typed language with linear-memory and WasmGC backends. | 123 | 281 | 387 | 791 | 432 B–204.7 KiB |
 | Motoko | Actor-oriented language for distributed applications. | 0 | 99 | 100 | 199 | 65.7 KiB–82.5 KiB |
 | Nim | Statically typed language compiled through C. | 202 | 233 | 241 | 676 | 507 B–47.5 KiB |
-| OCaml | Functional language built with wasm_of_ocaml and the separate Wasocaml Flambda backend. | 0 | 0 | 232 | 232 | 19.9 KiB–53.9 KiB |
+| OCaml | Functional language built with wasm_of_ocaml and the separate Wasocaml Flambda backend. | 0 | 0 | 255 | 255 | 19.3 KiB–53.9 KiB |
 | Odin | Data-oriented systems programming language. | 263 | 237 | 0 | 500 | 627 B–56.8 KiB |
 | Onyx | Statically typed language that emits Wasm directly. | 115 | 64 | 0 | 179 | 669 B–1.6 KiB |
-| Pascal | Pascal compiled with the Free Pascal direct WebAssembly backend. | 149 | 148 | 0 | 297 | 56.7 KiB–59.6 KiB |
+| Pascal | Pascal compiled with the Free Pascal direct WebAssembly backend. | 157 | 156 | 0 | 313 | 56.7 KiB–59.6 KiB |
 | Rust | Systems language with ownership and borrowing. | 220 | 198 | 293 | 711 | 467 B–953.4 KiB |
-| Scala | JVM language compiled to bare WasmGC with Scala.js. | 0 | 0 | 137 | 137 | 41.6 KiB–182.1 KiB |
-| Scheme | Lisp dialect compiled with Guile Hoot to WasmGC. | 0 | 0 | 148 | 148 | 263.3 KiB–300.2 KiB |
-| Swift | Statically typed language compiled with Embedded Swift and LLVM. | 140 | 91 | 139 | 370 | 342 B–4.3 KiB |
+| Scala | JVM language compiled to bare WasmGC with Scala.js. | 0 | 0 | 156 | 156 | 41.4 KiB–182.1 KiB |
+| Scheme | Lisp dialect compiled with Guile Hoot to WasmGC. | 0 | 0 | 155 | 155 | 263.3 KiB–301.7 KiB |
+| Swift | Statically typed language compiled with Embedded Swift and LLVM. | 149 | 96 | 148 | 393 | 342 B–4.3 KiB |
 | V | Systems programming language with a native SSA-to-Wasm backend. | 157 | 157 | 0 | 314 | 2.3 KiB–11.0 KiB |
 | Virgil | Systems language with linear-memory and WasmGC backends. | 115 | 0 | 89 | 204 | 586 B–763.7 KiB |
 | Vivi | Entity-component-system language for simulation and games. | 101 | 0 | 0 | 101 | 618 B–1.5 KiB |

@@ -9,8 +9,8 @@ const model = fileURLToPath(new URL('./reference.py', import.meta.url));
 const expected = JSON.parse(execFileSync('python3', ['-B', model], { encoding: 'utf8' }));
 const operational = JSON.parse(fs.readFileSync(new URL('./operational-references.json', import.meta.url), 'utf8'));
 for (const [group, project] of Object.entries(operational)) {
-  if (typeof project !== 'string' || !/^[a-z0-9-]+$/.test(group) || project.split('/').at(-1) !== `${group}-v` ||
-      !/^v1\/workloads\/[a-z0-9-]+\/[a-z0-9-]+-v$/.test(project) || Object.hasOwn(expected, group)) {
+  const location = typeof project === 'string' && /^v[123]\/workloads\/[a-z0-9-]+\/([a-z0-9-]+)$/.exec(project);
+  if (!location || !/^[a-z0-9-]+$/.test(group) || !location[1].startsWith(`${group}-`) || Object.hasOwn(expected, group)) {
     throw new Error(`Invalid operational reference registration for ${group}`);
   }
   const reference = fileURLToPath(new URL(`../../${project}/src/reference.py`, import.meta.url));

@@ -1,0 +1,40 @@
+{
+  "name": "viewport-segment-clip-hoot",
+  "description": "Clips line segments against a rectangular viewport using rational entry and exit bounds.",
+  "category": "Graphics 2D",
+  "language": "Scheme",
+  "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+  "backend_family": "hoot-wasmgc",
+  "backend_kind": "direct",
+  "intermediate_representation": "guile-cps",
+  "runtime_model": "wasm-gc",
+  "provenance": "derived-benchmark",
+  "complexity": "medium",
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "tail-call",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/parcel.scm",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9085097"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Spritely Hoot",
+      "version": "d76b42b3a9c7",
+      "repository": "https://codeberg.org/spritely/hoot",
+      "license": "Apache-2.0",
+      "license_files": [
+        "Hoot-LICENSE.txt"
+      ]
+    }
+  ],
+  "derived_from_workload": "v1/graphics2d/viewport-segment-clip-v"
+}

@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "1.0",
   "mvp_validated": true,
-  "generated_at": "2026-12-20T08:43:20.430Z",
-  "count": 4082,
-  "total_bytes": 534431618,
+  "generated_at": "2026-12-20T09:12:05.456Z",
+  "count": 4125,
+  "total_bytes": 725313356,
   "categories": [
     "audio",
     "bioinformatics",
@@ -2795,6 +2795,143 @@
       "license": "MIT",
       "bytes": 1966960,
       "sha256": "2fe36a5abb12ace9f9c84efaeec17b038193b3c10a64114f7203f6518db47f0b"
+    },
+    {
+      "id": "audio/tempo-map-render-dotnet-aot",
+      "name": "tempo-map-render-dotnet-aot",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio",
+      "description": "Renders MIDI event timestamps from piecewise tempo changes with exact fractional-microsecond carry.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tempo-map-render",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/tempo-map-render-dotnet-aot/out.wasm",
+      "source": "workloads/audio/tempo-map-render-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6668743"
+      ],
+      "license": "MIT",
+      "bytes": 7322302,
+      "sha256": "4de53960d89f361a06530a4197ab5021712197b8ef73d369a898037ae9c44bc9"
+    },
+    {
+      "id": "audio/tempo-map-render-pascal",
+      "name": "tempo-map-render-pascal",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio",
+      "description": "Renders MIDI event timestamps from piecewise tempo changes with exact fractional-microsecond carry.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tempo-map-render",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/tempo-map-render-pascal/out.wasm",
+      "source": "workloads/audio/tempo-map-render-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6668743"
+      ],
+      "license": "MIT",
+      "bytes": 58694,
+      "sha256": "80f1a6c7ca93278cae25aa45efcc3474a9e22cbc34718fe3f7534ea0fe533c19"
+    },
+    {
+      "id": "audio/tempo-map-render-swift",
+      "name": "tempo-map-render-swift",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio",
+      "description": "Renders MIDI event timestamps from piecewise tempo changes with exact fractional-microsecond carry.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tempo-map-render",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/tempo-map-render-swift/out.wasm",
+      "source": "workloads/audio/tempo-map-render-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6668743"
+      ],
+      "license": "MIT",
+      "bytes": 1246,
+      "sha256": "48d682061fc61d4bf031603d468dd34584b6f82d09aecb558dbdb1a02968100d"
     },
     {
       "id": "audio/transient-shaper-dual-envelope",
@@ -28516,6 +28653,60 @@
       "sha256": "aad99d547aadb4bf30241e7909bb95aad07cb601a065488a3889ccbfb3bec537"
     },
     {
+      "id": "cross-compiler/district-hot-water-recirculation-dotnet-aot",
+      "name": "district-hot-water-recirculation-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves hot water delivery and return temperatures across a district ring with weather driven withdrawal.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "district-hot-water-recirculation",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/district-hot-water-recirculation-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/district-hot-water-recirculation-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15311272"
+      ],
+      "license": "MIT",
+      "bytes": 7321987,
+      "sha256": "c56fbc98e79293a6aeebdf6ced68aef2336d226e912816674c6bba4d322fa7e5"
+    },
+    {
       "id": "cross-compiler/district-hot-water-recirculation-grain-wasm1",
       "name": "district-hot-water-recirculation-grain-wasm1",
       "family": "cross-compiler",
@@ -29174,6 +29365,60 @@
       "license": "MIT",
       "bytes": 740,
       "sha256": "3b4464592c6d8dc4b2f3696f6c623f2f41d0ccdb962a32adc48ca4722de20175"
+    },
+    {
+      "id": "cross-compiler/document-edit-path-dotnet-aot",
+      "name": "document-edit-path-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Weighted edit distance and edit-script reconstruction for document revisions.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-edit-path",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/document-edit-path-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/document-edit-path-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "594885"
+      ],
+      "license": "MIT",
+      "bytes": 7323155,
+      "sha256": "55cf69d5f397a66e2ceaf65298ba3c72f6830a19cdd2f13b9bea8441a878b99c"
     },
     {
       "id": "cross-compiler/document-edit-path-go-wasm1",
@@ -30044,6 +30289,60 @@
       "license": "MIT",
       "bytes": 966,
       "sha256": "438953a1cfe6a7698b348ade23086a251c58dc374f37a920aad3d0e0eedac40b"
+    },
+    {
+      "id": "cross-compiler/document-suffix-index-dotnet-aot",
+      "name": "document-suffix-index-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a suffix automaton for symbolized document blocks and checks streaming substring membership.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-suffix-index",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/document-suffix-index-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/document-suffix-index-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2150609"
+      ],
+      "license": "MIT",
+      "bytes": 7323908,
+      "sha256": "437fb3a19baa6a3b81c559682223b794612a9085a3196551f98f6dd2375831ee"
     },
     {
       "id": "cross-compiler/document-suffix-index-go-wasm1",
@@ -31008,6 +31307,60 @@
       "sha256": "2491842951beef84b0ef12673a44abd5cb985f0bf0d7a0f452ebe33680e79a7e"
     },
     {
+      "id": "cross-compiler/document-window-keyword-cover-dotnet-aot",
+      "name": "document-window-keyword-cover-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-window-keyword-cover",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/document-window-keyword-cover-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/document-window-keyword-cover-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4768113"
+      ],
+      "license": "MIT",
+      "bytes": 7322204,
+      "sha256": "1ee689df27ebd978c0db2d4ec3c6b052faa702a882a468c4f05e16c54406c1d8"
+    },
+    {
       "id": "cross-compiler/document-window-keyword-cover-go-wasm1",
       "name": "document-window-keyword-cover-go-wasm1",
       "family": "cross-compiler",
@@ -31970,6 +32323,60 @@
       "sha256": "48d3f7e26702658c76b3e107d7c26abd41de3a47c67de1cb365bdf1692f7cfe1"
     },
     {
+      "id": "cross-compiler/elevation-water-retention-dotnet-aot",
+      "name": "elevation-water-retention-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes fill levels and stormwater storage for tiled terrain with a boundary-seeded priority flood.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "elevation-water-retention",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/elevation-water-retention-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/elevation-water-retention-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4920025"
+      ],
+      "license": "MIT",
+      "bytes": 7323925,
+      "sha256": "c52f04ecb6e63daa7f3654d54a517d11c1b38e0e297b75b8de31667b0de8115e"
+    },
+    {
       "id": "cross-compiler/elevation-water-retention-go-wasm1",
       "name": "elevation-water-retention-go-wasm1",
       "family": "cross-compiler",
@@ -32894,6 +33301,60 @@
       "sha256": "f3adb45543bace8123baaa647cd4b5335708243bd3b63777b45011c5f73eb0bd"
     },
     {
+      "id": "cross-compiler/elevator-bank-directional-dispatch-dotnet-aot",
+      "name": "elevator-bank-directional-dispatch-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Assigns pickup calls across an elevator bank using route direction, car readiness and empty-travel costs.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "elevator-bank-directional-dispatch",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/elevator-bank-directional-dispatch-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/elevator-bank-directional-dispatch-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8204156"
+      ],
+      "license": "MIT",
+      "bytes": 7321929,
+      "sha256": "1d2ca0b85637956c80d219194d1d1b2f41ec138690eba7bf3bd63897eeee169d"
+    },
+    {
       "id": "cross-compiler/elevator-bank-directional-dispatch-lfortran",
       "name": "elevator-bank-directional-dispatch-lfortran",
       "family": "cross-compiler",
@@ -33432,6 +33893,60 @@
       "license": "MIT",
       "bytes": 886,
       "sha256": "82aeec608de88df499537f9814ed6f8d26c0d9d693cf0a1d484cbc149bdf1756"
+    },
+    {
+      "id": "cross-compiler/exchange-call-auction-dotnet-aot",
+      "name": "exchange-call-auction-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "exchange-call-auction",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/exchange-call-auction-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/exchange-call-auction-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9957666"
+      ],
+      "license": "MIT",
+      "bytes": 7323111,
+      "sha256": "c9f2af004da69596dc156ae6948c60294d857b5e28f1784d32fa6c2f97a51410"
     },
     {
       "id": "cross-compiler/exchange-call-auction-go-wasm1",
@@ -34318,6 +34833,60 @@
       "license": "MIT",
       "bytes": 923,
       "sha256": "43e30e85d1da6ad48ee6469d303c180bb3d7fedd58769c96dd2ae358b0bbfbe2"
+    },
+    {
+      "id": "cross-compiler/fabric-spanning-tree-dotnet-aot",
+      "name": "fabric-spanning-tree-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a minimum-cost fiber network from bucketed survey links with path-compressed disjoint sets.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "fabric-spanning-tree",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/fabric-spanning-tree-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/fabric-spanning-tree-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1332114"
+      ],
+      "license": "MIT",
+      "bytes": 7323730,
+      "sha256": "70d8e10c62af8e0c04e0cbc1e63eef1ecc43c97981dc9f551afb9e900d8c5268"
     },
     {
       "id": "cross-compiler/fabric-spanning-tree-go-wasm1",
@@ -35280,6 +35849,60 @@
       "license": "MIT",
       "bytes": 800,
       "sha256": "2bca05e2dece46ef784bf840d90b6c952dd95caaf09e4b67233c476c87b30744"
+    },
+    {
+      "id": "cross-compiler/facility-skyline-envelope-dotnet-aot",
+      "name": "facility-skyline-envelope-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts an industrial floor obstruction skyline using linked interval events and a bounded height multiset.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "facility-skyline-envelope",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/facility-skyline-envelope-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/facility-skyline-envelope-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4207302"
+      ],
+      "license": "MIT",
+      "bytes": 7322674,
+      "sha256": "ae57550245040254ec2f7a06dec9e6a5d9924aab18e49373758aa9a90e915c64"
     },
     {
       "id": "cross-compiler/facility-skyline-envelope-go-wasm1",
@@ -37123,6 +37746,60 @@
       "sha256": "a8d49cc5b9bcbdb2660f970f6e8d056f6f5824745c1c01989ba28c92f13402e4"
     },
     {
+      "id": "cross-compiler/fleet-charge-planning-dotnet-aot",
+      "name": "fleet-charge-planning-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Plans minimum-cost fleet charging with next-cheaper station indexes and a hard battery capacity.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "fleet-charge-planning",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/fleet-charge-planning-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/fleet-charge-planning-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2321287"
+      ],
+      "license": "MIT",
+      "bytes": 7322342,
+      "sha256": "183ebc6af881da2e21530cfea168808e4b0ea7a09fe658bb1fa42862a069ab91"
+    },
+    {
       "id": "cross-compiler/fleet-charge-planning-go-wasm1",
       "name": "fleet-charge-planning-go-wasm1",
       "family": "cross-compiler",
@@ -38038,6 +38715,60 @@
       "license": "MIT",
       "bytes": 1060,
       "sha256": "5b5368ea8cdbc3a7100bf971d97ebd4f26834cbc938f4ca3c8dfa944e748939c"
+    },
+    {
+      "id": "cross-compiler/floorplan-box-sweep-dotnet-aot",
+      "name": "floorplan-box-sweep-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Counts intersecting service zones in building plans with bucketed start events and an active box set.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "floorplan-box-sweep",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/floorplan-box-sweep-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/floorplan-box-sweep-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4150921"
+      ],
+      "license": "MIT",
+      "bytes": 7323628,
+      "sha256": "b68360e1d184fa456bcd7566b1a6f157b786e0663132adef843e0d1f7637fa68"
     },
     {
       "id": "cross-compiler/floorplan-box-sweep-go-wasm1",
@@ -38957,6 +39688,60 @@
       "sha256": "53080f93bb27a1bd5a7998ed11abd2c43433d723038ee2a5960f5963ef98a472"
     },
     {
+      "id": "cross-compiler/font-contour-coverage-dotnet-aot",
+      "name": "font-contour-coverage-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "font-contour-coverage",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/font-contour-coverage-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/font-contour-coverage-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14916768"
+      ],
+      "license": "MIT",
+      "bytes": 7323207,
+      "sha256": "b0915c8b194043ea1d54492725f28c55fcd926bd3c1c2bf97b3878094f44f9a6"
+    },
+    {
       "id": "cross-compiler/font-contour-coverage-go-wasm1",
       "name": "font-contour-coverage-go-wasm1",
       "family": "cross-compiler",
@@ -39874,6 +40659,60 @@
       "sha256": "c87a5b682ec50025b6a39a0e521ed6c59bf61984d19212e32f274895b289b4fc"
     },
     {
+      "id": "cross-compiler/geofence-union-area-dotnet-aot",
+      "name": "geofence-union-area-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Sweeps geofence rectangles to compute union area and boundary length over a raster coordinate domain.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "geofence-union-area",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/geofence-union-area-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/geofence-union-area-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14096111"
+      ],
+      "license": "MIT",
+      "bytes": 7323537,
+      "sha256": "54f47588e0a9f790cacd2f3c6e20b484b7750f98f301cb7fa79998da09d67cee"
+    },
+    {
       "id": "cross-compiler/geofence-union-area-go-wasm1",
       "name": "geofence-union-area-go-wasm1",
       "family": "cross-compiler",
@@ -40753,6 +41592,60 @@
       "sha256": "f97f831ebae61f62f980d893bf0d7f231287c32feac006758c860973794d7d3f"
     },
     {
+      "id": "cross-compiler/greenhouse-window-shading-dotnet-aot",
+      "name": "greenhouse-window-shading-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Integrates moving exterior shadows across a greenhouse bay and resolves competing curtain levels.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "greenhouse-window-shading",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/greenhouse-window-shading-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/greenhouse-window-shading-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5353197"
+      ],
+      "license": "MIT",
+      "bytes": 7322472,
+      "sha256": "d192dbc057d16f97028a0759febf0656e3b94fc558b2917a4c87a27a3100ae53"
+    },
+    {
       "id": "cross-compiler/greenhouse-window-shading-grain-wasm1",
       "name": "greenhouse-window-shading-grain-wasm1",
       "family": "cross-compiler",
@@ -41411,6 +42304,60 @@
       "license": "MIT",
       "bytes": 765,
       "sha256": "cc95380d7b7c92b82929eddde84b228bf50cb0f41fb13b8cbfd2c5b849e8deb7"
+    },
+    {
+      "id": "cross-compiler/heat-exchanger-diffusion-dotnet-aot",
+      "name": "heat-exchanger-diffusion-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Advances a two-material heat exchanger with a conservative stencil, inlet conditions and buffered time steps.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "heat-exchanger-diffusion",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/heat-exchanger-diffusion-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/heat-exchanger-diffusion-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11615468"
+      ],
+      "license": "MIT",
+      "bytes": 7322969,
+      "sha256": "196ac0149e8f037b24e313584d6c92963169ed8674d850aa7960e53e42369ddf"
     },
     {
       "id": "cross-compiler/heat-exchanger-diffusion-go-wasm1",
@@ -42292,6 +43239,60 @@
       "sha256": "1207f698a174003310464317b3e0582af76ebf3fd9222fbb3cffe7281cadb287"
     },
     {
+      "id": "cross-compiler/ice-rink-compressor-defrost-dotnet-aot",
+      "name": "ice-rink-compressor-defrost-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Models refrigeration hysteresis and staggered defrost schedules for a series of rink compressor circuits.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "ice-rink-compressor-defrost",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/ice-rink-compressor-defrost-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/ice-rink-compressor-defrost-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8035738"
+      ],
+      "license": "MIT",
+      "bytes": 7322328,
+      "sha256": "670d12e8efd43e48eed44d08279575c8c777d4bca8ba433b0cf9fe97c665c3c2"
+    },
+    {
       "id": "cross-compiler/ice-rink-compressor-defrost-lfortran",
       "name": "ice-rink-compressor-defrost-lfortran",
       "family": "cross-compiler",
@@ -42906,6 +43907,60 @@
       "license": "MIT",
       "bytes": 814,
       "sha256": "25904fb4c2926ececd79e44c20e7ad957b971fbe8c7b11cb77aebccdec21e212"
+    },
+    {
+      "id": "cross-compiler/image-edge-histogram-dotnet-aot",
+      "name": "image-edge-histogram-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Sobel gradients, non-maximum suppression and orientation histograms.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "image-edge-histogram",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/image-edge-histogram-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/image-edge-histogram-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6271460"
+      ],
+      "license": "MIT",
+      "bytes": 7323286,
+      "sha256": "1fc98e3ebe1d4ed7c38c89915ca22b7731be19a2ce0dcf57c8ccd4b3eecf2b39"
     },
     {
       "id": "cross-compiler/image-edge-histogram-go-wasm1",
@@ -43825,6 +44880,60 @@
       "sha256": "42357b59d88d9c5e67876080ba930a949d4d0c6cb6b8891d88e7867a9ce351f8"
     },
     {
+      "id": "cross-compiler/image-row-predictor-selection-dotnet-aot",
+      "name": "image-row-predictor-selection-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Evaluates five lossless image row predictors, records residual choices, and reconstructs filtered scanlines.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "image-row-predictor-selection",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/image-row-predictor-selection-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/image-row-predictor-selection-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2796109"
+      ],
+      "license": "MIT",
+      "bytes": 7323579,
+      "sha256": "f41539d8b4813b5c58eb34de9040b86411f6c266ba1be289bcc36a76abca185b"
+    },
+    {
       "id": "cross-compiler/image-row-predictor-selection-go-wasm1",
       "name": "image-row-predictor-selection-go-wasm1",
       "family": "cross-compiler",
@@ -44740,6 +45849,60 @@
       "license": "MIT",
       "bytes": 550,
       "sha256": "bf55602383075dbb9792f083990809acfbe5ad6b2dc2b6072ab2e72674f8b902"
+    },
+    {
+      "id": "cross-compiler/instrument-exposure-rollup-dotnet-aot",
+      "name": "instrument-exposure-rollup-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/instrument-exposure-rollup-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/instrument-exposure-rollup-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 7322095,
+      "sha256": "87f096515b40b8dbd2435f05e6cdf0ecfba0297b2a98111ba67907971a7b54eb"
     },
     {
       "id": "cross-compiler/instrument-exposure-rollup-go-wasm1",
@@ -45703,6 +46866,60 @@
       "sha256": "f41cb4a68a191c78cec07f51284fd146c935475fe46ce694a530e237f9446549"
     },
     {
+      "id": "cross-compiler/inventory-quantiles-dotnet-aot",
+      "name": "inventory-quantiles-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inventory-quantiles",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/inventory-quantiles-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/inventory-quantiles-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2682620"
+      ],
+      "license": "MIT",
+      "bytes": 7322215,
+      "sha256": "d0d3c57f3e575512f72c0b870a03d329426cb126a3400c4522f004c9fb3ed28c"
+    },
+    {
       "id": "cross-compiler/inventory-quantiles-go-wasm1",
       "name": "inventory-quantiles-go-wasm1",
       "family": "cross-compiler",
@@ -46620,6 +47837,60 @@
       "sha256": "079f2ad18d2a475071d8e9733c7974e2857ad82c11eb3d4f0e712fee50663281"
     },
     {
+      "id": "cross-compiler/inverted-posting-rank-select-dotnet-aot",
+      "name": "inverted-posting-rank-select-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Updates an inverted posting bitmap and answers offset ranks and selected document positions.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inverted-posting-rank-select",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/inverted-posting-rank-select-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/inverted-posting-rank-select-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2255026"
+      ],
+      "license": "MIT",
+      "bytes": 7322279,
+      "sha256": "1f9b5c471036613295885cd2101321c54d5f424b134c80820de659865e2956cd"
+    },
+    {
       "id": "cross-compiler/inverted-posting-rank-select-go-wasm1",
       "name": "inverted-posting-rank-select-go-wasm1",
       "family": "cross-compiler",
@@ -47494,6 +48765,60 @@
       "license": "MIT",
       "bytes": 882,
       "sha256": "1f49e58b87eb07d14a49998efdc0ec9c833f669f90a90f798bb993adef696f71"
+    },
+    {
+      "id": "cross-compiler/kinematic-trajectory-resample-dotnet-aot",
+      "name": "kinematic-trajectory-resample-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Resamples irregular encoder readings using monotone cubic interpolation and tracks acceleration changes.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "kinematic-trajectory-resample",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/kinematic-trajectory-resample-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/kinematic-trajectory-resample-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5927600"
+      ],
+      "license": "MIT",
+      "bytes": 7323666,
+      "sha256": "429a069a1368a758f739c9972e7d1eccbfa96d65b08fccd032e4c772a17bfd26"
     },
     {
       "id": "cross-compiler/kinematic-trajectory-resample-go-wasm1",
@@ -48413,6 +49738,60 @@
       "sha256": "4d19dbca641228c637ac1493b11664ef84261e03e0a6538ad36dd2a6a85e597a"
     },
     {
+      "id": "cross-compiler/label-collation-trie-dotnet-aot",
+      "name": "label-collation-trie-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a counted radix trie for inventory label collation and answers observed-prefix queries.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "label-collation-trie",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/label-collation-trie-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/label-collation-trie-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2232311"
+      ],
+      "license": "MIT",
+      "bytes": 7322214,
+      "sha256": "0dcaf0c57bfd045338a35d61d21f39ff4b24b7421954aeb8a9ca293b35782ed1"
+    },
+    {
       "id": "cross-compiler/label-collation-trie-go-wasm1",
       "name": "label-collation-trie-go-wasm1",
       "family": "cross-compiler",
@@ -49328,6 +50707,60 @@
       "license": "MIT",
       "bytes": 1033,
       "sha256": "336c672255c311aaa055bada363c3d4cf1187a9aa06ec5529dfc2a0881a346ad"
+    },
+    {
+      "id": "cross-compiler/link-graph-rank-dotnet-aot",
+      "name": "link-graph-rank-dotnet-aot",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds compressed adjacency for eight site crawls and computes fixed-point link rank.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "link-graph-rank",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/link-graph-rank-dotnet-aot/out.wasm",
+      "source": "workloads/cross-compiler/link-graph-rank-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16428596"
+      ],
+      "license": "MIT",
+      "bytes": 7322652,
+      "sha256": "65d1affc4a7ba3fe82b9ba459ad5077009981cccb2b0a3c6d601b08a7f4b061a"
     },
     {
       "id": "cross-compiler/link-graph-rank-go-wasm1",
@@ -112140,6 +113573,143 @@
       "sha256": "4cacbf23af2cd85cba92a24e0f4455f74927d90104798fe627826de41f24efb5"
     },
     {
+      "id": "databases/bitemporal-ledger-query-dotnet-aot",
+      "name": "bitemporal-ledger-query-dotnet-aot",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Retrieves account balances as of independently chosen effective and publication dates using indexed version histories.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bitemporal-ledger-query",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/bitemporal-ledger-query-dotnet-aot/out.wasm",
+      "source": "workloads/databases/bitemporal-ledger-query-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15972572"
+      ],
+      "license": "MIT",
+      "bytes": 7323451,
+      "sha256": "ca6a7721907e269851f260d27a8f17143afd6c3887f9e490ecb82286722f37b9"
+    },
+    {
+      "id": "databases/bitemporal-ledger-query-pascal",
+      "name": "bitemporal-ledger-query-pascal",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Retrieves account balances as of independently chosen effective and publication dates using indexed version histories.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bitemporal-ledger-query",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/bitemporal-ledger-query-pascal/out.wasm",
+      "source": "workloads/databases/bitemporal-ledger-query-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15972572"
+      ],
+      "license": "MIT",
+      "bytes": 59305,
+      "sha256": "f48cd557958186aeb959e091b675859159844224ae61f8221562fbb20cebceb0"
+    },
+    {
+      "id": "databases/bitemporal-ledger-query-swift",
+      "name": "bitemporal-ledger-query-swift",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Retrieves account balances as of independently chosen effective and publication dates using indexed version histories.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bitemporal-ledger-query",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/bitemporal-ledger-query-swift/out.wasm",
+      "source": "workloads/databases/bitemporal-ledger-query-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15972572"
+      ],
+      "license": "MIT",
+      "bytes": 1284,
+      "sha256": "47677c820df667acb04565449d284bd483cad1bc73d635c0fee7cdc8fa6fd7d2"
+    },
+    {
       "id": "databases/bitmap-index-wah",
       "name": "bitmap-index-wah",
       "family": "databases",
@@ -114810,6 +116380,89 @@
       "sha256": "9c6f8ca05ec7c780d65126fc6241b346f518de951cde057c854dc31285e0fff9"
     },
     {
+      "id": "dataprocessing/delivery-quantile-window-pascal",
+      "name": "delivery-quantile-window-pascal",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reports rolling delivery-time percentiles using a fixed-capacity ranked frequency index.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/dataprocessing/delivery-quantile-window-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/delivery-quantile-window-pascal/out.wasm",
+      "source": "workloads/dataprocessing/delivery-quantile-window-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3066888"
+      ],
+      "license": "MIT",
+      "bytes": 58609,
+      "sha256": "115b2977c47553a00d66e896a72846ad915d71e23045a3fc1d8ec2ac4e03e6e5"
+    },
+    {
+      "id": "dataprocessing/delivery-quantile-window-swift",
+      "name": "delivery-quantile-window-swift",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reports rolling delivery-time percentiles using a fixed-capacity ranked frequency index.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/dataprocessing/delivery-quantile-window-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/delivery-quantile-window-swift/out.wasm",
+      "source": "workloads/dataprocessing/delivery-quantile-window-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3066888"
+      ],
+      "license": "MIT",
+      "bytes": 1497,
+      "sha256": "e3d1c094eae5c68a3b72e030bd98892ef8b863e4f11021e057440725f6ae5653"
+    },
+    {
       "id": "dataprocessing/delivery-quantile-window-v",
       "name": "delivery-quantile-window-v",
       "family": "dataprocessing",
@@ -117350,6 +119003,89 @@
       "license": "MIT",
       "bytes": 9150,
       "sha256": "1a584c8c8982a6437f7b7cccbd5f28252b4470acafce3d3ec3a8554b0b0e610e"
+    },
+    {
+      "id": "edge/quadrature-encoder-pascal",
+      "name": "quadrature-encoder-pascal",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge",
+      "description": "Decodes a quadrature encoder trace and distinguishes legal Gray transitions from skipped observations.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/edge/quadrature-encoder-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/edge/quadrature-encoder-pascal/out.wasm",
+      "source": "workloads/edge/quadrature-encoder-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1247009"
+      ],
+      "license": "MIT",
+      "bytes": 58414,
+      "sha256": "58b559cd7f504b2461acfe5dc5a071ed8e94f2ceb83886939c6e4d5c317aca60"
+    },
+    {
+      "id": "edge/quadrature-encoder-swift",
+      "name": "quadrature-encoder-swift",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge",
+      "description": "Decodes a quadrature encoder trace and distinguishes legal Gray transitions from skipped observations.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/edge/quadrature-encoder-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/edge/quadrature-encoder-swift/out.wasm",
+      "source": "workloads/edge/quadrature-encoder-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1247009"
+      ],
+      "license": "MIT",
+      "bytes": 884,
+      "sha256": "5e71b13f860043f443f0b8b3b177680adb9fb63daf594ebe04ad5dfd4ecedfcb"
     },
     {
       "id": "edge/quadrature-encoder-v",
@@ -130574,6 +132310,89 @@
       "sha256": "89c001ff3d50acb4c1042671ef174f1bbd6331398f2373546abd985270d0af94"
     },
     {
+      "id": "graphics2d/polygon-mask-scanline-pascal",
+      "name": "polygon-mask-scanline-pascal",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Fills overlapping concave polygons with an even-odd scanline rasterizer and blends coverage into a luma tile.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "polygon-mask-scanline",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/polygon-mask-scanline-pascal/out.wasm",
+      "source": "workloads/graphics2d/polygon-mask-scanline-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16743899"
+      ],
+      "license": "MIT",
+      "bytes": 60493,
+      "sha256": "ec03d2233f935d95283b1acee5f0ee193fe3c7600aa00dabc805c0103436826f"
+    },
+    {
+      "id": "graphics2d/polygon-mask-scanline-swift",
+      "name": "polygon-mask-scanline-swift",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Fills overlapping concave polygons with an even-odd scanline rasterizer and blends coverage into a luma tile.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "polygon-mask-scanline",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/polygon-mask-scanline-swift/out.wasm",
+      "source": "workloads/graphics2d/polygon-mask-scanline-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16743899"
+      ],
+      "license": "MIT",
+      "bytes": 2161,
+      "sha256": "1207de9fdc4d0cf90db3e2ab0bc64180ff5a7aa184dc8eb51bf440dea2ca0c06"
+    },
+    {
       "id": "graphics2d/porter-duff-blend",
       "name": "porter-duff-blend",
       "family": "graphics2d",
@@ -131401,6 +133220,89 @@
       "license": "MIT",
       "bytes": 63909,
       "sha256": "96be1a4c6582a4df6bc082a2ac3b4fd97cdd2f607477db6f721a95e5df968360"
+    },
+    {
+      "id": "graphics2d/viewport-segment-clip-pascal",
+      "name": "viewport-segment-clip-pascal",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Clips line segments against a rectangular viewport using rational entry and exit bounds.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/graphics2d/viewport-segment-clip-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/viewport-segment-clip-pascal/out.wasm",
+      "source": "workloads/graphics2d/viewport-segment-clip-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9085097"
+      ],
+      "license": "MIT",
+      "bytes": 59532,
+      "sha256": "92029c44577e0c9132bbab50fce62257def5a688b211d52396bdde60a478f2e6"
+    },
+    {
+      "id": "graphics2d/viewport-segment-clip-swift",
+      "name": "viewport-segment-clip-swift",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Clips line segments against a rectangular viewport using rational entry and exit bounds.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/graphics2d/viewport-segment-clip-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/viewport-segment-clip-swift/out.wasm",
+      "source": "workloads/graphics2d/viewport-segment-clip-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9085097"
+      ],
+      "license": "MIT",
+      "bytes": 1929,
+      "sha256": "afadb42c02fe01d148d8a239a305845bc00b7b2d9624772141866def68c9a3ee"
     },
     {
       "id": "graphics2d/viewport-segment-clip-v",
@@ -132595,6 +134497,48 @@
       "license": "MIT",
       "bytes": 58853,
       "sha256": "c3d71b7063f012c08d9f731181a15c1a03dd999cc9ecab0f8b2549e3d359d377"
+    },
+    {
+      "id": "graphs/graph-prereq-reduction-swift",
+      "name": "graph-prereq-reduction-swift",
+      "family": "graphs",
+      "kind": "workload",
+      "category": "Graph Algorithms & Network Flow",
+      "description": "Removes redundant workflow prerequisites while preserving reachability through a dependency DAG.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "graph-prereq-reduction",
+      "derived_from_workload": "v1/graphs/graph-prereq-reduction-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphs/graph-prereq-reduction-swift/out.wasm",
+      "source": "workloads/graphs/graph-prereq-reduction-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1119940"
+      ],
+      "license": "MIT",
+      "bytes": 1049,
+      "sha256": "aee7094c2b40ab8a1cb602371e8e488ec85ea1bea24ddc10705da1d9f80b27c0"
     },
     {
       "id": "graphs/graph-prereq-reduction-v",
@@ -141787,6 +143731,89 @@
       "sha256": "2e833c57266a316a1d87dc43f1e8a76fbe59a80d6f0b1941a6fd130b7aa8ea04"
     },
     {
+      "id": "ml/boosted-histogram-stumps-pascal",
+      "name": "boosted-histogram-stumps-pascal",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning",
+      "description": "Trains an additive regression model by histogramming feature bins and fitting regularized decision stumps.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "boosted-histogram-stumps",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ml/boosted-histogram-stumps-pascal/out.wasm",
+      "source": "workloads/ml/boosted-histogram-stumps-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13826997"
+      ],
+      "license": "MIT",
+      "bytes": 59767,
+      "sha256": "e08a8b85c7a4f21cc13a0b900c23f03ca6b59a02741b26bcd149739940b2e9fe"
+    },
+    {
+      "id": "ml/boosted-histogram-stumps-swift",
+      "name": "boosted-histogram-stumps-swift",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning",
+      "description": "Trains an additive regression model by histogramming feature bins and fitting regularized decision stumps.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "boosted-histogram-stumps",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ml/boosted-histogram-stumps-swift/out.wasm",
+      "source": "workloads/ml/boosted-histogram-stumps-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13826997"
+      ],
+      "license": "MIT",
+      "bytes": 2181,
+      "sha256": "5a6eadd98fc6a51369aa6f82cdb274bd83e6b976b40d325969d4e994ec99495f"
+    },
+    {
       "id": "ml/catboost-oblivious-trees",
       "name": "catboost-oblivious-trees",
       "family": "ml",
@@ -145571,6 +147598,89 @@
       "license": "MIT",
       "bytes": 34408,
       "sha256": "1001a74b0a04be79cef86f2807a7832b0e09e81336dd166cef99bea286fd6d58"
+    },
+    {
+      "id": "networking/slip-frame-transcode-pascal",
+      "name": "slip-frame-transcode-pascal",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Transcodes serial datagrams through SLIP escape framing and checks decoded packet contents.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/networking/slip-frame-transcode-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/slip-frame-transcode-pascal/out.wasm",
+      "source": "workloads/networking/slip-frame-transcode-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3458472"
+      ],
+      "license": "MIT",
+      "bytes": 58937,
+      "sha256": "82cfd19e088209af1312b56f041b852d1fecce41b0d70d77af34cbb063e7db51"
+    },
+    {
+      "id": "networking/slip-frame-transcode-swift",
+      "name": "slip-frame-transcode-swift",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Transcodes serial datagrams through SLIP escape framing and checks decoded packet contents.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/networking/slip-frame-transcode-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/slip-frame-transcode-swift/out.wasm",
+      "source": "workloads/networking/slip-frame-transcode-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3458472"
+      ],
+      "license": "MIT",
+      "bytes": 911,
+      "sha256": "81d2664202d1be479ee5bc84df3c1704c234539513824f85b1a06ff6a39b8e2f"
     },
     {
       "id": "networking/slip-frame-transcode-v",

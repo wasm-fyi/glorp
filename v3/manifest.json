@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T08:43:20.430Z",
-  "count": 4162,
-  "total_bytes": 158776513,
+  "generated_at": "2026-12-20T09:12:05.456Z",
+  "count": 4221,
+  "total_bytes": 162101560,
   "categories": [
     "audio",
     "bioinformatics",
@@ -3582,6 +3582,203 @@
       "license": "MIT",
       "bytes": 4327,
       "sha256": "e7074ece7e4ee27205a25f94b76016e2238b0cf8ba0fd0babe3dd1341ce63bbb"
+    },
+    {
+      "id": "audio/tempo-map-render-hoot",
+      "name": "tempo-map-render-hoot",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio",
+      "description": "Renders MIDI event timestamps from piecewise tempo changes with exact fractional-microsecond carry.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tempo-map-render",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/tempo-map-render-hoot/out.wasm",
+      "source": "workloads/audio/tempo-map-render-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6668743"
+      ],
+      "license": "MIT",
+      "bytes": 275373,
+      "sha256": "286a4ee31cfb3c72a1816962676498d9037c25736ac75359cd89dd5f32e10dbf"
+    },
+    {
+      "id": "audio/tempo-map-render-scalajs",
+      "name": "tempo-map-render-scalajs",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio",
+      "description": "Renders MIDI event timestamps from piecewise tempo changes with exact fractional-microsecond carry.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tempo-map-render",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/tempo-map-render-scalajs/out.wasm",
+      "source": "workloads/audio/tempo-map-render-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6668743"
+      ],
+      "license": "MIT",
+      "bytes": 42931,
+      "sha256": "be454eb8089bee245aca8893a74d4674cf23ea551d6780d6b439fdf57c368784"
+    },
+    {
+      "id": "audio/tempo-map-render-swift",
+      "name": "tempo-map-render-swift",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio",
+      "description": "Renders MIDI event timestamps from piecewise tempo changes with exact fractional-microsecond carry.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tempo-map-render",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/tempo-map-render-swift/out.wasm",
+      "source": "workloads/audio/tempo-map-render-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6668743"
+      ],
+      "license": "MIT",
+      "bytes": 1631,
+      "sha256": "4569c732fd9f564b20e832bda477816c8a61651d86618aba3be1348f56df1d6b"
+    },
+    {
+      "id": "audio/tempo-map-render-wasocaml",
+      "name": "tempo-map-render-wasocaml",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio",
+      "description": "Renders MIDI event timestamps from piecewise tempo changes with exact fractional-microsecond carry.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tempo-map-render",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/tempo-map-render-wasocaml/out.wasm",
+      "source": "workloads/audio/tempo-map-render-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6668743"
+      ],
+      "license": "MIT",
+      "bytes": 21631,
+      "sha256": "c98e45600d88ea1e0bde8fdb27cf0794d7a199179ad6d6b37b62d599bee8b741"
     },
     {
       "id": "audio/transient-shaper-dual-envelope-wasm64",
@@ -11852,6 +12049,52 @@
       "license": "MIT",
       "bytes": 1128,
       "sha256": "cc185f07c990b24daf3bd328c5233b41340d84c7dedb19da6e2d2910adbc6d6e"
+    },
+    {
+      "id": "cross-compiler/airfield-baggage-carousel-batching-wasocaml",
+      "name": "airfield-baggage-carousel-batching-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Assigns transit baggage to neighboring carousels using bounded lot capacity and inter-terminal exchange.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "airfield-baggage-carousel-batching",
+      "derived_from_workload": "v1/cross-compiler/airfield-baggage-carousel-batching-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/airfield-baggage-carousel-batching-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/airfield-baggage-carousel-batching-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4957920"
+      ],
+      "license": "MIT",
+      "bytes": 21038,
+      "sha256": "525e1595ac0fcce33d22575e456f59001504e03c61acb39e020041addf0e880b"
     },
     {
       "id": "cross-compiler/antenna-beam-calibration-clang-wasm3",
@@ -22046,6 +22289,52 @@
       "sha256": "22e60313d563e1597fb6504494e46597c59f5872fcc3ec7b3b96321051264c46"
     },
     {
+      "id": "cross-compiler/courier-depot-shift-gating-wasocaml",
+      "name": "courier-depot-shift-gating-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Smooths per-depot dispatch demand under volume windows, short retry queues and hysteretic staffing limits.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "courier-depot-shift-gating",
+      "derived_from_workload": "v1/cross-compiler/courier-depot-shift-gating-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/courier-depot-shift-gating-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/courier-depot-shift-gating-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4299492"
+      ],
+      "license": "MIT",
+      "bytes": 21075,
+      "sha256": "a817611b29371c91342bbd6d261c3c2df58340da4b9d9a17fb2fa037dce72992"
+    },
+    {
       "id": "cross-compiler/coverage-distance-transform-clang-wasm3",
       "name": "coverage-distance-transform-clang-wasm3",
       "family": "cross-compiler",
@@ -27436,6 +27725,52 @@
       "sha256": "e9c824f1b3c1e18470ececbfa04dc0037c0363ea5562dc0cbe203a54b528f5e0"
     },
     {
+      "id": "cross-compiler/district-hot-water-recirculation-wasocaml",
+      "name": "district-hot-water-recirculation-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves hot water delivery and return temperatures across a district ring with weather driven withdrawal.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "district-hot-water-recirculation",
+      "derived_from_workload": "v1/cross-compiler/district-hot-water-recirculation-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/district-hot-water-recirculation-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/district-hot-water-recirculation-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15311272"
+      ],
+      "license": "MIT",
+      "bytes": 20878,
+      "sha256": "43bfeca2f2515fed4892780ef5a762daad746812bdeb1f7277d8da7072d3808e"
+    },
+    {
       "id": "cross-compiler/document-edit-path-clang-wasm3",
       "name": "document-edit-path-clang-wasm3",
       "family": "cross-compiler",
@@ -30847,6 +31182,52 @@
       "license": "MIT",
       "bytes": 1514,
       "sha256": "c9d4f92aaa5b74201255aaa08f06f5c98708f721ed6b729559348a8b1e76410f"
+    },
+    {
+      "id": "cross-compiler/elevator-bank-directional-dispatch-wasocaml",
+      "name": "elevator-bank-directional-dispatch-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Assigns pickup calls across an elevator bank using route direction, car readiness and empty-travel costs.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "elevator-bank-directional-dispatch",
+      "derived_from_workload": "v1/cross-compiler/elevator-bank-directional-dispatch-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/elevator-bank-directional-dispatch-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/elevator-bank-directional-dispatch-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8204156"
+      ],
+      "license": "MIT",
+      "bytes": 19805,
+      "sha256": "54562b6707fcd3e358f794471d553388e616c959a2b60007c01546515eddc029"
     },
     {
       "id": "cross-compiler/exchange-call-auction-clang-wasm3",
@@ -37846,6 +38227,52 @@
       "sha256": "85f0331af5761450c5d37bd9d3207b2efd11fc7b13fd4927298a131e937216a9"
     },
     {
+      "id": "cross-compiler/greenhouse-window-shading-wasocaml",
+      "name": "greenhouse-window-shading-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Integrates moving exterior shadows across a greenhouse bay and resolves competing curtain levels.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "greenhouse-window-shading",
+      "derived_from_workload": "v1/cross-compiler/greenhouse-window-shading-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/greenhouse-window-shading-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/greenhouse-window-shading-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5353197"
+      ],
+      "license": "MIT",
+      "bytes": 21713,
+      "sha256": "4efbeed98a5682a2bfd9c91bee298e725180c7cfddc6e9b81917517a70f2b659"
+    },
+    {
       "id": "cross-compiler/heat-exchanger-diffusion-clang-wasm3",
       "name": "heat-exchanger-diffusion-clang-wasm3",
       "family": "cross-compiler",
@@ -38897,6 +39324,52 @@
       "sha256": "55f2e924fb4811b526bfa947a2bfe0c5fb793b22584937eb68fea4eae129d914"
     },
     {
+      "id": "cross-compiler/ice-rink-compressor-defrost-wasocaml",
+      "name": "ice-rink-compressor-defrost-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Models refrigeration hysteresis and staggered defrost schedules for a series of rink compressor circuits.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "ice-rink-compressor-defrost",
+      "derived_from_workload": "v1/cross-compiler/ice-rink-compressor-defrost-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/ice-rink-compressor-defrost-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/ice-rink-compressor-defrost-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8035738"
+      ],
+      "license": "MIT",
+      "bytes": 21368,
+      "sha256": "9f3cf934c68ec496f2522c905f3e461c8ec92c93a275f87e7459c4e7747d2325"
+    },
+    {
       "id": "cross-compiler/image-edge-histogram-clang-wasm3",
       "name": "image-edge-histogram-clang-wasm3",
       "family": "cross-compiler",
@@ -39631,6 +40104,52 @@
       "license": "MIT",
       "bytes": 2407,
       "sha256": "70e293e0e4549af86a890864d81a2edf667ed26e0b1fa4eac5281ecfa3fcbd1f"
+    },
+    {
+      "id": "cross-compiler/image-edge-histogram-wasocaml",
+      "name": "image-edge-histogram-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Sobel gradients, non-maximum suppression and orientation histograms.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "image-edge-histogram",
+      "derived_from_workload": "v3/cross-compiler/image-edge-histogram-teavm",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/image-edge-histogram-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/image-edge-histogram-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6271460"
+      ],
+      "license": "MIT",
+      "bytes": 21072,
+      "sha256": "a105a623bceec555f16120661872b9cefe6a3b5196904f7d7af6a1b85a84aa97"
     },
     {
       "id": "cross-compiler/image-edge-histogram-zig-wasm3",
@@ -49772,6 +50291,52 @@
       "sha256": "a1fb0b87ad6c201f7e72ce6273387f2e3c0d7db074654a01079f68624d2bbd52"
     },
     {
+      "id": "cross-compiler/orchard-irrigation-timing-wasocaml",
+      "name": "orchard-irrigation-timing-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Integrates water usage and threshold driven valve duty in a multi-zone orchard across varying soil retention.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "orchard-irrigation-timing",
+      "derived_from_workload": "v1/cross-compiler/orchard-irrigation-timing-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/orchard-irrigation-timing-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/orchard-irrigation-timing-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12816469"
+      ],
+      "license": "MIT",
+      "bytes": 21426,
+      "sha256": "5a9f339bbe918101fbe4f9065f65761bb606da4fea7ee55a765b02de2d4647c3"
+    },
+    {
       "id": "cross-compiler/packet-gap-reassembly-clang-wasm3",
       "name": "packet-gap-reassembly-clang-wasm3",
       "family": "cross-compiler",
@@ -55064,6 +55629,52 @@
       "sha256": "db3500f50fa1e74c9a1c07923df9b507519e8f651ac3c59fea27015e9bef3e49"
     },
     {
+      "id": "cross-compiler/piano-damper-release-energy-wasocaml",
+      "name": "piano-damper-release-energy-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Tracks string envelope decay and sympathetically coupled dampers through repeated pedal changes.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "piano-damper-release-energy",
+      "derived_from_workload": "v1/cross-compiler/piano-damper-release-energy-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/piano-damper-release-energy-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/piano-damper-release-energy-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5761707"
+      ],
+      "license": "MIT",
+      "bytes": 21060,
+      "sha256": "3c3726e12b28d3d98f49adf2c283b01d1188d0b38c757917d469ecebf749ff4e"
+    },
+    {
       "id": "cross-compiler/pigment-separation-halftone-hoot",
       "name": "pigment-separation-halftone-hoot",
       "family": "cross-compiler",
@@ -55249,6 +55860,52 @@
       "license": "MIT",
       "bytes": 1049,
       "sha256": "50b631e4d358feed6e9b9fc63f3c447238160311da2b527ad6f140ecdf966eed"
+    },
+    {
+      "id": "cross-compiler/pigment-separation-halftone-wasocaml",
+      "name": "pigment-separation-halftone-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Applies serpentine quantization and diffuses neighboring pigment errors across coarse scanned graphics.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "pigment-separation-halftone",
+      "derived_from_workload": "v1/cross-compiler/pigment-separation-halftone-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/pigment-separation-halftone-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/pigment-separation-halftone-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9278641"
+      ],
+      "license": "MIT",
+      "bytes": 21276,
+      "sha256": "e6da276816f6ffbf4abe0db47f0d9133b5cc5f03ff8d36271404065746035cb3"
     },
     {
       "id": "cross-compiler/pipe-network-maxflow-clang-wasm3",
@@ -58913,6 +59570,52 @@
       "sha256": "004ed786434459ed370cf895fd6c25f3b98fd5d452f1cc34b4aaae2640b1a9fe"
     },
     {
+      "id": "cross-compiler/publisher-serial-pagination-reserve-wasocaml",
+      "name": "publisher-serial-pagination-reserve-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Allocates recurring journal advertisements to fixed page sections while balancing late editorial reservations.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "publisher-serial-pagination-reserve",
+      "derived_from_workload": "v1/cross-compiler/publisher-serial-pagination-reserve-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/publisher-serial-pagination-reserve-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/publisher-serial-pagination-reserve-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "130242"
+      ],
+      "license": "MIT",
+      "bytes": 21513,
+      "sha256": "d4381774521a3b01af4742e56cd1e12e3376f68ddea68280889d162f3fb6344f"
+    },
+    {
       "id": "cross-compiler/query-predicate-rpn-clang-wasm3",
       "name": "query-predicate-rpn-clang-wasm3",
       "family": "cross-compiler",
@@ -60785,6 +61488,52 @@
       "license": "MIT",
       "bytes": 900,
       "sha256": "8bec0f7fd3314eb121ab0799e0a3550dffe93917affe7986caaf9507237fdcab"
+    },
+    {
+      "id": "cross-compiler/railway-siding-block-occupation-wasocaml",
+      "name": "railway-siding-block-occupation-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Simulates priority train reservations across ordered track blocks with time based siding release and clearances.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "railway-siding-block-occupation",
+      "derived_from_workload": "v1/cross-compiler/railway-siding-block-occupation-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/railway-siding-block-occupation-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/railway-siding-block-occupation-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3648755"
+      ],
+      "license": "MIT",
+      "bytes": 21078,
+      "sha256": "163a616778a7901c9d7ba43a10c3051786d9e75c811b73381e0451e01c282d0f"
     },
     {
       "id": "cross-compiler/rainflow-fatigue-clang-wasm3",
@@ -68639,6 +69388,52 @@
       "license": "MIT",
       "bytes": 1722,
       "sha256": "b98d38a6558274782619ea62c9b7cdea83197ddf216452f66c7df71af25a51d5"
+    },
+    {
+      "id": "cross-compiler/rotating-magazine-tool-wear-wasocaml",
+      "name": "rotating-magazine-tool-wear-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Dispatches milling jobs across a rotating tool magazine and accounts for wear dependent tool retirement.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rotating-magazine-tool-wear",
+      "derived_from_workload": "v1/cross-compiler/rotating-magazine-tool-wear-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rotating-magazine-tool-wear-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/rotating-magazine-tool-wear-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12093274"
+      ],
+      "license": "MIT",
+      "bytes": 21562,
+      "sha256": "3ce018a4cded6fef5ef39cc963e556cd77a643e34da8a12a71b84c339d2e2f45"
     },
     {
       "id": "cross-compiler/route-grid-clang-wasm3",
@@ -78934,6 +79729,52 @@
       "license": "MIT",
       "bytes": 1138,
       "sha256": "ab2626971dc5ea0e41a2a38691470470b3033abc8ba5489cdb712a49e9428c5d"
+    },
+    {
+      "id": "cross-compiler/streetlight-branch-energy-limits-wasocaml",
+      "name": "streetlight-branch-energy-limits-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Runs neighborhood streetlight dimming with feeder caps, illumination constraints and temporally smoothed readings.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "streetlight-branch-energy-limits",
+      "derived_from_workload": "v1/cross-compiler/streetlight-branch-energy-limits-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/streetlight-branch-energy-limits-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/streetlight-branch-energy-limits-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4995269"
+      ],
+      "license": "MIT",
+      "bytes": 21439,
+      "sha256": "acb640267228fa1716575e57c590b1480499c1a1bafbc461347760e6b3234848"
     },
     {
       "id": "cross-compiler/subpixel-depth-raster-clang-wasm3",
@@ -95213,6 +96054,52 @@
       "sha256": "1ab4afffd1752643c580720ce2e677c7319e3e2ab02b974a1b6833b470cb96f7"
     },
     {
+      "id": "cross-compiler/warehouse-elevator-pallet-repacking-wasocaml",
+      "name": "warehouse-elevator-pallet-repacking-wasocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reconciles pallet mass against bay axle limits and moves overflow stock through a neighboring consolidation lane.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "warehouse-elevator-pallet-repacking",
+      "derived_from_workload": "v1/cross-compiler/warehouse-elevator-pallet-repacking-teavm-wasm1",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/warehouse-elevator-pallet-repacking-wasocaml/out.wasm",
+      "source": "workloads/cross-compiler/warehouse-elevator-pallet-repacking-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13033082"
+      ],
+      "license": "MIT",
+      "bytes": 21312,
+      "sha256": "ae8ed66b52392ff9fa7d196ab42e46098cbe609babae074bd6f4875c3fc2eec9"
+    },
+    {
       "id": "cross-compiler/warehouse-hash-join-clang-wasm3",
       "name": "warehouse-hash-join-clang-wasm3",
       "family": "cross-compiler",
@@ -101191,6 +102078,203 @@
       "sha256": "ce9851b95a15c2fedeb3391416264c1a6403becf22cb886eb7a13c26b88177ed"
     },
     {
+      "id": "databases/bitemporal-ledger-query-hoot",
+      "name": "bitemporal-ledger-query-hoot",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Retrieves account balances as of independently chosen effective and publication dates using indexed version histories.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bitemporal-ledger-query",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/bitemporal-ledger-query-hoot/out.wasm",
+      "source": "workloads/databases/bitemporal-ledger-query-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15972572"
+      ],
+      "license": "MIT",
+      "bytes": 284800,
+      "sha256": "19ea18f08005bed4994c990292417aedb5c7bb2e6d6a042fcf6d12f674b24dca"
+    },
+    {
+      "id": "databases/bitemporal-ledger-query-scalajs",
+      "name": "bitemporal-ledger-query-scalajs",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Retrieves account balances as of independently chosen effective and publication dates using indexed version histories.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bitemporal-ledger-query",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/bitemporal-ledger-query-scalajs/out.wasm",
+      "source": "workloads/databases/bitemporal-ledger-query-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15972572"
+      ],
+      "license": "MIT",
+      "bytes": 43323,
+      "sha256": "ee112ac8394271c4c8469c7141298667a02404f5489afe44764f7c90e0f06e9b"
+    },
+    {
+      "id": "databases/bitemporal-ledger-query-swift",
+      "name": "bitemporal-ledger-query-swift",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Retrieves account balances as of independently chosen effective and publication dates using indexed version histories.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bitemporal-ledger-query",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/bitemporal-ledger-query-swift/out.wasm",
+      "source": "workloads/databases/bitemporal-ledger-query-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15972572"
+      ],
+      "license": "MIT",
+      "bytes": 1576,
+      "sha256": "04c2c782427167787c92b885cf61c07159499b58b80085925628a83361c8cc1b"
+    },
+    {
+      "id": "databases/bitemporal-ledger-query-wasocaml",
+      "name": "bitemporal-ledger-query-wasocaml",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases",
+      "description": "Retrieves account balances as of independently chosen effective and publication dates using indexed version histories.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bitemporal-ledger-query",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/bitemporal-ledger-query-wasocaml/out.wasm",
+      "source": "workloads/databases/bitemporal-ledger-query-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15972572"
+      ],
+      "license": "MIT",
+      "bytes": 22514,
+      "sha256": "fed8f526d1cc2e18159c32c9540b86fedf3c9136c7a126f8c26291f55a87425d"
+    },
+    {
       "id": "databases/bitmap-index-wah-wasm64",
       "name": "bitmap-index-wah-wasm64",
       "family": "databases",
@@ -102618,6 +103702,62 @@
       "license": "MIT",
       "bytes": 561,
       "sha256": "5b2f340e279cb5f20be7d662d79d54ba725aca6cec9f4606700b1520671eec78"
+    },
+    {
+      "id": "databases/first-fit-sector-allocation-scalajs",
+      "name": "first-fit-sector-allocation-scalajs",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases & Query Engines",
+      "description": "Allocates first-fit contiguous sectors for resized and deleted records on a bounded storage volume.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "first-fit-sector-allocation",
+      "derived_from_workload": "v1/databases/first-fit-sector-allocation-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/first-fit-sector-allocation-scalajs/out.wasm",
+      "source": "workloads/databases/first-fit-sector-allocation-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14245480"
+      ],
+      "license": "MIT",
+      "bytes": 42790,
+      "sha256": "4cd3633017157e356f9c4972eaffafe5aab43634b19de0baa544428d9e070ba3"
     },
     {
       "id": "databases/first-fit-sector-allocation-swift",
@@ -105013,6 +106153,49 @@
       "sha256": "10075662a964849c0f16d5cc97b5577e4ba56e82dbd027bfeeb567740c554ff9"
     },
     {
+      "id": "dataprocessing/delivery-quantile-window-j2wasm",
+      "name": "delivery-quantile-window-j2wasm",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reports rolling delivery-time percentiles using a fixed-capacity ranked frequency index.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/dataprocessing/delivery-quantile-window-v",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/delivery-quantile-window-j2wasm/out.wasm",
+      "source": "workloads/dataprocessing/delivery-quantile-window-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3066888"
+      ],
+      "license": "MIT",
+      "bytes": 474,
+      "sha256": "39ea7b2f998d8d11157b2f4a7df84b98d4409f78fdcfaed27328794c3080ed17"
+    },
+    {
       "id": "dataprocessing/delivery-quantile-window-scalajs",
       "name": "delivery-quantile-window-scalajs",
       "family": "dataprocessing",
@@ -105066,6 +106249,103 @@
       "license": "MIT",
       "bytes": 42703,
       "sha256": "f72de5283b7b15923eb6713b49261b3c0c9333944c7f0fc2a4e4b262c28f0aea"
+    },
+    {
+      "id": "dataprocessing/delivery-quantile-window-swift",
+      "name": "delivery-quantile-window-swift",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reports rolling delivery-time percentiles using a fixed-capacity ranked frequency index.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/dataprocessing/delivery-quantile-window-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/delivery-quantile-window-swift/out.wasm",
+      "source": "workloads/dataprocessing/delivery-quantile-window-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3066888"
+      ],
+      "license": "MIT",
+      "bytes": 1833,
+      "sha256": "46b7e66a93bbd95c0f0b7578726068aca5f5aace652cea6e807dd9ff7db42f66"
+    },
+    {
+      "id": "dataprocessing/delivery-quantile-window-wasocaml",
+      "name": "delivery-quantile-window-wasocaml",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reports rolling delivery-time percentiles using a fixed-capacity ranked frequency index.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/dataprocessing/delivery-quantile-window-v",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/delivery-quantile-window-wasocaml/out.wasm",
+      "source": "workloads/dataprocessing/delivery-quantile-window-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3066888"
+      ],
+      "license": "MIT",
+      "bytes": 20443,
+      "sha256": "ccd7bfb0a7bbcd3953d7a350d44e15827e02740ae42b46fa1bf081273a133722"
     },
     {
       "id": "dataprocessing/depot-transfers-wasocaml",
@@ -106263,6 +107543,62 @@
       "license": "MIT",
       "bytes": 663,
       "sha256": "81fa348bf5ce313283d8e9c3ef2cdf677eeee9dee5c3087b1ce48e5eaaf9c5f1"
+    },
+    {
+      "id": "dataprocessing/lot-expiry-dispatch-scalajs",
+      "name": "lot-expiry-dispatch-scalajs",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Dispatches lots of perishable inventory by nearest expiry and reconciles spoilage and unfilled orders.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "lot-expiry-dispatch",
+      "derived_from_workload": "v1/dataprocessing/lot-expiry-dispatch-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/lot-expiry-dispatch-scalajs/out.wasm",
+      "source": "workloads/dataprocessing/lot-expiry-dispatch-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6569794"
+      ],
+      "license": "MIT",
+      "bytes": 43029,
+      "sha256": "814536c9948b7b73bf804f9ce4fdc6b0815b528262cf265b7d513feb9327d26f"
     },
     {
       "id": "dataprocessing/lot-expiry-dispatch-swift",
@@ -108549,6 +109885,203 @@
       "license": "MIT",
       "bytes": 9632,
       "sha256": "fe282993f55e8c2d149c5df4eae598e33d603d6e8afba12a7045ee919ed8a4b5"
+    },
+    {
+      "id": "edge/quadrature-encoder-hoot",
+      "name": "quadrature-encoder-hoot",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge",
+      "description": "Decodes a quadrature encoder trace and distinguishes legal Gray transitions from skipped observations.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/edge/quadrature-encoder-v",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/edge/quadrature-encoder-hoot/out.wasm",
+      "source": "workloads/edge/quadrature-encoder-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1247009"
+      ],
+      "license": "MIT",
+      "bytes": 275041,
+      "sha256": "a884f46f3c46b96e1c8cf097fe1608d282590ed79271d7d54b69217d56be26a3"
+    },
+    {
+      "id": "edge/quadrature-encoder-scalajs",
+      "name": "quadrature-encoder-scalajs",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge",
+      "description": "Decodes a quadrature encoder trace and distinguishes legal Gray transitions from skipped observations.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/edge/quadrature-encoder-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/edge/quadrature-encoder-scalajs/out.wasm",
+      "source": "workloads/edge/quadrature-encoder-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1247009"
+      ],
+      "license": "MIT",
+      "bytes": 42554,
+      "sha256": "1e624438bfaadedfc8ae02e10384fc46c81b92936523f2062797cfae4c7d45d7"
+    },
+    {
+      "id": "edge/quadrature-encoder-swift",
+      "name": "quadrature-encoder-swift",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge",
+      "description": "Decodes a quadrature encoder trace and distinguishes legal Gray transitions from skipped observations.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/edge/quadrature-encoder-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/edge/quadrature-encoder-swift/out.wasm",
+      "source": "workloads/edge/quadrature-encoder-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1247009"
+      ],
+      "license": "MIT",
+      "bytes": 1217,
+      "sha256": "0148308697288f11870a2042c98c6fe6b3baa6748167b9d3ae72816404a10755"
+    },
+    {
+      "id": "edge/quadrature-encoder-wasocaml",
+      "name": "quadrature-encoder-wasocaml",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge",
+      "description": "Decodes a quadrature encoder trace and distinguishes legal Gray transitions from skipped observations.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/edge/quadrature-encoder-v",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/edge/quadrature-encoder-wasocaml/out.wasm",
+      "source": "workloads/edge/quadrature-encoder-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1247009"
+      ],
+      "license": "MIT",
+      "bytes": 20399,
+      "sha256": "ee92e780017140af4b59ba25d1520aa736f96fee9a304a0660c2e848b2236bb9"
     },
     {
       "id": "edge/raft-election-log-fsm-wasm64",
@@ -124793,6 +126326,62 @@
       "sha256": "f1991f600d01fccffabc00cbf697fe3e973b16cb72fe1cdc9a0ad5aea153415e"
     },
     {
+      "id": "graphics2d/alpha-tile-compositor-scalajs",
+      "name": "alpha-tile-compositor-scalajs",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Composites clipped translucent views into a tile with rounded integer alpha blending.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "alpha-tile-compositor",
+      "derived_from_workload": "v1/graphics2d/alpha-tile-compositor-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/alpha-tile-compositor-scalajs/out.wasm",
+      "source": "workloads/graphics2d/alpha-tile-compositor-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5638315"
+      ],
+      "license": "MIT",
+      "bytes": 42807,
+      "sha256": "1148515cbb3c3f180d67a5398e10e90c073f0977b762d476433b82460f478506"
+    },
+    {
       "id": "graphics2d/alpha-tile-compositor-swift",
       "name": "alpha-tile-compositor-swift",
       "family": "graphics2d",
@@ -125437,6 +127026,62 @@
       "license": "MIT",
       "bytes": 408,
       "sha256": "699710b4131615304ea2ae4a5cf2b540448ee28ca390980c9d02ee17b7ff7c01"
+    },
+    {
+      "id": "graphics2d/caption-widow-pagination-scalajs",
+      "name": "caption-widow-pagination-scalajs",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Paginates laid-out paragraphs while enforcing minimum lines above and below page breaks.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "caption-widow-pagination",
+      "derived_from_workload": "v1/graphics2d/caption-widow-pagination-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/caption-widow-pagination-scalajs/out.wasm",
+      "source": "workloads/graphics2d/caption-widow-pagination-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8940143"
+      ],
+      "license": "MIT",
+      "bytes": 42437,
+      "sha256": "29c7dcd4205f4f17ee11e19c4c619b664e5b7875dc5363dba228684f18774f36"
     },
     {
       "id": "graphics2d/caption-widow-pagination-swift",
@@ -127017,6 +128662,203 @@
       "sha256": "eaaceb450cf4496fa6f51f95cfafcf9f2beb4545e5c1b5e69601cee2c59fe3ad"
     },
     {
+      "id": "graphics2d/polygon-mask-scanline-hoot",
+      "name": "polygon-mask-scanline-hoot",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Fills overlapping concave polygons with an even-odd scanline rasterizer and blends coverage into a luma tile.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "polygon-mask-scanline",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/polygon-mask-scanline-hoot/out.wasm",
+      "source": "workloads/graphics2d/polygon-mask-scanline-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16743899"
+      ],
+      "license": "MIT",
+      "bytes": 288142,
+      "sha256": "741b78b3937d93f8159b98e51d9475c523ada27865e4ea0509a971ed9ca1dc32"
+    },
+    {
+      "id": "graphics2d/polygon-mask-scanline-scalajs",
+      "name": "polygon-mask-scanline-scalajs",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Fills overlapping concave polygons with an even-odd scanline rasterizer and blends coverage into a luma tile.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "polygon-mask-scanline",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/polygon-mask-scanline-scalajs/out.wasm",
+      "source": "workloads/graphics2d/polygon-mask-scanline-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16743899"
+      ],
+      "license": "MIT",
+      "bytes": 44085,
+      "sha256": "ca2f36704a720af079f11f9ab7ca61ec7d9d5137ba00019bdfc0ee1b85ecd929"
+    },
+    {
+      "id": "graphics2d/polygon-mask-scanline-swift",
+      "name": "polygon-mask-scanline-swift",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Fills overlapping concave polygons with an even-odd scanline rasterizer and blends coverage into a luma tile.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "polygon-mask-scanline",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/polygon-mask-scanline-swift/out.wasm",
+      "source": "workloads/graphics2d/polygon-mask-scanline-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16743899"
+      ],
+      "license": "MIT",
+      "bytes": 2934,
+      "sha256": "171c6d07b7df7ee2e4f2c0d86b1521f236f5cd454dfd4f6f019b9255caf025de"
+    },
+    {
+      "id": "graphics2d/polygon-mask-scanline-wasocaml",
+      "name": "polygon-mask-scanline-wasocaml",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Fills overlapping concave polygons with an even-odd scanline rasterizer and blends coverage into a luma tile.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "polygon-mask-scanline",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/polygon-mask-scanline-wasocaml/out.wasm",
+      "source": "workloads/graphics2d/polygon-mask-scanline-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16743899"
+      ],
+      "license": "MIT",
+      "bytes": 25390,
+      "sha256": "04d0a983b6554075b1fd3c75e2bbada95667d0681d3452bb72e39f5aaccac54b"
+    },
+    {
       "id": "graphics2d/porter-duff-blend-zig-wasm3",
       "name": "porter-duff-blend-zig-wasm3",
       "family": "graphics2d",
@@ -127181,6 +129023,62 @@
       "license": "MIT",
       "bytes": 473,
       "sha256": "1ee5add2f6333f286c99e7ffa477d477756fbb7d20d01fd738a890b0606fa600"
+    },
+    {
+      "id": "graphics2d/quadtree-dirty-tile-scalajs",
+      "name": "quadtree-dirty-tile-scalajs",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Tracks invalidated quadtree ancestors when editing tiles across consecutive frames.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "quadtree-dirty-tile",
+      "derived_from_workload": "v1/graphics2d/quadtree-dirty-tile-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/quadtree-dirty-tile-scalajs/out.wasm",
+      "source": "workloads/graphics2d/quadtree-dirty-tile-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13184415"
+      ],
+      "license": "MIT",
+      "bytes": 42566,
+      "sha256": "80918570efa4dab855c8eb494ac61f12011a5bd2aca944e59979073cef0c0823"
     },
     {
       "id": "graphics2d/quadtree-dirty-tile-swift",
@@ -128282,6 +130180,203 @@
       "license": "MIT",
       "bytes": 59197,
       "sha256": "e3b046cfb1816927d52f7c8fa20f9f5978e9d6d4bc2327dd5cd1fdc4c3e334c7"
+    },
+    {
+      "id": "graphics2d/viewport-segment-clip-hoot",
+      "name": "viewport-segment-clip-hoot",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Clips line segments against a rectangular viewport using rational entry and exit bounds.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/graphics2d/viewport-segment-clip-v",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/viewport-segment-clip-hoot/out.wasm",
+      "source": "workloads/graphics2d/viewport-segment-clip-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9085097"
+      ],
+      "license": "MIT",
+      "bytes": 282844,
+      "sha256": "3601293c1e430f517200accb5de9eb8f07f1397c5ec8c0e8816fcb1b371197d3"
+    },
+    {
+      "id": "graphics2d/viewport-segment-clip-scalajs",
+      "name": "viewport-segment-clip-scalajs",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Clips line segments against a rectangular viewport using rational entry and exit bounds.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/graphics2d/viewport-segment-clip-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/viewport-segment-clip-scalajs/out.wasm",
+      "source": "workloads/graphics2d/viewport-segment-clip-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9085097"
+      ],
+      "license": "MIT",
+      "bytes": 43139,
+      "sha256": "d03c049d9253c87f3376cbe0924144a9c855de08187155d05f546d070d42b8a4"
+    },
+    {
+      "id": "graphics2d/viewport-segment-clip-swift",
+      "name": "viewport-segment-clip-swift",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Clips line segments against a rectangular viewport using rational entry and exit bounds.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/graphics2d/viewport-segment-clip-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/viewport-segment-clip-swift/out.wasm",
+      "source": "workloads/graphics2d/viewport-segment-clip-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9085097"
+      ],
+      "license": "MIT",
+      "bytes": 2664,
+      "sha256": "d78d398740fab3adef1a1c4a8df180afb7c705c5ee3d9456307c199243cbd467"
+    },
+    {
+      "id": "graphics2d/viewport-segment-clip-wasocaml",
+      "name": "viewport-segment-clip-wasocaml",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Clips line segments against a rectangular viewport using rational entry and exit bounds.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/graphics2d/viewport-segment-clip-v",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/viewport-segment-clip-wasocaml/out.wasm",
+      "source": "workloads/graphics2d/viewport-segment-clip-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9085097"
+      ],
+      "license": "MIT",
+      "bytes": 21701,
+      "sha256": "f729c869555621890175b4ddf3b2a06e6ad702ed8232d0e48f36c728393c2888"
     },
     {
       "id": "graphics2d/voronoi-skeleton-medial",
@@ -129621,6 +131716,115 @@
       "license": "MIT",
       "bytes": 563,
       "sha256": "937084e29cc3a725993438db46a7db3a068bfa520529570aa828e141aed24556"
+    },
+    {
+      "id": "graphs/graph-prereq-reduction-scalajs",
+      "name": "graph-prereq-reduction-scalajs",
+      "family": "graphs",
+      "kind": "workload",
+      "category": "Graph Algorithms & Network Flow",
+      "description": "Removes redundant workflow prerequisites while preserving reachability through a dependency DAG.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "graph-prereq-reduction",
+      "derived_from_workload": "v1/graphs/graph-prereq-reduction-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphs/graph-prereq-reduction-scalajs/out.wasm",
+      "source": "workloads/graphs/graph-prereq-reduction-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1119940"
+      ],
+      "license": "MIT",
+      "bytes": 42667,
+      "sha256": "f6ced1a1ca066681970d269c3114c96aa7c347fbf0c1ce4718df4e63a147f27f"
+    },
+    {
+      "id": "graphs/graph-prereq-reduction-swift",
+      "name": "graph-prereq-reduction-swift",
+      "family": "graphs",
+      "kind": "workload",
+      "category": "Graph Algorithms & Network Flow",
+      "description": "Removes redundant workflow prerequisites while preserving reachability through a dependency DAG.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "graph-prereq-reduction",
+      "derived_from_workload": "v1/graphs/graph-prereq-reduction-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphs/graph-prereq-reduction-swift/out.wasm",
+      "source": "workloads/graphs/graph-prereq-reduction-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1119940"
+      ],
+      "license": "MIT",
+      "bytes": 1353,
+      "sha256": "fc46ae550ec820434a487ead257d27c865ea94740f301d9450dc51d164c785cd"
     },
     {
       "id": "graphs/graph-prereq-reduction-wasocaml",
@@ -142044,6 +144248,203 @@
       "sha256": "6f93bb6ccae4a0d6052f5fc96613e63cce934e0a9688ccb0725c1aa52e4d85b6"
     },
     {
+      "id": "ml/boosted-histogram-stumps-hoot",
+      "name": "boosted-histogram-stumps-hoot",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning",
+      "description": "Trains an additive regression model by histogramming feature bins and fitting regularized decision stumps.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "boosted-histogram-stumps",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ml/boosted-histogram-stumps-hoot/out.wasm",
+      "source": "workloads/ml/boosted-histogram-stumps-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13826997"
+      ],
+      "license": "MIT",
+      "bytes": 308965,
+      "sha256": "1aa19ee3a9b49709d3c692b33ccd022b7bb8ce038fa0300b6fd191d64ff40152"
+    },
+    {
+      "id": "ml/boosted-histogram-stumps-scalajs",
+      "name": "boosted-histogram-stumps-scalajs",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning",
+      "description": "Trains an additive regression model by histogramming feature bins and fitting regularized decision stumps.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "boosted-histogram-stumps",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ml/boosted-histogram-stumps-scalajs/out.wasm",
+      "source": "workloads/ml/boosted-histogram-stumps-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13826997"
+      ],
+      "license": "MIT",
+      "bytes": 43550,
+      "sha256": "e02872e52e401b32ca1088783c65d5974cdfeabb9a14ccb6a53fe13cbca5271a"
+    },
+    {
+      "id": "ml/boosted-histogram-stumps-swift",
+      "name": "boosted-histogram-stumps-swift",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning",
+      "description": "Trains an additive regression model by histogramming feature bins and fitting regularized decision stumps.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "boosted-histogram-stumps",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ml/boosted-histogram-stumps-swift/out.wasm",
+      "source": "workloads/ml/boosted-histogram-stumps-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13826997"
+      ],
+      "license": "MIT",
+      "bytes": 2626,
+      "sha256": "98b01103467bd2ab8ff94acf5567aa94184efa01481b882d91370e69a5fa12c4"
+    },
+    {
+      "id": "ml/boosted-histogram-stumps-wasocaml",
+      "name": "boosted-histogram-stumps-wasocaml",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning",
+      "description": "Trains an additive regression model by histogramming feature bins and fitting regularized decision stumps.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "boosted-histogram-stumps",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ml/boosted-histogram-stumps-wasocaml/out.wasm",
+      "source": "workloads/ml/boosted-histogram-stumps-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13826997"
+      ],
+      "license": "MIT",
+      "bytes": 23897,
+      "sha256": "8af95f4a0b8b1490d17dae5b326e04cbaa1ad54acc81e3e3594633dffc55eee8"
+    },
+    {
       "id": "ml/bpe-bytelevel-tokenizer",
       "name": "bpe-bytelevel-tokenizer",
       "family": "ml",
@@ -142820,6 +145221,62 @@
       "license": "MIT",
       "bytes": 712,
       "sha256": "eff0f13e123bac35d278bfe0f7aad4cd2e295a2eefe61c006b11508fa958b6a0"
+    },
+    {
+      "id": "ml/detection-box-suppression-scalajs",
+      "name": "detection-box-suppression-scalajs",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning Inference",
+      "description": "Suppresses overlapping detection boxes by confidence and intersection-over-union.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "detection-box-suppression",
+      "derived_from_workload": "v1/ml/detection-box-suppression-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ml/detection-box-suppression-scalajs/out.wasm",
+      "source": "workloads/ml/detection-box-suppression-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6897755"
+      ],
+      "license": "MIT",
+      "bytes": 43308,
+      "sha256": "e16bdb5f789582701f6d34da1ec7fa0ede1e9d7462ee1280fce23dcbbb692cb9"
     },
     {
       "id": "ml/detection-box-suppression-swift",
@@ -146192,6 +148649,62 @@
       "sha256": "58ad5d7ba7f581048bdae145ebcf99dadc758c1865500bd49c159c71d9641c3a"
     },
     {
+      "id": "networking/http-range-coalesce-scalajs",
+      "name": "http-range-coalesce-scalajs",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Normalizes bounded and suffix byte ranges and coalesces overlapping ranges for a response plan.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "http-range-coalesce",
+      "derived_from_workload": "v1/networking/http-range-coalesce-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/http-range-coalesce-scalajs/out.wasm",
+      "source": "workloads/networking/http-range-coalesce-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14804276"
+      ],
+      "license": "MIT",
+      "bytes": 42813,
+      "sha256": "8fdd92e33de501e7cd9ad45a082fdb247a659c0865d837c0d3b593b248fc47e1"
+    },
+    {
       "id": "networking/http-range-coalesce-swift",
       "name": "http-range-coalesce-swift",
       "family": "networking",
@@ -147465,6 +149978,203 @@
       "license": "MIT",
       "bytes": 6863,
       "sha256": "46944390ed94ae1c26776640e3c20308e432ed56d919a290b0a15fbd1a298c30"
+    },
+    {
+      "id": "networking/slip-frame-transcode-hoot",
+      "name": "slip-frame-transcode-hoot",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Transcodes serial datagrams through SLIP escape framing and checks decoded packet contents.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/networking/slip-frame-transcode-v",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/slip-frame-transcode-hoot/out.wasm",
+      "source": "workloads/networking/slip-frame-transcode-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3458472"
+      ],
+      "license": "MIT",
+      "bytes": 281867,
+      "sha256": "0c55f197027195c7479ced43c0a12fcf85a67f73170c706bbc599d9ecbdc010c"
+    },
+    {
+      "id": "networking/slip-frame-transcode-scalajs",
+      "name": "slip-frame-transcode-scalajs",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Transcodes serial datagrams through SLIP escape framing and checks decoded packet contents.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/networking/slip-frame-transcode-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/slip-frame-transcode-scalajs/out.wasm",
+      "source": "workloads/networking/slip-frame-transcode-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3458472"
+      ],
+      "license": "MIT",
+      "bytes": 42814,
+      "sha256": "e6c17000b6aa500ddc4f1866b7d93643d408b24841829e78de6bb7cd176398b9"
+    },
+    {
+      "id": "networking/slip-frame-transcode-swift",
+      "name": "slip-frame-transcode-swift",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Transcodes serial datagrams through SLIP escape framing and checks decoded packet contents.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/networking/slip-frame-transcode-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/slip-frame-transcode-swift/out.wasm",
+      "source": "workloads/networking/slip-frame-transcode-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3458472"
+      ],
+      "license": "MIT",
+      "bytes": 1067,
+      "sha256": "db6b904b8df7a219c9bf2fd77b3434f5919a5945237c69de0edef7438fb9a70a"
+    },
+    {
+      "id": "networking/slip-frame-transcode-wasocaml",
+      "name": "slip-frame-transcode-wasocaml",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Transcodes serial datagrams through SLIP escape framing and checks decoded packet contents.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/networking/slip-frame-transcode-v",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/slip-frame-transcode-wasocaml/out.wasm",
+      "source": "workloads/networking/slip-frame-transcode-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3458472"
+      ],
+      "license": "MIT",
+      "bytes": 21235,
+      "sha256": "bda7599c1fd4c69ca48f33ee1ecb1d0f9a06ec6b9424edf5bccc270fefee4ead"
     },
     {
       "id": "networking/socks6-0rtt-mux-parser",
@@ -162970,6 +165680,62 @@
       "sha256": "17bb28ebf337c19a2087749b407002bf04bcb8a3c2e8e9f0ed57e0fb23347383"
     },
     {
+      "id": "scientific/clock-drift-unwrap-scalajs",
+      "name": "clock-drift-unwrap-scalajs",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Reconstructs wrapped device clocks under skipped beacons and compares measured drift with elapsed host time.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "clock-drift-unwrap",
+      "derived_from_workload": "v1/scientific/clock-drift-unwrap-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/clock-drift-unwrap-scalajs/out.wasm",
+      "source": "workloads/scientific/clock-drift-unwrap-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5072627"
+      ],
+      "license": "MIT",
+      "bytes": 42536,
+      "sha256": "b29bedbb4d813aec56d1346f9b8c0a5d3230c01d169e46565c41ed1040c15cdb"
+    },
+    {
       "id": "scientific/clock-drift-unwrap-swift",
       "name": "clock-drift-unwrap-swift",
       "family": "scientific",
@@ -164494,6 +167260,62 @@
       "sha256": "f9d3bc82d0f9fc105aa91e87f9daba361e01faeb54bc2ac7c2552b40a1aa46ae"
     },
     {
+      "id": "scientific/monotone-meter-fit-scalajs",
+      "name": "monotone-meter-fit-scalajs",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Fits ordered calibration measurements with weighted isotonic regression using pool-adjacent-violators.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "monotone-meter-fit",
+      "derived_from_workload": "v1/scientific/monotone-meter-fit-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/monotone-meter-fit-scalajs/out.wasm",
+      "source": "workloads/scientific/monotone-meter-fit-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10565208"
+      ],
+      "license": "MIT",
+      "bytes": 42767,
+      "sha256": "6b138a158cb0bc23a58ee5029c5870c160eb0c2c2c7987a3eeeab9415aad21ec"
+    },
+    {
       "id": "scientific/monotone-meter-fit-swift",
       "name": "monotone-meter-fit-swift",
       "family": "scientific",
@@ -165576,6 +168398,62 @@
       "license": "MIT",
       "bytes": 704,
       "sha256": "ccb0c972c50d60a54ffe65431ed53e5857a11d95728cd5c516ff7ae7669468e5"
+    },
+    {
+      "id": "scientific/robust-slope-calibration-scalajs",
+      "name": "robust-slope-calibration-scalajs",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Calibrates noisy instrument readings by estimating median pairwise slopes and a robust intercept.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "robust-slope-calibration",
+      "derived_from_workload": "v1/scientific/robust-slope-calibration-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/robust-slope-calibration-scalajs/out.wasm",
+      "source": "workloads/scientific/robust-slope-calibration-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12559095"
+      ],
+      "license": "MIT",
+      "bytes": 43112,
+      "sha256": "430ef261b256660f72cc55655068e197cb17ea676950716ddd37aeccc0e8ebc9"
     },
     {
       "id": "scientific/robust-slope-calibration-swift",
@@ -172213,6 +175091,62 @@
       "license": "MIT",
       "bytes": 470,
       "sha256": "1b2bfffa9469545b2a5833d947d1ad1b6f21ff5de8f08d3da78b91bd66647cdd"
+    },
+    {
+      "id": "solvers/sparse-compatibility-match-scalajs",
+      "name": "sparse-compatibility-match-scalajs",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Assigns compatible jobs to sparse slots using augmenting paths for maximum cardinality.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-compatibility-match",
+      "derived_from_workload": "v1/solvers/sparse-compatibility-match-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/solvers/sparse-compatibility-match-scalajs/out.wasm",
+      "source": "workloads/solvers/sparse-compatibility-match-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15705033"
+      ],
+      "license": "MIT",
+      "bytes": 42587,
+      "sha256": "7cba6ff3e5664009a04c6e5e2bf4b051e8916153ed9708d3f2d7560ef70d33f2"
     },
     {
       "id": "solvers/sparse-compatibility-match-swift",

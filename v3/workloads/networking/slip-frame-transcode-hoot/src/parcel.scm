@@ -1,0 +1,80 @@
+(import (scheme base))
+
+(define p-frame (make-vector 600 0))
+(define p-encoded (make-vector 1204 0))
+
+(define (p-write-frame p-length)
+  (let ((p-destination 0))
+    (vector-set! p-encoded p-destination 192)
+    (set! p-destination (+ p-destination 1))
+    (let ((p-i 0))
+      (let step ()
+        (when (< p-i p-length)
+          (let ((p-value (vector-ref p-frame p-i)))
+            (if (or (= p-value 192) (= p-value 219))
+                (begin
+                  (vector-set! p-encoded p-destination 219)
+                  (set! p-destination (+ p-destination 1))
+                  (vector-set! p-encoded p-destination (if (= p-value 192) 220 221)))
+                (begin
+                  (vector-set! p-encoded p-destination p-value)))
+            (set! p-destination (+ p-destination 1)))
+          (set! p-i (+ p-i 1))
+          (step))))
+    (vector-set! p-encoded p-destination 192)
+    (+ p-destination 1)))
+
+(define (p-decode-frame p-size p-digest-before)
+  (call-with-current-continuation (lambda (finish)
+    (let ((p-cursor 1))
+      (let ((p-decoded 0))
+        (let ((p-digest p-digest-before))
+          (let step ()
+            (when (< p-cursor (- p-size 1))
+              (let ((p-value (vector-ref p-encoded p-cursor)))
+                (set! p-cursor (+ p-cursor 1))
+                (if (= p-value 219)
+                    (begin
+                      (let ((p-marker (vector-ref p-encoded p-cursor)))
+                        (set! p-cursor (+ p-cursor 1))
+                        (if (= p-marker 220)
+                            (begin
+                              (set! p-value 192))
+                            (begin
+                              (if (= p-marker 221)
+                                  (begin
+                                    (set! p-value 219))
+                                  (begin
+                                    (finish (- 1))))))))
+                    (begin
+                      #f))
+                (if (not (= (vector-ref p-frame p-decoded) p-value))
+                    (begin
+                      (finish (- 1)))
+                    (begin
+                      #f))
+                (set! p-digest (remainder (+ (+ (* p-digest 31) p-value) (remainder p-decoded 29)) 16777213))
+                (set! p-decoded (+ p-decoded 1)))
+              (step)))
+          (finish (remainder (+ (+ (* p-digest 31) (* p-size 11)) p-decoded) 16777213))))))))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-packet 0))
+      (let step ()
+        (when (< p-packet 321)
+          (let ((p-length (+ 19 (remainder (+ (* p-packet 41) (* (quotient p-packet 7) 13)) 552))))
+            (let ((p-index 0))
+              (let step ()
+                (when (< p-index p-length)
+                  (let ((p-number (remainder (+ (+ (* p-index 13) (* (quotient p-index 17) 31)) (* p-packet 7)) 256)))
+                    (vector-set! p-frame p-index (if (= (remainder p-index 47) 7) 192 p-number)))
+                  (set! p-index (+ p-index 1))
+                  (step))))
+            (let ((p-encoded-size (p-write-frame p-length)))
+              (set! p-digest (p-decode-frame p-encoded-size p-digest))))
+          (set! p-packet (+ p-packet 1))
+          (step))))
+    p-digest))
+
+(p-benchmark)
