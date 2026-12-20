@@ -1,0 +1,10 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    wx build src -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

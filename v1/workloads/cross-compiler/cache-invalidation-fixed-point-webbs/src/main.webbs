@@ -1,0 +1,113 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.
+dependency_left: ptr i32 = 0
+dependency_right: ptr i32 = 1360
+invalidation: ptr i32 = 2720
+visited_pass: ptr i32 = 4080
+job_duration: ptr i32 = 5440
+schedule: ptr i32 = 6800
+benchmark: fn () i32 {
+  digest: i32 = 0
+  checkout_id: i32 = 0
+  node_id: i32 = 0
+  stage: i32 = 0
+  parent_base: i32 = 0
+  stripe: i32 = 0
+  update: i32 = 0
+  leaf: i32 = 0
+  lower: i32 = 0
+  wave: i32 = 0
+  changed: i32 = 0
+  left: i32 = 0
+  right: i32 = 0
+  duration: i32 = 0
+  delay: i32 = 0
+  digest = 17
+  checkout_id = 0
+  loop {
+    if ((checkout_id < 24) == 0) break
+    node_id = 0
+    loop {
+      if ((node_id < 1360) == 0) break
+      stage = node_id / 16
+      if (stage == 0) {
+        dependency_left[node_id] = node_id
+        dependency_right[node_id] = node_id
+      } else {
+        parent_base = (stage - 1) * 16
+        stripe = (node_id * 31 + checkout_id * 17) % 16
+        dependency_left[node_id] = parent_base + stripe
+        dependency_right[node_id] = parent_base + (stripe + 1 + stage % 11) % 16
+      }
+      invalidation[node_id] = 0
+      visited_pass[node_id] = 0
+      schedule[node_id] = 0
+      job_duration[node_id] = 1 + (node_id * 47 + checkout_id * 31 + stage * 17) % 59
+      node_id = node_id + 1
+    }
+    update = 0
+    loop {
+      if ((update < 4) == 0) break
+      leaf = (checkout_id * 31 + update * 47 + update / 7) % 16
+      invalidation[leaf] = update + 1
+      lower = 16 + (checkout_id * 71 + update * 13) % 640
+      invalidation[lower] = update + 1
+      wave = 0
+      changed = 1
+      loop {
+        if ((changed > 0) == 0) break
+        changed = 0
+        node_id = 1360
+        loop {
+          if ((node_id > 16) == 0) break
+          node_id = node_id - 1
+          if (invalidation[node_id] < update + 1) {
+            left = dependency_left[node_id]
+            right = dependency_right[node_id]
+            if (invalidation[left] == update + 1 or invalidation[right] == update + 1) {
+              invalidation[node_id] = update + 1
+              visited_pass[node_id] = wave + 1
+              changed = changed + 1
+            }
+          }
+        }
+        wave = wave + 1
+      }
+      node_id = 0
+      duration = 0
+      loop {
+        if ((node_id < 1360) == 0) break
+        if (invalidation[node_id] == update + 1) {
+          delay = 0
+          if (node_id >= 16) {
+            left = dependency_left[node_id]
+            right = dependency_right[node_id]
+            if (invalidation[left] == update + 1) {
+              delay = schedule[left]
+            }
+            if (invalidation[right] == update + 1 and schedule[right] > delay) {
+              delay = schedule[right]
+            }
+          }
+          duration = delay + job_duration[node_id]
+          schedule[node_id] = duration
+          digest = mix(digest, 17 * duration + visited_pass[node_id])
+          visited_pass[node_id] = 0
+        }
+        node_id = node_id + 1
+      }
+      digest = mix(digest, wave)
+      update = update + 1
+    }
+    checkout_id = checkout_id + 1
+  }
+  return digest
+}
+
+export benchmark

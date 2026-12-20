@@ -26,6 +26,20 @@ Each admitted backend builds a core Wasm module from the workload's own source t
 
 The cross-compiler matrix also uses Clang 23.1.7 and AssemblyScript 0.28.21. Packaging uses Binaryen 130 and wasm-tools 1.260.0. The availability of a backend in a historical tier does not imply that its latest compiler can rebuild those artifacts byte-for-byte. The shipped modules and their declared producer versions are the verification targets.
 
+## Expansion build profiles
+
+These profiles built standalone application fixtures and passed strict tier validation, both execution oracles, and the same-instance memory probe.
+
+| Producer | Wasm 1.0 | Wasm 2.0 | Wasm 3.0 |
+|---|---|---|---|
+| Clang and LLD 23.1.7 | Freestanding wasm32, MVP CPU | wasm32 with bulk initialization of per-case working buffers | Freestanding wasm64 with memory64-backed working buffers |
+| Zig 0.17.1 with LLVM | wasm32-freestanding, MVP CPU | wasm32-freestanding with bulk initialization | wasm64-freestanding with memory64-backed working buffers |
+| LDC 1.43.0 with LLD 23.1.7 | BetterC wasm32, MVP CPU | BetterC wasm32 with bulk initialization | BetterC wasm64 linked with `-mwasm64` |
+| Rust 1.99.0 (`b940084d7`) with LLD 23.1.7 | `no_std` wasm32, MVP CPU, compressed linker relocations | `no_std` wasm32 with bulk initialization | |
+| AssemblyScript 0.28.21 | Stub runtime with post-MVP features disabled | Stub runtime with bulk initialization | |
+
+The Wa 1.8.0 test used the unknown platform and the meter-rollup source. Its emitted module failed MVP validation on a multi-result signature. The same signature class persisted after pruning the unrelated exports and running Binaryen dead-code elimination and optimization.
+
 ## Other evaluated targets
 
 | Target | Result |

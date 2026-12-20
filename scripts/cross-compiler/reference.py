@@ -2216,6 +2216,141 @@ def survey_polyline_decimation():
             yield samples[point]
 
 
+def distribution_meter_window_rollup():
+    from collections import defaultdict
+    for day in range(24):
+        billed = defaultdict(list)
+        for record in range(4096):
+            region = (97 * record + 43 * (record // 19) + 31 * day) % 72
+            delivered = 40 + (97 * record + 137 * (record // 7) + 41 * day) % 931
+            hour = (19 * record + 17 * day) % 24
+            tariff = 17 + region % 9 + (11 if 16 <= hour < 21 else 0)
+            rebate = (record + 7 * day) % 37 == 0
+            units = -delivered if rebate else delivered
+            billed[region].append((units, units * tariff, not rebate))
+        for region in range(72):
+            totals = [sum(item[i] for item in billed[region]) for i in range(3)]
+            yield 1_000_000 + totals[0]
+            yield 3_000_000 + totals[1]
+            yield totals[2]
+
+
+def instrument_exposure_rollup():
+    for frame in range(18):
+        for tile in range(80):
+            top, left = (tile // 10) * 16, (tile % 10) * 16
+            readings = [(31 * x + 19 * y + 13 * x * y + 47 * (x // 17) * frame) % 1024
+                        for y in range(top, top + 16) for x in range(left, left + 16)
+                        if (11 * x + 17 * y + 31 * frame) % 73 >= 7]
+            yield sum(readings)
+            yield sum(value >= 984 for value in readings)
+
+
+def cache_invalidation_fixed_point():
+    from collections import deque
+    for checkout in range(24):
+        prereq = [()] * 16
+        subscribers = [[] for _ in range(1360)]
+        for node in range(16, 1360):
+            stage = node // 16
+            stripe = (31 * node + 17 * checkout) % 16
+            upstream = ((stage - 1) * 16 + stripe,
+                        (stage - 1) * 16 + (stripe + 1 + stage % 11) % 16)
+            prereq.append(upstream)
+            for parent in upstream:
+                subscribers[parent].append(node)
+        for update in range(4):
+            roots = ((31 * checkout + 47 * update + update // 7) % 16,
+                     16 + (71 * checkout + 13 * update) % 640)
+            layers = dict.fromkeys(roots, 0)
+            pending = deque(roots)
+            while pending:
+                parent = pending.popleft()
+                for consumer in subscribers[parent]:
+                    if consumer not in layers:
+                        layers[consumer] = layers[parent] + 1
+                        pending.append(consumer)
+            completion = {}
+            for node in sorted(layers):
+                duration = 1 + (47 * node + 31 * checkout + 17 * (node // 16)) % 59
+                delay = max((completion.get(parent, 0) for parent in prereq[node]), default=0)
+                completion[node] = delay + duration
+                yield 17 * completion[node] + layers[node]
+            yield max(layers.values()) + 1
+
+
+def wayfinding_label_placement():
+    from collections import Counter
+    for tile in range(18):
+        points = [(21 + (97 * feature + 17 * tile) % 24, 12 + (53 * feature + 43 * tile) % 21)
+                  if (feature + tile) % 5 < 3 else
+                  ((73 * feature + (feature // 13) * tile * 17 + 19 * tile) % 64,
+                   (31 * feature + (feature // 11) * tile * 17 + 73 * tile) % 48)
+                  for feature in range(176)]
+        coverage = Counter(points)
+        background = {(x, y): (17 * x + 29 * y + 47 * tile + 13 * (x // 7) * (y // 5)) % 11
+                      for x in range(64) for y in range(48)}
+        for feature, (x, y) in enumerate(points):
+            width = 4 + (13 * feature + 17 * tile) % 18
+            height = 2 + (43 * feature + 31 * tile) % 5
+            options = []
+            for anchor, delta in enumerate((2, -width - 1, -(width // 2), -(width // 3)) * 2):
+                left = x + delta
+                top = y + 1 if anchor < 4 else y - height - 1
+                if 0 <= left <= 64 - width and 0 <= top <= 48 - height:
+                    shape = [(a, b) for b in range(top, top + height) for a in range(left, left + width)]
+                    score = anchor + sum(background[p] + 31 * coverage[p] for p in shape)
+                    options.append((score, anchor, left, top, shape))
+            if not options:
+                yield 8
+            else:
+                score, anchor, left, top, shape = min(options)
+                yield anchor
+                yield score
+                yield top * 64 + left
+                coverage.update(shape)
+
+
+def print_farm_job_routing():
+    capabilities = [printer % 6 for printer in range(96)]
+    rates = [13 + (printer * 19 + cap * 23) % 49
+             for printer, cap in enumerate(capabilities)]
+    for shift in range(16):
+        jobs = []
+        for index in range(3456):
+            account = (193 * index + 87 * (index // 17) + 497 * shift) % 997
+            deadline = (311 * account + 53 * index + 29 * shift) % 480
+            stock = (account + index // 11) % 8
+            sheets = 2 + (71 * account + 59 * index) % 889
+            duplex = (account // 7 + index) % 3 == 2
+            color = (3 * account + index // 13) % 7 >= 4
+            jobs.append((deadline // 30, stock, sheets, duplex, color))
+        clocks = [(19 * printer + 7 * shift) % 28 for printer in range(96)]
+        stocks = [(printer + shift) % 8 for printer in range(96)]
+        pages = [0] * 96
+        late = setups = cleaning = 0
+        for slot, stock, sheets, duplex, color in sorted(jobs, key=lambda item: item[0]):
+            def offer(printer):
+                pace = rates[printer] // (2 if stock >= 6 else 1)
+                setup = 9 + 2 * stock if stocks[printer] != stock else 0
+                crosses_service = (pages[printer] % 2600 + sheets) >= 2600
+                maintenance = (27 + 3 * capabilities[printer]) if crosses_service else 0
+                finish = max(clocks[printer], slot * 21) + setup + maintenance
+                return finish + (sheets + pace - 1) // pace, printer, setup, maintenance
+
+            finish, printer, setup, maintenance = min(
+                offer(p) for p, cap in enumerate(capabilities)
+                if (not color or cap in (2, 3, 4, 5)) and (not duplex or cap in (1, 2, 4, 5)))
+            late += max(0, finish - 30 * (slot + 1))
+            setups += bool(setup)
+            cleaning += bool(maintenance)
+            clocks[printer] = finish
+            stocks[printer] = stock
+            pages[printer] += sheets
+            yield printer + 96 * (finish % 113)
+        yield from (late, setups, cleaning, *pages)
+
+
 if __name__ == '__main__':
     import sys
     sys.setrecursionlimit(4000)
@@ -2241,5 +2376,7 @@ if __name__ == '__main__':
               image_row_predictor_selection, column_patched_bitpacking, robot_arm_waypoint_follow, document_window_keyword_cover,
               sliding_counting_filter, preemptive_ticket_dispatch, inverted_posting_rank_select, vision_convolution_inference,
               route_prefix_longest_match, sparse_bandwidth_reorder, sensor_alarm_hysteresis, robust_camera_offset,
-              assembly_expression_parser, scene_aabb_ray_candidates, rolling_median_deglitch, survey_polyline_decimation)
+              assembly_expression_parser, scene_aabb_ray_candidates, rolling_median_deglitch, survey_polyline_decimation,
+              distribution_meter_window_rollup, instrument_exposure_rollup, cache_invalidation_fixed_point,
+              wayfinding_label_placement, print_farm_job_routing)
     print(json.dumps({fn.__name__.replace('_', '-'): str(checksum(fn())) for fn in models}, indent=2))

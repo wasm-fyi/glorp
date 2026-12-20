@@ -1,0 +1,68 @@
+#[memory_limits{ min_pages: 3, max_pages: 3 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.
+const luminance_base: u32 = 0;
+const usable_base: u32 = 81920;
+const tile_exposure_base: u32 = 163840;
+const tile_saturation_base: u32 = 164160;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut frame: i32 = 0;
+  loop {
+    if (!(frame < 18)) { break };
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 20480)) { break };
+      local mut x: i32 = i % 160;
+      local mut y: i32 = i / 160;
+      scratch_cell(luminance_base, i).* = (x * 31 + y * 19 + x * y * 13 + (x / 17) * frame * 47) % 1024;
+      local mut mask_value: i32 = 1;
+      if ((x * 11 + y * 17 + frame * 31) % 73 < 7) {
+        mask_value = 0;
+      };
+      scratch_cell(usable_base, i).* = mask_value;
+      i = i + 1;
+    };
+    i = 0;
+    loop {
+      if (!(i < 80)) { break };
+      scratch_cell(tile_exposure_base, i).* = 0;
+      scratch_cell(tile_saturation_base, i).* = 0;
+      i = i + 1;
+    };
+    i = 0;
+    loop {
+      if (!(i < 20480)) { break };
+      local mut x: i32 = i % 160;
+      local mut y: i32 = i / 160;
+      local mut tile: i32 = (x / 16) + 10 * (y / 16);
+      local mut reading: i32 = scratch_cell(luminance_base, i).*;
+      scratch_cell(tile_exposure_base, tile).* = scratch_cell(tile_exposure_base, tile).* + reading * scratch_cell(usable_base, i).*;
+      if (reading >= 984 && scratch_cell(usable_base, i).* > 0) {
+        scratch_cell(tile_saturation_base, tile).* = scratch_cell(tile_saturation_base, tile).* + 1;
+      };
+      i = i + 1;
+    };
+    i = 0;
+    loop {
+      if (!(i < 80)) { break };
+      digest = mix(digest, scratch_cell(tile_exposure_base, i).*);
+      digest = mix(digest, scratch_cell(tile_saturation_base, i).*);
+      i = i + 1;
+    };
+    frame = frame + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

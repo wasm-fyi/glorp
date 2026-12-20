@@ -31,10 +31,18 @@ function collectUpstreams() {
               version: u.version || 'unspecified',
               repository: u.repository || '',
               license: u.license || meta.license || 'MIT',
+              licenseFiles: new Set(),
               workloads: [],
             });
           }
-          upstreams.get(key).workloads.push(`${tier}/${cat}/${name}`);
+          const record = upstreams.get(key);
+          for (const file of u.license_files ?? []) {
+            if (path.basename(file) !== file || !fs.statSync(path.join(REPO_ROOT, 'LICENSES', file), { throwIfNoEntry: false })?.isFile()) {
+              throw new Error(`${metaPath} references a missing license file in LICENSES/: ${file}`);
+            }
+            record.licenseFiles.add(file);
+          }
+          record.workloads.push(`${tier}/${cat}/${name}`);
         }
       }
     }
@@ -99,6 +107,14 @@ function main() {
     lines.push('|---|---|---|---|---:|');
     for (const u of upstreams) {
       lines.push(`| **${u.name}** | \`${u.version}\` | \`${u.license}\` | ${u.repository} | ${u.workloads.length} |`);
+    }
+    const publishedLicenses = upstreams.filter(u => u.licenseFiles.size > 0);
+    if (publishedLicenses.length > 0) {
+      lines.push('', '### Published License Texts', '');
+      for (const u of publishedLicenses) {
+        const links = [...u.licenseFiles].sort().map(file => `[${file}](LICENSES/${encodeURIComponent(file)})`);
+        lines.push(`- **${u.name}** \`${u.version}\` — ${links.join(', ')}`);
+      }
     }
   }
 

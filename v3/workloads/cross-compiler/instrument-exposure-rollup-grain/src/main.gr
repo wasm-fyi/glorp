@@ -1,0 +1,61 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.
+let luminance = Array.make(20480, 0)
+let usable = Array.make(20480, 0)
+let tile_exposure = Array.make(80, 0)
+let tile_saturation = Array.make(80, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut frame = 0
+  while (frame < 18) {
+    let mut i = 0
+    while (i < 20480) {
+      let mut x = i % 160
+      let mut y = quot(i, 160)
+      Array.set(i, (x * 31 + y * 19 + x * y * 13 + quot(x, 17) * frame * 47) % 1024, luminance)
+      let mut mask_value = 1
+      if ((x * 11 + y * 17 + frame * 31) % 73 < 7) {
+        mask_value = 0
+      }
+      Array.set(i, mask_value, usable)
+      i = i + 1
+    }
+    i = 0
+    while (i < 80) {
+      Array.set(i, 0, tile_exposure)
+      Array.set(i, 0, tile_saturation)
+      i = i + 1
+    }
+    i = 0
+    while (i < 20480) {
+      let mut x = i % 160
+      let mut y = quot(i, 160)
+      let mut tile = quot(x, 16) + 10 * quot(y, 16)
+      let mut reading = luminance[i]
+      Array.set(tile, tile_exposure[tile] + reading * usable[i], tile_exposure)
+      if (reading >= 984 && usable[i] > 0) {
+        Array.set(tile, tile_saturation[tile] + 1, tile_saturation)
+      }
+      i = i + 1
+    }
+    i = 0
+    while (i < 80) {
+      digest = mix(digest, tile_exposure[i])
+      digest = mix(digest, tile_saturation[i])
+      i = i + 1
+    }
+    frame = frame + 1
+  }
+  return digest
+}

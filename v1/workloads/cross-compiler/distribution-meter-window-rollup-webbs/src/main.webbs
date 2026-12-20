@@ -1,0 +1,65 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Reduces metered charging sessions into district tariff ledgers and reports interval deltas.
+district_energy: ptr i32 = 0
+district_revenue: ptr i32 = 72
+service_class: ptr i32 = 144
+benchmark: fn () i32 {
+  digest: i32 = 0
+  billing_day: i32 = 0
+  district: i32 = 0
+  session: i32 = 0
+  delivered: i32 = 0
+  hour: i32 = 0
+  tariff: i32 = 0
+  digest = 17
+  billing_day = 0
+  loop {
+    if ((billing_day < 24) == 0) break
+    district = 0
+    loop {
+      if ((district < 72) == 0) break
+      district_energy[district] = 0
+      district_revenue[district] = 0
+      service_class[district] = 0
+      district = district + 1
+    }
+    session = 0
+    loop {
+      if ((session < 4096) == 0) break
+      district = (session * 97 + (session / 19) * 43 + billing_day * 31) % 72
+      delivered = 40 + (session * 97 + (session / 7) * 137 + billing_day * 41) % 931
+      hour = (session * 19 + billing_day * 17) % 24
+      tariff = 17 + district % 9
+      if (hour >= 16 and hour < 21) {
+        tariff = tariff + 11
+      }
+      if ((session + billing_day * 7) % 37 == 0) {
+        district_revenue[district] = district_revenue[district] - delivered * tariff
+        district_energy[district] = district_energy[district] - delivered
+      } else {
+        district_revenue[district] = district_revenue[district] + delivered * tariff
+        district_energy[district] = district_energy[district] + delivered
+        service_class[district] = service_class[district] + 1
+      }
+      session = session + 1
+    }
+    district = 0
+    loop {
+      if ((district < 72) == 0) break
+      digest = mix(digest, district_energy[district] + 1000000)
+      digest = mix(digest, district_revenue[district] + 3000000)
+      digest = mix(digest, service_class[district])
+      district = district + 1
+    }
+    billing_day = billing_day + 1
+  }
+  return digest
+}
+
+export benchmark

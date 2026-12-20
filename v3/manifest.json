@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T01:45:15.212Z",
-  "count": 1729,
-  "total_bytes": 70681888,
+  "generated_at": "2026-12-20T03:01:09.026Z",
+  "count": 1776,
+  "total_bytes": 72332081,
   "categories": [
     "audio",
     "bioinformatics",
@@ -7097,6 +7097,470 @@
       "sha256": "949fc1672e84e74bd9c299881d93bf16500c8478adf89f654d8de57017083d47"
     },
     {
+      "id": "cross-compiler/cache-invalidation-fixed-point-clang-wasm3",
+      "name": "cache-invalidation-fixed-point-clang-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+      "language": "C",
+      "compiler": "Clang 23.1.7 and LLD 23.1.7",
+      "backend_family": "llvm-clang",
+      "backend_kind": "llvm",
+      "intermediate_representation": "llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "cache-invalidation-fixed-point",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/cache-invalidation-fixed-point-clang-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/cache-invalidation-fixed-point-clang-wasm3/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3275427"
+      ],
+      "license": "MIT",
+      "bytes": 884,
+      "sha256": "c94b866be9143910c73abaf04a0f4ef4af86329856adb8124f723ab58ef26e6b"
+    },
+    {
+      "id": "cross-compiler/cache-invalidation-fixed-point-dart",
+      "name": "cache-invalidation-fixed-point-dart",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+      "language": "Dart",
+      "compiler": "Dart SDK 3.14.3 (dart2wasm standalone) + wasm-tools 1.260.0",
+      "backend_family": "dart2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "dart-kernel / dart2wasm-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "cache-invalidation-fixed-point",
+      "upstream": {
+        "name": "Dart SDK core libraries",
+        "version": "3.14.3",
+        "repository": "https://github.com/dart-lang/sdk",
+        "license": "BSD-3-Clause",
+        "license_files": [
+          "Dart-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/cache-invalidation-fixed-point-dart/out.wasm",
+      "source": "workloads/cross-compiler/cache-invalidation-fixed-point-dart/src/main.dart",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3275427"
+      ],
+      "license": "MIT",
+      "bytes": 6135,
+      "sha256": "73a44ce514257372a61d1a80f6f555a4a58c2d85fae3abe440b169f7c201e8ce"
+    },
+    {
+      "id": "cross-compiler/cache-invalidation-fixed-point-grain",
+      "name": "cache-invalidation-fixed-point-grain",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+      "language": "Grain",
+      "compiler": "grain 0.7.3 + Binaryen 130",
+      "backend_family": "grain-binaryen",
+      "backend_kind": "binaryen",
+      "intermediate_representation": "binaryen-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "cache-invalidation-fixed-point",
+      "upstream": {
+        "name": "Grain standard library",
+        "version": "0.7.3",
+        "repository": "https://github.com/grain-lang/grain",
+        "license": "LGPL-3.0-or-later",
+        "license_files": [
+          "Grain-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "tail-call",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/cache-invalidation-fixed-point-grain/out.wasm",
+      "source": "workloads/cross-compiler/cache-invalidation-fixed-point-grain/src/main.gr",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3275427"
+      ],
+      "license": "MIT",
+      "bytes": 131461,
+      "sha256": "2deb0bdc0e8f95bc7f462f68c5f52df7a6c64b7282dbd09dadb2283cb5aff348"
+    },
+    {
+      "id": "cross-compiler/cache-invalidation-fixed-point-kotlin",
+      "name": "cache-invalidation-fixed-point-kotlin",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+      "language": "Kotlin",
+      "compiler": "kotlinc-wasm 2.5.0 + Binaryen 130",
+      "backend_family": "kotlin-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "kotlin-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "cache-invalidation-fixed-point",
+      "upstream": {
+        "name": "Kotlin standard library",
+        "version": "2.5.0",
+        "repository": "https://github.com/JetBrains/kotlin",
+        "license": "Apache-2.0",
+        "license_files": [
+          "Kotlin-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/cache-invalidation-fixed-point-kotlin/out.wasm",
+      "source": "workloads/cross-compiler/cache-invalidation-fixed-point-kotlin/src/main.kt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3275427"
+      ],
+      "license": "MIT",
+      "bytes": 115685,
+      "sha256": "2dfcff03a2661e38ed9ebebf16e6026fcc3b6f083481a76dabb6aece3796df1f"
+    },
+    {
+      "id": "cross-compiler/cache-invalidation-fixed-point-ldc-wasm3",
+      "name": "cache-invalidation-fixed-point-ldc-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+      "language": "D",
+      "compiler": "LDC 1.43.0 and LLD 23.1.7",
+      "backend_family": "llvm-ldc",
+      "backend_kind": "llvm",
+      "intermediate_representation": "llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "cache-invalidation-fixed-point",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/cache-invalidation-fixed-point-ldc-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/cache-invalidation-fixed-point-ldc-wasm3/src/main.d",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3275427"
+      ],
+      "license": "MIT",
+      "bytes": 1162,
+      "sha256": "af9aaeebf43260c79624b2551d33769077267e315cf1dbe4634c346b0cf2af5d"
+    },
+    {
+      "id": "cross-compiler/cache-invalidation-fixed-point-motoko",
+      "name": "cache-invalidation-fixed-point-motoko",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+      "language": "Motoko",
+      "compiler": "moc 2.3.1 + Binaryen 130",
+      "backend_family": "motoko-moc",
+      "backend_kind": "direct",
+      "intermediate_representation": "motoko-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "cache-invalidation-fixed-point",
+      "upstream": {
+        "name": "Motoko runtime system",
+        "version": "2.3.1",
+        "repository": "https://github.com/caffeinelabs/motoko",
+        "license": "Apache-2.0",
+        "license_files": [
+          "Motoko-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/cache-invalidation-fixed-point-motoko/out.wasm",
+      "source": "workloads/cross-compiler/cache-invalidation-fixed-point-motoko/src/main.mo",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3275427"
+      ],
+      "license": "MIT",
+      "bytes": 75238,
+      "sha256": "ece5d3861ac5da81801311296ce6b118283b8cf7a9531aa29c160987062b42e9"
+    },
+    {
+      "id": "cross-compiler/cache-invalidation-fixed-point-ocaml",
+      "name": "cache-invalidation-fixed-point-ocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+      "language": "OCaml",
+      "compiler": "OCaml 5.5.1 + wasm_of_ocaml 6.5.0 + Binaryen 130",
+      "backend_family": "wasm_of_ocaml",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-bytecode / jsoo-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "cache-invalidation-fixed-point",
+      "upstream": {
+        "name": "Wasm_of_ocaml runtime and OCaml standard library",
+        "version": "6.5.0 / 5.5.1",
+        "repository": "https://github.com/ocsigen/js_of_ocaml",
+        "license": "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception",
+        "license_files": [
+          "OCaml-LICENSE.txt",
+          "Wasm-of-ocaml-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions",
+        "tail-call"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/cache-invalidation-fixed-point-ocaml/out.wasm",
+      "source": "workloads/cross-compiler/cache-invalidation-fixed-point-ocaml/src/main.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3275427"
+      ],
+      "license": "MIT",
+      "bytes": 43440,
+      "sha256": "9080cb81a63ccd83cf25c8537bd01a3ccc4efd5ceee7e23e1739bd78e720593d"
+    },
+    {
+      "id": "cross-compiler/cache-invalidation-fixed-point-porffor",
+      "name": "cache-invalidation-fixed-point-porffor",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+      "language": "JavaScript",
+      "compiler": "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130",
+      "backend_family": "porffor-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "porffor-wasm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "cache-invalidation-fixed-point",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "exceptions",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/cache-invalidation-fixed-point-porffor/out.wasm",
+      "source": "workloads/cross-compiler/cache-invalidation-fixed-point-porffor/src/main.js",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3275427"
+      ],
+      "license": "MIT",
+      "bytes": 36496,
+      "sha256": "cbb4325a8150c7d8a10ac334a0e7123fae913a026fea00a860c038475e6c8614"
+    },
+    {
+      "id": "cross-compiler/cache-invalidation-fixed-point-teavm",
+      "name": "cache-invalidation-fixed-point-teavm",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+      "language": "Java",
+      "compiler": "javac 25 + TeaVM 0.17.0 + Binaryen 130",
+      "backend_family": "teavm-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "java-bytecode / teavm-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "cache-invalidation-fixed-point",
+      "upstream": {
+        "name": "TeaVM class library",
+        "version": "0.17.0",
+        "repository": "https://github.com/konsoletyper/teavm",
+        "license": "Apache-2.0",
+        "license_files": [
+          "TeaVM-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/cache-invalidation-fixed-point-teavm/out.wasm",
+      "source": "workloads/cross-compiler/cache-invalidation-fixed-point-teavm/src/main/java/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3275427"
+      ],
+      "license": "MIT",
+      "bytes": 1532,
+      "sha256": "4b332f76541a62191eda5a6c19134125bc8cc2837e6ea2fd32825b16bf5b1557"
+    },
+    {
+      "id": "cross-compiler/cache-invalidation-fixed-point-wado",
+      "name": "cache-invalidation-fixed-point-wado",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+      "language": "Wado",
+      "compiler": "wado 0.0.55 + Binaryen 130",
+      "backend_family": "wado-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wado-hir / wado-wir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "cache-invalidation-fixed-point",
+      "upstream": {
+        "name": "Wado standard library",
+        "version": "0.0.55",
+        "repository": "https://github.com/wado-lang/wado",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/cache-invalidation-fixed-point-wado/out.wasm",
+      "source": "workloads/cross-compiler/cache-invalidation-fixed-point-wado/src/main.wado",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3275427"
+      ],
+      "license": "MIT",
+      "bytes": 2332,
+      "sha256": "01db35c7653174221cd04cd19cf557deba71b7b8bdb79703e4358cb8cee6c2c0"
+    },
+    {
+      "id": "cross-compiler/cache-invalidation-fixed-point-zig-wasm3",
+      "name": "cache-invalidation-fixed-point-zig-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+      "language": "Zig",
+      "compiler": "Zig 0.17.1 (LLVM backend)",
+      "backend_family": "llvm-zig",
+      "backend_kind": "llvm",
+      "intermediate_representation": "zig-air / llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "cache-invalidation-fixed-point",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/cache-invalidation-fixed-point-zig-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/cache-invalidation-fixed-point-zig-wasm3/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3275427"
+      ],
+      "license": "MIT",
+      "bytes": 1434,
+      "sha256": "e98899f280f5316601b1aecf1ce246c8711084d7e43ca012b9ed0685d345a661"
+    },
+    {
       "id": "cross-compiler/catalog-cooccurrence-ranking-dart",
       "name": "catalog-cooccurrence-ranking-dart",
       "family": "cross-compiler",
@@ -10694,6 +11158,470 @@
       "license": "MIT",
       "bytes": 2403,
       "sha256": "92ca9851cd7b3d7f44b9b55cfe572f0354dfec01fd12723d7668ada1e62a7dee"
+    },
+    {
+      "id": "cross-compiler/distribution-meter-window-rollup-clang-wasm3",
+      "name": "distribution-meter-window-rollup-clang-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reduces metered charging sessions into district tariff ledgers and reports interval deltas.",
+      "language": "C",
+      "compiler": "Clang 23.1.7 and LLD 23.1.7",
+      "backend_family": "llvm-clang",
+      "backend_kind": "llvm",
+      "intermediate_representation": "llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "distribution-meter-window-rollup",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/distribution-meter-window-rollup-clang-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/distribution-meter-window-rollup-clang-wasm3/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2572803"
+      ],
+      "license": "MIT",
+      "bytes": 780,
+      "sha256": "dcd2457b5b1a74a90a0bc0d41408f26df4a2be591755e504b05d1c31d4ecffbc"
+    },
+    {
+      "id": "cross-compiler/distribution-meter-window-rollup-dart",
+      "name": "distribution-meter-window-rollup-dart",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reduces metered charging sessions into district tariff ledgers and reports interval deltas.",
+      "language": "Dart",
+      "compiler": "Dart SDK 3.14.3 (dart2wasm standalone) + wasm-tools 1.260.0",
+      "backend_family": "dart2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "dart-kernel / dart2wasm-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "distribution-meter-window-rollup",
+      "upstream": {
+        "name": "Dart SDK core libraries",
+        "version": "3.14.3",
+        "repository": "https://github.com/dart-lang/sdk",
+        "license": "BSD-3-Clause",
+        "license_files": [
+          "Dart-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/distribution-meter-window-rollup-dart/out.wasm",
+      "source": "workloads/cross-compiler/distribution-meter-window-rollup-dart/src/main.dart",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2572803"
+      ],
+      "license": "MIT",
+      "bytes": 5662,
+      "sha256": "1aa2a86c82198aa79129e94eec83ac33e360eddc155826aa5c7e6cd6c8ba4bf8"
+    },
+    {
+      "id": "cross-compiler/distribution-meter-window-rollup-grain",
+      "name": "distribution-meter-window-rollup-grain",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reduces metered charging sessions into district tariff ledgers and reports interval deltas.",
+      "language": "Grain",
+      "compiler": "grain 0.7.3 + Binaryen 130",
+      "backend_family": "grain-binaryen",
+      "backend_kind": "binaryen",
+      "intermediate_representation": "binaryen-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "distribution-meter-window-rollup",
+      "upstream": {
+        "name": "Grain standard library",
+        "version": "0.7.3",
+        "repository": "https://github.com/grain-lang/grain",
+        "license": "LGPL-3.0-or-later",
+        "license_files": [
+          "Grain-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "tail-call",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/distribution-meter-window-rollup-grain/out.wasm",
+      "source": "workloads/cross-compiler/distribution-meter-window-rollup-grain/src/main.gr",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2572803"
+      ],
+      "license": "MIT",
+      "bytes": 129106,
+      "sha256": "f5d4e8d51d7c4daf44dc4e2254ba3dec3eed2cac7df1fce339da1b421cb4a353"
+    },
+    {
+      "id": "cross-compiler/distribution-meter-window-rollup-kotlin",
+      "name": "distribution-meter-window-rollup-kotlin",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reduces metered charging sessions into district tariff ledgers and reports interval deltas.",
+      "language": "Kotlin",
+      "compiler": "kotlinc-wasm 2.5.0 + Binaryen 130",
+      "backend_family": "kotlin-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "kotlin-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "distribution-meter-window-rollup",
+      "upstream": {
+        "name": "Kotlin standard library",
+        "version": "2.5.0",
+        "repository": "https://github.com/JetBrains/kotlin",
+        "license": "Apache-2.0",
+        "license_files": [
+          "Kotlin-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/distribution-meter-window-rollup-kotlin/out.wasm",
+      "source": "workloads/cross-compiler/distribution-meter-window-rollup-kotlin/src/main.kt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2572803"
+      ],
+      "license": "MIT",
+      "bytes": 115320,
+      "sha256": "84f6203f3c69fc2e9059e19088ce3ce024fd321f087c04163fb030cc41f6713a"
+    },
+    {
+      "id": "cross-compiler/distribution-meter-window-rollup-ldc-wasm3",
+      "name": "distribution-meter-window-rollup-ldc-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reduces metered charging sessions into district tariff ledgers and reports interval deltas.",
+      "language": "D",
+      "compiler": "LDC 1.43.0 and LLD 23.1.7",
+      "backend_family": "llvm-ldc",
+      "backend_kind": "llvm",
+      "intermediate_representation": "llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "distribution-meter-window-rollup",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/distribution-meter-window-rollup-ldc-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/distribution-meter-window-rollup-ldc-wasm3/src/main.d",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2572803"
+      ],
+      "license": "MIT",
+      "bytes": 905,
+      "sha256": "9712c7dab475fa8475b22702bdffedf3f9de0cb6e8d795025eacb88ff38e1bcc"
+    },
+    {
+      "id": "cross-compiler/distribution-meter-window-rollup-motoko",
+      "name": "distribution-meter-window-rollup-motoko",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reduces metered charging sessions into district tariff ledgers and reports interval deltas.",
+      "language": "Motoko",
+      "compiler": "moc 2.3.1 + Binaryen 130",
+      "backend_family": "motoko-moc",
+      "backend_kind": "direct",
+      "intermediate_representation": "motoko-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "distribution-meter-window-rollup",
+      "upstream": {
+        "name": "Motoko runtime system",
+        "version": "2.3.1",
+        "repository": "https://github.com/caffeinelabs/motoko",
+        "license": "Apache-2.0",
+        "license_files": [
+          "Motoko-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/distribution-meter-window-rollup-motoko/out.wasm",
+      "source": "workloads/cross-compiler/distribution-meter-window-rollup-motoko/src/main.mo",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2572803"
+      ],
+      "license": "MIT",
+      "bytes": 72504,
+      "sha256": "194a8b8019d71385a9fb5848d930d95d66cf368bd3db12e561221786ced23ebc"
+    },
+    {
+      "id": "cross-compiler/distribution-meter-window-rollup-ocaml",
+      "name": "distribution-meter-window-rollup-ocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reduces metered charging sessions into district tariff ledgers and reports interval deltas.",
+      "language": "OCaml",
+      "compiler": "OCaml 5.5.1 + wasm_of_ocaml 6.5.0 + Binaryen 130",
+      "backend_family": "wasm_of_ocaml",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-bytecode / jsoo-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "distribution-meter-window-rollup",
+      "upstream": {
+        "name": "Wasm_of_ocaml runtime and OCaml standard library",
+        "version": "6.5.0 / 5.5.1",
+        "repository": "https://github.com/ocsigen/js_of_ocaml",
+        "license": "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception",
+        "license_files": [
+          "OCaml-LICENSE.txt",
+          "Wasm-of-ocaml-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions",
+        "tail-call"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/distribution-meter-window-rollup-ocaml/out.wasm",
+      "source": "workloads/cross-compiler/distribution-meter-window-rollup-ocaml/src/main.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2572803"
+      ],
+      "license": "MIT",
+      "bytes": 42405,
+      "sha256": "bce8a8120033d01361def25097540ef61421f660b8630db9b5653a6ca9597516"
+    },
+    {
+      "id": "cross-compiler/distribution-meter-window-rollup-porffor",
+      "name": "distribution-meter-window-rollup-porffor",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reduces metered charging sessions into district tariff ledgers and reports interval deltas.",
+      "language": "JavaScript",
+      "compiler": "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130",
+      "backend_family": "porffor-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "porffor-wasm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "distribution-meter-window-rollup",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "exceptions",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/distribution-meter-window-rollup-porffor/out.wasm",
+      "source": "workloads/cross-compiler/distribution-meter-window-rollup-porffor/src/main.js",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2572803"
+      ],
+      "license": "MIT",
+      "bytes": 36435,
+      "sha256": "9b2b72083918dfff6d1ba09d18d8746c5826ab00bf9f18d32944c948d994860a"
+    },
+    {
+      "id": "cross-compiler/distribution-meter-window-rollup-teavm",
+      "name": "distribution-meter-window-rollup-teavm",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reduces metered charging sessions into district tariff ledgers and reports interval deltas.",
+      "language": "Java",
+      "compiler": "javac 25 + TeaVM 0.17.0 + Binaryen 130",
+      "backend_family": "teavm-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "java-bytecode / teavm-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "distribution-meter-window-rollup",
+      "upstream": {
+        "name": "TeaVM class library",
+        "version": "0.17.0",
+        "repository": "https://github.com/konsoletyper/teavm",
+        "license": "Apache-2.0",
+        "license_files": [
+          "TeaVM-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/distribution-meter-window-rollup-teavm/out.wasm",
+      "source": "workloads/cross-compiler/distribution-meter-window-rollup-teavm/src/main/java/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2572803"
+      ],
+      "license": "MIT",
+      "bytes": 1223,
+      "sha256": "f33cadac0bd368c87af7a9e49107517f7b87b8097331b39fc502aa099bf71bb2"
+    },
+    {
+      "id": "cross-compiler/distribution-meter-window-rollup-wado",
+      "name": "distribution-meter-window-rollup-wado",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reduces metered charging sessions into district tariff ledgers and reports interval deltas.",
+      "language": "Wado",
+      "compiler": "wado 0.0.55 + Binaryen 130",
+      "backend_family": "wado-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wado-hir / wado-wir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "distribution-meter-window-rollup",
+      "upstream": {
+        "name": "Wado standard library",
+        "version": "0.0.55",
+        "repository": "https://github.com/wado-lang/wado",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/distribution-meter-window-rollup-wado/out.wasm",
+      "source": "workloads/cross-compiler/distribution-meter-window-rollup-wado/src/main.wado",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2572803"
+      ],
+      "license": "MIT",
+      "bytes": 2113,
+      "sha256": "a2f0e7c431d20bb8623f277aff6cedceae38f5aa3884318aa6e21ac9ed53ea8a"
+    },
+    {
+      "id": "cross-compiler/distribution-meter-window-rollup-zig-wasm3",
+      "name": "distribution-meter-window-rollup-zig-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reduces metered charging sessions into district tariff ledgers and reports interval deltas.",
+      "language": "Zig",
+      "compiler": "Zig 0.17.1 (LLVM backend)",
+      "backend_family": "llvm-zig",
+      "backend_kind": "llvm",
+      "intermediate_representation": "zig-air / llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "distribution-meter-window-rollup",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/distribution-meter-window-rollup-zig-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/distribution-meter-window-rollup-zig-wasm3/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2572803"
+      ],
+      "license": "MIT",
+      "bytes": 1142,
+      "sha256": "8ac6b1eb686fd0b202611c32b04e16ed8608d15953d31034753f0805e85da24a"
     },
     {
       "id": "cross-compiler/document-edit-path-dart",
@@ -15328,6 +16256,470 @@
       "license": "MIT",
       "bytes": 2920,
       "sha256": "cfb6703c2270bfad3f043c134040cb02a2a161671c056eb6b54431f1a7a2c772"
+    },
+    {
+      "id": "cross-compiler/instrument-exposure-rollup-clang-wasm3",
+      "name": "instrument-exposure-rollup-clang-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "C",
+      "compiler": "Clang 23.1.7 and LLD 23.1.7",
+      "backend_family": "llvm-clang",
+      "backend_kind": "llvm",
+      "intermediate_representation": "llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/instrument-exposure-rollup-clang-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/instrument-exposure-rollup-clang-wasm3/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 616,
+      "sha256": "326af3cb4e7df5eacf070ae3f549ae708437614c8b57b483495a0cb5b19390ac"
+    },
+    {
+      "id": "cross-compiler/instrument-exposure-rollup-dart",
+      "name": "instrument-exposure-rollup-dart",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "Dart",
+      "compiler": "Dart SDK 3.14.3 (dart2wasm standalone) + wasm-tools 1.260.0",
+      "backend_family": "dart2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "dart-kernel / dart2wasm-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": {
+        "name": "Dart SDK core libraries",
+        "version": "3.14.3",
+        "repository": "https://github.com/dart-lang/sdk",
+        "license": "BSD-3-Clause",
+        "license_files": [
+          "Dart-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/instrument-exposure-rollup-dart/out.wasm",
+      "source": "workloads/cross-compiler/instrument-exposure-rollup-dart/src/main.dart",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 5682,
+      "sha256": "8ee43931c94dba19b1fcf5c46b3836130abd9fc8a279ce5dd1129cb628cf6b24"
+    },
+    {
+      "id": "cross-compiler/instrument-exposure-rollup-grain",
+      "name": "instrument-exposure-rollup-grain",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "Grain",
+      "compiler": "grain 0.7.3 + Binaryen 130",
+      "backend_family": "grain-binaryen",
+      "backend_kind": "binaryen",
+      "intermediate_representation": "binaryen-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": {
+        "name": "Grain standard library",
+        "version": "0.7.3",
+        "repository": "https://github.com/grain-lang/grain",
+        "license": "LGPL-3.0-or-later",
+        "license_files": [
+          "Grain-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "tail-call",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/instrument-exposure-rollup-grain/out.wasm",
+      "source": "workloads/cross-compiler/instrument-exposure-rollup-grain/src/main.gr",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 128777,
+      "sha256": "e0925fe127fdb71b6e88e02776391ca1dc2cd68fb4c63a16452d1704f911cfba"
+    },
+    {
+      "id": "cross-compiler/instrument-exposure-rollup-kotlin",
+      "name": "instrument-exposure-rollup-kotlin",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "Kotlin",
+      "compiler": "kotlinc-wasm 2.5.0 + Binaryen 130",
+      "backend_family": "kotlin-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "kotlin-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": {
+        "name": "Kotlin standard library",
+        "version": "2.5.0",
+        "repository": "https://github.com/JetBrains/kotlin",
+        "license": "Apache-2.0",
+        "license_files": [
+          "Kotlin-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/instrument-exposure-rollup-kotlin/out.wasm",
+      "source": "workloads/cross-compiler/instrument-exposure-rollup-kotlin/src/main.kt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 115343,
+      "sha256": "6d01d4f9441f64983e1094cc307211bb2f78e016c627b8d33366b363a3fe8565"
+    },
+    {
+      "id": "cross-compiler/instrument-exposure-rollup-ldc-wasm3",
+      "name": "instrument-exposure-rollup-ldc-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "D",
+      "compiler": "LDC 1.43.0 and LLD 23.1.7",
+      "backend_family": "llvm-ldc",
+      "backend_kind": "llvm",
+      "intermediate_representation": "llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/instrument-exposure-rollup-ldc-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/instrument-exposure-rollup-ldc-wasm3/src/main.d",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 750,
+      "sha256": "a83fa4e6ca1d0b498e455ce9e06b907ba77db39ced5819e569df95979d0c3ffc"
+    },
+    {
+      "id": "cross-compiler/instrument-exposure-rollup-motoko",
+      "name": "instrument-exposure-rollup-motoko",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "Motoko",
+      "compiler": "moc 2.3.1 + Binaryen 130",
+      "backend_family": "motoko-moc",
+      "backend_kind": "direct",
+      "intermediate_representation": "motoko-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": {
+        "name": "Motoko runtime system",
+        "version": "2.3.1",
+        "repository": "https://github.com/caffeinelabs/motoko",
+        "license": "Apache-2.0",
+        "license_files": [
+          "Motoko-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/instrument-exposure-rollup-motoko/out.wasm",
+      "source": "workloads/cross-compiler/instrument-exposure-rollup-motoko/src/main.mo",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 72020,
+      "sha256": "7a23a785e7afe961e166fae8c52df6d74c57ba0d162f539ead92fe10abbd6d18"
+    },
+    {
+      "id": "cross-compiler/instrument-exposure-rollup-ocaml",
+      "name": "instrument-exposure-rollup-ocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "OCaml",
+      "compiler": "OCaml 5.5.1 + wasm_of_ocaml 6.5.0 + Binaryen 130",
+      "backend_family": "wasm_of_ocaml",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-bytecode / jsoo-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": {
+        "name": "Wasm_of_ocaml runtime and OCaml standard library",
+        "version": "6.5.0 / 5.5.1",
+        "repository": "https://github.com/ocsigen/js_of_ocaml",
+        "license": "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception",
+        "license_files": [
+          "OCaml-LICENSE.txt",
+          "Wasm-of-ocaml-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions",
+        "tail-call"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/instrument-exposure-rollup-ocaml/out.wasm",
+      "source": "workloads/cross-compiler/instrument-exposure-rollup-ocaml/src/main.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 42422,
+      "sha256": "1c50b449d3a1f2e2141076f8d3d2d523dff2981b9676adc493c5c37381868241"
+    },
+    {
+      "id": "cross-compiler/instrument-exposure-rollup-porffor",
+      "name": "instrument-exposure-rollup-porffor",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "JavaScript",
+      "compiler": "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130",
+      "backend_family": "porffor-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "porffor-wasm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "exceptions",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/instrument-exposure-rollup-porffor/out.wasm",
+      "source": "workloads/cross-compiler/instrument-exposure-rollup-porffor/src/main.js",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 36194,
+      "sha256": "78e0deebc895090c2a1433b1931e0785fa8e50ba82f86015165210e5893fe1bd"
+    },
+    {
+      "id": "cross-compiler/instrument-exposure-rollup-teavm",
+      "name": "instrument-exposure-rollup-teavm",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "Java",
+      "compiler": "javac 25 + TeaVM 0.17.0 + Binaryen 130",
+      "backend_family": "teavm-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "java-bytecode / teavm-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": {
+        "name": "TeaVM class library",
+        "version": "0.17.0",
+        "repository": "https://github.com/konsoletyper/teavm",
+        "license": "Apache-2.0",
+        "license_files": [
+          "TeaVM-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/instrument-exposure-rollup-teavm/out.wasm",
+      "source": "workloads/cross-compiler/instrument-exposure-rollup-teavm/src/main/java/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 1196,
+      "sha256": "b6676c17cc99065501a2f575d52deee9724ee312e7e2ef92fe4cc87160d32c63"
+    },
+    {
+      "id": "cross-compiler/instrument-exposure-rollup-wado",
+      "name": "instrument-exposure-rollup-wado",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "Wado",
+      "compiler": "wado 0.0.55 + Binaryen 130",
+      "backend_family": "wado-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wado-hir / wado-wir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": {
+        "name": "Wado standard library",
+        "version": "0.0.55",
+        "repository": "https://github.com/wado-lang/wado",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/instrument-exposure-rollup-wado/out.wasm",
+      "source": "workloads/cross-compiler/instrument-exposure-rollup-wado/src/main.wado",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 2064,
+      "sha256": "ffbd9b8c4d194256b4f4e6541ab51a964f62a4f3fe53866b48755b25d74809a3"
+    },
+    {
+      "id": "cross-compiler/instrument-exposure-rollup-zig-wasm3",
+      "name": "instrument-exposure-rollup-zig-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+      "language": "Zig",
+      "compiler": "Zig 0.17.1 (LLVM backend)",
+      "backend_family": "llvm-zig",
+      "backend_kind": "llvm",
+      "intermediate_representation": "zig-air / llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "instrument-exposure-rollup",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/instrument-exposure-rollup-zig-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/instrument-exposure-rollup-zig-wasm3/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8963668"
+      ],
+      "license": "MIT",
+      "bytes": 987,
+      "sha256": "9dd722ae41f42ee51a5931bafe4ce6b47864d8cfd9b5592c4c81ab5d93e1c7c0"
     },
     {
       "id": "cross-compiler/inventory-quantiles-dart",
@@ -21286,6 +22678,120 @@
       "license": "MIT",
       "bytes": 2441,
       "sha256": "4760fee501c55b782955631cebb203fd4b61cbfd830b2f5e63854b121b8ee98e"
+    },
+    {
+      "id": "cross-compiler/print-farm-job-routing-clang-wasm3",
+      "name": "print-farm-job-routing-clang-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.",
+      "language": "C",
+      "compiler": "Clang 23.1.7 and LLD 23.1.7",
+      "backend_family": "llvm-clang",
+      "backend_kind": "llvm",
+      "intermediate_representation": "llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "print-farm-job-routing",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/print-farm-job-routing-clang-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/print-farm-job-routing-clang-wasm3/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7815621"
+      ],
+      "license": "MIT",
+      "bytes": 1410,
+      "sha256": "235fd5ba5048bf1f4d40856159189cb0fa2fb26ec796539d8720ae2ded9e553d"
+    },
+    {
+      "id": "cross-compiler/print-farm-job-routing-ldc-wasm3",
+      "name": "print-farm-job-routing-ldc-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.",
+      "language": "D",
+      "compiler": "LDC 1.43.0 and LLD 23.1.7",
+      "backend_family": "llvm-ldc",
+      "backend_kind": "llvm",
+      "intermediate_representation": "llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "print-farm-job-routing",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/print-farm-job-routing-ldc-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/print-farm-job-routing-ldc-wasm3/src/main.d",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7815621"
+      ],
+      "license": "MIT",
+      "bytes": 1985,
+      "sha256": "c0a3e8ab2f5402f770103dea82903a7d26e58890e68bd4567fa6b576823fc0dd"
+    },
+    {
+      "id": "cross-compiler/print-farm-job-routing-zig-wasm3",
+      "name": "print-farm-job-routing-zig-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.",
+      "language": "Zig",
+      "compiler": "Zig 0.17.1 (LLVM backend)",
+      "backend_family": "llvm-zig",
+      "backend_kind": "llvm",
+      "intermediate_representation": "zig-air / llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "print-farm-job-routing",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/print-farm-job-routing-zig-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/print-farm-job-routing-zig-wasm3/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7815621"
+      ],
+      "license": "MIT",
+      "bytes": 2217,
+      "sha256": "0ba66f722cfcb38469a5ad521575f0022463b2c53455d9ef2c522b47489ba737"
     },
     {
       "id": "cross-compiler/query-predicate-rpn-dart",
@@ -35146,6 +36652,470 @@
       "license": "MIT",
       "bytes": 2508,
       "sha256": "306f2c6cf0b6d1e5365b5bc8e06b5eb2d9d62a739960e7e985e275c1d85dce4d"
+    },
+    {
+      "id": "cross-compiler/wayfinding-label-placement-clang-wasm3",
+      "name": "wayfinding-label-placement-clang-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding.",
+      "language": "C",
+      "compiler": "Clang 23.1.7 and LLD 23.1.7",
+      "backend_family": "llvm-clang",
+      "backend_kind": "llvm",
+      "intermediate_representation": "llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "wayfinding-label-placement",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/wayfinding-label-placement-clang-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/wayfinding-label-placement-clang-wasm3/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "652941"
+      ],
+      "license": "MIT",
+      "bytes": 1493,
+      "sha256": "c71af9e999692a57e4b0721d0d42a579c68f5340c6df0674cf16a2adb63162d4"
+    },
+    {
+      "id": "cross-compiler/wayfinding-label-placement-dart",
+      "name": "wayfinding-label-placement-dart",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding.",
+      "language": "Dart",
+      "compiler": "Dart SDK 3.14.3 (dart2wasm standalone) + wasm-tools 1.260.0",
+      "backend_family": "dart2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "dart-kernel / dart2wasm-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "wayfinding-label-placement",
+      "upstream": {
+        "name": "Dart SDK core libraries",
+        "version": "3.14.3",
+        "repository": "https://github.com/dart-lang/sdk",
+        "license": "BSD-3-Clause",
+        "license_files": [
+          "Dart-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/wayfinding-label-placement-dart/out.wasm",
+      "source": "workloads/cross-compiler/wayfinding-label-placement-dart/src/main.dart",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "652941"
+      ],
+      "license": "MIT",
+      "bytes": 6089,
+      "sha256": "97b8dcda943f097899efbe8449977c61237ec21f6a1f54ef5f44383476165404"
+    },
+    {
+      "id": "cross-compiler/wayfinding-label-placement-grain",
+      "name": "wayfinding-label-placement-grain",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding.",
+      "language": "Grain",
+      "compiler": "grain 0.7.3 + Binaryen 130",
+      "backend_family": "grain-binaryen",
+      "backend_kind": "binaryen",
+      "intermediate_representation": "binaryen-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "wayfinding-label-placement",
+      "upstream": {
+        "name": "Grain standard library",
+        "version": "0.7.3",
+        "repository": "https://github.com/grain-lang/grain",
+        "license": "LGPL-3.0-or-later",
+        "license_files": [
+          "Grain-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "tail-call",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/wayfinding-label-placement-grain/out.wasm",
+      "source": "workloads/cross-compiler/wayfinding-label-placement-grain/src/main.gr",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "652941"
+      ],
+      "license": "MIT",
+      "bytes": 130252,
+      "sha256": "9ba0dbba98a9b405071b0ef18252c9c9dea863d0c747557f9ac7d63477644ba3"
+    },
+    {
+      "id": "cross-compiler/wayfinding-label-placement-kotlin",
+      "name": "wayfinding-label-placement-kotlin",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding.",
+      "language": "Kotlin",
+      "compiler": "kotlinc-wasm 2.5.0 + Binaryen 130",
+      "backend_family": "kotlin-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "kotlin-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "wayfinding-label-placement",
+      "upstream": {
+        "name": "Kotlin standard library",
+        "version": "2.5.0",
+        "repository": "https://github.com/JetBrains/kotlin",
+        "license": "Apache-2.0",
+        "license_files": [
+          "Kotlin-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/wayfinding-label-placement-kotlin/out.wasm",
+      "source": "workloads/cross-compiler/wayfinding-label-placement-kotlin/src/main.kt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "652941"
+      ],
+      "license": "MIT",
+      "bytes": 115801,
+      "sha256": "58ef1b0646ef56b22949281c42f2a0721e1c9bcf78ed9d7254f098dc9170910c"
+    },
+    {
+      "id": "cross-compiler/wayfinding-label-placement-ldc-wasm3",
+      "name": "wayfinding-label-placement-ldc-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding.",
+      "language": "D",
+      "compiler": "LDC 1.43.0 and LLD 23.1.7",
+      "backend_family": "llvm-ldc",
+      "backend_kind": "llvm",
+      "intermediate_representation": "llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "wayfinding-label-placement",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/wayfinding-label-placement-ldc-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/wayfinding-label-placement-ldc-wasm3/src/main.d",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "652941"
+      ],
+      "license": "MIT",
+      "bytes": 1858,
+      "sha256": "3ee8a23328267dc41d3f115868603c9bdfbfe879695a293a43ebae068f9f9aa7"
+    },
+    {
+      "id": "cross-compiler/wayfinding-label-placement-motoko",
+      "name": "wayfinding-label-placement-motoko",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding.",
+      "language": "Motoko",
+      "compiler": "moc 2.3.1 + Binaryen 130",
+      "backend_family": "motoko-moc",
+      "backend_kind": "direct",
+      "intermediate_representation": "motoko-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "wayfinding-label-placement",
+      "upstream": {
+        "name": "Motoko runtime system",
+        "version": "2.3.1",
+        "repository": "https://github.com/caffeinelabs/motoko",
+        "license": "Apache-2.0",
+        "license_files": [
+          "Motoko-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/wayfinding-label-placement-motoko/out.wasm",
+      "source": "workloads/cross-compiler/wayfinding-label-placement-motoko/src/main.mo",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "652941"
+      ],
+      "license": "MIT",
+      "bytes": 72795,
+      "sha256": "806dfb450265103e49c7d41f0ee1c7663df6a8c0c4a783dbcd85754d45901a4a"
+    },
+    {
+      "id": "cross-compiler/wayfinding-label-placement-ocaml",
+      "name": "wayfinding-label-placement-ocaml",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding.",
+      "language": "OCaml",
+      "compiler": "OCaml 5.5.1 + wasm_of_ocaml 6.5.0 + Binaryen 130",
+      "backend_family": "wasm_of_ocaml",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-bytecode / jsoo-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "wayfinding-label-placement",
+      "upstream": {
+        "name": "Wasm_of_ocaml runtime and OCaml standard library",
+        "version": "6.5.0 / 5.5.1",
+        "repository": "https://github.com/ocsigen/js_of_ocaml",
+        "license": "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception",
+        "license_files": [
+          "OCaml-LICENSE.txt",
+          "Wasm-of-ocaml-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions",
+        "tail-call"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/wayfinding-label-placement-ocaml/out.wasm",
+      "source": "workloads/cross-compiler/wayfinding-label-placement-ocaml/src/main.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "652941"
+      ],
+      "license": "MIT",
+      "bytes": 43027,
+      "sha256": "c423c52c73271729eaa1182d3ff64af5878b5093ce02970188ac3533e4df3258"
+    },
+    {
+      "id": "cross-compiler/wayfinding-label-placement-porffor",
+      "name": "wayfinding-label-placement-porffor",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding.",
+      "language": "JavaScript",
+      "compiler": "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130",
+      "backend_family": "porffor-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "porffor-wasm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "wayfinding-label-placement",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "exceptions",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/wayfinding-label-placement-porffor/out.wasm",
+      "source": "workloads/cross-compiler/wayfinding-label-placement-porffor/src/main.js",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "652941"
+      ],
+      "license": "MIT",
+      "bytes": 37674,
+      "sha256": "347c17b1d6dd457b64116d1c30c60795b1324de405c8c42cca461bc1286570e7"
+    },
+    {
+      "id": "cross-compiler/wayfinding-label-placement-teavm",
+      "name": "wayfinding-label-placement-teavm",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding.",
+      "language": "Java",
+      "compiler": "javac 25 + TeaVM 0.17.0 + Binaryen 130",
+      "backend_family": "teavm-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "java-bytecode / teavm-ir",
+      "runtime_model": "wasm-gc+linear-memory",
+      "provenance": "cross-compiler",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "cross_compiler_group": "wayfinding-label-placement",
+      "upstream": {
+        "name": "TeaVM class library",
+        "version": "0.17.0",
+        "repository": "https://github.com/konsoletyper/teavm",
+        "license": "Apache-2.0",
+        "license_files": [
+          "TeaVM-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/wayfinding-label-placement-teavm/out.wasm",
+      "source": "workloads/cross-compiler/wayfinding-label-placement-teavm/src/main/java/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "652941"
+      ],
+      "license": "MIT",
+      "bytes": 1624,
+      "sha256": "fbbe49c863d86e835ad9f7a90cd35b3ad6df98d524520466a0e6604208c8dfb4"
+    },
+    {
+      "id": "cross-compiler/wayfinding-label-placement-wado",
+      "name": "wayfinding-label-placement-wado",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding.",
+      "language": "Wado",
+      "compiler": "wado 0.0.55 + Binaryen 130",
+      "backend_family": "wado-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wado-hir / wado-wir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "wayfinding-label-placement",
+      "upstream": {
+        "name": "Wado standard library",
+        "version": "0.0.55",
+        "repository": "https://github.com/wado-lang/wado",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/wayfinding-label-placement-wado/out.wasm",
+      "source": "workloads/cross-compiler/wayfinding-label-placement-wado/src/main.wado",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "652941"
+      ],
+      "license": "MIT",
+      "bytes": 2514,
+      "sha256": "22bca27acc83c14587d1deb49bfe8c95aa143b36dabea4a3fd451a818b8ce798"
+    },
+    {
+      "id": "cross-compiler/wayfinding-label-placement-zig-wasm3",
+      "name": "wayfinding-label-placement-zig-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding.",
+      "language": "Zig",
+      "compiler": "Zig 0.17.1 (LLVM backend)",
+      "backend_family": "llvm-zig",
+      "backend_kind": "llvm",
+      "intermediate_representation": "zig-air / llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "wayfinding-label-placement",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/wayfinding-label-placement-zig-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/wayfinding-label-placement-zig-wasm3/src/main.zig",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "652941"
+      ],
+      "license": "MIT",
+      "bytes": 2009,
+      "sha256": "8aaae9249ebdd285af96c7bc0db2777d44263280a7e405c80b268974d20bdd2e"
     },
     {
       "id": "cross-compiler/weighted-calendar-dart",

@@ -1,0 +1,33 @@
+{
+  "name": "distribution-meter-window-rollup-walt",
+  "description": "Reduces metered charging sessions into district tariff ledgers and reports interval deltas.",
+  "category": "Cross-Compiler Suites",
+  "language": "Walt",
+  "compiler": "walt-compiler 0.21.0",
+  "backend_family": "walt-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "walt-ast",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "distribution-meter-window-rollup",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.walt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2572803"
+  ],
+  "license": "MIT"
+}

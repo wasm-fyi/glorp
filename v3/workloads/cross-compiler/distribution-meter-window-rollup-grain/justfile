@@ -1,0 +1,14 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    grain compile --release --use-start-section -o grain.wasm src/main.gr
+    wasm-tools parse src/abi.wat -o abi.wasm
+    wasm-tools parse src/diagnostics.wat -o diagnostics.wasm
+    wasm-merge grain.wasm grain abi.wasm adapter diagnostics.wasm wasi_snapshot_preview1 --all-features -o out.wasm
+    rm -f grain.wasm abi.wasm diagnostics.wasm src/main.gro
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm
