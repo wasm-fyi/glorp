@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "1.0",
   "mvp_validated": true,
-  "generated_at": "2026-12-19T22:23:45.619Z",
-  "count": 1072,
-  "total_bytes": 21799863,
+  "generated_at": "2026-12-19T23:59:27.257Z",
+  "count": 1172,
+  "total_bytes": 22943797,
   "categories": [
     "audio",
     "bioinformatics",
@@ -5229,6 +5229,462 @@
       "sha256": "e72289885b813be2d7f37972092c0fcce11490cd3f37769648389022c23972ae"
     },
     {
+      "id": "cross-compiler/antenna-beam-calibration-lfortran",
+      "name": "antenna-beam-calibration-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "antenna-beam-calibration",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/antenna-beam-calibration-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/antenna-beam-calibration-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15206869"
+      ],
+      "license": "MIT",
+      "bytes": 1652,
+      "sha256": "7d216b7f39f0460b256623c45e516df55aeaf3eb19fc96c58eb60c789e78904e"
+    },
+    {
+      "id": "cross-compiler/antenna-beam-calibration-lys",
+      "name": "antenna-beam-calibration-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "antenna-beam-calibration",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/antenna-beam-calibration-lys/out.wasm",
+      "source": "workloads/cross-compiler/antenna-beam-calibration-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15206869"
+      ],
+      "license": "MIT",
+      "bytes": 1056,
+      "sha256": "b61ff0b48009761151728c232b5489fa2b172cd18b55c0f4746c19bbadef6c79"
+    },
+    {
+      "id": "cross-compiler/antenna-beam-calibration-onyx",
+      "name": "antenna-beam-calibration-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "antenna-beam-calibration",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/antenna-beam-calibration-onyx/out.wasm",
+      "source": "workloads/cross-compiler/antenna-beam-calibration-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15206869"
+      ],
+      "license": "MIT",
+      "bytes": 953,
+      "sha256": "a9d8d0b73545d886c9948f9c22e53483f74145f31799c208b5b868f2cbcdab18"
+    },
+    {
+      "id": "cross-compiler/antenna-beam-calibration-virgil",
+      "name": "antenna-beam-calibration-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "antenna-beam-calibration",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/antenna-beam-calibration-virgil/out.wasm",
+      "source": "workloads/cross-compiler/antenna-beam-calibration-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15206869"
+      ],
+      "license": "MIT",
+      "bytes": 4793,
+      "sha256": "6b42c05cbe957ce0f58fb5b64b73febd33ca90de728ebb0a14ba673bc6e87e69"
+    },
+    {
+      "id": "cross-compiler/antenna-beam-calibration-walt",
+      "name": "antenna-beam-calibration-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "antenna-beam-calibration",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/antenna-beam-calibration-walt/out.wasm",
+      "source": "workloads/cross-compiler/antenna-beam-calibration-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15206869"
+      ],
+      "license": "MIT",
+      "bytes": 699,
+      "sha256": "8057c2793b02d6326979cb8851d2b7b0b2e7ba837b0f5bf84081305faf8e00a4"
+    },
+    {
+      "id": "cross-compiler/antenna-beam-calibration-webbs",
+      "name": "antenna-beam-calibration-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "antenna-beam-calibration",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/antenna-beam-calibration-webbs/out.wasm",
+      "source": "workloads/cross-compiler/antenna-beam-calibration-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15206869"
+      ],
+      "license": "MIT",
+      "bytes": 739,
+      "sha256": "75d4e5b12a51403c83975cdeb5010df5542f51ebe5b7ba70a22cfaa7d29417f3"
+    },
+    {
+      "id": "cross-compiler/device-bin-assignment-lfortran",
+      "name": "device-bin-assignment-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "device-bin-assignment",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/device-bin-assignment-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/device-bin-assignment-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15598919"
+      ],
+      "license": "MIT",
+      "bytes": 1736,
+      "sha256": "a67e9993a4e8c9ba16127cb73226e9abc0c51df498fff6243ebdfabd4e1abcfb"
+    },
+    {
+      "id": "cross-compiler/device-bin-assignment-lys",
+      "name": "device-bin-assignment-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "device-bin-assignment",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/device-bin-assignment-lys/out.wasm",
+      "source": "workloads/cross-compiler/device-bin-assignment-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15598919"
+      ],
+      "license": "MIT",
+      "bytes": 1339,
+      "sha256": "c5484f4ba8e59dacae917cc05fdeb183d82851aba56409212a3d7be7a6840408"
+    },
+    {
+      "id": "cross-compiler/device-bin-assignment-onyx",
+      "name": "device-bin-assignment-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "device-bin-assignment",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/device-bin-assignment-onyx/out.wasm",
+      "source": "workloads/cross-compiler/device-bin-assignment-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15598919"
+      ],
+      "license": "MIT",
+      "bytes": 1254,
+      "sha256": "548742dfd2c67302d232836473a83955d64b3866f7c2bd3666975ab12a9f5700"
+    },
+    {
+      "id": "cross-compiler/device-bin-assignment-virgil",
+      "name": "device-bin-assignment-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "device-bin-assignment",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/device-bin-assignment-virgil/out.wasm",
+      "source": "workloads/cross-compiler/device-bin-assignment-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15598919"
+      ],
+      "license": "MIT",
+      "bytes": 20234,
+      "sha256": "68968aced10a811893c54851ebe8cd03f43d667d77511d3809a286c6bd3cc4a5"
+    },
+    {
+      "id": "cross-compiler/device-bin-assignment-walt",
+      "name": "device-bin-assignment-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "device-bin-assignment",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/device-bin-assignment-walt/out.wasm",
+      "source": "workloads/cross-compiler/device-bin-assignment-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15598919"
+      ],
+      "license": "MIT",
+      "bytes": 966,
+      "sha256": "0f0574c3663ff12dd210151888edf2ad178269749ea966f500fe216e790b7c9c"
+    },
+    {
+      "id": "cross-compiler/device-bin-assignment-webbs",
+      "name": "device-bin-assignment-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "device-bin-assignment",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/device-bin-assignment-webbs/out.wasm",
+      "source": "workloads/cross-compiler/device-bin-assignment-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15598919"
+      ],
+      "license": "MIT",
+      "bytes": 1067,
+      "sha256": "95bdfab4cc7b449406b457e348479fdb71d562c595741970ed1fe4064fe934d8"
+    },
+    {
       "id": "cross-compiler/document-edit-path-clang",
       "name": "document-edit-path-clang",
       "family": "cross-compiler",
@@ -5457,6 +5913,462 @@
       "sha256": "a721315f500040ddeb9afe1996caa6d1c20fe4ed05d03bf1709258d6413f230f"
     },
     {
+      "id": "cross-compiler/floorplan-box-sweep-lfortran",
+      "name": "floorplan-box-sweep-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Counts intersecting service zones in building plans with bucketed start events and an active box set.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "floorplan-box-sweep",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/floorplan-box-sweep-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/floorplan-box-sweep-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4150921"
+      ],
+      "license": "MIT",
+      "bytes": 1717,
+      "sha256": "0ff128a1e6906c509db70c9adcd4f70fd03b12261cd7dc6fc6cdb0e710f7b3a5"
+    },
+    {
+      "id": "cross-compiler/floorplan-box-sweep-lys",
+      "name": "floorplan-box-sweep-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Counts intersecting service zones in building plans with bucketed start events and an active box set.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "floorplan-box-sweep",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/floorplan-box-sweep-lys/out.wasm",
+      "source": "workloads/cross-compiler/floorplan-box-sweep-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4150921"
+      ],
+      "license": "MIT",
+      "bytes": 1184,
+      "sha256": "5b6b5b54c64561f1c814a0b95b80aa9920de45d530441c1cd68f26fc11d5744c"
+    },
+    {
+      "id": "cross-compiler/floorplan-box-sweep-onyx",
+      "name": "floorplan-box-sweep-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Counts intersecting service zones in building plans with bucketed start events and an active box set.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "floorplan-box-sweep",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/floorplan-box-sweep-onyx/out.wasm",
+      "source": "workloads/cross-compiler/floorplan-box-sweep-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4150921"
+      ],
+      "license": "MIT",
+      "bytes": 1078,
+      "sha256": "0051085674ec6877d10caf50a3b20fad4238d43a0bd818da04e592fcaa5413d3"
+    },
+    {
+      "id": "cross-compiler/floorplan-box-sweep-virgil",
+      "name": "floorplan-box-sweep-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Counts intersecting service zones in building plans with bucketed start events and an active box set.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "floorplan-box-sweep",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/floorplan-box-sweep-virgil/out.wasm",
+      "source": "workloads/cross-compiler/floorplan-box-sweep-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4150921"
+      ],
+      "license": "MIT",
+      "bytes": 22999,
+      "sha256": "9fd8834b03651dee631a4ed7c014682c4c68c8b31b84b63fadecbfde37e6353d"
+    },
+    {
+      "id": "cross-compiler/floorplan-box-sweep-walt",
+      "name": "floorplan-box-sweep-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Counts intersecting service zones in building plans with bucketed start events and an active box set.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "floorplan-box-sweep",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/floorplan-box-sweep-walt/out.wasm",
+      "source": "workloads/cross-compiler/floorplan-box-sweep-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4150921"
+      ],
+      "license": "MIT",
+      "bytes": 818,
+      "sha256": "3f59ca8e5ddb4326e0bb1d6130c1b1690d73e471a19460085cc6d68a96e38ba1"
+    },
+    {
+      "id": "cross-compiler/floorplan-box-sweep-webbs",
+      "name": "floorplan-box-sweep-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Counts intersecting service zones in building plans with bucketed start events and an active box set.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "floorplan-box-sweep",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/floorplan-box-sweep-webbs/out.wasm",
+      "source": "workloads/cross-compiler/floorplan-box-sweep-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4150921"
+      ],
+      "license": "MIT",
+      "bytes": 901,
+      "sha256": "7149713e9e25c41501e48a47a90ab4104f7c3387f12e73719a1537a4e698d80d"
+    },
+    {
+      "id": "cross-compiler/font-contour-coverage-lfortran",
+      "name": "font-contour-coverage-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "font-contour-coverage",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/font-contour-coverage-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/font-contour-coverage-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14916768"
+      ],
+      "license": "MIT",
+      "bytes": 1654,
+      "sha256": "9423f6dcd6d934a96bedd051a45e21826bb1ac51535214ebea71fef749cedd54"
+    },
+    {
+      "id": "cross-compiler/font-contour-coverage-lys",
+      "name": "font-contour-coverage-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "font-contour-coverage",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/font-contour-coverage-lys/out.wasm",
+      "source": "workloads/cross-compiler/font-contour-coverage-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14916768"
+      ],
+      "license": "MIT",
+      "bytes": 1151,
+      "sha256": "6ba59faee3ac3d978a5538034e16dbeac017a1c271c0eef55477920809fb9e4b"
+    },
+    {
+      "id": "cross-compiler/font-contour-coverage-onyx",
+      "name": "font-contour-coverage-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "font-contour-coverage",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/font-contour-coverage-onyx/out.wasm",
+      "source": "workloads/cross-compiler/font-contour-coverage-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14916768"
+      ],
+      "license": "MIT",
+      "bytes": 1174,
+      "sha256": "e4a72fc13734b840b3aa5277ffded413174491e4f4498ba9af216310cbc5ee2d"
+    },
+    {
+      "id": "cross-compiler/font-contour-coverage-virgil",
+      "name": "font-contour-coverage-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "font-contour-coverage",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/font-contour-coverage-virgil/out.wasm",
+      "source": "workloads/cross-compiler/font-contour-coverage-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14916768"
+      ],
+      "license": "MIT",
+      "bytes": 1975,
+      "sha256": "791bdb1a989abe447a09d6a4e6a307795bd9204504280b531fa42fa90b484b6f"
+    },
+    {
+      "id": "cross-compiler/font-contour-coverage-walt",
+      "name": "font-contour-coverage-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "font-contour-coverage",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/font-contour-coverage-walt/out.wasm",
+      "source": "workloads/cross-compiler/font-contour-coverage-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14916768"
+      ],
+      "license": "MIT",
+      "bytes": 876,
+      "sha256": "81756ae6bd5d90904cacad4a15be108bad1dfa7d6f3a1c2261f106ae1292031b"
+    },
+    {
+      "id": "cross-compiler/font-contour-coverage-webbs",
+      "name": "font-contour-coverage-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "font-contour-coverage",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/font-contour-coverage-webbs/out.wasm",
+      "source": "workloads/cross-compiler/font-contour-coverage-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14916768"
+      ],
+      "license": "MIT",
+      "bytes": 1022,
+      "sha256": "854247b7db88753bfdab3c33fd261e3a9ea6664a153be4cb92a830c970232398"
+    },
+    {
       "id": "cross-compiler/image-edge-histogram-clang",
       "name": "image-edge-histogram-clang",
       "family": "cross-compiler",
@@ -5683,6 +6595,462 @@
       "license": "MIT",
       "bytes": 1026,
       "sha256": "a139eb6802c8d443907e1880d0c4fd91123c33781c986be5d65aaa017507c980"
+    },
+    {
+      "id": "cross-compiler/inventory-quantiles-lfortran",
+      "name": "inventory-quantiles-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inventory-quantiles",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/inventory-quantiles-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/inventory-quantiles-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2682620"
+      ],
+      "license": "MIT",
+      "bytes": 1816,
+      "sha256": "d86acca6a58ba205308a46bf12554dd165799811c9cb02405f556bebd3c27ae3"
+    },
+    {
+      "id": "cross-compiler/inventory-quantiles-lys",
+      "name": "inventory-quantiles-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inventory-quantiles",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/inventory-quantiles-lys/out.wasm",
+      "source": "workloads/cross-compiler/inventory-quantiles-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2682620"
+      ],
+      "license": "MIT",
+      "bytes": 1055,
+      "sha256": "cf1e82252b57ee4ddcf751e355e801160b1ada3d5ef5dc78b6cd0bae182098e2"
+    },
+    {
+      "id": "cross-compiler/inventory-quantiles-onyx",
+      "name": "inventory-quantiles-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inventory-quantiles",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/inventory-quantiles-onyx/out.wasm",
+      "source": "workloads/cross-compiler/inventory-quantiles-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2682620"
+      ],
+      "license": "MIT",
+      "bytes": 1004,
+      "sha256": "76a919f89be2427feb69b46388b4a4b0c69bef352d1ff8521ff4c549f3e42698"
+    },
+    {
+      "id": "cross-compiler/inventory-quantiles-virgil",
+      "name": "inventory-quantiles-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inventory-quantiles",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/inventory-quantiles-virgil/out.wasm",
+      "source": "workloads/cross-compiler/inventory-quantiles-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2682620"
+      ],
+      "license": "MIT",
+      "bytes": 17605,
+      "sha256": "8ef305bc69c70758237dec58fdfb91ce2793cb7a6914392ef243a8b42e933362"
+    },
+    {
+      "id": "cross-compiler/inventory-quantiles-walt",
+      "name": "inventory-quantiles-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inventory-quantiles",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/inventory-quantiles-walt/out.wasm",
+      "source": "workloads/cross-compiler/inventory-quantiles-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2682620"
+      ],
+      "license": "MIT",
+      "bytes": 748,
+      "sha256": "4aab90eb06771abba3f2f465e1f6e8043f90f0ee5ff9e50f4e884770070684df"
+    },
+    {
+      "id": "cross-compiler/inventory-quantiles-webbs",
+      "name": "inventory-quantiles-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inventory-quantiles",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/inventory-quantiles-webbs/out.wasm",
+      "source": "workloads/cross-compiler/inventory-quantiles-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2682620"
+      ],
+      "license": "MIT",
+      "bytes": 842,
+      "sha256": "12cd47cccfc695006e4649251a5bd9d3891b0874d156832c1170c31a725c9727"
+    },
+    {
+      "id": "cross-compiler/label-collation-trie-lfortran",
+      "name": "label-collation-trie-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a counted radix trie for inventory label collation and answers observed-prefix queries.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "label-collation-trie",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/label-collation-trie-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/label-collation-trie-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2232311"
+      ],
+      "license": "MIT",
+      "bytes": 1295,
+      "sha256": "fd7666dfee47be9d9d96892b02950802d6ef8fe3df7d45047c162d57a939a07c"
+    },
+    {
+      "id": "cross-compiler/label-collation-trie-lys",
+      "name": "label-collation-trie-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a counted radix trie for inventory label collation and answers observed-prefix queries.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "label-collation-trie",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/label-collation-trie-lys/out.wasm",
+      "source": "workloads/cross-compiler/label-collation-trie-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2232311"
+      ],
+      "license": "MIT",
+      "bytes": 915,
+      "sha256": "42a82eda270ff1390c1194f3c4d6d74e9b2012778f55659604c0b5ecdb45df4c"
+    },
+    {
+      "id": "cross-compiler/label-collation-trie-onyx",
+      "name": "label-collation-trie-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a counted radix trie for inventory label collation and answers observed-prefix queries.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "label-collation-trie",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/label-collation-trie-onyx/out.wasm",
+      "source": "workloads/cross-compiler/label-collation-trie-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2232311"
+      ],
+      "license": "MIT",
+      "bytes": 808,
+      "sha256": "ce8c10433aaaa138733fae862c9cbda49d933bd840347781d658793db10fc7d3"
+    },
+    {
+      "id": "cross-compiler/label-collation-trie-virgil",
+      "name": "label-collation-trie-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a counted radix trie for inventory label collation and answers observed-prefix queries.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "label-collation-trie",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/label-collation-trie-virgil/out.wasm",
+      "source": "workloads/cross-compiler/label-collation-trie-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2232311"
+      ],
+      "license": "MIT",
+      "bytes": 558091,
+      "sha256": "a8c5dcc73bf6f52854d78fee9575250a1aa78b4d5646ed9beaac41b53c1603ae"
+    },
+    {
+      "id": "cross-compiler/label-collation-trie-walt",
+      "name": "label-collation-trie-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a counted radix trie for inventory label collation and answers observed-prefix queries.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "label-collation-trie",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/label-collation-trie-walt/out.wasm",
+      "source": "workloads/cross-compiler/label-collation-trie-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2232311"
+      ],
+      "license": "MIT",
+      "bytes": 575,
+      "sha256": "17f18bc34aed14df0e92e0c53a63c3aab73ef8f773281e2e83ddfbc0e7e45070"
+    },
+    {
+      "id": "cross-compiler/label-collation-trie-webbs",
+      "name": "label-collation-trie-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a counted radix trie for inventory label collation and answers observed-prefix queries.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "label-collation-trie",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/label-collation-trie-webbs/out.wasm",
+      "source": "workloads/cross-compiler/label-collation-trie-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2232311"
+      ],
+      "license": "MIT",
+      "bytes": 636,
+      "sha256": "de01687d03d9ab8853c1709cf20da23f1008414515791b57a982163387c2d990"
     },
     {
       "id": "cross-compiler/link-graph-rank-lfortran",
@@ -6369,6 +7737,918 @@
       "sha256": "c23b2847dd9d157e4040716ed6981c90fbf852652ea2e5d6e0e55af9b8915b4e"
     },
     {
+      "id": "cross-compiler/rainflow-fatigue-lfortran",
+      "name": "rainflow-fatigue-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rainflow-fatigue",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rainflow-fatigue-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/rainflow-fatigue-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6996821"
+      ],
+      "license": "MIT",
+      "bytes": 1697,
+      "sha256": "0d90c9dee319991d99282e0bb4642ce9c863a1a905dc3f64d07e9dca72806a3d"
+    },
+    {
+      "id": "cross-compiler/rainflow-fatigue-lys",
+      "name": "rainflow-fatigue-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rainflow-fatigue",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rainflow-fatigue-lys/out.wasm",
+      "source": "workloads/cross-compiler/rainflow-fatigue-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6996821"
+      ],
+      "license": "MIT",
+      "bytes": 1148,
+      "sha256": "26a8fcd6e3f3d0e651002a30b2ffb4c53c4448b512619deaff8b3ced3bdf2fe6"
+    },
+    {
+      "id": "cross-compiler/rainflow-fatigue-onyx",
+      "name": "rainflow-fatigue-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rainflow-fatigue",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rainflow-fatigue-onyx/out.wasm",
+      "source": "workloads/cross-compiler/rainflow-fatigue-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6996821"
+      ],
+      "license": "MIT",
+      "bytes": 1192,
+      "sha256": "44d86ce46d535adea335d34543a8ab715fd353e3a2bf4b62eed88b76dad96640"
+    },
+    {
+      "id": "cross-compiler/rainflow-fatigue-virgil",
+      "name": "rainflow-fatigue-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rainflow-fatigue",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rainflow-fatigue-virgil/out.wasm",
+      "source": "workloads/cross-compiler/rainflow-fatigue-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6996821"
+      ],
+      "license": "MIT",
+      "bytes": 14451,
+      "sha256": "75f5c0b2ec7f59e616440179559f68be985a28aa5a14c0101f6a07f5bf1fd623"
+    },
+    {
+      "id": "cross-compiler/rainflow-fatigue-walt",
+      "name": "rainflow-fatigue-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rainflow-fatigue",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rainflow-fatigue-walt/out.wasm",
+      "source": "workloads/cross-compiler/rainflow-fatigue-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6996821"
+      ],
+      "license": "MIT",
+      "bytes": 884,
+      "sha256": "8a71f1565f4d07cdc2b3a03e036ca15f2c74be891fa6f255d58ed6cc535ffd63"
+    },
+    {
+      "id": "cross-compiler/rainflow-fatigue-webbs",
+      "name": "rainflow-fatigue-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rainflow-fatigue",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rainflow-fatigue-webbs/out.wasm",
+      "source": "workloads/cross-compiler/rainflow-fatigue-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6996821"
+      ],
+      "license": "MIT",
+      "bytes": 988,
+      "sha256": "be8303e8e414a4b20ae6148907381ee4411684a143b615f090c026e8bfc263f1"
+    },
+    {
+      "id": "cross-compiler/road-boundary-hull-lfortran",
+      "name": "road-boundary-hull-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "road-boundary-hull",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/road-boundary-hull-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/road-boundary-hull-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7768492"
+      ],
+      "license": "MIT",
+      "bytes": 1612,
+      "sha256": "7393476688f3a8d6d1a5317f6625743e6bc939b235aa918ec1e2f800291b849d"
+    },
+    {
+      "id": "cross-compiler/road-boundary-hull-lys",
+      "name": "road-boundary-hull-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "road-boundary-hull",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/road-boundary-hull-lys/out.wasm",
+      "source": "workloads/cross-compiler/road-boundary-hull-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7768492"
+      ],
+      "license": "MIT",
+      "bytes": 1150,
+      "sha256": "b4c861db27de96e9a57eeb15bd20cdcbe64997495d1f2c08e684e047675f8886"
+    },
+    {
+      "id": "cross-compiler/road-boundary-hull-onyx",
+      "name": "road-boundary-hull-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "road-boundary-hull",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/road-boundary-hull-onyx/out.wasm",
+      "source": "workloads/cross-compiler/road-boundary-hull-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7768492"
+      ],
+      "license": "MIT",
+      "bytes": 1121,
+      "sha256": "25c4fbbd9c115d96581c474a07573abe756aaf398ef50c0c9ba041dafa7d3537"
+    },
+    {
+      "id": "cross-compiler/road-boundary-hull-virgil",
+      "name": "road-boundary-hull-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "road-boundary-hull",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/road-boundary-hull-virgil/out.wasm",
+      "source": "workloads/cross-compiler/road-boundary-hull-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7768492"
+      ],
+      "license": "MIT",
+      "bytes": 20954,
+      "sha256": "929ef741a5343c31e8b4fd8dbf57ddf2296945c90f026ee0083bfe2aa1b935e6"
+    },
+    {
+      "id": "cross-compiler/road-boundary-hull-walt",
+      "name": "road-boundary-hull-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "road-boundary-hull",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/road-boundary-hull-walt/out.wasm",
+      "source": "workloads/cross-compiler/road-boundary-hull-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7768492"
+      ],
+      "license": "MIT",
+      "bytes": 836,
+      "sha256": "6ed933a12068698f1517c44159455c9db4f98dabdcf817a5a25a807a64a4cfc3"
+    },
+    {
+      "id": "cross-compiler/road-boundary-hull-webbs",
+      "name": "road-boundary-hull-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "road-boundary-hull",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/road-boundary-hull-webbs/out.wasm",
+      "source": "workloads/cross-compiler/road-boundary-hull-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7768492"
+      ],
+      "license": "MIT",
+      "bytes": 937,
+      "sha256": "71293511bd63adaae38e9e60b34be01ed8380718587e5aa7805ce8a0a9f051ac"
+    },
+    {
+      "id": "cross-compiler/rolling-origin-regression-lfortran",
+      "name": "rolling-origin-regression-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Fits rolling fixed-point sensor calibration lines, predicting each incoming sample before updating the window.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rolling-origin-regression",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rolling-origin-regression-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/rolling-origin-regression-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16753724"
+      ],
+      "license": "MIT",
+      "bytes": 1291,
+      "sha256": "abf45ef96d97fa44f2f1e4b7c47b870d3d22b0bea2ccf5cbe89984018143445f"
+    },
+    {
+      "id": "cross-compiler/rolling-origin-regression-lys",
+      "name": "rolling-origin-regression-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Fits rolling fixed-point sensor calibration lines, predicting each incoming sample before updating the window.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rolling-origin-regression",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rolling-origin-regression-lys/out.wasm",
+      "source": "workloads/cross-compiler/rolling-origin-regression-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16753724"
+      ],
+      "license": "MIT",
+      "bytes": 848,
+      "sha256": "f43e1d03625a43864f214420e703c79356900cfe1f54269b6713ec210965d208"
+    },
+    {
+      "id": "cross-compiler/rolling-origin-regression-onyx",
+      "name": "rolling-origin-regression-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Fits rolling fixed-point sensor calibration lines, predicting each incoming sample before updating the window.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rolling-origin-regression",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rolling-origin-regression-onyx/out.wasm",
+      "source": "workloads/cross-compiler/rolling-origin-regression-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16753724"
+      ],
+      "license": "MIT",
+      "bytes": 806,
+      "sha256": "72ff24e424e07c8a99a7cdaa4e5033d3c1d0167f02ea88b2b1a34e692d551e5b"
+    },
+    {
+      "id": "cross-compiler/rolling-origin-regression-virgil",
+      "name": "rolling-origin-regression-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Fits rolling fixed-point sensor calibration lines, predicting each incoming sample before updating the window.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rolling-origin-regression",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rolling-origin-regression-virgil/out.wasm",
+      "source": "workloads/cross-compiler/rolling-origin-regression-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16753724"
+      ],
+      "license": "MIT",
+      "bytes": 1605,
+      "sha256": "cc7d15bac4aa122e8799cc93b56ec11ea97b1792da6a360f6e54eedc8b57ba96"
+    },
+    {
+      "id": "cross-compiler/rolling-origin-regression-walt",
+      "name": "rolling-origin-regression-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Fits rolling fixed-point sensor calibration lines, predicting each incoming sample before updating the window.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rolling-origin-regression",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rolling-origin-regression-walt/out.wasm",
+      "source": "workloads/cross-compiler/rolling-origin-regression-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16753724"
+      ],
+      "license": "MIT",
+      "bytes": 566,
+      "sha256": "e32a46bab8894006444ae98c2e92900e4498b47bbe6dd12dc1641c307480b106"
+    },
+    {
+      "id": "cross-compiler/rolling-origin-regression-webbs",
+      "name": "rolling-origin-regression-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Fits rolling fixed-point sensor calibration lines, predicting each incoming sample before updating the window.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rolling-origin-regression",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rolling-origin-regression-webbs/out.wasm",
+      "source": "workloads/cross-compiler/rolling-origin-regression-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16753724"
+      ],
+      "license": "MIT",
+      "bytes": 647,
+      "sha256": "ef7cfe895277b3f944dbec791fed253c3e31fc31e602d3c1a1204fa0649abb50"
+    },
+    {
+      "id": "cross-compiler/room-sweep-allocation-lfortran",
+      "name": "room-sweep-allocation-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "room-sweep-allocation",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/room-sweep-allocation-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/room-sweep-allocation-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1421701"
+      ],
+      "license": "MIT",
+      "bytes": 1693,
+      "sha256": "fae15f5eb2009158102a42b90d457e9786fe957ea80c3c80894a6f637d23baaf"
+    },
+    {
+      "id": "cross-compiler/room-sweep-allocation-lys",
+      "name": "room-sweep-allocation-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "room-sweep-allocation",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/room-sweep-allocation-lys/out.wasm",
+      "source": "workloads/cross-compiler/room-sweep-allocation-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1421701"
+      ],
+      "license": "MIT",
+      "bytes": 1164,
+      "sha256": "5ef30179d5852220ba66107590539b5540a44b2f63260f6148abe38d66879ea9"
+    },
+    {
+      "id": "cross-compiler/room-sweep-allocation-onyx",
+      "name": "room-sweep-allocation-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "room-sweep-allocation",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/room-sweep-allocation-onyx/out.wasm",
+      "source": "workloads/cross-compiler/room-sweep-allocation-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1421701"
+      ],
+      "license": "MIT",
+      "bytes": 1088,
+      "sha256": "70db6df2e7256d883d2e8574e648c69ac8d42bf498666902969c3a181784f206"
+    },
+    {
+      "id": "cross-compiler/room-sweep-allocation-virgil",
+      "name": "room-sweep-allocation-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "room-sweep-allocation",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/room-sweep-allocation-virgil/out.wasm",
+      "source": "workloads/cross-compiler/room-sweep-allocation-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1421701"
+      ],
+      "license": "MIT",
+      "bytes": 28932,
+      "sha256": "d12b5b56b8305a718dede9e049d0fc95c77d2e97841838cff7f8e860d79323d3"
+    },
+    {
+      "id": "cross-compiler/room-sweep-allocation-walt",
+      "name": "room-sweep-allocation-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "room-sweep-allocation",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/room-sweep-allocation-walt/out.wasm",
+      "source": "workloads/cross-compiler/room-sweep-allocation-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1421701"
+      ],
+      "license": "MIT",
+      "bytes": 808,
+      "sha256": "9b0467a8fc5d2681f3dda7ad13113d717394b5eea3c225030e58e8a2873e4abb"
+    },
+    {
+      "id": "cross-compiler/room-sweep-allocation-webbs",
+      "name": "room-sweep-allocation-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "room-sweep-allocation",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/room-sweep-allocation-webbs/out.wasm",
+      "source": "workloads/cross-compiler/room-sweep-allocation-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1421701"
+      ],
+      "license": "MIT",
+      "bytes": 902,
+      "sha256": "9bdbb4a0dfd9dc93bcca7f132b11954ed18c8f13f3914568989aabe80a8b64f1"
+    },
+    {
       "id": "cross-compiler/route-grid-clang",
       "name": "route-grid-clang",
       "family": "cross-compiler",
@@ -6633,6 +8913,690 @@
       "license": "MIT",
       "bytes": 686,
       "sha256": "3469160f9ebb443be82ab1890e3d4a244298a5d73e71f1d0d38102559a7d963f"
+    },
+    {
+      "id": "cross-compiler/scan-adaptive-threshold-lfortran",
+      "name": "scan-adaptive-threshold-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Binarizes unevenly illuminated document scans using integral sums, local variances and row run lengths.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "scan-adaptive-threshold",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/scan-adaptive-threshold-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/scan-adaptive-threshold-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12315165"
+      ],
+      "license": "MIT",
+      "bytes": 1727,
+      "sha256": "12895f93588dbc36062318a57b96a6ef3b30bdc22a098529ae0cd5e9f4be36b0"
+    },
+    {
+      "id": "cross-compiler/scan-adaptive-threshold-lys",
+      "name": "scan-adaptive-threshold-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Binarizes unevenly illuminated document scans using integral sums, local variances and row run lengths.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "scan-adaptive-threshold",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/scan-adaptive-threshold-lys/out.wasm",
+      "source": "workloads/cross-compiler/scan-adaptive-threshold-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12315165"
+      ],
+      "license": "MIT",
+      "bytes": 1227,
+      "sha256": "20076f1bf4c7301daf9a0a212ec659509b98083d8d3af113260ec2d61629a7ab"
+    },
+    {
+      "id": "cross-compiler/scan-adaptive-threshold-onyx",
+      "name": "scan-adaptive-threshold-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Binarizes unevenly illuminated document scans using integral sums, local variances and row run lengths.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "scan-adaptive-threshold",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/scan-adaptive-threshold-onyx/out.wasm",
+      "source": "workloads/cross-compiler/scan-adaptive-threshold-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12315165"
+      ],
+      "license": "MIT",
+      "bytes": 1263,
+      "sha256": "6e7ec4384040ae2c503a0e2048e01d295c5a3f9b1b75cd2c395d6e38446f5f5d"
+    },
+    {
+      "id": "cross-compiler/scan-adaptive-threshold-virgil",
+      "name": "scan-adaptive-threshold-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Binarizes unevenly illuminated document scans using integral sums, local variances and row run lengths.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "scan-adaptive-threshold",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/scan-adaptive-threshold-virgil/out.wasm",
+      "source": "workloads/cross-compiler/scan-adaptive-threshold-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12315165"
+      ],
+      "license": "MIT",
+      "bytes": 76676,
+      "sha256": "f7d27384668c6ee8939736a2a2c0001e285dcf29ec51428b66632984cb0a25c1"
+    },
+    {
+      "id": "cross-compiler/scan-adaptive-threshold-walt",
+      "name": "scan-adaptive-threshold-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Binarizes unevenly illuminated document scans using integral sums, local variances and row run lengths.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "scan-adaptive-threshold",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/scan-adaptive-threshold-walt/out.wasm",
+      "source": "workloads/cross-compiler/scan-adaptive-threshold-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12315165"
+      ],
+      "license": "MIT",
+      "bytes": 983,
+      "sha256": "2e48dbd34b974c3006e6e586b9b266c91c4cffa1f9407501d63746e4967604ea"
+    },
+    {
+      "id": "cross-compiler/scan-adaptive-threshold-webbs",
+      "name": "scan-adaptive-threshold-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Binarizes unevenly illuminated document scans using integral sums, local variances and row run lengths.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "scan-adaptive-threshold",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/scan-adaptive-threshold-webbs/out.wasm",
+      "source": "workloads/cross-compiler/scan-adaptive-threshold-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12315165"
+      ],
+      "license": "MIT",
+      "bytes": 1091,
+      "sha256": "00a44f8159c012a36dbe95ba7d483126ee4e3aa23e5b8bc0e98f64c6af815f46"
+    },
+    {
+      "id": "cross-compiler/sensor-viterbi-lfortran",
+      "name": "sensor-viterbi-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sensor-viterbi",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sensor-viterbi-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/sensor-viterbi-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15284368"
+      ],
+      "license": "MIT",
+      "bytes": 1696,
+      "sha256": "e649795553098bc287052bd58144799c46cb745d714d64a38238271e9d5a518e"
+    },
+    {
+      "id": "cross-compiler/sensor-viterbi-lys",
+      "name": "sensor-viterbi-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sensor-viterbi",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sensor-viterbi-lys/out.wasm",
+      "source": "workloads/cross-compiler/sensor-viterbi-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15284368"
+      ],
+      "license": "MIT",
+      "bytes": 1025,
+      "sha256": "d898a58312d92f3590670f183191fd32d2410bd69c9b1f51863f54bde44c5b81"
+    },
+    {
+      "id": "cross-compiler/sensor-viterbi-onyx",
+      "name": "sensor-viterbi-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sensor-viterbi",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sensor-viterbi-onyx/out.wasm",
+      "source": "workloads/cross-compiler/sensor-viterbi-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15284368"
+      ],
+      "license": "MIT",
+      "bytes": 930,
+      "sha256": "d601303d01997410c8a5a9511395a08fadff2eed08c32f2582c0b484c87dd44b"
+    },
+    {
+      "id": "cross-compiler/sensor-viterbi-virgil",
+      "name": "sensor-viterbi-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sensor-viterbi",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sensor-viterbi-virgil/out.wasm",
+      "source": "workloads/cross-compiler/sensor-viterbi-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15284368"
+      ],
+      "license": "MIT",
+      "bytes": 50364,
+      "sha256": "3b785c2f0c9d4f053c87f18ab99ec89126ba8123f71bdd22088c1725c5bc40a4"
+    },
+    {
+      "id": "cross-compiler/sensor-viterbi-walt",
+      "name": "sensor-viterbi-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sensor-viterbi",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sensor-viterbi-walt/out.wasm",
+      "source": "workloads/cross-compiler/sensor-viterbi-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15284368"
+      ],
+      "license": "MIT",
+      "bytes": 686,
+      "sha256": "7d23b7df079a7d803877f4bdb36c9e32bddc78e29565ef910a0a9d2b8d33c39f"
+    },
+    {
+      "id": "cross-compiler/sensor-viterbi-webbs",
+      "name": "sensor-viterbi-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sensor-viterbi",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sensor-viterbi-webbs/out.wasm",
+      "source": "workloads/cross-compiler/sensor-viterbi-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15284368"
+      ],
+      "license": "MIT",
+      "bytes": 768,
+      "sha256": "eb852b56bb8dc5a8310a7de97b8b132009690e6d9229ace057612f87d50a985c"
+    },
+    {
+      "id": "cross-compiler/sparse-normal-projection-lfortran",
+      "name": "sparse-normal-projection-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Applies sparse normal equations with row weights and regularization to successive reconstruction frames.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-normal-projection",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sparse-normal-projection-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/sparse-normal-projection-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4733366"
+      ],
+      "license": "MIT",
+      "bytes": 1906,
+      "sha256": "86078ab9009097095fcfa8029c7eaa09883bbb22d3812f75d3010b8682ccde06"
+    },
+    {
+      "id": "cross-compiler/sparse-normal-projection-lys",
+      "name": "sparse-normal-projection-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Applies sparse normal equations with row weights and regularization to successive reconstruction frames.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-normal-projection",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sparse-normal-projection-lys/out.wasm",
+      "source": "workloads/cross-compiler/sparse-normal-projection-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4733366"
+      ],
+      "license": "MIT",
+      "bytes": 1323,
+      "sha256": "c9247b16b0b9ce6858c7f67ffaab9887eac266805808fb6e139525c5bc8cf0bf"
+    },
+    {
+      "id": "cross-compiler/sparse-normal-projection-onyx",
+      "name": "sparse-normal-projection-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Applies sparse normal equations with row weights and regularization to successive reconstruction frames.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-normal-projection",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sparse-normal-projection-onyx/out.wasm",
+      "source": "workloads/cross-compiler/sparse-normal-projection-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4733366"
+      ],
+      "license": "MIT",
+      "bytes": 1209,
+      "sha256": "a6efdee9af443ef45ab1b6d5082bf2205c603c652c3857a0beaea5a6a58f27e8"
+    },
+    {
+      "id": "cross-compiler/sparse-normal-projection-virgil",
+      "name": "sparse-normal-projection-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Applies sparse normal equations with row weights and regularization to successive reconstruction frames.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-normal-projection",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sparse-normal-projection-virgil/out.wasm",
+      "source": "workloads/cross-compiler/sparse-normal-projection-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4733366"
+      ],
+      "license": "MIT",
+      "bytes": 51828,
+      "sha256": "01bc7497ca398d966261d5ec8bfd544e1780cd672b1b73f2df623e8a9b411a20"
+    },
+    {
+      "id": "cross-compiler/sparse-normal-projection-walt",
+      "name": "sparse-normal-projection-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Applies sparse normal equations with row weights and regularization to successive reconstruction frames.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-normal-projection",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sparse-normal-projection-walt/out.wasm",
+      "source": "workloads/cross-compiler/sparse-normal-projection-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4733366"
+      ],
+      "license": "MIT",
+      "bytes": 938,
+      "sha256": "8fcf32f56164a1534e3997be07c0746165f884edae19e65995f3b0e100438034"
+    },
+    {
+      "id": "cross-compiler/sparse-normal-projection-webbs",
+      "name": "sparse-normal-projection-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Applies sparse normal equations with row weights and regularization to successive reconstruction frames.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-normal-projection",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sparse-normal-projection-webbs/out.wasm",
+      "source": "workloads/cross-compiler/sparse-normal-projection-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4733366"
+      ],
+      "license": "MIT",
+      "bytes": 1032,
+      "sha256": "f953aef5708326607f01e290b8f394aea5e6b710916cf78e9f29e1cd4530da80"
     },
     {
       "id": "cross-compiler/stream-signatures-clang",
@@ -7091,6 +10055,234 @@
       "sha256": "91fbd98b80f5e34105e76ae55a565806369560d2a5f4f9392e1c17aaf3b25c34"
     },
     {
+      "id": "cross-compiler/telemetry-rice-coder-lfortran",
+      "name": "telemetry-rice-coder-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-rice-coder",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/telemetry-rice-coder-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/telemetry-rice-coder-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13888947"
+      ],
+      "license": "MIT",
+      "bytes": 1829,
+      "sha256": "94d9305f0525862ab6abca78c5dd3a75f19e308e2b0f3b56cd9cca4f0653ed93"
+    },
+    {
+      "id": "cross-compiler/telemetry-rice-coder-lys",
+      "name": "telemetry-rice-coder-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-rice-coder",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/telemetry-rice-coder-lys/out.wasm",
+      "source": "workloads/cross-compiler/telemetry-rice-coder-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13888947"
+      ],
+      "license": "MIT",
+      "bytes": 1194,
+      "sha256": "029e47a31f1fb2b67be233daf9df3faf5261e3f607814728dd4cbd60b538356c"
+    },
+    {
+      "id": "cross-compiler/telemetry-rice-coder-onyx",
+      "name": "telemetry-rice-coder-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-rice-coder",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/telemetry-rice-coder-onyx/out.wasm",
+      "source": "workloads/cross-compiler/telemetry-rice-coder-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13888947"
+      ],
+      "license": "MIT",
+      "bytes": 1151,
+      "sha256": "ea36058bb92b69ae16d21b4b92297ebcebc7d5333c1018b62434cef28b2e1d43"
+    },
+    {
+      "id": "cross-compiler/telemetry-rice-coder-virgil",
+      "name": "telemetry-rice-coder-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-rice-coder",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/telemetry-rice-coder-virgil/out.wasm",
+      "source": "workloads/cross-compiler/telemetry-rice-coder-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13888947"
+      ],
+      "license": "MIT",
+      "bytes": 144796,
+      "sha256": "558f87a9171a275e511ef7109377217c33e9449cea4f7008f83618ee9f994b13"
+    },
+    {
+      "id": "cross-compiler/telemetry-rice-coder-walt",
+      "name": "telemetry-rice-coder-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-rice-coder",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/telemetry-rice-coder-walt/out.wasm",
+      "source": "workloads/cross-compiler/telemetry-rice-coder-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13888947"
+      ],
+      "license": "MIT",
+      "bytes": 886,
+      "sha256": "855e1ba64c508e6eed1ba0d14d137c89f7e9a18f1fc3c19047c5436ae6ead0e8"
+    },
+    {
+      "id": "cross-compiler/telemetry-rice-coder-webbs",
+      "name": "telemetry-rice-coder-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-rice-coder",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/telemetry-rice-coder-webbs/out.wasm",
+      "source": "workloads/cross-compiler/telemetry-rice-coder-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13888947"
+      ],
+      "license": "MIT",
+      "bytes": 992,
+      "sha256": "c65acc36a4705eaadc7ff638805b7eaee87790396f41e5f9709b9fd54db04419"
+    },
+    {
       "id": "cross-compiler/terrain-components-clang",
       "name": "terrain-components-clang",
       "family": "cross-compiler",
@@ -7355,6 +10547,462 @@
       "license": "MIT",
       "bytes": 897,
       "sha256": "e533049e47bab2cfec056b9191e348a06b9155a45c6ad3476e90989c91209e03"
+    },
+    {
+      "id": "cross-compiler/tile-haar-denoise-lfortran",
+      "name": "tile-haar-denoise-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tile-haar-denoise",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/tile-haar-denoise-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/tile-haar-denoise-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929992"
+      ],
+      "license": "MIT",
+      "bytes": 1761,
+      "sha256": "f58029598ff1a917c3a3fa77fcb399119ad2bd5441ab77964ad22672c80fb3d0"
+    },
+    {
+      "id": "cross-compiler/tile-haar-denoise-lys",
+      "name": "tile-haar-denoise-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tile-haar-denoise",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/tile-haar-denoise-lys/out.wasm",
+      "source": "workloads/cross-compiler/tile-haar-denoise-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929992"
+      ],
+      "license": "MIT",
+      "bytes": 1279,
+      "sha256": "3cc6ff8cc930c21140b8205ffa4a52a0a8d09400e376879662017a7b11b4edb4"
+    },
+    {
+      "id": "cross-compiler/tile-haar-denoise-onyx",
+      "name": "tile-haar-denoise-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tile-haar-denoise",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/tile-haar-denoise-onyx/out.wasm",
+      "source": "workloads/cross-compiler/tile-haar-denoise-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929992"
+      ],
+      "license": "MIT",
+      "bytes": 1311,
+      "sha256": "5d6c3062eca6b87330c46148449e420762b9134093e12825d86736c65c61a0db"
+    },
+    {
+      "id": "cross-compiler/tile-haar-denoise-virgil",
+      "name": "tile-haar-denoise-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tile-haar-denoise",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/tile-haar-denoise-virgil/out.wasm",
+      "source": "workloads/cross-compiler/tile-haar-denoise-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929992"
+      ],
+      "license": "MIT",
+      "bytes": 18292,
+      "sha256": "a42c3bc4c9a01784f8c25ca32d09696db97f113154c4d649df158ba6d9d7da0e"
+    },
+    {
+      "id": "cross-compiler/tile-haar-denoise-walt",
+      "name": "tile-haar-denoise-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tile-haar-denoise",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/tile-haar-denoise-walt/out.wasm",
+      "source": "workloads/cross-compiler/tile-haar-denoise-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929992"
+      ],
+      "license": "MIT",
+      "bytes": 992,
+      "sha256": "7b18275ff4e1ec8d16c67427f6122860010415c3918b922dc47019145c8cbdce"
+    },
+    {
+      "id": "cross-compiler/tile-haar-denoise-webbs",
+      "name": "tile-haar-denoise-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tile-haar-denoise",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/tile-haar-denoise-webbs/out.wasm",
+      "source": "workloads/cross-compiler/tile-haar-denoise-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929992"
+      ],
+      "license": "MIT",
+      "bytes": 1128,
+      "sha256": "5f5342f235124a35e447c66cbd4ebacef5a7f84010ee65518d348f9155a76b4a"
+    },
+    {
+      "id": "cross-compiler/timetable-min-plus-lfortran",
+      "name": "timetable-min-plus-lfortran",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes minimum interchange costs for every pair of stops across commuter timetable snapshots.",
+      "language": "Fortran",
+      "compiler": "LFortran 0.71.0 + Binaryen 130",
+      "backend_family": "lfortran-wasm",
+      "backend_kind": "direct",
+      "intermediate_representation": "lfortran-asr",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "timetable-min-plus",
+      "upstream": {
+        "name": "LFortran compiler runtime helpers",
+        "version": "0.71.0",
+        "repository": "https://github.com/lfortran/lfortran",
+        "license": "BSD-3-Clause"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/timetable-min-plus-lfortran/out.wasm",
+      "source": "workloads/cross-compiler/timetable-min-plus-lfortran/src/main.f90",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3515217"
+      ],
+      "license": "MIT",
+      "bytes": 1318,
+      "sha256": "8dc195dd381b877a80a6eb1166a8c1ebf50889e9f363e04e51dd56dc9e0e5d89"
+    },
+    {
+      "id": "cross-compiler/timetable-min-plus-lys",
+      "name": "timetable-min-plus-lys",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes minimum interchange costs for every pair of stops across commuter timetable snapshots.",
+      "language": "Lys",
+      "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2",
+      "backend_family": "lys-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "lys-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "timetable-min-plus",
+      "upstream": {
+        "name": "Lys runtime and standard library",
+        "version": "0.1.11-beta.0",
+        "repository": "https://github.com/lys-lang/lys",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/timetable-min-plus-lys/out.wasm",
+      "source": "workloads/cross-compiler/timetable-min-plus-lys/src/main.lys",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3515217"
+      ],
+      "license": "MIT",
+      "bytes": 761,
+      "sha256": "dfd305b0ad7d9f9de97008d85c8b3f72f7e888898b906b0f02093dedecf084b4"
+    },
+    {
+      "id": "cross-compiler/timetable-min-plus-onyx",
+      "name": "timetable-min-plus-onyx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes minimum interchange costs for every pair of stops across commuter timetable snapshots.",
+      "language": "Onyx",
+      "compiler": "onyx v2611-beta",
+      "backend_family": "onyx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "onyx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "timetable-min-plus",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/timetable-min-plus-onyx/out.wasm",
+      "source": "workloads/cross-compiler/timetable-min-plus-onyx/src/main.onyx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3515217"
+      ],
+      "license": "MIT",
+      "bytes": 752,
+      "sha256": "77df2940e2278406cb7febbe75d368d53eeeddfd492619fb1a63ce92e10daff3"
+    },
+    {
+      "id": "cross-compiler/timetable-min-plus-virgil",
+      "name": "timetable-min-plus-virgil",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes minimum interchange costs for every pair of stops across commuter timetable snapshots.",
+      "language": "Virgil",
+      "compiler": "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c",
+      "backend_family": "virgil-v3c",
+      "backend_kind": "direct",
+      "intermediate_representation": "virgil-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "timetable-min-plus",
+      "upstream": {
+        "name": "Virgil runtime",
+        "version": "78a59a0f5fae9404abe0ec498fb3e9054077650c",
+        "repository": "https://github.com/titzer/virgil",
+        "license": "Apache-2.0"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/timetable-min-plus-virgil/out.wasm",
+      "source": "workloads/cross-compiler/timetable-min-plus-virgil/src/main.v3",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3515217"
+      ],
+      "license": "MIT",
+      "bytes": 17130,
+      "sha256": "5b0dbd9ca17f55c9fc8db9ea0e45c2ed75174b080c2e4a5e70557afc202f071f"
+    },
+    {
+      "id": "cross-compiler/timetable-min-plus-walt",
+      "name": "timetable-min-plus-walt",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes minimum interchange costs for every pair of stops across commuter timetable snapshots.",
+      "language": "Walt",
+      "compiler": "walt-compiler 0.21.0",
+      "backend_family": "walt-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "walt-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "timetable-min-plus",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/timetable-min-plus-walt/out.wasm",
+      "source": "workloads/cross-compiler/timetable-min-plus-walt/src/main.walt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3515217"
+      ],
+      "license": "MIT",
+      "bytes": 506,
+      "sha256": "d3ff81acd7f64b32c6a2d02382c25575b5d67dc0bf529ddd54b1106bd164a128"
+    },
+    {
+      "id": "cross-compiler/timetable-min-plus-webbs",
+      "name": "timetable-min-plus-webbs",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes minimum interchange costs for every pair of stops across commuter timetable snapshots.",
+      "language": "WebBS",
+      "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1",
+      "backend_family": "webbs-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "webbs-ast",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "timetable-min-plus",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/timetable-min-plus-webbs/out.wasm",
+      "source": "workloads/cross-compiler/timetable-min-plus-webbs/src/main.webbs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3515217"
+      ],
+      "license": "MIT",
+      "bytes": 563,
+      "sha256": "ecfb05d0a8254cb3ab4914798d009b14513eb76ba7b9000fe4cf6009b4bfab12"
     },
     {
       "id": "cross-compiler/warehouse-hash-join-clang",
@@ -10441,6 +14089,86 @@
       "sha256": "7cc2c40d2680be065686b72b5b37ec961898dd57732d79a2170c6d405c4620a2"
     },
     {
+      "id": "ecs/coldchain-depot-vivi",
+      "name": "coldchain-depot-vivi",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Allocates cooling, models spoilage and rotates 1,344 perishable inventory lots across 24 depots.",
+      "language": "Vivi",
+      "compiler": "vivi e48c19b0933c2c51d02f70cb6bc8879ee6f367db + Binaryen 130",
+      "backend_family": "vivi-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "vivi-ast / soa-layout",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/coldchain-depot-vivi/out.wasm",
+      "source": "workloads/ecs/coldchain-depot-vivi/src/main.vivi",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16766765"
+      ],
+      "license": "MIT",
+      "bytes": 1386,
+      "sha256": "12302e0e3be4d84adcd8cda4063633b91825ece3b4cf5b494428747c499f9914"
+    },
+    {
+      "id": "ecs/factory-workcell-vivi",
+      "name": "factory-workcell-vivi",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Processes shared work orders, thermal limits and defect rework across 1,024 machines.",
+      "language": "Vivi",
+      "compiler": "vivi e48c19b0933c2c51d02f70cb6bc8879ee6f367db + Binaryen 130",
+      "backend_family": "vivi-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "vivi-ast / soa-layout",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/factory-workcell-vivi/out.wasm",
+      "source": "workloads/ecs/factory-workcell-vivi/src/main.vivi",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15165386"
+      ],
+      "license": "MIT",
+      "bytes": 1177,
+      "sha256": "69f33d64a69b887e47f8ad6f6e47ab2d3bf82a1c7f2d469c1be0c13f6b7ed1c5"
+    },
+    {
       "id": "ecs/freight-yard-vivi",
       "name": "freight-yard-vivi",
       "family": "ecs",
@@ -10519,6 +14247,86 @@
       "license": "MIT",
       "bytes": 1456,
       "sha256": "309627a4f99d1b0761f0b6359f319890081ef80ec6da2471e922cb71ec899d14"
+    },
+    {
+      "id": "ecs/reservoir-network-vivi",
+      "name": "reservoir-network-vivi",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Models staged runoff, evaporation, gate release and overflow for 1,536 connected reservoirs.",
+      "language": "Vivi",
+      "compiler": "vivi e48c19b0933c2c51d02f70cb6bc8879ee6f367db + Binaryen 130",
+      "backend_family": "vivi-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "vivi-ast / soa-layout",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/reservoir-network-vivi/out.wasm",
+      "source": "workloads/ecs/reservoir-network-vivi/src/main.vivi",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15333603"
+      ],
+      "license": "MIT",
+      "bytes": 1135,
+      "sha256": "ff8c246c5fdac59e749a906425c47fdbfb12dea5e1ead37944ad1ae34c23d4e8"
+    },
+    {
+      "id": "ecs/transit-headway-vivi",
+      "name": "transit-headway-vivi",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Schedules 384 commuter trains across 288 stations with shared passenger queues, capacity and platform headways.",
+      "language": "Vivi",
+      "compiler": "vivi e48c19b0933c2c51d02f70cb6bc8879ee6f367db + Binaryen 130",
+      "backend_family": "vivi-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "vivi-ast / soa-layout",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "1.0",
+      "features": [
+        "mvp"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/transit-headway-vivi/out.wasm",
+      "source": "workloads/ecs/transit-headway-vivi/src/main.vivi",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "632512"
+      ],
+      "license": "MIT",
+      "bytes": 1176,
+      "sha256": "a02861e2783e84848464f2b0c2e2ccb0619ff17825e51bdd9c98abc408eae2db"
     },
     {
       "id": "edge/ab-test-stratified-bucket",

@@ -1,4 +1,4 @@
-# glorp Blueprint — 3,192 WebAssembly Workloads
+# glorp Blueprint — 3,451 WebAssembly Workloads
 
 The [workload registry](workloads.jsonl) lists every standalone project. The [toolchain notes](docs/TOOLCHAINS.md) record producer pins and core ABI adaptations.
 
@@ -6,9 +6,9 @@ The [workload registry](workloads.jsonl) lists every standalone project. The [to
 
 | Tier | Wasm Spec | Total | Lightweight | Medium | Heavy | Mega | Other |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `v1/` | Wasm 1.0 | 1,072 | 375 | 441 | 148 | 35 | 73 |
-| `v2/` | Wasm 2.0 | 1,031 | 200 | 546 | 199 | 69 | 17 |
-| `v3/` | Wasm 3.0 | 1,089 | 144 | 434 | 374 | 132 | 5 |
+| `v1/` | Wasm 1.0 | 1,172 | 375 | 523 | 166 | 35 | 73 |
+| `v2/` | Wasm 2.0 | 1,063 | 200 | 572 | 205 | 69 | 17 |
+| `v3/` | Wasm 3.0 | 1,216 | 144 | 537 | 398 | 132 | 5 |
 
 Other includes legacy complexity labels and entries without a complexity field.
 
@@ -19,10 +19,10 @@ Other includes legacy complexity labels and entries without a complexity field.
 | Backend family | Kind | v1 | v2 | v3 | Total |
 |---|---|---:|---:|---:|---:|
 | `binaryen-asc` | binaryen | 98 | 97 | 47 | 242 |
-| `dart2wasm-gc` | direct | 0 | 0 | 11 | 11 |
-| `grain-binaryen` | binaryen | 0 | 0 | 11 | 11 |
-| `kotlin-wasm-gc` | direct | 0 | 0 | 11 | 11 |
-| `lfortran-wasm` | direct | 11 | 0 | 0 | 11 |
+| `dart2wasm-gc` | direct | 0 | 0 | 27 | 27 |
+| `grain-binaryen` | binaryen | 0 | 0 | 27 | 27 |
+| `kotlin-wasm-gc` | direct | 0 | 0 | 27 | 27 |
+| `lfortran-wasm` | direct | 27 | 0 | 0 | 27 |
 | `llvm-c3c` | llvm | 96 | 86 | 0 | 182 |
 | `llvm-clang` | llvm, transpiled | 303 | 267 | 343 | 913 |
 | `llvm-ldc` | llvm | 96 | 86 | 59 | 241 |
@@ -30,21 +30,21 @@ Other includes legacy complexity labels and entries without a complexity field.
 | `llvm-rustc` | llvm | 100 | 91 | 117 | 308 |
 | `llvm-tinygo` | llvm | 99 | 88 | 0 | 187 |
 | `llvm-zig` | llvm | 99 | 90 | 136 | 325 |
-| `lys-native` | direct | 6 | 0 | 0 | 6 |
+| `lys-native` | direct | 22 | 0 | 0 | 22 |
 | `moonbit-native` | direct | 0 | 88 | 220 | 308 |
-| `motoko-moc` | direct | 0 | 0 | 11 | 11 |
-| `onyx-native` | direct | 11 | 0 | 0 | 11 |
-| `porffor-native` | direct | 0 | 0 | 11 | 11 |
-| `teavm-wasm-gc` | direct | 0 | 0 | 11 | 11 |
-| `virgil-v3c` | direct | 11 | 0 | 0 | 11 |
-| `vivi-native` | direct | 2 | 0 | 0 | 2 |
-| `wa-native` | direct | 0 | 11 | 0 | 11 |
-| `wado-native` | direct | 0 | 0 | 11 | 11 |
-| `walt-native` | direct | 11 | 0 | 0 | 11 |
-| `wasm_of_ocaml` | direct | 0 | 0 | 11 | 11 |
+| `motoko-moc` | direct | 0 | 0 | 27 | 27 |
+| `onyx-native` | direct | 27 | 0 | 0 | 27 |
+| `porffor-native` | direct | 0 | 0 | 26 | 26 |
+| `teavm-wasm-gc` | direct | 0 | 0 | 27 | 27 |
+| `virgil-v3c` | direct | 27 | 0 | 0 | 27 |
+| `vivi-native` | direct | 6 | 0 | 0 | 6 |
+| `wa-native` | direct | 0 | 27 | 0 | 27 |
+| `wado-native` | direct | 0 | 0 | 27 | 27 |
+| `walt-native` | direct | 27 | 0 | 0 | 27 |
+| `wasm_of_ocaml` | direct | 0 | 0 | 27 | 27 |
 | `wat-handcrafted` | handcrafted | 21 | 29 | 79 | 129 |
-| `webbs-native` | direct | 11 | 0 | 0 | 11 |
-| `wx-native` | direct | 0 | 11 | 0 | 11 |
+| `webbs-native` | direct | 27 | 0 | 0 | 27 |
+| `wx-native` | direct | 0 | 27 | 0 | 27 |
 
 ## Runtime Models and Provenance
 
@@ -52,16 +52,16 @@ Runtime models describe the emitted storage types. Modules with both GC objects 
 
 | Runtime model | v1 | v2 | v3 | Total |
 |---|---:|---:|---:|---:|
-| `linear-memory` | 1072 | 1030 | 719 | 2821 |
+| `linear-memory` | 1172 | 1062 | 766 | 3000 |
 | `no-managed-storage` | 0 | 1 | 0 | 1 |
-| `wasm-gc` | 0 | 0 | 134 | 134 |
-| `wasm-gc+linear-memory` | 0 | 0 | 236 | 236 |
+| `wasm-gc` | 0 | 0 | 182 | 182 |
+| `wasm-gc+linear-memory` | 0 | 0 | 268 | 268 |
 
 | Provenance | v1 | v2 | v3 | Total |
 |---|---:|---:|---:|---:|
 | upstream-library | 197 | 268 | 774 | 1239 |
-| derived-benchmark | 805 | 732 | 226 | 1763 |
-| cross-compiler | 69 | 30 | 88 | 187 |
+| derived-benchmark | 809 | 732 | 226 | 1767 |
+| cross-compiler | 165 | 62 | 215 | 442 |
 | adversarial-stress | 1 | 1 | 1 | 3 |
 
 ## Cross-Compiler Groups
@@ -70,15 +70,31 @@ Every port uses the same deterministic fixture and a checksum computed independe
 
 | Group | Fixture | Backends | Expected i32 |
 |---|---|---:|---:|
+| `antenna-beam-calibration` | Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks. | 16 | 15206869 |
+| `device-bin-assignment` | Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials. | 16 | 15598919 |
 | `document-edit-path` | Weighted edit distance and edit-script reconstruction for document revisions. | 17 | 594885 |
+| `floorplan-box-sweep` | Counts intersecting service zones in building plans with bucketed start events and an active box set. | 16 | 4150921 |
+| `font-contour-coverage` | Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling. | 16 | 14916768 |
 | `image-edge-histogram` | Sobel gradients, non-maximum suppression and orientation histograms. | 17 | 6271460 |
+| `inventory-quantiles` | Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns. | 16 | 2682620 |
+| `label-collation-trie` | Builds a counted radix trie for inventory label collation and answers observed-prefix queries. | 16 | 2232311 |
 | `link-graph-rank` | Builds compressed adjacency for eight site crawls and computes fixed-point link rank. | 16 | 16428596 |
 | `panorama-seam-carve` | Removes six minimum-energy vertical seams from each of eight grayscale panoramas. | 16 | 16592726 |
 | `parcel-radix-dispatch` | Stable radix ordering and parcel weight reconciliation across 24 distribution centers. | 16 | 6929285 |
+| `rainflow-fatigue` | Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting. | 16 | 6996821 |
+| `road-boundary-hull` | Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points. | 16 | 7768492 |
+| `rolling-origin-regression` | Fits rolling fixed-point sensor calibration lines, predicting each incoming sample before updating the window. | 16 | 16753724 |
+| `room-sweep-allocation` | Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times. | 16 | 1421701 |
 | `route-grid` | Dijkstra routing over a directed cost grid with intermittent blocked roads. | 18 | 11601025 |
+| `scan-adaptive-threshold` | Binarizes unevenly illuminated document scans using integral sums, local variances and row run lengths. | 16 | 12315165 |
+| `sensor-viterbi` | Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback. | 16 | 15284368 |
+| `sparse-normal-projection` | Applies sparse normal equations with row weights and regularization to successive reconstruction frames. | 16 | 4733366 |
 | `stream-signatures` | Aho-Corasick matching over symbol streams with inherited suffix matches. | 17 | 5966995 |
 | `telemetry-lzss` | Greedy LZSS over a 256-byte window with 4..31 byte overlapping matches. | 17 | 6290221 |
+| `telemetry-rice-coder` | Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples. | 15 | 13888947 |
 | `terrain-components` | Union-find labeling of islands in tiled categorical terrain with per-region bounds. | 18 | 3652409 |
+| `tile-haar-denoise` | Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images. | 16 | 6929992 |
+| `timetable-min-plus` | Computes minimum interchange costs for every pair of stops across commuter timetable snapshots. | 16 | 3515217 |
 | `warehouse-hash-join` | Build-side chaining and grouped fact/dimension aggregation with duplicate keys. | 18 | 15999026 |
 | `weighted-calendar` | Stable sort, binary-search predecessor index, DP and optimal job reconstruction. | 17 | 10363262 |
 
@@ -94,7 +110,7 @@ Every port uses the same deterministic fixture and a checksum computed independe
 
 ## Language Matrix
 
-The target for the 17 languages added after the original corpus is approximately 91 workloads each. The original v1 tier had 1,000 workloads across 11 language labels, including WAT. Its mean was 90.9. The table records the current counts across all tiers.
+The target for the 17 languages added after the original corpus is approximately 91 workloads each. The original v1 tier had 1,000 workloads across 11 language labels, including WAT. Its mean was 90.9. The table records the current counts across all tiers. The latest expansion added 259 workloads, leaving 1,115 additions to reach 91 for each of the 17 languages.
 
 | Language | v1 | v2 | v3 | Total |
 |---|---:|---:|---:|---:|
@@ -103,29 +119,29 @@ The target for the 17 languages added after the original corpus is approximately
 | C++ | 99 | 90 | 136 | 325 |
 | C3 | 96 | 86 | 0 | 182 |
 | D | 96 | 86 | 59 | 241 |
-| Dart | 0 | 0 | 11 | 11 |
-| Fortran | 11 | 0 | 0 | 11 |
+| Dart | 0 | 0 | 27 | 27 |
+| Fortran | 27 | 0 | 0 | 27 |
 | Go (TinyGo) | 99 | 88 | 0 | 187 |
-| Grain | 0 | 0 | 11 | 11 |
-| Java | 0 | 0 | 11 | 11 |
-| JavaScript | 0 | 0 | 11 | 11 |
-| Kotlin | 0 | 0 | 11 | 11 |
-| Lys | 6 | 0 | 0 | 6 |
+| Grain | 0 | 0 | 27 | 27 |
+| Java | 0 | 0 | 27 | 27 |
+| JavaScript | 0 | 0 | 26 | 26 |
+| Kotlin | 0 | 0 | 27 | 27 |
+| Lys | 22 | 0 | 0 | 22 |
 | MoonBit | 0 | 88 | 220 | 308 |
-| Motoko | 0 | 0 | 11 | 11 |
+| Motoko | 0 | 0 | 27 | 27 |
 | Nim | 96 | 86 | 50 | 232 |
-| OCaml | 0 | 0 | 11 | 11 |
+| OCaml | 0 | 0 | 27 | 27 |
 | Odin | 97 | 87 | 0 | 184 |
-| Onyx | 11 | 0 | 0 | 11 |
+| Onyx | 27 | 0 | 0 | 27 |
 | Rust | 100 | 91 | 117 | 308 |
-| Virgil | 11 | 0 | 0 | 11 |
-| Vivi | 2 | 0 | 0 | 2 |
-| Wa | 0 | 11 | 0 | 11 |
-| Wado | 0 | 0 | 11 | 11 |
-| Walt | 11 | 0 | 0 | 11 |
+| Virgil | 27 | 0 | 0 | 27 |
+| Vivi | 6 | 0 | 0 | 6 |
+| Wa | 0 | 27 | 0 | 27 |
+| Wado | 0 | 0 | 27 | 27 |
+| Walt | 27 | 0 | 0 | 27 |
 | WAT | 21 | 29 | 79 | 129 |
-| WebBS | 11 | 0 | 0 | 11 |
-| WX | 0 | 11 | 0 | 11 |
+| WebBS | 27 | 0 | 0 | 27 |
+| WX | 0 | 27 | 0 | 27 |
 | Zig | 99 | 90 | 136 | 325 |
 
 ## Category Matrix (32 Domains)
@@ -137,10 +153,10 @@ The target for the 17 languages added after the original corpus is approximately
 | `compiler-stress` | 1 | 1 | 1 | 3 |
 | `compilers` | 35 | 35 | 35 | 105 |
 | `compression` | 35 | 35 | 35 | 105 |
-| `cross-compiler` | 69 | 30 | 88 | 187 |
+| `cross-compiler` | 165 | 62 | 215 | 442 |
 | `crypto` | 35 | 35 | 35 | 105 |
 | `databases` | 35 | 35 | 35 | 105 |
-| `ecs` | 2 | 0 | 0 | 2 |
+| `ecs` | 6 | 0 | 0 | 6 |
 | `edge` | 34 | 34 | 34 | 102 |
 | `emulators` | 35 | 35 | 35 | 105 |
 | `finance` | 34 | 34 | 34 | 102 |
