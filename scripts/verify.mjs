@@ -6,6 +6,8 @@
  *   node scripts/verify.mjs <workload-dir | tier-dir | --all> [-j N] [--quiet]
  *     [--record-expected] [--report[=FILE]] [--memory-stability[=CALLS]]
  *
+ * Set GLORP_ORACLE_TIMEOUT_MS to override the 180000 ms per-engine timeout.
+ *
  * Enforces:
  *   1. Strict Wasm version tier compliance:
  *      - v1: passes wasm-tools validate --features=wasm1
@@ -44,7 +46,10 @@ function findExecutable(name) {
 
 // Official d8 distributions resolve their ICU data relative to argv[0].
 const D8 = findExecutable('d8');
-const ORACLE_TIMEOUT_MS = 180_000;
+const ORACLE_TIMEOUT_MS = Number(process.env.GLORP_ORACLE_TIMEOUT_MS ?? 180_000);
+if (!Number.isSafeInteger(ORACLE_TIMEOUT_MS) || ORACLE_TIMEOUT_MS <= 0) {
+  throw new Error('GLORP_ORACLE_TIMEOUT_MS must be a positive integer');
+}
 
 function runAsync(cmd, args, opts = {}) {
   return execFileAsync(cmd, args, {

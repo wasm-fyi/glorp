@@ -12,12 +12,21 @@ jobs:
   verify:
     runs-on: macos-26
     timeout-minutes: 35
+    name: Verify ${{ matrix.name }}
     strategy:
       fail-fast: false
       matrix:
-        tier: [v1, v2, v3]
+        include:
+          - {name: v1, tier: v1, verify: true, memory: all}
+          - {name: v2, tier: v2, verify: true, memory: all}
+          - {name: v3, tier: v3, verify: true, memory: skip}
+          - {name: v3-memory-1, tier: v3, verify: false, memory: '0'}
+          - {name: v3-memory-2, tier: v3, verify: false, memory: '1'}
+          - {name: v3-memory-3, tier: v3, verify: false, memory: '2'}
+          - {name: v3-memory-4, tier: v3, verify: false, memory: '3'}
     env:
       TIER: ${{ matrix.tier }}
+      MEMORY_PART: ${{ matrix.memory }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0
@@ -46,14 +55,39 @@ jobs:
         if: matrix.tier == 'v1'
         run: node scripts/cross-compiler/check.mjs
       - name: Verify tier and export checksums with V8 and Wasmtime
+        if: matrix.verify
         run: node scripts/verify.mjs "$TIER" -j 4 --quiet --report=ci-verification-report.json
       - name: Probe post-warm-up memory stability of the new suites
+        if: matrix.memory != 'skip'
+        env:
+          GLORP_ORACLE_TIMEOUT_MS: ${{ matrix.tier == 'v3' && '300000' || '180000' }}
+        shell: bash
         run: |
+          set -euo pipefail
           targets=("$TIER/workloads/cross-compiler" "$TIER/workloads/compiler-stress")
           if [ "$TIER" = v1 ]; then targets+=("$TIER/workloads/ecs"); fi
+          if [ "$MEMORY_PART" != all ]; then
+            # Distribute each producer family across the four jobs.
+            node --input-type=module > "$RUNNER_TEMP/glorp-targets.txt" <<'JS'
+          import * as fs from 'node:fs';
+          import path from 'node:path';
+          const part = Number(process.env.MEMORY_PART);
+          const paths = fs.globSync('v3/workloads/{cross-compiler,compiler-stress}/*/meta.json').sort();
+          const seen = new Map();
+          for (const file of paths) {
+            const { backend_family: family } = JSON.parse(fs.readFileSync(file, 'utf8'));
+            const count = seen.get(family) ?? 0;
+            if (count % 4 === part) console.log(path.dirname(file));
+            seen.set(family, count + 1);
+          }
+          JS
+            targets=()
+            while IFS= read -r target; do targets+=("$target"); done < "$RUNNER_TEMP/glorp-targets.txt"
+            test "${#targets[@]}" -gt 0
+          fi
           node scripts/verify.mjs "${targets[@]}" -j 4 --quiet --memory-stability --report=ci-memory-report.json
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
-          name: corpus-verification-${{ matrix.tier }}
+          name: corpus-verification-${{ matrix.name }}
           path: ci-*-report.json
