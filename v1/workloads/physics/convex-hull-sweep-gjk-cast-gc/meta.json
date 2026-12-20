@@ -1,0 +1,47 @@
+{
+  "name": "convex-hull-sweep-gjk-cast-gc",
+  "category": "Physics & Simulation",
+  "description": "Sweeps arbitrary convex hulls along linear trajectories to find exact hit fraction and contact normal.",
+  "algorithm": "GJK-based linear convex shape cast/sweep test",
+  "data_structure": "Ray-marched Minkowski support function and TOI scalar",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3956652204"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/physics/convex-hull-sweep-gjk-cast-native-mvp",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "vacuum-filter-dyn-gc",
+  "category": "Indexing",
+  "description": "Vacuum Filter achieving near-optimal fingerprint space efficiency via localized alternate-range hashing and semi-sorted bucket layouts.",
+  "algorithm": "Semi-sorted bucket Vacuum Filter + alt-range",
+  "data_structure": "4-slot buckets + localized alternate-range kicks",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4265750711864459526"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/indexing/vacuum-filter-dyn",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

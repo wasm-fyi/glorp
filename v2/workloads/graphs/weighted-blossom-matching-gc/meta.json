@@ -1,0 +1,49 @@
+{
+  "name": "weighted-blossom-matching-gc",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Solves minimum-weight perfect matchings on general weighted graphs via Edmonds' primal-dual LP blossom shrinking and expansion.",
+  "algorithm": "General graph min-weight perfect matching",
+  "data_structure": "Dual-variable blossom hierarchy, slack priority queue and primal-dual",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14554539239862143788"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphs/weighted-blossom-matching",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

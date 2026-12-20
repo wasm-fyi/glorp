@@ -1,0 +1,47 @@
+{
+  "name": "icp-point-to-point-svd-gc",
+  "category": "Robotics, Control & SLAM",
+  "description": "Aligns 3D depth-camera scans iteratively via nearest-neighbor matching and SIMD cross-covariance SVD.",
+  "algorithm": "Besl-McKay SVD point-to-point ICP registration",
+  "data_structure": "KD-tree point correspondences and 3x3 SVD solver",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7679478379005923506"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/robotics/icp-point-to-point-svd-native-mvp",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

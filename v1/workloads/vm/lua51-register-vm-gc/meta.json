@@ -1,0 +1,45 @@
+{
+  "name": "lua51-register-vm-gc",
+  "description": "Lua 5.1 32-bit register-based bytecode VM featuring .luac binary chunk dump/undump, open-addressing hybrid array/hash tables with Brent-style main-position chaining, metatables (__index/__newindex/__add/__mul/__call), open/closed lexical upvalues, and incremental tri-color mark-and-sweep GC with write barriers.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasmfyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4704276600712921090"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/vm/lua51-register-vm",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

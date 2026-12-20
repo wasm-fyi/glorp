@@ -1,0 +1,45 @@
+{
+  "name": "ym2612-fm-opn2-gc",
+  "description": "Yamaha YM2612 OPN2 6-channel FM synthesizer emulator implementing 4-operator phase-modulation trees across all 8 connection algorithms, 1KB log-sin/exp lookup tables, ADSR envelope generator, LFO vibrato/tremolo, Ch6 DAC mode, and 9-bit per-channel DAC output.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasmfyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8063829896769872967"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/emulators/ym2612-fm-opn2",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

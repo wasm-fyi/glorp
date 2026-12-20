@@ -1,0 +1,49 @@
+{
+  "name": "gmres-restarted-arnoldi-gc",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Minimizes Euclidean residuals over m-dimensional Krylov subspaces for general nonsymmetric sparse systems using incremental Givens rotations.",
+  "algorithm": "Restarted GMRES(m) with Givens Hessenberg",
+  "data_structure": "CSR operator, m-column Arnoldi basis and upper triangular R",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13521682991103000953"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/gmres-restarted-arnoldi",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

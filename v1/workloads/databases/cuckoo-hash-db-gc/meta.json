@@ -1,0 +1,47 @@
+{
+  "name": "cuckoo-hash-db-gc",
+  "category": "Databases & Storage",
+  "description": "4-way bucketized Cuckoo hash key-value index using breadth-first shortest eviction paths and a small overflow stash for >95% load factors.",
+  "algorithm": "4-way bucketized Cuckoo + BFS eviction path",
+  "data_structure": "Dual-hash 4-slot buckets + 16-entry overflow stash",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18339415912214755244"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/databases/cuckoo-hash-db-native-mvp",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "chromatic-poly-deletion-gc",
+  "category": "Graph Algorithms",
+  "description": "Computes exact chromatic polynomials P(G, k) of dense graphs via memoized edge deletion-contraction with biconnected splitting.",
+  "algorithm": "Memoized deletion-contraction chromatic poly",
+  "data_structure": "Canonical adjacency bitmask cache and degree-1 tree base collapse",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2104236517"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/graphs/chromatic-poly-deletion-native-mvp",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

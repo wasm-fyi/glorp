@@ -1,0 +1,40 @@
+{
+  "name": "document-edit-path-go-wasm1-gc",
+  "description": "Weighted edit distance and edit-script reconstruction for document revisions.",
+  "category": "Cross-Compiler Suites",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "document-edit-path",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "594885"
+  ],
+  "license": "MIT",
+  "derived_from_workload": "v1/cross-compiler/document-edit-path-go-wasm1",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

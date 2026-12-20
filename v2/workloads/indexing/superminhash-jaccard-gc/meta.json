@@ -1,0 +1,49 @@
+{
+  "name": "superminhash-jaccard-gc",
+  "category": "Indexing",
+  "description": "Ertl SuperMinHash producing unbiased Jaccard similarity signatures in a single permutation pass with lower variance than standard MinHash.",
+  "algorithm": "Unbiased 1-perm SuperMinHash LSH estimator",
+  "data_structure": "Fisher-Yates shuffled register array + J-estimation",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13638339741633250672"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/indexing/superminhash-jaccard",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "xochip-vm-gc",
+  "description": "XO-CHIP virtual machine with 64KB RAM, 16-bit extended addressing (F000 NNNN with 4-byte conditional skips), 4-color dual 128x64 bitplanes (FN01/00DN/00CN/00FB/00FC), range load/store (5XY2/5XY3), and 16-byte pitch-programmable audio pattern synthesis (F002/FX3A).",
+  "category": "CPU & Hardware Emulators",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasmfyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13994722232369740843"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/emulators/xochip-vm-native-wasm2",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

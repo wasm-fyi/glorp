@@ -1,0 +1,47 @@
+{
+  "name": "pbr-cook-torrance-ggx-gc",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Physically Based Rendering (PBR) surface shader implementing Trowbridge-Reitz GGX normal distribution, height-correlated Smith shadowing, and energy compensation.",
+  "algorithm": "Cook-Torrance GGX NDF, Smith-G & Schlick Fresnel",
+  "data_structure": "Metallic-roughness PBR material + multi-light eval",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10998610504933559479"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/rendering3d/pbr-cook-torrance-ggx-native-mvp",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "cache-invalidation-fixed-point-go-wasm2-gc",
+  "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+  "category": "Cross-Compiler Suites",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "cache-invalidation-fixed-point",
+  "upstream": [
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "complexity": "mega",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3275427"
+  ],
+  "license": "MIT",
+  "derived_from_workload": "v2/cross-compiler/cache-invalidation-fixed-point-go-wasm2",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

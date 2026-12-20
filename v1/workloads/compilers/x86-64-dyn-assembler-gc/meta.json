@@ -1,0 +1,45 @@
+{
+  "description": "x86-64 dynamic machine-code assembler supporting REX prefixes, ModRM/SIB addressing edge cases (RSP/R12, RBP/R13, scaled index, RIP-relative), label fixup backpatching, ISA golden byte verification, and full instruction boundary decoding.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18003542473861916958"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "x86-64-dyn-assembler-gc",
+  "derived_from_workload": "v1/compilers/x86-64-dyn-assembler",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ],
+  "complexity": "medium"
+}

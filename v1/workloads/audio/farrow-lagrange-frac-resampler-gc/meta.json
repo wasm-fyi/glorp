@@ -1,0 +1,45 @@
+{
+  "name": "farrow-lagrange-frac-resampler-gc",
+  "description": "Continuously resamples 4-channel audio with time-varying pitch-sweep ratios using a 3rd-order Lagrange Farrow polynomial decomposition, nested Horner evaluation, and SIMD128 vectorization.",
+  "category": "Audio Synthesis & DSP",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2494118295"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/audio/farrow-lagrange-frac-resampler-native-mvp",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

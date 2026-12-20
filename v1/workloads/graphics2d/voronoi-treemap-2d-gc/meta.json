@@ -1,0 +1,47 @@
+{
+  "name": "voronoi-treemap-2d-gc",
+  "category": "2D Graphics & Rendering",
+  "description": "Weighted Voronoi Treemap layout engine clipping convex polygonal hierarchies via power-diagram half-planes to match target hierarchical areas.",
+  "algorithm": "Power-diagram weighted Voronoi treemap layout",
+  "data_structure": "Laguerre-Voronoi half-plane clipper + weight optimizer",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3499852096749518856"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/graphics2d/voronoi-treemap-2d-native-mvp",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

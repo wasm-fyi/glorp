@@ -1,0 +1,49 @@
+{
+  "name": "pbd-tetrahedral-volume-soft-gc",
+  "category": "Physics & Simulation",
+  "description": "Preserves incompressible volume in squishy soft-body meshes under extreme squash-and-stretch deformations.",
+  "algorithm": "PBD signed tetrahedral volume conservation solver",
+  "data_structure": "Indexed tetrahedron vertex array and rest-volume inv",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16709064125378979718"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/physics/pbd-tetrahedral-volume-soft",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

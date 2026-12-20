@@ -1,0 +1,42 @@
+{
+  "name": "associative-cache-writeback-go-wasm2-gc",
+  "description": "Replays tiled memory traffic through a four-way write-back cache with per-set tree pseudo-LRU.",
+  "category": "Cross-Compiler Suites",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "associative-cache-writeback",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9830096"
+  ],
+  "license": "MIT",
+  "derived_from_workload": "v2/cross-compiler/associative-cache-writeback-go-wasm2",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

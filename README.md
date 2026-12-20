@@ -33,12 +33,12 @@ It uses **dozens of real open-source libraries** separated into specific Wasm 1.
 
 | Tier | Wasm Spec | Workloads | Languages | Compiled `.wasm` | Median / Max Size | Spec Opcode Coverage |
 |---|---|---:|---:|---:|---:|---|
-| `v1/` | Wasm 1.0 (MVP) | 3,463 | 27 | 67.6 MiB | 3.6 KiB / 5.1 MiB | **171/171 (100%)** MVP |
-| `v2/` | Wasm 2.0 | 3,464 | 28 | 95.4 MiB | 10.1 KiB / 5.1 MiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
+| `v1/` | Wasm 1.0 (MVP) | 3,619 | 27 | 360.5 MiB | 4.0 KiB / 5.1 MiB | **171/171 (100%)** MVP |
+| `v2/` | Wasm 2.0 | 3,620 | 28 | 388.0 MiB | 11.0 KiB / 5.1 MiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
 | `v3/` | Wasm 3.0 | 3,463 | 22 | 103.1 MiB | 12.7 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
-| **Total** | **1.0 + 2.0 + 3.0** | **10,390** | **37** | **266.1 MiB** | **342 B – 5.1 MiB** | **100% across all 3 tiers · 33 domains · 38 primary backend families** |
+| **Total** | **1.0 + 2.0 + 3.0** | **10,702** | **37** | **851.6 MiB** | **342 B – 5.1 MiB** | **100% across all 3 tiers · 33 domains · 38 primary backend families** |
 
-The corpus includes 5,181 ports across 115 cross-compiler groups, 101 Vivi workloads and 6 compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
+The corpus includes 5,246 ports across 115 cross-compiler groups, 101 Vivi workloads and 6 compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
 
 ## Languages
 
@@ -52,7 +52,7 @@ The corpus includes 5,181 ports across 115 cross-compiler groups, 101 Vivi workl
 | D | Systems language built here with LDC’s BetterC profile. | 257 | 281 | 303 | 841 | 445 B–950.2 KiB |
 | Dart | Application language with a WasmGC backend. | 0 | 0 | 101 | 101 | 5.1 KiB–6.5 KiB |
 | Fortran | Numerical computing language built here with LFortran. | 115 | 0 | 0 | 115 | 1.2 KiB–2.5 KiB |
-| Go | Go compiled with the standard gc toolchain and WASI reactor runtime. | 1 | 1 | 0 | 2 | 5,378,381–5,383,560 B |
+| Go | Go compiled with the standard gc toolchain and WASI reactor runtime. | 157 | 157 | 0 | 314 | 1.8 MiB–5.1 MiB |
 | Go (TinyGo) | Go compiled with TinyGo for freestanding Wasm. | 251 | 208 | 0 | 459 | 1.1 KiB–227.0 KiB |
 | Grain | Functional language designed for WebAssembly. | 109 | 108 | 99 | 316 | 99.3 KiB–128.9 KiB |
 | Haskell | Pure functional language compiled with GHC’s WebAssembly backend. | 0 | 1 | 0 | 1 | 1.2 MiB |

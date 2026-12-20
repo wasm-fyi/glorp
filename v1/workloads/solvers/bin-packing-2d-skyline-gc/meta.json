@@ -1,0 +1,47 @@
+{
+  "name": "bin-packing-2d-skyline-gc",
+  "description": "Packs 2D sprite rectangles tightly into power-of-two texture atlases using Skyline bottom-left placement with waste-rect reclamation.",
+  "category": "solvers",
+  "algorithm": "2D Guillotine & Skyline texture atlas packer",
+  "data_structure": "Skyline height-segment list with waste-map best-short-side fit",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11319251775359850081"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/solvers/bin-packing-2d-skyline-native-mvp",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

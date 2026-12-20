@@ -1,0 +1,47 @@
+{
+  "name": "meshlet-cull-cluster-gc",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Mesh-shader-style 64-vertex/124-triangle meshlet culler rejecting backfacing clusters via normal cones and bounding spheres before rasterization.",
+  "algorithm": "64-vtx/124-tri meshlet cone-normal & frustum cull",
+  "data_structure": "Packed meshlet bounds + normal-cone cluster table",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12643688802854141795"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/rendering3d/meshlet-cull-cluster-native-mvp",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

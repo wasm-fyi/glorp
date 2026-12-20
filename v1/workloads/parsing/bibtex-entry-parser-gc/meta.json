@@ -1,0 +1,47 @@
+{
+  "name": "bibtex-entry-parser-gc",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses BibTeX bibliography files handling nested `{...}`/\"...\" field values, `#` string concatenation, and `@string` macros.",
+  "algorithm": "BibTeX `@article`/`@inproceedings` brace-balanced field parser",
+  "data_structure": "Brace-depth counter, `@string` macro table, and `and`-separated author splitter",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9875533714621545093"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/parsing/bibtex-entry-parser-native-mvp",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

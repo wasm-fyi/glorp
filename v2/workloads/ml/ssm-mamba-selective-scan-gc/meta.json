@@ -1,0 +1,47 @@
+{
+  "name": "ssm-mamba-selective-scan-gc",
+  "description": "Executes a 4-layer Mamba S6 selective state-space sequence model with causal Conv1D, SiLU gating, ZOH discretization, and verified sequential/parallel prefix selective scans.",
+  "category": "Machine Learning & AI",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3682058962309318098"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/ml/ssm-mamba-selective-scan-native-wasm2",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "airfield-baggage-carousel-batching-go-wasm1-gc",
+  "description": "Assigns transit baggage to neighboring carousels using bounded lot capacity and inter-terminal exchange.",
+  "category": "Cross-Compiler Suites",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "airfield-baggage-carousel-batching",
+  "upstream": [
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "complexity": "medium",
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4957920"
+  ],
+  "license": "MIT",
+  "derived_from_workload": "v1/cross-compiler/airfield-baggage-carousel-batching-go-wasm1",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

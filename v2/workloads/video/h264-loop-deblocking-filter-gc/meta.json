@@ -1,0 +1,49 @@
+{
+  "name": "h264-loop-deblocking-filter-gc",
+  "category": "Video Codecs & Processing",
+  "description": "Smooths block-boundary quantization discontinuities selectively while preserving true high-contrast image edges.",
+  "algorithm": "Boundary-strength adaptive H.264 deblocking filter",
+  "data_structure": "4x4 edge bS table and alpha/beta threshold LUT",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2948118475"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/video/h264-loop-deblocking-filter",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

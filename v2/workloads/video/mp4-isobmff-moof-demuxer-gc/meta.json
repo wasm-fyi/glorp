@@ -1,0 +1,47 @@
+{
+  "name": "mp4-isobmff-moof-demuxer-gc",
+  "description": "Parses fragmented MP4 (ISOBMFF) boxes in streaming chunks using a hierarchical box cursor stack and sample offset table to extract codec init segments, sample timing, keyframes, and payload CRCs.",
+  "category": "Video Codecs & Processing",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16589900301313408561"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/video/mp4-isobmff-moof-demuxer-native-wasm2",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

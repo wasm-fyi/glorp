@@ -1,0 +1,45 @@
+{
+  "description": "Havlak/Tarjan reducible and irreducible loop-nesting forest builder with DFS subtree intervals, union-find loop header compression, non-reducible multi-entry edge classification, and canonical loop-hierarchy verification.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4890829700343240284"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "tarjan-loop-nesting-gc",
+  "derived_from_workload": "v1/compilers/tarjan-loop-nesting",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ],
+  "complexity": "medium"
+}

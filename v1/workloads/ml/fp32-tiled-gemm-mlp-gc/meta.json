@@ -1,0 +1,47 @@
+{
+  "name": "fp32-tiled-gemm-mlp-gc",
+  "category": "Machine Learning Inference",
+  "description": "Evaluates a 4-layer dense fp32 MLP with tanh-approximated GELU activations using L1-tiled matrix multiplication.",
+  "algorithm": "Cache-blocked fp32 GEMM MLP with GELU",
+  "data_structure": "Row-major activation buffers and 4x8 packed weight panels",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5480560759516236414"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/ml/fp32-tiled-gemm-mlp-native-mvp",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

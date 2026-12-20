@@ -1,0 +1,49 @@
+{
+  "name": "monotone-sweep-tri-gc",
+  "category": "2D Graphics & Rendering",
+  "description": "Plane-sweep polygon triangulator splitting arbitrary polygons into y-monotone chains at split/merge vertices before linear-time triangulation.",
+  "algorithm": "Garey-Johnson O(n log n) monotone sweep tri",
+  "data_structure": "Helper-vertex BST + y-monotone stack triangulator",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1688875072028676"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphics2d/monotone-sweep-tri",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

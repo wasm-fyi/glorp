@@ -1,0 +1,49 @@
+{
+  "name": "mna-spice-circuit-transient-gc",
+  "category": "Physics & Simulation",
+  "description": "Simulates analog audio/power circuits with diodes and MOSFETs via trapezoidal integration and MNA matrices.",
+  "algorithm": "Modified Nodal Analysis nonlinear SPICE transient",
+  "data_structure": "Sparse stamp Jacobian and Newton-Raphson LU solver",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "Go standard library (math, encoding/binary, hash/fnv)",
+      "version": "1.26.0",
+      "repository": "https://github.com/golang/go",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8320614546103238406"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/physics/mna-spice-circuit-transient",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

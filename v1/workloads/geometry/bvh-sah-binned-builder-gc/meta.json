@@ -1,0 +1,45 @@
+{
+  "name": "bvh-sah-binned-builder-gc",
+  "description": "Builds high-ray-throughput Bounding Volume Hierarchies (SoA BVH2 and collapsed 4-wide SoA BVH4) using 16-bin Surface Area Heuristic sweeps, bulk-memory stable partitioning, leaf-contiguous triangle reordering, and verified 4-wide ray-AABB + Moller-Trumbore ray tracing.",
+  "category": "Computational Geometry",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9780255486279227695"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/geometry/bvh-sah-binned-builder-native-mvp",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

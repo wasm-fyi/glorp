@@ -1,0 +1,49 @@
+{
+  "name": "csc-spmv-transpose-gc",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Performs column-oriented sparse matrix-vector multiplication and half-count CSR-to-CSC transposition in linear time.",
+  "algorithm": "Compressed Sparse Column (CSC) SpMV & transpose",
+  "data_structure": "CSC col_ptr, row_idx, values and scatter workspace",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3263870525"
+  ],
+  "license": "MIT",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/csc-spmv-transpose",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}
