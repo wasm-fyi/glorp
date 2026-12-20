@@ -10,24 +10,24 @@
   "calls_per_instance": 2,
   "memory_probe": null,
   "total": {
-    "passed": 12033,
+    "passed": 12332,
     "failed": 0
   },
   "tiers": {
     "v1": {
-      "passed": 3997,
+      "passed": 4060,
       "failed": 0
     },
     "v2": {
-      "passed": 4024,
+      "passed": 4115,
       "failed": 0
     },
     "v3": {
-      "passed": 4012,
+      "passed": 4157,
       "failed": 0
     }
   },
-  "passed_inventory_sha256": "b519377c0332efefb3dfa8472f42fdb1b70344a9a5c7fa8136d355c33c2d5ad2",
+  "passed_inventory_sha256": "24fd530f29754e2b88849ca83053e09a946f080dc7cca3721d3957633f9c4664",
   "compiler_declarations": {
     "llvm-zig": {
       "Zig 0.17.1 (LLVM backend), scalar MVP profile": 67,
@@ -1812,6 +1812,14 @@
       "nim 2.4.4 (--cpu:wasm32 --os:standalone --mm:none) + clang 23.1.7 (-O3 -mtail-call -mmultivalue) + wasm-merge (try_table, tail-call, multivalue)": 1,
       "clang++ 23.1.7 (wasm32, -std=c++20 -Os -mtail-call -mbulk-memory -msign-ext)": 1
     },
+    "fpc-native": {
+      "Free Pascal 3.3.1 413000c and Binaryen 130": 297
+    },
+    "llvm-swift": {
+      "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130": 97,
+      "Swift 6.3.3 with bundled Clang and LLD 23.1.7": 243,
+      "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7": 23
+    },
     "v-native": {
       "V 0.5.3 c5e0272 and Binaryen 130": 42,
       "V 0.5.3 c5e0272 and Binaryen 130 + Binaryen 130": 115,
@@ -2453,13 +2461,6 @@
     "onyx-native": {
       "onyx v2611-beta": 179
     },
-    "fpc-native": {
-      "Free Pascal 3.3.1 413000c and Binaryen 130": 231
-    },
-    "llvm-swift": {
-      "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130": 67,
-      "Swift 6.3.3 with bundled Clang and LLD 23.1.7": 222
-    },
     "teavm-wasm-linear": {
       "TeaVM 0.11.0 linear-memory backend, JDK 21.0.13.1, Maven 3.9.12 and Binaryen 130": 226
     },
@@ -2486,6 +2487,9 @@
     "mono-aot-wasm": {
       ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130": 2
     },
+    "ghc-native": {
+      "GHC 9.14.1.20261206 and Binaryen 130": 106
+    },
     "porffor-native": {
       "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130 / exception-free direct emission with Binaryen 130": 110,
       "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130": 100
@@ -2493,21 +2497,21 @@
     "wa-native": {
       "wa v1.8.0": 115
     },
-    "ghc-native": {
-      "GHC 9.14.1.20261206 and Binaryen 130": 62
-    },
     "motoko-moc": {
       "moc 2.3.1 + Binaryen 130 / memory64 and table64 lowering with Binaryen 130": 99,
       "moc 2.3.1 + Binaryen 130": 100
     },
     "hoot-wasmgc": {
-      "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130": 115
+      "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130": 148
     },
     "j2wasm-gc": {
-      "J2Wasm c11ce131978d": 116
+      "J2Wasm c11ce131978d": 149
     },
     "scalajs-wasm-gc": {
-      "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7": 115
+      "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7": 134
+    },
+    "wasocaml-native": {
+      "Wasocaml 901f9556cf6a and Binaryen 130": 131
     },
     "dart2wasm-gc": {
       "Dart SDK 3.14.3 (dart2wasm standalone) + wasm-tools 1.260.0": 101
@@ -2524,9 +2528,6 @@
     },
     "wado-native": {
       "wado 0.0.55 + Binaryen 130": 101
-    },
-    "wasocaml-native": {
-      "Wasocaml 901f9556cf6a and Binaryen 130": 101
     }
   },
   "failures": []

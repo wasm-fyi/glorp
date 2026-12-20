@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "1.0",
   "mvp_validated": true,
-  "generated_at": "2026-12-20T08:01:10.999Z",
-  "count": 3997,
-  "total_bytes": 385997511,
+  "generated_at": "2026-12-20T08:42:21.480Z",
+  "count": 4060,
+  "total_bytes": 387966359,
   "categories": [
     "audio",
     "bioinformatics",
@@ -192,6 +192,91 @@
       "license": "MIT",
       "bytes": 5450,
       "sha256": "aeba15421e89df65ece6c01ddbc76d65880359209d3d073e5ee4c79cf08e94e7"
+    },
+    {
+      "id": "audio/audio-sidechain-control-pascal",
+      "name": "audio-sidechain-control-pascal",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Compresses sampled audio with a sidechain detector and separate attack and release weights.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "audio-sidechain-control",
+      "derived_from_workload": "v1/audio/audio-sidechain-control-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/audio-sidechain-control-pascal/out.wasm",
+      "source": "workloads/audio/audio-sidechain-control-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6280277"
+      ],
+      "license": "MIT",
+      "bytes": 58377,
+      "sha256": "f72b1c44df2d326ff67326ebd20c2ab03eefa18a4c4e671a705df92c912d8cf2"
+    },
+    {
+      "id": "audio/audio-sidechain-control-swift",
+      "name": "audio-sidechain-control-swift",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Compresses sampled audio with a sidechain detector and separate attack and release weights.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "audio-sidechain-control",
+      "derived_from_workload": "v1/audio/audio-sidechain-control-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/audio-sidechain-control-swift/out.wasm",
+      "source": "workloads/audio/audio-sidechain-control-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6280277"
+      ],
+      "license": "MIT",
+      "bytes": 780,
+      "sha256": "209727b5e56830530377bffe0ed8896d384a311d5d05a8a3dbc9edf3323ac1b2"
     },
     {
       "id": "audio/audio-sidechain-control-v",
@@ -432,6 +517,91 @@
       "license": "MIT",
       "bytes": 7123,
       "sha256": "96fc4b30960fd833ab39cbd0c091fc6a236d1f0f7a0824421bcb53759b7a2b51"
+    },
+    {
+      "id": "audio/constellation-demodulator-pascal",
+      "name": "constellation-demodulator-pascal",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Compensates 16-QAM pilot offsets and classifies received symbols by nearest constellation point.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "constellation-demodulator",
+      "derived_from_workload": "v1/audio/constellation-demodulator-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/constellation-demodulator-pascal/out.wasm",
+      "source": "workloads/audio/constellation-demodulator-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11574698"
+      ],
+      "license": "MIT",
+      "bytes": 58887,
+      "sha256": "19bcbe67e77cde27d7d369110fcec558f0304eb5bf0d35b0b2ef86a1851145c6"
+    },
+    {
+      "id": "audio/constellation-demodulator-swift",
+      "name": "constellation-demodulator-swift",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Compensates 16-QAM pilot offsets and classifies received symbols by nearest constellation point.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "constellation-demodulator",
+      "derived_from_workload": "v1/audio/constellation-demodulator-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/constellation-demodulator-swift/out.wasm",
+      "source": "workloads/audio/constellation-demodulator-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11574698"
+      ],
+      "license": "MIT",
+      "bytes": 1167,
+      "sha256": "54d435787ddc95d27906e5958ef41db88074f36932eff93beb65b15624f116bb"
     },
     {
       "id": "audio/constellation-demodulator-v",
@@ -2413,6 +2583,91 @@
       "license": "MIT",
       "bytes": 4899,
       "sha256": "f596df64a5dd6a6b75b8f90b8613fed0bdcba0a1e00a886c071a610cddcbd605"
+    },
+    {
+      "id": "audio/schroeder-audio-pascal",
+      "name": "schroeder-audio-pascal",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Processes a synthesized audio track using two comb filters and an all-pass diffuser.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "schroeder-audio",
+      "derived_from_workload": "v1/audio/schroeder-audio-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/schroeder-audio-pascal/out.wasm",
+      "source": "workloads/audio/schroeder-audio-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5343638"
+      ],
+      "license": "MIT",
+      "bytes": 58476,
+      "sha256": "c518dc4a940d51e6c5c9c00efd95dc65281bc83004e99e1d4d58689730629851"
+    },
+    {
+      "id": "audio/schroeder-audio-swift",
+      "name": "schroeder-audio-swift",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Processes a synthesized audio track using two comb filters and an all-pass diffuser.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "schroeder-audio",
+      "derived_from_workload": "v1/audio/schroeder-audio-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/schroeder-audio-swift/out.wasm",
+      "source": "workloads/audio/schroeder-audio-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5343638"
+      ],
+      "license": "MIT",
+      "bytes": 769,
+      "sha256": "08f2f86f38bbe7e2bb88f9a4fc230e6634ef5dc331eb6a24968e203b0d385461"
     },
     {
       "id": "audio/schroeder-audio-v",
@@ -7940,6 +8195,91 @@
       "license": "MIT",
       "bytes": 2406,
       "sha256": "244a261d24bd069de7b39fb2daea3983c48e5a30ac191b34bf04ef0fc93f4c03"
+    },
+    {
+      "id": "compression/packbits-raster-row-pascal",
+      "name": "packbits-raster-row-pascal",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression",
+      "description": "Encodes raster scanlines with PackBits literal and repeated packets and validates the decoded rows.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "packbits-raster-row",
+      "derived_from_workload": "v1/compression/packbits-raster-row-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/packbits-raster-row-pascal/out.wasm",
+      "source": "workloads/compression/packbits-raster-row-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14307030"
+      ],
+      "license": "MIT",
+      "bytes": 59563,
+      "sha256": "ccb50ab87418a051878cc5e1eb68b3811b53d6be83aed7fb694f08327cbff6a6"
+    },
+    {
+      "id": "compression/packbits-raster-row-swift",
+      "name": "packbits-raster-row-swift",
+      "family": "compression",
+      "kind": "workload",
+      "category": "Compression",
+      "description": "Encodes raster scanlines with PackBits literal and repeated packets and validates the decoded rows.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "packbits-raster-row",
+      "derived_from_workload": "v1/compression/packbits-raster-row-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compression/packbits-raster-row-swift/out.wasm",
+      "source": "workloads/compression/packbits-raster-row-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14307030"
+      ],
+      "license": "MIT",
+      "bytes": 1966,
+      "sha256": "9ce2cede4c96eaf744bab606e24c21ea8b509a52e514aae3f4a676c9290566d6"
     },
     {
       "id": "compression/packbits-raster-row-v",
@@ -110794,6 +111134,91 @@
       "sha256": "d8af7861d4afab482df51ec2ab800dc202cc3f33806e958e083324aa8951dfc0"
     },
     {
+      "id": "databases/bounded-clock-cache-pascal",
+      "name": "bounded-clock-cache-pascal",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases & Query Engines",
+      "description": "Runs a write-back page cache with a rotating second-chance eviction policy.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bounded-clock-cache",
+      "derived_from_workload": "v1/databases/bounded-clock-cache-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/bounded-clock-cache-pascal/out.wasm",
+      "source": "workloads/databases/bounded-clock-cache-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9027347"
+      ],
+      "license": "MIT",
+      "bytes": 58492,
+      "sha256": "a9c8f6009697dfd276e382eeca4f62b1574b94ff2b1d1738c2b9f9c7797d84d5"
+    },
+    {
+      "id": "databases/bounded-clock-cache-swift",
+      "name": "bounded-clock-cache-swift",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases & Query Engines",
+      "description": "Runs a write-back page cache with a rotating second-chance eviction policy.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bounded-clock-cache",
+      "derived_from_workload": "v1/databases/bounded-clock-cache-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/bounded-clock-cache-swift/out.wasm",
+      "source": "workloads/databases/bounded-clock-cache-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9027347"
+      ],
+      "license": "MIT",
+      "bytes": 715,
+      "sha256": "ef421d0f2287c138a8082accc5b9b57e697d9b1d72cbc68cf779e8f9e4c1230a"
+    },
+    {
       "id": "databases/bounded-clock-cache-v",
       "name": "bounded-clock-cache-v",
       "family": "databases",
@@ -111430,6 +111855,91 @@
       "license": "MIT",
       "bytes": 8465,
       "sha256": "9162151858b8bfb89610d2344f0efb990581bd734e5eb49a3b832efe12f4493b"
+    },
+    {
+      "id": "databases/first-fit-sector-allocation-pascal",
+      "name": "first-fit-sector-allocation-pascal",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases & Query Engines",
+      "description": "Allocates first-fit contiguous sectors for resized and deleted records on a bounded storage volume.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "first-fit-sector-allocation",
+      "derived_from_workload": "v1/databases/first-fit-sector-allocation-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/first-fit-sector-allocation-pascal/out.wasm",
+      "source": "workloads/databases/first-fit-sector-allocation-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14245480"
+      ],
+      "license": "MIT",
+      "bytes": 58680,
+      "sha256": "e7f758d3872fca215e0a7ffb24fb7b5db8cf8e10466174d95552f1a90b1f4045"
+    },
+    {
+      "id": "databases/first-fit-sector-allocation-swift",
+      "name": "first-fit-sector-allocation-swift",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases & Query Engines",
+      "description": "Allocates first-fit contiguous sectors for resized and deleted records on a bounded storage volume.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "first-fit-sector-allocation",
+      "derived_from_workload": "v1/databases/first-fit-sector-allocation-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/first-fit-sector-allocation-swift/out.wasm",
+      "source": "workloads/databases/first-fit-sector-allocation-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14245480"
+      ],
+      "license": "MIT",
+      "bytes": 1027,
+      "sha256": "53a2d3249eaffcb00efb92f239c9ef807c81572f5bfa08956e24427f19007cdd"
     },
     {
       "id": "databases/first-fit-sector-allocation-v",
@@ -113260,6 +113770,91 @@
       "sha256": "306cf46a71a8fa92dea839c8e7e01fdaa4404b680d26e9917e46c360f5ebec00"
     },
     {
+      "id": "dataprocessing/duplex-imposition-pascal",
+      "name": "duplex-imposition-pascal",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Imposes multi-signature booklets for duplex printing with blank padding and binding orientation.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "duplex-imposition",
+      "derived_from_workload": "v1/dataprocessing/duplex-imposition-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/duplex-imposition-pascal/out.wasm",
+      "source": "workloads/dataprocessing/duplex-imposition-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4869997"
+      ],
+      "license": "MIT",
+      "bytes": 59233,
+      "sha256": "75a408567d40e2564ebb94746da89c8ae242b5904909deaaaa97324f32214fd8"
+    },
+    {
+      "id": "dataprocessing/duplex-imposition-swift",
+      "name": "duplex-imposition-swift",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Imposes multi-signature booklets for duplex printing with blank padding and binding orientation.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "duplex-imposition",
+      "derived_from_workload": "v1/dataprocessing/duplex-imposition-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/duplex-imposition-swift/out.wasm",
+      "source": "workloads/dataprocessing/duplex-imposition-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4869997"
+      ],
+      "license": "MIT",
+      "bytes": 1143,
+      "sha256": "1d9eb9dcc0b00f2a9c2aa11f868c3f844ec667166ff0e84bca5b89ea0bfefa74"
+    },
+    {
       "id": "dataprocessing/duplex-imposition-v",
       "name": "duplex-imposition-v",
       "family": "dataprocessing",
@@ -113298,6 +113893,91 @@
       "license": "MIT",
       "bytes": 5298,
       "sha256": "57971db5fd20b01710fdc9f116f5be87f9acc2baf9ee9b30a7d148d36b42b217"
+    },
+    {
+      "id": "dataprocessing/gate-local-time-resolve-pascal",
+      "name": "gate-local-time-resolve-pascal",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Resolves gate booking slots through daylight-saving gaps and repeated local clock minutes.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "gate-local-time-resolve",
+      "derived_from_workload": "v1/dataprocessing/gate-local-time-resolve-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/gate-local-time-resolve-pascal/out.wasm",
+      "source": "workloads/dataprocessing/gate-local-time-resolve-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3089187"
+      ],
+      "license": "MIT",
+      "bytes": 58762,
+      "sha256": "8f10f9111d605aff8f281a488260f4d963bd8fdc6292c38a575d2b4bbb99ad02"
+    },
+    {
+      "id": "dataprocessing/gate-local-time-resolve-swift",
+      "name": "gate-local-time-resolve-swift",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Resolves gate booking slots through daylight-saving gaps and repeated local clock minutes.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "gate-local-time-resolve",
+      "derived_from_workload": "v1/dataprocessing/gate-local-time-resolve-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/gate-local-time-resolve-swift/out.wasm",
+      "source": "workloads/dataprocessing/gate-local-time-resolve-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3089187"
+      ],
+      "license": "MIT",
+      "bytes": 648,
+      "sha256": "4e179f45c0d58d3468a4fe951905f3a0959be54050245cbe2a9e536e499d3f26"
     },
     {
       "id": "dataprocessing/gate-local-time-resolve-v",
@@ -113340,6 +114020,91 @@
       "sha256": "3dd83ebb7f789848151f3ffe2ec7994d54957c57e77e78c79fcacf7d0cd355ab"
     },
     {
+      "id": "dataprocessing/journal-checkpoint-replay-pascal",
+      "name": "journal-checkpoint-replay-pascal",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Replays and reverses a transaction journal to answer sparse account queries at historical checkpoints.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "journal-checkpoint-replay",
+      "derived_from_workload": "v1/dataprocessing/journal-checkpoint-replay-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/journal-checkpoint-replay-pascal/out.wasm",
+      "source": "workloads/dataprocessing/journal-checkpoint-replay-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6237245"
+      ],
+      "license": "MIT",
+      "bytes": 58450,
+      "sha256": "058d0baec4b0c4cbfeeb1afa5d23194558d85f1c8a7c648fd376f6eefd8deac6"
+    },
+    {
+      "id": "dataprocessing/journal-checkpoint-replay-swift",
+      "name": "journal-checkpoint-replay-swift",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Replays and reverses a transaction journal to answer sparse account queries at historical checkpoints.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "journal-checkpoint-replay",
+      "derived_from_workload": "v1/dataprocessing/journal-checkpoint-replay-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/journal-checkpoint-replay-swift/out.wasm",
+      "source": "workloads/dataprocessing/journal-checkpoint-replay-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6237245"
+      ],
+      "license": "MIT",
+      "bytes": 1552,
+      "sha256": "07a7c805ff5abe6c9b4abddaa720899896c69b0a97a288d17555782bf600e0fb"
+    },
+    {
       "id": "dataprocessing/journal-checkpoint-replay-v",
       "name": "journal-checkpoint-replay-v",
       "family": "dataprocessing",
@@ -113378,6 +114143,91 @@
       "license": "MIT",
       "bytes": 4298,
       "sha256": "b94c5f7cb4720379905655546668cddf43446f09ba72f79b5ed255041691845e"
+    },
+    {
+      "id": "dataprocessing/lead-time-reorder-pascal",
+      "name": "lead-time-reorder-pascal",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Forecasts per-part demand and schedules carton-sized replenishment orders with variable delivery lead times.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "lead-time-reorder",
+      "derived_from_workload": "v1/dataprocessing/lead-time-reorder-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/lead-time-reorder-pascal/out.wasm",
+      "source": "workloads/dataprocessing/lead-time-reorder-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10512257"
+      ],
+      "license": "MIT",
+      "bytes": 59232,
+      "sha256": "06426fc26168d162b54ec881b84a0fc5ffd03f9bf089495d803d4a7187de4bd6"
+    },
+    {
+      "id": "dataprocessing/lead-time-reorder-swift",
+      "name": "lead-time-reorder-swift",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Forecasts per-part demand and schedules carton-sized replenishment orders with variable delivery lead times.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "lead-time-reorder",
+      "derived_from_workload": "v1/dataprocessing/lead-time-reorder-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/lead-time-reorder-swift/out.wasm",
+      "source": "workloads/dataprocessing/lead-time-reorder-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10512257"
+      ],
+      "license": "MIT",
+      "bytes": 1508,
+      "sha256": "c28211ced9d93f48c3134f16a018dcfbda0b4f645ee443c1e6b0df92c48f894b"
     },
     {
       "id": "dataprocessing/lead-time-reorder-v",
@@ -113420,6 +114270,91 @@
       "sha256": "f0b36343761485118eb37a7c2a0822874ee8206ef2569c656d18b72f191bb278"
     },
     {
+      "id": "dataprocessing/lot-expiry-dispatch-pascal",
+      "name": "lot-expiry-dispatch-pascal",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Dispatches lots of perishable inventory by nearest expiry and reconciles spoilage and unfilled orders.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "lot-expiry-dispatch",
+      "derived_from_workload": "v1/dataprocessing/lot-expiry-dispatch-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/lot-expiry-dispatch-pascal/out.wasm",
+      "source": "workloads/dataprocessing/lot-expiry-dispatch-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6569794"
+      ],
+      "license": "MIT",
+      "bytes": 59154,
+      "sha256": "397bbb20bc5407bb1a5bb877a5030ce2fbe34062c8e206a419fa0077831dd8c0"
+    },
+    {
+      "id": "dataprocessing/lot-expiry-dispatch-swift",
+      "name": "lot-expiry-dispatch-swift",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Dispatches lots of perishable inventory by nearest expiry and reconciles spoilage and unfilled orders.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "lot-expiry-dispatch",
+      "derived_from_workload": "v1/dataprocessing/lot-expiry-dispatch-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/lot-expiry-dispatch-swift/out.wasm",
+      "source": "workloads/dataprocessing/lot-expiry-dispatch-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6569794"
+      ],
+      "license": "MIT",
+      "bytes": 1260,
+      "sha256": "6fc81df81746f676f47593e2420fadd351a979dae757c9d9174567e5d64e7ace"
+    },
+    {
       "id": "dataprocessing/lot-expiry-dispatch-v",
       "name": "lot-expiry-dispatch-v",
       "family": "dataprocessing",
@@ -113458,6 +114393,91 @@
       "license": "MIT",
       "bytes": 6129,
       "sha256": "3f72f05ea8f9bd1d47fb9d975a614eaae4e4949ddf86c25d1de03671674ddda8"
+    },
+    {
+      "id": "dataprocessing/subtitle-track-resolution-pascal",
+      "name": "subtitle-track-resolution-pascal",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Resolves overlapping subtitle cues by track priority and start time and records actual caption transitions.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "subtitle-track-resolution",
+      "derived_from_workload": "v1/dataprocessing/subtitle-track-resolution-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/subtitle-track-resolution-pascal/out.wasm",
+      "source": "workloads/dataprocessing/subtitle-track-resolution-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12695949"
+      ],
+      "license": "MIT",
+      "bytes": 58360,
+      "sha256": "356e423a5ca9d5c0dd09088b40251443d8f7f4fa79363e78bbd52e1be0427f83"
+    },
+    {
+      "id": "dataprocessing/subtitle-track-resolution-swift",
+      "name": "subtitle-track-resolution-swift",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Resolves overlapping subtitle cues by track priority and start time and records actual caption transitions.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "subtitle-track-resolution",
+      "derived_from_workload": "v1/dataprocessing/subtitle-track-resolution-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/subtitle-track-resolution-swift/out.wasm",
+      "source": "workloads/dataprocessing/subtitle-track-resolution-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12695949"
+      ],
+      "license": "MIT",
+      "bytes": 691,
+      "sha256": "48967c0d9640c848b338e46ab05ed6499cab02dd73c736c973b346c34540096b"
     },
     {
       "id": "dataprocessing/subtitle-track-resolution-v",
@@ -114514,6 +115534,91 @@
       "license": "MIT",
       "bytes": 16914,
       "sha256": "858afd9685f7182dacff846b07c6109632b3a4f78ceed7860f7518502d50b8b2"
+    },
+    {
+      "id": "edge/cusum-drift-detector-pascal",
+      "name": "cusum-drift-detector-pascal",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge Routing & Policy Engines",
+      "description": "Detects sustained instrument drift with two-sided cumulative sums and a report holdoff.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "cusum-drift-detector",
+      "derived_from_workload": "v1/edge/cusum-drift-detector-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/edge/cusum-drift-detector-pascal/out.wasm",
+      "source": "workloads/edge/cusum-drift-detector-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9122958"
+      ],
+      "license": "MIT",
+      "bytes": 58376,
+      "sha256": "70e98323ccf16860521277945391d88e65c5cc168d57db3d902e62aaca4c740a"
+    },
+    {
+      "id": "edge/cusum-drift-detector-swift",
+      "name": "cusum-drift-detector-swift",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge Routing & Policy Engines",
+      "description": "Detects sustained instrument drift with two-sided cumulative sums and a report holdoff.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "cusum-drift-detector",
+      "derived_from_workload": "v1/edge/cusum-drift-detector-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/edge/cusum-drift-detector-swift/out.wasm",
+      "source": "workloads/edge/cusum-drift-detector-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9122958"
+      ],
+      "license": "MIT",
+      "bytes": 813,
+      "sha256": "6c9da1a00e6a22febb959ef617e84e703364b67627fe4806a8aebcdb5d2750c7"
     },
     {
       "id": "edge/cusum-drift-detector-v",
@@ -126832,6 +127937,91 @@
       "sha256": "da3984343bb19f22d5699764676b0a0693458c7c0e063fbd43208028e7855abf"
     },
     {
+      "id": "graphics2d/alpha-tile-compositor-pascal",
+      "name": "alpha-tile-compositor-pascal",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Composites clipped translucent views into a tile with rounded integer alpha blending.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "alpha-tile-compositor",
+      "derived_from_workload": "v1/graphics2d/alpha-tile-compositor-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/alpha-tile-compositor-pascal/out.wasm",
+      "source": "workloads/graphics2d/alpha-tile-compositor-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5638315"
+      ],
+      "license": "MIT",
+      "bytes": 58619,
+      "sha256": "9b22e88173e71acbfd3d6f296210eb3f5a24528fc63ed5b96c942095b48ff6cb"
+    },
+    {
+      "id": "graphics2d/alpha-tile-compositor-swift",
+      "name": "alpha-tile-compositor-swift",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Composites clipped translucent views into a tile with rounded integer alpha blending.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "alpha-tile-compositor",
+      "derived_from_workload": "v1/graphics2d/alpha-tile-compositor-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/alpha-tile-compositor-swift/out.wasm",
+      "source": "workloads/graphics2d/alpha-tile-compositor-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5638315"
+      ],
+      "license": "MIT",
+      "bytes": 841,
+      "sha256": "cd7d91098691715df8c95b4a6752ca90d23d3a9ff97da3af7510380f576bd4b9"
+    },
+    {
       "id": "graphics2d/alpha-tile-compositor-v",
       "name": "alpha-tile-compositor-v",
       "family": "graphics2d",
@@ -127030,6 +128220,91 @@
       "license": "MIT",
       "bytes": 5327,
       "sha256": "77d2c130d1c9d9f82d1cd684f21f107605454ce0328dd1169bf5bbec39890ec7"
+    },
+    {
+      "id": "graphics2d/caption-widow-pagination-pascal",
+      "name": "caption-widow-pagination-pascal",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Paginates laid-out paragraphs while enforcing minimum lines above and below page breaks.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "caption-widow-pagination",
+      "derived_from_workload": "v1/graphics2d/caption-widow-pagination-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/caption-widow-pagination-pascal/out.wasm",
+      "source": "workloads/graphics2d/caption-widow-pagination-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8940143"
+      ],
+      "license": "MIT",
+      "bytes": 58289,
+      "sha256": "3cacf3814c5b72561bb8f2e966cda09fba2854ff023a90f28d6e90cae52cfdef"
+    },
+    {
+      "id": "graphics2d/caption-widow-pagination-swift",
+      "name": "caption-widow-pagination-swift",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Paginates laid-out paragraphs while enforcing minimum lines above and below page breaks.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "caption-widow-pagination",
+      "derived_from_workload": "v1/graphics2d/caption-widow-pagination-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/caption-widow-pagination-swift/out.wasm",
+      "source": "workloads/graphics2d/caption-widow-pagination-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8940143"
+      ],
+      "license": "MIT",
+      "bytes": 748,
+      "sha256": "65ce987359f0c40127d51295a84d28cf16baee1885c6802dd311c45ebe9d8ca0"
     },
     {
       "id": "graphics2d/caption-widow-pagination-v",
@@ -128291,6 +129566,91 @@
       "license": "MIT",
       "bytes": 4187,
       "sha256": "c7ec2fc75332017275f3434b8bf900655425f74a2b058a7843fd6fff59421f8e"
+    },
+    {
+      "id": "graphics2d/quadtree-dirty-tile-pascal",
+      "name": "quadtree-dirty-tile-pascal",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Tracks invalidated quadtree ancestors when editing tiles across consecutive frames.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "quadtree-dirty-tile",
+      "derived_from_workload": "v1/graphics2d/quadtree-dirty-tile-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/quadtree-dirty-tile-pascal/out.wasm",
+      "source": "workloads/graphics2d/quadtree-dirty-tile-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13184415"
+      ],
+      "license": "MIT",
+      "bytes": 58433,
+      "sha256": "7422b844fc9476380320b65011b735b617f6570fbfe31ff862d025b64c90bb9d"
+    },
+    {
+      "id": "graphics2d/quadtree-dirty-tile-swift",
+      "name": "quadtree-dirty-tile-swift",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Tracks invalidated quadtree ancestors when editing tiles across consecutive frames.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "quadtree-dirty-tile",
+      "derived_from_workload": "v1/graphics2d/quadtree-dirty-tile-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/quadtree-dirty-tile-swift/out.wasm",
+      "source": "workloads/graphics2d/quadtree-dirty-tile-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13184415"
+      ],
+      "license": "MIT",
+      "bytes": 725,
+      "sha256": "882c3ec5f3395df719705b2a4459aaedf5c6b77bdce7b68c65a2563e44a5592b"
     },
     {
       "id": "graphics2d/quadtree-dirty-tile-v",
@@ -130112,6 +131472,49 @@
       "license": "MIT",
       "bytes": 24148,
       "sha256": "bc4dfc19037e5c935c8e792e740892200792eab45656b65e3a8e11cbbf4caa75"
+    },
+    {
+      "id": "graphs/graph-prereq-reduction-pascal",
+      "name": "graph-prereq-reduction-pascal",
+      "family": "graphs",
+      "kind": "workload",
+      "category": "Graph Algorithms & Network Flow",
+      "description": "Removes redundant workflow prerequisites while preserving reachability through a dependency DAG.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "graph-prereq-reduction",
+      "derived_from_workload": "v1/graphs/graph-prereq-reduction-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphs/graph-prereq-reduction-pascal/out.wasm",
+      "source": "workloads/graphs/graph-prereq-reduction-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1119940"
+      ],
+      "license": "MIT",
+      "bytes": 58853,
+      "sha256": "c3d71b7063f012c08d9f731181a15c1a03dd999cc9ecab0f8b2549e3d359d377"
     },
     {
       "id": "graphs/graph-prereq-reduction-v",
@@ -133318,6 +134721,91 @@
       "license": "MIT",
       "bytes": 1910,
       "sha256": "8bdbb49197bdfa2c2e1fd3a71b0c356b0829a5f3560a9da54807dd1b84766929"
+    },
+    {
+      "id": "image/paint-harmonic-repair-pascal",
+      "name": "paint-harmonic-repair-pascal",
+      "family": "image",
+      "kind": "workload",
+      "category": "Image Codecs & Processing",
+      "description": "Reconstructs damaged spots in scanned artwork with repeated discrete Laplace updates.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "paint-harmonic-repair",
+      "derived_from_workload": "v1/image/paint-harmonic-repair-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/image/paint-harmonic-repair-pascal/out.wasm",
+      "source": "workloads/image/paint-harmonic-repair-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7931242"
+      ],
+      "license": "MIT",
+      "bytes": 58751,
+      "sha256": "c258806fa2096cd63b4f12cac34f39d488e841d992368207c43a58ae5ee04639"
+    },
+    {
+      "id": "image/paint-harmonic-repair-swift",
+      "name": "paint-harmonic-repair-swift",
+      "family": "image",
+      "kind": "workload",
+      "category": "Image Codecs & Processing",
+      "description": "Reconstructs damaged spots in scanned artwork with repeated discrete Laplace updates.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "paint-harmonic-repair",
+      "derived_from_workload": "v1/image/paint-harmonic-repair-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/image/paint-harmonic-repair-swift/out.wasm",
+      "source": "workloads/image/paint-harmonic-repair-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7931242"
+      ],
+      "license": "MIT",
+      "bytes": 821,
+      "sha256": "3ffdf25988ff27fc6cf243e0f21d2940fb57a863fb59d7e8f28ca2a4e01b4008"
     },
     {
       "id": "image/paint-harmonic-repair-v",
@@ -139517,6 +141005,91 @@
       "sha256": "b0777613bdc4cd63876a6c6bca30afac8493ce7776a13f2b5bf012c95a704b55"
     },
     {
+      "id": "ml/detection-box-suppression-pascal",
+      "name": "detection-box-suppression-pascal",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning Inference",
+      "description": "Suppresses overlapping detection boxes by confidence and intersection-over-union.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "detection-box-suppression",
+      "derived_from_workload": "v1/ml/detection-box-suppression-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ml/detection-box-suppression-pascal/out.wasm",
+      "source": "workloads/ml/detection-box-suppression-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6897755"
+      ],
+      "license": "MIT",
+      "bytes": 59650,
+      "sha256": "857c1498476d1e874d79c2c9ea3f739db77ff36341ceaf96b87a8037a0ba291c"
+    },
+    {
+      "id": "ml/detection-box-suppression-swift",
+      "name": "detection-box-suppression-swift",
+      "family": "ml",
+      "kind": "workload",
+      "category": "Machine Learning Inference",
+      "description": "Suppresses overlapping detection boxes by confidence and intersection-over-union.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "detection-box-suppression",
+      "derived_from_workload": "v1/ml/detection-box-suppression-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ml/detection-box-suppression-swift/out.wasm",
+      "source": "workloads/ml/detection-box-suppression-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6897755"
+      ],
+      "license": "MIT",
+      "bytes": 1372,
+      "sha256": "ed1237a358e3017e9c1b3b1ae62a81087eab4fe6437ac8c7be12a07ad368c45b"
+    },
+    {
       "id": "ml/detection-box-suppression-v",
       "name": "detection-box-suppression-v",
       "family": "ml",
@@ -141616,6 +143189,91 @@
       "sha256": "7b3b834538d3d6aca57977e2210947ee674a73091697d19e1c2c58959ef88e0f"
     },
     {
+      "id": "networking/http-range-coalesce-pascal",
+      "name": "http-range-coalesce-pascal",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Normalizes bounded and suffix byte ranges and coalesces overlapping ranges for a response plan.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "http-range-coalesce",
+      "derived_from_workload": "v1/networking/http-range-coalesce-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/http-range-coalesce-pascal/out.wasm",
+      "source": "workloads/networking/http-range-coalesce-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14804276"
+      ],
+      "license": "MIT",
+      "bytes": 58773,
+      "sha256": "f6e17fe7bb53f8eb5d8ee846b86ac5c8ce3326d2ff10efe7e142c6f0c07d59ef"
+    },
+    {
+      "id": "networking/http-range-coalesce-swift",
+      "name": "http-range-coalesce-swift",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Normalizes bounded and suffix byte ranges and coalesces overlapping ranges for a response plan.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "http-range-coalesce",
+      "derived_from_workload": "v1/networking/http-range-coalesce-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/http-range-coalesce-swift/out.wasm",
+      "source": "workloads/networking/http-range-coalesce-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14804276"
+      ],
+      "license": "MIT",
+      "bytes": 932,
+      "sha256": "cdf91c5df5bfa7c9e1d4e985b8dce7a91bdbb3686a12275d8b0498e802269ff7"
+    },
+    {
       "id": "networking/http-range-coalesce-v",
       "name": "http-range-coalesce-v",
       "family": "networking",
@@ -142558,6 +144216,91 @@
       "license": "MIT",
       "bytes": 5187,
       "sha256": "1c8bd0610098e0ad0aa253682a4614b7bcf5754f2a1d17c7d93d0c0bc88e3ed2"
+    },
+    {
+      "id": "networking/replay-window-pascal",
+      "name": "replay-window-pascal",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Classifies stale and replayed datagrams across sixteen channels with 16-bit sequence number wraparound.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "replay-window",
+      "derived_from_workload": "v1/networking/replay-window-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/replay-window-pascal/out.wasm",
+      "source": "workloads/networking/replay-window-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6805872"
+      ],
+      "license": "MIT",
+      "bytes": 58219,
+      "sha256": "62231b7f36bf75ed87d7fb53fa9ca0b03863b0e8da529447a648fb1aa0c46003"
+    },
+    {
+      "id": "networking/replay-window-swift",
+      "name": "replay-window-swift",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Classifies stale and replayed datagrams across sixteen channels with 16-bit sequence number wraparound.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "replay-window",
+      "derived_from_workload": "v1/networking/replay-window-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/replay-window-swift/out.wasm",
+      "source": "workloads/networking/replay-window-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6805872"
+      ],
+      "license": "MIT",
+      "bytes": 755,
+      "sha256": "684ecdf003a95e7895d99535c63a378fc80035d6a8bb00c38110081f32216ae6"
     },
     {
       "id": "networking/replay-window-v",
@@ -147458,6 +149201,91 @@
       "sha256": "3054a24f6ba2f9195f340491ecc2b1043a2741daf591f759f58be62dfcc7b375"
     },
     {
+      "id": "physics/rc-grid-transient-pascal",
+      "name": "rc-grid-transient-pascal",
+      "family": "physics",
+      "kind": "workload",
+      "category": "Physics",
+      "description": "Simulates transient voltages in a resistor-capacitor grid with alternating supply levels.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rc-grid-transient",
+      "derived_from_workload": "v1/physics/rc-grid-transient-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/physics/rc-grid-transient-pascal/out.wasm",
+      "source": "workloads/physics/rc-grid-transient-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9469010"
+      ],
+      "license": "MIT",
+      "bytes": 58815,
+      "sha256": "d69a6f4874948ff6cc8a604b17b3c37755cd683b270d0bad3d00f58d9118a443"
+    },
+    {
+      "id": "physics/rc-grid-transient-swift",
+      "name": "rc-grid-transient-swift",
+      "family": "physics",
+      "kind": "workload",
+      "category": "Physics",
+      "description": "Simulates transient voltages in a resistor-capacitor grid with alternating supply levels.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rc-grid-transient",
+      "derived_from_workload": "v1/physics/rc-grid-transient-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/physics/rc-grid-transient-swift/out.wasm",
+      "source": "workloads/physics/rc-grid-transient-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9469010"
+      ],
+      "license": "MIT",
+      "bytes": 1369,
+      "sha256": "b4e424cfb5178d2b36b56c8d5f54643cafc5b11be1a077c49643bd2451f0cd8e"
+    },
+    {
       "id": "physics/rc-grid-transient-v",
       "name": "rc-grid-transient-v",
       "family": "physics",
@@ -150256,6 +152084,91 @@
       "sha256": "799d8cd03659a6a8d331d22e880c0ba209cb8244a00fa2729cdc1e3375f8bf49"
     },
     {
+      "id": "rendering3d/weighted-keyframe-interpolator-pascal",
+      "name": "weighted-keyframe-interpolator-pascal",
+      "family": "rendering3d",
+      "kind": "workload",
+      "category": "3D Rendering & Ray Tracing",
+      "description": "Interpolates joint tracks with cubic Hermite keyframes and signed tangents.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "weighted-keyframe-interpolator",
+      "derived_from_workload": "v1/rendering3d/weighted-keyframe-interpolator-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/rendering3d/weighted-keyframe-interpolator-pascal/out.wasm",
+      "source": "workloads/rendering3d/weighted-keyframe-interpolator-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9956791"
+      ],
+      "license": "MIT",
+      "bytes": 58560,
+      "sha256": "fcb20098575f3726ec423d4c3447e2d3c3ae54e54f3129f015c551887c6488df"
+    },
+    {
+      "id": "rendering3d/weighted-keyframe-interpolator-swift",
+      "name": "weighted-keyframe-interpolator-swift",
+      "family": "rendering3d",
+      "kind": "workload",
+      "category": "3D Rendering & Ray Tracing",
+      "description": "Interpolates joint tracks with cubic Hermite keyframes and signed tangents.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "weighted-keyframe-interpolator",
+      "derived_from_workload": "v1/rendering3d/weighted-keyframe-interpolator-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/rendering3d/weighted-keyframe-interpolator-swift/out.wasm",
+      "source": "workloads/rendering3d/weighted-keyframe-interpolator-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9956791"
+      ],
+      "license": "MIT",
+      "bytes": 911,
+      "sha256": "dc8d8211c1ac37f3e9f45b0887157fa5da1072ec587a26ad3444843bbf98eb9a"
+    },
+    {
       "id": "rendering3d/weighted-keyframe-interpolator-v",
       "name": "weighted-keyframe-interpolator-v",
       "family": "rendering3d",
@@ -150930,6 +152843,91 @@
       "license": "MIT",
       "bytes": 15509,
       "sha256": "3e93221807a0439123d7deb612cbcf4e693e53f5c75956666387a28bda28f86f"
+    },
+    {
+      "id": "robotics/distance-stereo-reproject-pascal",
+      "name": "distance-stereo-reproject-pascal",
+      "family": "robotics",
+      "kind": "workload",
+      "category": "Robotics",
+      "description": "Reconstructs stereo depth by filling bounded scanline gaps and reprojecting valid measurements.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "distance-stereo-reproject",
+      "derived_from_workload": "v1/robotics/distance-stereo-reproject-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/robotics/distance-stereo-reproject-pascal/out.wasm",
+      "source": "workloads/robotics/distance-stereo-reproject-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1167894"
+      ],
+      "license": "MIT",
+      "bytes": 58564,
+      "sha256": "ead59dcde968f56b7864bf39e0a50d6e64639ba06be5079969a954e18dfe1874"
+    },
+    {
+      "id": "robotics/distance-stereo-reproject-swift",
+      "name": "distance-stereo-reproject-swift",
+      "family": "robotics",
+      "kind": "workload",
+      "category": "Robotics",
+      "description": "Reconstructs stereo depth by filling bounded scanline gaps and reprojecting valid measurements.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "distance-stereo-reproject",
+      "derived_from_workload": "v1/robotics/distance-stereo-reproject-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/robotics/distance-stereo-reproject-swift/out.wasm",
+      "source": "workloads/robotics/distance-stereo-reproject-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1167894"
+      ],
+      "license": "MIT",
+      "bytes": 732,
+      "sha256": "d6c9c49112856be276e0ddadb4e82b07824976f08acefcde8f92a6a370af9917"
     },
     {
       "id": "robotics/distance-stereo-reproject-v",
@@ -152819,6 +154817,91 @@
       "sha256": "1fbdc0afcee688daa4a928455cd0466d1c023739e4c8e28856cd905510146180"
     },
     {
+      "id": "robotics/warp-sensor-track-pascal",
+      "name": "warp-sensor-track-pascal",
+      "family": "robotics",
+      "kind": "workload",
+      "category": "Robotics",
+      "description": "Aligns sensor traces with bounded dynamic time warping and a penalty for skipped samples.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "warp-sensor-track",
+      "derived_from_workload": "v1/robotics/warp-sensor-track-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/robotics/warp-sensor-track-pascal/out.wasm",
+      "source": "workloads/robotics/warp-sensor-track-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7891242"
+      ],
+      "license": "MIT",
+      "bytes": 58746,
+      "sha256": "2e9c366c084ce68160d0e87af22b131ee26b254d6ddadd73eacce94c56eea2d3"
+    },
+    {
+      "id": "robotics/warp-sensor-track-swift",
+      "name": "warp-sensor-track-swift",
+      "family": "robotics",
+      "kind": "workload",
+      "category": "Robotics",
+      "description": "Aligns sensor traces with bounded dynamic time warping and a penalty for skipped samples.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "warp-sensor-track",
+      "derived_from_workload": "v1/robotics/warp-sensor-track-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/robotics/warp-sensor-track-swift/out.wasm",
+      "source": "workloads/robotics/warp-sensor-track-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7891242"
+      ],
+      "license": "MIT",
+      "bytes": 1944,
+      "sha256": "74b44514b8d9ec882cf91f3385e6dab36d4ed60386499c14a36963a379a1ba80"
+    },
+    {
       "id": "robotics/warp-sensor-track-v",
       "name": "warp-sensor-track-v",
       "family": "robotics",
@@ -153207,6 +155290,91 @@
       "sha256": "80c454a7d946306360c7b00784d2e468e6844715965fd6d65ded91cd5e16f370"
     },
     {
+      "id": "scientific/bilinear-calibration-pascal",
+      "name": "bilinear-calibration-pascal",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Interpolates actuator corrections from temperature and effort calibration grids.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bilinear-calibration",
+      "derived_from_workload": "v1/scientific/bilinear-calibration-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/bilinear-calibration-pascal/out.wasm",
+      "source": "workloads/scientific/bilinear-calibration-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6919955"
+      ],
+      "license": "MIT",
+      "bytes": 58412,
+      "sha256": "97e723b5c11ae82dd6ee8b9d0b30959b4b1eb2f9a64915fdff7e5695f6c7f594"
+    },
+    {
+      "id": "scientific/bilinear-calibration-swift",
+      "name": "bilinear-calibration-swift",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Interpolates actuator corrections from temperature and effort calibration grids.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bilinear-calibration",
+      "derived_from_workload": "v1/scientific/bilinear-calibration-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/bilinear-calibration-swift/out.wasm",
+      "source": "workloads/scientific/bilinear-calibration-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6919955"
+      ],
+      "license": "MIT",
+      "bytes": 980,
+      "sha256": "130ee7364af3db0de3635e673ac040c80e21b70d9ca31170aff80e79c172e8d2"
+    },
+    {
       "id": "scientific/bilinear-calibration-v",
       "name": "bilinear-calibration-v",
       "family": "scientific",
@@ -153577,6 +155745,91 @@
       "license": "MIT",
       "bytes": 7503,
       "sha256": "e0f2a5555fca55600bf3b8723c65bcf6e7a0e7b347b26875831774bec41662d4"
+    },
+    {
+      "id": "scientific/clock-drift-unwrap-pascal",
+      "name": "clock-drift-unwrap-pascal",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Reconstructs wrapped device clocks under skipped beacons and compares measured drift with elapsed host time.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "clock-drift-unwrap",
+      "derived_from_workload": "v1/scientific/clock-drift-unwrap-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/clock-drift-unwrap-pascal/out.wasm",
+      "source": "workloads/scientific/clock-drift-unwrap-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5072627"
+      ],
+      "license": "MIT",
+      "bytes": 58261,
+      "sha256": "f86d4cc26d5faf86af56cc3dba69cc8b12cc04b5744f6b1ea8bed8189f6fe2ac"
+    },
+    {
+      "id": "scientific/clock-drift-unwrap-swift",
+      "name": "clock-drift-unwrap-swift",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Reconstructs wrapped device clocks under skipped beacons and compares measured drift with elapsed host time.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "clock-drift-unwrap",
+      "derived_from_workload": "v1/scientific/clock-drift-unwrap-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/clock-drift-unwrap-swift/out.wasm",
+      "source": "workloads/scientific/clock-drift-unwrap-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5072627"
+      ],
+      "license": "MIT",
+      "bytes": 863,
+      "sha256": "8e1267f6fdbb046a5189cd854d2178fc4d83956cc65b66788e1f4c996de7713e"
     },
     {
       "id": "scientific/clock-drift-unwrap-v",
@@ -154459,6 +156712,91 @@
       "sha256": "98b7503b09f8bb06da00b537920370fe0c285699e864ff6cd327605e408fe94b"
     },
     {
+      "id": "scientific/monotone-meter-fit-pascal",
+      "name": "monotone-meter-fit-pascal",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Fits ordered calibration measurements with weighted isotonic regression using pool-adjacent-violators.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "monotone-meter-fit",
+      "derived_from_workload": "v1/scientific/monotone-meter-fit-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/monotone-meter-fit-pascal/out.wasm",
+      "source": "workloads/scientific/monotone-meter-fit-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10565208"
+      ],
+      "license": "MIT",
+      "bytes": 58601,
+      "sha256": "3a6aeac4a1079681b1b12175c31f15a7864bb6f5ae33eb0fd0d5e727c12b70de"
+    },
+    {
+      "id": "scientific/monotone-meter-fit-swift",
+      "name": "monotone-meter-fit-swift",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Fits ordered calibration measurements with weighted isotonic regression using pool-adjacent-violators.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "monotone-meter-fit",
+      "derived_from_workload": "v1/scientific/monotone-meter-fit-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/monotone-meter-fit-swift/out.wasm",
+      "source": "workloads/scientific/monotone-meter-fit-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10565208"
+      ],
+      "license": "MIT",
+      "bytes": 952,
+      "sha256": "b8ec0748c687cef6960a3a9faf7f3e5d81a2fac1b9d8c24794120ce00fd2f0fe"
+    },
+    {
       "id": "scientific/monotone-meter-fit-v",
       "name": "monotone-meter-fit-v",
       "family": "scientific",
@@ -154958,6 +157296,49 @@
       "sha256": "11c88fded4ca9e2122a726c8e50520716cd062533d87ab244eda69c48b7442a2"
     },
     {
+      "id": "scientific/robust-slope-calibration-pascal",
+      "name": "robust-slope-calibration-pascal",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Calibrates noisy instrument readings by estimating median pairwise slopes and a robust intercept.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "robust-slope-calibration",
+      "derived_from_workload": "v1/scientific/robust-slope-calibration-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/robust-slope-calibration-pascal/out.wasm",
+      "source": "workloads/scientific/robust-slope-calibration-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12559095"
+      ],
+      "license": "MIT",
+      "bytes": 59293,
+      "sha256": "8fb9b92efd5a6553e394a14818476ae717937daa28306bed384ad255ac496ebd"
+    },
+    {
       "id": "scientific/robust-slope-calibration-v",
       "name": "robust-slope-calibration-v",
       "family": "scientific",
@@ -155070,6 +157451,91 @@
       "license": "MIT",
       "bytes": 28750,
       "sha256": "e094921383099d022af663163a72ad5c36b06d1cb35268193ae977b089bd413c"
+    },
+    {
+      "id": "scientific/snowmelt-degree-day-pascal",
+      "name": "snowmelt-degree-day-pascal",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Simulates seasonal snow water equivalent and soil thaw with per-basin degree-day melt.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "snowmelt-degree-day",
+      "derived_from_workload": "v1/scientific/snowmelt-degree-day-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/snowmelt-degree-day-pascal/out.wasm",
+      "source": "workloads/scientific/snowmelt-degree-day-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13283960"
+      ],
+      "license": "MIT",
+      "bytes": 58728,
+      "sha256": "888a83a8a8300ccb583d2c9862a2dfd8d22b74778eb70d52d6d0e840bebf0c52"
+    },
+    {
+      "id": "scientific/snowmelt-degree-day-swift",
+      "name": "snowmelt-degree-day-swift",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Simulates seasonal snow water equivalent and soil thaw with per-basin degree-day melt.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "snowmelt-degree-day",
+      "derived_from_workload": "v1/scientific/snowmelt-degree-day-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/snowmelt-degree-day-swift/out.wasm",
+      "source": "workloads/scientific/snowmelt-degree-day-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13283960"
+      ],
+      "license": "MIT",
+      "bytes": 1021,
+      "sha256": "4ffaad9b02cc7bfc86c0a0e277441e9b7c253f35fd0d687e1e3c5c05f3b6ea1d"
     },
     {
       "id": "scientific/snowmelt-degree-day-v",
@@ -155259,6 +157725,91 @@
       "license": "MIT",
       "bytes": 5909,
       "sha256": "48332d3bc31bc38df3dead0369d46137bd34f3c558f273f5537ceaeced70de4b"
+    },
+    {
+      "id": "scientific/triangle-downsample-pascal",
+      "name": "triangle-downsample-pascal",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Downsamples telemetry charts using the largest triangle across adjacent sample buckets.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "triangle-downsample",
+      "derived_from_workload": "v1/scientific/triangle-downsample-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/triangle-downsample-pascal/out.wasm",
+      "source": "workloads/scientific/triangle-downsample-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4301576"
+      ],
+      "license": "MIT",
+      "bytes": 58760,
+      "sha256": "b621a1d248a3629913d75287a1a02c39905692eb632fe58b3b17e2f7aa24deb1"
+    },
+    {
+      "id": "scientific/triangle-downsample-swift",
+      "name": "triangle-downsample-swift",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Downsamples telemetry charts using the largest triangle across adjacent sample buckets.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "triangle-downsample",
+      "derived_from_workload": "v1/scientific/triangle-downsample-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/triangle-downsample-swift/out.wasm",
+      "source": "workloads/scientific/triangle-downsample-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4301576"
+      ],
+      "license": "MIT",
+      "bytes": 1013,
+      "sha256": "29b801a6a98ec07548bc31d1478071967915d0072e1166e93670112d3b4ff98c"
     },
     {
       "id": "scientific/triangle-downsample-v",
@@ -158014,6 +160565,49 @@
       "sha256": "8175a2608f8f61ede9bd63e7b6373addb633b38f5d2d8b81cf109d1210b02cd1"
     },
     {
+      "id": "solvers/deadline-radio-pascal",
+      "name": "deadline-radio-pascal",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Schedules time-sliced radio transmissions by deadline, accounting for missed frames and preemptions.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "deadline-radio",
+      "derived_from_workload": "v1/solvers/deadline-radio-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/solvers/deadline-radio-pascal/out.wasm",
+      "source": "workloads/solvers/deadline-radio-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1638851"
+      ],
+      "license": "MIT",
+      "bytes": 58371,
+      "sha256": "7f2982f9fa60c4d9247c5225905ac37ac8459cdfc706e903cb2f1c1ef7ae4223"
+    },
+    {
       "id": "solvers/deadline-radio-v",
       "name": "deadline-radio-v",
       "family": "solvers",
@@ -159292,6 +161886,91 @@
       "license": "MIT",
       "bytes": 18415,
       "sha256": "34ed56b64d1bf9ceabc0d0e70a81c87b0ad534bdeb3b7e659c4386ca9dc11d53"
+    },
+    {
+      "id": "solvers/sparse-compatibility-match-pascal",
+      "name": "sparse-compatibility-match-pascal",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Assigns compatible jobs to sparse slots using augmenting paths for maximum cardinality.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-compatibility-match",
+      "derived_from_workload": "v1/solvers/sparse-compatibility-match-v",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/solvers/sparse-compatibility-match-pascal/out.wasm",
+      "source": "workloads/solvers/sparse-compatibility-match-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15705033"
+      ],
+      "license": "MIT",
+      "bytes": 58534,
+      "sha256": "e70962a48070fa7c8c8f146e0bff744ce8f477fbef9cc17f933392a4972904f9"
+    },
+    {
+      "id": "solvers/sparse-compatibility-match-swift",
+      "name": "sparse-compatibility-match-swift",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Assigns compatible jobs to sparse slots using augmenting paths for maximum cardinality.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-compatibility-match",
+      "derived_from_workload": "v1/solvers/sparse-compatibility-match-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/solvers/sparse-compatibility-match-swift/out.wasm",
+      "source": "workloads/solvers/sparse-compatibility-match-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15705033"
+      ],
+      "license": "MIT",
+      "bytes": 1556,
+      "sha256": "7356175720c36234a627275d796c30a2da27094ae1a02118f8a441b6a8fa2006"
     },
     {
       "id": "solvers/sparse-compatibility-match-v",

@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
+import { deserialize, serialize } from 'node:v8';
 import { coreSections, functionBodySizes, linearMemories } from './core-module.mjs';
 
 const execFileAsync = promisify(execFile);
@@ -166,14 +167,54 @@ function discoverTierWorkloads(tier) {
   return out;
 }
 
-async function analyzeWasm(item) {
+async function analysisCache() {
+  const root = process.env.GLORP_COVERAGE_CACHE;
+  if (!root) return null;
+  const { stdout } = await execFileAsync('wasm-tools', ['--version'], { encoding: 'utf8' });
+  const version = createHash('sha256')
+    .update(stdout)
+    .update(process.versions.v8)
+    .update(fs.readFileSync(new URL(import.meta.url)))
+    .update(fs.readFileSync(new URL('./core-module.mjs', import.meta.url)))
+    .digest('hex');
+  const directory = path.join(root, version);
+  fs.mkdirSync(directory, { recursive: true });
+  return directory;
+}
+
+function readMetrics(cacheFile) {
+  if (cacheFile === null) return null;
+  try {
+    const metrics = deserialize(fs.readFileSync(cacheFile));
+    if (metrics.opcodes instanceof Set && metrics.opcodeCounts instanceof Map &&
+        metrics.bigrams instanceof Map && Array.isArray(metrics.functionShapes)) return metrics;
+  } catch (error) {
+    if (error.code && error.code !== 'ENOENT') throw error;
+    // A missing or unreadable serialization must be regenerated.
+  }
+  return null;
+}
+
+async function analyzeWasm(item, cacheDirectory) {
   const meta = JSON.parse(fs.readFileSync(item.metaPath, 'utf8'));
   const binary = fs.readFileSync(item.wasmPath);
   const bytes = binary.length;
-  const { stdout } = await execFileAsync('wasm-tools', ['print', item.wasmPath], {
+  const identity = { ...item, meta, bytes, language: meta.language || 'Unknown' };
+  const cacheFile = cacheDirectory === null
+    ? null
+    : path.join(cacheDirectory, createHash('sha256').update(binary).digest('hex'));
+  const cached = readMetrics(cacheFile);
+  if (cached !== null) return { ...identity, ...cached };
+  const disassembly = execFileAsync('wasm-tools', ['print', cacheFile === null ? item.wasmPath : '-'], {
     encoding: 'utf8',
     maxBuffer: 128 * 1024 * 1024,
   });
+  if (cacheFile !== null) {
+    // Disassemble the exact buffer used to derive the cache key.
+    disassembly.child.stdin.on('error', () => {});
+    disassembly.child.stdin.end(binary);
+  }
+  const { stdout } = await disassembly;
 
   const sections = coreSections(binary);
   const memories = linearMemories(sections);
@@ -242,11 +283,7 @@ async function analyzeWasm(item) {
   }
   const moduleShape = createHash('sha256').update(functionShapes.toSorted().join('')).digest('hex');
 
-  return {
-    ...item,
-    meta,
-    bytes,
-    language: meta.language || 'Unknown',
+  const metrics = {
     opcodes,
     opcodeCounts,
     bigrams,
@@ -272,6 +309,12 @@ async function analyzeWasm(item) {
       exceptions: WASM3_PROPOSALS.exceptions.some(op => opcodes.has(op)),
     },
   };
+  if (cacheFile !== null) {
+    const temporary = `${cacheFile}.${process.pid}.tmp`;
+    fs.writeFileSync(temporary, serialize(metrics));
+    fs.renameSync(temporary, cacheFile);
+  }
+  return { ...identity, ...metrics };
 }
 
 const INITIALIZER_OPCODES = new Set([
@@ -426,11 +469,13 @@ async function main() {
   const showMissing = process.argv.includes('--missing');
   const tiers = process.argv.filter((a) => ['v1', 'v2', 'v3'].includes(a));
   const targetTiers = tiers.length ? tiers : ['v1', 'v2', 'v3'];
+  const cache = await analysisCache();
 
   const full = {};
   const analyses = [];
   for (const t of targetTiers) {
-    const items = await runPool(discoverTierWorkloads(t), Math.min(os.cpus().length, 10), analyzeWasm);
+    const items = await runPool(discoverTierWorkloads(t), Math.min(os.cpus().length, 10),
+      item => analyzeWasm(item, cache));
     full[t] = summarize(t, items, jsonMode);
     analyses.push(...items);
   }

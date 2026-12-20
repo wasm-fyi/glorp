@@ -1,0 +1,41 @@
+{
+  "name": "paint-harmonic-repair-wasocaml",
+  "description": "Reconstructs damaged spots in scanned artwork with repeated discrete Laplace updates.",
+  "category": "Image Codecs & Processing",
+  "language": "OCaml",
+  "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+  "backend_family": "wasocaml-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "ocaml-flambda",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "complexity": "medium",
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "tail-call",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Transfer.ml",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7931242"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Wasocaml",
+      "version": "901f9556cf6a",
+      "repository": "https://github.com/OCamlPro/wasocaml",
+      "license": "LGPL-2.1 with the OCaml linking exception",
+      "license_files": [
+        "Wasocaml-LICENSE.txt"
+      ]
+    }
+  ],
+  "derived_from_workload": "v1/image/paint-harmonic-repair-v",
+  "cross_compiler_group": "paint-harmonic-repair"
+}

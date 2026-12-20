@@ -1,0 +1,58 @@
+(import (scheme base))
+
+(define p-local-minute (make-vector 419 0))
+
+(define (p-utc-offset p-utc p-spring p-autumn)
+  (if (and (>= p-utc p-spring) (< p-utc p-autumn)) (- 240) (- 300)))
+
+(define (p-resolve p-wall p-spring p-autumn p-take-later)
+  (call-with-current-continuation (lambda (finish)
+    (let ((p-standard (+ p-wall 300)))
+      (let ((p-daylight (+ p-wall 240)))
+        (let ((p-standard-ok (= (+ p-standard (p-utc-offset p-standard p-spring p-autumn)) p-wall)))
+          (let ((p-daylight-ok (= (+ p-daylight (p-utc-offset p-daylight p-spring p-autumn)) p-wall)))
+            (if (and p-standard-ok (or (not p-daylight-ok) p-take-later))
+                (begin
+                  (finish p-standard))
+                (begin
+                  #f))
+            (if p-daylight-ok
+                (begin
+                  (finish p-daylight))
+                (begin
+                  #f))
+            (finish (- 1)))))))))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-airport 0))
+      (let step ()
+        (when (< p-airport 31)
+          (let ((p-spring (+ (* (+ 65 (remainder p-airport 8)) 1440) 420)))
+            (let ((p-autumn (+ (* (+ 302 (remainder p-airport 6)) 1440) 360)))
+              (let ((p-season 0))
+                (let step ()
+                  (when (< p-season 2)
+                    (let ((p-transition (if (= p-season 0) (- p-spring 300) (- p-autumn 300))))
+                      (let ((p-slot 0))
+                        (let step ()
+                          (when (< p-slot 419)
+                            (let ((p-delta (- (remainder (+ (+ (* p-slot 119) (* (quotient p-slot 37) 31)) (* p-airport 9)) 3201) 1600)))
+                              (vector-set! p-local-minute p-slot (+ p-transition p-delta)))
+                            (set! p-slot (+ p-slot 1))
+                            (step))))
+                      (let ((p-row 0))
+                        (let step ()
+                          (when (< p-row 419)
+                            (let ((p-time (p-resolve (vector-ref p-local-minute p-row) p-spring p-autumn (= (remainder p-row 3) 0))))
+                              (let ((p-contribution (if (< p-time 0) 19 (+ (remainder p-time 1440) 73))))
+                                (set! p-digest (remainder (+ (+ (* p-digest 31) (* p-contribution 3)) (remainder p-row 17)) 16777213))))
+                            (set! p-row (+ p-row 1))
+                            (step)))))
+                    (set! p-season (+ p-season 1))
+                    (step))))))
+          (set! p-airport (+ p-airport 1))
+          (step))))
+    p-digest))
+
+(p-benchmark)

@@ -1,0 +1,12 @@
+build:
+    mkdir -p .build
+    cp src/BenchmarkApp.pas .build/
+    cd .build && "${FPC_WASM:-ppcrosswasm32}" -n -Twasip1 -O2 -Fu"${FPC_WASI_UNITS:?set FPC_WASI_UNITS}" -FD"$(dirname "$(command -v wasm-ld)")" -oapplication.wasm BenchmarkApp.pas
+    wasm-metadce --all-features --disable-custom-descriptors .build/application.wasm --graph-file=src/roots.json -o .build/core.wasm > .build/removed.txt
+    wasm-opt .build/core.wasm --all-features --disable-custom-descriptors --disable-memory64 --disable-multimemory --llvm-memory-copy-fill-lowering --signext-lowering -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf out.wasm .build

@@ -1,0 +1,53 @@
+(import (scheme base))
+
+(define p-scan (make-vector 9500 0))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-probe 0))
+      (let step ()
+        (when (< p-probe 31)
+          (let ((p-calibration (+ 230 (* 7 p-probe))))
+            (let ((p-sample 0))
+              (let step ()
+                (when (< p-sample 9500)
+                  (let ((p-regime (remainder (+ (quotient p-sample 313) (* p-probe 7)) 11)))
+                    (let ((p-offset (if (< p-regime 4) (+ 12 (remainder p-probe 7)) (if (< p-regime 7) (- (+ 11 (remainder p-probe 7))) 0))))
+                      (vector-set! p-scan p-sample (- (+ (+ p-calibration p-offset) (remainder (+ (+ (* p-sample 17) (* p-probe 11)) (* (quotient p-sample 43) 13)) 23)) 11))))
+                  (set! p-sample (+ p-sample 1))
+                  (step))))
+            (let ((p-upper 0))
+              (let ((p-lower 0))
+                (let ((p-last-report (- 40)))
+                  (let ((p-i 0))
+                    (let step ()
+                      (when (< p-i 9500)
+                        (let ((p-deviation (- (vector-ref p-scan p-i) p-calibration)))
+                          (set! p-upper (+ p-upper (- p-deviation 4)))
+                          (set! p-lower (- p-lower (+ p-deviation 4)))
+                          (if (< p-upper 0)
+                              (begin
+                                (set! p-upper 0))
+                              (begin
+                                #f))
+                          (if (< p-lower 0)
+                              (begin
+                                (set! p-lower 0))
+                              (begin
+                                #f))
+                          (if (and (>= (- p-i p-last-report) 35) (or (>= p-upper 84) (>= p-lower 84)))
+                              (begin
+                                (let ((p-direction (if (> p-upper p-lower) 1 2)))
+                                  (set! p-digest (remainder (+ (+ (+ (* p-digest 31) (* p-i 3)) (* 11 p-direction)) (remainder (+ p-upper p-lower) 17)) 16777213))
+                                  (set! p-upper 0)
+                                  (set! p-lower 0)
+                                  (set! p-last-report p-i)))
+                              (begin
+                                #f)))
+                        (set! p-i (+ p-i 1))
+                        (step))))))))
+          (set! p-probe (+ p-probe 1))
+          (step))))
+    p-digest))
+
+(p-benchmark)

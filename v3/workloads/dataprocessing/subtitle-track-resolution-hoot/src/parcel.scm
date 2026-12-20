@@ -1,0 +1,52 @@
+(import (scheme base))
+
+(define p-start (make-vector 385 0))
+(define p-finish (make-vector 385 0))
+(define p-rank (make-vector 385 0))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-programme 0))
+      (let step ()
+        (when (< p-programme 31)
+          (let ((p-cue 0))
+            (let step ()
+              (when (< p-cue 385)
+                (vector-set! p-start p-cue (remainder (+ (* p-cue 23) (* (quotient p-cue 13) (+ 19 p-programme))) 2951))
+                (vector-set! p-finish p-cue (+ (+ (vector-ref p-start p-cue) 12) (remainder (+ (* p-cue 7) (* p-programme 17)) 111)))
+                (let ((p-style (remainder (+ p-cue p-programme) 4)))
+                  (vector-set! p-rank p-cue (+ (* p-style 3) (remainder (+ (quotient p-cue 7) p-programme) 3))))
+                (set! p-cue (+ p-cue 1))
+                (step))))
+          (let ((p-active (- 1)))
+            (let ((p-frame 0))
+              (let step ()
+                (when (< p-frame 3100)
+                  (let ((p-best (- 1)))
+                    (let ((p-cue 0))
+                      (let step ()
+                        (when (< p-cue 385)
+                          (if (and (<= (vector-ref p-start p-cue) p-frame) (< p-frame (vector-ref p-finish p-cue)))
+                              (begin
+                                (if (or (or (< p-best 0) (< (vector-ref p-rank p-cue) (vector-ref p-rank p-best))) (and (= (vector-ref p-rank p-cue) (vector-ref p-rank p-best)) (> (vector-ref p-start p-cue) (vector-ref p-start p-best))))
+                                    (begin
+                                      (set! p-best p-cue))
+                                    (begin
+                                      #f)))
+                              (begin
+                                #f))
+                          (set! p-cue (+ p-cue 1))
+                          (step))))
+                    (if (not (= p-best p-active))
+                        (begin
+                          (set! p-digest (remainder (+ (+ (* p-digest 31) (* 13 (+ p-best 1))) p-frame) 16777213))
+                          (set! p-active p-best))
+                        (begin
+                          #f)))
+                  (set! p-frame (+ p-frame 1))
+                  (step)))))
+          (set! p-programme (+ p-programme 1))
+          (step))))
+    p-digest))
+
+(p-benchmark)

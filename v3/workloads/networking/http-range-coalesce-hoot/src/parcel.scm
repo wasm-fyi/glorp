@@ -1,0 +1,80 @@
+(import (scheme base))
+
+(define p-begin-at (make-vector 37 0))
+(define p-end-at (make-vector 37 0))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-request 0))
+      (let step ()
+        (when (< p-request 551)
+          (call-with-current-continuation (lambda (next-step)
+            (let ((p-size (+ 1700 (remainder (+ (* p-request 31) (* (quotient p-request 17) 41)) 9711))))
+              (let ((p-valid 0))
+                (let ((p-range-index 0))
+                  (let step ()
+                    (when (< p-range-index 37)
+                      (call-with-current-continuation (lambda (next-step)
+                        (let ((p-span (+ 17 (remainder (+ (* p-range-index 43) (* p-request 7)) 510))))
+                          (let ((p-start (remainder (+ (* p-range-index 187) (* p-request 301)) (+ p-size 870))))
+                            (let ((p-finish (+ p-start p-span)))
+                              (if (= (remainder (+ p-range-index p-request) 13) 1)
+                                  (begin
+                                    (set! p-start (- p-size p-span))
+                                    (set! p-finish p-size))
+                                  (begin
+                                    (if (= (remainder (- p-range-index p-request) 11) 0)
+                                        (begin
+                                          (set! p-finish p-size))
+                                        (begin
+                                          #f))))
+                              (if (>= p-start p-size)
+                                  (begin
+                                    (next-step #f))
+                                  (begin
+                                    #f))
+                              (if (< p-start 0)
+                                  (begin
+                                    (set! p-start 0))
+                                  (begin
+                                    #f))
+                              (if (> p-finish p-size)
+                                  (begin
+                                    (set! p-finish p-size))
+                                  (begin
+                                    #f))
+                              (let ((p-slot p-valid))
+                                (let step ()
+                                  (when (and (> p-slot 0) (> (vector-ref p-begin-at (- p-slot 1)) p-start))
+                                    (vector-set! p-begin-at p-slot (vector-ref p-begin-at (- p-slot 1)))
+                                    (vector-set! p-end-at p-slot (vector-ref p-end-at (- p-slot 1)))
+                                    (set! p-slot (- p-slot 1))
+                                    (step)))
+                                (vector-set! p-begin-at p-slot p-start)
+                                (vector-set! p-end-at p-slot p-finish)
+                                (set! p-valid (+ p-valid 1))))))))
+                      (set! p-range-index (+ p-range-index 1))
+                      (step))))
+                (let ((p-index 0))
+                  (let step ()
+                    (when (< p-index p-valid)
+                      (let ((p-from (vector-ref p-begin-at p-index)))
+                        (let ((p-to (vector-ref p-end-at p-index)))
+                          (set! p-index (+ p-index 1))
+                          (let step ()
+                            (when (and (< p-index p-valid) (<= (vector-ref p-begin-at p-index) p-to))
+                              (if (> (vector-ref p-end-at p-index) p-to)
+                                  (begin
+                                    (set! p-to (vector-ref p-end-at p-index)))
+                                  (begin
+                                    #f))
+                              (set! p-index (+ p-index 1))
+                              (step)))
+                          (set! p-digest (remainder (+ (+ (* p-digest 31) (* 3 p-from)) (* 7 (- p-to p-from))) 16777213))))
+                      (step)))
+                  (set! p-digest (remainder (+ (+ (* p-digest 31) p-size) p-valid) 16777213)))))))
+          (set! p-request (+ p-request 1))
+          (step))))
+    p-digest))
+
+(p-benchmark)

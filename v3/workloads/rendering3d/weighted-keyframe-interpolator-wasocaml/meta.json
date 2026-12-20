@@ -1,0 +1,41 @@
+{
+  "name": "weighted-keyframe-interpolator-wasocaml",
+  "description": "Interpolates joint tracks with cubic Hermite keyframes and signed tangents.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "OCaml",
+  "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+  "backend_family": "wasocaml-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "ocaml-flambda",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "complexity": "medium",
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "tail-call",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Transfer.ml",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9956791"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Wasocaml",
+      "version": "901f9556cf6a",
+      "repository": "https://github.com/OCamlPro/wasocaml",
+      "license": "LGPL-2.1 with the OCaml linking exception",
+      "license_files": [
+        "Wasocaml-LICENSE.txt"
+      ]
+    }
+  ],
+  "derived_from_workload": "v1/rendering3d/weighted-keyframe-interpolator-v",
+  "cross_compiler_group": "weighted-keyframe-interpolator"
+}

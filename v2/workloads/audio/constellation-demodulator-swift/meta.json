@@ -1,0 +1,39 @@
+{
+  "name": "constellation-demodulator-swift",
+  "description": "Compensates 16-QAM pilot offsets and classifies received symbols by nearest constellation point.",
+  "category": "Audio Synthesis & DSP",
+  "language": "Swift",
+  "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7",
+  "backend_family": "llvm-swift",
+  "backend_kind": "llvm",
+  "intermediate_representation": "swift-sil-llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "complexity": "medium",
+  "wasm_version": "2.0",
+  "features": [
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Benchmark.swift",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11574698"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Swift",
+      "version": "6.3.3",
+      "repository": "https://github.com/swiftlang/swift",
+      "license": "Apache-2.0 with Swift Runtime Library Exception",
+      "license_files": [
+        "Swift-LICENSE.txt"
+      ]
+    }
+  ],
+  "derived_from_workload": "v1/audio/constellation-demodulator-v",
+  "cross_compiler_group": "constellation-demodulator"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "replay-window-j2wasm",
+  "description": "Classifies stale and replayed datagrams across sixteen channels with 16-bit sequence number wraparound.",
+  "category": "Networking",
+  "language": "Java",
+  "compiler": "J2Wasm c11ce131978d",
+  "backend_family": "j2wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "j2cl-java-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "complexity": "medium",
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Workload.java",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6805872"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "J2CL",
+      "version": "c11ce131978d",
+      "repository": "https://github.com/google/j2cl",
+      "license": "Apache-2.0",
+      "license_files": [
+        "J2CL-LICENSE.txt"
+      ]
+    }
+  ],
+  "derived_from_workload": "v1/networking/replay-window-v",
+  "cross_compiler_group": "replay-window"
+}

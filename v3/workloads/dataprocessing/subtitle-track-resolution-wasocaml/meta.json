@@ -1,0 +1,41 @@
+{
+  "name": "subtitle-track-resolution-wasocaml",
+  "description": "Resolves overlapping subtitle cues by track priority and start time and records actual caption transitions.",
+  "category": "Data Processing",
+  "language": "OCaml",
+  "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+  "backend_family": "wasocaml-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "ocaml-flambda",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "complexity": "medium",
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "tail-call",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Transfer.ml",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12695949"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Wasocaml",
+      "version": "901f9556cf6a",
+      "repository": "https://github.com/OCamlPro/wasocaml",
+      "license": "LGPL-2.1 with the OCaml linking exception",
+      "license_files": [
+        "Wasocaml-LICENSE.txt"
+      ]
+    }
+  ],
+  "derived_from_workload": "v1/dataprocessing/subtitle-track-resolution-v",
+  "cross_compiler_group": "subtitle-track-resolution"
+}
