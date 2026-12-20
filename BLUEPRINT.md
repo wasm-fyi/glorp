@@ -1,4 +1,4 @@
-# glorp Blueprint — 10,386 WebAssembly Workloads
+# glorp Blueprint — 10,390 WebAssembly Workloads
 
 The [workload registry](workloads.jsonl) lists every standalone project. The [toolchain notes](docs/TOOLCHAINS.md) record producer pins and core ABI adaptations.
 
@@ -28,14 +28,18 @@ The next producer portfolios use that checkpoint's rounded mean of 157 workloads
 | Free Pascal | 2.0 | 1 | 156 |
 | GHC | 2.0 | 1 | 156 |
 | Wasocaml | 3.0 | 1 | 181 |
+| Guile Hoot | 3.0 | 1 | 181 |
+| J2Wasm | 3.0 | 1 | 181 |
+| .NET Mono AOT | 1.0 | 1 | 156 |
+| .NET Mono AOT | 2.0 | 1 | 156 |
 
 ## Tier & Complexity Distribution
 
 | Tier | Wasm Spec | Total | Lightweight | Medium | Heavy | Mega | Other |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `v1/` | Wasm 1.0 | 3,462 | 476 | 2420 | 394 | 94 | 78 |
-| `v2/` | Wasm 2.0 | 3,463 | 490 | 2274 | 498 | 142 | 59 |
-| `v3/` | Wasm 3.0 | 3,461 | 449 | 2140 | 622 | 203 | 47 |
+| `v1/` | Wasm 1.0 | 3,463 | 476 | 2420 | 395 | 94 | 78 |
+| `v2/` | Wasm 2.0 | 3,464 | 490 | 2274 | 499 | 142 | 59 |
+| `v3/` | Wasm 3.0 | 3,463 | 451 | 2140 | 622 | 203 | 47 |
 
 Other includes legacy complexity labels and entries without a complexity field.
 
@@ -51,6 +55,8 @@ Other includes legacy complexity labels and entries without a complexity field.
 | `ghc-native` | direct | 0 | 1 | 0 | 1 |
 | `go-gc` | direct | 1 | 1 | 0 | 2 |
 | `grain-binaryen` | binaryen | 109 | 108 | 99 | 316 |
+| `hoot-wasmgc` | direct | 0 | 0 | 1 | 1 |
+| `j2wasm-gc` | direct | 0 | 0 | 1 | 1 |
 | `kotlin-wasm-gc` | direct | 0 | 0 | 101 | 101 |
 | `lfortran-wasm` | direct | 115 | 0 | 0 | 115 |
 | `llvm-c3c` | llvm | 223 | 236 | 154 | 613 |
@@ -62,6 +68,7 @@ Other includes legacy complexity labels and entries without a complexity field.
 | `llvm-tinygo` | llvm | 251 | 208 | 0 | 459 |
 | `llvm-zig` | llvm | 263 | 281 | 364 | 908 |
 | `lys-native` | direct | 115 | 64 | 0 | 179 |
+| `mono-aot-wasm` | llvm | 1 | 1 | 0 | 2 |
 | `moonbit-native` | direct | 123 | 281 | 387 | 791 |
 | `motoko-moc` | direct | 0 | 99 | 100 | 199 |
 | `onyx-native` | direct | 115 | 64 | 0 | 179 |

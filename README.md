@@ -25,7 +25,7 @@ It uses **dozens of real open-source libraries** separated into specific Wasm 1.
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-headers/toolchains.svg#still">
-    <img src=".github/readme-headers/toolchains.svg" width="100%" alt="C and C++ (Clang and LLVM), Rust, Zig, AssemblyScript and Binaryen, MoonBit, Go and TinyGo, Odin, C3, Nim, D, WebAssembly Text, Virgil, Grain, Fortran, Motoko, Onyx, JavaScript (Porffor), Kotlin, Dart, OCaml, Java (TeaVM), Wa, Wado, WX, Lys, Walt, WebBS, Vivi (ESEngine), Scala.js, V, Swift, Haskell, and Free Pascal">
+    <img src=".github/readme-headers/toolchains.svg" width="100%" alt="C and C++ (Clang and LLVM), Rust, Zig, AssemblyScript and Binaryen, MoonBit, Go and TinyGo, Odin, C3, Nim, D, WebAssembly Text, Virgil, Grain, Fortran, Motoko, Onyx, JavaScript (Porffor), Kotlin, Dart, OCaml, Java (TeaVM), Wa, Wado, WX, Lys, Walt, WebBS, Vivi (ESEngine), Scala.js, V, Swift, Haskell, Free Pascal, C# (.NET AOT), and Scheme (Hoot)">
   </picture>
 </p>
 
@@ -33,10 +33,10 @@ It uses **dozens of real open-source libraries** separated into specific Wasm 1.
 
 | Tier | Wasm Spec | Workloads | Languages | Compiled `.wasm` | Median / Max Size | Spec Opcode Coverage |
 |---|---|---:|---:|---:|---:|---|
-| `v1/` | Wasm 1.0 (MVP) | 3,462 | 26 | 62.5 MiB | 3.6 KiB / 5.1 MiB | **171/171 (100%)** MVP |
-| `v2/` | Wasm 2.0 | 3,463 | 27 | 90.4 MiB | 10.1 KiB / 5.1 MiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
-| `v3/` | Wasm 3.0 | 3,461 | 21 | 102.8 MiB | 12.7 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
-| **Total** | **1.0 + 2.0 + 3.0** | **10,386** | **35** | **255.7 MiB** | **342 B – 5.1 MiB** | **100% across all 3 tiers · 33 domains · 35 primary backend families** |
+| `v1/` | Wasm 1.0 (MVP) | 3,463 | 27 | 67.6 MiB | 3.6 KiB / 5.1 MiB | **171/171 (100%)** MVP |
+| `v2/` | Wasm 2.0 | 3,464 | 28 | 95.4 MiB | 10.1 KiB / 5.1 MiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
+| `v3/` | Wasm 3.0 | 3,463 | 22 | 103.1 MiB | 12.7 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
+| **Total** | **1.0 + 2.0 + 3.0** | **10,390** | **37** | **266.1 MiB** | **342 B – 5.1 MiB** | **100% across all 3 tiers · 33 domains · 38 primary backend families** |
 
 The corpus includes 5,181 ports across 115 cross-compiler groups, 101 Vivi workloads and 6 compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
 
@@ -46,6 +46,7 @@ The corpus includes 5,181 ports across 115 cross-compiler groups, 101 Vivi workl
 |---|---|---:|---:|---:|---:|---:|
 | AssemblyScript | TypeScript-like language for WebAssembly. | 216 | 178 | 48 | 442 | 1.1 KiB–31.6 KiB |
 | C | Systems language used for native libraries and standalone kernels. | 263 | 238 | 401 | 902 | 499 B–873.0 KiB |
+| C# | Managed language compiled ahead of time by the .NET Mono WASI runtime. | 1 | 1 | 0 | 2 | 5,288,794–5,291,443 B |
 | C++ | Systems language with templates, objects, and generic libraries. | 140 | 140 | 294 | 574 | 2.4 KiB–127.6 KiB |
 | C3 | C-family systems language with an LLVM backend. | 223 | 236 | 154 | 613 | 479 B–83.1 KiB |
 | D | Systems language built here with LDC’s BetterC profile. | 257 | 281 | 303 | 841 | 445 B–950.2 KiB |
@@ -55,7 +56,7 @@ The corpus includes 5,181 ports across 115 cross-compiler groups, 101 Vivi workl
 | Go (TinyGo) | Go compiled with TinyGo for freestanding Wasm. | 251 | 208 | 0 | 459 | 1.1 KiB–227.0 KiB |
 | Grain | Functional language designed for WebAssembly. | 109 | 108 | 99 | 316 | 99.3 KiB–128.9 KiB |
 | Haskell | Pure functional language compiled with GHC’s WebAssembly backend. | 0 | 1 | 0 | 1 | 1.2 MiB |
-| Java | JVM language compiled to linear-memory Wasm and WasmGC with TeaVM. | 113 | 113 | 101 | 327 | 1.0 KiB–22.7 KiB |
+| Java | Object-oriented language compiled with TeaVM and J2Wasm. | 113 | 113 | 102 | 328 | 705 B–22.7 KiB |
 | JavaScript | Dynamic language compiled directly to Wasm with Porffor. | 0 | 110 | 100 | 210 | 2.5 KiB–39.3 KiB |
 | Kotlin | Statically typed application language with a WasmGC backend. | 0 | 0 | 101 | 101 | 112.5 KiB–113.4 KiB |
 | Lys | WebAssembly-focused systems programming language. | 115 | 64 | 0 | 179 | 712 B–1.6 KiB |
@@ -68,6 +69,7 @@ The corpus includes 5,181 ports across 115 cross-compiler groups, 101 Vivi workl
 | Pascal | Pascal compiled with the Free Pascal direct WebAssembly backend. | 1 | 1 | 0 | 2 | 58,011–58,057 B |
 | Rust | Systems language with ownership and borrowing. | 220 | 198 | 293 | 711 | 467 B–953.4 KiB |
 | Scala | JVM language compiled to bare WasmGC with Scala.js. | 0 | 0 | 1 | 1 | 182.1 KiB |
+| Scheme | Lisp dialect compiled with Guile Hoot to WasmGC. | 0 | 0 | 1 | 1 | 263.3 KiB |
 | Swift | Statically typed language compiled with Embedded Swift and LLVM. | 1 | 1 | 1 | 3 | 342 B–927 B |
 | V | Systems programming language with a native SSA-to-Wasm backend. | 1 | 1 | 0 | 2 | 2.3 KiB–2.4 KiB |
 | Virgil | Systems language with linear-memory and WasmGC backends. | 115 | 0 | 89 | 204 | 586 B–763.7 KiB |

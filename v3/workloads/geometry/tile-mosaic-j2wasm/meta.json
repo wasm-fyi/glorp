@@ -1,0 +1,31 @@
+{
+  "name": "tile-mosaic-j2wasm",
+  "description": "Blends overlapping tile pressure values into a mosaic and measures the resulting diagonal gradients.",
+  "category": "Geometry",
+  "language": "Java",
+  "compiler": "J2Wasm c11ce131978d",
+  "backend_family": "j2wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "j2cl-java-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "derived-benchmark",
+  "complexity": "lightweight",
+  "wasm_version": "3.0",
+  "features": ["gc"],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Mosaic.java",
+  "export": "benchmark",
+  "args": [],
+  "expected": ["825"],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "J2CL",
+      "version": "c11ce131978d",
+      "repository": "https://github.com/google/j2cl",
+      "license": "Apache-2.0",
+      "license_files": ["J2CL-LICENSE.txt"]
+    }
+  ]
+}

@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "1.0+2.0+3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T06:33:01.462Z",
-  "count": 10386,
-  "total_bytes": 268146129,
+  "generated_at": "2026-12-20T06:49:50.232Z",
+  "count": 10390,
+  "total_bytes": 278996726,
   "categories": [
     "audio",
     "bioinformatics",
@@ -130986,6 +130986,64 @@
       "license": "MIT",
       "bytes": 14792,
       "sha256": "9f8beca72670ef660bcbb0764d5d9a53a1faba98b8b7816a02411bc379620f29"
+    },
+    {
+      "id": "v1/scientific/basin-dispatch-dotnet",
+      "name": "basin-dispatch-dotnet",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Simulates the storage, deliveries and overflow of three connected service basins. The managed computation is AOT-compiled and called through a scalar core export.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "additional_backend_families": [
+        "llvm-clang",
+        "wat-handcrafted"
+      ],
+      "minimum_code_bytes": 3145728,
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/scientific/basin-dispatch-dotnet/out.wasm",
+      "source": "v1/workloads/scientific/basin-dispatch-dotnet/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "21013"
+      ],
+      "license": "MIT",
+      "bytes": 5291443,
+      "sha256": "780ed672840d6dc9b850ecde17347d03518ccef871eb392b66506642d013c6d3"
     },
     {
       "id": "v1/scientific/bdf-gear-stiff-solver",
@@ -276397,6 +276455,66 @@
       "sha256": "8571aba39fa680c5e016c5a7ef60d826134a48ac571fd83a434e7fda34bbf8d1"
     },
     {
+      "id": "v2/scientific/basin-dispatch-dotnet",
+      "name": "basin-dispatch-dotnet",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Simulates the storage, deliveries and overflow of three connected service basins. The managed computation is AOT-compiled and called through a scalar core export.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "additional_backend_families": [
+        "llvm-clang",
+        "wat-handcrafted"
+      ],
+      "minimum_code_bytes": 3145728,
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/scientific/basin-dispatch-dotnet/out.wasm",
+      "source": "v2/workloads/scientific/basin-dispatch-dotnet/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "21013"
+      ],
+      "license": "MIT",
+      "bytes": 5288794,
+      "sha256": "f2abf748203863fa52ab14f6c70c24cdd7fd0ac908a9a577ec63368b5da68092"
+    },
+    {
       "id": "v2/scientific/bdf-gear-stiff-solver-native-wasm2",
       "name": "bdf-gear-stiff-solver-native-wasm2",
       "family": "scientific",
@@ -368697,6 +368815,50 @@
       "sha256": "33425571757965ac13c30b1d08f0c9e6d9130a51e173ee02d1f8fb60a62afcb5"
     },
     {
+      "id": "v3/dataprocessing/parcel-billing-hoot",
+      "name": "parcel-billing-hoot",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Calculates billed parcel dispatch charges from a list of route distances and box counts using the applicable distance band.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v3/workloads/dataprocessing/parcel-billing-hoot/out.wasm",
+      "source": "v3/workloads/dataprocessing/parcel-billing-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "830"
+      ],
+      "license": "MIT",
+      "bytes": 269655,
+      "sha256": "f29dec9739341a6405253ee8c2ace9ce4a5520271058d3e8d23d173af639ae32"
+    },
+    {
       "id": "v3/edge/ab-test-stratified-bucket-wasm64",
       "name": "ab-test-stratified-bucket-wasm64",
       "family": "edge",
@@ -386001,6 +386163,48 @@
       "license": "MIT",
       "bytes": 3821,
       "sha256": "b31081ba37a4d9ade9243f272cc65b1ecf2e45e4ae6b1498740b75633f1ff932"
+    },
+    {
+      "id": "v3/geometry/tile-mosaic-j2wasm",
+      "name": "tile-mosaic-j2wasm",
+      "family": "geometry",
+      "kind": "workload",
+      "category": "Geometry",
+      "description": "Blends overlapping tile pressure values into a mosaic and measures the resulting diagonal gradients.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v3/workloads/geometry/tile-mosaic-j2wasm/out.wasm",
+      "source": "v3/workloads/geometry/tile-mosaic-j2wasm/src/Mosaic.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "825"
+      ],
+      "license": "MIT",
+      "bytes": 705,
+      "sha256": "17394a41b89a115e950e3e0736b3c614e9dd86d7a9fcd80ff0f6c0119952a015"
     },
     {
       "id": "v3/geometry/tipsify-vertex-cache-reorder-moon-wasm3",

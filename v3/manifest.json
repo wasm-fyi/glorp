@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T06:33:01.462Z",
-  "count": 3461,
-  "total_bytes": 107803733,
+  "generated_at": "2026-12-20T06:49:50.232Z",
+  "count": 3463,
+  "total_bytes": 108074093,
   "categories": [
     "audio",
     "bioinformatics",
@@ -78126,6 +78126,50 @@
       "sha256": "33425571757965ac13c30b1d08f0c9e6d9130a51e173ee02d1f8fb60a62afcb5"
     },
     {
+      "id": "dataprocessing/parcel-billing-hoot",
+      "name": "parcel-billing-hoot",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Calculates billed parcel dispatch charges from a list of route distances and box counts using the applicable distance band.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/parcel-billing-hoot/out.wasm",
+      "source": "workloads/dataprocessing/parcel-billing-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "830"
+      ],
+      "license": "MIT",
+      "bytes": 269655,
+      "sha256": "f29dec9739341a6405253ee8c2ace9ce4a5520271058d3e8d23d173af639ae32"
+    },
+    {
       "id": "edge/ab-test-stratified-bucket-wasm64",
       "name": "ab-test-stratified-bucket-wasm64",
       "family": "edge",
@@ -95430,6 +95474,48 @@
       "license": "MIT",
       "bytes": 3821,
       "sha256": "b31081ba37a4d9ade9243f272cc65b1ecf2e45e4ae6b1498740b75633f1ff932"
+    },
+    {
+      "id": "geometry/tile-mosaic-j2wasm",
+      "name": "tile-mosaic-j2wasm",
+      "family": "geometry",
+      "kind": "workload",
+      "category": "Geometry",
+      "description": "Blends overlapping tile pressure values into a mosaic and measures the resulting diagonal gradients.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/geometry/tile-mosaic-j2wasm/out.wasm",
+      "source": "workloads/geometry/tile-mosaic-j2wasm/src/Mosaic.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "825"
+      ],
+      "license": "MIT",
+      "bytes": 705,
+      "sha256": "17394a41b89a115e950e3e0736b3c614e9dd86d7a9fcd80ff0f6c0119952a015"
     },
     {
       "id": "geometry/tipsify-vertex-cache-reorder-moon-wasm3",

@@ -1,0 +1,31 @@
+{
+  "name": "parcel-billing-hoot",
+  "description": "Calculates billed parcel dispatch charges from a list of route distances and box counts using the applicable distance band.",
+  "category": "Data Processing",
+  "language": "Scheme",
+  "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+  "backend_family": "hoot-wasmgc",
+  "backend_kind": "direct",
+  "intermediate_representation": "guile-cps",
+  "runtime_model": "wasm-gc",
+  "provenance": "derived-benchmark",
+  "complexity": "lightweight",
+  "wasm_version": "3.0",
+  "features": ["gc", "tail-call", "exceptions"],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/parcel.scm",
+  "export": "benchmark",
+  "args": [],
+  "expected": ["830"],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Spritely Hoot",
+      "version": "d76b42b3a9c7",
+      "repository": "https://codeberg.org/spritely/hoot",
+      "license": "Apache-2.0",
+      "license_files": ["Hoot-LICENSE.txt"]
+    }
+  ]
+}

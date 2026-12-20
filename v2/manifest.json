@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "2.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T06:33:01.462Z",
-  "count": 3463,
-  "total_bytes": 94771939,
+  "generated_at": "2026-12-20T06:49:50.232Z",
+  "count": 3464,
+  "total_bytes": 100060733,
   "categories": [
     "audio",
     "bioinformatics",
@@ -134523,6 +134523,66 @@
       "license": "MIT",
       "bytes": 14170,
       "sha256": "8571aba39fa680c5e016c5a7ef60d826134a48ac571fd83a434e7fda34bbf8d1"
+    },
+    {
+      "id": "scientific/basin-dispatch-dotnet",
+      "name": "basin-dispatch-dotnet",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Simulates the storage, deliveries and overflow of three connected service basins. The managed computation is AOT-compiled and called through a scalar core export.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "additional_backend_families": [
+        "llvm-clang",
+        "wat-handcrafted"
+      ],
+      "minimum_code_bytes": 3145728,
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/basin-dispatch-dotnet/out.wasm",
+      "source": "workloads/scientific/basin-dispatch-dotnet/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "21013"
+      ],
+      "license": "MIT",
+      "bytes": 5288794,
+      "sha256": "f2abf748203863fa52ab14f6c70c24cdd7fd0ac908a9a577ec63368b5da68092"
     },
     {
       "id": "scientific/bdf-gear-stiff-solver-native-wasm2",
