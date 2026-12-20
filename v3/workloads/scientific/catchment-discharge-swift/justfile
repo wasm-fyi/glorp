@@ -1,0 +1,12 @@
+build:
+    mkdir -p .build
+    cp src/Catchment.swift .build/Catchment.swift
+    cd .build && "${SWIFT_WASM:-swiftc}" -target wasm64-unknown-none-wasm -enable-experimental-feature Embedded -wmo -O -Xfrontend -disable-stack-protector -parse-as-library -emit-ir Catchment.swift -o app.ll
+    "${SWIFT_WASM_CLANG:-clang}" --target=wasm64-unknown-none-wasm -O2 -c .build/app.ll -o .build/app.o
+    wasm-ld -mwasm64 --no-entry --export=benchmark --gc-sections --strip-all .build/app.o -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf out.wasm .build

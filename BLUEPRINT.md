@@ -1,4 +1,4 @@
-# glorp Blueprint — 10,379 WebAssembly Workloads
+# glorp Blueprint — 10,386 WebAssembly Workloads
 
 The [workload registry](workloads.jsonl) lists every standalone project. The [toolchain notes](docs/TOOLCHAINS.md) record producer pins and core ABI adaptations.
 
@@ -21,14 +21,21 @@ The next producer portfolios use that checkpoint's rounded mean of 157 workloads
 | V | 1.0 | 1 | 156 |
 | V | 2.0 | 1 | 156 |
 | Scala.js | 3.0 | 1 | 181 |
+| Swift | 1.0 | 1 | 156 |
+| Swift | 2.0 | 1 | 156 |
+| Swift | 3.0 | 1 | 181 |
+| Free Pascal | 1.0 | 1 | 156 |
+| Free Pascal | 2.0 | 1 | 156 |
+| GHC | 2.0 | 1 | 156 |
+| Wasocaml | 3.0 | 1 | 181 |
 
 ## Tier & Complexity Distribution
 
 | Tier | Wasm Spec | Total | Lightweight | Medium | Heavy | Mega | Other |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `v1/` | Wasm 1.0 | 3,460 | 474 | 2420 | 394 | 94 | 78 |
-| `v2/` | Wasm 2.0 | 3,460 | 487 | 2274 | 498 | 142 | 59 |
-| `v3/` | Wasm 3.0 | 3,459 | 447 | 2140 | 622 | 203 | 47 |
+| `v1/` | Wasm 1.0 | 3,462 | 476 | 2420 | 394 | 94 | 78 |
+| `v2/` | Wasm 2.0 | 3,463 | 490 | 2274 | 498 | 142 | 59 |
+| `v3/` | Wasm 3.0 | 3,461 | 449 | 2140 | 622 | 203 | 47 |
 
 Other includes legacy complexity labels and entries without a complexity field.
 
@@ -40,6 +47,8 @@ Other includes legacy complexity labels and entries without a complexity field.
 |---|---|---:|---:|---:|---:|
 | `binaryen-asc` | binaryen | 216 | 178 | 48 | 442 |
 | `dart2wasm-gc` | direct | 0 | 0 | 101 | 101 |
+| `fpc-native` | direct | 1 | 1 | 0 | 2 |
+| `ghc-native` | direct | 0 | 1 | 0 | 1 |
 | `go-gc` | direct | 1 | 1 | 0 | 2 |
 | `grain-binaryen` | binaryen | 109 | 108 | 99 | 316 |
 | `kotlin-wasm-gc` | direct | 0 | 0 | 101 | 101 |
@@ -49,6 +58,7 @@ Other includes legacy complexity labels and entries without a complexity field.
 | `llvm-ldc` | llvm | 257 | 281 | 303 | 841 |
 | `llvm-odin` | llvm | 263 | 237 | 0 | 500 |
 | `llvm-rustc` | llvm | 220 | 198 | 293 | 711 |
+| `llvm-swift` | llvm | 1 | 1 | 1 | 3 |
 | `llvm-tinygo` | llvm | 251 | 208 | 0 | 459 |
 | `llvm-zig` | llvm | 263 | 281 | 364 | 908 |
 | `lys-native` | direct | 115 | 64 | 0 | 179 |
@@ -66,6 +76,7 @@ Other includes legacy complexity labels and entries without a complexity field.
 | `wado-native` | direct | 0 | 0 | 101 | 101 |
 | `walt-native` | direct | 115 | 65 | 0 | 180 |
 | `wasm_of_ocaml` | direct | 0 | 0 | 101 | 101 |
+| `wasocaml-native` | direct | 0 | 0 | 1 | 1 |
 | `wat-handcrafted` | handcrafted | 22 | 31 | 80 | 133 |
 | `webbs-native` | direct | 114 | 63 | 0 | 177 |
 | `wx-native` | direct | 3 | 115 | 0 | 118 |

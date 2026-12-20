@@ -77,6 +77,96 @@
           "passed": true
         }
       ]
+    },
+    {
+      "baseline": "cb4fca634987214d9d5524e1ca87f5d617fc4cf0",
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 6
+        },
+        "total": {
+          "passed": 7,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 2,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 3,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 2,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "ef0a3ea4680f03191d37981e35b2caeb9fe67f783cb4906913a070406d7a7932",
+        "compiler_declarations": {
+          "llvm-swift": {
+            "Swift 6.3.3 with bundled Clang and LLD 23.1.7": 3
+          },
+          "fpc-native": {
+            "Free Pascal 3.3.1 413000c and Binaryen 130": 2
+          },
+          "ghc-native": {
+            "GHC 9.14.1.20261206 and Binaryen 130": 1
+          },
+          "wasocaml-native": {
+            "Wasocaml 901f9556cf6a and Binaryen 130": 1
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v1/workloads/scientific/catchment-discharge-swift",
+          "sha256": "ceb50284516fca222a88870948d0a24f485e125f4907a4572f555d9dcf4b2ade",
+          "passed": true
+        },
+        {
+          "directory": "v1/workloads/solvers/tram-platform-intervals-pascal",
+          "sha256": "10ce54eeff7c5489cdff7bf54e063b4307307a2c8a2cca6353e7d02dbc515f15",
+          "passed": true
+        },
+        {
+          "directory": "v2/workloads/scientific/cascade-runoff-simd-swift",
+          "sha256": "f41fa25f37ff42bca5d40447f34e8eefb44877037840f308a4b0b8bddc03ac1d",
+          "passed": true
+        },
+        {
+          "directory": "v2/workloads/solvers/tram-platform-intervals-pascal",
+          "sha256": "18797df437ba07ea3ebda4d0fa374c76c5c34df0f662eaa77a38214620c5f97f",
+          "passed": true
+        },
+        {
+          "directory": "v2/workloads/solvers/water-allocation-haskell",
+          "sha256": "cee7f4b96612676c4e329ff034177e0dd7d5a1f43e37def0e67a2047d12b9acc",
+          "passed": true
+        },
+        {
+          "directory": "v3/workloads/dataprocessing/depot-transfers-wasocaml",
+          "sha256": "088dc999b87b4c8076bdccd7f1e46d5e30d3b3adb72c28ab9c48c9f147ddd698",
+          "passed": true
+        },
+        {
+          "directory": "v3/workloads/scientific/catchment-discharge-swift",
+          "sha256": "7cc96f41184c3acb166533de71548d14aacd8b532f9aa24ac4f78b858b640c3a",
+          "passed": true
+        }
+      ]
     }
   ]
 }

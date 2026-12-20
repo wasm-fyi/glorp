@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "1.0",
   "mvp_validated": true,
-  "generated_at": "2026-12-20T06:12:07.903Z",
-  "count": 3460,
-  "total_bytes": 65512058,
+  "generated_at": "2026-12-20T06:33:01.462Z",
+  "count": 3462,
+  "total_bytes": 65570457,
   "categories": [
     "audio",
     "bioinformatics",
@@ -131243,6 +131243,46 @@
       "sha256": "acdc4df79e7a3cfef1dcbd187c0d794b5f921385b64bb9337148fd8888465a64"
     },
     {
+      "id": "scientific/catchment-discharge-swift",
+      "name": "catchment-discharge-swift",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Models hourly discharge through a linked drainage network with per-basin infiltration and retention.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/catchment-discharge-swift/out.wasm",
+      "source": "workloads/scientific/catchment-discharge-swift/src/Catchment.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3386269987"
+      ],
+      "license": "MIT",
+      "bytes": 342,
+      "sha256": "ceb50284516fca222a88870948d0a24f485e125f4907a4572f555d9dcf4b2ade"
+    },
+    {
       "id": "scientific/cellular-automata-lbm-thermal-native-mvp",
       "name": "cellular-automata-lbm-thermal-native-mvp",
       "family": "scientific",
@@ -136591,6 +136631,47 @@
       "license": "MIT",
       "bytes": 9703,
       "sha256": "9d1efe35673e75455a820950c652c1abf9471bcd74d52dbb7bfdfeb7ba487c64"
+    },
+    {
+      "id": "solvers/tram-platform-intervals-pascal",
+      "name": "tram-platform-intervals-pascal",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Sweeps tram arrival and departure intervals to determine peak active platforms and total platform-minutes.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/solvers/tram-platform-intervals-pascal/out.wasm",
+      "source": "workloads/solvers/tram-platform-intervals-pascal/src/TramIntervals.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3051"
+      ],
+      "license": "MIT",
+      "bytes": 58057,
+      "sha256": "10ce54eeff7c5489cdff7bf54e063b4307307a2c8a2cca6353e7d02dbc515f15"
     },
     {
       "id": "solvers/tsp-held-karp-dp",

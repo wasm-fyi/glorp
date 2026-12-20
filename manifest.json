@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "1.0+2.0+3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T06:12:07.903Z",
-  "count": 10379,
-  "total_bytes": 266740573,
+  "generated_at": "2026-12-20T06:33:01.462Z",
+  "count": 10386,
+  "total_bytes": 268146129,
   "categories": [
     "audio",
     "bioinformatics",
@@ -131243,6 +131243,46 @@
       "sha256": "acdc4df79e7a3cfef1dcbd187c0d794b5f921385b64bb9337148fd8888465a64"
     },
     {
+      "id": "v1/scientific/catchment-discharge-swift",
+      "name": "catchment-discharge-swift",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Models hourly discharge through a linked drainage network with per-basin infiltration and retention.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/scientific/catchment-discharge-swift/out.wasm",
+      "source": "v1/workloads/scientific/catchment-discharge-swift/src/Catchment.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3386269987"
+      ],
+      "license": "MIT",
+      "bytes": 342,
+      "sha256": "ceb50284516fca222a88870948d0a24f485e125f4907a4572f555d9dcf4b2ade"
+    },
+    {
       "id": "v1/scientific/cellular-automata-lbm-thermal-native-mvp",
       "name": "cellular-automata-lbm-thermal-native-mvp",
       "family": "scientific",
@@ -136591,6 +136631,47 @@
       "license": "MIT",
       "bytes": 9703,
       "sha256": "9d1efe35673e75455a820950c652c1abf9471bcd74d52dbb7bfdfeb7ba487c64"
+    },
+    {
+      "id": "v1/solvers/tram-platform-intervals-pascal",
+      "name": "tram-platform-intervals-pascal",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Sweeps tram arrival and departure intervals to determine peak active platforms and total platform-minutes.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/solvers/tram-platform-intervals-pascal/out.wasm",
+      "source": "v1/workloads/solvers/tram-platform-intervals-pascal/src/TramIntervals.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3051"
+      ],
+      "license": "MIT",
+      "bytes": 58057,
+      "sha256": "10ce54eeff7c5489cdff7bf54e063b4307307a2c8a2cca6353e7d02dbc515f15"
     },
     {
       "id": "v1/solvers/tsp-held-karp-dp",
@@ -276495,6 +276576,48 @@
       "sha256": "abbc4d9250b52bd6f26ca144f5a5fdd742ea2136dbddf301b39f8608dd6d6cd7"
     },
     {
+      "id": "v2/scientific/cascade-runoff-simd-swift",
+      "name": "cascade-runoff-simd-swift",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Computes and aggregates the hourly runoff from two linked rows of four urban catchments using native SIMD.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/scientific/cascade-runoff-simd-swift/out.wasm",
+      "source": "v2/workloads/scientific/cascade-runoff-simd-swift/src/CatchmentVector.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "961279511"
+      ],
+      "license": "MIT",
+      "bytes": 399,
+      "sha256": "f41fa25f37ff42bca5d40447f34e8eefb44877037840f308a4b0b8bddc03ac1d"
+    },
+    {
       "id": "v2/scientific/cellular-automata-lbm-thermal",
       "name": "cellular-automata-lbm-thermal",
       "family": "scientific",
@@ -283653,6 +283776,49 @@
       "sha256": "390672d44482ece6c79b4033ae12ea3d09ac5de4c330c027a8db5642f9327113"
     },
     {
+      "id": "v2/solvers/tram-platform-intervals-pascal",
+      "name": "tram-platform-intervals-pascal",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Sweeps tram arrival and departure intervals to determine peak active platforms and total platform-minutes.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/solvers/tram-platform-intervals-pascal/out.wasm",
+      "source": "v2/workloads/solvers/tram-platform-intervals-pascal/src/TramIntervals.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3051"
+      ],
+      "license": "MIT",
+      "bytes": 58011,
+      "sha256": "18797df437ba07ea3ebda4d0fa374c76c5c34df0f662eaa77a38214620c5f97f"
+    },
+    {
       "id": "v2/solvers/tsp-lin-kernighan-opt",
       "name": "tsp-lin-kernighan-opt",
       "family": "solvers",
@@ -283861,6 +284027,63 @@
       "license": "MIT",
       "bytes": 41725,
       "sha256": "a691dc09b08f78f1ce882ea0ac55c9eb2dd71f1f09d9fc5f1fdbf8556af803de"
+    },
+    {
+      "id": "v2/solvers/water-allocation-haskell",
+      "name": "water-allocation-haskell",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Assigns limited district water reserves to requests in priority order using a persistent ordered map.",
+      "language": "Haskell",
+      "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+      "backend_family": "ghc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ghc-cmm",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "upstream": [
+        {
+          "name": "GHC",
+          "version": "9.14.1.20261206",
+          "repository": "https://gitlab.haskell.org/ghc/ghc",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+            "Haskell-base-4.22.1.0-LICENSE.txt",
+            "Haskell-ghc-bignum-1.4-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "Haskell containers",
+          "version": "0.8.1",
+          "repository": "https://github.com/haskell/containers",
+          "license": "BSD-3-Clause",
+          "license_files": [
+            "Haskell-containers-0.8.1-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "simd128",
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/solvers/water-allocation-haskell/out.wasm",
+      "source": "v2/workloads/solvers/water-allocation-haskell/src/WaterAllocation.hs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "544"
+      ],
+      "license": "MIT",
+      "bytes": 1232646,
+      "sha256": "cee7f4b96612676c4e329ff034177e0dd7d5a1f43e37def0e67a2047d12b9acc"
     },
     {
       "id": "v2/video/3d-lut-tetrahedral-interp",
@@ -368335,6 +368558,50 @@
       "sha256": "10075662a964849c0f16d5cc97b5577e4ba56e82dbd027bfeeb567740c554ff9"
     },
     {
+      "id": "v3/dataprocessing/depot-transfers-wasocaml",
+      "name": "depot-transfers-wasocaml",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reconciles depot stock changes in an immutable ordered map and computes an order-sensitive report checksum.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v3/workloads/dataprocessing/depot-transfers-wasocaml/out.wasm",
+      "source": "v3/workloads/dataprocessing/depot-transfers-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "619320"
+      ],
+      "license": "MIT",
+      "bytes": 55174,
+      "sha256": "088dc999b87b4c8076bdccd7f1e46d5e30d3b3adb72c28ab9c48c9f147ddd698"
+    },
+    {
       "id": "v3/dataprocessing/event-bitmap-rollup-porffor",
       "name": "event-bitmap-rollup-porffor",
       "family": "dataprocessing",
@@ -421474,6 +421741,48 @@
       "license": "MIT",
       "bytes": 75758,
       "sha256": "b7dcd3eb74a5e8632d73451d98922922365d3ee564fd82d5a6e123e04edd8c2e"
+    },
+    {
+      "id": "v3/scientific/catchment-discharge-swift",
+      "name": "catchment-discharge-swift",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Models hourly discharge through a linked drainage network and computes flow changes from an in-memory hydrograph.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v3/workloads/scientific/catchment-discharge-swift/out.wasm",
+      "source": "v3/workloads/scientific/catchment-discharge-swift/src/Catchment.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "689213563"
+      ],
+      "license": "MIT",
+      "bytes": 927,
+      "sha256": "7cc96f41184c3acb166533de71548d14aacd8b532f9aa24ac4f78b858b640c3a"
     },
     {
       "id": "v3/scientific/chebyshev-remez-minimax-wasm64",

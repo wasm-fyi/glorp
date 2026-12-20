@@ -1,0 +1,12 @@
+build:
+    mkdir -p .build
+    cp src/TramIntervals.pas .build/
+    cd .build && "${FPC_WASM:-ppcrosswasm32}" -n -Twasip1 -O2 -Fu"${FPC_WASI_UNITS:?set FPC_WASI_UNITS}" -FD"$(dirname "$(command -v wasm-ld)")" -otram.wasm TramIntervals.pas
+    wasm-metadce --all-features --disable-custom-descriptors .build/tram.wasm --graph-file=src/roots.json -o .build/core.wasm > .build/removed.txt
+    cp .build/core.wasm out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf out.wasm .build

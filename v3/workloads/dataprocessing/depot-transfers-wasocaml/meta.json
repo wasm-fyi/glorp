@@ -1,0 +1,31 @@
+{
+  "name": "depot-transfers-wasocaml",
+  "description": "Reconciles depot stock changes in an immutable ordered map and computes an order-sensitive report checksum.",
+  "category": "Data Processing",
+  "language": "OCaml",
+  "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+  "backend_family": "wasocaml-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "ocaml-flambda",
+  "runtime_model": "wasm-gc",
+  "provenance": "derived-benchmark",
+  "complexity": "lightweight",
+  "wasm_version": "3.0",
+  "features": ["gc", "tail-call", "multi-value"],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Transfer.ml",
+  "export": "benchmark",
+  "args": [],
+  "expected": ["619320"],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Wasocaml",
+      "version": "901f9556cf6a",
+      "repository": "https://github.com/OCamlPro/wasocaml",
+      "license": "LGPL-2.1 with the OCaml linking exception",
+      "license_files": ["Wasocaml-LICENSE.txt"]
+    }
+  ]
+}
