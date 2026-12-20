@@ -35,10 +35,16 @@ These profiles built standalone application fixtures and passed strict tier vali
 | Clang and LLD 23.1.7 | Freestanding wasm32, MVP CPU | wasm32 with bulk initialization of per-case working buffers | Freestanding wasm64 with memory64-backed working buffers |
 | Zig 0.17.1 with LLVM | wasm32-freestanding, MVP CPU | wasm32-freestanding with bulk initialization | wasm64-freestanding with memory64-backed working buffers |
 | LDC 1.43.0 with LLD 23.1.7 | BetterC wasm32, MVP CPU | BetterC wasm32 with bulk initialization | BetterC wasm64 linked with `-mwasm64` |
-| Rust 1.99.0 (`b940084d7`) with LLD 23.1.7 | `no_std` wasm32, MVP CPU, compressed linker relocations | `no_std` wasm32 with bulk initialization | |
-| AssemblyScript 0.28.21 | Stub runtime with post-MVP features disabled | Stub runtime with bulk initialization | |
+| Rust 1.99.0 (`b940084d7`) with LLD 23.1.7 | `no_std` wasm32, MVP CPU, compressed linker relocations | `no_std` wasm32 with bulk initialization or SIMD128 | Relaxed SIMD selects the calibration curve for each sensor lane |
+| AssemblyScript 0.28.21 | Stub runtime with post-MVP features disabled | Stub runtime with bulk initialization or SIMD128 | Relaxed SIMD selects the calibration curve for each sensor lane |
+| TinyGo 0.41.1 with Go 1.26.0 | Freestanding wasm32 with post-MVP features disabled in the local target | Native bulk clearing of reusable working buffers | |
+| C3 0.8.7 with Clang and LLD 23.1.7 | Freestanding wasm32 LLVM IR, compiled for the MVP CPU | LLVM IR linked to a bulk-memory buffer reset for each case | |
+| Odin dev-2026-12 (`709b1cf51`) | Freestanding wasm32 with Binaryen 130 lowering memory initialization | Freestanding wasm32 with bulk clearing of per-case arrays | |
+| WX 0.10.0 | Binaryen 130 eliminated multi-value control flow in the meter, cache and sensor fixtures | Direct multi-value control flow | |
 
 The Wa 1.8.0 test used the unknown platform and the meter-rollup source. Its emitted module failed MVP validation on a multi-result signature. The same signature class persisted after pruning the unrelated exports and running Binaryen dead-code elimination and optimization.
+
+The optimized WX wayfinding build retained a multi-value signature and failed MVP validation. The three admitted MVP WX fixtures also have separately verified native Wasm 2.0 builds. The Rust and AssemblyScript calibration fixtures use a mask of all-zero or all-one bits in each lane, giving the same output under standard and relaxed SIMD selection.
 
 ## Other evaluated targets
 

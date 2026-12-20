@@ -27,6 +27,7 @@ jobs:
     env:
       TIER: ${{ matrix.tier }}
       MEMORY_PART: ${{ matrix.memory }}
+      EXPANSION_BASELINE: a14d894a36d320cb9562e9eeb123c912c7ab626c
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0
@@ -64,27 +65,28 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          targets=("$TIER/workloads/cross-compiler" "$TIER/workloads/compiler-stress")
-          if [ "$TIER" = v1 ]; then targets+=("$TIER/workloads/ecs"); fi
-          if [ "$MEMORY_PART" != all ]; then
-            # Distribute each producer family across the four jobs.
-            node --input-type=module > "$RUNNER_TEMP/glorp-targets.txt" <<'JS'
-          import * as fs from 'node:fs';
+          git fetch --no-tags --depth=1 origin "$EXPANSION_BASELINE"
+          node scripts/tier-expansion-inventory.mjs > "$RUNNER_TEMP/glorp-inventory.json"
+          node --input-type=module > "$RUNNER_TEMP/glorp-targets.txt" <<'JS'
+          import fs from 'node:fs';
           import path from 'node:path';
-          const part = Number(process.env.MEMORY_PART);
-          const paths = fs.globSync('v3/workloads/{cross-compiler,compiler-stress}/*/meta.json').sort();
+          const { TIER: tier, MEMORY_PART: part, RUNNER_TEMP: scratch } = process.env;
+          const inventory = JSON.parse(fs.readFileSync(path.join(scratch, 'glorp-inventory.json'), 'utf8'));
+          const suites = tier === 'v1' ? '{cross-compiler,compiler-stress,ecs}' : '{cross-compiler,compiler-stress}';
+          const projects = new Set(fs.globSync(`${tier}/workloads/${suites}/*/meta.json`).map(file => path.dirname(file)));
+          for (const { directory } of inventory.tiers[tier].newWorkloads) projects.add(directory);
+          // Spread every backend family across the memory shards.
           const seen = new Map();
-          for (const file of paths) {
-            const { backend_family: family } = JSON.parse(fs.readFileSync(file, 'utf8'));
+          for (const project of [...projects].sort()) {
+            const { backend_family: family } = JSON.parse(fs.readFileSync(path.join(project, 'meta.json'), 'utf8'));
             const count = seen.get(family) ?? 0;
-            if (count % 4 === part) console.log(path.dirname(file));
+            if (part === 'all' || count % 4 === Number(part)) console.log(project);
             seen.set(family, count + 1);
           }
           JS
-            targets=()
-            while IFS= read -r target; do targets+=("$target"); done < "$RUNNER_TEMP/glorp-targets.txt"
-            test "${#targets[@]}" -gt 0
-          fi
+          targets=()
+          while IFS= read -r target; do targets+=("$target"); done < "$RUNNER_TEMP/glorp-targets.txt"
+          test "${#targets[@]}" -gt 0
           node scripts/verify.mjs "${targets[@]}" -j 4 --quiet --memory-stability --report=ci-memory-report.json
       - uses: actions/upload-artifact@v7.0.2
         if: always()

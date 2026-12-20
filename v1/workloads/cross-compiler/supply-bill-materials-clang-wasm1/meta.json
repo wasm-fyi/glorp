@@ -1,0 +1,33 @@
+{
+  "name": "supply-bill-materials-clang-wasm1",
+  "description": "Expands dependent purchase demand through a multi-tier bill of materials with lot rounding and stock offsets.",
+  "category": "Cross-Compiler Suites",
+  "language": "C",
+  "compiler": "Clang 23.1.7 and LLD 23.1.7",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "supply-bill-materials",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4854377"
+  ],
+  "license": "MIT"
+}

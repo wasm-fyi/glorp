@@ -1,0 +1,66 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Calibrates thermal scanlines and routes masked hotspots through a separate gain curve before summing energy by sensor band.
+band_exposure: ptr i32 = 0
+benchmark: fn () i32 {
+  digest: i32 = 0
+  frame: i32 = 0
+  band: i32 = 0
+  sample: i32 = 0
+  x: i32 = 0
+  y: i32 = 0
+  raw_peak: i32 = 0
+  dark: i32 = 0
+  gain: i32 = 0
+  corrected: i32 = 0
+  digest = 17
+  frame = 0
+  loop {
+    if ((frame < 32) == 0) break
+    band = 0
+    loop {
+      if ((band < 16) == 0) break
+      band_exposure[band] = 0
+      band = band + 1
+    }
+    sample = 0
+    loop {
+      if ((sample < 16384) == 0) break
+      x = sample % 128
+      y = sample / 128
+      raw_peak = (73 * x + 47 * y + 17 * frame + x * y * 3) % 4096
+      dark = 80 + (11 * x + 5 * frame) % 240
+      gain = 4 + (x / 8 + frame) % 7
+      corrected = raw_peak - dark
+      if (corrected < 0) {
+        corrected = 0
+      }
+      if ((29 * x + 17 * y + 7 * frame) % 119 < 21) {
+        corrected = corrected / 4 + 704
+      } else {
+        corrected = corrected * gain / 8
+      }
+      if (corrected > 4095) {
+        corrected = 4095
+      }
+      band = x / 8
+      band_exposure[band] = band_exposure[band] + corrected
+      sample = sample + 1
+    }
+    band = 0
+    loop {
+      if ((band < 16) == 0) break
+      digest = mix(digest, band_exposure[band])
+      band = band + 1
+    }
+    frame = frame + 1
+  }
+  return digest
+}
+
+export benchmark

@@ -1,0 +1,63 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Reduces metered charging sessions into district tariff ledgers and reports interval deltas.
+const district_energy_base: u32 = 0;
+const district_revenue_base: u32 = 288;
+const service_class_base: u32 = 576;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut billing_day: i32 = 0;
+  loop {
+    if (!(billing_day < 24)) { break };
+    local mut district: i32 = 0;
+    loop {
+      if (!(district < 72)) { break };
+      scratch_cell(district_energy_base, district).* = 0;
+      scratch_cell(district_revenue_base, district).* = 0;
+      scratch_cell(service_class_base, district).* = 0;
+      district = district + 1;
+    };
+    local mut session: i32 = 0;
+    loop {
+      if (!(session < 4096)) { break };
+      district = (session * 97 + (session / 19) * 43 + billing_day * 31) % 72;
+      local mut delivered: i32 = 40 + (session * 97 + (session / 7) * 137 + billing_day * 41) % 931;
+      local mut hour: i32 = (session * 19 + billing_day * 17) % 24;
+      local mut tariff: i32 = 17 + district % 9;
+      if (hour >= 16 && hour < 21) {
+        tariff = tariff + 11;
+      };
+      if ((session + billing_day * 7) % 37 == 0) {
+        scratch_cell(district_revenue_base, district).* = scratch_cell(district_revenue_base, district).* - delivered * tariff;
+        scratch_cell(district_energy_base, district).* = scratch_cell(district_energy_base, district).* - delivered;
+      } else {
+        scratch_cell(district_revenue_base, district).* = scratch_cell(district_revenue_base, district).* + delivered * tariff;
+        scratch_cell(district_energy_base, district).* = scratch_cell(district_energy_base, district).* + delivered;
+        scratch_cell(service_class_base, district).* = scratch_cell(service_class_base, district).* + 1;
+      };
+      session = session + 1;
+    };
+    district = 0;
+    loop {
+      if (!(district < 72)) { break };
+      digest = mix(digest, scratch_cell(district_energy_base, district).* + 1000000);
+      digest = mix(digest, scratch_cell(district_revenue_base, district).* + 3000000);
+      digest = mix(digest, scratch_cell(service_class_base, district).*);
+      district = district + 1;
+    };
+    billing_day = billing_day + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

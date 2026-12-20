@@ -1,0 +1,12 @@
+build:
+    mvn --batch-mode package
+    wasm-tools print target/probe.wasm | awk '!/^[ ]+\((export |start )/ || /^[ ]+\(export "benchmark"/' | wasm-tools parse -o target/min.wasm
+    wasm-opt target/min.wasm --all-features --disable-custom-descriptors -O3 --remove-unused-module-elements -o target/core.wasm
+    wasm-tools parse src/memory.wat -o target/memory.wasm
+    wasm-merge target/core.wasm java target/memory.wasm env --all-features --disable-custom-descriptors -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

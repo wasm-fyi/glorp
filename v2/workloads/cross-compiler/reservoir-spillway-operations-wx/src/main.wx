@@ -1,0 +1,104 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Simulates daily river-cascade dispatch under turbine ramp limits, spill events, and minimum downstream flow.
+const pool_base: u32 = 0;
+const previous_release_base: u32 = 192;
+const capacity_base: u32 = 384;
+const irrigation_shortfall_base: u32 = 576;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut basin: i32 = 0;
+  loop {
+    if (!(basin < 24)) { break };
+    local mut station: i32 = 0;
+    loop {
+      if (!(station < 48)) { break };
+      scratch_cell(capacity_base, station).* = 11000 + (station * 1717 + basin * 1277) % 27001;
+      scratch_cell(pool_base, station).* = scratch_cell(capacity_base, station).* * 2 / 3;
+      scratch_cell(previous_release_base, station).* = 0;
+      scratch_cell(irrigation_shortfall_base, station).* = 0;
+      station = station + 1;
+    };
+    local mut day: i32 = 0;
+    loop {
+      if (!(day < 365)) { break };
+      local mut upstream: i32 = 0;
+      local mut storm_cycle: i32 = (day * 13 + day / 17 + basin * 31) % 97;
+      local mut energy: i32 = 0;
+      local mut overflow: i32 = 0;
+      station = 0;
+      loop {
+        if (!(station < 48)) { break };
+        local mut inflow: i32 = (day * 151 + station * 83 + basin * 47) % 989;
+        if (storm_cycle > 78 && (station * 19 + day * 7) % 39 < 23) {
+          inflow = inflow + 1017 + storm_cycle * 43;
+        };
+        local mut demand: i32 = 850 + (station * 59 + basin * 173 + day * 23) % 2400;
+        local mut stored: i32 = scratch_cell(pool_base, station).* + upstream + inflow;
+        local mut reserve: i32 = scratch_cell(capacity_base, station).* / 7;
+        local mut target: i32 = (stored - reserve) / 6 + station % 11 * 73;
+        local mut release: i32 = target;
+        local mut ramp: i32 = 230 + (station * 17 + basin * 7) % 200;
+        if (release > scratch_cell(previous_release_base, station).* + ramp) {
+          release = scratch_cell(previous_release_base, station).* + ramp;
+        };
+        if (release < scratch_cell(previous_release_base, station).* - ramp) {
+          release = scratch_cell(previous_release_base, station).* - ramp;
+        };
+        if (release < 0) {
+          release = 0;
+        };
+        if (release > stored) {
+          release = stored;
+        };
+        if (release > 3460) {
+          release = 3460;
+        };
+        local mut remaining: i32 = stored - release;
+        local mut spill: i32 = 0;
+        if (remaining > scratch_cell(capacity_base, station).*) {
+          spill = remaining - scratch_cell(capacity_base, station).*;
+          remaining = scratch_cell(capacity_base, station).*;
+        };
+        local mut supply: i32 = release + spill;
+        if (supply < demand) {
+          scratch_cell(irrigation_shortfall_base, station).* = scratch_cell(irrigation_shortfall_base, station).* + demand - supply;
+        };
+        local mut allocation: i32 = demand;
+        if (allocation > supply / 3) {
+          allocation = supply / 3;
+        };
+        upstream = supply - allocation;
+        energy = energy + release * (12 + remaining / 1024);
+        overflow = overflow + spill;
+        scratch_cell(pool_base, station).* = remaining;
+        scratch_cell(previous_release_base, station).* = release;
+        station = station + 1;
+      };
+      digest = mix(digest, energy);
+      digest = mix(digest, overflow);
+      day = day + 1;
+    };
+    station = 0;
+    loop {
+      if (!(station < 48)) { break };
+      digest = mix(digest, scratch_cell(pool_base, station).*);
+      digest = mix(digest, scratch_cell(irrigation_shortfall_base, station).*);
+      station = station + 1;
+    };
+    basin = basin + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

@@ -1,0 +1,103 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.
+const dependency_left_base: u32 = 0;
+const dependency_right_base: u32 = 5440;
+const invalidation_base: u32 = 10880;
+const visited_pass_base: u32 = 16320;
+const job_duration_base: u32 = 21760;
+const schedule_base: u32 = 27200;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut checkout_id: i32 = 0;
+  loop {
+    if (!(checkout_id < 24)) { break };
+    local mut node_id: i32 = 0;
+    loop {
+      if (!(node_id < 1360)) { break };
+      local mut stage: i32 = node_id / 16;
+      if (stage == 0) {
+        scratch_cell(dependency_left_base, node_id).* = node_id;
+        scratch_cell(dependency_right_base, node_id).* = node_id;
+      } else {
+        local mut parent_base: i32 = (stage - 1) * 16;
+        local mut stripe: i32 = (node_id * 31 + checkout_id * 17) % 16;
+        scratch_cell(dependency_left_base, node_id).* = parent_base + stripe;
+        scratch_cell(dependency_right_base, node_id).* = parent_base + (stripe + 1 + stage % 11) % 16;
+      };
+      scratch_cell(invalidation_base, node_id).* = 0;
+      scratch_cell(visited_pass_base, node_id).* = 0;
+      scratch_cell(schedule_base, node_id).* = 0;
+      scratch_cell(job_duration_base, node_id).* = 1 + (node_id * 47 + checkout_id * 31 + stage * 17) % 59;
+      node_id = node_id + 1;
+    };
+    local mut update: i32 = 0;
+    loop {
+      if (!(update < 4)) { break };
+      local mut leaf: i32 = (checkout_id * 31 + update * 47 + update / 7) % 16;
+      scratch_cell(invalidation_base, leaf).* = update + 1;
+      local mut lower: i32 = 16 + (checkout_id * 71 + update * 13) % 640;
+      scratch_cell(invalidation_base, lower).* = update + 1;
+      local mut wave: i32 = 0;
+      local mut changed: i32 = 1;
+      loop {
+        if (!(changed > 0)) { break };
+        changed = 0;
+        node_id = 1360;
+        loop {
+          if (!(node_id > 16)) { break };
+          node_id = node_id - 1;
+          if (scratch_cell(invalidation_base, node_id).* < update + 1) {
+            local mut left: i32 = scratch_cell(dependency_left_base, node_id).*;
+            local mut right: i32 = scratch_cell(dependency_right_base, node_id).*;
+            if (scratch_cell(invalidation_base, left).* == update + 1 || scratch_cell(invalidation_base, right).* == update + 1) {
+              scratch_cell(invalidation_base, node_id).* = update + 1;
+              scratch_cell(visited_pass_base, node_id).* = wave + 1;
+              changed = changed + 1;
+            };
+          };
+        };
+        wave = wave + 1;
+      };
+      node_id = 0;
+      local mut duration: i32 = 0;
+      loop {
+        if (!(node_id < 1360)) { break };
+        if (scratch_cell(invalidation_base, node_id).* == update + 1) {
+          local mut delay: i32 = 0;
+          if (node_id >= 16) {
+            local mut left: i32 = scratch_cell(dependency_left_base, node_id).*;
+            local mut right: i32 = scratch_cell(dependency_right_base, node_id).*;
+            if (scratch_cell(invalidation_base, left).* == update + 1) {
+              delay = scratch_cell(schedule_base, left).*;
+            };
+            if (scratch_cell(invalidation_base, right).* == update + 1 && scratch_cell(schedule_base, right).* > delay) {
+              delay = scratch_cell(schedule_base, right).*;
+            };
+          };
+          duration = delay + scratch_cell(job_duration_base, node_id).*;
+          scratch_cell(schedule_base, node_id).* = duration;
+          digest = mix(digest, 17 * duration + scratch_cell(visited_pass_base, node_id).*);
+          scratch_cell(visited_pass_base, node_id).* = 0;
+        };
+        node_id = node_id + 1;
+      };
+      digest = mix(digest, wave);
+      update = update + 1;
+    };
+    checkout_id = checkout_id + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

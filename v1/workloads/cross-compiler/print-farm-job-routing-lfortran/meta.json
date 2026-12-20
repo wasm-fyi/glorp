@@ -1,0 +1,33 @@
+{
+  "name": "print-farm-job-routing-lfortran",
+  "description": "Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.",
+  "category": "Cross-Compiler Suites",
+  "language": "Fortran",
+  "compiler": "LFortran 0.71.0 + Binaryen 130",
+  "backend_family": "lfortran-wasm",
+  "backend_kind": "direct",
+  "intermediate_representation": "lfortran-asr",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "print-farm-job-routing",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.f90",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7815621"
+  ],
+  "license": "MIT"
+}

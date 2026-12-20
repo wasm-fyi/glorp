@@ -1,0 +1,40 @@
+{
+  "name": "print-farm-job-routing-grain",
+  "description": "Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.",
+  "category": "Cross-Compiler Suites",
+  "language": "Grain",
+  "compiler": "grain 0.7.3 + Binaryen 130",
+  "backend_family": "grain-binaryen",
+  "backend_kind": "binaryen",
+  "intermediate_representation": "binaryen-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "print-farm-job-routing",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Grain standard library",
+    "version": "0.7.3",
+    "repository": "https://github.com/grain-lang/grain",
+    "license": "LGPL-3.0-or-later",
+    "license_files": [
+      "Grain-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.gr",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7815621"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

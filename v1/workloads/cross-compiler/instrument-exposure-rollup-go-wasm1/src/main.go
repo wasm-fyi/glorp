@@ -1,0 +1,59 @@
+package main
+
+var luminance [20480]int32
+var usable [20480]int32
+var tile_exposure [80]int32
+var tile_saturation [80]int32
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest int32, value int32) int32 {
+  return (digest * 31 + value) % 16777213
+}
+// Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.
+//export benchmark
+func benchmark() int32 {
+  var digest int32 = 17
+  var frame int32 = 0
+  for (frame < 18) {
+    var i int32 = 0
+    for (i < 20480) {
+      var x int32 = i % 160
+      var y int32 = i / 160
+      luminance[i] = (x * 31 + y * 19 + x * y * 13 + (x / 17) * frame * 47) % 1024
+      var mask_value int32 = 1
+      if ((x * 11 + y * 17 + frame * 31) % 73 < 7) {
+        mask_value = 0
+      }
+      usable[i] = mask_value
+      i = i + 1
+    }
+    i = 0
+    for (i < 80) {
+      tile_exposure[i] = 0
+      tile_saturation[i] = 0
+      i = i + 1
+    }
+    i = 0
+    for (i < 20480) {
+      var x int32 = i % 160
+      var y int32 = i / 160
+      var tile int32 = (x / 16) + 10 * (y / 16)
+      var reading int32 = luminance[i]
+      tile_exposure[tile] = tile_exposure[tile] + reading * usable[i]
+      if (reading >= 984 && usable[i] > 0) {
+        tile_saturation[tile] = tile_saturation[tile] + 1
+      }
+      i = i + 1
+    }
+    i = 0
+    for (i < 80) {
+      digest = mix(digest, tile_exposure[i])
+      digest = mix(digest, tile_saturation[i])
+      i = i + 1
+    }
+    frame = frame + 1
+  }
+  return digest
+}
+
+func main() {}

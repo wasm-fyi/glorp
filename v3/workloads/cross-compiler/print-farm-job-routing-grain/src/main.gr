@@ -1,0 +1,163 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.
+let queue_head = Array.make(16, 0)
+let queue_tail = Array.make(16, 0)
+let queue_next = Array.make(3456, 0)
+let job_stock = Array.make(3456, 0)
+let job_sheets = Array.make(3456, 0)
+let job_duplex = Array.make(3456, 0)
+let job_color = Array.make(3456, 0)
+let machine_clock = Array.make(96, 0)
+let machine_stock = Array.make(96, 0)
+let machine_pages = Array.make(96, 0)
+let service_pages = Array.make(96, 0)
+let standard_rates = Array.make(96, 0)
+let card_rates = Array.make(96, 0)
+let durations = Array.make(62 * 891, 0)
+provide let grainChecksum = () => {
+  // The firmware exposes fixed media-dependent rates. Memoize print times
+  // for every supported rate and sheet count before processing the queue.
+  let mut rate = 6
+  while (rate < 62) {
+    let mut count = 1
+    while (count < 891) {
+      Array.set(rate * 891 + count, quot(count + rate - 1, rate), durations)
+      count = count + 1
+    }
+    rate = rate + 1
+  }
+  let mut device = 0
+  while (device < 96) {
+    let speed = 13 + (device * 19 + (device % 6) * 23) % 49
+    Array.set(device, speed * 891, standard_rates)
+    Array.set(device, quot(speed, 2) * 891, card_rates)
+    device = device + 1
+  }
+  let mut digest = 17
+  let mut shift = 0
+  while (shift < 16) {
+    let mut bucket = 0
+    while (bucket < 16) {
+      Array.set(bucket, 0, queue_head)
+      Array.set(bucket, 0, queue_tail)
+      bucket = bucket + 1
+    }
+    let mut printer = 0
+    while (printer < 96) {
+      Array.set(printer, (printer * 19 + shift * 7) % 28, machine_clock)
+      Array.set(printer, (printer + shift) % 8, machine_stock)
+      Array.set(printer, 0, machine_pages)
+      Array.set(printer, 2600, service_pages)
+      printer = printer + 1
+    }
+    let mut job = 0
+    while (job < 3456) {
+      let mut account = (job * 193 + quot(job, 17) * 87 + shift * 497) % 997
+      let mut due = (account * 311 + job * 53 + shift * 29) % 480
+      bucket = quot(due, 30)
+      Array.set(job, (account + quot(job, 11)) % 8, job_stock)
+      Array.set(job, 2 + (account * 71 + job * 59) % 889, job_sheets)
+      Array.set(job, (quot(account, 7) + job) % 3, job_duplex)
+      Array.set(job, (account * 3 + quot(job, 13)) % 7, job_color)
+      Array.set(job, 0, queue_next)
+      if (queue_head[bucket] == 0) {
+        Array.set(bucket, job + 1, queue_head)
+      } else {
+        Array.set((queue_tail[bucket] - 1), job + 1, queue_next)
+      }
+      Array.set(bucket, job + 1, queue_tail)
+      job = job + 1
+    }
+    let mut late = 0
+    let mut setups = 0
+    let mut cleaning = 0
+    bucket = 0
+    while (bucket < 16) {
+      let mut token = queue_head[bucket]
+      while (token > 0) {
+        job = token - 1
+        let mut sheets = job_sheets[job]
+        let mut stock = job_stock[job]
+        let mut duplex = job_duplex[job]
+        let mut color = job_color[job]
+        let mut winner = 0
+        let mut best_end = 1000000
+        let mut changed_stock = 0
+        let mut service = 0
+        printer = 0
+        while (printer < 96) {
+          let mut capabilities = printer % 6
+          if ((color < 4 || capabilities > 1) && (duplex < 2 || capabilities % 3 > 0)) {
+            let mut setup = 0
+            if (machine_stock[printer] != stock) {
+              setup = 9 + stock * 2
+            }
+            let mut maintenance = 0
+            if (sheets >= service_pages[printer]) {
+              maintenance = 27 + capabilities * 3
+            }
+            let mut duration_base = standard_rates[printer]
+            if (stock > 5) {
+              duration_base = card_rates[printer]
+            }
+            let mut start_time = machine_clock[printer]
+            let mut release_time = bucket * 21
+            if (start_time < release_time) {
+              start_time = release_time
+            }
+            let mut finish = start_time + setup + maintenance + durations[duration_base + sheets]
+            if (finish < best_end) {
+              winner = printer
+              best_end = finish
+              changed_stock = setup
+              service = maintenance
+            }
+          }
+          printer = printer + 1
+        }
+        if (best_end > (bucket + 1) * 30) {
+          late = late + (best_end - (bucket + 1) * 30)
+        }
+        if (changed_stock > 0) {
+          setups = setups + 1
+        }
+        if (service > 0) {
+          cleaning = cleaning + 1
+        }
+        Array.set(winner, best_end, machine_clock)
+        Array.set(winner, stock, machine_stock)
+        Array.set(winner, machine_pages[winner] + sheets, machine_pages)
+        let remaining = service_pages[winner] - sheets
+        if (remaining > 0) {
+          Array.set(winner, remaining, service_pages)
+        } else {
+          Array.set(winner, remaining + 2600, service_pages)
+        }
+        digest = mix(digest, winner + 96 * (best_end % 113))
+        token = queue_next[job]
+      }
+      bucket = bucket + 1
+    }
+    digest = mix(digest, late)
+    digest = mix(digest, setups)
+    digest = mix(digest, cleaning)
+    printer = 0
+    while (printer < 96) {
+      digest = mix(digest, machine_pages[printer])
+      printer = printer + 1
+    }
+    shift = shift + 1
+  }
+  return digest
+}

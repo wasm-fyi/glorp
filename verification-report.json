@@ -10,24 +10,24 @@
   "calls_per_instance": 2,
   "memory_probe": null,
   "total": {
-    "passed": 4695,
+    "passed": 5082,
     "failed": 0
   },
   "tiers": {
     "v1": {
-      "passed": 1695,
+      "passed": 1835,
       "failed": 0
     },
     "v2": {
-      "passed": 1224,
+      "passed": 1377,
       "failed": 0
     },
     "v3": {
-      "passed": 1776,
+      "passed": 1870,
       "failed": 0
     }
   },
-  "passed_inventory_sha256": "c8434c515467ee55dbf2232fb0ca61a8ef09bcb6ec05d4668b840221d9624bef",
+  "passed_inventory_sha256": "70d303cce1e4ae7281d3798ae8e5e9d5050ef22220ff9cf0b2f666c3cacc34c8",
   "compiler_declarations": {
     "llvm-ldc": {
       "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O2) + wasm-opt --mvp-features -O2": 3,
@@ -43,7 +43,7 @@
       "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O3)": 6,
       "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -Os)": 3,
       "ldc2 1.43.0 (-betterC -mcpu=mvp -O3 -flto=full)": 1,
-      "LDC 1.43.0 and LLD 23.1.7": 15,
+      "LDC 1.43.0 and LLD 23.1.7": 87,
       "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3, LLVM 23.1.2)": 1,
       "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3)": 4,
       "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O3 --release) + wasm-opt --mvp-features -O3": 2,
@@ -192,6 +192,7 @@
       "c3c 0.8.7 -> clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp)": 6,
       "c3c 0.8.7 (--target wasm32 -O1 --safe=yes -> clang 23.1.7 -mcpu=mvp)": 1,
       "c3c 0.8.7 (--target wasm32 --use-stdlib=no -O5 -> clang -mcpu=mvp, ReleaseFast)": 1,
+      "C3 0.8.7 with LLVM and Clang 23.1.7": 8,
       "c3c 0.8.7 + clang 23 (--target=wasm32 -O2 -mcpu=mvp)": 1,
       "c3c 0.8.7 + clang 23 (--target=wasm32 -Os -mcpu=mvp)": 3,
       "c3c 0.8.7 -> clang 23.1.7 (--target=wasm32 -Os -flto -mcpu=mvp)": 1,
@@ -325,7 +326,7 @@
       "clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp)": 4,
       "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib)": 2,
       "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp)": 1,
-      "Clang 23.1.7 and LLD 23.1.7": 15,
+      "Clang 23.1.7 and LLD 23.1.7": 90,
       "clang 23.1.7": 8,
       "clang++ 18.1.8 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp)": 1,
       "clang 20.1.8 (--target=wasm32 -O3 -mcpu=mvp, non-lto)": 1,
@@ -425,6 +426,7 @@
       "clang 18 (--target=wasm32 -O3 -mcpu=mvp)": 1,
       "clang++ 20 (--target=wasm32 -O3 -mcpu=mvp)": 1,
       "clang++ 23 (--target=wasm32 -O2 -mcpu=mvp)": 1,
+      "Clang 23.1.7 and LLD 23.1.7 with Binaryen 130 sign-extension lowering": 1,
       "clang 20.1.8 (--target=wasm32 -O3 -mcpu=mvp, llvm-20)": 1,
       "clang++ 18.1.8 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp, llvm-18)": 1,
       "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp, llvm-23) + wasm-opt --mvp-features -O3": 1,
@@ -946,6 +948,7 @@
       "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-entry-point, ReleaseFast)": 1,
       "odin dev-2026-12 (-target:freestanding_wasm32 -o:size -no-entry-point)": 2,
       "odin dev-2026-12 (-target:freestanding_wasm32 -o:speed -no-entry-point)": 1,
+      "Odin dev-2026-12:709b1cf51": 8,
       "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-entry-point)": 6,
       "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features -O3": 16,
       "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:aggressive -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features -O3": 3,
@@ -1060,7 +1063,7 @@
       "asc 0.28.21 (--optimize --optimizeLevel 3 --converge --noAssert --runtime stub, ReleaseFast, MVP)": 2,
       "asc 0.28.21 (--optimizeLevel 3 --converge --noAssert --runtime stub, MVP)": 5,
       "asc 0.28.21 (-O2 --noAssert --runtime stub, MVP)": 1,
-      "AssemblyScript 0.28.21 (stub runtime)": 10,
+      "AssemblyScript 0.28.21 (stub runtime)": 34,
       "asc 0.28.21 (-Oz --converge --noAssert --runtime stub, ReleaseSmall, MVP)": 2,
       "asc 0.28.21 (--optimize --optimizeLevel 2 --converge --noAssert --runtime stub, MVP)": 1,
       "asc 0.28.21 (--optimize --optimizeLevel 3 --shrinkLevel 0 --noAssert --runtime stub, asc-optimize-stub, MVP)": 1,
@@ -1183,7 +1186,7 @@
       "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseSafe, llvm-23)": 1,
       "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast, llvm-23)": 13,
       "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast, LLVM)": 3,
-      "Zig 0.17.1 (LLVM backend)": 15,
+      "Zig 0.17.1 (LLVM backend)": 84,
       "zig 0.17.1 (wasm32-freestanding -OReleaseSmall -mcpu=mvp)": 6,
       "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseSmall)": 6,
       "zig 0.17.1 (wasm32-freestanding -mcpu=mvp -OReleaseFast)": 8,
@@ -1346,6 +1349,7 @@
       "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=s -scheduler=none -gc=leaking)": 2,
       "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking)": 14,
       "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking) + wasm-opt --mvp-features -O3": 6,
+      "TinyGo 0.41.1 with Go 1.26.0": 8,
       "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=z -scheduler=none -gc=leaking)": 10,
       "tinygo 0.41.1 (Go 1.26.0, -target=./wasm1.json -opt=2 -scheduler=none -gc=leaking)": 8,
       "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=s -scheduler=none -gc=leaking) + wasm-opt --mvp-features -Os": 3,
@@ -1404,7 +1408,7 @@
       "rustc 1.99.0 (wasm32-unknown-unknown -Os -C target-cpu=mvp)": 1,
       "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp, LTO)": 1,
       "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp, non-lto)": 1,
-      "rustc 1.99.0 (b940084d7 2026-09-28) and LLD 23.1.7": 10,
+      "rustc 1.99.0 (b940084d7 2026-09-28) and LLD 23.1.7": 66,
       "rustc 1.99.0 (wasm32-unknown-unknown -C opt-level=s -C target-cpu=mvp)": 4,
       "rustc 1.99.0 (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=z) + wasm-opt -Oz": 1,
       "rustc (wasm32-unknown-unknown -C target-cpu=mvp -C opt-level=s)": 1,
@@ -1635,25 +1639,29 @@
       "rustc (wasm32-unknown-unknown, opt-level=z, lto=true, +simd128+relaxed-simd+tail-call+extended-const)": 1
     },
     "lfortran-wasm": {
-      "LFortran 0.71.0 + Binaryen 130": 95
+      "LFortran 0.71.0 + Binaryen 130": 99
     },
     "lys-native": {
-      "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2": 95
+      "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2": 99
     },
     "onyx-native": {
-      "onyx v2611-beta": 95
+      "onyx v2611-beta": 99
     },
     "virgil-v3c": {
-      "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c": 95
+      "v3c source 78a59a0f5fae9404abe0ec498fb3e9054077650c": 99
     },
     "vivi-native": {
       "vivi e48c19b0933c2c51d02f70cb6bc8879ee6f367db + Binaryen 130": 91
     },
     "walt-native": {
-      "walt-compiler 0.21.0": 95
+      "walt-compiler 0.21.0": 99
     },
     "webbs-native": {
-      "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1": 95
+      "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1": 99
+    },
+    "wx-native": {
+      "WX 0.10.0 and Binaryen 130 (optimize structured control flow)": 3,
+      "wx 0.10.0": 99
     },
     "moonbit-native": {
       "moon 0.1.20261207 (--release --target wasm)": 50,
@@ -1712,35 +1720,32 @@
       "moon 0.1.20261207 (release --target wasm-gc) + wasm-opt + wasm-merge (typed-function-references, branch-hinting)": 1
     },
     "wa-native": {
-      "wa v1.8.0": 95
-    },
-    "wx-native": {
-      "wx 0.10.0": 95
+      "wa v1.8.0": 99
     },
     "dart2wasm-gc": {
-      "Dart SDK 3.14.3 (dart2wasm standalone) + wasm-tools 1.260.0": 95
+      "Dart SDK 3.14.3 (dart2wasm standalone) + wasm-tools 1.260.0": 99
     },
     "grain-binaryen": {
-      "grain 0.7.3 + Binaryen 130": 95
+      "grain 0.7.3 + Binaryen 130": 98
     },
     "kotlin-wasm-gc": {
-      "kotlinc-wasm 2.5.0 + Binaryen 130": 95
+      "kotlinc-wasm 2.5.0 + Binaryen 130": 99
     },
     "motoko-moc": {
-      "moc 2.3.1 + Binaryen 130": 95
+      "moc 2.3.1 + Binaryen 130": 99
     },
     "wasm_of_ocaml": {
-      "OCaml 5.5.1 + wasm_of_ocaml 6.5.0 + Binaryen 130": 95
+      "OCaml 5.5.1 + wasm_of_ocaml 6.5.0 + Binaryen 130": 99
     },
     "porffor-native": {
-      "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130": 95
+      "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130": 99
     },
     "teavm-wasm-gc": {
-      "javac 25 + TeaVM 0.17.0 + Binaryen 130": 87,
+      "javac 25 + TeaVM 0.17.0 + Binaryen 130": 91,
       "javac 25.0.4 + TeaVM 0.17.0 + Binaryen 130": 8
     },
     "wado-native": {
-      "wado 0.0.55 + Binaryen 130": 95
+      "wado 0.0.55 + Binaryen 130": 99
     }
   },
   "failures": []

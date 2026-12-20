@@ -1,0 +1,10 @@
+build:
+    wx build src -o raw.wasm
+    wasm-opt raw.wasm --all-features --remove-unused-module-elements -O3 -o out.wasm
+    rm -f raw.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm raw.wasm

@@ -1,0 +1,38 @@
+{
+  "name": "sliding-counting-filter-rust-wasm2",
+  "description": "Tracks duplicate sensor sessions with three counting-filter projections and an exact active-window audit.",
+  "category": "Cross-Compiler Suites",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (b940084d7 2026-09-28) and LLD 23.1.7",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "rust-mir / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "sliding-counting-filter",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Rust core",
+    "version": "1.99.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/rust",
+    "license_files": [
+      "Rust-Apache-2.0.txt",
+      "Rust-MIT.txt",
+      "Rust-COPYRIGHT-library.html"
+    ]
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5077513"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,101 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Simulates daily river-cascade dispatch under turbine ramp limits, spill events, and minimum downstream flow.
+val pool = bytes(192 as u32)
+val previous_release = bytes(192 as u32)
+val capacity = bytes(192 as u32)
+val irrigation_shortfall = bytes(192 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var basin = 0
+  loop {
+    if ((basin < 24) == false) { break }
+    var station = 0
+    loop {
+      if ((station < 48) == false) { break }
+      i32.store(capacity.ptr as ref, 11000 + (station * 1717 + basin * 1277) % 27001, ((station) * 4) as u32)
+      i32.store(pool.ptr as ref, i32.load(capacity.ptr as ref, ((station) * 4) as u32) * 2 / 3, ((station) * 4) as u32)
+      i32.store(previous_release.ptr as ref, 0, ((station) * 4) as u32)
+      i32.store(irrigation_shortfall.ptr as ref, 0, ((station) * 4) as u32)
+      station = station + 1
+      continue
+    }
+    var day = 0
+    loop {
+      if ((day < 365) == false) { break }
+      var upstream = 0
+      var storm_cycle = (day * 13 + day / 17 + basin * 31) % 97
+      var energy = 0
+      var overflow = 0
+      station = 0
+      loop {
+        if ((station < 48) == false) { break }
+        var inflow = (day * 151 + station * 83 + basin * 47) % 989
+        if (storm_cycle > 78 && (station * 19 + day * 7) % 39 < 23) {
+          inflow = inflow + 1017 + storm_cycle * 43
+        }
+        var demand = 850 + (station * 59 + basin * 173 + day * 23) % 2400
+        var stored = i32.load(pool.ptr as ref, ((station) * 4) as u32) + upstream + inflow
+        var reserve = i32.load(capacity.ptr as ref, ((station) * 4) as u32) / 7
+        var target = (stored - reserve) / 6 + station % 11 * 73
+        var release = target
+        var ramp = 230 + (station * 17 + basin * 7) % 200
+        if (release > i32.load(previous_release.ptr as ref, ((station) * 4) as u32) + ramp) {
+          release = i32.load(previous_release.ptr as ref, ((station) * 4) as u32) + ramp
+        }
+        if (release < i32.load(previous_release.ptr as ref, ((station) * 4) as u32) - ramp) {
+          release = i32.load(previous_release.ptr as ref, ((station) * 4) as u32) - ramp
+        }
+        if (release < 0) {
+          release = 0
+        }
+        if (release > stored) {
+          release = stored
+        }
+        if (release > 3460) {
+          release = 3460
+        }
+        var remaining = stored - release
+        var spill = 0
+        if (remaining > i32.load(capacity.ptr as ref, ((station) * 4) as u32)) {
+          spill = remaining - i32.load(capacity.ptr as ref, ((station) * 4) as u32)
+          remaining = i32.load(capacity.ptr as ref, ((station) * 4) as u32)
+        }
+        var supply = release + spill
+        if (supply < demand) {
+          i32.store(irrigation_shortfall.ptr as ref, i32.load(irrigation_shortfall.ptr as ref, ((station) * 4) as u32) + demand - supply, ((station) * 4) as u32)
+        }
+        var allocation = demand
+        if (allocation > supply / 3) {
+          allocation = supply / 3
+        }
+        upstream = supply - allocation
+        energy = energy + release * (12 + remaining / 1024)
+        overflow = overflow + spill
+        i32.store(pool.ptr as ref, remaining, ((station) * 4) as u32)
+        i32.store(previous_release.ptr as ref, release, ((station) * 4) as u32)
+        station = station + 1
+        continue
+      }
+      digest = mix(digest, energy)
+      digest = mix(digest, overflow)
+      day = day + 1
+      continue
+    }
+    station = 0
+    loop {
+      if ((station < 48) == false) { break }
+      digest = mix(digest, i32.load(pool.ptr as ref, ((station) * 4) as u32))
+      digest = mix(digest, i32.load(irrigation_shortfall.ptr as ref, ((station) * 4) as u32))
+      station = station + 1
+      continue
+    }
+    basin = basin + 1
+    continue
+  }
+  digest
+}

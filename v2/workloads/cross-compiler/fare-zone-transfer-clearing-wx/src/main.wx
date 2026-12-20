@@ -1,0 +1,97 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Clears dated transit fare events with transfer windows, zone upgrades, daily caps, and operator settlement.
+const last_time_base: u32 = 0;
+const last_zone_base: u32 = 6144;
+const paid_today_base: u32 = 12288;
+const day_of_card_base: u32 = 18432;
+const operator_money_base: u32 = 24576;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut trace: i32 = 0;
+  loop {
+    if (!(trace < 20)) { break };
+    local mut card: i32 = 0;
+    loop {
+      if (!(card < 1536)) { break };
+      scratch_cell(day_of_card_base, card).* = -1;
+      scratch_cell(last_time_base, card).* = -720;
+      scratch_cell(last_zone_base, card).* = 0;
+      scratch_cell(paid_today_base, card).* = 0;
+      card = card + 1;
+    };
+    local mut day: i32 = 0;
+    loop {
+      if (!(day < 21)) { break };
+      local mut operator: i32 = 0;
+      loop {
+        if (!(operator < 12)) { break };
+        scratch_cell(operator_money_base, operator).* = 0;
+        operator = operator + 1;
+      };
+      local mut event: i32 = 0;
+      local mut waived: i32 = 0;
+      loop {
+        if (!(event < 6144)) { break };
+        local mut minute: i32 = event * 15 / 64;
+        local mut timepoint: i32 = day * 1440 + minute;
+        local mut region: i32 = (trace * 29 + day * 7 + event / 96) % 37;
+        card = (event * 109 + event / 13 * 37 + region * 41) % 1536;
+        operator = (card * 19 + event / 7 + trace) % 12;
+        local mut zone: i32 = (event / 17 + operator * 3 + day * 5) % 8;
+        local mut baseline: i32 = 140 + 53 * zone + 7 * (operator % 3);
+        local mut cap: i32 = 850 + 45 * (card % 5);
+        if (card % 11 < 4) {
+          baseline = baseline * 2 / 3;
+          cap = cap * 2 / 3;
+        };
+        if (scratch_cell(day_of_card_base, card).* != day) {
+          scratch_cell(day_of_card_base, card).* = day;
+          scratch_cell(paid_today_base, card).* = 0;
+        };
+        local mut fare: i32 = baseline;
+        if (timepoint - scratch_cell(last_time_base, card).* <= 87) {
+          local mut upgrade: i32 = zone - scratch_cell(last_zone_base, card).*;
+          fare = 0;
+          if (upgrade > 0) {
+            fare = 53 * upgrade;
+          };
+          if (fare > baseline) {
+            fare = baseline;
+          };
+        };
+        if (scratch_cell(paid_today_base, card).* + fare > cap) {
+          fare = cap - scratch_cell(paid_today_base, card).*;
+        };
+        waived = waived + baseline - fare;
+        scratch_cell(operator_money_base, operator).* = scratch_cell(operator_money_base, operator).* + fare;
+        scratch_cell(paid_today_base, card).* = scratch_cell(paid_today_base, card).* + fare;
+        scratch_cell(last_time_base, card).* = timepoint;
+        scratch_cell(last_zone_base, card).* = zone;
+        event = event + 1;
+      };
+      digest = mix(digest, waived);
+      operator = 0;
+      loop {
+        if (!(operator < 12)) { break };
+        digest = mix(digest, scratch_cell(operator_money_base, operator).*);
+        operator = operator + 1;
+      };
+      day = day + 1;
+    };
+    trace = trace + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

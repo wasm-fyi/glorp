@@ -1,0 +1,8 @@
+build:
+    clang --target=wasm64 -mcpu=mvp -O3 -ffreestanding -fno-builtin -nostdlib -DNDEBUG -DMINIZ_NO_STDIO -DMINIZ_NO_TIME -DMINIZ_NO_ARCHIVE_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES -DGLORP_HEAP_BYTES=4194304 -Isrc/cJSON -Isrc/miniz -Isrc/shim -Isrc/shim/include -Wl,--no-entry,--export=benchmark,--gc-sections,--strip-all src/main.c src/shim/glorp_shim.c src/shim/glorp_math_fmt.c src/cJSON/cJSON.c src/miniz/miniz.c src/miniz/miniz_tdef.c src/miniz/miniz_tinfl.c -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

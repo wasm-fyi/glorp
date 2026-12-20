@@ -1,0 +1,165 @@
+default_memory 2 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.
+queue_head: ptr i32 = 0
+queue_tail: ptr i32 = 16
+queue_next: ptr i32 = 32
+job_stock: ptr i32 = 3488
+job_sheets: ptr i32 = 6944
+job_duplex: ptr i32 = 10400
+job_color: ptr i32 = 13856
+machine_clock: ptr i32 = 17312
+machine_stock: ptr i32 = 17408
+machine_pages: ptr i32 = 17504
+benchmark: fn () i32 {
+  digest: i32 = 0
+  shift: i32 = 0
+  bucket: i32 = 0
+  printer: i32 = 0
+  job: i32 = 0
+  account: i32 = 0
+  due: i32 = 0
+  late: i32 = 0
+  setups: i32 = 0
+  cleaning: i32 = 0
+  token: i32 = 0
+  sheets: i32 = 0
+  stock: i32 = 0
+  duplex: i32 = 0
+  color: i32 = 0
+  winner: i32 = 0
+  best_end: i32 = 0
+  changed_stock: i32 = 0
+  service: i32 = 0
+  capabilities: i32 = 0
+  setup: i32 = 0
+  maintenance: i32 = 0
+  throughput: i32 = 0
+  start_time: i32 = 0
+  release_time: i32 = 0
+  finish: i32 = 0
+  digest = 17
+  shift = 0
+  loop {
+    if ((shift < 16) == 0) break
+    bucket = 0
+    loop {
+      if ((bucket < 16) == 0) break
+      queue_head[bucket] = 0
+      queue_tail[bucket] = 0
+      bucket = bucket + 1
+    }
+    printer = 0
+    loop {
+      if ((printer < 96) == 0) break
+      machine_clock[printer] = (printer * 19 + shift * 7) % 28
+      machine_stock[printer] = (printer + shift) % 8
+      machine_pages[printer] = 0
+      printer = printer + 1
+    }
+    job = 0
+    loop {
+      if ((job < 3456) == 0) break
+      account = (job * 193 + (job / 17) * 87 + shift * 497) % 997
+      due = (account * 311 + job * 53 + shift * 29) % 480
+      bucket = due / 30
+      job_stock[job] = (account + job / 11) % 8
+      job_sheets[job] = 2 + (account * 71 + job * 59) % 889
+      job_duplex[job] = (account / 7 + job) % 3
+      job_color[job] = (account * 3 + job / 13) % 7
+      queue_next[job] = 0
+      if (queue_head[bucket] == 0) {
+        queue_head[bucket] = job + 1
+      } else {
+        queue_next[(queue_tail[bucket] - 1)] = job + 1
+      }
+      queue_tail[bucket] = job + 1
+      job = job + 1
+    }
+    late = 0
+    setups = 0
+    cleaning = 0
+    bucket = 0
+    loop {
+      if ((bucket < 16) == 0) break
+      token = queue_head[bucket]
+      loop {
+        if ((token > 0) == 0) break
+        job = token - 1
+        sheets = job_sheets[job]
+        stock = job_stock[job]
+        duplex = job_duplex[job]
+        color = job_color[job]
+        winner = 0
+        best_end = 1000000
+        changed_stock = 0
+        service = 0
+        printer = 0
+        loop {
+          if ((printer < 96) == 0) break
+          capabilities = printer % 6
+          if ((color < 4 or capabilities > 1) and (duplex < 2 or capabilities % 3 > 0)) {
+            setup = 0
+            if (machine_stock[printer] != stock) {
+              setup = 9 + stock * 2
+            }
+            maintenance = 0
+            if (machine_pages[printer] / 2600 != (machine_pages[printer] + sheets) / 2600) {
+              maintenance = 27 + capabilities * 3
+            }
+            throughput = 13 + (printer * 19 + capabilities * 23) % 49
+            if (stock > 5) {
+              throughput = throughput / 2
+            }
+            start_time = machine_clock[printer]
+            release_time = bucket * 21
+            if (start_time < release_time) {
+              start_time = release_time
+            }
+            finish = start_time + setup + maintenance + (sheets + throughput - 1) / throughput
+            if (finish < best_end) {
+              winner = printer
+              best_end = finish
+              changed_stock = setup
+              service = maintenance
+            }
+          }
+          printer = printer + 1
+        }
+        if (best_end > (bucket + 1) * 30) {
+          late = late + (best_end - (bucket + 1) * 30)
+        }
+        if (changed_stock > 0) {
+          setups = setups + 1
+        }
+        if (service > 0) {
+          cleaning = cleaning + 1
+        }
+        machine_clock[winner] = best_end
+        machine_stock[winner] = stock
+        machine_pages[winner] = machine_pages[winner] + sheets
+        digest = mix(digest, winner + 96 * (best_end % 113))
+        token = queue_next[job]
+      }
+      bucket = bucket + 1
+    }
+    digest = mix(digest, late)
+    digest = mix(digest, setups)
+    digest = mix(digest, cleaning)
+    printer = 0
+    loop {
+      if ((printer < 96) == 0) break
+      digest = mix(digest, machine_pages[printer])
+      printer = printer + 1
+    }
+    shift = shift + 1
+  }
+  return digest
+}
+
+export benchmark

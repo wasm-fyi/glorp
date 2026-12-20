@@ -1,0 +1,10 @@
+build:
+    dart compile wasm --standalone --no-source-maps -O4 -o dart.wasm src/main.dart
+    wasm-tools print dart.wasm | node ../../../../scripts/dart-standalone-core.mjs | wasm-tools parse -o out.wasm
+    rm -f dart.wasm dart.support.js
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

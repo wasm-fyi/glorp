@@ -2351,6 +2351,90 @@ def print_farm_job_routing():
         yield from (late, setups, cleaning, *pages)
 
 
+def thermal_scan_adaptive_gain():
+    for frame in range(32):
+        report = [0] * 16
+        for sample in range(16384):
+            x, y = sample % 128, sample // 128
+            raw = (73 * x + 47 * y + 17 * frame + x * y * 3) % 4096
+            dark = 80 + (11 * x + 5 * frame) % 240
+            gain = 4 + (x // 8 + frame) % 7
+            hotspot = (29 * x + 17 * y + 7 * frame) % 119 < 21
+            band = x // 8
+            corrected = max(0, raw - dark)
+            if hotspot:
+                corrected = corrected // 4 + 704
+            else:
+                corrected = corrected * gain // 8
+            report[band] += min(4095, corrected)
+        yield from report
+
+
+def reservoir_spillway_operations():
+    for basin in range(24):
+        ceiling = [11000 + (1717 * station + 1277 * basin) % 27001 for station in range(48)]
+        stores = [2 * limit // 3 for limit in ceiling]
+        turbine = [0] * 48
+        deficits = [0] * 48
+        for day in range(365):
+            routed = power = spills = 0
+            storm = (13 * day + day // 17 + 31 * basin) % 97
+            for station, cap in enumerate(ceiling):
+                rain = (151 * day + 83 * station + 47 * basin) % 989
+                if storm >= 79 and (19 * station + 7 * day) % 39 <= 22:
+                    rain += 1017 + 43 * storm
+                demand = 850 + (59 * station + 173 * basin + 23 * day) % 2400
+                total = stores[station] + routed + rain
+                excess = total - cap // 7
+                quotient = abs(excess) // 6 * (-1 if excess < 0 else 1)
+                planned = quotient + 73 * (station % 11)
+                meter = 230 + (17 * station + 7 * basin) % 200
+                bounded = max(turbine[station] - meter, min(turbine[station] + meter, planned))
+                sent = max(0, min(3460, total, bounded))
+                stores[station] = min(cap, total - sent)
+                spill = total - sent - stores[station]
+                runoff = sent + spill
+                deficits[station] += max(0, demand - runoff)
+                routed = runoff - min(demand, runoff // 3)
+                power += sent * (12 + stores[station] // 1024)
+                spills += spill
+                turbine[station] = sent
+            yield power
+            yield spills
+        for amount, gap in zip(stores, deficits):
+            yield amount
+            yield gap
+
+
+def fare_zone_transfer_clearing():
+    for trace in range(20):
+        cards = {}
+        for day in range(21):
+            settlement = [0] * 12
+            spend = {}
+            waived = 0
+            for event in range(6144):
+                minute = day * 1440 + event * 15 // 64
+                sector = (29 * trace + 7 * day + event // 96) % 37
+                card = (109 * event + 37 * (event // 13) + 41 * sector) % 1536
+                operator = (19 * card + event // 7 + trace) % 12
+                zone = (event // 17 + 3 * operator + 5 * day) % 8
+                undiscounted = 140 + 53 * zone + 7 * (operator % 3)
+                max_day = 850 + 45 * (card % 5)
+                if card % 11 <= 3:
+                    undiscounted, max_day = undiscounted * 2 // 3, max_day * 2 // 3
+                previous, old_zone = cards.get(card, (-720, 0))
+                due = undiscounted if minute > previous + 87 else min(undiscounted, 53 * max(0, zone - old_zone))
+                prior = spend.get(card, 0)
+                charged = min(due, max_day - prior)
+                settlement[operator] += charged
+                waived += undiscounted - charged
+                spend[card] = prior + charged
+                cards[card] = (minute, zone)
+            yield waived
+            yield from settlement
+
+
 if __name__ == '__main__':
     import sys
     sys.setrecursionlimit(4000)
@@ -2378,5 +2462,6 @@ if __name__ == '__main__':
               route_prefix_longest_match, sparse_bandwidth_reorder, sensor_alarm_hysteresis, robust_camera_offset,
               assembly_expression_parser, scene_aabb_ray_candidates, rolling_median_deglitch, survey_polyline_decimation,
               distribution_meter_window_rollup, instrument_exposure_rollup, cache_invalidation_fixed_point,
-              wayfinding_label_placement, print_farm_job_routing)
+              wayfinding_label_placement, print_farm_job_routing, thermal_scan_adaptive_gain,
+              reservoir_spillway_operations, fare_zone_transfer_clearing)
     print(json.dumps({fn.__name__.replace('_', '-'): str(checksum(fn())) for fn in models}, indent=2))

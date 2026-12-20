@@ -1,0 +1,95 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Clears dated transit fare events with transfer windows, zone upgrades, daily caps, and operator settlement.
+val last_time = bytes(6144 as u32)
+val last_zone = bytes(6144 as u32)
+val paid_today = bytes(6144 as u32)
+val day_of_card = bytes(6144 as u32)
+val operator_money = bytes(48 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var trace = 0
+  loop {
+    if ((trace < 20) == false) { break }
+    var card = 0
+    loop {
+      if ((card < 1536) == false) { break }
+      i32.store(day_of_card.ptr as ref, -1, ((card) * 4) as u32)
+      i32.store(last_time.ptr as ref, -720, ((card) * 4) as u32)
+      i32.store(last_zone.ptr as ref, 0, ((card) * 4) as u32)
+      i32.store(paid_today.ptr as ref, 0, ((card) * 4) as u32)
+      card = card + 1
+      continue
+    }
+    var day = 0
+    loop {
+      if ((day < 21) == false) { break }
+      var operator = 0
+      loop {
+        if ((operator < 12) == false) { break }
+        i32.store(operator_money.ptr as ref, 0, ((operator) * 4) as u32)
+        operator = operator + 1
+        continue
+      }
+      var event = 0
+      var waived = 0
+      loop {
+        if ((event < 6144) == false) { break }
+        var minute = event * 15 / 64
+        var timepoint = day * 1440 + minute
+        var region = (trace * 29 + day * 7 + event / 96) % 37
+        card = (event * 109 + event / 13 * 37 + region * 41) % 1536
+        operator = (card * 19 + event / 7 + trace) % 12
+        var zone = (event / 17 + operator * 3 + day * 5) % 8
+        var baseline = 140 + 53 * zone + 7 * (operator % 3)
+        var cap = 850 + 45 * (card % 5)
+        if (card % 11 < 4) {
+          baseline = baseline * 2 / 3
+          cap = cap * 2 / 3
+        }
+        if (i32.load(day_of_card.ptr as ref, ((card) * 4) as u32) != day) {
+          i32.store(day_of_card.ptr as ref, day, ((card) * 4) as u32)
+          i32.store(paid_today.ptr as ref, 0, ((card) * 4) as u32)
+        }
+        var fare = baseline
+        if (timepoint - i32.load(last_time.ptr as ref, ((card) * 4) as u32) <= 87) {
+          var upgrade = zone - i32.load(last_zone.ptr as ref, ((card) * 4) as u32)
+          fare = 0
+          if (upgrade > 0) {
+            fare = 53 * upgrade
+          }
+          if (fare > baseline) {
+            fare = baseline
+          }
+        }
+        if (i32.load(paid_today.ptr as ref, ((card) * 4) as u32) + fare > cap) {
+          fare = cap - i32.load(paid_today.ptr as ref, ((card) * 4) as u32)
+        }
+        waived = waived + baseline - fare
+        i32.store(operator_money.ptr as ref, i32.load(operator_money.ptr as ref, ((operator) * 4) as u32) + fare, ((operator) * 4) as u32)
+        i32.store(paid_today.ptr as ref, i32.load(paid_today.ptr as ref, ((card) * 4) as u32) + fare, ((card) * 4) as u32)
+        i32.store(last_time.ptr as ref, timepoint, ((card) * 4) as u32)
+        i32.store(last_zone.ptr as ref, zone, ((card) * 4) as u32)
+        event = event + 1
+        continue
+      }
+      digest = mix(digest, waived)
+      operator = 0
+      loop {
+        if ((operator < 12) == false) { break }
+        digest = mix(digest, i32.load(operator_money.ptr as ref, ((operator) * 4) as u32))
+        operator = operator + 1
+        continue
+      }
+      day = day + 1
+      continue
+    }
+    trace = trace + 1
+    continue
+  }
+  digest
+}

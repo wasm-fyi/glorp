@@ -55,6 +55,21 @@ for (const tier of tiers) {
   const originalCount = [...languages.values()].reduce((sum, count) => sum + count.baseline, 0);
   const count = originalCount + newWorkloads.length;
   if (count > target) throw new Error(`${tier} exceeds the requested workload count of ${target}`);
+
+  // Project the original language mix to the final tier size. Allocate the
+  // rounding remainder by fractional share to keep the projections additive.
+  const shares = [...languages].filter(([, totals]) => totals.baseline > 0).map(([language, totals]) => {
+    const weighted = totals.baseline * target;
+    return { language, whole: Math.floor(weighted / originalCount), remainder: weighted % originalCount };
+  });
+  shares.sort((a, b) => b.remainder - a.remainder || a.language.localeCompare(b.language));
+  const roundedSeats = target - shares.reduce((sum, share) => sum + share.whole, 0);
+  const languageProjections = new Map(shares.map((share, i) => [share.language, share.whole + Number(i < roundedSeats)]));
+  for (const [language, totals] of languages) {
+    totals.projectedFromBaselineMix = languageProjections.get(language) ?? 0;
+    totals.toDouble = Math.max(0, totals.baseline - totals.added);
+    totals.toProjectedMix = totals.projectedFromBaselineMix - totals.baseline - totals.added;
+  }
   inventory[tier] = {
     original: originalCount,
     count,

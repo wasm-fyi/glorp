@@ -1,0 +1,46 @@
+{
+  "name": "package-inventory-manifest-audit-wasm1",
+  "description": "Ingests compressed release manifests, parses their JSON records, and computes live package storage cost and obsolete bytes per team and asset class.",
+  "category": "Serialization & Wire Formats",
+  "language": "C",
+  "compiler": "Clang 23.1.7 and LLD 23.1.7 with Binaryen 130 sign-extension lowering",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "cJSON",
+      "version": "v1.7.18",
+      "repository": "https://github.com/DaveGamble/cJSON",
+      "license": "MIT",
+      "license_files": [
+        "cJSON-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "miniz",
+      "version": "3.0.2",
+      "repository": "https://github.com/richgel999/miniz",
+      "license": "MIT",
+      "license_files": [
+        "miniz-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1756625"
+  ],
+  "license": "MIT"
+}

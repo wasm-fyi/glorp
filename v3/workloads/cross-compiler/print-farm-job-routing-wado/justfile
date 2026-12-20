@@ -1,0 +1,12 @@
+build:
+    mkdir -p .core
+    wado build --lib -Os -fno-wide-arithmetic -o .core/component.wasm
+    wasm-tools component unbundle --threshold=0 .core/component.wasm --module-dir .core -o .core/unbundled.wasm
+    wasm-merge .core/unbundled-module0.wasm mem .core/unbundled-module1.wasm target --all-features -o out.wasm
+    rm -rf .core build
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

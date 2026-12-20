@@ -1,0 +1,144 @@
+#[memory_limits{ min_pages: 2, max_pages: 2 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.
+const queue_head_base: u32 = 0;
+const queue_tail_base: u32 = 64;
+const queue_next_base: u32 = 128;
+const job_stock_base: u32 = 13952;
+const job_sheets_base: u32 = 27776;
+const job_duplex_base: u32 = 41600;
+const job_color_base: u32 = 55424;
+const machine_clock_base: u32 = 69248;
+const machine_stock_base: u32 = 69632;
+const machine_pages_base: u32 = 70016;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut shift: i32 = 0;
+  loop {
+    if (!(shift < 16)) { break };
+    local mut bucket: i32 = 0;
+    loop {
+      if (!(bucket < 16)) { break };
+      scratch_cell(queue_head_base, bucket).* = 0;
+      scratch_cell(queue_tail_base, bucket).* = 0;
+      bucket = bucket + 1;
+    };
+    local mut printer: i32 = 0;
+    loop {
+      if (!(printer < 96)) { break };
+      scratch_cell(machine_clock_base, printer).* = (printer * 19 + shift * 7) % 28;
+      scratch_cell(machine_stock_base, printer).* = (printer + shift) % 8;
+      scratch_cell(machine_pages_base, printer).* = 0;
+      printer = printer + 1;
+    };
+    local mut job: i32 = 0;
+    loop {
+      if (!(job < 3456)) { break };
+      local mut account: i32 = (job * 193 + (job / 17) * 87 + shift * 497) % 997;
+      local mut due: i32 = (account * 311 + job * 53 + shift * 29) % 480;
+      bucket = due / 30;
+      scratch_cell(job_stock_base, job).* = (account + job / 11) % 8;
+      scratch_cell(job_sheets_base, job).* = 2 + (account * 71 + job * 59) % 889;
+      scratch_cell(job_duplex_base, job).* = (account / 7 + job) % 3;
+      scratch_cell(job_color_base, job).* = (account * 3 + job / 13) % 7;
+      scratch_cell(queue_next_base, job).* = 0;
+      if (scratch_cell(queue_head_base, bucket).* == 0) {
+        scratch_cell(queue_head_base, bucket).* = job + 1;
+      } else {
+        scratch_cell(queue_next_base, (scratch_cell(queue_tail_base, bucket).* - 1)).* = job + 1;
+      };
+      scratch_cell(queue_tail_base, bucket).* = job + 1;
+      job = job + 1;
+    };
+    local mut late: i32 = 0;
+    local mut setups: i32 = 0;
+    local mut cleaning: i32 = 0;
+    bucket = 0;
+    loop {
+      if (!(bucket < 16)) { break };
+      local mut token: i32 = scratch_cell(queue_head_base, bucket).*;
+      loop {
+        if (!(token > 0)) { break };
+        job = token - 1;
+        local mut sheets: i32 = scratch_cell(job_sheets_base, job).*;
+        local mut stock: i32 = scratch_cell(job_stock_base, job).*;
+        local mut duplex: i32 = scratch_cell(job_duplex_base, job).*;
+        local mut color: i32 = scratch_cell(job_color_base, job).*;
+        local mut winner: i32 = 0;
+        local mut best_end: i32 = 1000000;
+        local mut changed_stock: i32 = 0;
+        local mut service: i32 = 0;
+        printer = 0;
+        loop {
+          if (!(printer < 96)) { break };
+          local mut capabilities: i32 = printer % 6;
+          if ((color < 4 || capabilities > 1) && (duplex < 2 || capabilities % 3 > 0)) {
+            local mut setup: i32 = 0;
+            if (scratch_cell(machine_stock_base, printer).* != stock) {
+              setup = 9 + stock * 2;
+            };
+            local mut maintenance: i32 = 0;
+            if (scratch_cell(machine_pages_base, printer).* / 2600 != (scratch_cell(machine_pages_base, printer).* + sheets) / 2600) {
+              maintenance = 27 + capabilities * 3;
+            };
+            local mut throughput: i32 = 13 + (printer * 19 + capabilities * 23) % 49;
+            if (stock > 5) {
+              throughput = throughput / 2;
+            };
+            local mut start_time: i32 = scratch_cell(machine_clock_base, printer).*;
+            local mut release_time: i32 = bucket * 21;
+            if (start_time < release_time) {
+              start_time = release_time;
+            };
+            local mut finish: i32 = start_time + setup + maintenance + (sheets + throughput - 1) / throughput;
+            if (finish < best_end) {
+              winner = printer;
+              best_end = finish;
+              changed_stock = setup;
+              service = maintenance;
+            };
+          };
+          printer = printer + 1;
+        };
+        if (best_end > (bucket + 1) * 30) {
+          late = late + (best_end - (bucket + 1) * 30);
+        };
+        if (changed_stock > 0) {
+          setups = setups + 1;
+        };
+        if (service > 0) {
+          cleaning = cleaning + 1;
+        };
+        scratch_cell(machine_clock_base, winner).* = best_end;
+        scratch_cell(machine_stock_base, winner).* = stock;
+        scratch_cell(machine_pages_base, winner).* = scratch_cell(machine_pages_base, winner).* + sheets;
+        digest = mix(digest, winner + 96 * (best_end % 113));
+        token = scratch_cell(queue_next_base, job).*;
+      };
+      bucket = bucket + 1;
+    };
+    digest = mix(digest, late);
+    digest = mix(digest, setups);
+    digest = mix(digest, cleaning);
+    printer = 0;
+    loop {
+      if (!(printer < 96)) { break };
+      digest = mix(digest, scratch_cell(machine_pages_base, printer).*);
+      printer = printer + 1;
+    };
+    shift = shift + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

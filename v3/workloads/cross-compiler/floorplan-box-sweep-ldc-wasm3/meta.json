@@ -1,0 +1,33 @@
+{
+  "name": "floorplan-box-sweep-ldc-wasm3",
+  "description": "Counts intersecting service zones in building plans with bucketed start events and an active box set.",
+  "category": "Cross-Compiler Suites",
+  "language": "D",
+  "compiler": "LDC 1.43.0 and LLD 23.1.7",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "floorplan-box-sweep",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4150921"
+  ],
+  "license": "MIT"
+}

@@ -4,14 +4,14 @@ The macOS arm64 run verified the checked-in modules with V8 **16.2.67**, Wasmtim
 
 | Tier | Required validator | Required rejection | Passed | Failed |
 |---|---|---|---:|---:|
-| V1 | Wasm 1.0 | — | 1,695 | 0 |
-| V2 | Wasm 2.0 | Wasm 1.0 | 1,224 | 0 |
-| V3 | Wasm 3.0 | Wasm 2.0 | 1,776 | 0 |
-| **Total** | | | **4,695** | **0** |
+| V1 | Wasm 1.0 | — | 1,835 | 0 |
+| V2 | Wasm 2.0 | Wasm 1.0 | 1,377 | 0 |
+| V3 | Wasm 3.0 | Wasm 2.0 | 1,870 | 0 |
+| **Total** | | | **5,082** | **0** |
 
 The verifier checks that the original artifact is core Wasm and has zero imports. It invokes each benchmark twice in one instance per engine and compares the unsigned bit pattern of the returned `i32` or `i64` against both engines and the declared checksum. It renames WASI lifecycle exports on a temporary copy where necessary to keep Wasmtime's linker from treating a benchmark as a command. A Wasm start section still runs once per instance.
 
-The [CI workflow](.github/workflows/verify.yml) runs the independent reference models, the full corpus check, and the memory probe on the added suites with pinned macOS arm64 engine archives. It checks each tier in a separate job and distributes the v3 memory probe across four producer-balanced jobs. Those jobs allow up to 300 seconds per engine. The first hosted run at parity timed out on the Grain radar probe at the 180-second limit. The optimized port preserves the original fixture and checksum. The first Linux x86-64 run found eight matching dual-oracle results that differed from the recorded checksums and seven oracle process failures, all in legacy workloads. The checked-in checksums therefore use macOS arm64 as their CI reference platform. The opcode audit counts actual instructions from disassembly, including constant expressions where applicable. Full tier coverage is 171/171, 435/435 and 495/495. Across the three tiers, the audit found 10,871 distinct static opcode pairs within function bodies.
+The [CI workflow](.github/workflows/verify.yml) runs the independent reference models, the full corpus check, and the memory probe on the added suites with pinned macOS arm64 engine archives. It checks each tier in a separate job and distributes the v3 memory probe across four producer-balanced jobs. Those jobs allow up to 300 seconds per engine. The first hosted run at parity timed out on the Grain radar probe at the 180-second limit. The optimized port preserves the original fixture and checksum. The first Linux x86-64 run found eight matching dual-oracle results that differed from the recorded checksums and seven oracle process failures, all in legacy workloads. The checked-in checksums therefore use macOS arm64 as their CI reference platform. The opcode audit counts actual instructions from disassembly, including constant expressions where applicable. Full tier coverage is 171/171, 435/435 and 495/495. Across the three tiers, the audit found 10,882 distinct static opcode pairs within function bodies.
 
 ```sh
 atock -t test -d "glorp: full dual-oracle verification" -- \
@@ -25,6 +25,8 @@ atock -t test -d "glorp: new workload memory stability" -- \
 
 The initial expansion and the two balance batches before the parity goal passed the memory probe. All 1,115 parity additions also passed the memory probe with the pinned engines and rebuilt byte-for-byte in separate checkouts. The final manifest audit matched the artifact hashes of all 3,451 workloads present before the goal.
 
-The next expansion checkpoint added 129 projects across five independent fixtures. Each addition passed the memory probe and rebuilt byte-for-byte from a separate source tree. The manifest audit matched all 4,566 baseline entries against `a14d894a`.
+The expansion checkpoint adds 516 projects. The [memory report](expansion-memory-report.json) records all 516 passing after four warm-up calls and 16 measured calls. The [rebuild report](expansion-rebuild-report.json) records byte-identical clean builds for those projects. The manifest audit matched all 4,566 baseline entries against `a14d894a`, and the expansion inventory found no changes to baseline workload files.
+
+The [expansion inventory](scripts/tier-expansion-inventory.mjs) reports the remaining tier gaps and a language allocation projected from the baseline mix. `node scripts/rebuild-expansion.mjs -j 8 --report expansion-rebuild-report.json` checks all expansion projects in fresh directories with the documented producer toolchains.
 
 The memory probe adds observable exports to a temporary copy for every linear memory, including unexported and memory64 memories. After four warm-up calls, it checks the checksum on 16 more calls and compares each memory's page count before and after that window in both engines. This detects continued page growth during the observation window. Heap reuse within a fixed page count and WasmGC heap consumption are outside the measurement.

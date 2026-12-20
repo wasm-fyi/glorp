@@ -1,0 +1,12 @@
+build:
+    kotlinc-wasm -Xwasm-target=wasm-wasi -libraries "${KOTLIN_WASM_STDLIB:?Set KOTLIN_WASM_STDLIB to the 2.5.0 WASI klib}" -ir-output-dir .klib -ir-output-name glorp src/main.kt
+    kotlinc-wasm -Xwasm-target=wasm-wasi -libraries "$KOTLIN_WASM_STDLIB" -Xinclude=.klib/glorp.klib -Xir-produce-js -Xwasm-use-new-exception-proposal -Xwasm-use-traps-instead-of-exceptions -ir-output-dir .wasm -ir-output-name glorp
+    wasm-tools parse src/diagnostics.wat -o .wasm/diagnostics.wasm
+    wasm-merge .wasm/glorp.wasm kotlin .wasm/diagnostics.wasm wasi_snapshot_preview1 --all-features -o out.wasm
+    rm -rf .klib .wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

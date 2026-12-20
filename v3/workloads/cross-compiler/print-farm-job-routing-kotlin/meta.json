@@ -1,0 +1,39 @@
+{
+  "name": "print-farm-job-routing-kotlin",
+  "description": "Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.",
+  "category": "Cross-Compiler Suites",
+  "language": "Kotlin",
+  "compiler": "kotlinc-wasm 2.5.0 + Binaryen 130",
+  "backend_family": "kotlin-wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "kotlin-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "print-farm-job-routing",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Kotlin standard library",
+    "version": "2.5.0",
+    "repository": "https://github.com/JetBrains/kotlin",
+    "license": "Apache-2.0",
+    "license_files": [
+      "Kotlin-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.kt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7815621"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

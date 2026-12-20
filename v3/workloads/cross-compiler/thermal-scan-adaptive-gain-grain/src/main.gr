@@ -1,0 +1,55 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Calibrates thermal scanlines and routes masked hotspots through a separate gain curve before summing energy by sensor band.
+let band_exposure = Array.make(16, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut frame = 0
+  while (frame < 32) {
+    let mut band = 0
+    while (band < 16) {
+      Array.set(band, 0, band_exposure)
+      band = band + 1
+    }
+    let mut sample = 0
+    while (sample < 16384) {
+      let mut x = sample % 128
+      let mut y = quot(sample, 128)
+      let mut raw_peak = (73 * x + 47 * y + 17 * frame + x * y * 3) % 4096
+      let mut dark = 80 + (11 * x + 5 * frame) % 240
+      let mut gain = 4 + (quot(x, 8) + frame) % 7
+      let mut corrected = raw_peak - dark
+      if (corrected < 0) {
+        corrected = 0
+      }
+      if ((29 * x + 17 * y + 7 * frame) % 119 < 21) {
+        corrected = quot(corrected, 4) + 704
+      } else {
+        corrected = quot(corrected * gain, 8)
+      }
+      if (corrected > 4095) {
+        corrected = 4095
+      }
+      band = quot(x, 8)
+      Array.set(band, band_exposure[band] + corrected, band_exposure)
+      sample = sample + 1
+    }
+    band = 0
+    while (band < 16) {
+      digest = mix(digest, band_exposure[band])
+      band = band + 1
+    }
+    frame = frame + 1
+  }
+  return digest
+}
