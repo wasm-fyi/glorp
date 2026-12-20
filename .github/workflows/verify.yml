@@ -84,10 +84,8 @@ jobs:
             seen.set(family, count + 1);
           }
           JS
-          targets=()
-          while IFS= read -r target; do targets+=("$target"); done < "$RUNNER_TEMP/glorp-targets.txt"
-          test "${#targets[@]}" -gt 0
-          node scripts/verify.mjs "${targets[@]}" -j 4 --quiet --memory-stability --report=ci-memory-report.json
+          node scripts/verify.mjs --targets-file "$RUNNER_TEMP/glorp-targets.txt" \
+            -j 4 --quiet --memory-stability --report=ci-memory-report.json
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:

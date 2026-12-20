@@ -41,10 +41,14 @@ These profiles built standalone application fixtures and passed strict tier vali
 | C3 0.8.7 with Clang and LLD 23.1.7 | Freestanding wasm32 LLVM IR, compiled for the MVP CPU | LLVM IR linked to a bulk-memory buffer reset for each case | |
 | Odin dev-2026-12 (`709b1cf51`) | Freestanding wasm32 with Binaryen 130 lowering memory initialization | Freestanding wasm32 with bulk clearing of per-case arrays | |
 | WX 0.10.0 | Binaryen 130 eliminated multi-value control flow in the meter, cache and sensor fixtures | Direct multi-value control flow | |
+| MoonBit 0.1.20261207 (`454d7df`) | Linear-memory output with Binaryen 130 lowering bulk operations, sign extensions and saturating conversions | Linear-memory output using bulk initialization of fixed arrays | WasmGC fixed arrays processed with custom descriptors disabled in Binaryen |
+| Nim 2.4.4 with Clang and LLD 23.1.7 | Standalone wasm32 via Nim's C backend, with Binaryen 130 sign-extension lowering | wasm32 via C with bulk clearing of per-case arrays | Standalone wasm64 via Nim's C backend and Clang |
 
 The Wa 1.8.0 test used the unknown platform and the meter-rollup source. Its emitted module failed MVP validation on a multi-result signature. The same signature class persisted after pruning the unrelated exports and running Binaryen dead-code elimination and optimization.
 
 The optimized WX wayfinding build retained a multi-value signature and failed MVP validation. The three admitted MVP WX fixtures also have separately verified native Wasm 2.0 builds. The Rust and AssemblyScript calibration fixtures use a mask of all-zero or all-one bits in each lane, giving the same output under standard and relaxed SIMD selection.
+
+The meter-rollup builds from Wado, Dart, Kotlin, Wasm_of_ocaml, and TeaVM fail Wasm 2.0 validation on GC types. The Motoko build fails on its 64-bit table and the pinned direct Porffor build fails on an exception instruction. These results apply to the tested compiler profiles and fixture.
 
 ## Other evaluated targets
 

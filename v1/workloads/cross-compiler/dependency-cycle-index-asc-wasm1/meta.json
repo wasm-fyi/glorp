@@ -1,0 +1,44 @@
+{
+  "name": "dependency-cycle-index-asc-wasm1",
+  "description": "Finds strongly connected package dependency groups using iterative post-order traversal and a compressed transpose.",
+  "category": "Cross-Compiler Suites",
+  "language": "AssemblyScript",
+  "compiler": "AssemblyScript 0.28.21 (stub runtime)",
+  "backend_family": "binaryen-asc",
+  "backend_kind": "binaryen",
+  "intermediate_representation": "binaryen-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "dependency-cycle-index",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "AssemblyScript stub runtime",
+      "version": "0.28.21",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/AssemblyScript/assemblyscript",
+      "license_files": [
+        "AssemblyScript-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "380323"
+  ],
+  "license": "MIT"
+}

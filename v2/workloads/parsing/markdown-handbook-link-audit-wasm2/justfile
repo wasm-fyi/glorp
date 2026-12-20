@@ -1,0 +1,8 @@
+build:
+    clang --target=wasm32 -mcpu=mvp -msimd128 -O3 -ffreestanding -fno-builtin -nostdlib -DNDEBUG -Wl,--no-entry,--export=benchmark,--gc-sections,--strip-all -Isrc/cmark -Isrc/shim -Isrc/shim/include src/main.c src/cmark/*.c src/shim/*.c -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

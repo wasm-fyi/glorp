@@ -4,6 +4,7 @@
  *
  * Usage:
  *   node scripts/verify.mjs <workload-dir | tier-dir | --all> [-j N] [--quiet]
+ *     [--targets-file FILE]
  *     [--record-expected] [--report[=FILE]] [--memory-stability[=CALLS]]
  *
  * Set GLORP_ORACLE_TIMEOUT_MS to override the 180000 ms per-engine timeout.
@@ -363,7 +364,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     else if (a.startsWith('--report=')) report = a.slice('--report='.length);
     else if (a === '--memory-stability') memoryCalls = 16;
     else if (a.startsWith('--memory-stability=')) memoryCalls = integer(a.slice('--memory-stability='.length), 2, 256);
-    else if (a === '-j') concurrency = integer(argv[++i], 1, 256);
+    else if (a === '--targets-file') {
+      const file = argv[++i];
+      if (!file) throw new Error('--targets-file requires a path');
+      const paths = fs.readFileSync(file, 'utf8').split(/\r?\n/).filter(Boolean);
+      if (paths.length === 0) throw new Error(`No workload paths in ${file}`);
+      for (const directory of paths) {
+        if (!fs.statSync(directory, { throwIfNoEntry: false })?.isDirectory()) {
+          throw new Error(`${file} references a missing workload directory: ${directory}`);
+        }
+        targets.push(directory);
+      }
+    } else if (a === '-j') concurrency = integer(argv[++i], 1, 256);
     else if (/^-j\d+$/.test(a)) concurrency = integer(a.slice(2), 1, 256);
     else if (a.startsWith('-') && a !== '--all') throw new Error(`Unknown option: ${a}`);
     else targets.push(a);

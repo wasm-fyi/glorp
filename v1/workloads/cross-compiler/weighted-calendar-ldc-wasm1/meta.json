@@ -1,0 +1,33 @@
+{
+  "name": "weighted-calendar-ldc-wasm1",
+  "description": "Stable sort, binary-search predecessor index, DP and optimal job reconstruction.",
+  "category": "Cross-Compiler Suites",
+  "language": "D",
+  "compiler": "LDC 1.43.0 and LLD 23.1.7",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "weighted-calendar",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10363262"
+  ],
+  "license": "MIT"
+}

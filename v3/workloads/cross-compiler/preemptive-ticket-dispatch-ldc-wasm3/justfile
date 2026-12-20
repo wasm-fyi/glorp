@@ -1,0 +1,11 @@
+build:
+    ldc2 -mtriple=wasm64-unknown-unknown-wasm -mcpu=mvp -betterC --release --boundscheck=off -O2 -c -of=workload.o src/main.d
+    clang --target=wasm64 -mcpu=mvp -ffreestanding -fno-builtin -O2 -c src/memory.c -o memory.o
+    wasm-ld -mwasm64 --no-entry --export=benchmark --strip-all -o out.wasm workload.o memory.o
+    rm -f workload.o memory.o
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm workload.o memory.o

@@ -1,0 +1,46 @@
+{
+  "name": "sparse-normal-projection-rust-wasm1",
+  "description": "Applies sparse normal equations with row weights and regularization to successive reconstruction frames.",
+  "category": "Cross-Compiler Suites",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (b940084d7 2026-09-28) and LLD 23.1.7",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "rust-mir / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "sparse-normal-projection",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4733366"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,78 @@
+// Fold benchmark outputs in the same order as the independent model.
+///|
+fn mix(digest: Int, value: Int) -> Int {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds an item co-occurrence index for basket data and selects top related items for each stocked product.
+///|
+pub fn benchmark() -> Int {
+  let cooccurrence : FixedArray[Int] = FixedArray::make(16384, 0)
+  let basket : FixedArray[Int] = FixedArray::make(12, 0)
+  let priority : FixedArray[Int] = FixedArray::make(128, 0)
+  let mut digest = 17
+  let mut period = 0
+  while (period < 22) {
+    let mut pos = 0
+    while (pos < 16384) {
+      cooccurrence[pos] = 0
+      pos = pos + 1
+    }
+    let mut transaction = 0
+    while (transaction < 640) {
+      let count = 4 + (transaction * 19 + period * 31) % 9
+      let mut item = 0
+      while (item < count) {
+        let family = (transaction * 71 + (transaction / 17) * 13 + period * 41) % 16
+        basket[item] = family * 8 + (transaction * (7 + item) + (item / 3) * 13 + period * 19) % 8
+        if (item % 4 == 0) {
+          basket[item] = (transaction * 97 + item * 71 + period * 19) % 128
+        }
+        item = item + 1
+      }
+      item = 0
+      while (item < count) {
+        let first = basket[item]
+        let mut next = item + 1
+        while (next < count) {
+          let second = basket[next]
+          if (first != second) {
+            pos = first * 128 + second
+            cooccurrence[pos] = cooccurrence[pos] + 1
+            pos = second * 128 + first
+            cooccurrence[pos] = cooccurrence[pos] + 1
+          }
+          next = next + 1
+        }
+        item = item + 1
+      }
+      transaction = transaction + 1
+    }
+    let mut sku = 0
+    while (sku < 128) {
+      let mut other = 0
+      while (other < 128) {
+        priority[other] = cooccurrence[sku * 128 + other]
+        other = other + 1
+      }
+      let mut index = 0
+      while (index < 6) {
+        let mut selected = 0
+        other = 1
+        while (other < 128) {
+          if (priority[other] > priority[selected]) {
+            selected = other
+          }
+          other = other + 1
+        }
+        digest = mix(digest, selected)
+        digest = mix(digest, priority[selected])
+        priority[selected] = -1
+        index = index + 1
+      }
+      sku = sku + 1
+    }
+    period = period + 1
+  }
+  return digest
+}

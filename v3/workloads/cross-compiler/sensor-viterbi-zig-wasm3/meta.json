@@ -1,0 +1,33 @@
+{
+  "name": "sensor-viterbi-zig-wasm3",
+  "description": "Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.",
+  "category": "Cross-Compiler Suites",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend)",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "zig-air / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "sensor-viterbi",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15284368"
+  ],
+  "license": "MIT"
+}

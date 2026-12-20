@@ -1,0 +1,33 @@
+{
+  "name": "route-prefix-longest-match-zig-wasm3",
+  "description": "Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix.",
+  "category": "Cross-Compiler Suites",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend)",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "zig-air / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "route-prefix-longest-match",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2083863"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "cache-invalidation-fixed-point-nim-wasm3",
+  "description": "Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.",
+  "category": "Cross-Compiler Suites",
+  "language": "Nim",
+  "compiler": "Nim 2.4.4 to C, Clang and LLD 23.1.7",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "nim-ast / C / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "cache-invalidation-fixed-point",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Nim runtime",
+    "version": "2.4.4",
+    "repository": "https://github.com/nim-lang/Nim",
+    "license": "MIT",
+    "license_files": [
+      "Nim-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3275427"
+  ],
+  "license": "MIT"
+}
