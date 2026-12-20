@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T03:26:43.344Z",
-  "count": 2137,
-  "total_bytes": 74442963,
+  "generated_at": "2026-12-20T03:38:58.849Z",
+  "count": 2209,
+  "total_bytes": 75216609,
   "categories": [
     "audio",
     "bioinformatics",
@@ -2872,6 +2872,44 @@
       "license": "MIT",
       "bytes": 15037,
       "sha256": "a2fdefe0579b3363af8820e79bc10a8848569b4b84d2780cdcf97038af22854c"
+    },
+    {
+      "id": "compiler-stress/freight-quotation-rule-dispatch-wasm3",
+      "name": "freight-quotation-rule-dispatch-wasm3",
+      "family": "compiler-stress",
+      "kind": "workload",
+      "category": "Compiler Stress",
+      "description": "Applies a generated freight quotation ruleset with 10,368 region and service-class clauses, oversized package surcharges, and handling bands.",
+      "language": "WAT",
+      "compiler": "Generated WAT assembled with wasm-tools 1.260.0",
+      "backend_family": "wat-handcrafted",
+      "backend_kind": "handcrafted",
+      "intermediate_representation": "wat",
+      "runtime_model": "no-managed-storage",
+      "provenance": "adversarial-stress",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "multi-value",
+        "typed-function-references"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/compiler-stress/freight-quotation-rule-dispatch-wasm3/out.wasm",
+      "source": "workloads/compiler-stress/freight-quotation-rule-dispatch-wasm3/src/generate.py",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10327794"
+      ],
+      "license": "MIT",
+      "bytes": 715773,
+      "sha256": "cb7531f2cea1995ad75463e72d55863d7fc1bae1b41e65c01935729c5c7b578f"
     },
     {
       "id": "compiler-stress/query-operator-unwind",
@@ -6501,6 +6539,47 @@
       "sha256": "3c1adb2c93c326ea6d6d3d4527008590cb196a512584e1bc2136ace7ccb0617a"
     },
     {
+      "id": "cross-compiler/assembly-expression-parser-moon-wasm3",
+      "name": "assembly-expression-parser-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Parses nested assembly expressions into checked material costs, leaf counts and component depth.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "assembly-expression-parser",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/assembly-expression-parser-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/assembly-expression-parser-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3211197"
+      ],
+      "license": "MIT",
+      "bytes": 724,
+      "sha256": "1a536cdd9fa23d207839ddc29d849fbbf15035b24a3477599d9d896b0f989c25"
+    },
+    {
       "id": "cross-compiler/assembly-expression-parser-motoko",
       "name": "assembly-expression-parser-motoko",
       "family": "cross-compiler",
@@ -6944,6 +7023,47 @@
       "license": "MIT",
       "bytes": 983,
       "sha256": "e562baa1177785c17a4ebf6b8a41cc565ece300ff0987226bf4a460fc9f04e43"
+    },
+    {
+      "id": "cross-compiler/associative-cache-writeback-moon-wasm3",
+      "name": "associative-cache-writeback-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Replays tiled memory traffic through a four-way write-back cache with per-set tree pseudo-LRU.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "associative-cache-writeback",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/associative-cache-writeback-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/associative-cache-writeback-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9830096"
+      ],
+      "license": "MIT",
+      "bytes": 730,
+      "sha256": "5d11f545aaa6cca716bcdb615ba7fb2cafea9f66f6b342bd0e682c72c958ea78"
     },
     {
       "id": "cross-compiler/associative-cache-writeback-motoko",
@@ -8991,6 +9111,47 @@
       "sha256": "e3bcaa9f0a242a3b5527c38d8d8ec825d39688131738342212081b0f333e9760"
     },
     {
+      "id": "cross-compiler/catalog-heavy-hitters-moon-wasm3",
+      "name": "catalog-heavy-hitters-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Detects heavy-selling catalog items with a bounded Misra-Gries candidate set and an exact reconciliation pass.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "catalog-heavy-hitters",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/catalog-heavy-hitters-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/catalog-heavy-hitters-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12773682"
+      ],
+      "license": "MIT",
+      "bytes": 836,
+      "sha256": "4c5cacd0c8fa17c59428e67e9918bedc57089a7aa324d28a3f995197ddb22cea"
+    },
+    {
       "id": "cross-compiler/catalog-heavy-hitters-motoko",
       "name": "catalog-heavy-hitters-motoko",
       "family": "cross-compiler",
@@ -9434,6 +9595,47 @@
       "license": "MIT",
       "bytes": 1687,
       "sha256": "4cacc4b5d25fab1f64cb7d84ead80afd9238da3c9b951abf68cfd19ed870338c"
+    },
+    {
+      "id": "cross-compiler/cluster-centroid-refinement-moon-wasm3",
+      "name": "cluster-centroid-refinement-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Refines three-dimensional point clusters with fixed-point Lloyd iterations and stable empty-cluster handling.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "cluster-centroid-refinement",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/cluster-centroid-refinement-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/cluster-centroid-refinement-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "537598"
+      ],
+      "license": "MIT",
+      "bytes": 972,
+      "sha256": "08a8ba1412aaaa5f4b59a0cd7d1690dc9a42ae516ae606fcd8a11a71f1abee39"
     },
     {
       "id": "cross-compiler/cluster-centroid-refinement-motoko",
@@ -9881,6 +10083,47 @@
       "sha256": "92fe841454286ac851672bdceb5531eafaa561fa36e35d94319ccf6e441acfc6"
     },
     {
+      "id": "cross-compiler/column-patched-bitpacking-moon-wasm3",
+      "name": "column-patched-bitpacking-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Encodes narrow integer data pages with block bit widths and a sparse table of full-width exceptions.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "column-patched-bitpacking",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/column-patched-bitpacking-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/column-patched-bitpacking-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1643518"
+      ],
+      "license": "MIT",
+      "bytes": 840,
+      "sha256": "97c12680f5b29609c1392592fe8b344fc32b1265fbc5465664d9581ed07056c3"
+    },
+    {
       "id": "cross-compiler/column-patched-bitpacking-motoko",
       "name": "column-patched-bitpacking-motoko",
       "family": "cross-compiler",
@@ -10282,6 +10525,47 @@
       "license": "MIT",
       "bytes": 1126,
       "sha256": "6cca1f70546cda4cf72ee024917cba4c5ba47e1ae7b08f0e6b7cb4bca5187a87"
+    },
+    {
+      "id": "cross-compiler/columnar-run-merge-moon-wasm3",
+      "name": "columnar-run-merge-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Merges independently sorted log runs with a stable tournament tree and aggregates equal timestamp buckets.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "columnar-run-merge",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/columnar-run-merge-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/columnar-run-merge-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1824725"
+      ],
+      "license": "MIT",
+      "bytes": 759,
+      "sha256": "08548198cdea444266bd5a90599c64aaf8cb11cb150b0cbc23c7fe17c3f84ecc"
     },
     {
       "id": "cross-compiler/columnar-run-merge-motoko",
@@ -10727,6 +11011,47 @@
       "license": "MIT",
       "bytes": 854,
       "sha256": "806a5b5677ba41be0cbc730e05a0e9049aed27301d1e9703468856e772351bcd"
+    },
+    {
+      "id": "cross-compiler/constraint-color-batching-moon-wasm3",
+      "name": "constraint-color-batching-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Schedules conflicting simulation constraints into independent update batches using greedy incidence coloring.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "constraint-color-batching",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/constraint-color-batching-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/constraint-color-batching-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7956996"
+      ],
+      "license": "MIT",
+      "bytes": 561,
+      "sha256": "b41ee6be90d221df1f0bf9fc5d251face72e8ebf9e055ed6a654670e03e8ad86"
     },
     {
       "id": "cross-compiler/constraint-color-batching-motoko",
@@ -11701,6 +12026,47 @@
       "sha256": "6c12aef0c83d1eb1d887e9da2af2c31749737a09c547f5cccb97e7dc91ba91ad"
     },
     {
+      "id": "cross-compiler/crew-skill-cover-moon-wasm3",
+      "name": "crew-skill-cover-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Finds minimum-cost maintenance crews for required skill masks using snapshot dynamic programming.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "crew-skill-cover",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/crew-skill-cover-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/crew-skill-cover-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11751598"
+      ],
+      "license": "MIT",
+      "bytes": 683,
+      "sha256": "6659b8f03922a9010ab4e74fb84b0d2fef7e325187ac54aa4d7968eab227c32b"
+    },
+    {
       "id": "cross-compiler/crew-skill-cover-motoko",
       "name": "crew-skill-cover-motoko",
       "family": "cross-compiler",
@@ -12146,6 +12512,47 @@
       "sha256": "920da9a28cf0d2a41d4b62f5a22f3dd7a6ba250dcf0ca5ee55d22ed4c6b0c5fc"
     },
     {
+      "id": "cross-compiler/decision-forest-inference-moon-wasm3",
+      "name": "decision-forest-inference-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Executes a fixed-point decision forest over equipment readings with missing-value routing and class aggregation.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "decision-forest-inference",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/decision-forest-inference-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/decision-forest-inference-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3865810"
+      ],
+      "license": "MIT",
+      "bytes": 783,
+      "sha256": "a22dc0c5a744e103682e6204e6afb77222ec06a5911b2fef662a8f25836e54b6"
+    },
+    {
       "id": "cross-compiler/decision-forest-inference-motoko",
       "name": "decision-forest-inference-motoko",
       "family": "cross-compiler",
@@ -12589,6 +12996,47 @@
       "license": "MIT",
       "bytes": 2141,
       "sha256": "dd5bcfac5c73db74170a99fec1d68f9b71f9fe7453b72f6e58d63e15b1489ead"
+    },
+    {
+      "id": "cross-compiler/dependency-cycle-index-moon-wasm3",
+      "name": "dependency-cycle-index-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Finds strongly connected package dependency groups using iterative post-order traversal and a compressed transpose.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "dependency-cycle-index",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/dependency-cycle-index-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/dependency-cycle-index-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "380323"
+      ],
+      "license": "MIT",
+      "bytes": 1055,
+      "sha256": "13e64a2eb6b7dc773e88cb80dc20013853997cd4923208440d9ca47e7b61642e"
     },
     {
       "id": "cross-compiler/dependency-cycle-index-motoko",
@@ -14109,6 +14557,47 @@
       "sha256": "faa76ef58cc63cb31a05e6ab69dbeda48709ce5585fcbd3e5dbbaec177803962"
     },
     {
+      "id": "cross-compiler/document-edit-path-moon-wasm3",
+      "name": "document-edit-path-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Weighted edit distance and edit-script reconstruction for document revisions.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-edit-path",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/document-edit-path-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/document-edit-path-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "594885"
+      ],
+      "license": "MIT",
+      "bytes": 713,
+      "sha256": "981d44eb19307fa27bb7f85ec09e26a4660d23079ec9017219bc25242ef82be0"
+    },
+    {
       "id": "cross-compiler/document-edit-path-motoko",
       "name": "document-edit-path-motoko",
       "family": "cross-compiler",
@@ -15081,6 +15570,47 @@
       "sha256": "da0c8e4f7fdf3e194f7dd27d6e8ee92a6567ec108eb952c3b32bae384a22ab1e"
     },
     {
+      "id": "cross-compiler/document-window-keyword-cover-moon-wasm3",
+      "name": "document-window-keyword-cover-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-window-keyword-cover",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/document-window-keyword-cover-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/document-window-keyword-cover-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4768113"
+      ],
+      "license": "MIT",
+      "bytes": 601,
+      "sha256": "7f0074f20ae9fe9cf86282320ed9b85b068adcfcc1c2359067fafddb2a35da67"
+    },
+    {
       "id": "cross-compiler/document-window-keyword-cover-motoko",
       "name": "document-window-keyword-cover-motoko",
       "family": "cross-compiler",
@@ -15526,6 +16056,47 @@
       "sha256": "99359ce86f6f0f1ef58dd7c73dd0a8cdcb745a12fbc8a9aab2b9a6c3d2fd1da2"
     },
     {
+      "id": "cross-compiler/elevation-water-retention-moon-wasm3",
+      "name": "elevation-water-retention-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes fill levels and stormwater storage for tiled terrain with a boundary-seeded priority flood.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "elevation-water-retention",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/elevation-water-retention-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/elevation-water-retention-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4920025"
+      ],
+      "license": "MIT",
+      "bytes": 945,
+      "sha256": "fa05298b536652251b5f69e3e6e6f4bce461515a7535f98aa61d96d41f40b21d"
+    },
+    {
       "id": "cross-compiler/elevation-water-retention-motoko",
       "name": "elevation-water-retention-motoko",
       "family": "cross-compiler",
@@ -15933,6 +16504,47 @@
       "sha256": "3a3913a4b50562a570cc0bbe8a1e8b9fe3d705ab0e4304a1b38167cc1fa87318"
     },
     {
+      "id": "cross-compiler/exchange-call-auction-moon-wasm3",
+      "name": "exchange-call-auction-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "exchange-call-auction",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/exchange-call-auction-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/exchange-call-auction-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9957666"
+      ],
+      "license": "MIT",
+      "bytes": 816,
+      "sha256": "7259c442188ccc8cfbcb355dffdf95bf963bac3c6c24659886bd83b400fcf716"
+    },
+    {
       "id": "cross-compiler/exchange-call-auction-motoko",
       "name": "exchange-call-auction-motoko",
       "family": "cross-compiler",
@@ -16338,6 +16950,47 @@
       "license": "MIT",
       "bytes": 1330,
       "sha256": "dc69210a0c715bd3db388a4647f05146eb829294bddb082d94e651699ff38f17"
+    },
+    {
+      "id": "cross-compiler/fabric-spanning-tree-moon-wasm3",
+      "name": "fabric-spanning-tree-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a minimum-cost fiber network from bucketed survey links with path-compressed disjoint sets.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "fabric-spanning-tree",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/fabric-spanning-tree-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/fabric-spanning-tree-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1332114"
+      ],
+      "license": "MIT",
+      "bytes": 734,
+      "sha256": "104d1e819cde8670bd49b9de129d9a0db6aece799c78071b0610a24901c8ab27"
     },
     {
       "id": "cross-compiler/fabric-spanning-tree-motoko",
@@ -16783,6 +17436,47 @@
       "license": "MIT",
       "bytes": 1001,
       "sha256": "5e8e46a3a875c456c7aee319a7a98621d5f5343f4e52b22bf98130f81835069e"
+    },
+    {
+      "id": "cross-compiler/facility-skyline-envelope-moon-wasm3",
+      "name": "facility-skyline-envelope-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts an industrial floor obstruction skyline using linked interval events and a bounded height multiset.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "facility-skyline-envelope",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/facility-skyline-envelope-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/facility-skyline-envelope-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4207302"
+      ],
+      "license": "MIT",
+      "bytes": 672,
+      "sha256": "47806890c1a865fe078e3df33396ef391768d67277485cc3acd247b7c2245be1"
     },
     {
       "id": "cross-compiler/facility-skyline-envelope-motoko",
@@ -17729,6 +18423,47 @@
       "license": "MIT",
       "bytes": 776,
       "sha256": "78651e08a3d8b4323f842b334e7bb32f837b0b0031fde93b58c74a89ea605af0"
+    },
+    {
+      "id": "cross-compiler/fleet-charge-planning-moon-wasm3",
+      "name": "fleet-charge-planning-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Plans minimum-cost fleet charging with next-cheaper station indexes and a hard battery capacity.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "fleet-charge-planning",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/fleet-charge-planning-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/fleet-charge-planning-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2321287"
+      ],
+      "license": "MIT",
+      "bytes": 576,
+      "sha256": "8b3005bf3573960b23551348cbe8c457a095fd5f4831765ac25828c5a0c9c40b"
     },
     {
       "id": "cross-compiler/fleet-charge-planning-motoko",
@@ -19230,6 +19965,47 @@
       "sha256": "c299970f3c1ba91824919ad136421e2c7fb453b21af32043ad59cd590f6798de"
     },
     {
+      "id": "cross-compiler/geofence-union-area-moon-wasm3",
+      "name": "geofence-union-area-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Sweeps geofence rectangles to compute union area and boundary length over a raster coordinate domain.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "geofence-union-area",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/geofence-union-area-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/geofence-union-area-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14096111"
+      ],
+      "license": "MIT",
+      "bytes": 781,
+      "sha256": "d6a5d4da108e0bcef75fc8ccac371e4e63b364c7d397d8330d0418dda8d62b38"
+    },
+    {
       "id": "cross-compiler/geofence-union-area-motoko",
       "name": "geofence-union-area-motoko",
       "family": "cross-compiler",
@@ -20200,6 +20976,47 @@
       "license": "MIT",
       "bytes": 1129,
       "sha256": "153fdb6d6ae56edb84d586e078a3f9e20f584942a59612203d6438549f7b4bb0"
+    },
+    {
+      "id": "cross-compiler/image-edge-histogram-moon-wasm3",
+      "name": "image-edge-histogram-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Sobel gradients, non-maximum suppression and orientation histograms.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "image-edge-histogram",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/image-edge-histogram-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/image-edge-histogram-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6271460"
+      ],
+      "license": "MIT",
+      "bytes": 813,
+      "sha256": "781871c8f7dcc1d92fc3b4b58ddf42aacdea2df81b81fe8f28c186d3655efdbc"
     },
     {
       "id": "cross-compiler/image-edge-histogram-motoko",
@@ -21720,6 +22537,47 @@
       "sha256": "8fbef8d3c4285b133523ea7d048f1a78358344514ebec79bbe28c5bade087af4"
     },
     {
+      "id": "cross-compiler/inventory-quantiles-moon-wasm3",
+      "name": "inventory-quantiles-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inventory-quantiles",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/inventory-quantiles-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/inventory-quantiles-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2682620"
+      ],
+      "license": "MIT",
+      "bytes": 663,
+      "sha256": "79c191a9dcb6a09e23c3ecd193934cb051860f1dae8a81de3922782be7964e7f"
+    },
+    {
       "id": "cross-compiler/inventory-quantiles-motoko",
       "name": "inventory-quantiles-motoko",
       "family": "cross-compiler",
@@ -22163,6 +23021,47 @@
       "license": "MIT",
       "bytes": 1078,
       "sha256": "ff551a4b47461c5a3d77b97951ee3d5281e8b90d65aaa262273cf1c027f1bf00"
+    },
+    {
+      "id": "cross-compiler/inverted-posting-rank-select-moon-wasm3",
+      "name": "inverted-posting-rank-select-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Updates an inverted posting bitmap and answers offset ranks and selected document positions.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inverted-posting-rank-select",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/inverted-posting-rank-select-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/inverted-posting-rank-select-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2255026"
+      ],
+      "license": "MIT",
+      "bytes": 683,
+      "sha256": "48474ce09e97a963a00f290f7c2f13be7ea375cfc20d9669d5b1c950ae875d01"
     },
     {
       "id": "cross-compiler/inverted-posting-rank-select-motoko",
@@ -22610,6 +23509,47 @@
       "sha256": "d8cc5c35573370c79db3ba6f7f37795d34eca65c828a48339026e5a5993fefd3"
     },
     {
+      "id": "cross-compiler/kinematic-trajectory-resample-moon-wasm3",
+      "name": "kinematic-trajectory-resample-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Resamples irregular encoder readings using monotone cubic interpolation and tracks acceleration changes.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "kinematic-trajectory-resample",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/kinematic-trajectory-resample-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/kinematic-trajectory-resample-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5927600"
+      ],
+      "license": "MIT",
+      "bytes": 805,
+      "sha256": "304b1e4c71bb8435745d47494f42fbed4f2951c168811762695962689a31c633"
+    },
+    {
       "id": "cross-compiler/kinematic-trajectory-resample-motoko",
       "name": "kinematic-trajectory-resample-motoko",
       "family": "cross-compiler",
@@ -23053,6 +23993,47 @@
       "license": "MIT",
       "bytes": 863,
       "sha256": "afb53a81c9e31d84e6372af918c6f5197a5702674c52449b9b3b32953dbc1a91"
+    },
+    {
+      "id": "cross-compiler/label-collation-trie-moon-wasm3",
+      "name": "label-collation-trie-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a counted radix trie for inventory label collation and answers observed-prefix queries.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "label-collation-trie",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/label-collation-trie-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/label-collation-trie-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2232311"
+      ],
+      "license": "MIT",
+      "bytes": 533,
+      "sha256": "54975347e2d7602f43b12bd5028e805b3dcb98d0e56d0c3a66feebeeda62da54"
     },
     {
       "id": "cross-compiler/label-collation-trie-motoko",
@@ -23500,6 +24481,47 @@
       "sha256": "2ba3bce9956cb2020e29ebd06bdb5f0902cb075309d555f632c79049036b748f"
     },
     {
+      "id": "cross-compiler/link-graph-rank-moon-wasm3",
+      "name": "link-graph-rank-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds compressed adjacency for eight site crawls and computes fixed-point link rank.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "link-graph-rank",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/link-graph-rank-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/link-graph-rank-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16428596"
+      ],
+      "license": "MIT",
+      "bytes": 676,
+      "sha256": "59ddeb86bd32f8d581c7c924d7392f53c8261bfd78bcef27675e4857f6372b29"
+    },
+    {
       "id": "cross-compiler/link-graph-rank-motoko",
       "name": "link-graph-rank-motoko",
       "family": "cross-compiler",
@@ -23943,6 +24965,47 @@
       "license": "MIT",
       "bytes": 1294,
       "sha256": "3e70a700c8a56be30ce851244d0bc90f61894edf45fc5dfe4988356c483d03e6"
+    },
+    {
+      "id": "cross-compiler/mesh-polygon-clip-moon-wasm3",
+      "name": "mesh-polygon-clip-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Clips survey mesh triangles to map tiles and accumulates conserved signed polygon area.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "mesh-polygon-clip",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/mesh-polygon-clip-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/mesh-polygon-clip-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6307497"
+      ],
+      "license": "MIT",
+      "bytes": 812,
+      "sha256": "44e061f204964b314b58a69dc46687a983ee2dd66237ee52cee36a697056c661"
     },
     {
       "id": "cross-compiler/mesh-polygon-clip-motoko",
@@ -24390,6 +25453,47 @@
       "sha256": "26d1f22d0cc3810dc5cd8fd418d43479cfc7d99581eeb1a0cce5f425358fbf5d"
     },
     {
+      "id": "cross-compiler/morphological-mask-cleanup-moon-wasm3",
+      "name": "morphological-mask-cleanup-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Removes speckle and bridges small gaps in binary coverage masks with alternating cross stencils.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "morphological-mask-cleanup",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/morphological-mask-cleanup-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/morphological-mask-cleanup-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10302093"
+      ],
+      "license": "MIT",
+      "bytes": 680,
+      "sha256": "ce41006fcdd16a0755c0f4add4f0456014149be6b7f8fd5e17bfd8cdba249319"
+    },
+    {
       "id": "cross-compiler/morphological-mask-cleanup-motoko",
       "name": "morphological-mask-cleanup-motoko",
       "family": "cross-compiler",
@@ -24833,6 +25937,47 @@
       "license": "MIT",
       "bytes": 1238,
       "sha256": "86beb8440ae2650f4e16a5ce1fc7f2f5cff67411476f656ca16ab86df9bcb477"
+    },
+    {
+      "id": "cross-compiler/multiplex-walsh-spectrum-moon-wasm3",
+      "name": "multiplex-walsh-spectrum-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Decodes multiplexed instrument channels and ranks dominant Walsh coefficients over synchronized sample blocks.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "multiplex-walsh-spectrum",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/multiplex-walsh-spectrum-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/multiplex-walsh-spectrum-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11760850"
+      ],
+      "license": "MIT",
+      "bytes": 734,
+      "sha256": "57405cff52e6f1fc2025bdf58a7e3972fc8f27eaa6294a0e539c811c8d785a2c"
     },
     {
       "id": "cross-compiler/multiplex-walsh-spectrum-motoko",
@@ -25280,6 +26425,47 @@
       "sha256": "8e9187d688796c76878e0feb5d8bfed57a9c080e93964d52754e759513f86d33"
     },
     {
+      "id": "cross-compiler/netlist-ternary-propagation-moon-wasm3",
+      "name": "netlist-ternary-propagation-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Propagates ternary test patterns across combinational netlists and records changed outputs at successive vectors.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "netlist-ternary-propagation",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/netlist-ternary-propagation-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/netlist-ternary-propagation-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7424540"
+      ],
+      "license": "MIT",
+      "bytes": 692,
+      "sha256": "7767bd278e719dff49792877dc7cbe8c48cac9951bab7d6fef3e8f1c1a8ef381"
+    },
+    {
       "id": "cross-compiler/netlist-ternary-propagation-motoko",
       "name": "netlist-ternary-propagation-motoko",
       "family": "cross-compiler",
@@ -25723,6 +26909,47 @@
       "license": "MIT",
       "bytes": 867,
       "sha256": "52b49d68fded767b4c170d058cbd813bbe453a9ceca5dfb73bb9381c4b2c606e"
+    },
+    {
+      "id": "cross-compiler/packet-gap-reassembly-moon-wasm3",
+      "name": "packet-gap-reassembly-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reassembles overlapping out-of-order byte ranges with contiguous delivery and duplicate tracking.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "packet-gap-reassembly",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/packet-gap-reassembly-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/packet-gap-reassembly-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11879918"
+      ],
+      "license": "MIT",
+      "bytes": 563,
+      "sha256": "78924cd3b9c038aec932705d42d8c31b8d026253b15dfa5868f3219a0f6e75d6"
     },
     {
       "id": "cross-compiler/packet-gap-reassembly-motoko",
@@ -26170,6 +27397,47 @@
       "sha256": "447160b76c09feb680e5474f8227c6bebf4b4a6d83abedd9ac4fab0e6ac9be62"
     },
     {
+      "id": "cross-compiler/palette-channel-quantization-moon-wasm3",
+      "name": "palette-channel-quantization-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Selects a 16-color palette with weighted mixture splitting and remaps pixels by nearest color.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "palette-channel-quantization",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/palette-channel-quantization-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/palette-channel-quantization-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2772867"
+      ],
+      "license": "MIT",
+      "bytes": 1044,
+      "sha256": "39cf3e309f7231390a44ee941d96cf5a4389298616771374fc506270c7f3d269"
+    },
+    {
       "id": "cross-compiler/palette-channel-quantization-motoko",
       "name": "palette-channel-quantization-motoko",
       "family": "cross-compiler",
@@ -26575,6 +27843,47 @@
       "license": "MIT",
       "bytes": 1966,
       "sha256": "179e09e7bca772affffb9aafa0bd5bde3ad3be4311f459cd5e7954408380a1e1"
+    },
+    {
+      "id": "cross-compiler/panorama-seam-carve-moon-wasm3",
+      "name": "panorama-seam-carve-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Removes six minimum-energy vertical seams from each of eight grayscale panoramas.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "panorama-seam-carve",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/panorama-seam-carve-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/panorama-seam-carve-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16592726"
+      ],
+      "license": "MIT",
+      "bytes": 951,
+      "sha256": "33fc6d42d35634e7056012dfe49c63d050e9ff330b144a680858d585701a8098"
     },
     {
       "id": "cross-compiler/panorama-seam-carve-motoko",
@@ -27022,6 +28331,47 @@
       "sha256": "b357fde7d093d1a201ffe653bf5469904947e0c06042fe35cb17900d768cc2e2"
     },
     {
+      "id": "cross-compiler/paragraph-line-breaking-moon-wasm3",
+      "name": "paragraph-line-breaking-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Lays out variable-width paragraphs using cubic raggedness, break penalties and line reconstruction.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "paragraph-line-breaking",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/paragraph-line-breaking-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/paragraph-line-breaking-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2600377"
+      ],
+      "license": "MIT",
+      "bytes": 546,
+      "sha256": "264058bac4f706077dab94eed99e575bcc8028420f46c267fb89cc36dc762119"
+    },
+    {
       "id": "cross-compiler/paragraph-line-breaking-motoko",
       "name": "paragraph-line-breaking-motoko",
       "family": "cross-compiler",
@@ -27467,6 +28817,47 @@
       "sha256": "afcd297985001de0e36fe4c40d94c5b143e4842b534e710e5d3d1931f1583c10"
     },
     {
+      "id": "cross-compiler/parcel-radix-dispatch-moon-wasm3",
+      "name": "parcel-radix-dispatch-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable radix ordering and parcel weight reconciliation across 24 distribution centers.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "parcel-radix-dispatch",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/parcel-radix-dispatch-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/parcel-radix-dispatch-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929285"
+      ],
+      "license": "MIT",
+      "bytes": 748,
+      "sha256": "018b276036503f969ebff9456e34d46d0da2ac9b6c9597f2538e5e0de8dc8913"
+    },
+    {
       "id": "cross-compiler/parcel-radix-dispatch-motoko",
       "name": "parcel-radix-dispatch-motoko",
       "family": "cross-compiler",
@@ -27910,6 +29301,47 @@
       "license": "MIT",
       "bytes": 1223,
       "sha256": "c65795baaba5a3c080ecb6bfe3bdb7a8e4c8ba26810aa6e439f54dcc611acc24"
+    },
+    {
+      "id": "cross-compiler/pareto-resource-selection-moon-wasm3",
+      "name": "pareto-resource-selection-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts nondominated capacity options across cost, latency and energy using an ordered dominance index.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "pareto-resource-selection",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/pareto-resource-selection-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/pareto-resource-selection-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16728275"
+      ],
+      "license": "MIT",
+      "bytes": 759,
+      "sha256": "589727fa828dac576d29b524c2d467a4f4a8447dc0839ebd13bf4847111b8163"
     },
     {
       "id": "cross-compiler/pareto-resource-selection-motoko",
@@ -28884,6 +30316,47 @@
       "sha256": "e21488e44cb11e22afb4770036875b7b4761e50bc2c37cab12604fe48b8eb034"
     },
     {
+      "id": "cross-compiler/point-grid-radius-search-moon-wasm3",
+      "name": "point-grid-radius-search-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Uses a bucketed planar index to answer density and nearest-distance queries for survey point clouds.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "point-grid-radius-search",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/point-grid-radius-search-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/point-grid-radius-search-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11515737"
+      ],
+      "license": "MIT",
+      "bytes": 729,
+      "sha256": "822321101c3c43e53a73e45d9ea8ff6fdf7458dfef87ce1bf95963853c91ea5e"
+    },
+    {
       "id": "cross-compiler/point-grid-radius-search-motoko",
       "name": "point-grid-radius-search-motoko",
       "family": "cross-compiler",
@@ -29327,6 +30800,47 @@
       "license": "MIT",
       "bytes": 1414,
       "sha256": "d911ef7773a0af79dcaa6c143d14ffa8b1e06a4c66c0ec4b85b7268a0e4f01f9"
+    },
+    {
+      "id": "cross-compiler/preemptive-ticket-dispatch-moon-wasm3",
+      "name": "preemptive-ticket-dispatch-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "preemptive-ticket-dispatch",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/preemptive-ticket-dispatch-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/preemptive-ticket-dispatch-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1035902"
+      ],
+      "license": "MIT",
+      "bytes": 863,
+      "sha256": "b04a21726e2f24a425c8aa944452e3d7b35fcfe756499d14f3b3b7dbe6de4b63"
     },
     {
       "id": "cross-compiler/preemptive-ticket-dispatch-motoko",
@@ -30320,6 +31834,47 @@
       "sha256": "628fd9fc3cff7aaa7db698535748aa45acfa1d419f5bf15922dd2a0fc78e45b4"
     },
     {
+      "id": "cross-compiler/query-predicate-rpn-moon-wasm3",
+      "name": "query-predicate-rpn-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Interprets signed comparisons and nullable three-valued predicates over batched observation records.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "query-predicate-rpn",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/query-predicate-rpn-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/query-predicate-rpn-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9663694"
+      ],
+      "license": "MIT",
+      "bytes": 718,
+      "sha256": "2dcefa51c579a8aaca26ac464671be054838cb379434764a1a1f13e71c8bf646"
+    },
+    {
       "id": "cross-compiler/query-predicate-rpn-motoko",
       "name": "query-predicate-rpn-motoko",
       "family": "cross-compiler",
@@ -30763,6 +32318,47 @@
       "license": "MIT",
       "bytes": 951,
       "sha256": "30d5943fcdd69c7b17bb551ea83f1736225afe423ef8766008a36ec16ec80526"
+    },
+    {
+      "id": "cross-compiler/radar-training-window-detect-moon-wasm3",
+      "name": "radar-training-window-detect-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Scans phased-array range spectra with rolling guard-cell CFAR estimates and local peak consolidation.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "radar-training-window-detect",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/radar-training-window-detect-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/radar-training-window-detect-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3098276"
+      ],
+      "license": "MIT",
+      "bytes": 597,
+      "sha256": "a472abc154c62013dcfa424de34785f2b79f5a30ecd6c12e741a27f656b4c704"
     },
     {
       "id": "cross-compiler/radar-training-window-detect-motoko",
@@ -31210,6 +32806,47 @@
       "sha256": "7e3ebb6fef2101bb2da6ae1507728082a833a7622af7c1f7363d6abe246fb89c"
     },
     {
+      "id": "cross-compiler/rainflow-fatigue-moon-wasm3",
+      "name": "rainflow-fatigue-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rainflow-fatigue",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rainflow-fatigue-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/rainflow-fatigue-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6996821"
+      ],
+      "license": "MIT",
+      "bytes": 738,
+      "sha256": "a079699d5a34ffc412d44512f83a3f304a7ca146ad10cc5fad0b02d285df6e34"
+    },
+    {
       "id": "cross-compiler/rainflow-fatigue-motoko",
       "name": "rainflow-fatigue-motoko",
       "family": "cross-compiler",
@@ -31653,6 +33290,47 @@
       "license": "MIT",
       "bytes": 1277,
       "sha256": "a6985842b1acc5b7cbf208954b5a6ba4548875d55171d7d99f606de613d2f81a"
+    },
+    {
+      "id": "cross-compiler/render-pass-dependencies-moon-wasm3",
+      "name": "render-pass-dependencies-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Resolves render-pass prerequisites into execution order and computes the resource graph critical path.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "render-pass-dependencies",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/render-pass-dependencies-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/render-pass-dependencies-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15220303"
+      ],
+      "license": "MIT",
+      "bytes": 683,
+      "sha256": "58478e2e068fd4d4068464492cac880b073ddcbf62b3e7095f1dfa4da500af73"
     },
     {
       "id": "cross-compiler/render-pass-dependencies-motoko",
@@ -32646,6 +34324,47 @@
       "sha256": "e74cf951dc8331ca8139c83d8047b0b47264890aff22e11348b3d1a48716ef0d"
     },
     {
+      "id": "cross-compiler/road-boundary-hull-moon-wasm3",
+      "name": "road-boundary-hull-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "road-boundary-hull",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/road-boundary-hull-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/road-boundary-hull-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7768492"
+      ],
+      "license": "MIT",
+      "bytes": 707,
+      "sha256": "ebe4820ec029c4c6a4826e56340241f49ec3f2c01730533327b72232de0c3c78"
+    },
+    {
       "id": "cross-compiler/road-boundary-hull-motoko",
       "name": "road-boundary-hull-motoko",
       "family": "cross-compiler",
@@ -33536,6 +35255,47 @@
       "sha256": "7f54042db8375304470ce88ffefe45a4178c1dfabf1357ff5522a4329ed6dd3a"
     },
     {
+      "id": "cross-compiler/robust-camera-offset-moon-wasm3",
+      "name": "robust-camera-offset-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Estimates camera translation from sparse feature correspondences with bounded-consensus scoring and a robust refinement.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "robust-camera-offset",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/robust-camera-offset-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/robust-camera-offset-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6684527"
+      ],
+      "license": "MIT",
+      "bytes": 716,
+      "sha256": "3a4d890b62465d5755c6071b7078e4d10bb544d5129e7840a88a18c568bc107d"
+    },
+    {
       "id": "cross-compiler/robust-camera-offset-motoko",
       "name": "robust-camera-offset-motoko",
       "family": "cross-compiler",
@@ -33979,6 +35739,47 @@
       "license": "MIT",
       "bytes": 1008,
       "sha256": "3c28c253faf09f73f0c6610f26ae115b785291942ac5fcc3ea169933168c586f"
+    },
+    {
+      "id": "cross-compiler/rolling-median-deglitch-moon-wasm3",
+      "name": "rolling-median-deglitch-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Repairs short sensor impulses using two-level rolling histograms and median-centered deviation thresholds.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rolling-median-deglitch",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rolling-median-deglitch-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/rolling-median-deglitch-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12773132"
+      ],
+      "license": "MIT",
+      "bytes": 641,
+      "sha256": "7d3b6c25bd991f6930e8c75d6a546860697f5404d2883012323c6935b0777535"
     },
     {
       "id": "cross-compiler/rolling-median-deglitch-motoko",
@@ -34426,6 +36227,47 @@
       "sha256": "f4b18e995a2c0c74894f5c6bfa94f3234930f515e86f89ef6965c80f4ff49bd4"
     },
     {
+      "id": "cross-compiler/rolling-origin-regression-moon-wasm3",
+      "name": "rolling-origin-regression-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Fits rolling fixed-point sensor calibration lines, predicting each incoming sample before updating the window.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rolling-origin-regression",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rolling-origin-regression-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/rolling-origin-regression-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16753724"
+      ],
+      "license": "MIT",
+      "bytes": 524,
+      "sha256": "9b7ef9c86b951445df26c420fcfe0f1daf2a9c6c6ae60dc966ab65438d401f6f"
+    },
+    {
       "id": "cross-compiler/rolling-origin-regression-motoko",
       "name": "rolling-origin-regression-motoko",
       "family": "cross-compiler",
@@ -34869,6 +36711,47 @@
       "license": "MIT",
       "bytes": 1159,
       "sha256": "3b390ae07d51a0bc78f6412fc75fb527043dd15b2d727feec52eb44114f1d55c"
+    },
+    {
+      "id": "cross-compiler/room-sweep-allocation-moon-wasm3",
+      "name": "room-sweep-allocation-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "room-sweep-allocation",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/room-sweep-allocation-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/room-sweep-allocation-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1421701"
+      ],
+      "license": "MIT",
+      "bytes": 715,
+      "sha256": "2cf12741ab9a04a1f5f73e3da6701592a2018d907e92018151974cc0c2eddf0d"
     },
     {
       "id": "cross-compiler/room-sweep-allocation-motoko",
@@ -35761,6 +37644,47 @@
       "sha256": "1a7655c4682b28bab046ea7de980b49a485ba19b5fac4df19b8f498392edee9f"
     },
     {
+      "id": "cross-compiler/route-prefix-longest-match-moon-wasm3",
+      "name": "route-prefix-longest-match-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "route-prefix-longest-match",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/route-prefix-longest-match-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/route-prefix-longest-match-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2083863"
+      ],
+      "license": "MIT",
+      "bytes": 654,
+      "sha256": "15623b63e97d65896c205c0cf5660bd5ef168e10d313769b39c6a04ac48f6348"
+    },
+    {
       "id": "cross-compiler/route-prefix-longest-match-motoko",
       "name": "route-prefix-longest-match-motoko",
       "family": "cross-compiler",
@@ -36204,6 +38128,47 @@
       "license": "MIT",
       "bytes": 1366,
       "sha256": "59600eae46dc90da2455fc1ffbb7313e6eff733224a38ec065b205522b060daf"
+    },
+    {
+      "id": "cross-compiler/scan-adaptive-threshold-moon-wasm3",
+      "name": "scan-adaptive-threshold-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Binarizes unevenly illuminated document scans using integral sums, local variances and row run lengths.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "scan-adaptive-threshold",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/scan-adaptive-threshold-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/scan-adaptive-threshold-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12315165"
+      ],
+      "license": "MIT",
+      "bytes": 843,
+      "sha256": "cefbf9f6845c718714c91eb74760f1cd4958713cf0d6003d4152d2bab28e186d"
     },
     {
       "id": "cross-compiler/scan-adaptive-threshold-motoko",
@@ -36651,6 +38616,47 @@
       "sha256": "269b46ebae49896ab0f54134f6930d7eb83d85f3f4c142dacf8db6761830cd29"
     },
     {
+      "id": "cross-compiler/scene-aabb-ray-candidates-moon-wasm3",
+      "name": "scene-aabb-ray-candidates-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a static bounding-volume tree and enumerates candidate occluders for fixed-point visibility rays.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "scene-aabb-ray-candidates",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/scene-aabb-ray-candidates-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/scene-aabb-ray-candidates-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2501505"
+      ],
+      "license": "MIT",
+      "bytes": 903,
+      "sha256": "3b632a934b1393da88116084e6e360521c2aefcd2b169299fb9b45c30635d3e6"
+    },
+    {
       "id": "cross-compiler/scene-aabb-ray-candidates-motoko",
       "name": "scene-aabb-ray-candidates-motoko",
       "family": "cross-compiler",
@@ -37094,6 +39100,47 @@
       "license": "MIT",
       "bytes": 1242,
       "sha256": "b60aed6f78521101aa5490120286cb88e404753f62fc238665825db1a80fc1c2"
+    },
+    {
+      "id": "cross-compiler/sensor-alarm-hysteresis-moon-wasm3",
+      "name": "sensor-alarm-hysteresis-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Classifies sampled equipment alarms with filtered readings, asymmetric thresholds and persistence timers.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sensor-alarm-hysteresis",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sensor-alarm-hysteresis-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/sensor-alarm-hysteresis-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8939569"
+      ],
+      "license": "MIT",
+      "bytes": 752,
+      "sha256": "f2527c2c19b2b2054eebfb6beffafad4b99592b3f57d4b849c44588fc5b7b959"
     },
     {
       "id": "cross-compiler/sensor-alarm-hysteresis-motoko",
@@ -37541,6 +39588,47 @@
       "sha256": "9940d680b0e9c993a83191762839f2d7b6597cc666918fa0b05f98aea007ab04"
     },
     {
+      "id": "cross-compiler/sensor-viterbi-moon-wasm3",
+      "name": "sensor-viterbi-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sensor-viterbi",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sensor-viterbi-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/sensor-viterbi-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15284368"
+      ],
+      "license": "MIT",
+      "bytes": 636,
+      "sha256": "60d7970baf3610fa4795141bf69ca2a4aa9019daea1f9a96e5081f6ea241584f"
+    },
+    {
       "id": "cross-compiler/sensor-viterbi-motoko",
       "name": "sensor-viterbi-motoko",
       "family": "cross-compiler",
@@ -37984,6 +40072,47 @@
       "license": "MIT",
       "bytes": 1140,
       "sha256": "92f947f2317e3711b339af5092e98065dc402aad2305ade900fa138b1f950ca4"
+    },
+    {
+      "id": "cross-compiler/sliding-counting-filter-moon-wasm3",
+      "name": "sliding-counting-filter-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Tracks duplicate sensor sessions with three counting-filter projections and an exact active-window audit.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sliding-counting-filter",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sliding-counting-filter-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/sliding-counting-filter-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5077513"
+      ],
+      "license": "MIT",
+      "bytes": 857,
+      "sha256": "3829e5cd4adc82423b34a19e5a01b5f1caca97337dfb02f6f545303f40bc12a1"
     },
     {
       "id": "cross-compiler/sliding-counting-filter-motoko",
@@ -38431,6 +40560,47 @@
       "sha256": "365e21c296e030fa97cb458836d4ac4af9ed28139a1c4ec66f49a285ddf05a86"
     },
     {
+      "id": "cross-compiler/snapshot-merge-reconcile-moon-wasm3",
+      "name": "snapshot-merge-reconcile-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reconciles three ordered catalog replicas using revision precedence, deletion tombstones and streamed checksums.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "snapshot-merge-reconcile",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/snapshot-merge-reconcile-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/snapshot-merge-reconcile-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12336132"
+      ],
+      "license": "MIT",
+      "bytes": 668,
+      "sha256": "77924a90b723349fdb6f381d2245490807fd3a704baa347174d2a1291f1d1ce0"
+    },
+    {
       "id": "cross-compiler/snapshot-merge-reconcile-motoko",
       "name": "snapshot-merge-reconcile-motoko",
       "family": "cross-compiler",
@@ -38874,6 +41044,47 @@
       "license": "MIT",
       "bytes": 1394,
       "sha256": "1b9d85497e47fc196673f574604321479afdd7975c81e135e54fe7551ab2e608"
+    },
+    {
+      "id": "cross-compiler/spares-package-planning-moon-wasm3",
+      "name": "spares-package-planning-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Finds minimum shipping cost across spare-part package types with stock limits and demand bands.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "spares-package-planning",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/spares-package-planning-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/spares-package-planning-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9927376"
+      ],
+      "license": "MIT",
+      "bytes": 698,
+      "sha256": "01bbb7cc5579a1c4114eb7a3136dcd5cd3550a41a5c428f6c7031a23793baf6b"
     },
     {
       "id": "cross-compiler/spares-package-planning-motoko",
@@ -39321,6 +41532,47 @@
       "sha256": "6a673aa7b0a65c1fd38925e8ea25780768a9b7a3d70740a9b625bfe045a4cb2a"
     },
     {
+      "id": "cross-compiler/sparse-bandwidth-reorder-moon-wasm3",
+      "name": "sparse-bandwidth-reorder-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reorders sparse mesh rows with degree-sorted breadth-first passes and measures the resulting matrix bandwidth.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-bandwidth-reorder",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sparse-bandwidth-reorder-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/sparse-bandwidth-reorder-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11774147"
+      ],
+      "license": "MIT",
+      "bytes": 1013,
+      "sha256": "241b349d7a5a9bdafc5a121156c6fdeca0b87bb714af1bdf195cc3104d64f8ec"
+    },
+    {
       "id": "cross-compiler/sparse-bandwidth-reorder-motoko",
       "name": "sparse-bandwidth-reorder-motoko",
       "family": "cross-compiler",
@@ -39766,6 +42018,47 @@
       "sha256": "d011be29fc0689e89828802cac5e84f8ef6b243ac4f87551e146a165a7a7db3f"
     },
     {
+      "id": "cross-compiler/sparse-normal-projection-moon-wasm3",
+      "name": "sparse-normal-projection-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Applies sparse normal equations with row weights and regularization to successive reconstruction frames.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-normal-projection",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sparse-normal-projection-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/sparse-normal-projection-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4733366"
+      ],
+      "license": "MIT",
+      "bytes": 824,
+      "sha256": "027a4d7c1dbca2f1ab64143c609827f063fa7652b1414e18ca560401d05e4b3f"
+    },
+    {
       "id": "cross-compiler/sparse-normal-projection-motoko",
       "name": "sparse-normal-projection-motoko",
       "family": "cross-compiler",
@@ -40171,6 +42464,47 @@
       "license": "MIT",
       "bytes": 115637,
       "sha256": "2d0bb819f800b81d92b6cdad4d1513a20fc204de123c34f66a9b4a788a372fe0"
+    },
+    {
+      "id": "cross-compiler/stream-signatures-moon-wasm3",
+      "name": "stream-signatures-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Aho-Corasick matching over symbol streams with inherited suffix matches.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "stream-signatures",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/stream-signatures-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/stream-signatures-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5966995"
+      ],
+      "license": "MIT",
+      "bytes": 790,
+      "sha256": "2800eb8949ccf56db04fe489a1ab5d9c83fcbda3f848a68de8f46c4d153f9f4a"
     },
     {
       "id": "cross-compiler/stream-signatures-motoko",
@@ -41634,6 +43968,47 @@
       "sha256": "2367cfe1d865a9367c772f5c4ea35cd8c388370ece8f99297718c7c473ad3ac7"
     },
     {
+      "id": "cross-compiler/survey-polyline-decimation-moon-wasm3",
+      "name": "survey-polyline-decimation-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Simplifies dense survey tracks by recursive splitting with an L1-scaled point-to-line error bound.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "survey-polyline-decimation",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/survey-polyline-decimation-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/survey-polyline-decimation-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10221755"
+      ],
+      "license": "MIT",
+      "bytes": 639,
+      "sha256": "614f1523ab006a4538d7711461d6c2970e2d26f787eaa23692c187e613f6edb0"
+    },
+    {
       "id": "cross-compiler/survey-polyline-decimation-motoko",
       "name": "survey-polyline-decimation-motoko",
       "family": "cross-compiler",
@@ -42077,6 +44452,47 @@
       "license": "MIT",
       "bytes": 1191,
       "sha256": "9e5e7aa3df32a873473f13022fb7898d84dbe277c22ba7793ad37e454030ee0a"
+    },
+    {
+      "id": "cross-compiler/telemetry-lzss-moon-wasm3",
+      "name": "telemetry-lzss-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Greedy LZSS over a 256-byte window with 4..31 byte overlapping matches.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-lzss",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/telemetry-lzss-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/telemetry-lzss-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6290221"
+      ],
+      "license": "MIT",
+      "bytes": 743,
+      "sha256": "93771afd5efcad7721ed1f9440f9cd6dd4f8f1e439c798050480e0ebb223a198"
     },
     {
       "id": "cross-compiler/telemetry-lzss-motoko",
@@ -42524,6 +44940,47 @@
       "sha256": "7bce93d1183efa5baafda4e86c7df07e367ddd25bec0e80e29d6894d14a7c57e"
     },
     {
+      "id": "cross-compiler/telemetry-prefix-code-moon-wasm3",
+      "name": "telemetry-prefix-code-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a deterministic Huffman tree for telemetry symbols and traverses its emitted prefix codes.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-prefix-code",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/telemetry-prefix-code-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/telemetry-prefix-code-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4582700"
+      ],
+      "license": "MIT",
+      "bytes": 786,
+      "sha256": "720db0d272fb2f9aef77c1b1df5fa9a0dc64912977689d65df13334cc039a260"
+    },
+    {
       "id": "cross-compiler/telemetry-prefix-code-motoko",
       "name": "telemetry-prefix-code-motoko",
       "family": "cross-compiler",
@@ -42969,6 +45426,47 @@
       "sha256": "cd9117b5a8251c58a4d9a7a8434c494f0efec4b18b65e5c4002d2094a831211f"
     },
     {
+      "id": "cross-compiler/telemetry-range-envelope-moon-wasm3",
+      "name": "telemetry-range-envelope-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Maintains segment-tree minima and maxima for streaming sensor corrections and interval alarm queries.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-range-envelope",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/telemetry-range-envelope-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/telemetry-range-envelope-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9866161"
+      ],
+      "license": "MIT",
+      "bytes": 804,
+      "sha256": "35fd620b0023d29b9d694661229c05af6677d054466c7ae26aa0d3a4dd4fa3fe"
+    },
+    {
       "id": "cross-compiler/telemetry-range-envelope-motoko",
       "name": "telemetry-range-envelope-motoko",
       "family": "cross-compiler",
@@ -43412,6 +45910,47 @@
       "license": "MIT",
       "bytes": 1208,
       "sha256": "64219067a8f4efad87a116154eb384565a589f47346c7e116dfc894ee1efa0f0"
+    },
+    {
+      "id": "cross-compiler/telemetry-rice-coder-moon-wasm3",
+      "name": "telemetry-rice-coder-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-rice-coder",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/telemetry-rice-coder-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/telemetry-rice-coder-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13888947"
+      ],
+      "license": "MIT",
+      "bytes": 803,
+      "sha256": "81aef93778506043e194d1318f8d7417f7e8cbd1866518bf92b98f660d65afcb"
     },
     {
       "id": "cross-compiler/telemetry-rice-coder-motoko",
@@ -44262,6 +46801,47 @@
       "sha256": "01331097433a22c56519f531a0fe40d483f73d8234dec9b97dffeb1358bbb0a5"
     },
     {
+      "id": "cross-compiler/terrain-horizon-energy-moon-wasm3",
+      "name": "terrain-horizon-energy-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes directional terrain shadows and direct solar exposure from integer horizon envelopes.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "terrain-horizon-energy",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/terrain-horizon-energy-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/terrain-horizon-energy-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3743522"
+      ],
+      "license": "MIT",
+      "bytes": 549,
+      "sha256": "cdb63c8cb6876fb52b1b8a1f31a527e5997e08db83ded5825b3e94015fd6839f"
+    },
+    {
       "id": "cross-compiler/terrain-horizon-energy-motoko",
       "name": "terrain-horizon-energy-motoko",
       "family": "cross-compiler",
@@ -44705,6 +47285,47 @@
       "license": "MIT",
       "bytes": 1911,
       "sha256": "d4503ebb66c6faaa17d97b2b62c319bac55ad5746f343425592c29177e882637"
+    },
+    {
+      "id": "cross-compiler/texture-atlas-placement-moon-wasm3",
+      "name": "texture-atlas-placement-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Packs sprite rectangles into texture pages by skyline search with rotation and contact-based tie-breaking.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "texture-atlas-placement",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/texture-atlas-placement-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/texture-atlas-placement-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13267812"
+      ],
+      "license": "MIT",
+      "bytes": 772,
+      "sha256": "1d63c29d39f0cdb9ea7e85e1f526da83ac7bcf03c376c035247406e26d4a880d"
     },
     {
       "id": "cross-compiler/texture-atlas-placement-motoko",
@@ -46197,6 +48818,47 @@
       "sha256": "40ed6bab55da22350a4256770c921169442483dc0d6a3238250541561e228275"
     },
     {
+      "id": "cross-compiler/tile-haar-denoise-moon-wasm3",
+      "name": "tile-haar-denoise-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tile-haar-denoise",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/tile-haar-denoise-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/tile-haar-denoise-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6929992"
+      ],
+      "license": "MIT",
+      "bytes": 874,
+      "sha256": "ca4371ca0b4ae79cfe38bc25b52a2db86035947a38e8ef10e91e8487b8056da0"
+    },
+    {
       "id": "cross-compiler/tile-haar-denoise-motoko",
       "name": "tile-haar-denoise-motoko",
       "family": "cross-compiler",
@@ -46640,6 +49302,47 @@
       "license": "MIT",
       "bytes": 1269,
       "sha256": "8e3cef3a1ed96d68c6af902a394313ea496ef355d5e1789429eae7cd034e037f"
+    },
+    {
+      "id": "cross-compiler/tiled-matrix-accumulation-moon-wasm3",
+      "name": "tiled-matrix-accumulation-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Multiplies signed sensor calibration matrices in blocked order and folds row totals and extrema.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tiled-matrix-accumulation",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/tiled-matrix-accumulation-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/tiled-matrix-accumulation-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15184663"
+      ],
+      "license": "MIT",
+      "bytes": 689,
+      "sha256": "2d022a75a679df4c3eaa1459ac20ac995a7f0b1b6539dba3ffe9f3a9cd04a5fc"
     },
     {
       "id": "cross-compiler/tiled-matrix-accumulation-motoko",
@@ -47614,6 +50317,47 @@
       "sha256": "9137bf42a7b38cc9d0605155e89aa0263ad0bf4ac712cf15066a92b391ff1800"
     },
     {
+      "id": "cross-compiler/timetable-min-plus-moon-wasm3",
+      "name": "timetable-min-plus-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Computes minimum interchange costs for every pair of stops across commuter timetable snapshots.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "timetable-min-plus",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/timetable-min-plus-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/timetable-min-plus-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3515217"
+      ],
+      "license": "MIT",
+      "bytes": 477,
+      "sha256": "fd4634b442bff0f50e17d6fa08d03da9f15286688ab93a9ff85a1cd0f92b4418"
+    },
+    {
       "id": "cross-compiler/timetable-min-plus-motoko",
       "name": "timetable-min-plus-motoko",
       "family": "cross-compiler",
@@ -48586,6 +51330,47 @@
       "sha256": "553d34b41c42f7124fc715ce2991ce5ff24216d3e6ca9469bfe995944e0848c9"
     },
     {
+      "id": "cross-compiler/vision-convolution-inference-moon-wasm3",
+      "name": "vision-convolution-inference-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Runs a quantized vision layer with grouped convolution, bias, activation and spatial max pooling.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "vision-convolution-inference",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/vision-convolution-inference-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/vision-convolution-inference-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1540948"
+      ],
+      "license": "MIT",
+      "bytes": 766,
+      "sha256": "64fc48a5042f7ef609d516acadd6e7d5d180f2d2dc4fa517918991074b8a9c9f"
+    },
+    {
       "id": "cross-compiler/vision-convolution-inference-motoko",
       "name": "vision-convolution-inference-motoko",
       "family": "cross-compiler",
@@ -49556,6 +52341,47 @@
       "license": "MIT",
       "bytes": 934,
       "sha256": "68cd5bd27b70cf06bb5aab11d0edcbab275d43ec032ff9f9d72cf3683a71576f"
+    },
+    {
+      "id": "cross-compiler/warehouse-hash-join-moon-wasm3",
+      "name": "warehouse-hash-join-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Build-side chaining and grouped fact/dimension aggregation with duplicate keys.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "warehouse-hash-join",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/warehouse-hash-join-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/warehouse-hash-join-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15999026"
+      ],
+      "license": "MIT",
+      "bytes": 646,
+      "sha256": "997d54c6f4feebc7d0dc05e502ed60312d52d24e4cb2876f88b677cd6970668c"
     },
     {
       "id": "cross-compiler/warehouse-hash-join-motoko",
@@ -51076,6 +53902,47 @@
       "sha256": "1c96d74a81287d49fac6fc4c917f8cf1f52a565fd0e78661200586e178003788"
     },
     {
+      "id": "cross-compiler/weighted-calendar-moon-wasm3",
+      "name": "weighted-calendar-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Stable sort, binary-search predecessor index, DP and optimal job reconstruction.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "weighted-calendar",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/weighted-calendar-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/weighted-calendar-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10363262"
+      ],
+      "license": "MIT",
+      "bytes": 689,
+      "sha256": "24c8b032e10d680ace5e6aa01f1cc181fb681b8e23eedaaf9ba64097d7a5939a"
+    },
+    {
       "id": "cross-compiler/weighted-calendar-motoko",
       "name": "weighted-calendar-motoko",
       "family": "cross-compiler",
@@ -51519,6 +54386,47 @@
       "license": "MIT",
       "bytes": 1872,
       "sha256": "5d8362c64fe9b874482defe0b402245743c78efdb6c3d6ee15691dd16ae2f2f4"
+    },
+    {
+      "id": "cross-compiler/work-stealing-scheduler-moon-wasm3",
+      "name": "work-stealing-scheduler-moon-wasm3",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Replays a dynamically expanding job stream across worker deques with bounded work stealing and deterministic placement.",
+      "language": "MoonBit",
+      "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+      "backend_family": "moonbit-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "moonbit-core",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "work-stealing-scheduler",
+      "upstream": {
+        "name": "MoonBit core",
+        "version": "0.1.20261207 toolchain",
+        "repository": "https://github.com/moonbitlang/core",
+        "license": "Apache-2.0",
+        "license_files": [
+          "MoonBit-core-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/work-stealing-scheduler-moon-wasm3/out.wasm",
+      "source": "workloads/cross-compiler/work-stealing-scheduler-moon-wasm3/src/main.mbt",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12152040"
+      ],
+      "license": "MIT",
+      "bytes": 772,
+      "sha256": "1cd52159e1d6f70625f3e20b4ee71ffaccd0bc700ee61f6b14dfee61c8789382"
     },
     {
       "id": "cross-compiler/work-stealing-scheduler-motoko",
@@ -73255,6 +76163,47 @@
       "license": "MIT",
       "bytes": 61405,
       "sha256": "b4a7c75eb2c165e381d733ddd8ac17ae880123c2a397440e4eaf621ca38dff57"
+    },
+    {
+      "id": "networking/http-replay-request-coalescing-wasm3",
+      "name": "http-replay-request-coalescing-wasm3",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking, HTTP & Protocol Framing",
+      "description": "Parses pipelined catalog HTTP requests from fragmented replay buffers, coalesces repeated lookups, and accumulates origin traffic estimates per depot.",
+      "language": "C",
+      "compiler": "Clang 23.1.7 and LLD 23.1.7",
+      "backend_family": "llvm-clang",
+      "backend_kind": "llvm",
+      "intermediate_representation": "llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "upstream-library",
+      "upstream": {
+        "name": "picohttpparser",
+        "version": "master snapshot 688d3b3ce6bd8a55",
+        "source_sha256": "688d3b3ce6bd8a55d924c3c5a922fe1c287f083054590d96827dd7250a25d596",
+        "repository": "https://github.com/h2o/picohttpparser",
+        "license": "MIT",
+        "license_files": [
+          "picohttpparser-LICENSE.txt"
+        ]
+      },
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/http-replay-request-coalescing-wasm3/out.wasm",
+      "source": "workloads/networking/http-replay-request-coalescing-wasm3/src/main.c",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "7995856"
+      ],
+      "license": "MIT",
+      "bytes": 6112,
+      "sha256": "9313f1ef04d0b2eb684a306c2fe66247653dcca4ad147c2e2a3fa8fae75248d6"
     },
     {
       "id": "networking/http2-priority-ext-rfc9218",

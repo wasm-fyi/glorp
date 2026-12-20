@@ -11,44 +11,56 @@
   "memory_probe": {
     "warmup_calls": 4,
     "measured_calls": 16,
-    "modules_with_memory": 1185
+    "modules_with_memory": 1752
   },
   "total": {
-    "passed": 1219,
-    "failed": 0
+    "passed": 1860,
+    "failed": 2
   },
   "tiers": {
     "v1": {
-      "passed": 593,
+      "passed": 949,
       "failed": 0
     },
     "v2": {
-      "passed": 218,
+      "passed": 433,
       "failed": 0
     },
     "v3": {
-      "passed": 408,
-      "failed": 0
+      "passed": 478,
+      "failed": 2
     }
   },
-  "passed_inventory_sha256": "9fa65ad624d5cbc82cd069a45746b47b74926c0c919d5d5180a9e81cabce94e5",
+  "passed_inventory_sha256": "7295c939785e7dec62c3e699dd1bd631e7e96337006665b3f78c3a504837c6f3",
   "compiler_declarations": {
+    "wat-handcrafted": {
+      "Generated WAT assembled with wasm-tools 1.260.0": 3
+    },
     "binaryen-asc": {
       "AssemblyScript 0.28.21 (stub runtime)": 107
     },
+    "llvm-c3c": {
+      "C3 0.8.7 with LLVM and Clang 23.1.7": 139
+    },
     "llvm-clang": {
-      "Clang 23.1.7 and LLD 23.1.7": 230,
-      "Nim 2.4.4 to C, Clang and LLD 23.1.7": 57,
-      "Clang 23.1.7 and LLD 23.1.7 and Binaryen 130 sign-extension lowering": 1,
+      "Clang 23.1.7 and LLD 23.1.7": 232,
+      "Nim 2.4.4 to C, Clang and LLD 23.1.7": 96,
+      "Clang 23.1.7 and LLD 23.1.7 and Binaryen 130 sign-extension lowering": 2,
       "Clang 23.1.7 and LLD 23.1.7 with Binaryen 130 sign-extension lowering": 1
+    },
+    "llvm-tinygo": {
+      "TinyGo 0.41.1 with Go 1.26.0": 135
     },
     "llvm-ldc": {
       "LDC 1.43.0 and LLD 23.1.7": 229
     },
     "moonbit-native": {
-      "MoonBit 0.1.20261207 (454d7df) and Binaryen 130 MVP lowering": 26,
-      "MoonBit 0.1.20261207 (454d7df)": 26,
-      "MoonBit 0.1.20261207 (454d7df) and Binaryen 130": 26
+      "MoonBit 0.1.20261207 (454d7df) and Binaryen 130 MVP lowering": 97,
+      "MoonBit 0.1.20261207 (454d7df)": 96,
+      "MoonBit 0.1.20261207 (454d7df) and Binaryen 130": 96
+    },
+    "llvm-odin": {
+      "Odin dev-2026-12:709b1cf51": 137
     },
     "llvm-rustc": {
       "rustc 1.99.0 (b940084d7 2026-09-28) and LLD 23.1.7": 138
@@ -56,20 +68,11 @@
     "llvm-zig": {
       "Zig 0.17.1 (LLVM backend)": 224
     },
-    "llvm-c3c": {
-      "C3 0.8.7 with LLVM and Clang 23.1.7": 8
-    },
-    "llvm-tinygo": {
-      "TinyGo 0.41.1 with Go 1.26.0": 8
-    },
     "lfortran-wasm": {
       "LFortran 0.71.0 + Binaryen 130": 8
     },
     "lys-native": {
       "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2": 8
-    },
-    "llvm-odin": {
-      "Odin dev-2026-12:709b1cf51": 8
     },
     "onyx-native": {
       "onyx v2611-beta": 8
@@ -93,9 +96,6 @@
     "dart2wasm-gc": {
       "Dart SDK 3.14.3 (dart2wasm standalone) + wasm-tools 1.260.0": 8
     },
-    "grain-binaryen": {
-      "grain 0.7.3 + Binaryen 130": 7
-    },
     "kotlin-wasm-gc": {
       "kotlinc-wasm 2.5.0 + Binaryen 130": 8
     },
@@ -113,7 +113,23 @@
     },
     "wado-native": {
       "wado 0.0.55 + Binaryen 130": 8
+    },
+    "grain-binaryen": {
+      "grain 0.7.3 + Binaryen 130": 5
     }
   },
-  "failures": []
+  "failures": [
+    {
+      "ok": false,
+      "id": "v3/workloads/cross-compiler/cache-invalidation-fixed-point-grain",
+      "tier": "v3",
+      "error": "wasmtime failed (rc=SIGTERM): timed out after 300000 ms"
+    },
+    {
+      "ok": false,
+      "id": "v3/workloads/cross-compiler/print-farm-job-routing-grain",
+      "tier": "v3",
+      "error": "wasmtime failed (rc=SIGTERM): timed out after 300000 ms"
+    }
+  ]
 }

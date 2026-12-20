@@ -10,24 +10,24 @@
   "calls_per_instance": 2,
   "memory_probe": null,
   "total": {
-    "passed": 5785,
+    "passed": 6428,
     "failed": 0
   },
   "tiers": {
     "v1": {
-      "passed": 2239,
+      "passed": 2595,
       "failed": 0
     },
     "v2": {
-      "passed": 1409,
+      "passed": 1624,
       "failed": 0
     },
     "v3": {
-      "passed": 2137,
+      "passed": 2209,
       "failed": 0
     }
   },
-  "passed_inventory_sha256": "12164d59596833771e95f6b45a78c366087a9826650357c2c1d030fa2e868198",
+  "passed_inventory_sha256": "a1a5bcda04861fbf817b70cad35286f1c8fad602d5df0cd81b6d714e83085b5c",
   "compiler_declarations": {
     "llvm-ldc": {
       "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O2) + wasm-opt --mvp-features -O2": 3,
@@ -192,7 +192,7 @@
       "c3c 0.8.7 -> clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp)": 6,
       "c3c 0.8.7 (--target wasm32 -O1 --safe=yes -> clang 23.1.7 -mcpu=mvp)": 1,
       "c3c 0.8.7 (--target wasm32 --use-stdlib=no -O5 -> clang -mcpu=mvp, ReleaseFast)": 1,
-      "C3 0.8.7 with LLVM and Clang 23.1.7": 8,
+      "C3 0.8.7 with LLVM and Clang 23.1.7": 139,
       "c3c 0.8.7 + clang 23 (--target=wasm32 -O2 -mcpu=mvp)": 1,
       "c3c 0.8.7 + clang 23 (--target=wasm32 -Os -mcpu=mvp)": 3,
       "c3c 0.8.7 -> clang 23.1.7 (--target=wasm32 -Os -flto -mcpu=mvp)": 1,
@@ -326,8 +326,8 @@
       "clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp)": 4,
       "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib)": 2,
       "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp)": 1,
-      "Clang 23.1.7 and LLD 23.1.7": 230,
-      "Nim 2.4.4 to C, Clang and LLD 23.1.7": 57,
+      "Clang 23.1.7 and LLD 23.1.7": 232,
+      "Nim 2.4.4 to C, Clang and LLD 23.1.7": 96,
       "clang 23.1.7": 8,
       "clang++ 18.1.8 (--target=wasm32 -std=c++20 -O3 -mcpu=mvp)": 1,
       "clang 20.1.8 (--target=wasm32 -O3 -mcpu=mvp, non-lto)": 1,
@@ -398,6 +398,7 @@
       "nim 2.4.4 (-d:release --opt:speed --mm:none) -> clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-opt --mvp-features -O2": 1,
       "clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp -nostdlib) + wasm-opt 130 (-Os)": 2,
       "nim 2.4.4 (-d:release --opt:size --mm:arc) -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os": 1,
+      "Clang 23.1.7 and LLD 23.1.7 and Binaryen 130 sign-extension lowering": 2,
       "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp -nostdlib)": 1,
       "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib) + wasm-opt 130 (-Oz)": 1,
       "nim 2.4.4 (--mm:arc --threads:off --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os": 1,
@@ -406,7 +407,6 @@
       "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -mcpu=mvp -nostdlib)": 1,
       "clang 23.1.7 (--target=wasm32 -Oz -mcpu=mvp) + wasm-opt --mvp-features -Oz": 3,
       "nim 2.4.4 -> clang 20.1.8 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt -O3": 1,
-      "Clang 23.1.7 and LLD 23.1.7 and Binaryen 130 sign-extension lowering": 1,
       "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp) + wasm-ld": 1,
       "clang++ 23.1.7 (--target=wasm32 -O3 -mcpu=mvp, no-exceptions, no-rtti)": 1,
       "nim 2.4.4 (--cpu:wasm32 --os:standalone --mm:none -d:danger --opt:speed) -> clang 23.1.7 (-O3 -mcpu=mvp)": 1,
@@ -950,7 +950,7 @@
       "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-entry-point, ReleaseFast)": 1,
       "odin dev-2026-12 (-target:freestanding_wasm32 -o:size -no-entry-point)": 2,
       "odin dev-2026-12 (-target:freestanding_wasm32 -o:speed -no-entry-point)": 1,
-      "Odin dev-2026-12:709b1cf51": 8,
+      "Odin dev-2026-12:709b1cf51": 137,
       "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-entry-point)": 6,
       "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:speed -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features -O3": 16,
       "odin dev-2026-12 (-target:freestanding_wasm32 -microarch:mvp -o:aggressive -no-bounds-check -disable-assert -no-entry-point) + wasm-opt --mvp-features -O3": 3,
@@ -1010,6 +1010,7 @@
     },
     "wat-handcrafted": {
       "wasm-tools 1.260.0 (parse) + wasm-opt 130 (--mvp-features -O2)": 2,
+      "Generated WAT assembled with wasm-tools 1.260.0": 3,
       "wasm-tools 1.260.0 (parse)": 29,
       "wasm-tools 1.260.0 (parse) + wasm-opt 130 (--mvp-features -Oz)": 1,
       "wat2wasm 1.0.41 + wasm-opt 130 (--mvp-features -O3)": 1,
@@ -1351,7 +1352,7 @@
       "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=s -scheduler=none -gc=leaking)": 2,
       "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking)": 14,
       "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=2 -scheduler=none -gc=leaking) + wasm-opt --mvp-features -O3": 6,
-      "TinyGo 0.41.1 with Go 1.26.0": 8,
+      "TinyGo 0.41.1 with Go 1.26.0": 135,
       "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=z -scheduler=none -gc=leaking)": 10,
       "tinygo 0.41.1 (Go 1.26.0, -target=./wasm1.json -opt=2 -scheduler=none -gc=leaking)": 8,
       "tinygo 0.41.1 (Go 1.26.0, -target=wasm-unknown -opt=s -scheduler=none -gc=leaking) + wasm-opt --mvp-features -Os": 3,
@@ -1647,14 +1648,14 @@
       "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2": 99
     },
     "moonbit-native": {
-      "MoonBit 0.1.20261207 (454d7df) and Binaryen 130 MVP lowering": 26,
+      "MoonBit 0.1.20261207 (454d7df) and Binaryen 130 MVP lowering": 97,
       "moon 0.1.20261207 (--release --target wasm)": 50,
       "moon 0.1.20261207 (moon build --release --target wasm)": 13,
       "moon 0.1.20261207 (--release --target wasm) + wasm-opt -Oz": 4,
       "moon 0.1.20261207 (--release --target wasm) + wasm-opt -Os": 2,
       "moon 0.1.20261207 (--release --target wasm) + wasm-opt -O3": 6,
       "moon 0.1.20261207 (--release --strip --target wasm)": 2,
-      "MoonBit 0.1.20261207 (454d7df)": 26,
+      "MoonBit 0.1.20261207 (454d7df)": 96,
       "moon 0.1.20261207 (--release --target wasm) + wasm-opt 130 (-O3 LTO)": 1,
       "moon 0.1.20261207 (--release --target wasm + wasm-opt -O3)": 1,
       "moon 0.1.20261207 (--release --target wasm) + wasm-opt 130 (-O3)": 6,
@@ -1670,7 +1671,7 @@
       "moon 0.1.20261207 (moon build --release --target wasm-gc) + wasm-opt -Os": 2,
       "moon 0.1.20261207 (moon build --release --target wasm-gc, non-lto)": 1,
       "moon 0.1.20261207 (moon build --release --target wasm-gc)": 44,
-      "MoonBit 0.1.20261207 (454d7df) and Binaryen 130": 26,
+      "MoonBit 0.1.20261207 (454d7df) and Binaryen 130": 96,
       "moon (wasm-gc) + wasm-opt -Os": 1,
       "moon 0.1.20261207 (--release --target wasm-gc)": 52,
       "moon 0.1.20261207 (wasm-gc, --release)": 11,

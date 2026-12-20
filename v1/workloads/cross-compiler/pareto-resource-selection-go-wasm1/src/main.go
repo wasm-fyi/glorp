@@ -1,0 +1,89 @@
+package main
+
+var list_head [128]int32
+var list_next [1025]int32
+var latency [1025]int32
+var energy [1025]int32
+var min_energy [128]int32
+var accepted [1025]int32
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest int32, value int32) int32 {
+  return (digest * 31 + value) % 16777213
+}
+// Extracts nondominated capacity options across cost, latency and energy using an ordered dominance index.
+//export benchmark
+func benchmark() int32 {
+  var digest int32 = 17
+  var scenario int32 = 0
+  for (scenario < 38) {
+    var price int32 = 0
+    for (price < 128) {
+      list_head[price] = 0
+      min_energy[price] = 256
+      price = price + 1
+    }
+    var item int32 = 1
+    for (item <= 1024) {
+      price = (item * 47 + (item / 19) * 31 + scenario * 53) % 128
+      latency[item] = (item * 13 + (item / 29) * 17 + scenario * 79) % 128
+      energy[item] = (item * 37 + (item / 11) * 13 + scenario * 43) % 256
+      list_next[item] = list_head[price]
+      list_head[price] = item
+      accepted[item] = 0
+      item = item + 1
+    }
+    price = 0
+    for (price < 128) {
+      item = list_head[price]
+      for (item > 0) {
+        var delay int32 = latency[item]
+        var watts int32 = energy[item]
+        var can_take int32 = 1
+        var delay_cut int32 = 0
+        for (delay_cut <= delay) {
+          if (min_energy[delay_cut] <= watts) {
+            can_take = 0
+          }
+          delay_cut = delay_cut + 1
+        }
+        var neighbor int32 = list_head[price]
+        for (neighbor > 0 && can_take > 0) {
+          var friend_delay int32 = latency[neighbor]
+          var friend_watts int32 = energy[neighbor]
+          if (friend_delay <= delay && friend_watts <= watts) {
+            if (friend_delay < delay || friend_watts < watts) {
+              can_take = 0
+            }
+          }
+          neighbor = list_next[neighbor]
+        }
+        accepted[item] = can_take
+        item = list_next[item]
+      }
+      item = list_head[price]
+      for (item > 0) {
+        var delay int32 = latency[item]
+        var watts int32 = energy[item]
+        if (watts < min_energy[delay]) {
+          min_energy[delay] = watts
+        }
+        item = list_next[item]
+      }
+      price = price + 1
+    }
+    item = 1
+    for (item <= 1024) {
+      if (accepted[item] == 1) {
+        digest = mix(digest, item)
+        digest = mix(digest, latency[item] * 256 + energy[item])
+      }
+      item = item + 1
+    }
+    digest = mix(digest, scenario)
+    scenario = scenario + 1
+  }
+  return digest
+}
+
+func main() {}

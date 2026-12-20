@@ -1,0 +1,8 @@
+build:
+    odin build src -target:freestanding_wasm32 -target-features:bulk-memory -o:speed -no-bounds-check -no-entry-point -out:out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

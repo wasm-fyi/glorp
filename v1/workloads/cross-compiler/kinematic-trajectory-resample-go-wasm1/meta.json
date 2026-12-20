@@ -1,0 +1,56 @@
+{
+  "name": "kinematic-trajectory-resample-go-wasm1",
+  "description": "Resamples irregular encoder readings using monotone cubic interpolation and tracks acceleration changes.",
+  "category": "Cross-Compiler Suites",
+  "language": "Go (TinyGo)",
+  "compiler": "TinyGo 0.41.1 with Go 1.26.0",
+  "backend_family": "llvm-tinygo",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "kinematic-trajectory-resample",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "TinyGo runtime",
+      "version": "0.41.1",
+      "repository": "https://github.com/tinygo-org/tinygo",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "TinyGo-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "Go toolchain libraries",
+      "version": "1.26.0",
+      "repository": "https://github.com/golang/go",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "TinyGo LLVM compiler-rt builtins",
+      "version": "0.41.1 toolchain",
+      "repository": "https://github.com/llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "license_files": [
+        "TinyGo-LLVM-compiler-rt-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5927600"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "decision-forest-inference-c3-wasm1",
+  "description": "Executes a fixed-point decision forest over equipment readings with missing-value routing and class aggregation.",
+  "category": "Cross-Compiler Suites",
+  "language": "C3",
+  "compiler": "C3 0.8.7 with LLVM and Clang 23.1.7",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "decision-forest-inference",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3865810"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+build:
+    odin build src -target:freestanding_wasm32 -o:speed -no-bounds-check -no-entry-point -out:out.wasm
+    wasm-opt out.wasm --all-features --disable-memory64 --disable-multimemory --signext-lowering --llvm-memory-copy-fill-lowering --llvm-nontrapping-fptoint-lowering -O3 -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

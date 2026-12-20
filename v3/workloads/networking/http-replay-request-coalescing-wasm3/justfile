@@ -1,0 +1,8 @@
+build:
+    clang --target=wasm64 -mcpu=mvp -O3 -ffreestanding -fno-builtin -nostdlib -Wl,--no-entry,--export=benchmark,--gc-sections,--strip-all -Isrc/shim -Isrc/shim/include src/main.c src/picohttpparser.c src/shim/*.c -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm raw.wasm

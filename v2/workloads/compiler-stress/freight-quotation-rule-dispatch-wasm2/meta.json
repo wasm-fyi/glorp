@@ -1,0 +1,32 @@
+{
+  "name": "freight-quotation-rule-dispatch-wasm2",
+  "description": "Applies a generated freight quotation ruleset with 10,368 region and service-class clauses, oversized package surcharges, and handling bands.",
+  "category": "Compiler Stress",
+  "language": "WAT",
+  "compiler": "Generated WAT assembled with wasm-tools 1.260.0",
+  "backend_family": "wat-handcrafted",
+  "backend_kind": "handcrafted",
+  "intermediate_representation": "wat",
+  "runtime_model": "no-managed-storage",
+  "provenance": "adversarial-stress",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/generate.py",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10327794"
+  ],
+  "license": "MIT"
+}

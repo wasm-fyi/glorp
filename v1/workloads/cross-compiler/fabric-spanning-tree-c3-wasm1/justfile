@@ -1,0 +1,10 @@
+build:
+    c3c compile-only --target wasm32 --use-stdlib=no --single-module=yes --emit-llvm -O2 -g0 src/main.c3
+    clang --target=wasm32 -mcpu=mvp -O3 -fno-builtin -nostdlib -Wl,--no-entry,--export=benchmark,--strip-all -Wno-override-module llvm/wasm32/*.ll src/memory.c -o out.wasm
+    rm -rf obj llvm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf out.wasm obj llvm

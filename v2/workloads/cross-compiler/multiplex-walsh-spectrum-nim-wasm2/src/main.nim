@@ -1,0 +1,72 @@
+{.push checks: off.}
+
+var sample_block: array[256, int32]
+var power: array[256, int32]
+# Fold benchmark outputs in the same order as the independent model.
+
+proc mix(digest: int32, value: int32): int32 =
+  return (digest * 31 + value) mod 16777213
+# Decodes multiplexed instrument channels and ranks dominant Walsh coefficients over synchronized sample blocks.
+
+proc benchmark*(): int32 {.exportc.} =
+  var digest: int32 = 17
+  var instrument: int32 = 0
+  while (instrument < 32):
+    zeroMem(addr power[0], sizeof(power))
+    var bin: int32 = 256
+    var frame: int32 = 0
+    while (frame < 24):
+      var sample: int32 = 0
+      while (sample < 256):
+        var carriers: int32 = 0
+        var lane: int32 = 1
+        while (lane <= 8):
+          var speaker: int32 = (instrument * 37 + frame * 11 + lane * 53) mod 256
+          var code_sign: int32 = 1
+          var address: int32 = sample
+          while (address > 0 and speaker > 0):
+            if (address mod 2 == 1 and speaker mod 2 == 1):
+              code_sign = 0 - code_sign
+            address = address div 2
+            speaker = speaker div 2
+          carriers = carriers + code_sign * (13 + lane * lane + frame mod 7)
+          lane = lane + 1
+        sample_block[sample] = carriers + (sample * 31 + instrument * 13 + frame * 17) mod 61 - 30
+        sample = sample + 1
+      var stride: int32 = 1
+      while (stride < 256):
+        var group: int32 = 0
+        while (group < 256):
+          var item: int32 = 0
+          while (item < stride):
+            var left: int32 = group + item
+            var right: int32 = left + stride
+            var a: int32 = sample_block[left]
+            var b: int32 = sample_block[right]
+            sample_block[left] = a + b
+            sample_block[right] = a - b
+            item = item + 1
+          group = group + stride * 2
+        stride = stride * 2
+      bin = 0
+      while (bin < 256):
+        var coefficient: int32 = sample_block[bin]
+        if (coefficient < 0):
+          coefficient = 0 - coefficient
+        power[bin] = power[bin] + coefficient
+        bin = bin + 1
+      frame = frame + 1
+    var place: int32 = 0
+    while (place < 12):
+      var best: int32 = 0
+      bin = 1
+      while (bin < 256):
+        if (power[bin] > power[best]):
+          best = bin
+        bin = bin + 1
+      digest = mix(digest, best)
+      digest = mix(digest, power[best])
+      power[best] = 0
+      place = place + 1
+    instrument = instrument + 1
+  return digest

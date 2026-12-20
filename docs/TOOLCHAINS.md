@@ -50,6 +50,12 @@ The optimized WX wayfinding build retained a multi-value signature and failed MV
 
 The meter-rollup builds from Wado, Dart, Kotlin, Wasm_of_ocaml, and TeaVM fail Wasm 2.0 validation on GC types. The Motoko build fails on its 64-bit table and the pinned direct Porffor build fails on an exception instruction. These results apply to the tested compiler profiles and fixture.
 
+Separate core profiles passed Wasm 2.0 validation and the dual-oracle memory probe. Motoko 2.3.1 uses Binaryen 130 to lower its 64-bit memory and tables. Porffor 0.61.12 uses its direct backend with WebAssembly exceptions disabled and retains multi-value results. Grain 0.7.3 disables tail calls for Wasm 2.0. The Wasm 1.0 Grain profile also lowers bulk operations and sign extensions.
+
+TeaVM 0.11.0 uses JDK 21.0.13.1 and its original linear-memory backend for the Wasm 1.0 and 2.0 profiles. The adapter supplies a fixed accounting clock and traps on diagnostics. Binaryen 130 lowers bulk operations for the MVP profile. TeaVM removed its original linear-memory backend in 0.14.0. [TeaVM 0.14.0 release notes](https://github.com/konsoletyper/teavm/discussions/1183)
+
+Rust 1.99.0 (`b940084d7`) can also build the native `wasm64-unknown-unknown` target. The standalone recipe uses Cargo's `build-std` with the pinned `rust-src` component and links a local trap handler with LLD 23.1.7.
+
 ## Other evaluated targets
 
 | Target | Result |

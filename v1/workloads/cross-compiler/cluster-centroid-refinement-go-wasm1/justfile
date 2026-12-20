@@ -1,0 +1,8 @@
+build:
+    GOROOT="$HOME/.gvm/gos/go1.26.0" PATH="$HOME/.gvm/gos/go1.26.0/bin:$PATH" tinygo build -target=./target.json -opt=2 -scheduler=none -gc=leaking -no-debug -o out.wasm ./src
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm
