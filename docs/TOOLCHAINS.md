@@ -60,11 +60,21 @@ Rust 1.99.0 (`b940084d7`) can also build the native `wasm64-unknown-unknown` tar
 
 The V2 Walt, WebBS and Lys helpers implement the same working-buffer copies and clears as their scalar profiles. Each link resolves those functions and the associated memory inside a zero-import core module. Their metadata records WAT as an additional producer. The pinned Lys source includes an Apache 2.0 license file. Its package metadata declares MIT. Compiler source attributions link the repository license text in [LICENSES](../LICENSES/).
 
+## Local qualification builds
+
+These builds use V8 16.2.67, Wasmtime 46.0.1, and wasm-tools 1.260.0. The published workload totals exclude the qualification fixtures.
+
+| Target | Result |
+|---|---|
+| [Scala.js](https://www.scala-js.org/news/2026/11/18/announcing-scalajs-1.23.0/) | Scala 2.13.18 and Scala.js 1.23.0 emitted a 186,424-byte zero-import freight ledger as a bare `WasmModule`. Its collections and event types use WasmGC. It passed Wasm 3.0 validation, Wasm 2.0 rejection, both oracles, and a byte-identical clean rebuild. The Scala 3.10.1 build compiled the source but emitted no Wasm module for the annotated export. |
+| [V](https://github.com/vlang/v/releases/tag/weekly.2026.50) | V 0.5.3 (`c5e0272`) compiled freight dispatch directly with `-b wasm -prod`. The Wasm 2.0 binary uses `memory.copy` and `memory.fill` for shipment records. Binaryen 130 lowered those instructions for Wasm 1.0. Both zero-import builds passed the verifier and rebuilt byte-for-byte. A Wasm 3.0 profile is unqualified. |
+| [Stock Go](https://go.dev/blog/wasmexport) | Go 1.27.1 compiled a warehouse register that uses the standard CSV, URL, JSON and ZIP libraries. The WASI reactor links to a local service module with a core start section for one-time initialization. Both zero-import builds passed the verifier and rebuilt byte-for-byte. Binaryen 130 lowered bulk memory, sign extension and saturating conversions for Wasm 1.0. The Wasm 2.0 build is 5,378,381 bytes with a 3,611,046-byte code section. A Wasm 3.0 profile is unqualified. |
+
 ## Other evaluated targets
 
 | Target | Result |
 |---|---|
-| [Hoot](https://spritely.institute/hoot/) | Hoot 0.10.0 built on Guile 3.0.12, but the standalone compiler failed even on a two-line R7RS program. At optimization levels 1 and 2 the backend rejected the `neg` CPS primitive. At level 0 it rejected `call-with-values`. The older 0.6.0 build also failed to lower a Guile primitive. |
+| [Hoot](https://spritely.institute/hoot/) | Hoot 0.10.0 and development revision `d76b42b3a9c7` both rejected the `neg` CPS primitive when compiling a parcel billing fixture with Guile 3.0.12. Disabling partial evaluation exposed an unhandled `memv` primitive. The Guile development revision `eec61fa9449f` hit a macOS ARM64 bootstrap abort after resolving its iconv linker failure. A standalone core build remains unqualified. |
 | [Wasmin](https://github.com/renatoathaydes/wasmin) | Resolved the legacy dependencies using Dart 2.19.6. The upstream factorial example failed with `unknown variable: n`, and a zero-argument export following the documented syntax also failed during parsing. |
 | [Forest](https://github.com/forest-lang/forest-compiler) | Stack LTS 14.18 requires GHC 8.6.5. After disabling the repository’s Nix setup, Stack returned S-9443 because it has no macOS arm64 distribution for that release. The core ABI remains unverified. |
 | [Coi](https://github.com/coi/coi) | The compiler built on macOS arm64. Its CLI exposes `--cc-only` and `--keep-cc` for its C++ output, and its final WebAssembly pipeline compiles that C++. This path falls outside the direct-backend scope. |
