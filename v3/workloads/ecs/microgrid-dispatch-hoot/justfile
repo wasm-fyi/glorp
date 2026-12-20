@@ -1,0 +1,8 @@
+build:
+    bash src/build.sh
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf out.wasm .build

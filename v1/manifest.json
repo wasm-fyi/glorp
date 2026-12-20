@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "1.0",
   "mvp_validated": true,
-  "generated_at": "2026-12-20T09:12:05.456Z",
-  "count": 4125,
-  "total_bytes": 725313356,
+  "generated_at": "2026-12-20T09:25:59.145Z",
+  "count": 4148,
+  "total_bytes": 806218544,
   "categories": [
     "audio",
     "bioinformatics",
@@ -192,6 +192,61 @@
       "license": "MIT",
       "bytes": 5450,
       "sha256": "aeba15421e89df65ece6c01ddbc76d65880359209d3d073e5ee4c79cf08e94e7"
+    },
+    {
+      "id": "audio/audio-sidechain-control-dotnet-aot",
+      "name": "audio-sidechain-control-dotnet-aot",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Compresses sampled audio with a sidechain detector and separate attack and release weights.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "audio-sidechain-control",
+      "derived_from_workload": "v1/audio/audio-sidechain-control-v",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/audio-sidechain-control-dotnet-aot/out.wasm",
+      "source": "workloads/audio/audio-sidechain-control-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6280277"
+      ],
+      "license": "MIT",
+      "bytes": 7321593,
+      "sha256": "cca5d21d865efea911950080d89b1adeb48b73368ea69359d8a0ef68e4444f83"
     },
     {
       "id": "audio/audio-sidechain-control-pascal",
@@ -517,6 +572,61 @@
       "license": "MIT",
       "bytes": 7123,
       "sha256": "96fc4b30960fd833ab39cbd0c091fc6a236d1f0f7a0824421bcb53759b7a2b51"
+    },
+    {
+      "id": "audio/constellation-demodulator-dotnet-aot",
+      "name": "constellation-demodulator-dotnet-aot",
+      "family": "audio",
+      "kind": "workload",
+      "category": "Audio Synthesis & DSP",
+      "description": "Compensates 16-QAM pilot offsets and classifies received symbols by nearest constellation point.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "constellation-demodulator",
+      "derived_from_workload": "v1/audio/constellation-demodulator-v",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/audio/constellation-demodulator-dotnet-aot/out.wasm",
+      "source": "workloads/audio/constellation-demodulator-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11574698"
+      ],
+      "license": "MIT",
+      "bytes": 7321823,
+      "sha256": "14f302f82c220c31df742d6cbcc79b6ac92e1477bfabcd5ca643f164a7b91759"
     },
     {
       "id": "audio/constellation-demodulator-pascal",
@@ -113784,6 +113894,61 @@
       "sha256": "d8af7861d4afab482df51ec2ab800dc202cc3f33806e958e083324aa8951dfc0"
     },
     {
+      "id": "databases/bounded-clock-cache-dotnet-aot",
+      "name": "bounded-clock-cache-dotnet-aot",
+      "family": "databases",
+      "kind": "workload",
+      "category": "Databases & Query Engines",
+      "description": "Runs a write-back page cache with a rotating second-chance eviction policy.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bounded-clock-cache",
+      "derived_from_workload": "v1/databases/bounded-clock-cache-v",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/databases/bounded-clock-cache-dotnet-aot/out.wasm",
+      "source": "workloads/databases/bounded-clock-cache-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9027347"
+      ],
+      "license": "MIT",
+      "bytes": 7322213,
+      "sha256": "e03d58294d44538f355f2bf897687b67f34caf7abb2f5ce37aa0c467d98133ce"
+    },
+    {
       "id": "databases/bounded-clock-cache-pascal",
       "name": "bounded-clock-cache-pascal",
       "family": "databases",
@@ -116380,6 +116545,60 @@
       "sha256": "9c6f8ca05ec7c780d65126fc6241b346f518de951cde057c854dc31285e0fff9"
     },
     {
+      "id": "dataprocessing/delivery-quantile-window-dotnet-aot",
+      "name": "delivery-quantile-window-dotnet-aot",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reports rolling delivery-time percentiles using a fixed-capacity ranked frequency index.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/dataprocessing/delivery-quantile-window-v",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/delivery-quantile-window-dotnet-aot/out.wasm",
+      "source": "workloads/dataprocessing/delivery-quantile-window-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3066888"
+      ],
+      "license": "MIT",
+      "bytes": 7321920,
+      "sha256": "02aa55bb9aa498bf82dd262f7de62f45f9724b053e073c08606ee5ce1d59e70d"
+    },
+    {
       "id": "dataprocessing/delivery-quantile-window-pascal",
       "name": "delivery-quantile-window-pascal",
       "family": "dataprocessing",
@@ -117297,6 +117516,91 @@
       "sha256": "dd485858ffa8258a9f99640b850abfd5180c0c55315ffb6210cf918b3b8e5212"
     },
     {
+      "id": "ecs/coldchain-depot-pascal",
+      "name": "coldchain-depot-pascal",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Allocates cooling, models spoilage and rotates 1,344 perishable inventory lots across 24 depots.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "coldchain-depot",
+      "derived_from_workload": "v1/ecs/coldchain-depot-vivi",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/coldchain-depot-pascal/out.wasm",
+      "source": "workloads/ecs/coldchain-depot-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16766765"
+      ],
+      "license": "MIT",
+      "bytes": 59823,
+      "sha256": "6c4796dc9586900a7dc53aafa4f28ac98b593d319137c4132eea58285ce12cdc"
+    },
+    {
+      "id": "ecs/coldchain-depot-swift",
+      "name": "coldchain-depot-swift",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Allocates cooling, models spoilage and rotates 1,344 perishable inventory lots across 24 depots.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "coldchain-depot",
+      "derived_from_workload": "v1/ecs/coldchain-depot-vivi",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/coldchain-depot-swift/out.wasm",
+      "source": "workloads/ecs/coldchain-depot-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16766765"
+      ],
+      "license": "MIT",
+      "bytes": 1696,
+      "sha256": "6f58f65086738d35d23d6b8c1f7c6e966086b5f131717b4cf0a6e11d003701f2"
+    },
+    {
       "id": "ecs/coldchain-depot-vivi",
       "name": "coldchain-depot-vivi",
       "family": "ecs",
@@ -117335,6 +117639,91 @@
       "license": "MIT",
       "bytes": 1386,
       "sha256": "12302e0e3be4d84adcd8cda4063633b91825ece3b4cf5b494428747c499f9914"
+    },
+    {
+      "id": "ecs/factory-workcell-pascal",
+      "name": "factory-workcell-pascal",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Processes shared work orders, thermal limits and defect rework across 1,024 machines.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "factory-workcell",
+      "derived_from_workload": "v1/ecs/factory-workcell-vivi",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/factory-workcell-pascal/out.wasm",
+      "source": "workloads/ecs/factory-workcell-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15165386"
+      ],
+      "license": "MIT",
+      "bytes": 59441,
+      "sha256": "149fa3e2aba47099cc8c443d0f64dad88b23b549fabe55d80a330f850afcd513"
+    },
+    {
+      "id": "ecs/factory-workcell-swift",
+      "name": "factory-workcell-swift",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Processes shared work orders, thermal limits and defect rework across 1,024 machines.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "factory-workcell",
+      "derived_from_workload": "v1/ecs/factory-workcell-vivi",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/factory-workcell-swift/out.wasm",
+      "source": "workloads/ecs/factory-workcell-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15165386"
+      ],
+      "license": "MIT",
+      "bytes": 1441,
+      "sha256": "f4ff5fbd1922d23618b9e37e77fbe5864d4b5f060aea4611a361f7f443c06c82"
     },
     {
       "id": "ecs/factory-workcell-vivi",
@@ -117377,6 +117766,91 @@
       "sha256": "69f33d64a69b887e47f8ad6f6e47ab2d3bf82a1c7f2d469c1be0c13f6b7ed1c5"
     },
     {
+      "id": "ecs/freight-yard-pascal",
+      "name": "freight-yard-pascal",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "ECS freight dispatch, fuel management and inspection for 3,072 entities over 72 ticks.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "freight-yard",
+      "derived_from_workload": "v1/ecs/freight-yard-vivi",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/freight-yard-pascal/out.wasm",
+      "source": "workloads/ecs/freight-yard-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "786202"
+      ],
+      "license": "MIT",
+      "bytes": 59380,
+      "sha256": "ad019cbc8b73d168e7276d04dbda706bf5556c9a5e4ea71c2d53a62cb8d185e9"
+    },
+    {
+      "id": "ecs/freight-yard-swift",
+      "name": "freight-yard-swift",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "ECS freight dispatch, fuel management and inspection for 3,072 entities over 72 ticks.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "freight-yard",
+      "derived_from_workload": "v1/ecs/freight-yard-vivi",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/freight-yard-swift/out.wasm",
+      "source": "workloads/ecs/freight-yard-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "786202"
+      ],
+      "license": "MIT",
+      "bytes": 1530,
+      "sha256": "55a8e5b7419320331c6c615831824e7ceff44e897495649ad1105f6927741fb6"
+    },
+    {
       "id": "ecs/freight-yard-vivi",
       "name": "freight-yard-vivi",
       "family": "ecs",
@@ -117415,6 +117889,91 @@
       "license": "MIT",
       "bytes": 1204,
       "sha256": "6f68f75663fbe5d49a530a9e0edc217c0691bffeee0a2584df6253d500bf2d29"
+    },
+    {
+      "id": "ecs/microgrid-dispatch-pascal",
+      "name": "microgrid-dispatch-pascal",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Distributed microgrid dispatch with critical-load priority, intermittent generation and battery storage on 32 buses.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "microgrid-dispatch",
+      "derived_from_workload": "v1/ecs/microgrid-dispatch-vivi",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/microgrid-dispatch-pascal/out.wasm",
+      "source": "workloads/ecs/microgrid-dispatch-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13331689"
+      ],
+      "license": "MIT",
+      "bytes": 59527,
+      "sha256": "061e027daaaef32c98ec185709c9c00f611c4caf168220b5117f8549f176eccd"
+    },
+    {
+      "id": "ecs/microgrid-dispatch-swift",
+      "name": "microgrid-dispatch-swift",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Distributed microgrid dispatch with critical-load priority, intermittent generation and battery storage on 32 buses.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "microgrid-dispatch",
+      "derived_from_workload": "v1/ecs/microgrid-dispatch-vivi",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/microgrid-dispatch-swift/out.wasm",
+      "source": "workloads/ecs/microgrid-dispatch-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13331689"
+      ],
+      "license": "MIT",
+      "bytes": 1707,
+      "sha256": "0f50161671c46afe4b73a795d46d96077d7c9da5f8c15ed0bf598847370459c2"
     },
     {
       "id": "ecs/microgrid-dispatch-vivi",
@@ -117457,6 +118016,91 @@
       "sha256": "309627a4f99d1b0761f0b6359f319890081ef80ec6da2471e922cb71ec899d14"
     },
     {
+      "id": "ecs/reservoir-network-pascal",
+      "name": "reservoir-network-pascal",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Models staged runoff, evaporation, gate release and overflow for 1,536 connected reservoirs.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "reservoir-network",
+      "derived_from_workload": "v1/ecs/reservoir-network-vivi",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/reservoir-network-pascal/out.wasm",
+      "source": "workloads/ecs/reservoir-network-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15333603"
+      ],
+      "license": "MIT",
+      "bytes": 58804,
+      "sha256": "01fdf908b249acf41d7b55a890a65e402e595faf37d10f56f7178ce10708045d"
+    },
+    {
+      "id": "ecs/reservoir-network-swift",
+      "name": "reservoir-network-swift",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Models staged runoff, evaporation, gate release and overflow for 1,536 connected reservoirs.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "reservoir-network",
+      "derived_from_workload": "v1/ecs/reservoir-network-vivi",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/reservoir-network-swift/out.wasm",
+      "source": "workloads/ecs/reservoir-network-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15333603"
+      ],
+      "license": "MIT",
+      "bytes": 1241,
+      "sha256": "2562fba18fb04e65e2681c6b7d2e62499d671704b0467ac9a93596e336ec16ec"
+    },
+    {
       "id": "ecs/reservoir-network-vivi",
       "name": "reservoir-network-vivi",
       "family": "ecs",
@@ -117495,6 +118139,91 @@
       "license": "MIT",
       "bytes": 1135,
       "sha256": "ff8c246c5fdac59e749a906425c47fdbfb12dea5e1ead37944ad1ae34c23d4e8"
+    },
+    {
+      "id": "ecs/transit-headway-pascal",
+      "name": "transit-headway-pascal",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Schedules 384 commuter trains across 288 stations with shared passenger queues, capacity and platform headways.",
+      "language": "Pascal",
+      "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+      "backend_family": "fpc-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "fpc-node-tree",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "transit-headway",
+      "derived_from_workload": "v1/ecs/transit-headway-vivi",
+      "upstream": [
+        {
+          "name": "Free Pascal RTL",
+          "version": "3.3.1 413000c",
+          "repository": "https://github.com/fpc/FPCSource",
+          "license": "LGPL with the Free Pascal linking exception",
+          "license_files": [
+            "FreePascal-RTL-LICENSE.txt",
+            "FreePascal-LGPL.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/transit-headway-pascal/out.wasm",
+      "source": "workloads/ecs/transit-headway-pascal/src/BenchmarkApp.pas",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "632512"
+      ],
+      "license": "MIT",
+      "bytes": 59508,
+      "sha256": "26962466f74e2cbecda3c1c5359b8f9ba742fe80c29f958e0b1abdf6eae0611e"
+    },
+    {
+      "id": "ecs/transit-headway-swift",
+      "name": "transit-headway-swift",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Schedules 384 commuter trains across 288 stations with shared passenger queues, capacity and platform headways.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "transit-headway",
+      "derived_from_workload": "v1/ecs/transit-headway-vivi",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/transit-headway-swift/out.wasm",
+      "source": "workloads/ecs/transit-headway-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "632512"
+      ],
+      "license": "MIT",
+      "bytes": 1485,
+      "sha256": "a13d62d416483fbe33ce53b81e246b3b4728346f747b23a411597de800a9191d"
     },
     {
       "id": "ecs/transit-headway-vivi",
@@ -118267,6 +118996,61 @@
       "license": "MIT",
       "bytes": 16914,
       "sha256": "858afd9685f7182dacff846b07c6109632b3a4f78ceed7860f7518502d50b8b2"
+    },
+    {
+      "id": "edge/cusum-drift-detector-dotnet-aot",
+      "name": "cusum-drift-detector-dotnet-aot",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge Routing & Policy Engines",
+      "description": "Detects sustained instrument drift with two-sided cumulative sums and a report holdoff.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "cusum-drift-detector",
+      "derived_from_workload": "v1/edge/cusum-drift-detector-v",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/edge/cusum-drift-detector-dotnet-aot/out.wasm",
+      "source": "workloads/edge/cusum-drift-detector-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9122958"
+      ],
+      "license": "MIT",
+      "bytes": 7321378,
+      "sha256": "731791a301195ac995191b1044e20526381062aa4852a2ebbfbb9ace2961616c"
     },
     {
       "id": "edge/cusum-drift-detector-pascal",
@@ -130753,6 +131537,61 @@
       "sha256": "da3984343bb19f22d5699764676b0a0693458c7c0e063fbd43208028e7855abf"
     },
     {
+      "id": "graphics2d/alpha-tile-compositor-dotnet-aot",
+      "name": "alpha-tile-compositor-dotnet-aot",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Composites clipped translucent views into a tile with rounded integer alpha blending.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "alpha-tile-compositor",
+      "derived_from_workload": "v1/graphics2d/alpha-tile-compositor-v",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/alpha-tile-compositor-dotnet-aot/out.wasm",
+      "source": "workloads/graphics2d/alpha-tile-compositor-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5638315"
+      ],
+      "license": "MIT",
+      "bytes": 7321756,
+      "sha256": "a65f9600be376da2205a3aae1d165ff82d07dcb3677fa224c9a0df4645afc23d"
+    },
+    {
       "id": "graphics2d/alpha-tile-compositor-pascal",
       "name": "alpha-tile-compositor-pascal",
       "family": "graphics2d",
@@ -131036,6 +131875,61 @@
       "license": "MIT",
       "bytes": 5327,
       "sha256": "77d2c130d1c9d9f82d1cd684f21f107605454ce0328dd1169bf5bbec39890ec7"
+    },
+    {
+      "id": "graphics2d/caption-widow-pagination-dotnet-aot",
+      "name": "caption-widow-pagination-dotnet-aot",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Paginates laid-out paragraphs while enforcing minimum lines above and below page breaks.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "caption-widow-pagination",
+      "derived_from_workload": "v1/graphics2d/caption-widow-pagination-v",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/caption-widow-pagination-dotnet-aot/out.wasm",
+      "source": "workloads/graphics2d/caption-widow-pagination-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8940143"
+      ],
+      "license": "MIT",
+      "bytes": 7321538,
+      "sha256": "de5784d3185ebb6c894141281205c1d0b680b07e69b632567b3f988e43175d5e"
     },
     {
       "id": "graphics2d/caption-widow-pagination-pascal",
@@ -156035,6 +156929,61 @@
       "sha256": "3e93221807a0439123d7deb612cbcf4e693e53f5c75956666387a28bda28f86f"
     },
     {
+      "id": "robotics/distance-stereo-reproject-dotnet-aot",
+      "name": "distance-stereo-reproject-dotnet-aot",
+      "family": "robotics",
+      "kind": "workload",
+      "category": "Robotics",
+      "description": "Reconstructs stereo depth by filling bounded scanline gaps and reprojecting valid measurements.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "distance-stereo-reproject",
+      "derived_from_workload": "v1/robotics/distance-stereo-reproject-v",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/robotics/distance-stereo-reproject-dotnet-aot/out.wasm",
+      "source": "workloads/robotics/distance-stereo-reproject-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1167894"
+      ],
+      "license": "MIT",
+      "bytes": 7321727,
+      "sha256": "406507d4c89ae81cd9b1b50721db2fecacefa63eb39f42fa24800fc1edd8efca"
+    },
+    {
       "id": "robotics/distance-stereo-reproject-pascal",
       "name": "distance-stereo-reproject-pascal",
       "family": "robotics",
@@ -158480,6 +159429,61 @@
       "sha256": "80c454a7d946306360c7b00784d2e468e6844715965fd6d65ded91cd5e16f370"
     },
     {
+      "id": "scientific/bilinear-calibration-dotnet-aot",
+      "name": "bilinear-calibration-dotnet-aot",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Interpolates actuator corrections from temperature and effort calibration grids.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "bilinear-calibration",
+      "derived_from_workload": "v1/scientific/bilinear-calibration-v",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/bilinear-calibration-dotnet-aot/out.wasm",
+      "source": "workloads/scientific/bilinear-calibration-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6919955"
+      ],
+      "license": "MIT",
+      "bytes": 7321532,
+      "sha256": "c67040dd699a2eff222b6010fb54e7130eb6f6c03919acabfe0a958139492655"
+    },
+    {
       "id": "scientific/bilinear-calibration-pascal",
       "name": "bilinear-calibration-pascal",
       "family": "scientific",
@@ -158935,6 +159939,61 @@
       "license": "MIT",
       "bytes": 7503,
       "sha256": "e0f2a5555fca55600bf3b8723c65bcf6e7a0e7b347b26875831774bec41662d4"
+    },
+    {
+      "id": "scientific/clock-drift-unwrap-dotnet-aot",
+      "name": "clock-drift-unwrap-dotnet-aot",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Reconstructs wrapped device clocks under skipped beacons and compares measured drift with elapsed host time.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "clock-drift-unwrap",
+      "derived_from_workload": "v1/scientific/clock-drift-unwrap-v",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/clock-drift-unwrap-dotnet-aot/out.wasm",
+      "source": "workloads/scientific/clock-drift-unwrap-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5072627"
+      ],
+      "license": "MIT",
+      "bytes": 7322308,
+      "sha256": "811504af138c332abb478d5fe2d0f28225d046eb16ad5f4543cdedffe46fc0cc"
     },
     {
       "id": "scientific/clock-drift-unwrap-pascal",
@@ -163795,6 +164854,61 @@
       "license": "MIT",
       "bytes": 31538,
       "sha256": "8175a2608f8f61ede9bd63e7b6373addb633b38f5d2d8b81cf109d1210b02cd1"
+    },
+    {
+      "id": "solvers/deadline-radio-dotnet-aot",
+      "name": "deadline-radio-dotnet-aot",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Schedules time-sliced radio transmissions by deadline, accounting for missed frames and preemptions.",
+      "language": "C#",
+      "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+      "backend_family": "mono-aot-wasm",
+      "backend_kind": "llvm",
+      "intermediate_representation": "mono-ir-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "deadline-radio",
+      "derived_from_workload": "v1/solvers/deadline-radio-v",
+      "upstream": [
+        {
+          "name": ".NET runtime",
+          "version": "11.0.1",
+          "repository": "https://github.com/dotnet/runtime",
+          "license": "MIT",
+          "license_files": [
+            "DotNet-Runtime-LICENSE.txt",
+            "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+          ]
+        },
+        {
+          "name": "wasi-libc",
+          "version": "161b3195fc25 (WASI SDK 33.0)",
+          "repository": "https://github.com/WebAssembly/wasi-libc",
+          "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+          "license_files": [
+            "wasi-libc-LICENSE.txt",
+            "wasi-libc-LICENSE-APACHE.txt",
+            "wasi-libc-LICENSE-APACHE-LLVM.txt",
+            "wasi-libc-LICENSE-MIT.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/solvers/deadline-radio-dotnet-aot/out.wasm",
+      "source": "workloads/solvers/deadline-radio-dotnet-aot/src/Program.cs",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1638851"
+      ],
+      "license": "MIT",
+      "bytes": 7321817,
+      "sha256": "406e1476ee69a671913f1cfde26e8603dac4be05b5b9cb93dabeaaf345eec35b"
     },
     {
       "id": "solvers/deadline-radio-pascal",

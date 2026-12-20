@@ -1,0 +1,48 @@
+{
+  "name": "transit-headway-swift",
+  "description": "Schedules 384 commuter trains across 288 stations with shared passenger queues, capacity and platform headways.",
+  "category": "Entity Component Systems",
+  "language": "Swift",
+  "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+  "backend_family": "llvm-swift",
+  "backend_kind": "llvm",
+  "intermediate_representation": "swift-sil-llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "complexity": "medium",
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Benchmark.swift",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "632512"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Swift",
+      "version": "6.3.3",
+      "repository": "https://github.com/swiftlang/swift",
+      "license": "Apache-2.0 with Swift Runtime Library Exception",
+      "license_files": [
+        "Swift-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "LLVM compiler-rt",
+      "version": "23.1.7",
+      "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "license_files": [
+        "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+      ]
+    }
+  ],
+  "derived_from_workload": "v1/ecs/transit-headway-vivi",
+  "cross_compiler_group": "transit-headway"
+}

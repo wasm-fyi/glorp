@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T09:12:05.456Z",
-  "count": 4221,
-  "total_bytes": 162101560,
+  "generated_at": "2026-12-20T09:25:59.145Z",
+  "count": 4248,
+  "total_bytes": 164213482,
   "categories": [
     "audio",
     "bioinformatics",
@@ -15,6 +15,7 @@
     "crypto",
     "databases",
     "dataprocessing",
+    "ecs",
     "edge",
     "emulators",
     "finance",
@@ -107983,6 +107984,1212 @@
       "sha256": "55219c09648d4cad425eebd5eb99ee812fa91f3ed0d54cc9455f0466a3bb2e42"
     },
     {
+      "id": "ecs/coldchain-depot-hoot",
+      "name": "coldchain-depot-hoot",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Allocates cooling, models spoilage and rotates 1,344 perishable inventory lots across 24 depots.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "coldchain-depot",
+      "derived_from_workload": "v1/ecs/coldchain-depot-vivi",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/coldchain-depot-hoot/out.wasm",
+      "source": "workloads/ecs/coldchain-depot-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16766765"
+      ],
+      "license": "MIT",
+      "bytes": 288324,
+      "sha256": "e86beca26f801224e18e2fa4553a0f9acbc881854d3148a084293ff436db29dd"
+    },
+    {
+      "id": "ecs/coldchain-depot-scalajs",
+      "name": "coldchain-depot-scalajs",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Allocates cooling, models spoilage and rotates 1,344 perishable inventory lots across 24 depots.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "coldchain-depot",
+      "derived_from_workload": "v1/ecs/coldchain-depot-vivi",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/coldchain-depot-scalajs/out.wasm",
+      "source": "workloads/ecs/coldchain-depot-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16766765"
+      ],
+      "license": "MIT",
+      "bytes": 43684,
+      "sha256": "1f6a93a3fe3f59523ccb3f4318eada7635b3cef0b3e63e02f94a929ca4caaaad"
+    },
+    {
+      "id": "ecs/coldchain-depot-swift",
+      "name": "coldchain-depot-swift",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Allocates cooling, models spoilage and rotates 1,344 perishable inventory lots across 24 depots.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "coldchain-depot",
+      "derived_from_workload": "v1/ecs/coldchain-depot-vivi",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/coldchain-depot-swift/out.wasm",
+      "source": "workloads/ecs/coldchain-depot-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16766765"
+      ],
+      "license": "MIT",
+      "bytes": 2115,
+      "sha256": "cabe6b98f96a4e03622cb69178fe6bb7319de36e9dc650e2ef8194ef2fef0193"
+    },
+    {
+      "id": "ecs/coldchain-depot-wasocaml",
+      "name": "coldchain-depot-wasocaml",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Allocates cooling, models spoilage and rotates 1,344 perishable inventory lots across 24 depots.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "coldchain-depot",
+      "derived_from_workload": "v1/ecs/coldchain-depot-vivi",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/coldchain-depot-wasocaml/out.wasm",
+      "source": "workloads/ecs/coldchain-depot-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16766765"
+      ],
+      "license": "MIT",
+      "bytes": 23377,
+      "sha256": "d584b78afee14b9c9242398b157aa88246fb2192dc1b8c309fe0a9c41f02c5c0"
+    },
+    {
+      "id": "ecs/factory-workcell-hoot",
+      "name": "factory-workcell-hoot",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Processes shared work orders, thermal limits and defect rework across 1,024 machines.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "factory-workcell",
+      "derived_from_workload": "v1/ecs/factory-workcell-vivi",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/factory-workcell-hoot/out.wasm",
+      "source": "workloads/ecs/factory-workcell-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15165386"
+      ],
+      "license": "MIT",
+      "bytes": 282572,
+      "sha256": "98393d0e06a0f9a37ccb3030cd6c94d403e0e83346854d33a1026252a3919343"
+    },
+    {
+      "id": "ecs/factory-workcell-scalajs",
+      "name": "factory-workcell-scalajs",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Processes shared work orders, thermal limits and defect rework across 1,024 machines.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "factory-workcell",
+      "derived_from_workload": "v1/ecs/factory-workcell-vivi",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/factory-workcell-scalajs/out.wasm",
+      "source": "workloads/ecs/factory-workcell-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15165386"
+      ],
+      "license": "MIT",
+      "bytes": 43465,
+      "sha256": "2a1517bc95c35fee964a4ee394381a6b63ff5d88e88b446233bf28dbd69fa818"
+    },
+    {
+      "id": "ecs/factory-workcell-swift",
+      "name": "factory-workcell-swift",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Processes shared work orders, thermal limits and defect rework across 1,024 machines.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "factory-workcell",
+      "derived_from_workload": "v1/ecs/factory-workcell-vivi",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/factory-workcell-swift/out.wasm",
+      "source": "workloads/ecs/factory-workcell-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15165386"
+      ],
+      "license": "MIT",
+      "bytes": 1857,
+      "sha256": "9440a837adf4b1e765695597b720a6cf04cc622c5925eb9b529c3ff76e771fe4"
+    },
+    {
+      "id": "ecs/factory-workcell-wasocaml",
+      "name": "factory-workcell-wasocaml",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Processes shared work orders, thermal limits and defect rework across 1,024 machines.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "factory-workcell",
+      "derived_from_workload": "v1/ecs/factory-workcell-vivi",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/factory-workcell-wasocaml/out.wasm",
+      "source": "workloads/ecs/factory-workcell-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15165386"
+      ],
+      "license": "MIT",
+      "bytes": 22842,
+      "sha256": "24a25a1f0add1f1f396e9e52b0b0c7167895593638b18a7b372fa7f46788544f"
+    },
+    {
+      "id": "ecs/freight-yard-hoot",
+      "name": "freight-yard-hoot",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "ECS freight dispatch, fuel management and inspection for 3,072 entities over 72 ticks.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "freight-yard",
+      "derived_from_workload": "v1/ecs/freight-yard-vivi",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/freight-yard-hoot/out.wasm",
+      "source": "workloads/ecs/freight-yard-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "786202"
+      ],
+      "license": "MIT",
+      "bytes": 282221,
+      "sha256": "fe6ec633c526d3d19b3693977b4a3a3c0bbb006cc99060366a1876c75478691d"
+    },
+    {
+      "id": "ecs/freight-yard-scalajs",
+      "name": "freight-yard-scalajs",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "ECS freight dispatch, fuel management and inspection for 3,072 entities over 72 ticks.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "freight-yard",
+      "derived_from_workload": "v1/ecs/freight-yard-vivi",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/freight-yard-scalajs/out.wasm",
+      "source": "workloads/ecs/freight-yard-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "786202"
+      ],
+      "license": "MIT",
+      "bytes": 43799,
+      "sha256": "e8622cfdc83b6a4fd8cd3b54aa8b0225904c5739118735e320f7f15f49b6eddb"
+    },
+    {
+      "id": "ecs/freight-yard-swift",
+      "name": "freight-yard-swift",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "ECS freight dispatch, fuel management and inspection for 3,072 entities over 72 ticks.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "freight-yard",
+      "derived_from_workload": "v1/ecs/freight-yard-vivi",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/freight-yard-swift/out.wasm",
+      "source": "workloads/ecs/freight-yard-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "786202"
+      ],
+      "license": "MIT",
+      "bytes": 1998,
+      "sha256": "ead4c7b68be1ec93642cc9ba17679fbd32d234ec90ce9d00ea88aa5e27213806"
+    },
+    {
+      "id": "ecs/freight-yard-wasocaml",
+      "name": "freight-yard-wasocaml",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "ECS freight dispatch, fuel management and inspection for 3,072 entities over 72 ticks.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "freight-yard",
+      "derived_from_workload": "v1/ecs/freight-yard-vivi",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/freight-yard-wasocaml/out.wasm",
+      "source": "workloads/ecs/freight-yard-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "786202"
+      ],
+      "license": "MIT",
+      "bytes": 22770,
+      "sha256": "475c70d108dd2f95c6a97fe3d56ea05aba57da54e7d0943840ac568a7d254876"
+    },
+    {
+      "id": "ecs/microgrid-dispatch-hoot",
+      "name": "microgrid-dispatch-hoot",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Distributed microgrid dispatch with critical-load priority, intermittent generation and battery storage on 32 buses.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "microgrid-dispatch",
+      "derived_from_workload": "v1/ecs/microgrid-dispatch-vivi",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/microgrid-dispatch-hoot/out.wasm",
+      "source": "workloads/ecs/microgrid-dispatch-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13331689"
+      ],
+      "license": "MIT",
+      "bytes": 284427,
+      "sha256": "3a7308d7b5d57a08c096e9cdee8349090b368e6f99277f4b0ee9f7610a4bface"
+    },
+    {
+      "id": "ecs/microgrid-dispatch-scalajs",
+      "name": "microgrid-dispatch-scalajs",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Distributed microgrid dispatch with critical-load priority, intermittent generation and battery storage on 32 buses.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "microgrid-dispatch",
+      "derived_from_workload": "v1/ecs/microgrid-dispatch-vivi",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/microgrid-dispatch-scalajs/out.wasm",
+      "source": "workloads/ecs/microgrid-dispatch-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13331689"
+      ],
+      "license": "MIT",
+      "bytes": 43232,
+      "sha256": "d6afe56b78ab583e0bff83c9c22d59a8a2a782e9d02793dbb42e4081cf110e4b"
+    },
+    {
+      "id": "ecs/microgrid-dispatch-swift",
+      "name": "microgrid-dispatch-swift",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Distributed microgrid dispatch with critical-load priority, intermittent generation and battery storage on 32 buses.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "microgrid-dispatch",
+      "derived_from_workload": "v1/ecs/microgrid-dispatch-vivi",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/microgrid-dispatch-swift/out.wasm",
+      "source": "workloads/ecs/microgrid-dispatch-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13331689"
+      ],
+      "license": "MIT",
+      "bytes": 2036,
+      "sha256": "49086fe27108be3b49f9f489d94290d4394e56c58670d9aa527a68f859e1b4a7"
+    },
+    {
+      "id": "ecs/microgrid-dispatch-wasocaml",
+      "name": "microgrid-dispatch-wasocaml",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Distributed microgrid dispatch with critical-load priority, intermittent generation and battery storage on 32 buses.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "microgrid-dispatch",
+      "derived_from_workload": "v1/ecs/microgrid-dispatch-vivi",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/microgrid-dispatch-wasocaml/out.wasm",
+      "source": "workloads/ecs/microgrid-dispatch-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "13331689"
+      ],
+      "license": "MIT",
+      "bytes": 22895,
+      "sha256": "febe8a844032eedb088671409f69ead4708e8a9495f3bfda10b3cb907158fc52"
+    },
+    {
+      "id": "ecs/reservoir-network-hoot",
+      "name": "reservoir-network-hoot",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Models staged runoff, evaporation, gate release and overflow for 1,536 connected reservoirs.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "reservoir-network",
+      "derived_from_workload": "v1/ecs/reservoir-network-vivi",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/reservoir-network-hoot/out.wasm",
+      "source": "workloads/ecs/reservoir-network-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15333603"
+      ],
+      "license": "MIT",
+      "bytes": 280242,
+      "sha256": "97ffcf55b96ea98f98b7250aee06597076d104e41f09e30a29a1b9ef18c178c4"
+    },
+    {
+      "id": "ecs/reservoir-network-scalajs",
+      "name": "reservoir-network-scalajs",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Models staged runoff, evaporation, gate release and overflow for 1,536 connected reservoirs.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "reservoir-network",
+      "derived_from_workload": "v1/ecs/reservoir-network-vivi",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/reservoir-network-scalajs/out.wasm",
+      "source": "workloads/ecs/reservoir-network-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15333603"
+      ],
+      "license": "MIT",
+      "bytes": 43106,
+      "sha256": "57268e5804398287d01bd0f694269e00642e209ffc58b052524db72a93dd3753"
+    },
+    {
+      "id": "ecs/reservoir-network-swift",
+      "name": "reservoir-network-swift",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Models staged runoff, evaporation, gate release and overflow for 1,536 connected reservoirs.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "reservoir-network",
+      "derived_from_workload": "v1/ecs/reservoir-network-vivi",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/reservoir-network-swift/out.wasm",
+      "source": "workloads/ecs/reservoir-network-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15333603"
+      ],
+      "license": "MIT",
+      "bytes": 1640,
+      "sha256": "5db6fb8278fc2a8a8f5e8255603e3727dedacd59b4fdc71fd07f27cc27f5619f"
+    },
+    {
+      "id": "ecs/reservoir-network-wasocaml",
+      "name": "reservoir-network-wasocaml",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Models staged runoff, evaporation, gate release and overflow for 1,536 connected reservoirs.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "reservoir-network",
+      "derived_from_workload": "v1/ecs/reservoir-network-vivi",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/reservoir-network-wasocaml/out.wasm",
+      "source": "workloads/ecs/reservoir-network-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15333603"
+      ],
+      "license": "MIT",
+      "bytes": 21860,
+      "sha256": "9a602086cfcda12062c499519c36a66b088d2489b85e52c74422105647f20791"
+    },
+    {
+      "id": "ecs/transit-headway-hoot",
+      "name": "transit-headway-hoot",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Schedules 384 commuter trains across 288 stations with shared passenger queues, capacity and platform headways.",
+      "language": "Scheme",
+      "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+      "backend_family": "hoot-wasmgc",
+      "backend_kind": "direct",
+      "intermediate_representation": "guile-cps",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "transit-headway",
+      "derived_from_workload": "v1/ecs/transit-headway-vivi",
+      "upstream": [
+        {
+          "name": "Spritely Hoot",
+          "version": "d76b42b3a9c7",
+          "repository": "https://codeberg.org/spritely/hoot",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Hoot-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/transit-headway-hoot/out.wasm",
+      "source": "workloads/ecs/transit-headway-hoot/src/parcel.scm",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "632512"
+      ],
+      "license": "MIT",
+      "bytes": 283453,
+      "sha256": "c756629d1352d8b8243bd1fb83bfa5f8b966df9be3a366768d0970ebf596a8d2"
+    },
+    {
+      "id": "ecs/transit-headway-scalajs",
+      "name": "transit-headway-scalajs",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Schedules 384 commuter trains across 288 stations with shared passenger queues, capacity and platform headways.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "transit-headway",
+      "derived_from_workload": "v1/ecs/transit-headway-vivi",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/transit-headway-scalajs/out.wasm",
+      "source": "workloads/ecs/transit-headway-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "632512"
+      ],
+      "license": "MIT",
+      "bytes": 43573,
+      "sha256": "8c3a6abd53cfd17a8d59fc5ea58f26225e209a70f21c1f7e660297f62ab767a0"
+    },
+    {
+      "id": "ecs/transit-headway-swift",
+      "name": "transit-headway-swift",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Schedules 384 commuter trains across 288 stations with shared passenger queues, capacity and platform headways.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "transit-headway",
+      "derived_from_workload": "v1/ecs/transit-headway-vivi",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/transit-headway-swift/out.wasm",
+      "source": "workloads/ecs/transit-headway-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "632512"
+      ],
+      "license": "MIT",
+      "bytes": 1906,
+      "sha256": "8e4a684957610bcf8e5c1dd812c77820775eaa84119716b566a39ef0e5228687"
+    },
+    {
+      "id": "ecs/transit-headway-wasocaml",
+      "name": "transit-headway-wasocaml",
+      "family": "ecs",
+      "kind": "workload",
+      "category": "Entity Component Systems",
+      "description": "Schedules 384 commuter trains across 288 stations with shared passenger queues, capacity and platform headways.",
+      "language": "OCaml",
+      "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+      "backend_family": "wasocaml-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "ocaml-flambda",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "transit-headway",
+      "derived_from_workload": "v1/ecs/transit-headway-vivi",
+      "upstream": [
+        {
+          "name": "Wasocaml",
+          "version": "901f9556cf6a",
+          "repository": "https://github.com/OCamlPro/wasocaml",
+          "license": "LGPL-2.1 with the OCaml linking exception",
+          "license_files": [
+            "Wasocaml-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "tail-call",
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/ecs/transit-headway-wasocaml/out.wasm",
+      "source": "workloads/ecs/transit-headway-wasocaml/src/Transfer.ml",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "632512"
+      ],
+      "license": "MIT",
+      "bytes": 22913,
+      "sha256": "bf380a75303a39111d4f9493f6d8deae958ab5a9d6a70e66d24902e46a1f834c"
+    },
+    {
       "id": "edge/ab-test-stratified-bucket-wasm64",
       "name": "ab-test-stratified-bucket-wasm64",
       "family": "edge",
@@ -109930,6 +111137,49 @@
       "license": "MIT",
       "bytes": 275041,
       "sha256": "a884f46f3c46b96e1c8cf097fe1608d282590ed79271d7d54b69217d56be26a3"
+    },
+    {
+      "id": "edge/quadrature-encoder-j2wasm",
+      "name": "quadrature-encoder-j2wasm",
+      "family": "edge",
+      "kind": "workload",
+      "category": "Edge",
+      "description": "Decodes a quadrature encoder trace and distinguishes legal Gray transitions from skipped observations.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/edge/quadrature-encoder-v",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/edge/quadrature-encoder-j2wasm/out.wasm",
+      "source": "workloads/edge/quadrature-encoder-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1247009"
+      ],
+      "license": "MIT",
+      "bytes": 374,
+      "sha256": "4dcc6b877168eee5e37fb29a94eb54dc162c4e0e0530aa5553ea02531e255c88"
     },
     {
       "id": "edge/quadrature-encoder-scalajs",
@@ -130227,6 +131477,49 @@
       "sha256": "3601293c1e430f517200accb5de9eb8f07f1397c5ec8c0e8816fcb1b371197d3"
     },
     {
+      "id": "graphics2d/viewport-segment-clip-j2wasm",
+      "name": "viewport-segment-clip-j2wasm",
+      "family": "graphics2d",
+      "kind": "workload",
+      "category": "Graphics 2D",
+      "description": "Clips line segments against a rectangular viewport using rational entry and exit bounds.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/graphics2d/viewport-segment-clip-v",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/graphics2d/viewport-segment-clip-j2wasm/out.wasm",
+      "source": "workloads/graphics2d/viewport-segment-clip-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "9085097"
+      ],
+      "license": "MIT",
+      "bytes": 721,
+      "sha256": "b04c1ebd403de406f10208746a15d1c59a56ca4d31411578c2239e151735cb54"
+    },
+    {
       "id": "graphics2d/viewport-segment-clip-scalajs",
       "name": "viewport-segment-clip-scalajs",
       "family": "graphics2d",
@@ -150023,6 +151316,49 @@
       "license": "MIT",
       "bytes": 281867,
       "sha256": "0c55f197027195c7479ced43c0a12fcf85a67f73170c706bbc599d9ecbdc010c"
+    },
+    {
+      "id": "networking/slip-frame-transcode-j2wasm",
+      "name": "slip-frame-transcode-j2wasm",
+      "family": "networking",
+      "kind": "workload",
+      "category": "Networking",
+      "description": "Transcodes serial datagrams through SLIP escape framing and checks decoded packet contents.",
+      "language": "Java",
+      "compiler": "J2Wasm c11ce131978d",
+      "backend_family": "j2wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "j2cl-java-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/networking/slip-frame-transcode-v",
+      "upstream": [
+        {
+          "name": "J2CL",
+          "version": "c11ce131978d",
+          "repository": "https://github.com/google/j2cl",
+          "license": "Apache-2.0",
+          "license_files": [
+            "J2CL-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/networking/slip-frame-transcode-j2wasm/out.wasm",
+      "source": "workloads/networking/slip-frame-transcode-j2wasm/src/Workload.java",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3458472"
+      ],
+      "license": "MIT",
+      "bytes": 520,
+      "sha256": "0bd7ac42b1c95f9c4c6c5cc1b60508a2a1739cb02b2ab38b99acad23a19d1062"
     },
     {
       "id": "networking/slip-frame-transcode-scalajs",

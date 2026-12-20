@@ -1,0 +1,38 @@
+{
+  "name": "slip-frame-transcode-j2wasm",
+  "description": "Transcodes serial datagrams through SLIP escape framing and checks decoded packet contents.",
+  "category": "Networking",
+  "language": "Java",
+  "compiler": "J2Wasm c11ce131978d",
+  "backend_family": "j2wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "j2cl-java-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "derived-benchmark",
+  "complexity": "medium",
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Workload.java",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3458472"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "J2CL",
+      "version": "c11ce131978d",
+      "repository": "https://github.com/google/j2cl",
+      "license": "Apache-2.0",
+      "license_files": [
+        "J2CL-LICENSE.txt"
+      ]
+    }
+  ],
+  "derived_from_workload": "v1/networking/slip-frame-transcode-v"
+}

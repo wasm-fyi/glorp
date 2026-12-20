@@ -1,0 +1,73 @@
+(import (scheme base))
+
+(define p-cargo (make-vector 3072 0))
+(define p-destination (make-vector 3072 0))
+(define p-urgency (make-vector 3072 0))
+(define p-lane (make-vector 3072 0))
+(define p-distance (make-vector 3072 0))
+(define p-fuel (make-vector 3072 0))
+(define p-delay (make-vector 3072 0))
+(define p-rejects (make-vector 3072 0))
+
+(define (p-benchmark)
+  (let ((p-shipment 0))
+    (let step ()
+      (when (< p-shipment 3072)
+        (vector-set! p-cargo p-shipment (+ (remainder (* p-shipment 41) 113) 1))
+        (vector-set! p-destination p-shipment (remainder (quotient p-shipment 7) 12))
+        (vector-set! p-urgency p-shipment (remainder (quotient p-shipment 11) 9))
+        (vector-set! p-lane p-shipment (remainder p-shipment 12))
+        (vector-set! p-distance p-shipment (remainder (* p-shipment 11) 111))
+        (vector-set! p-fuel p-shipment (+ 83 (remainder p-shipment 79)))
+        (vector-set! p-delay p-shipment (remainder p-shipment 5))
+        (vector-set! p-rejects p-shipment 0)
+        (set! p-shipment (+ p-shipment 1))
+        (step))))
+  (let ((p-checksum 17))
+    (let ((p-tick 0))
+      (let step ()
+        (when (< p-tick 72)
+          (let ((p-phase (+ 17 p-tick)))
+            (let ((p-i 0))
+              (let step ()
+                (when (< p-i 3072)
+                  (if (= (vector-ref p-delay p-i) 0)
+                      (begin
+                        (let ((p-consumption (+ (remainder (+ (+ (vector-ref p-cargo p-i) (* 3 (vector-ref p-lane p-i))) p-tick) 13) 1)))
+                          (if (> p-consumption (vector-ref p-fuel p-i))
+                              (begin
+                                (vector-set! p-fuel p-i (+ 91 (remainder (vector-ref p-cargo p-i) 17))))
+                              (begin
+                                (vector-set! p-fuel p-i (- (vector-ref p-fuel p-i) p-consumption))
+                                (let ((p-travel (+ (+ (vector-ref p-distance p-i) (vector-ref p-urgency p-i)) 1)))
+                                  (vector-set! p-lane p-i (remainder (+ (vector-ref p-lane p-i) (* (quotient p-travel 120) (+ 1 (remainder (vector-ref p-urgency p-i) 3)))) 12))
+                                  (vector-set! p-distance p-i (remainder p-travel 120)))))))
+                      (begin
+                        #f))
+                  (if (not (= (vector-ref p-delay p-i) 0))
+                      (begin
+                        (vector-set! p-delay p-i (- (vector-ref p-delay p-i) 1)))
+                      (begin
+                        (if (and (= (vector-ref p-lane p-i) (vector-ref p-destination p-i)) (< (vector-ref p-distance p-i) 16))
+                            (begin
+                              (let ((p-ticket (remainder (+ (+ p-tick (vector-ref p-fuel p-i)) (vector-ref p-urgency p-i)) 7)))
+                                (if (< p-ticket 2)
+                                    (begin
+                                      (vector-set! p-delay p-i (+ 2 p-ticket))
+                                      (vector-set! p-rejects p-i (+ (vector-ref p-rejects p-i) 1)))
+                                    (begin
+                                      (vector-set! p-destination p-i (remainder (+ (vector-ref p-destination p-i) 5) 12))
+                                      (vector-set! p-urgency p-i (remainder (+ (vector-ref p-urgency p-i) 2) 9))
+                                      (vector-set! p-cargo p-i (+ (remainder (+ (* (vector-ref p-cargo p-i) 11) p-ticket) 113) 1))))))
+                            (begin
+                              #f))))
+                  (let ((p-reading (+ (+ (+ (+ (vector-ref p-distance p-i) (* 7 (vector-ref p-lane p-i))) (* 11 (vector-ref p-rejects p-i))) (vector-ref p-cargo p-i)) (* 5 (vector-ref p-destination p-i)))))
+                    (set! p-phase (remainder (+ (* 31 p-phase) p-reading) 16777213)))
+                  (set! p-i (+ p-i 1))
+                  (step))))
+            (set! p-checksum (remainder (+ (* 31 p-checksum) p-phase) 16777213)))
+          (set! p-tick (+ p-tick 1))
+          (step))))
+    p-checksum))
+
+(p-benchmark)

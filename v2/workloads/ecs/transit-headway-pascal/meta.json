@@ -1,0 +1,40 @@
+{
+  "name": "transit-headway-pascal",
+  "description": "Schedules 384 commuter trains across 288 stations with shared passenger queues, capacity and platform headways.",
+  "category": "Entity Component Systems",
+  "language": "Pascal",
+  "compiler": "Free Pascal 3.3.1 413000c and Binaryen 130",
+  "backend_family": "fpc-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "fpc-node-tree",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "complexity": "medium",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/BenchmarkApp.pas",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "632512"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Free Pascal RTL",
+      "version": "3.3.1 413000c",
+      "repository": "https://github.com/fpc/FPCSource",
+      "license": "LGPL with the Free Pascal linking exception",
+      "license_files": [
+        "FreePascal-RTL-LICENSE.txt",
+        "FreePascal-LGPL.txt"
+      ]
+    }
+  ],
+  "derived_from_workload": "v1/ecs/transit-headway-vivi",
+  "cross_compiler_group": "transit-headway"
+}

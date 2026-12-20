@@ -14344,6 +14344,999 @@
           "sha256": "1aa19ee3a9b49709d3c692b33ccd022b7bb8ce038fa0300b6fd191d64ff40152"
         }
       ]
+    },
+    {
+      "baseline": "aa8c829e8dedebd005516fdcb5d8fdabd0094bfa",
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 22
+        },
+        "total": {
+          "passed": 22,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 11,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 11,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 0,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "73ec285e9eaf6b5571799a794d9c4f004859a6910d3f57e517f6629e718d6c62",
+        "compiler_declarations": {
+          "mono-aot-wasm": {
+            ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130": 22
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v1/workloads/audio/audio-sidechain-control-dotnet-aot",
+          "passed": true,
+          "sha256": "cca5d21d865efea911950080d89b1adeb48b73368ea69359d8a0ef68e4444f83"
+        },
+        {
+          "directory": "v1/workloads/audio/constellation-demodulator-dotnet-aot",
+          "passed": true,
+          "sha256": "14f302f82c220c31df742d6cbcc79b6ac92e1477bfabcd5ca643f164a7b91759"
+        },
+        {
+          "directory": "v1/workloads/databases/bounded-clock-cache-dotnet-aot",
+          "passed": true,
+          "sha256": "e03d58294d44538f355f2bf897687b67f34caf7abb2f5ce37aa0c467d98133ce"
+        },
+        {
+          "directory": "v1/workloads/dataprocessing/delivery-quantile-window-dotnet-aot",
+          "passed": true,
+          "sha256": "02aa55bb9aa498bf82dd262f7de62f45f9724b053e073c08606ee5ce1d59e70d"
+        },
+        {
+          "directory": "v1/workloads/edge/cusum-drift-detector-dotnet-aot",
+          "passed": true,
+          "sha256": "731791a301195ac995191b1044e20526381062aa4852a2ebbfbb9ace2961616c"
+        },
+        {
+          "directory": "v1/workloads/graphics2d/alpha-tile-compositor-dotnet-aot",
+          "passed": true,
+          "sha256": "a65f9600be376da2205a3aae1d165ff82d07dcb3677fa224c9a0df4645afc23d"
+        },
+        {
+          "directory": "v1/workloads/graphics2d/caption-widow-pagination-dotnet-aot",
+          "passed": true,
+          "sha256": "de5784d3185ebb6c894141281205c1d0b680b07e69b632567b3f988e43175d5e"
+        },
+        {
+          "directory": "v1/workloads/robotics/distance-stereo-reproject-dotnet-aot",
+          "passed": true,
+          "sha256": "406507d4c89ae81cd9b1b50721db2fecacefa63eb39f42fa24800fc1edd8efca"
+        },
+        {
+          "directory": "v1/workloads/scientific/bilinear-calibration-dotnet-aot",
+          "passed": true,
+          "sha256": "c67040dd699a2eff222b6010fb54e7130eb6f6c03919acabfe0a958139492655"
+        },
+        {
+          "directory": "v1/workloads/scientific/clock-drift-unwrap-dotnet-aot",
+          "passed": true,
+          "sha256": "811504af138c332abb478d5fe2d0f28225d046eb16ad5f4543cdedffe46fc0cc"
+        },
+        {
+          "directory": "v1/workloads/solvers/deadline-radio-dotnet-aot",
+          "passed": true,
+          "sha256": "406e1476ee69a671913f1cfde26e8603dac4be05b5b9cb93dabeaaf345eec35b"
+        },
+        {
+          "directory": "v2/workloads/audio/audio-sidechain-control-dotnet-aot",
+          "passed": true,
+          "sha256": "a4eb9e6419235b2486e3df42368685669d72284f415b5673bb115b72f0aa903e"
+        },
+        {
+          "directory": "v2/workloads/audio/constellation-demodulator-dotnet-aot",
+          "passed": true,
+          "sha256": "585c6a585596bed24dfff445733cb0a35f0b5b5c40e429c99981e00e3e1c1a58"
+        },
+        {
+          "directory": "v2/workloads/databases/bounded-clock-cache-dotnet-aot",
+          "passed": true,
+          "sha256": "5f7dfc19d9985c32c4a3571fe76b73c52943125b24bfb31e6675c9fb04069d20"
+        },
+        {
+          "directory": "v2/workloads/dataprocessing/delivery-quantile-window-dotnet-aot",
+          "passed": true,
+          "sha256": "b98b08cb534d9551a66090c12b2d125873ea681978e8b6fdab746d3ea547caae"
+        },
+        {
+          "directory": "v2/workloads/edge/cusum-drift-detector-dotnet-aot",
+          "passed": true,
+          "sha256": "f7bfe246c0620c3a3be32e93ac18b94c4fce2a4ad7d7d8319e3972f520b15935"
+        },
+        {
+          "directory": "v2/workloads/graphics2d/alpha-tile-compositor-dotnet-aot",
+          "passed": true,
+          "sha256": "31a9519e7774ed8ebc692cb48bb5cb69c3aec6ae915a70d82308df6739f7a251"
+        },
+        {
+          "directory": "v2/workloads/graphics2d/caption-widow-pagination-dotnet-aot",
+          "passed": true,
+          "sha256": "9b9608cca3fd82d5ac680a14d83a58e0ef26b9e07e44809bb70500546ceeeb1d"
+        },
+        {
+          "directory": "v2/workloads/robotics/distance-stereo-reproject-dotnet-aot",
+          "passed": true,
+          "sha256": "f04d70ada7dfffa82281ce142e767593ba30d6491be54da4408cf1563f7ca013"
+        },
+        {
+          "directory": "v2/workloads/scientific/bilinear-calibration-dotnet-aot",
+          "passed": true,
+          "sha256": "f925fc4e4f3b6f56acf88c407f76ce8ba913f30908a2686d1727bc14c097b69b"
+        },
+        {
+          "directory": "v2/workloads/scientific/clock-drift-unwrap-dotnet-aot",
+          "passed": true,
+          "sha256": "58ab06c79f623cfc39d879db5e24edfc69eac991e7147c15dcdc727965b5842f"
+        },
+        {
+          "directory": "v2/workloads/solvers/deadline-radio-dotnet-aot",
+          "passed": true,
+          "sha256": "0a75c62602560033616dac220c07930f28ba63862c90d9c8e86844da3719744a"
+        }
+      ]
+    },
+    {
+      "baseline": "aa8c829e8dedebd005516fdcb5d8fdabd0094bfa",
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 15
+        },
+        "total": {
+          "passed": 15,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 0,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 15,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 0,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "a42887b0788fc7f1b4553bae469293c4299b2958d85275d2daa7c20955394f85",
+        "compiler_declarations": {
+          "llvm-swift": {
+            "Swift 6.3.3 with bundled Clang and LLD 23.1.7": 15
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v2/workloads/cross-compiler/antenna-beam-calibration-swift-bulk",
+          "passed": true,
+          "sha256": "10f23f4a3a13d0f49ab3ee43032e529f70567321140071920e0b22c5ef2ed087"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/cache-invalidation-fixed-point-swift-bulk",
+          "passed": true,
+          "sha256": "e06d40c3cac713bb1d6d605aa32a2fc0c640bbb32d4842ddd44972fdd71cd9d5"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/columnar-run-merge-swift-bulk",
+          "passed": true,
+          "sha256": "87b4df8dbc704876fe9514ea61d5599d6e510bbeb914a06ef0a1c75278835dfa"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/elevation-water-retention-swift-bulk",
+          "passed": true,
+          "sha256": "3ccee40c3302ad6f4e0537bca97dea9a0131f9b8bf4929bba2146a25da419290"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/kinematic-trajectory-resample-swift-bulk",
+          "passed": true,
+          "sha256": "6711460f755196125d72ddb2b070e4cd10cb3dc8fc9b5d0eab7f2183abdc58ce"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/mesh-polygon-clip-swift-bulk",
+          "passed": true,
+          "sha256": "cea076b360466b412015e69042e06a649f66680d4158655879e6fdfbac94088f"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/render-pass-dependencies-swift-bulk",
+          "passed": true,
+          "sha256": "da180b42a71d98ef7691262505690edf1f38775356d40ee04d57b7c2d253e3f5"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/sensor-viterbi-swift-bulk",
+          "passed": true,
+          "sha256": "08b8d6c8deb8651a1c8981b3b218606d0b5b37d5266f6aafca96b689026261e6"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/snapshot-merge-reconcile-swift-bulk",
+          "passed": true,
+          "sha256": "8e6d42dfc9b584e665cdce7ed2f5adada887cc556de81a60225194d67b4dfd20"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/supply-bill-materials-swift-bulk",
+          "passed": true,
+          "sha256": "35e1e0a6089848e9bbd82f8f3c427d4589626a665ddf26b18a687521abf0d618"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/survey-polyline-decimation-swift-bulk",
+          "passed": true,
+          "sha256": "3f25b36806d7c49da50257ab24a1f0b9e271eff04b71718ef98ebed023e567fc"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/terrain-horizon-energy-swift-bulk",
+          "passed": true,
+          "sha256": "f5cc72b3385026e394b5fc30a4c85146675bf49330acf9326086c2fbdce1ac51"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/voxel-interior-surface-swift-bulk",
+          "passed": true,
+          "sha256": "7b6c9482daaa84dd7c958354dc48e16237f37730310c69ad8ddd47fa8ce92d6c"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/warehouse-pick-route-swift-bulk",
+          "passed": true,
+          "sha256": "6909b18b38107094c8a6558c43d826fc03bc078cabb53d33b05ee3823022116e"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/wayfinding-label-placement-swift-bulk",
+          "passed": true,
+          "sha256": "b5cae7b8981677adce9167733d77f0d2ddb87effafb835864cce867a53654836"
+        }
+      ]
+    },
+    {
+      "baseline": "aa8c829e8dedebd005516fdcb5d8fdabd0094bfa",
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 2
+        },
+        "total": {
+          "passed": 2,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 0,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 2,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 0,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "765c62ae868c249bf59e235dbd21000b7a9b9dadfcdf1a0df68c57484c0e79a3",
+        "compiler_declarations": {
+          "llvm-swift": {
+            "Swift 6.3.3 with bundled Clang and LLD 23.1.7": 2
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v2/workloads/cross-compiler/radar-training-window-detect-swift",
+          "passed": true,
+          "sha256": "26b8f65a3abc6703376aad9c72e55d3a1bcb40534b59f0b63f961b662376bc01"
+        },
+        {
+          "directory": "v2/workloads/cross-compiler/telemetry-rice-coder-swift",
+          "passed": true,
+          "sha256": "b4b00f06caff3495cd5a914ad96f5108cfc48d6ed516764818920fdc3fc4cfc5"
+        }
+      ]
+    },
+    {
+      "baseline": "aa8c829e8dedebd005516fdcb5d8fdabd0094bfa",
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 1
+        },
+        "total": {
+          "passed": 1,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 0,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 1,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 0,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "4c20162070253e18c6f5b884ba01b2adbba77280150a1d2d8cbd4d2fd76f81d3",
+        "compiler_declarations": {
+          "llvm-swift": {
+            "Swift 6.3.3 with bundled Clang and LLD 23.1.7": 1
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v2/workloads/cross-compiler/fleet-charge-planning-swift",
+          "passed": true,
+          "sha256": "833769c9f42eb63a08032989d5147f4d203d85a49d99fadb147c66484a3debdb"
+        }
+      ]
+    },
+    {
+      "baseline": "aa8c829e8dedebd005516fdcb5d8fdabd0094bfa",
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 18
+        },
+        "total": {
+          "passed": 18,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 6,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 6,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 6,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "2405ba5f17f10fe3239130eae675679536f10ec21730c1ce1e7222f758d332e0",
+        "compiler_declarations": {
+          "llvm-swift": {
+            "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + Binaryen 130": 6,
+            "Swift 6.3.3 with bundled Clang and LLD 23.1.7": 6,
+            "Swift 6.3.3 with bundled Clang and LLD 23.1.7 + compiler-rt 23.1.7": 6
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v1/workloads/ecs/coldchain-depot-swift",
+          "passed": true,
+          "sha256": "6f58f65086738d35d23d6b8c1f7c6e966086b5f131717b4cf0a6e11d003701f2"
+        },
+        {
+          "directory": "v1/workloads/ecs/factory-workcell-swift",
+          "passed": true,
+          "sha256": "f4ff5fbd1922d23618b9e37e77fbe5864d4b5f060aea4611a361f7f443c06c82"
+        },
+        {
+          "directory": "v1/workloads/ecs/freight-yard-swift",
+          "passed": true,
+          "sha256": "55a8e5b7419320331c6c615831824e7ceff44e897495649ad1105f6927741fb6"
+        },
+        {
+          "directory": "v1/workloads/ecs/microgrid-dispatch-swift",
+          "passed": true,
+          "sha256": "0f50161671c46afe4b73a795d46d96077d7c9da5f8c15ed0bf598847370459c2"
+        },
+        {
+          "directory": "v1/workloads/ecs/reservoir-network-swift",
+          "passed": true,
+          "sha256": "2562fba18fb04e65e2681c6b7d2e62499d671704b0467ac9a93596e336ec16ec"
+        },
+        {
+          "directory": "v1/workloads/ecs/transit-headway-swift",
+          "passed": true,
+          "sha256": "a13d62d416483fbe33ce53b81e246b3b4728346f747b23a411597de800a9191d"
+        },
+        {
+          "directory": "v2/workloads/ecs/coldchain-depot-swift",
+          "passed": true,
+          "sha256": "a8a249ee6b01a7c304052c31d8cbe98fa593de751d100e1780aae495af649a8c"
+        },
+        {
+          "directory": "v2/workloads/ecs/factory-workcell-swift",
+          "passed": true,
+          "sha256": "1583a4336fc5f1d2e8c9605aa4ea4481b05b484d0f7f73181e36b3abbb17e56d"
+        },
+        {
+          "directory": "v2/workloads/ecs/freight-yard-swift",
+          "passed": true,
+          "sha256": "50ba1b27916e7ee7c208f6895bfbb725856e171a09451bfc66a93bec0e77d5e7"
+        },
+        {
+          "directory": "v2/workloads/ecs/microgrid-dispatch-swift",
+          "passed": true,
+          "sha256": "58f794fb8e4a435eee6e9622acdcb6e0240b9a760fe23fc4d3570ad5a6ab0c01"
+        },
+        {
+          "directory": "v2/workloads/ecs/reservoir-network-swift",
+          "passed": true,
+          "sha256": "df478a32413c24304520da194483fb5f29c640935247f8c0592f8f244864d2df"
+        },
+        {
+          "directory": "v2/workloads/ecs/transit-headway-swift",
+          "passed": true,
+          "sha256": "9d3e749e881bb95e27435bfe7b13f5e7dd0b183ae4422240e6b4c9b0bcfe27af"
+        },
+        {
+          "directory": "v3/workloads/ecs/coldchain-depot-swift",
+          "passed": true,
+          "sha256": "cabe6b98f96a4e03622cb69178fe6bb7319de36e9dc650e2ef8194ef2fef0193"
+        },
+        {
+          "directory": "v3/workloads/ecs/factory-workcell-swift",
+          "passed": true,
+          "sha256": "9440a837adf4b1e765695597b720a6cf04cc622c5925eb9b529c3ff76e771fe4"
+        },
+        {
+          "directory": "v3/workloads/ecs/freight-yard-swift",
+          "passed": true,
+          "sha256": "ead4c7b68be1ec93642cc9ba17679fbd32d234ec90ce9d00ea88aa5e27213806"
+        },
+        {
+          "directory": "v3/workloads/ecs/microgrid-dispatch-swift",
+          "passed": true,
+          "sha256": "49086fe27108be3b49f9f489d94290d4394e56c58670d9aa527a68f859e1b4a7"
+        },
+        {
+          "directory": "v3/workloads/ecs/reservoir-network-swift",
+          "passed": true,
+          "sha256": "5db6fb8278fc2a8a8f5e8255603e3727dedacd59b4fdc71fd07f27cc27f5619f"
+        },
+        {
+          "directory": "v3/workloads/ecs/transit-headway-swift",
+          "passed": true,
+          "sha256": "8e4a684957610bcf8e5c1dd812c77820775eaa84119716b566a39ef0e5228687"
+        }
+      ]
+    },
+    {
+      "baseline": "aa8c829e8dedebd005516fdcb5d8fdabd0094bfa",
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 12
+        },
+        "total": {
+          "passed": 12,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 6,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 6,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 0,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "eab9d8cbed0c9076b3bdf1f2b7f11f7ac8490f7e79be86ccc73a3f1b16c26757",
+        "compiler_declarations": {
+          "fpc-native": {
+            "Free Pascal 3.3.1 413000c and Binaryen 130": 12
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v1/workloads/ecs/coldchain-depot-pascal",
+          "passed": true,
+          "sha256": "6c4796dc9586900a7dc53aafa4f28ac98b593d319137c4132eea58285ce12cdc"
+        },
+        {
+          "directory": "v1/workloads/ecs/factory-workcell-pascal",
+          "passed": true,
+          "sha256": "149fa3e2aba47099cc8c443d0f64dad88b23b549fabe55d80a330f850afcd513"
+        },
+        {
+          "directory": "v1/workloads/ecs/freight-yard-pascal",
+          "passed": true,
+          "sha256": "ad019cbc8b73d168e7276d04dbda706bf5556c9a5e4ea71c2d53a62cb8d185e9"
+        },
+        {
+          "directory": "v1/workloads/ecs/microgrid-dispatch-pascal",
+          "passed": true,
+          "sha256": "061e027daaaef32c98ec185709c9c00f611c4caf168220b5117f8549f176eccd"
+        },
+        {
+          "directory": "v1/workloads/ecs/reservoir-network-pascal",
+          "passed": true,
+          "sha256": "01fdf908b249acf41d7b55a890a65e402e595faf37d10f56f7178ce10708045d"
+        },
+        {
+          "directory": "v1/workloads/ecs/transit-headway-pascal",
+          "passed": true,
+          "sha256": "26962466f74e2cbecda3c1c5359b8f9ba742fe80c29f958e0b1abdf6eae0611e"
+        },
+        {
+          "directory": "v2/workloads/ecs/coldchain-depot-pascal",
+          "passed": true,
+          "sha256": "f2ba0bcf6b8fa161b41b939f4e4162ffca357497a492910c26d554516e2d43ac"
+        },
+        {
+          "directory": "v2/workloads/ecs/factory-workcell-pascal",
+          "passed": true,
+          "sha256": "ceb823319b8691798216b5c9299de65f41459cc4f1b8a8820a82e4d61caf28a5"
+        },
+        {
+          "directory": "v2/workloads/ecs/freight-yard-pascal",
+          "passed": true,
+          "sha256": "f468e7670dfe4dfc0b12a96adaa4d976f36b0da8d408a9a2fa848c3610835304"
+        },
+        {
+          "directory": "v2/workloads/ecs/microgrid-dispatch-pascal",
+          "passed": true,
+          "sha256": "7f92c00405ac7f7abaca44812ff24502c0bfd156e253f9d7cd2f9b3fe04acf2d"
+        },
+        {
+          "directory": "v2/workloads/ecs/reservoir-network-pascal",
+          "passed": true,
+          "sha256": "0511bd904a10a296865ee761c1c37c8d056449621d648f612cec98770c6c1605"
+        },
+        {
+          "directory": "v2/workloads/ecs/transit-headway-pascal",
+          "passed": true,
+          "sha256": "39d357419d306dddad901dabaabb8410d58181e1ab124cefc73ffe814663a6b1"
+        }
+      ]
+    },
+    {
+      "baseline": "aa8c829e8dedebd005516fdcb5d8fdabd0094bfa",
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 6
+        },
+        "total": {
+          "passed": 6,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 0,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 0,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 6,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "20e67502320e92cc447a0d7699bb544dcc5d9c52282317bba5140a24e0a39f91",
+        "compiler_declarations": {
+          "hoot-wasmgc": {
+            "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130": 6
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v3/workloads/ecs/coldchain-depot-hoot",
+          "passed": true,
+          "sha256": "e86beca26f801224e18e2fa4553a0f9acbc881854d3148a084293ff436db29dd"
+        },
+        {
+          "directory": "v3/workloads/ecs/factory-workcell-hoot",
+          "passed": true,
+          "sha256": "98393d0e06a0f9a37ccb3030cd6c94d403e0e83346854d33a1026252a3919343"
+        },
+        {
+          "directory": "v3/workloads/ecs/freight-yard-hoot",
+          "passed": true,
+          "sha256": "fe6ec633c526d3d19b3693977b4a3a3c0bbb006cc99060366a1876c75478691d"
+        },
+        {
+          "directory": "v3/workloads/ecs/microgrid-dispatch-hoot",
+          "passed": true,
+          "sha256": "3a7308d7b5d57a08c096e9cdee8349090b368e6f99277f4b0ee9f7610a4bface"
+        },
+        {
+          "directory": "v3/workloads/ecs/reservoir-network-hoot",
+          "passed": true,
+          "sha256": "97ffcf55b96ea98f98b7250aee06597076d104e41f09e30a29a1b9ef18c178c4"
+        },
+        {
+          "directory": "v3/workloads/ecs/transit-headway-hoot",
+          "passed": true,
+          "sha256": "c756629d1352d8b8243bd1fb83bfa5f8b966df9be3a366768d0970ebf596a8d2"
+        }
+      ]
+    },
+    {
+      "baseline": "aa8c829e8dedebd005516fdcb5d8fdabd0094bfa",
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 0
+        },
+        "total": {
+          "passed": 6,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 0,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 0,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 6,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "2ec7cbe6daac8514c31b193731846b06acd1de0daa2c4f7ef9ee723f1fba2afc",
+        "compiler_declarations": {
+          "wasocaml-native": {
+            "Wasocaml 901f9556cf6a and Binaryen 130": 6
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v3/workloads/ecs/coldchain-depot-wasocaml",
+          "passed": true,
+          "sha256": "d584b78afee14b9c9242398b157aa88246fb2192dc1b8c309fe0a9c41f02c5c0"
+        },
+        {
+          "directory": "v3/workloads/ecs/factory-workcell-wasocaml",
+          "passed": true,
+          "sha256": "24a25a1f0add1f1f396e9e52b0b0c7167895593638b18a7b372fa7f46788544f"
+        },
+        {
+          "directory": "v3/workloads/ecs/freight-yard-wasocaml",
+          "passed": true,
+          "sha256": "475c70d108dd2f95c6a97fe3d56ea05aba57da54e7d0943840ac568a7d254876"
+        },
+        {
+          "directory": "v3/workloads/ecs/microgrid-dispatch-wasocaml",
+          "passed": true,
+          "sha256": "febe8a844032eedb088671409f69ead4708e8a9495f3bfda10b3cb907158fc52"
+        },
+        {
+          "directory": "v3/workloads/ecs/reservoir-network-wasocaml",
+          "passed": true,
+          "sha256": "9a602086cfcda12062c499519c36a66b088d2489b85e52c74422105647f20791"
+        },
+        {
+          "directory": "v3/workloads/ecs/transit-headway-wasocaml",
+          "passed": true,
+          "sha256": "bf380a75303a39111d4f9493f6d8deae958ab5a9d6a70e66d24902e46a1f834c"
+        }
+      ]
+    },
+    {
+      "baseline": "aa8c829e8dedebd005516fdcb5d8fdabd0094bfa",
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 6
+        },
+        "total": {
+          "passed": 6,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 0,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 6,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 0,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "50cc7465cec4b713d0288a75d2226e68a7350b9a1d6c68e2598dd4cce5e4d52d",
+        "compiler_declarations": {
+          "ghc-native": {
+            "GHC 9.14.1.20261206 and Binaryen 130": 6
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v2/workloads/ecs/coldchain-depot-haskell",
+          "passed": true,
+          "sha256": "a9c6e322133570c55fc60f2dc72112e27bae2196b10c14c7f4f81a65fc0a8b99"
+        },
+        {
+          "directory": "v2/workloads/ecs/factory-workcell-haskell",
+          "passed": true,
+          "sha256": "cf1dc32d9f1224e258da3047260512dbbdf89cac51869b2eee570cdf9c5c8fca"
+        },
+        {
+          "directory": "v2/workloads/ecs/freight-yard-haskell",
+          "passed": true,
+          "sha256": "8bd1e6900d78a6987c3e86cf5460fa12189a9e55cea5e51f2291c98c4f1261c3"
+        },
+        {
+          "directory": "v2/workloads/ecs/microgrid-dispatch-haskell",
+          "passed": true,
+          "sha256": "de27bed6b02051d7efb6d91b09c5e34940dd4a6b117ced255f788f89acc03a46"
+        },
+        {
+          "directory": "v2/workloads/ecs/reservoir-network-haskell",
+          "passed": true,
+          "sha256": "118be367d61460b79291c15e86b190b6d4f0d3c40d3c8268a30feceec5d94eff"
+        },
+        {
+          "directory": "v2/workloads/ecs/transit-headway-haskell",
+          "passed": true,
+          "sha256": "e34f0715ac9331b54bd911eed1e2d2728c14c237def196a2a561cda4e7d608af"
+        }
+      ]
+    },
+    {
+      "baseline": "aa8c829e8dedebd005516fdcb5d8fdabd0094bfa",
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 0
+        },
+        "total": {
+          "passed": 6,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 0,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 0,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 6,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "6c9fab55f7fbd6585e38781eee36683bb7e06c04f2a82ab809475397dd900a7e",
+        "compiler_declarations": {
+          "scalajs-wasm-gc": {
+            "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7": 6
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v3/workloads/ecs/coldchain-depot-scalajs",
+          "passed": true,
+          "sha256": "1f6a93a3fe3f59523ccb3f4318eada7635b3cef0b3e63e02f94a929ca4caaaad"
+        },
+        {
+          "directory": "v3/workloads/ecs/factory-workcell-scalajs",
+          "passed": true,
+          "sha256": "2a1517bc95c35fee964a4ee394381a6b63ff5d88e88b446233bf28dbd69fa818"
+        },
+        {
+          "directory": "v3/workloads/ecs/freight-yard-scalajs",
+          "passed": true,
+          "sha256": "e8622cfdc83b6a4fd8cd3b54aa8b0225904c5739118735e320f7f15f49b6eddb"
+        },
+        {
+          "directory": "v3/workloads/ecs/microgrid-dispatch-scalajs",
+          "passed": true,
+          "sha256": "d6afe56b78ab583e0bff83c9c22d59a8a2a782e9d02793dbb42e4081cf110e4b"
+        },
+        {
+          "directory": "v3/workloads/ecs/reservoir-network-scalajs",
+          "passed": true,
+          "sha256": "57268e5804398287d01bd0f694269e00642e209ffc58b052524db72a93dd3753"
+        },
+        {
+          "directory": "v3/workloads/ecs/transit-headway-scalajs",
+          "passed": true,
+          "sha256": "8c3a6abd53cfd17a8d59fc5ea58f26225e209a70f21c1f7e660297f62ab767a0"
+        }
+      ]
+    },
+    {
+      "baseline": "aa8c829e8dedebd005516fdcb5d8fdabd0094bfa",
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 0
+        },
+        "total": {
+          "passed": 3,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 0,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 0,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 3,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "7fc29b43e06104a262ffd3fa1f09a13d401f3ef3fb3f03696c6232d99939efaf",
+        "compiler_declarations": {
+          "j2wasm-gc": {
+            "J2Wasm c11ce131978d": 3
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v3/workloads/edge/quadrature-encoder-j2wasm",
+          "passed": true,
+          "sha256": "4dcc6b877168eee5e37fb29a94eb54dc162c4e0e0530aa5553ea02531e255c88"
+        },
+        {
+          "directory": "v3/workloads/graphics2d/viewport-segment-clip-j2wasm",
+          "passed": true,
+          "sha256": "b04c1ebd403de406f10208746a15d1c59a56ca4d31411578c2239e151735cb54"
+        },
+        {
+          "directory": "v3/workloads/networking/slip-frame-transcode-j2wasm",
+          "passed": true,
+          "sha256": "0bd7ac42b1c95f9c4c6c5cc1b60508a2a1739cb02b2ab38b99acad23a19d1062"
+        }
+      ]
     }
   ]
 }

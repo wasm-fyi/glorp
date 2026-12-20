@@ -1,0 +1,42 @@
+{
+  "name": "factory-workcell-swift",
+  "description": "Processes shared work orders, thermal limits and defect rework across 1,024 machines.",
+  "category": "Entity Component Systems",
+  "language": "Swift",
+  "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7",
+  "backend_family": "llvm-swift",
+  "backend_kind": "llvm",
+  "intermediate_representation": "swift-sil-llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "complexity": "medium",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Benchmark.swift",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15165386"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Swift",
+      "version": "6.3.3",
+      "repository": "https://github.com/swiftlang/swift",
+      "license": "Apache-2.0 with Swift Runtime Library Exception",
+      "license_files": [
+        "Swift-LICENSE.txt"
+      ]
+    }
+  ],
+  "derived_from_workload": "v1/ecs/factory-workcell-vivi",
+  "additional_backend_families": [
+    "llvm-clang"
+  ],
+  "cross_compiler_group": "factory-workcell"
+}
