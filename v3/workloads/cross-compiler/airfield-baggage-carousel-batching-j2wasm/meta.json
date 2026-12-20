@@ -1,0 +1,39 @@
+{
+  "name": "airfield-baggage-carousel-batching-j2wasm",
+  "description": "Assigns transit baggage to neighboring carousels using bounded lot capacity and inter-terminal exchange.",
+  "category": "Cross-Compiler Suites",
+  "language": "Java",
+  "compiler": "J2Wasm c11ce131978d",
+  "backend_family": "j2wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "j2cl-java-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "airfield-baggage-carousel-batching",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "J2CL",
+      "version": "c11ce131978d",
+      "repository": "https://github.com/google/j2cl",
+      "license": "Apache-2.0",
+      "license_files": [
+        "J2CL-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Workload.java",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4957920"
+  ],
+  "license": "MIT",
+  "derived_from_workload": "v1/cross-compiler/airfield-baggage-carousel-batching-teavm-wasm1"
+}

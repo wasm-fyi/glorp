@@ -1,0 +1,39 @@
+{
+  "name": "link-graph-rank-teavm-j2wasm",
+  "description": "Builds compressed adjacency for eight site crawls and computes fixed-point link rank.",
+  "category": "Cross-Compiler Suites",
+  "language": "Java",
+  "compiler": "J2Wasm c11ce131978d",
+  "backend_family": "j2wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "j2cl-java-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "link-graph-rank",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "J2CL",
+      "version": "c11ce131978d",
+      "repository": "https://github.com/google/j2cl",
+      "license": "Apache-2.0",
+      "license_files": [
+        "J2CL-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Workload.java",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16428596"
+  ],
+  "license": "MIT",
+  "derived_from_workload": "v3/cross-compiler/link-graph-rank-teavm"
+}

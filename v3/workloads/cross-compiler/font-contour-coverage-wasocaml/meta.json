@@ -1,0 +1,41 @@
+{
+  "name": "font-contour-coverage-wasocaml",
+  "description": "Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.",
+  "category": "Cross-Compiler Suites",
+  "language": "OCaml",
+  "compiler": "Wasocaml 901f9556cf6a and Binaryen 130",
+  "backend_family": "wasocaml-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "ocaml-flambda",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "font-contour-coverage",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "Wasocaml",
+      "version": "901f9556cf6a",
+      "repository": "https://github.com/OCamlPro/wasocaml",
+      "license": "LGPL-2.1 with the OCaml linking exception",
+      "license_files": [
+        "Wasocaml-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "tail-call",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Transfer.ml",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14916768"
+  ],
+  "license": "MIT",
+  "derived_from_workload": "v3/cross-compiler/font-contour-coverage-ocaml"
+}

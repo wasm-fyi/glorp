@@ -1,0 +1,39 @@
+{
+  "name": "ice-rink-compressor-defrost-j2wasm",
+  "description": "Models refrigeration hysteresis and staggered defrost schedules for a series of rink compressor circuits.",
+  "category": "Cross-Compiler Suites",
+  "language": "Java",
+  "compiler": "J2Wasm c11ce131978d",
+  "backend_family": "j2wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "j2cl-java-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "ice-rink-compressor-defrost",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "J2CL",
+      "version": "c11ce131978d",
+      "repository": "https://github.com/google/j2cl",
+      "license": "Apache-2.0",
+      "license_files": [
+        "J2CL-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Workload.java",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8035738"
+  ],
+  "license": "MIT",
+  "derived_from_workload": "v1/cross-compiler/ice-rink-compressor-defrost-teavm-wasm1"
+}

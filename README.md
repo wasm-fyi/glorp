@@ -33,12 +33,12 @@ It uses **dozens of real open-source libraries** separated into specific Wasm 1.
 
 | Tier | Wasm Spec | Workloads | Languages | Compiled `.wasm` | Median / Max Size | Spec Opcode Coverage |
 |---|---|---:|---:|---:|---:|---|
-| `v1/` | Wasm 1.0 (MVP) | 3,619 | 27 | 360.5 MiB | 4.0 KiB / 5.1 MiB | **171/171 (100%)** MVP |
-| `v2/` | Wasm 2.0 | 3,620 | 28 | 388.0 MiB | 11.0 KiB / 5.1 MiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
-| `v3/` | Wasm 3.0 | 3,463 | 22 | 103.1 MiB | 12.7 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
-| **Total** | **1.0 + 2.0 + 3.0** | **10,702** | **37** | **851.6 MiB** | **342 B – 5.1 MiB** | **100% across all 3 tiers · 33 domains · 38 primary backend families** |
+| `v1/` | Wasm 1.0 (MVP) | 3,841 | 27 | 367.2 MiB | 4.1 KiB / 5.1 MiB | **171/171 (100%)** MVP |
+| `v2/` | Wasm 2.0 | 3,801 | 28 | 394.5 MiB | 11.3 KiB / 5.1 MiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
+| `v3/` | Wasm 3.0 | 3,678 | 22 | 105.3 MiB | 12.6 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
+| **Total** | **1.0 + 2.0 + 3.0** | **11,320** | **37** | **867.1 MiB** | **342 B – 5.1 MiB** | **100% across all 3 tiers · 33 domains · 38 primary backend families** |
 
-The corpus includes 5,246 ports across 115 cross-compiler groups, 101 Vivi workloads and 6 compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
+The corpus includes 5,864 ports across 115 cross-compiler groups, 101 Vivi workloads and 6 compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
 
 ## Languages
 
@@ -56,21 +56,21 @@ The corpus includes 5,246 ports across 115 cross-compiler groups, 101 Vivi workl
 | Go (TinyGo) | Go compiled with TinyGo for freestanding Wasm. | 251 | 208 | 0 | 459 | 1.1 KiB–227.0 KiB |
 | Grain | Functional language designed for WebAssembly. | 109 | 108 | 99 | 316 | 99.3 KiB–128.9 KiB |
 | Haskell | Pure functional language compiled with GHC’s WebAssembly backend. | 0 | 1 | 0 | 1 | 1.2 MiB |
-| Java | Object-oriented language compiled with TeaVM and J2Wasm. | 113 | 113 | 102 | 328 | 705 B–22.7 KiB |
+| Java | Object-oriented language compiled with TeaVM and J2Wasm. | 113 | 113 | 217 | 443 | 403 B–22.7 KiB |
 | JavaScript | Dynamic language compiled directly to Wasm with Porffor. | 0 | 110 | 100 | 210 | 2.5 KiB–39.3 KiB |
 | Kotlin | Statically typed application language with a WasmGC backend. | 0 | 0 | 101 | 101 | 112.5 KiB–113.4 KiB |
 | Lys | WebAssembly-focused systems programming language. | 115 | 64 | 0 | 179 | 712 B–1.6 KiB |
 | MoonBit | Statically typed language with linear-memory and WasmGC backends. | 123 | 281 | 387 | 791 | 432 B–204.7 KiB |
 | Motoko | Actor-oriented language for distributed applications. | 0 | 99 | 100 | 199 | 65.7 KiB–82.5 KiB |
 | Nim | Statically typed language compiled through C. | 202 | 233 | 241 | 676 | 507 B–47.5 KiB |
-| OCaml | Functional language built with wasm_of_ocaml and the separate Wasocaml Flambda backend. | 0 | 0 | 102 | 102 | 40.9 KiB–53.9 KiB |
+| OCaml | Functional language built with wasm_of_ocaml and the separate Wasocaml Flambda backend. | 0 | 0 | 202 | 202 | 20.1 KiB–53.9 KiB |
 | Odin | Data-oriented systems programming language. | 263 | 237 | 0 | 500 | 627 B–56.8 KiB |
 | Onyx | Statically typed language that emits Wasm directly. | 115 | 64 | 0 | 179 | 669 B–1.6 KiB |
-| Pascal | Pascal compiled with the Free Pascal direct WebAssembly backend. | 1 | 1 | 0 | 2 | 58,011–58,057 B |
+| Pascal | Pascal compiled with the Free Pascal direct WebAssembly backend. | 116 | 115 | 0 | 231 | 56.7 KiB–59.6 KiB |
 | Rust | Systems language with ownership and borrowing. | 220 | 198 | 293 | 711 | 467 B–953.4 KiB |
 | Scala | JVM language compiled to bare WasmGC with Scala.js. | 0 | 0 | 1 | 1 | 182.1 KiB |
 | Scheme | Lisp dialect compiled with Guile Hoot to WasmGC. | 0 | 0 | 1 | 1 | 263.3 KiB |
-| Swift | Statically typed language compiled with Embedded Swift and LLVM. | 1 | 1 | 1 | 3 | 342 B–927 B |
+| Swift | Statically typed language compiled with Embedded Swift and LLVM. | 108 | 68 | 1 | 177 | 342 B–2.8 KiB |
 | V | Systems programming language with a native SSA-to-Wasm backend. | 1 | 1 | 0 | 2 | 2.3 KiB–2.4 KiB |
 | Virgil | Systems language with linear-memory and WasmGC backends. | 115 | 0 | 89 | 204 | 586 B–763.7 KiB |
 | Vivi | Entity-component-system language for simulation and games. | 101 | 0 | 0 | 101 | 618 B–1.5 KiB |
