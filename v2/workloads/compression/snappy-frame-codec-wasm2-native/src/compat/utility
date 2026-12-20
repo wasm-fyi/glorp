@@ -1,0 +1,64 @@
+#ifndef GLORP_COMPAT_UTILITY_
+#define GLORP_COMPAT_UTILITY_
+#include <cstddef>
+namespace std {
+
+template <typename T> struct remove_reference { using type = T; };
+template <typename T> struct remove_reference<T&> { using type = T; };
+template <typename T> struct remove_reference<T&&> { using type = T; };
+
+template <typename T>
+constexpr typename remove_reference<T>::type&& move(T&& t) noexcept {
+    return static_cast<typename remove_reference<T>::type&&>(t);
+}
+
+template <typename T>
+constexpr T&& forward(typename remove_reference<T>::type& t) noexcept {
+    return static_cast<T&&>(t);
+}
+
+template <typename T>
+constexpr void swap(T& a, T& b) noexcept {
+    T tmp = move(a);
+    a = move(b);
+    b = move(tmp);
+}
+
+template <typename T1, typename T2>
+struct pair {
+    T1 first;
+    T2 second;
+    constexpr pair() : first(), second() {}
+    constexpr pair(const T1& a, const T2& b) : first(a), second(b) {}
+    template <typename U1, typename U2>
+    constexpr pair(U1&& a, U2&& b) : first(static_cast<U1&&>(a)), second(static_cast<U2&&>(b)) {}
+};
+
+template <typename T, T... Ints>
+struct integer_sequence {
+    using value_type = T;
+    static constexpr size_t size() noexcept { return sizeof...(Ints); }
+};
+
+template <size_t... Ints>
+using index_sequence = integer_sequence<size_t, Ints...>;
+
+namespace detail {
+template <size_t N, size_t... Next>
+struct make_index_seq_helper : make_index_seq_helper<N - 1, N - 1, Next...> {};
+template <size_t... Next>
+struct make_index_seq_helper<0, Next...> {
+    using type = index_sequence<Next...>;
+};
+} // namespace detail
+
+template <size_t N>
+using make_index_sequence = typename detail::make_index_seq_helper<N>::type;
+
+template <typename T>
+struct less_equal {
+    constexpr bool operator()(const T& a, const T& b) const { return a <= b; }
+};
+
+} // namespace std
+#endif

@@ -1,0 +1,38 @@
+{
+  "name": "yaml-12-indent-ast-wasm64",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses YAML 1.2 block mappings, sequences, literal/folded scalars (|/>), and flow collections returning (token, state) multi-values.",
+  "algorithm": "YAML 1.2 indentation-stack block/flow parser with multi-value returns",
+  "data_structure": "Indentation context stack, anchor/alias symbol table, and flow-collection FSM",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-O1 --safe=yes) + clang 23.1.7 (--target=wasm64 -O2 +reference-types +multivalue) + wasm-opt -O2 / native wasm64 target",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3258586839303063529"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/parsing/yaml-12-indent-ast"
+}

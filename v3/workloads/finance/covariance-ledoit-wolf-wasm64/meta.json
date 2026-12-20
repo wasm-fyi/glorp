@@ -1,0 +1,39 @@
+{
+  "name": "covariance-ledoit-wolf-wasm64",
+  "category": "Finance & Quant",
+  "description": "High-dimensional portfolio covariance estimator computing exact Ledoit-Wolf shrinkage intensity toward the constant-correlation target.",
+  "algorithm": "Ledoit-Wolf analytical shrinkage covariance",
+  "data_structure": "Asset return panel + SIMD128 sample/target mix",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -Os -msimd128 -mbulk-memory -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9374044632870796749"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/finance/covariance-ledoit-wolf"
+}

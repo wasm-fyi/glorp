@@ -1,0 +1,47 @@
+{
+  "name": "gjk-simplex-distance-scalar-simde",
+  "category": "Geometry",
+  "description": "Determines exact separation distance and closest points between convex hulls using iterative simplex descent.",
+  "algorithm": "Gilbert-Johnson-Keerthi Minkowski convex distance",
+  "data_structure": "Support-function vertex cache and 4-point simplex",
+  "language": "C",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8945498020167798488"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/geometry/gjk-simplex-distance"
+}

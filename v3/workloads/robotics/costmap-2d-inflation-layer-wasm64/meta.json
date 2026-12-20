@@ -1,0 +1,34 @@
+{
+  "name": "costmap-2d-inflation-layer-wasm64",
+  "description": "Inflates occupancy obstacle cells by robot inscribed/circumscribed radii for safe collision-free path planning.",
+  "category": "Robotics",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -Os) + wasm-opt --mvp-features -Os / native wasm64 target",
+  "opt_profile": "-Os -release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5622736237793713005"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/robotics/costmap-2d-inflation-layer"
+}

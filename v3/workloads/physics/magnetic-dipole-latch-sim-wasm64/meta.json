@@ -1,0 +1,38 @@
+{
+  "name": "magnetic-dipole-latch-sim-wasm64",
+  "category": "Physics & Simulation",
+  "description": "Simulates snapping magnetic connectors and Halbach arrays with exact dipole-dipole force and torque couplings.",
+  "algorithm": "6-DOF rigid-body magnetic dipole force/torque",
+  "data_structure": "Pairwise dipole moment vectors and r^-4/r^-3 kernels",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -flto -msimd128) / native wasm64 target",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9585445348877983349"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/physics/magnetic-dipole-latch-sim"
+}

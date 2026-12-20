@@ -1,0 +1,38 @@
+{
+  "name": "tgs-soft-substepped-solver-wasm64",
+  "category": "Physics & Simulation",
+  "description": "Achieves stiff, jitter-free stacking and high-mass-ratio joints by integrating positions inside solver substeps.",
+  "algorithm": "Temporal Gauss-Seidel substepped constraint solver",
+  "data_structure": "Substep velocity/position bias buffers and soft springs",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:none) -> clang 23.1.7 (--target=wasm64 -O3 -msimd128 -mbulk-memory) / native wasm64 target",
+  "opt_profile": "-d:release --opt:speed -t:-msimd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17412958105303385795"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/physics/tgs-soft-substepped-solver"
+}

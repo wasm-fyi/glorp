@@ -1,0 +1,47 @@
+{
+  "name": "nms-rotated-iou-boxes-scalar-simde",
+  "category": "Machine Learning Inference",
+  "description": "Suppresses overlapping axis-aligned and oriented bounding boxes using exact convex polygon intersection-over-union.",
+  "algorithm": "Class-aware & rotated OBB NMS filter",
+  "data_structure": "Score-sorted box index array and Sutherland-Hodgman polygon IoU",
+  "language": "C",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-Os -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3986227790182400809"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/ml/nms-rotated-iou-boxes"
+}

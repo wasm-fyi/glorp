@@ -1,0 +1,38 @@
+{
+  "name": "multigrid-vcycle-poisson-3d-wasm64",
+  "category": "Fluids & Continuum Mechanics",
+  "description": "Solves 3D incompressible pressure Poisson systems in O(N) operations using SIMD Red-Black multigrid V-cycles.",
+  "algorithm": "Geometric Red-Black Gauss-Seidel V-cycle Poisson",
+  "data_structure": "Hierarchical 3D restriction/prolongation residual pyramid",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -O3 -msimd128 -fno-exceptions -mbulk-memory) / native wasm64 target",
+  "opt_profile": "-O3 -msimd128 -fno-exceptions",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7072300438049226505"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/fluids/multigrid-vcycle-poisson-3d"
+}

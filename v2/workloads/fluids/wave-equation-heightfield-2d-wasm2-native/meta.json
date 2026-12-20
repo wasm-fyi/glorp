@@ -1,0 +1,34 @@
+{
+  "name": "wave-equation-heightfield-2d-wasm2-native",
+  "description": "Propagates real-time interactive pond ripples, reflections, and refraction caustics across grid heightfields using a triple-buffered damped 2D hyperbolic wave equation solver with packed obstacle bitmaps.",
+  "category": "Fluids",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -O3 -mcpu=mvp -std=c++20 -fno-exceptions -fno-rtti) / native Wasm 2.0 target",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "251190855512542381"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/fluids/wave-equation-heightfield-2d"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "infomap-code-length-wasm2-native",
+  "description": "Finds modular random-walk flow communities minimizing the two-level Shannon description length via teleport-adjusted PageRank and multilevel Louvain-Infomap optimization of the Map Equation.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp --mm:arc -d:release --opt:speed) / native Wasm 2.0 target",
+  "opt_profile": "-d:release --opt:speed --mm:arc -mcpu=mvp",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11677563486336447916"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/graphs/infomap-code-length"
+}

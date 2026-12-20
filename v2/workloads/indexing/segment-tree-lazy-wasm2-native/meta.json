@@ -1,0 +1,34 @@
+{
+  "name": "segment-tree-lazy-wasm2-native",
+  "description": "Lazy-propagation Segment Tree supporting range affine transforms (ax + b), range min/max, and range sum queries.",
+  "category": "Indexing & Search",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 --mm:arc -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) / native Wasm 2.0 target",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13859292903842645863"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/indexing/segment-tree-lazy"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "heavy-light-rmq-wasm64",
+  "category": "Indexing",
+  "description": "Heavy-Light Decomposition (HLD) paired with a Sparse Table answering arbitrary tree-path aggregate and LCA queries in O(log N) / O(1).",
+  "language": "C",
+  "compiler": "clang 23.1.7 (/opt/homebrew/opt/llvm/bin/clang --target=wasm64 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.c",
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "74862918637794165"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/indexing/heavy-light-rmq"
+}

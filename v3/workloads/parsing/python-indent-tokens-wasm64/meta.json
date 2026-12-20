@@ -1,0 +1,38 @@
+{
+  "name": "python-indent-tokens-wasm64",
+  "category": "Text, Parsing & Lexing",
+  "description": "Tokenizes Python 3.12 source emitting synthetic INDENT/DEDENT tokens, nested arbitrary f-strings, and builds a Pratt expr AST.",
+  "algorithm": "Python 3.12 INDENT/DEDENT and PEP 701 balanced f-string tokenizer + AST",
+  "data_structure": "Indentation stack, paren-nesting suppressor, and PEP 701 f-string stack",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -O3 -std=c++20 -mnontrapping-fptoint -mreference-types) / native wasm64 target",
+  "opt_profile": "llvm-23",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "saturating-float-to-int",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6624170057190103137"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/parsing/python-indent-tokens"
+}

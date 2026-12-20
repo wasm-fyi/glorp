@@ -1,0 +1,47 @@
+{
+  "name": "jump-flooding-distance-transform-moon-wasm3",
+  "category": "Geometry",
+  "description": "Computes approximate 2D Euclidean Voronoi and signed distance fields in log2(N) bulk-memory pass iterations.",
+  "algorithm": "Rong-Tan Jump Flooding 2D Euclidean EDT",
+  "data_structure": "Ping-pong int16x2 nearest-seed coordinate textures",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+  "opt_profile": "release --target wasm",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2979729690255202150"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/geometry/jump-flooding-distance-transform"
+}

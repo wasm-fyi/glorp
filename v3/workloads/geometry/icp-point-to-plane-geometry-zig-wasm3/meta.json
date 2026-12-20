@@ -1,0 +1,36 @@
+{
+  "name": "icp-point-to-plane-geometry-zig-wasm3",
+  "category": "Geometry",
+  "description": "Registers 3D scans to reference surfaces by minimizing squared point-to-plane residuals with SIMD normal assembly.",
+  "algorithm": "Linearized point-to-plane ICP surface registration",
+  "data_structure": "6x6 normal-equation Cholesky matrix and KD-tree query",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseFast -mcpu=generic+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17786031805657263359"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/geometry/icp-point-to-plane-geometry"
+}

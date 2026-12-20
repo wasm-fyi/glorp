@@ -1,0 +1,37 @@
+{
+  "name": "cbor-simd-scanner-wasm64",
+  "category": "Serialization & Data Formats",
+  "description": "Validates well-formedness of CBOR buffers and extracts bulk byte-string slices without building intermediate DOM trees.",
+  "language": "C++",
+  "compiler": "clang++ 20.1.8 (--target=wasm64 -std=c++20 -O3 -msimd128 -mbulk-memory -mmultivalue) / native wasm64 target",
+  "opt_profile": "llvm-20",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11535685497023451346"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/serialization/cbor-simd-scanner"
+}

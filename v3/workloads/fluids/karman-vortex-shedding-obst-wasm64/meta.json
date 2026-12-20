@@ -1,0 +1,41 @@
+{
+  "name": "karman-vortex-shedding-obst-wasm64",
+  "description": "Reproduces periodic von Karman vortex shedding wakes behind circular cylinders and bluff bridge decks using a staggered MAC-grid incompressible Navier-Stokes projection solver with direct-forcing immersed boundaries and SIMD128 pressure relaxation.",
+  "category": "Fluid Dynamics & PDEs",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -flto -msimd128 -mbulk-memory -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13420365146419468834"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/fluids/karman-vortex-shedding-obst"
+}

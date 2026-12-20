@@ -1,0 +1,43 @@
+{
+  "name": "impedance-admittance-force-wasm64",
+  "category": "Robotics, Control & SLAM",
+  "description": "Enables safe human-robot collaboration and peg-in-hole assembly via programmable Cartesian compliance.",
+  "algorithm": "6-DOF Cartesian virtual spring-damper compliance",
+  "data_structure": "6x6 spatial stiffness/damping matrix and wrench map",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release --opt:speed) -> clang 23.1.7 (--target=wasm64 -O3 -msimd128 -msign-ext) / native wasm64 target",
+  "opt_profile": "-d:release --opt:speed -t:-msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4973675585082434297"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/robotics/impedance-admittance-force"
+}

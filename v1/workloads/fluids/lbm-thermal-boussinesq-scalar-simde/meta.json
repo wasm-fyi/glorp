@@ -1,0 +1,47 @@
+{
+  "name": "lbm-thermal-boussinesq-scalar-simde",
+  "category": "Fluids & Continuum Mechanics",
+  "description": "Models natural thermal convection plumes and heat-sink buoyancy using coupled D2Q9/D2Q5 lattice distributions.",
+  "algorithm": "Dual-distribution D2Q9 Rayleigh-Benard LBM",
+  "data_structure": "f_i momentum and g_i thermal distribution grids",
+  "language": "C",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-O3 -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11190731962756979819"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/fluids/lbm-thermal-boussinesq"
+}

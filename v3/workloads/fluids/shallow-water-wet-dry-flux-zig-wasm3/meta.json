@@ -1,0 +1,34 @@
+{
+  "name": "shallow-water-wet-dry-flux-zig-wasm3",
+  "description": "Well-balanced hydrostatic wet/dry shallow water solver using Audusse bed-slope reconstruction, HLL Riemann fluxes, Manning friction, and SIMD128 updates for coastal storm surges and flash flooding.",
+  "category": "Fluids & Continuum Mechanics",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseFast -mcpu=generic+simd128+bulk_memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8172296013119818581"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/fluids/shallow-water-wet-dry-flux"
+}

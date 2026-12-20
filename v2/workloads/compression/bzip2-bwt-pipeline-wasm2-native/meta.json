@@ -1,0 +1,32 @@
+{
+  "name": "bzip2-bwt-pipeline-wasm2-native",
+  "description": "Executes the full bzip2 block compression pipeline using BWT, Move-to-Front, RLE-90/zero-run encoding, and 50-symbol multi-table Huffman coding across multi-domain corpora with streaming and multi-block round-trip verification.",
+  "category": "Compression & Archiving",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -O2 -mcpu=mvp) / native Wasm 2.0 target",
+  "upstream": {
+    "name": "bzip2",
+    "version": "bzip2-1.0.8",
+    "repository": "https://gitlab.com/bzip2/bzip2",
+    "license": "bzip2-1.0.6"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9279609495143745164"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/compression/bzip2-bwt-pipeline"
+}

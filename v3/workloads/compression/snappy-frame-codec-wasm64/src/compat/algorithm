@@ -1,0 +1,27 @@
+#ifndef GLORP_COMPAT_ALGORITHM_
+#define GLORP_COMPAT_ALGORITHM_
+#include <utility>
+namespace std {
+template <typename T>
+constexpr const T& min(const T& a, const T& b) {
+    return (b < a) ? b : a;
+}
+template <typename T>
+constexpr const T& max(const T& a, const T& b) {
+    return (a < b) ? b : a;
+}
+template <typename InputIt, typename OutputIt>
+OutputIt copy(InputIt first, InputIt last, OutputIt d_first) {
+    while (first != last) {
+        *d_first++ = *first++;
+    }
+    return d_first;
+}
+template <typename ForwardIt, typename T>
+void fill(ForwardIt first, ForwardIt last, const T& value) {
+    for (; first != last; ++first) {
+        *first = value;
+    }
+}
+}
+#endif

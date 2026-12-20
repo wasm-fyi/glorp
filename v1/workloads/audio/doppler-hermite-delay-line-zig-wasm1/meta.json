@@ -1,0 +1,34 @@
+{
+  "name": "doppler-hermite-delay-line-zig-wasm1",
+  "description": "Simulates physically accurate continuous pitch shifts, inverse-distance spreading, stereo panning, and air attenuation for 4 fast-moving 3D audio sources using a SIMD128 4-point Catmull-Rom cubic-Hermite fractional delay line.",
+  "category": "Audio Synthesis & DSP",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseFast -mcpu=generic+simd128+bulk_memory",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9342373166517317796"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/audio/doppler-hermite-delay-line"
+}

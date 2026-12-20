@@ -1,0 +1,40 @@
+{
+  "name": "schwarz-domain-decomp-portable-simd",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Additive & Multiplicative Schwarz domain decomp",
+  "data_structure": "Overlapping subdomain CSR blocks with local dense/LU solvers",
+  "description": "Solves partitioned PDE meshes via overlapping Schwarz subdomain solves combined with a coarse-grid correction.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm) + clang 23 (wasm64) / Binaryen 130 portable SIMD and memory32 lowering",
+  "opt_profile": "-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "BLAKE3",
+    "version": "1.5.5",
+    "repository": "https://github.com/BLAKE3-team/BLAKE3",
+    "license": "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "949812511119243670"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/linalg/schwarz-domain-decomp"
+}

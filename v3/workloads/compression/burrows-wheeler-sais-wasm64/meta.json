@@ -1,0 +1,32 @@
+{
+  "description": "SA-IS linear-time O(n) suffix array Burrows-Wheeler Transform, Move-To-Front (MTF) + bijective RLE0 pipeline, and O(n) 256-entry C-count LF-mapping inverse BWT with full round-trip verification across Fibonacci/Thue-Morse, XML, and periodic binary blocks.",
+  "category": "Compression & Archiving",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 -> clang 23.1.7 (--target=wasm64 -O3 -flto -mcpu=mvp) / native wasm64 target",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7704513577944058559"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "burrows-wheeler-sais-wasm64",
+  "derived_from_workload": "v1/compression/burrows-wheeler-sais"
+}

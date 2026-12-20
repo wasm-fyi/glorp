@@ -1,0 +1,42 @@
+{
+  "name": "ear-spiro-hobby-spline-wasm64",
+  "category": "2D Graphics & Rendering",
+  "description": "Raph Levien Spiro Euler-spiral spline solver computing globally continuous G2/G4 curvature paths via banded Jacobian Newton iteration.",
+  "algorithm": "Levien Spiro clothoid & Hobby mock-cubic solver",
+  "data_structure": "Banded Newton-Raphson G2/G4 curvature solver",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --mm:none) + clang 23.1.7 (--target=wasm64 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "nim-release-danger",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5780365388300473669"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphics2d/ear-spiro-hobby-spline"
+}

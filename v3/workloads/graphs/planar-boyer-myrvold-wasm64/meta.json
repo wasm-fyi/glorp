@@ -1,0 +1,34 @@
+{
+  "name": "planar-boyer-myrvold-wasm64",
+  "description": "Tests graph planarity in linear O(V) time using Boyer-Myrvold edge addition, extracting either a valid planar embedding or a K_5/K_{3,3} Kuratowski minor.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -Os -std=c++20 -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib) / native wasm64 target",
+  "opt_profile": "-Os -std=c++20 -mcpu=mvp",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5309972973254438299"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/graphs/planar-boyer-myrvold"
+}

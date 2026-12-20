@@ -1,0 +1,42 @@
+{
+  "name": "ssr-hiz-raymarch-wasm64",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Hierarchical-Z Screen-Space Reflections (SSR) ray-marcher stepping across empty depth-pyramid cells to resolve glossy floor reflections.",
+  "algorithm": "Hi-Z accelerated Screen-Space Reflections (SSR)",
+  "data_structure": "Depth mip-pyramid stepper + roughness cone jitter",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm64 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmutable-globals -mmultivalue) / native wasm64 target",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3916142449352082749"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/rendering3d/ssr-hiz-raymarch"
+}

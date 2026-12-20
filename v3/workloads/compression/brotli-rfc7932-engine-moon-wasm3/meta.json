@@ -1,0 +1,43 @@
+{
+  "name": "brotli-rfc7932-engine-moon-wasm3",
+  "description": "Compresses and decompresses RFC 7932 Brotli multi-metablock streams with the 122KB static dictionary, 121 word transforms, 3-context UTF-8 prefix-code trees, and bulk-memory copies.",
+  "category": "Compression & Archiving",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+  "upstream": [
+    {
+      "name": "brotli",
+      "version": "v1.1.0",
+      "repository": "https://github.com/google/brotli",
+      "license": "MIT"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2801750489940794309"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/compression/brotli-rfc7932-engine"
+}

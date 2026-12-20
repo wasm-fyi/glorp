@@ -1,0 +1,43 @@
+{
+  "name": "dwa-dynamic-window-approach-wasm64",
+  "category": "Robotics, Control & SLAM",
+  "description": "Selects collision-free acceleration-feasible velocity commands for mobile robots in dynamic pedestrian halls.",
+  "algorithm": "Fox Dynamic Window velocity-space local avoider",
+  "data_structure": "Forward-simulated (v,w) arc trajectories and costmap",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory) / native wasm64 target",
+  "opt_profile": "-O3 -release -mattr=+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1896573476582861666"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/robotics/dwa-dynamic-window-approach"
+}

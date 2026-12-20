@@ -1,0 +1,42 @@
+{
+  "name": "diffusion-ddim-denoiser-wasm64",
+  "category": "Machine Learning Inference",
+  "description": "Executes multi-step Denoising Diffusion Implicit Model (DDIM) reverse sampling with sinusoidal timestep conditioning and residual attention UNet blocks.",
+  "algorithm": "DDIM deterministic diffusion denoising step",
+  "data_structure": "Timestep sinusoidal embed, noise schedule alphas and residual UNet",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -Os -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue) + wasm-opt -Os / native wasm64 target",
+  "opt_profile": "-Os -std=c++20 -msimd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13847421753438155986"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/ml/diffusion-ddim-denoiser"
+}

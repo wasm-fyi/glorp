@@ -1,0 +1,32 @@
+{
+  "description": "Round-Robin Time-Series Database maintaining fixed-footprint circular rings that automatically consolidate expired samples into coarser rollup tiers.",
+  "category": "Databases & Storage",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -Os) / native Wasm 2.0 target",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17819107200830322353"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "timeseries-ring-db-wasm2-native",
+  "derived_from_workload": "v1/databases/timeseries-ring-db"
+}

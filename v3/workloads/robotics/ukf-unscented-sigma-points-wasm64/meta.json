@@ -1,0 +1,50 @@
+{
+  "name": "ukf-unscented-sigma-points-wasm64",
+  "category": "Robotics, Control & SLAM",
+  "description": "Propagates nonlinear robot kinematics without analytic Jacobians via deterministic sigma-point transforms.",
+  "algorithm": "Merwe scaled Unscented Kalman Filter estimator",
+  "data_structure": "2N+1 sigma-point matrix and Cholesky square-root",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -O3 -msimd128 -fno-exceptions -fno-rtti -mbulk-memory) / native wasm64 target",
+  "opt_profile": "-O3 -msimd128 -fno-exceptions",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1427470273791387409"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/robotics/ukf-unscented-sigma-points"
+}

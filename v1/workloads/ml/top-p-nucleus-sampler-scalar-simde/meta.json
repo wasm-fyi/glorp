@@ -1,0 +1,47 @@
+{
+  "name": "top-p-nucleus-sampler-scalar-simde",
+  "category": "Machine Learning Inference",
+  "description": "Transforms raw LLM vocabulary logits via repetition penalty, temperature scaling, min-p/top-k truncation, and top-p nucleus sampling.",
+  "algorithm": "Temperature, top-k, min-p & top-p sampler",
+  "data_structure": "Vocabulary logit array, partial radix/quickselect and CDF scan",
+  "language": "C",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-O2 -msimd128",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7523508085073754572"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/ml/top-p-nucleus-sampler"
+}

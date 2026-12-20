@@ -1,0 +1,47 @@
+{
+  "name": "sutherland-hodgman-clip-native-wasm2",
+  "description": "Sutherland-Hodgman convex viewport polygon clipper outputting clipped vertex loops across left/right/top/bottom half-planes.",
+  "category": "2D Graphics & Rendering",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (b940084d7), LLD 23.1.7 / native Wasm 2.0 profile",
+  "opt_profile": "release -C opt-level=s",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "smallvec + libm + xxhash-rust",
+      "version": "1.16 + 0.2.16 + 0.8.21",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11073655547519013388"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/graphics2d/sutherland-hodgman-clip"
+}

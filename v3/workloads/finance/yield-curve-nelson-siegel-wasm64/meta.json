@@ -1,0 +1,34 @@
+{
+  "name": "yield-curve-nelson-siegel-wasm64",
+  "description": "Sovereign term-structure calibrator fitting Nelson-Siegel-Svensson parameters to Treasury par yields and extracting instantaneous forward rates.",
+  "category": "Finance & Quantitative Trading",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm64 -O2 -mcpu=mvp) + wasm-opt --mvp-features / native wasm64 target",
+  "opt_profile": "-O2 --mm:none",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3070950659406197094"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/finance/yield-curve-nelson-siegel"
+}

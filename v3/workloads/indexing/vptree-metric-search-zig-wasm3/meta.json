@@ -1,0 +1,36 @@
+{
+  "name": "vptree-metric-search-zig-wasm3",
+  "category": "Indexing",
+  "description": "Vantage-Point Tree indexing arbitrary metric spaces (cosine/L2/Manhattan) by partitioning points inside/outside median hyperspheres.",
+  "algorithm": "Vantage-Point (VP) Tree high-D metric kNN",
+  "data_structure": "Ball-radius partitioned node array + priority queue",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12428487059883885900"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/indexing/vptree-metric-search"
+}

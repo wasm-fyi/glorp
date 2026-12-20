@@ -1,0 +1,34 @@
+{
+  "name": "allpass-phaser-lfo-network-wasm64",
+  "description": "Creates classic notch-comb sweeping modulation effects by mixing input with an LFO-modulated 6-stage first-order all-pass cascade and quadrature stereo LFO accumulator.",
+  "category": "Audio & DSP",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -mcpu=mvp -O2) + wasm-opt --mvp-features -O2 / native wasm64 target",
+  "opt_profile": "-O2 -betterC",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10774691896378629765"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/audio/allpass-phaser-lfo-network"
+}

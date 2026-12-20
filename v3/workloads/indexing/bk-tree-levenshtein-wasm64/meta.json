@@ -1,0 +1,34 @@
+{
+  "name": "bk-tree-levenshtein-wasm64",
+  "description": "Burkhard-Keller (BK) metric tree indexing dictionary words by Levenshtein edit distance for bounded triangle-inequality fuzzy search.",
+  "category": "Indexing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 --mm:arc -> clang 23.1.7 (--target=wasm64 -Os -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "license": "MIT",
+  "expected": [
+    "1267589737273190157"
+  ],
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/indexing/bk-tree-levenshtein"
+}

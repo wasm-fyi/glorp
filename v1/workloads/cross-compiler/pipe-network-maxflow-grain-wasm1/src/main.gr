@@ -1,0 +1,97 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Resolves bounded municipal pipe throughput with residual augmenting paths and saturated outlet accounting.
+let residual = Array.make(2304, 0)
+let queue = Array.make(48, 0)
+let parent_node = Array.make(48, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut network = 0
+  while (network < 25) {
+    let mut i = 0
+    while (i < 2304) {
+      Array.set(i, 0, residual)
+      i = i + 1
+    }
+    let mut node_id = 1
+    while (node_id < 47) {
+      if (node_id < 13) {
+        Array.set(node_id, 6 + (node_id * 19 + network * 23) % 37, residual)
+      }
+      if (node_id > 34) {
+        Array.set(node_id * 48 + 47, 9 + (node_id * 43 + network * 11) % 29, residual)
+      }
+      let mut target = node_id + 1
+      while (target < 47) {
+        if ((node_id * 31 + target * 19 + network * 11) % 83 < 11 || target == node_id + 1) {
+          Array.set(node_id * 48 + target, 1 + (node_id * 13 + target * 29 + network * 37) % 24, residual)
+        }
+        target = target + 1
+      }
+      node_id = node_id + 1
+    }
+    let mut total = 0
+    let mut searching = 1
+    while (searching > 0) {
+      i = 0
+      while (i < 48) {
+        Array.set(i, -1, parent_node)
+        i = i + 1
+      }
+      Array.set(0, 0, parent_node)
+      Array.set(0, 0, queue)
+      let mut read_index = 0
+      let mut write_index = 1
+      while (read_index < write_index && parent_node[47] < 0) {
+        node_id = queue[read_index]
+        let mut target = 0
+        while (target < 48) {
+          if (parent_node[target] < 0 && residual[node_id * 48 + target] > 0) {
+            Array.set(target, node_id, parent_node)
+            Array.set(write_index, target, queue)
+            write_index = write_index + 1
+          }
+          target = target + 1
+        }
+        read_index = read_index + 1
+      }
+      if (parent_node[47] < 0) {
+        searching = 0
+      } else {
+        let mut water = 1000
+        node_id = 47
+        while (node_id > 0) {
+          let mut from_id = parent_node[node_id]
+          let mut capacity = residual[from_id * 48 + node_id]
+          if (capacity < water) {
+            water = capacity
+          }
+          node_id = from_id
+        }
+        node_id = 47
+        while (node_id > 0) {
+          let mut from_id = parent_node[node_id]
+          let mut forward_index = from_id * 48 + node_id
+          let mut reverse_index = node_id * 48 + from_id
+          Array.set(forward_index, residual[forward_index] - water, residual)
+          Array.set(reverse_index, residual[reverse_index] + water, residual)
+          node_id = from_id
+        }
+        total = total + water
+      }
+    }
+    digest = mix(digest, total)
+    network = network + 1
+  }
+  return digest
+}

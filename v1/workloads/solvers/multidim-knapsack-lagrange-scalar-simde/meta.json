@@ -1,0 +1,47 @@
+{
+  "name": "multidim-knapsack-lagrange-scalar-simde",
+  "description": "Solves multi-dimensional resource-budget knapsack problems via Lagrangian subgradient dual bounds and greedy feasibility repair.",
+  "category": "solvers",
+  "algorithm": "Lagrangian relaxation multi-dim knapsack",
+  "data_structure": "Subgradient multiplier optimizer, surrogate dual and repair heuristic",
+  "language": "C++",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-Os -std=c++20 -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2892756760187242040"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/solvers/multidim-knapsack-lagrange"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "finite-state-machine-safety-wasm64",
+  "description": "Enforces deterministic e-stop, sensor-timeout, and safe-landing state transitions in autonomous mission executives.",
+  "category": "Robotics & Control",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm64 -O2 -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4892062602539837370"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/robotics/finite-state-machine-safety"
+}

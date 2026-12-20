@@ -1,0 +1,36 @@
+{
+  "name": "parquet-rle-bitpack-zig-wasm1",
+  "category": "Databases & Query Engines",
+  "description": "Apache Parquet columnar page decoder unpacking hybrid RLE/bit-packed repetition/definition levels and dictionary-encoded data pages via SIMD128.",
+  "algorithm": "Hybrid RLE/BitPack rep/def level & dict decoder",
+  "data_structure": "Bit-width packed run streams + dictionary value page",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Apache Parquet Format (RLE/Bit-Packing Hybrid)",
+    "version": "2.10",
+    "repository": "https://github.com/apache/parquet-format",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8282858470388700470"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/databases/parquet-rle-bitpack"
+}

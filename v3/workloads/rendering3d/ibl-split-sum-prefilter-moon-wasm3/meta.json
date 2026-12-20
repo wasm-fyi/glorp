@@ -1,0 +1,47 @@
+{
+  "name": "ibl-split-sum-prefilter-moon-wasm3",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Epic Games Split-Sum Image-Based Lighting (IBL) preprocessor generating GGX roughness-convolved cubemap mips and the 2D scale/bias BRDF LUT.",
+  "algorithm": "Split-Sum GGX cubemap prefilter + 2D BRDF LUT",
+  "data_structure": "Hammersley QMC mip convolution + 256x256 DFG LUT",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+  "opt_profile": "moon-release-wasm",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10544882868139395717"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/rendering3d/ibl-split-sum-prefilter"
+}

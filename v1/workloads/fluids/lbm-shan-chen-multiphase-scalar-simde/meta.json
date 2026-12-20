@@ -1,0 +1,47 @@
+{
+  "name": "lbm-shan-chen-multiphase-scalar-simde",
+  "category": "Fluids & Continuum Mechanics",
+  "description": "Simulates spontaneous boiling nucleation, bubble coalescence, and capillary wetting without interface tracking.",
+  "algorithm": "Shan-Chen pseudopotential liquid-vapor LBM",
+  "data_structure": "Non-ideal EOS psi interaction force and D2Q9 lattice",
+  "language": "C++",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3346247884016929690"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/fluids/lbm-shan-chen-multiphase"
+}

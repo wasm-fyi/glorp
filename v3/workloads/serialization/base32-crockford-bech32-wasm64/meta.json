@@ -1,0 +1,38 @@
+{
+  "name": "base32-crockford-bech32-wasm64",
+  "category": "Serialization & Data Formats",
+  "description": "Encodes/decodes Crockford Base32 identifiers and validates Bech32m SegWit address strings via BCH polymod checksums.",
+  "algorithm": "Crockford Base32 and Bitcoin Bech32m polymod-checksum codec",
+  "data_structure": "5-bit bitstream packer and GF(2^5) BCH polymod syndrome verifier",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 +simd128 +multi-value, non-lto) / native wasm64 target",
+  "opt_profile": "non-lto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8968754359798361538"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/serialization/base32-crockford-bech32"
+}

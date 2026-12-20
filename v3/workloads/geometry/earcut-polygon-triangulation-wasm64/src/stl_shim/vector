@@ -1,0 +1,102 @@
+#pragma once
+#include <cstddef>
+#include <memory>
+#include <utility>
+
+namespace std {
+
+template <typename T>
+class vector {
+public:
+    using value_type = T;
+    vector() noexcept = default;
+    ~vector() {
+        clear();
+        if (data_) glorp_free(data_);
+    }
+    vector(const vector& other) {
+        reserve(other.size_);
+        for (size_t i = 0; i < other.size_; ++i) {
+            ::new (static_cast<void*>(data_ + i)) T(other.data_[i]);
+        }
+        size_ = other.size_;
+    }
+    vector(vector&& other) noexcept
+        : data_(other.data_), size_(other.size_), cap_(other.cap_) {
+        other.data_ = nullptr;
+        other.size_ = 0;
+        other.cap_ = 0;
+    }
+    vector& operator=(const vector& other) {
+        if (this != &other) {
+            clear();
+            reserve(other.size_);
+            for (size_t i = 0; i < other.size_; ++i) {
+                ::new (static_cast<void*>(data_ + i)) T(other.data_[i]);
+            }
+            size_ = other.size_;
+        }
+        return *this;
+    }
+    vector& operator=(vector&& other) noexcept {
+        if (this != &other) {
+            clear();
+            if (data_) glorp_free(data_);
+            data_ = other.data_;
+            size_ = other.size_;
+            cap_ = other.cap_;
+            other.data_ = nullptr;
+            other.size_ = 0;
+            other.cap_ = 0;
+        }
+        return *this;
+    }
+
+    bool empty() const noexcept { return size_ == 0; }
+    size_t size() const noexcept { return size_; }
+
+    void clear() noexcept {
+        for (size_t i = 0; i < size_; ++i) {
+            data_[i].~T();
+        }
+        size_ = 0;
+    }
+
+    void reserve(size_t new_cap) {
+        if (new_cap <= cap_) return;
+        size_t alloc_cap = cap_ ? cap_ * 2 : 8;
+        if (alloc_cap < new_cap) alloc_cap = new_cap;
+        T* next = static_cast<T*>(glorp_malloc(alloc_cap * sizeof(T)));
+        for (size_t i = 0; i < size_; ++i) {
+            ::new (static_cast<void*>(next + i)) T(std::move(data_[i]));
+            data_[i].~T();
+        }
+        if (data_) glorp_free(data_);
+        data_ = next;
+        cap_ = alloc_cap;
+    }
+
+    template <typename... Args>
+    void emplace_back(Args&&... args) {
+        if (size_ == cap_) reserve(cap_ ? cap_ * 2 : 8);
+        ::new (static_cast<void*>(data_ + size_)) T(std::forward<Args>(args)...);
+        ++size_;
+    }
+
+    void push_back(const T& v) { emplace_back(v); }
+    void push_back(T&& v) { emplace_back(std::move(v)); }
+
+    T& operator[](size_t i) noexcept { return data_[i]; }
+    const T& operator[](size_t i) const noexcept { return data_[i]; }
+    T* begin() noexcept { return data_; }
+    T* end() noexcept { return data_ + size_; }
+    const T* begin() const noexcept { return data_; }
+    const T* end() const noexcept { return data_ + size_; }
+
+private:
+    T* data_ = nullptr;
+    size_t size_ = 0;
+    size_t cap_ = 0;
+};
+
+}

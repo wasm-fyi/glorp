@@ -1,0 +1,40 @@
+{
+  "name": "zorder-bptree-mem64-portable-simd",
+  "category": "Indexing, Search & Information Retrieval",
+  "description": "Bayer UB-Tree (Universal B-Tree) indexing multi-dimensional cubes along Z-order curves in memory64 with exact Z-region jump pruning.",
+  "algorithm": "UB-Tree Z-order B+Tree with Z-region next-jump",
+  "data_structure": "Memory64 B+Tree + arbitrary-dim Z-address BIGMIN",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + wasm-opt -O3 / Binaryen 130 portable SIMD and memory32 lowering",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1561300794386787451"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/indexing/zorder-bptree-mem64"
+}

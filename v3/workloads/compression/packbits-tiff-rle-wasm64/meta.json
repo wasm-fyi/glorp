@@ -1,0 +1,32 @@
+{
+  "description": "Apple/TIFF 6.0 PackBits byte-run-length compressor and decompressor with a 128-byte literal/run lookahead buffer, signed control bytes, NOP handling, and strict buffer-bound checks.",
+  "category": "Compression & Archiving",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-betterC -mcpu=mvp -O3 -flto=full) / native wasm64 target",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5096881986301342524"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "packbits-tiff-rle-wasm64",
+  "derived_from_workload": "v1/compression/packbits-tiff-rle"
+}

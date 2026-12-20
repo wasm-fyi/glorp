@@ -1,0 +1,40 @@
+{
+  "name": "link-cut-splay-tree-wasm64",
+  "category": "Indexing",
+  "description": "Sleator-Tarjan Link-Cut Tree supporting dynamic tree link, cut, root-reorientation (evert), and path-max queries in amortized O(log N).",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint -O3) / native wasm64 target",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.d",
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6012957800650147254"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/indexing/link-cut-splay-tree"
+}

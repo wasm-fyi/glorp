@@ -1,0 +1,34 @@
+{
+  "name": "de-casteljau-bezier-subdiv-wasm64",
+  "description": "Evaluates and adaptively flattens cubic Bezier curves into line segments using flatness tolerance bounds.",
+  "category": "Geometry",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm64 -O3 -mcpu=mvp) + wasm-opt -O3 / native wasm64 target",
+  "opt_profile": "-d:release --opt:speed",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "242840879240555586"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/geometry/de-casteljau-bezier-subdiv"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "horn-schunck-flow-wasm64",
+  "category": "Image Codecs & Processing",
+  "description": "Horn-Schunck dense optical flow solver iteratively minimizing brightness constancy and global flow smoothness over vectorized float grids.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "stb",
+      "version": "master",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11668124070147016212"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/image/horn-schunck-flow"
+}

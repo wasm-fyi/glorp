@@ -1,0 +1,44 @@
+{
+  "name": "cp-clause-learning-lcg-wasm64",
+  "description": "Combines finite-domain CP propagators with CDCL SAT nogood learning by lazily generating Boolean explanation clauses on domain bounds and maintaining watched literals.",
+  "category": "solvers",
+  "algorithm": "Lazy Clause Generation hybrid CP-SAT solver",
+  "data_structure": "Integer-bounds order encoding, explanation clauses and CDCL engine",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -O2 -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue) / native wasm64 target",
+  "opt_profile": "-O2 -std=c++20 -msimd128",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "275877252590609907"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/solvers/cp-clause-learning-lcg"
+}

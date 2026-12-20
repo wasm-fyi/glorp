@@ -1,0 +1,38 @@
+{
+  "name": "quic-frame-varint-wasm64",
+  "description": "Packs and unpacks QUIC transport frames (CRYPTO, STREAM, ACK with ECN counts, MAX_DATA) using 62-bit variable-length integers.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "RFC 9000 QUIC 62-bit variable-length integer and transport frame codec",
+  "data_structure": "2-bit-prefix 1/2/4/8-byte varint encoder and ACK-range/STREAM frame writer",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -Os +sign-ext +nontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "sign-extension",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7478756676489500218"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/serialization/quic-frame-varint"
+}

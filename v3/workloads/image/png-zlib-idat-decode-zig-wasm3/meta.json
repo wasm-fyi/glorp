@@ -1,0 +1,34 @@
+{
+  "name": "png-zlib-idat-decode-zig-wasm3",
+  "description": "Full PNG decoder parsing IHDR/IDAT/IEND chunks, inflating raw DEFLATE zlib streams, and reversing all five PNG scanline prediction filters.",
+  "category": "image",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "zig-std-flate",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11284029552249359346"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/image/png-zlib-idat-decode"
+}

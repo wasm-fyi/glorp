@@ -1,0 +1,53 @@
+{
+  "name": "obmc-overlapped-block-mc-scalar-simde",
+  "category": "Video Codecs & Processing",
+  "description": "Eliminates blocking edges in motion-compensated prediction by blending adjacent block motion predictions.",
+  "algorithm": "Overlapped Block Motion Compensation blender",
+  "data_structure": "Neighbor-MV prediction blocks and raised-cosine masks",
+  "language": "C++",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "stb",
+      "version": "master",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16555548207062421359"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/video/obmc-overlapped-block-mc"
+}

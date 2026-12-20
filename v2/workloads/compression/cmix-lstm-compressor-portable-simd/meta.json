@@ -1,0 +1,37 @@
+{
+  "name": "cmix-lstm-compressor-portable-simd",
+  "category": "Compression & Serialization",
+  "description": "CMIX-style lossless neural byte compressor & roundtrip decompressor in D (-betterC) targeting Wasm 3.0 memory64 and bulk-memory: combines an online hierarchical-softmax byte-level LSTM with truncated BPTT, 8 multi-order sparse hash & match context models in 64-bit linear memory, a context-indexed logistic neural mixer with Secondary Symbol Estimation (APM), and a 32-bit binary arithmetic coder.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 18 (wasm64) + wasm-ld -mwasm64 / Binaryen 130 portable SIMD and memory32 lowering",
+  "opt_profile": "llvm-18",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "simd"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17651576285652899075"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/compression/cmix-lstm-compressor"
+}

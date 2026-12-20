@@ -1,0 +1,47 @@
+{
+  "name": "tsp-lin-kernighan-opt-scalar-simde",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "description": "Improves Euclidean Traveling Salesman tours to within 1% of optimality using variable-depth Lin-Kernighan sequential k-opt kicks.",
+  "algorithm": "Lin-Kernighan k-opt heuristic TSP improver",
+  "data_structure": "Doubly-linked two-level tree tour and neighbor-list don't-look bits",
+  "language": "C++",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-O3 -std=c++20 -msimd128",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11684270275396223349"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/solvers/tsp-lin-kernighan-opt"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "marangoni-thermocapillary-flow-wasm64",
+  "category": "Fluids & Continuum Mechanics",
+  "description": "Simulates hexagonal Benard-Marangoni convection cells driven by temperature-dependent surface tension gradients.",
+  "algorithm": "Thermocapillary Marangoni convection cell solver",
+  "data_structure": "Coupled thermal-fluid free-surface tangential stress",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory) / native wasm64 target",
+  "opt_profile": "-O3 -betterC -mattr=+simd128,+bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11669985215958551472"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/fluids/marangoni-thermocapillary-flow"
+}

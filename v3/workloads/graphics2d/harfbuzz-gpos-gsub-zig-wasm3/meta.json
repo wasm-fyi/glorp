@@ -1,0 +1,36 @@
+{
+  "name": "harfbuzz-gpos-gsub-zig-wasm3",
+  "category": "2D Graphics & Rendering",
+  "description": "OpenType text shaping engine parsing `GSUB` single/ligature/contextual substitutions and `GPOS` pair-adjustment/mark-to-base positioning.",
+  "algorithm": "OpenType GSUB ligature/subst + GPOS kerning",
+  "data_structure": "OTF Script/Feature/Lookup tables + glyph buffer",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseFast",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7188891118509444643"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphics2d/harfbuzz-gpos-gsub"
+}

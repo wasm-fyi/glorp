@@ -1,0 +1,32 @@
+{
+  "description": "Encodes time-series IEEE-754 floats by XORing consecutive values and reusing prior meaningful-bit windows.",
+  "category": "Compression & Archiving",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -mcpu=mvp -Os) / native wasm64 target",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4644902093660430360"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "gorilla-xor-float-wasm64",
+  "derived_from_workload": "v1/compression/gorilla-xor-float"
+}

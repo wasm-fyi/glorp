@@ -1,0 +1,20 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    make
+    rm -f *.o
+
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    make clean
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm3 out.wasm && echo "wasm1: valid"; fi

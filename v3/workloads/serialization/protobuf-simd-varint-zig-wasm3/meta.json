@@ -1,0 +1,36 @@
+{
+  "name": "protobuf-simd-varint-zig-wasm3",
+  "description": "Decodes packed Protobuf int64/uint64 varint arrays in batches using simd128 continuation-bit masks.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "SIMD-accelerated 64-bit Protobuf varint batch decoder",
+  "data_structure": "i8x16.bitmask continuation extractor and i8x16.swizzle byte-gather LUT",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "llvm-20",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11143505848194420177"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/serialization/protobuf-simd-varint"
+}

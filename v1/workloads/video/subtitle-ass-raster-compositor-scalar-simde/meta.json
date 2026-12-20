@@ -1,0 +1,47 @@
+{
+  "name": "subtitle-ass-raster-compositor-scalar-simde",
+  "category": "Video Codecs & Processing",
+  "description": "Rasterizes styled vector karaoke, drop-shadow, and clip-masked ASS subtitles onto video frames.",
+  "algorithm": "Anti-aliased scanline ASS/SSA subtitle blender",
+  "data_structure": "Coverage RLE span buffer and bezier edge-table",
+  "language": "C++",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12349326645387926800"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/video/subtitle-ass-raster-compositor"
+}

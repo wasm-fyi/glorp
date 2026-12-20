@@ -1,0 +1,32 @@
+{
+  "description": "Transforms integers into non-adjacent Fibonacci sums terminated by an `11` bit-sync delimiter for self-synchronizing streams.",
+  "category": "Compression & Archiving",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (--target wasm64 -O1 --safe=yes -> clang 23.1.7 -mcpu=mvp) / native wasm64 target",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17346954683790739423"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "fibonacci-zeckendorf-coder-wasm64",
+  "derived_from_workload": "v1/compression/fibonacci-zeckendorf-coder"
+}

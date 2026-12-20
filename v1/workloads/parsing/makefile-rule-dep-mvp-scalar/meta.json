@@ -1,0 +1,36 @@
+{
+  "name": "makefile-rule-dep-mvp-scalar",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses Makefiles preserving leading-tab recipe lines, `:=`/`?=`/`+=` variable assignments, and automatic `$@`/`$<` expansions.",
+  "algorithm": "POSIX/GNU Makefile target/prerequisite/recipe parser and `$(VAR)` expander",
+  "data_structure": "Tab-significant recipe scanner, pattern-rule `%` matcher, and var table",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none) -> clang 23.1.7 (--target=wasm32 -O3 -mreference-types -msimd128 -mbulk-memory -msign-ext) / scalar MVP profile",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9713190743170526328"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/parsing/makefile-rule-dep"
+}

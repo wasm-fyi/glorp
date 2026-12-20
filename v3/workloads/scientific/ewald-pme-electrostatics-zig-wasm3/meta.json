@@ -1,0 +1,34 @@
+{
+  "name": "ewald-pme-electrostatics-zig-wasm3",
+  "description": "Splits long-range 3D Coulomb interactions into short-range erfc real-space sums and smooth reciprocal-space 3D B-spline FFT convolutions.",
+  "category": "Scientific Computing",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseSmall -mcpu=mvp",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "146168722486325824"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/scientific/ewald-pme-electrostatics"
+}

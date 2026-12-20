@@ -1,0 +1,42 @@
+{
+  "name": "greiner-hormann-clip-wasm64",
+  "category": "2D Graphics & Rendering",
+  "description": "Greiner-Hormann arbitrary concave polygon clipper handling degenerate collinear/vertex intersections via symbolic perturbation.",
+  "algorithm": "Greiner-Hormann polygon clip + perturbation",
+  "data_structure": "Circular doubly-linked vertex rings + alpha/entry flags",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -Oz -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue) + wasm-opt -Oz / native wasm64 target",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15446970262573824452"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/graphics2d/greiner-hormann-clip"
+}

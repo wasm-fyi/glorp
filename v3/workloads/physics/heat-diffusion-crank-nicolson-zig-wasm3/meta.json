@@ -1,0 +1,36 @@
+{
+  "name": "heat-diffusion-crank-nicolson-zig-wasm3",
+  "category": "Physics & Simulation",
+  "description": "Integrates anisotropic heat conduction across composite materials unconditionally stably at large timesteps.",
+  "algorithm": "Implicit Crank-Nicolson parabolic thermal solver",
+  "data_structure": "Red-Black SOR/CG stencil over 2D/3D thermal grid",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseFast -mcpu=generic+simd128+bulk_memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4392761900908007599"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/physics/heat-diffusion-crank-nicolson"
+}

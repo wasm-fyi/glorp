@@ -1,0 +1,34 @@
+{
+  "name": "feast-contour-eigen-wasm64",
+  "description": "Isolates all eigenvalues within an arbitrary spectral interval [a, b] using Cauchy contour integration and subspace projection.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3) / native wasm64 target",
+  "opt_profile": "-O3 -betterC -mcpu=mvp",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12387117280494284445"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/linalg/feast-contour-eigen"
+}

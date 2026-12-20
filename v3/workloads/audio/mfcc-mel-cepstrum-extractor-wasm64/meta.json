@@ -1,0 +1,42 @@
+{
+  "name": "mfcc-mel-cepstrum-extractor-wasm64",
+  "description": "Extracts 13-dimensional Mel-Frequency Cepstral Coefficients from live audio frames for speech and timbre ML.",
+  "category": "Audio & DSP",
+  "algorithm": "Mel-filterbank + log-energy + DCT-II MFCC",
+  "data_structure": "Triangular Mel weight matrix and 13-bin DCT output",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -O3 -msimd128 -fno-exceptions -mbulk-memory) / native wasm64 target",
+  "opt_profile": "-O3 -msimd128 -fno-exceptions",
+  "complexity": "medium",
+  "upstream": {
+    "name": "kissfft",
+    "version": "131.1.0",
+    "repository": "https://github.com/mborgerding/kissfft",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "multi-value",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5450263701321237741"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/audio/mfcc-mel-cepstrum-extractor"
+}

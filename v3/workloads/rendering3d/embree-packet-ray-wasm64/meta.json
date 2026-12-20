@@ -1,0 +1,42 @@
+{
+  "name": "embree-packet-ray-wasm64",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Embree-inspired 4-ray coherent packet tracer intersecting 4 primary/shadow rays simultaneously against shared triangle vertices using SIMD128.",
+  "algorithm": "4-ray coherent SIMD128 packet M\u00f6ller-Trumbore",
+  "data_structure": "4-ray SOA bundle + SIMD128 determinant/bary test",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint,+reference-types,+multivalue -O3) / native wasm64 target",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4436956069139449143"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/rendering3d/embree-packet-ray"
+}

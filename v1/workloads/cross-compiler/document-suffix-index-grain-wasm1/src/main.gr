@@ -1,0 +1,103 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds a suffix automaton for symbolized document blocks and checks streaming substring membership.
+let trans = Array.make(24576, 0)
+let links = Array.make(3072, 0)
+let lengths = Array.make(3072, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut document = 0
+  while (document < 26) {
+    let mut i = 0
+    while (i < 24576) {
+      Array.set(i, 0, trans)
+      i = i + 1
+    }
+    Array.set(1, 0, links)
+    Array.set(1, 0, lengths)
+    let mut used = 2
+    let mut last = 1
+    let mut pos = 0
+    while (pos < 1440) {
+      let mut symbol = (pos * 31 + quot(pos, 13) * 19 + document * (pos % 37)) % 8
+      let mut fresh = used
+      used = used + 1
+      Array.set(fresh, lengths[last] + 1, lengths)
+      let mut cursor = last
+      let mut updating = 1
+      while (cursor > 0 && updating > 0) {
+        let mut edge = 8 * cursor + symbol
+        if (trans[edge] == 0) {
+          Array.set(edge, fresh, trans)
+          cursor = links[cursor]
+        } else {
+          updating = 0
+        }
+      }
+      if (cursor == 0) {
+        Array.set(fresh, 1, links)
+      } else {
+        let mut target = trans[8 * cursor + symbol]
+        if (lengths[cursor] + 1 == lengths[target]) {
+          Array.set(fresh, target, links)
+        } else {
+          let mut copy = used
+          used = used + 1
+          Array.set(copy, lengths[cursor] + 1, lengths)
+          Array.set(copy, links[target], links)
+          i = 0
+          while (i < 8) {
+            Array.set(8 * copy + i, trans[8 * target + i], trans)
+            i = i + 1
+          }
+          updating = 1
+          while (cursor > 0 && updating > 0) {
+            let mut edge = 8 * cursor + symbol
+            if (trans[edge] == target) {
+              Array.set(edge, copy, trans)
+              cursor = links[cursor]
+            } else {
+              updating = 0
+            }
+          }
+          Array.set(target, copy, links)
+          Array.set(fresh, copy, links)
+        }
+      }
+      last = fresh
+      pos = pos + 1
+    }
+    let mut query_id = 0
+    while (query_id < 512) {
+      let mut origin = (query_id * 71 + document * 29) % 1384
+      let mut size = 3 + (query_id * 31 + document * 21) % 53
+      let mut state = 1
+      let mut matched = 0
+      while (matched < size && state > 0) {
+        pos = origin + matched
+        let mut symbol = (pos * 31 + quot(pos, 13) * 19 + document * (pos % 37)) % 8
+        if (query_id % 3 == 0 && matched == quot(size, 2)) {
+          symbol = (symbol + 3) % 8
+        }
+        state = trans[8 * state + symbol]
+        if (state > 0) {
+          matched = matched + 1
+        }
+      }
+      digest = mix(digest, matched)
+      query_id = query_id + 1
+    }
+    document = document + 1
+  }
+  return digest
+}

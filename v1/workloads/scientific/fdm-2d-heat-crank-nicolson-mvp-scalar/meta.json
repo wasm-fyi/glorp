@@ -1,0 +1,36 @@
+{
+  "name": "fdm-2d-heat-crank-nicolson-mvp-scalar",
+  "category": "Scientific Computing",
+  "description": "Solves the 2D transient heat diffusion equation unconditionally stably via Peaceman-Rachford Alternating Direction Implicit splitting.",
+  "algorithm": "2D Crank-Nicolson ADI finite-difference heat",
+  "data_structure": "2D temperature grid with alternating x/y Thomas tridiagonal sweeps",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint) / scalar MVP profile",
+  "opt_profile": "-O3 -betterC -mattr=+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13625327868849193706"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/scientific/fdm-2d-heat-crank-nicolson"
+}

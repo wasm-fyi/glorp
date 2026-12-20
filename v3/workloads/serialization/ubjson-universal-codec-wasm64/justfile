@@ -1,0 +1,24 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    nim c --cpu:wasm64 --os:standalone --mm:none --noMain --compileOnly --nimcache:.nimcache -d:release src/main.nim
+    /opt/homebrew/opt/llvm/bin/clang --target=wasm64 -O3 -mcpu=mvp -mno-sign-ext -mno-bulk-memory -mno-mutable-globals -mno-nontrapping-fptoint -mno-reference-types -mno-multivalue -fno-builtin -nostdlib -I"$(nim dump 2>&1 | grep '/lib$' | head -n 1)" -I../../../../shared/wasm_shim -I../../../../shared/wasm_shim/include -c .nimcache/*.c src/glorp64_shim.c
+    /opt/homebrew/bin/wasm-ld -mwasm64 --no-entry --export=benchmark --gc-sections --strip-all *.o -o out.wasm
+    rm -rf .nimcache
+    find . -maxdepth 1 -name '*.o' -delete
+
+    wasm-tools validate --features=wasm3 out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf .nimcache out.wasm
+    find . -maxdepth 1 -name '*.o' -delete
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm3 out.wasm && echo "wasm1: valid"; fi

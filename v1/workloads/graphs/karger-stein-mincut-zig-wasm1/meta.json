@@ -1,0 +1,36 @@
+{
+  "name": "karger-stein-mincut-zig-wasm1",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Estimates global minimum cuts via Karger-Stein recursive contraction down to n/sqrt(2) vertices with repeated independent trials.",
+  "algorithm": "Karger-Stein recursive randomized min-cut",
+  "data_structure": "Weighted edge-contraction multigraph and binary-branching recursion",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseFast +simd128,+bulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6368730950240891291"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphs/karger-stein-mincut"
+}

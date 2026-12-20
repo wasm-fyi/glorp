@@ -1,0 +1,34 @@
+{
+  "name": "html5-token-state-wasm64",
+  "description": "Executes WHATWG HTML5 tokenization rules handling RAWTEXT/RCDATA `<script>`/`<textarea>` transitions and character references.",
+  "category": "Text, Parsing & Lexing",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3 / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14438542930031941969"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/parsing/html5-token-state"
+}

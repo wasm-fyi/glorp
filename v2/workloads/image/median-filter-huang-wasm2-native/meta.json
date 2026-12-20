@@ -1,0 +1,34 @@
+{
+  "name": "median-filter-huang-wasm2-native",
+  "description": "Huang's constant-time sliding-histogram 5x5 and 7x7 median filter removing salt-and-pepper noise without sorting neighborhood windows.",
+  "category": "Image & Media Processing",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 -> clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp) / native Wasm 2.0 target",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11032982604940348374"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/image/median-filter-huang"
+}

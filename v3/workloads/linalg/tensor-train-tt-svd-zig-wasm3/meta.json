@@ -1,0 +1,36 @@
+{
+  "name": "tensor-train-tt-svd-zig-wasm3",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Avoids the curse of dimensionality by decomposing high-order tensors into a linear chain of low-rank 3D cores via sequential SVD.",
+  "algorithm": "Tensor-Train (TT-SVD) MPS decomposition",
+  "data_structure": "Chain of 3-way TT-core tensors and sequential SVD truncations",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseFast +simd128,+bulk-memory",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10162826509123178537"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/tensor-train-tt-svd"
+}

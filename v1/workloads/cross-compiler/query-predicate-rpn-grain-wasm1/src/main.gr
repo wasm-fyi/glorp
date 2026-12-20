@@ -1,0 +1,98 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Interprets signed comparisons and nullable three-valued predicates over batched observation records.
+let instructions = Array.make(9, 0)
+let stack_state = Array.make(9, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut query_id = 0
+  while (query_id < 42) {
+    Array.set(0, 0, instructions)
+    Array.set(1, 1, instructions)
+    Array.set(2, 4 + query_id % 2, instructions)
+    Array.set(3, 2, instructions)
+    Array.set(4, 3, instructions)
+    Array.set(5, 5 - query_id % 2, instructions)
+    Array.set(6, 4 + quot(query_id, 2) % 2, instructions)
+    Array.set(7, 6, instructions)
+    Array.set(8, 6 + query_id % 2, instructions)
+    let mut row = 0
+    let mut matches = 0
+    let mut nulls = 0
+    while (row < 4096) {
+      let mut index = 0
+      let mut depth = 0
+      while (index < 9) {
+        let mut opcode = instructions[index]
+        if (opcode < 4) {
+          let mut sample = (row * (53 + opcode * 11) + quot(row, 19) * 17 + query_id * 23) % 251
+          let mut missing = (row * (31 + opcode * 4) + query_id * 13) % 37
+          let mut limit = 61 + (query_id * 11 + opcode * 31) % 119
+          let mut value = 2
+          if (missing > 4) {
+            value = 0
+            if (sample > limit) {
+              value = 1
+            }
+          }
+          Array.set(depth, value, stack_state)
+          depth = depth + 1
+        } else if (opcode < 6) {
+          let mut left = stack_state[depth - 2]
+          let mut right = stack_state[depth - 1]
+          let mut value = 2
+          if (opcode == 4) {
+            if (left == 0 || right == 0) {
+              value = 0
+            } else if (left == 1 && right == 1) {
+              value = 1
+            }
+          } else {
+            if (left == 1 || right == 1) {
+              value = 1
+            } else if (left == 0 && right == 0) {
+              value = 0
+            }
+          }
+          depth = depth - 1
+          Array.set(depth - 1, value, stack_state)
+        } else if (opcode == 6) {
+          let mut value = stack_state[depth - 1]
+          if (value < 2) {
+            Array.set(depth - 1, 1 - value, stack_state)
+          }
+        } else {
+          let mut value = stack_state[depth - 1]
+          if (value == 2) {
+            Array.set(depth - 1, 0, stack_state)
+          }
+        }
+        let mut observed = stack_state[0]
+        if (index == 8) {
+          if (observed == 1) {
+            matches = matches + 1
+            digest = mix(digest, row)
+          } else if (observed == 2) {
+            nulls = nulls + 1
+          }
+        }
+        index = index + 1
+      }
+      row = row + 1
+    }
+    digest = mix(digest, matches)
+    digest = mix(digest, nulls)
+    query_id = query_id + 1
+  }
+  return digest
+}

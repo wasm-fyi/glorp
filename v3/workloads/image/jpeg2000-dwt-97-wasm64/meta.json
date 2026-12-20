@@ -1,0 +1,48 @@
+{
+  "name": "jpeg2000-dwt-97-wasm64",
+  "category": "Image Codecs & Processing",
+  "description": "JPEG 2000 lifting-scheme 2D Discrete Wavelet Transform implementing irreversible CDF 9/7 and reversible 5/3 subband decomposition via SIMD128.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -Os +simd128 +bulk-memory +sign-ext +nontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "stb",
+      "version": "master",
+      "repository": "https://github.com/nothings/stb",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7675600757730435724"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/image/jpeg2000-dwt-97"
+}

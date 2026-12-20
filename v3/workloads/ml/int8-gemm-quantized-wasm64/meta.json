@@ -1,0 +1,33 @@
+{
+  "name": "int8-gemm-quantized-wasm64",
+  "category": "Machine Learning Inference",
+  "description": "3-layer quantized int8 MLP inference with SIMD128 i32x4.dot_i16x8_s GEMM, residual skip connections, ReLU6 clamping, and fixed-point requantization",
+  "language": "C++",
+  "compiler": "clang++ 22 (LLVM wasm64 -O3 -msimd128) / native wasm64 target",
+  "source": "src/main.cpp",
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3959039033"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/ml/int8-gemm-quantized"
+}

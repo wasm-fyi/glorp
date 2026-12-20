@@ -1,0 +1,74 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates.
+let terms = Array.make(2048, 0)
+let required = Array.make(64, 0)
+let seen = Array.make(64, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut volume = 0
+  while (volume < 26) {
+    let mut pos = 0
+    while (pos < 2048) {
+      Array.set(pos, (pos * 23 + quot(pos, 11) * 73 + volume * 19 + quot(pos, 91) * volume) % 64, terms)
+      pos = pos + 1
+    }
+    let mut request = 0
+    while (request < 80) {
+      let mut term = 0
+      while (term < 64) {
+        Array.set(term, 0, required)
+        Array.set(term, 0, seen)
+        term = term + 1
+      }
+      let mut remaining = 5 + request % 11
+      let mut size = remaining
+      let mut keyword = 0
+      while (keyword < size) {
+        term = (request * 137 + keyword * 71 + quot(keyword, 3) * 31 + volume * 97) % 64
+        Array.set(term, required[term] + 1, required)
+        keyword = keyword + 1
+      }
+      let mut left = 0
+      let mut right = 0
+      let mut best = 2049
+      let mut earliest = 2048
+      while (right < 2048) {
+        term = terms[right]
+        if (seen[term] < required[term]) {
+          remaining = remaining - 1
+        }
+        Array.set(term, seen[term] + 1, seen)
+        while (remaining == 0) {
+          let mut length = right - left + 1
+          if (length < best) {
+            best = length
+            earliest = left
+          }
+          term = terms[left]
+          Array.set(term, seen[term] - 1, seen)
+          if (seen[term] < required[term]) {
+            remaining = remaining + 1
+          }
+          left = left + 1
+        }
+        right = right + 1
+      }
+      digest = mix(digest, earliest)
+      digest = mix(digest, best)
+      request = request + 1
+    }
+    volume = volume + 1
+  }
+  return digest
+}

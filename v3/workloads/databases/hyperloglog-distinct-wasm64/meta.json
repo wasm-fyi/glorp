@@ -1,0 +1,34 @@
+{
+  "name": "hyperloglog-distinct-wasm64",
+  "description": "HyperLogLog++ distinct cardinality estimator supporting sparse-to-dense promotion, bias-corrected small-range estimation, and monoid union.",
+  "category": "Databases & Storage Engines",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -Oz -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7075237269595666056"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/databases/hyperloglog-distinct"
+}

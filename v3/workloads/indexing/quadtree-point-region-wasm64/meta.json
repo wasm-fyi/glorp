@@ -1,0 +1,34 @@
+{
+  "name": "quadtree-point-region-wasm64",
+  "description": "Point-Region Quadtree spatial index indexing 2D coordinates with capacity-4 leaf splitting and pruned circle/rectangle range scans.",
+  "category": "Indexing & Full-Text Search",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13473680887372843977"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/indexing/quadtree-point-region"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "poisson-seamless-clone-wasm64",
+  "category": "Image Codecs & Processing",
+  "description": "P\u00e9rez Poisson gradient-domain seamless image cloning engine solving the discrete 2D Poisson equation via 2-level multigrid warm-start and SIMD128 Red-Black SOR over masked normal and mixed-gradient fields.",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O2 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "stb",
+    "version": "master",
+    "repository": "https://github.com/nothings/stb",
+    "license": "MIT OR Unlicense"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14088154455061835346"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/image/poisson-seamless-clone"
+}

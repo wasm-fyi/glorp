@@ -1,0 +1,36 @@
+{
+  "name": "symmetric-syrk-update-zig-wasm3",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Computes only the lower triangular half of C = alpha*A*A^T + beta*C via symmetric tile scheduling.",
+  "algorithm": "Blocked SYRK symmetric rank-k update",
+  "data_structure": "Upper/lower triangular tile scheduler and panel scratchpad",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseFast +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15207473756080644355"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/symmetric-syrk-update"
+}

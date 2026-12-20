@@ -1,0 +1,36 @@
+{
+  "name": "nonnegative-matrix-nmf-zig-wasm3",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Factors non-negative count matrices V ~ W*H using Hierarchical Alternating Least Squares (HALS) and KL-divergence updates.",
+  "algorithm": "HALS & multiplicative-update NMF",
+  "data_structure": "Low-rank non-negative W and H factor matrices",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseSmall +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14996385396834964199"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/nonnegative-matrix-nmf"
+}

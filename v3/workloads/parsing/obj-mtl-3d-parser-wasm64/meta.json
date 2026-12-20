@@ -1,0 +1,38 @@
+{
+  "name": "obj-mtl-3d-parser-wasm64",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses Wavefront `.obj` vertex/normal/UV streams and negative-indexed polygon faces using `simd128` line-end scanning.",
+  "algorithm": "Wavefront `.obj` / `.mtl` mesh face-index (`v/vt/vn`) parser via simd128",
+  "data_structure": "`simd128` newline scanner, negative relative-index resolver, and float parser",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 / LLVM 23.1.7 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 +simd128 +multi-value) / native wasm64 target",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6866089369488989008"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/parsing/obj-mtl-3d-parser"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "linear-radial-gradient-wasm2-native",
+  "description": "2D vector gradient rasterizer evaluating linear, focal two-circle radial, and angular conic gradients with pad, reflect, and repeat spread modes.",
+  "category": "2D Graphics & Rasterization",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O2 -mcpu=mvp, nostdlib) / native Wasm 2.0 target",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12530748138755115492"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/graphics2d/linear-radial-gradient"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "simd-filter-scan-wasm64",
+  "category": "Databases & Query Engines",
+  "description": "Vectorized columnar table scan evaluating compound range predicates via SIMD128 bitmasks and emitting compact selection-vector indices.",
+  "algorithm": "SIMD128 vectorized predicate + selection vector",
+  "data_structure": "Aligned 1024-row column chunks + u16 selection vector",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.3",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15667892108181911774"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/databases/simd-filter-scan"
+}

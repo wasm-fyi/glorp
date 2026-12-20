@@ -1,0 +1,34 @@
+{
+  "name": "collision-filter-bitmask-pair-wasm64",
+  "description": "Filters non-colliding articulated ragdoll limbs and trigger layers before narrowphase intersection runs.",
+  "category": "Physics & Simulation",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -mcpu=mvp -O2 --release) + wasm-opt --mvp-features -O2 / native wasm64 target",
+  "opt_profile": "-O2 -betterC",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8120517596421163220"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/physics/collision-filter-bitmask-pair"
+}

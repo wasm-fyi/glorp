@@ -1,0 +1,24 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    nim c --cpu:wasm32 --os:standalone --mm:none --noMain --compileOnly --nimcache:.nimcache -d:release --opt:speed src/main.nim
+    /opt/homebrew/opt/llvm/bin/clang --target=wasm32 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmutable-globals -mmultivalue -mreference-types -O3 -mcpu=mvp -fno-builtin -nostdlib -I"$(nim dump 2>&1 | grep '/lib$' | head -n 1)" -I../../../../shared/wasm_shim -I../../../../shared/wasm_shim/include -c .nimcache/*.c ../../../../shared/wasm_shim/glorp_shim.c ../../../../shared/wasm_shim/glorp_math_fmt.c
+    /opt/homebrew/bin/wasm-ld --no-entry --export=benchmark --gc-sections --strip-all *.o -o out.wasm
+    wasm-opt --enable-simd --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals --enable-multivalue --enable-reference-types -O3 out.wasm -o out.wasm
+    rm -rf .nimcache
+    find . -maxdepth 1 -name '*.o' -delete
+
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf .nimcache out.wasm
+    find . -maxdepth 1 -name '*.o' -delete
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm2 out.wasm && echo "wasm1: valid"; fi

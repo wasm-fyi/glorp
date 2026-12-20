@@ -1,0 +1,42 @@
+{
+  "name": "poisson-disk-bridson-wasm64",
+  "description": "Bridson's linear-time 2D Poisson-Disk blue-noise sampler generating uniformly spaced stipple/foliage distributions.",
+  "category": "2D Graphics & Rendering",
+  "algorithm": "Bridson O(N) spatial-grid Poisson-disk sampler",
+  "data_structure": "Cell-size r/sqrt(2) background grid + active list",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (wasm64 --use-stdlib=no -Os) -> clang 23.1.7 (-Os +simd128 +bulk-memory +sign-ext +nontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "c3-Os-freestanding",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5624047365003321592"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphics2d/poisson-disk-bridson"
+}

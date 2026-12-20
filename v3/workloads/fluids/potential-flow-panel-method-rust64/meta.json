@@ -1,0 +1,68 @@
+{
+  "name": "potential-flow-panel-method-rust64",
+  "description": "Computes inviscid lift coefficients and surface pressure distributions around single- and multi-element airfoils using the Hess-Smith 2D source/vortex panel method with collocation influence matrices and Kutta trailing-edge conditions.",
+  "category": "Fluids",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (b940084d7 2026-09-28), Cargo build-std, and LLD 23.1.7",
+  "opt_profile": "release -C opt-level=3",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "nalgebra",
+      "version": "0.33.3",
+      "repository": "https://github.com/dimforge/nalgebra",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    },
+    {
+      "name": "Rust compiler-builtins",
+      "version": "0.1.160",
+      "repository": "https://github.com/rust-lang/compiler-builtins",
+      "license": "MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0)",
+      "license_files": [
+        "Rust-compiler-builtins-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3499194954572991481"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/fluids/potential-flow-panel-method"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "powell-conjugate-dir-zig-wasm1",
+  "description": "Minimizes smooth black-box functions without derivatives by updating conjugate search directions via Brent golden-section line searches.",
+  "category": "solvers",
+  "algorithm": "Powell direction-set derivative-free solver",
+  "data_structure": "Orthonormal conjugate direction basis and Brent 1D line minimizer",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseSmall +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13295566453920613801"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/solvers/powell-conjugate-dir"
+}

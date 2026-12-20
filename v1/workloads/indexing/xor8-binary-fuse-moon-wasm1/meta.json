@@ -1,0 +1,47 @@
+{
+  "name": "xor8-binary-fuse-moon-wasm1",
+  "category": "Indexing",
+  "description": "Binary Fuse 8-bit static membership filter solving a segmented banded linear system via hypergraph peeling with <9 bits per key.",
+  "algorithm": "3-wise/4-wise Binary Fuse 8-bit static filter",
+  "data_structure": "Segmented hypergraph peeling stack + u8 fingerprint array",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+  "opt_profile": "moon-release-wasm",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3637746047"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/indexing/xor8-binary-fuse"
+}

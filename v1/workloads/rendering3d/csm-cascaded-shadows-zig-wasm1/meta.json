@@ -1,0 +1,36 @@
+{
+  "name": "csm-cascaded-shadows-zig-wasm1",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "4-cascade Cascaded Shadow Maps (CSM) renderer stabilizing shadow edges with world-texel snapping and smooth inter-cascade transitions.",
+  "algorithm": "4-cascade CSM + texel-snapped ortho + blend",
+  "data_structure": "4 logarithmic-linear split frustums + PCF dither",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11729979250791067752"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/rendering3d/csm-cascaded-shadows"
+}

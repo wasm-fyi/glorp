@@ -1,0 +1,41 @@
+{
+  "name": "hllc-shock-tube-solver-wasm64",
+  "description": "Resolves sharp contact discontinuities and strong blast waves cleanly in 1D shock-tube tests (Sod, 123 rarefaction, blast, Woodward-Colella) and 2D Strang-split compressible Euler detonation using the HLLC approximate Riemann solver with MUSCL-Hancock slope limiting.",
+  "category": "Fluid Dynamics & PDEs",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm64 -Os -msimd128 -mbulk-memory) + wasm-opt -Os / native wasm64 target",
+  "opt_profile": "-d:release --opt:size",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "multi-value",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "866693628094147851"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/fluids/hllc-shock-tube-solver"
+}

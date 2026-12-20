@@ -1,0 +1,42 @@
+{
+  "name": "spgemm-gustavson-merge-wasm64",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Computes exact sparse matrix-matrix products C = A*B via symbolic two-pass row counting and dense SPA column merging.",
+  "algorithm": "Gustavson row-wise sparse matrix multiplication",
+  "data_structure": "Dual CSR matrices and sparse accumulator SPA marker array",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O3 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3502272567310463205"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/linalg/spgemm-gustavson-merge"
+}

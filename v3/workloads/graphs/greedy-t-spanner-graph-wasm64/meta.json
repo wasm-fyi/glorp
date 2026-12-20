@@ -1,0 +1,42 @@
+{
+  "name": "greedy-t-spanner-graph-wasm64",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Prunes dense Euclidean/metric graphs down to sparse t-spanners preserving all pairwise shortest paths within factor t.",
+  "algorithm": "Althofer greedy (2k-1)-spanner builder",
+  "data_structure": "Sorted edge list and bounded-cutoff incremental Dijkstra check",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types -mmutable-globals) / native wasm64 target",
+  "opt_profile": "-Os -msimd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13101351353905456861"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/graphs/greedy-t-spanner-graph"
+}

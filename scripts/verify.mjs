@@ -71,7 +71,7 @@ async function runCheck(cmd, args, opts = {}) {
       code: err.code ?? err.signal ?? 1,
       exited: typeof err.code === 'number' && !err.killed,
       stdout: err.stdout ?? '',
-      stderr: err.stderr || (err.killed ? `timed out after ${opts.timeout} ms` : err.message) || '',
+      stderr: err.stderr || (err.killed ? `timed out after ${opts.timeout} ms` : err.stdout || err.message) || '',
     };
   }
 }

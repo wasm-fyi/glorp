@@ -1,0 +1,29 @@
+#pragma once
+
+namespace std {
+template <typename T>
+class numeric_limits {
+public:
+    static constexpr bool is_specialized = false;
+    static constexpr T min() noexcept { return T(); }
+    static constexpr T max() noexcept { return T(); }
+    static constexpr T infinity() noexcept { return T(); }
+};
+
+template <>
+class numeric_limits<double> {
+public:
+    static constexpr bool is_specialized = true;
+    static constexpr double min() noexcept { return 2.2250738585072014e-308; }
+    static constexpr double max() noexcept { return 1.7976931348623157e+308; }
+    static constexpr double infinity() noexcept { return __builtin_huge_val(); }
+};
+
+template <>
+class numeric_limits<int32_t> {
+public:
+    static constexpr bool is_specialized = true;
+    static constexpr int32_t min() noexcept { return (-2147483647 - 1); }
+    static constexpr int32_t max() noexcept { return 2147483647; }
+};
+}

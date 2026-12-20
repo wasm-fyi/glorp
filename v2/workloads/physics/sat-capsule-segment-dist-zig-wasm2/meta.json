@@ -1,0 +1,34 @@
+{
+  "name": "sat-capsule-segment-dist-zig-wasm2",
+  "description": "Computes exact shortest distance and contact normals between moving 3D capsules without iterative support search.",
+  "category": "Physics",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), portable Wasm 2.0 profile",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17719127726028405397"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/physics/sat-capsule-segment-dist"
+}

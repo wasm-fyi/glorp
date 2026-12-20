@@ -1,0 +1,38 @@
+{
+  "name": "xml-simd128-scanner-wasm64",
+  "category": "Text, Parsing & Lexing",
+  "description": "Locates XML tag, CDATA, and entity boundaries via simd128 masks and constructs a compact zero-copy slice DOM.",
+  "algorithm": "SIMD </>/& XML structural scanner and zero-copy slice DOM",
+  "data_structure": "i8x16 delimiter bitmask scanner and bulk-memory entity-decoded slice pool",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm64 -O3 -msimd128 -mbulk-memory) + wasm-opt -O3 / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14446494804943601349"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/parsing/xml-simd128-scanner"
+}

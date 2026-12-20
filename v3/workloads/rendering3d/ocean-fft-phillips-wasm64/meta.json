@@ -1,0 +1,42 @@
+{
+  "name": "ocean-fft-phillips-wasm64",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Tessendorf spectral ocean wave synthesizer generating animated Gerstner-like choppy wave heightfields and foam Jacobians via 2D FFT (SIMD128).",
+  "algorithm": "Tessendorf 2D FFT Phillips ocean wave spectrum",
+  "data_structure": "2D radix-2 IFFT height + choppy (Dx,Dz) + Jacobian",
+  "language": "C++",
+  "compiler": "clang++ 23 (LLVM wasm64 -std=c++20 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "kissfft",
+    "version": "131.1.0",
+    "repository": "https://github.com/mborgerding/kissfft",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11694319407896708834"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/rendering3d/ocean-fft-phillips"
+}

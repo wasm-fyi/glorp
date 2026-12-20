@@ -1,0 +1,40 @@
+{
+  "name": "splade-sparse-neural-portable-simd",
+  "category": "Indexing & Data Structures",
+  "description": "SPLADE learned sparse neural retrieval engine executing impact-ordered dot-product scoring over neural term-expanded posting lists.",
+  "algorithm": "Learned sparse neural term-expansion inverted idx",
+  "data_structure": "Quantized u8 learned weights + Block-Max WAND scorer",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23 (wasm64, simd128) / Binaryen 130 portable SIMD and memory32 lowering",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16143263906855910371"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/indexing/splade-sparse-neural"
+}

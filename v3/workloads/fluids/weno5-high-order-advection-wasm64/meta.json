@@ -1,0 +1,41 @@
+{
+  "name": "weno5-high-order-advection-wasm64",
+  "category": "Fluids & Physics",
+  "description": "Captures razor-sharp shock fronts and shear interfaces without Gibbs oscillations using 5th-order WENO stencils.",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release --opt:speed) -> clang 23.1.7 (--target=wasm64 -O3 -msimd128 -mbulk-memory) + wasm-opt -O3 / native wasm64 target",
+  "opt_profile": "-d:release --opt:speed -t:-msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17781375054786052154"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/fluids/weno5-high-order-advection"
+}

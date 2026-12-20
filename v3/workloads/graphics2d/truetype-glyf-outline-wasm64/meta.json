@@ -1,0 +1,34 @@
+{
+  "name": "truetype-glyf-outline-wasm64",
+  "description": "TrueType SFNT font parser decoding `head`, `hhea`, `maxp`, `hmtx`, `loca`, and `glyf` simple/composite outlines with implied on-curve midpoints.",
+  "category": "2D Graphics & Layout",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm64 -O3 -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11649989300093846997"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/graphics2d/truetype-glyf-outline"
+}

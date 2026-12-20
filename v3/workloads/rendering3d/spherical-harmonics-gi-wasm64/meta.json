@@ -1,0 +1,42 @@
+{
+  "name": "spherical-harmonics-gi-wasm64",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "3rd-order Spherical Harmonics (9-coefficient) diffuse GI probe baker and runtime trilinear irradiance evaluator.",
+  "algorithm": "Order-3 SH (9-coef) irradiance probe grid",
+  "data_structure": "3D probe grid + 9xRGB SH coeffs + trilinear blend",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release -d:danger) -> clang 23.1.7 (--target=wasm64 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10545587421942014722"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/rendering3d/spherical-harmonics-gi"
+}

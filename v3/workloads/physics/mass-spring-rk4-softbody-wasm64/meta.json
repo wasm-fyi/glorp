@@ -1,0 +1,38 @@
+{
+  "name": "mass-spring-rk4-softbody-wasm64",
+  "category": "Physics & Simulation",
+  "description": "Simulates volumetric soft cubes and cushions using vectorized structural, shear, and bending spring forces.",
+  "algorithm": "Structural/shear/bend 3D mass-spring lattice",
+  "data_structure": "SoA particle positions, velocities, and spring indices",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --opt:speed --mm:none) -> clang 23.1.7 (--target=wasm64 -O3 -msimd128) / native wasm64 target",
+  "opt_profile": "-d:danger --opt:speed -t:-msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16993648380589058814"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/physics/mass-spring-rk4-softbody"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "multiphysics-ode-pde-suite-wasm64",
+  "category": "Scientific Computing",
+  "description": "Runs a multi-domain scientific computing benchmark uniting P1 finite-element PDE assembly, stiff Radau chemical kinetics, Chudnovsky arbitrary precision, and Clifford quantum simulation.",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 llc (-O3 --target wasm64 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +reference-types +multivalue) / native wasm64 target",
+  "opt_profile": "-O3 --target wasm32 +simd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16045704073801613430"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/scientific/multiphysics-ode-pde-suite"
+}

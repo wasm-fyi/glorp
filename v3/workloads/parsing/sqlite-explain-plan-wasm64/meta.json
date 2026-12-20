@@ -1,0 +1,38 @@
+{
+  "name": "sqlite-explain-plan-wasm64",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses SQLite DDL schema statements extracting column affinities, composite primary keys, foreign-key actions, and index defs.",
+  "algorithm": "SQLite CREATE TABLE DDL constraint extractor and schema catalog",
+  "data_structure": "Column/table constraint AST (PRIMARY KEY, FOREIGN KEY, CHECK, GENERATED)",
+  "language": "C",
+  "compiler": "clang 20.1.8 (--target=wasm64 -O3 -std=c11 -msimd128 -mreference-types) / native wasm64 target",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14137043402707139651"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/parsing/sqlite-explain-plan"
+}

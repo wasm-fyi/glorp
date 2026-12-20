@@ -1,0 +1,72 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Reassembles overlapping out-of-order byte ranges with contiguous delivery and duplicate tracking.
+let received = Array.make(4096, 0)
+let payload_bytes = Array.make(4096, 0)
+let burst_order = Array.make(256, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut stream_id = 0
+  while (stream_id < 32) {
+    let mut pos = 0
+    while (pos < 4096) {
+      Array.set(pos, 0, received)
+      Array.set(pos, 0, payload_bytes)
+      pos = pos + 1
+    }
+    let mut item = 0
+    while (item < 256) {
+      Array.set(item, (73 * item + stream_id * 31) % 256, burst_order)
+      item = item + 1
+    }
+    item = 0
+    let mut delivered = 0
+    let mut duplicates = 0
+    while (item < 256) {
+      let mut fragment = burst_order[item]
+      let mut base = fragment * 16
+      let mut size = 16 + (fragment * 17 + stream_id * 13) % 27
+      if (base + size > 4096) {
+        size = 4096 - base
+      }
+      let mut local_pos = 0
+      while (local_pos < size) {
+        pos = base + local_pos
+        if (received[pos] == 1) {
+          duplicates = duplicates + 1
+        } else {
+          Array.set(pos, 1, received)
+          Array.set(pos, (pos * 193 + quot(pos, 19) * 173 + stream_id * 13) % 251, payload_bytes)
+        }
+        local_pos = local_pos + 1
+      }
+      let mut open_stream = 1
+      let mut flushed = 0
+      while (delivered < 4096 && open_stream > 0) {
+        if (received[delivered] == 1) {
+          digest = mix(digest, payload_bytes[delivered])
+          delivered = delivered + 1
+          flushed = flushed + 1
+        } else {
+          open_stream = 0
+        }
+      }
+      digest = mix(digest, flushed)
+      item = item + 1
+    }
+    digest = mix(digest, delivered)
+    digest = mix(digest, duplicates)
+    stream_id = stream_id + 1
+  }
+  return digest
+}

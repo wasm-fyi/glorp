@@ -1,0 +1,34 @@
+{
+  "name": "suurballe-disjoint-paths-wasm64",
+  "description": "Finds two edge- or vertex-disjoint paths of minimum combined length for fault-tolerant network routing via Suurballe's residual cancellation.",
+  "category": "Graph Algorithms & Network Flow",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -mcpu=mvp -fno-builtin -nostdlib) / native wasm64 target",
+  "opt_profile": "-O3 -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12598131627271784660"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/graphs/suurballe-disjoint-paths"
+}

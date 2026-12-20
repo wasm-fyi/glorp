@@ -1,0 +1,42 @@
+{
+  "name": "alt-landmarks-astar-road-wasm64",
+  "category": "Graph Algorithms",
+  "description": "Guides shortest-path searches across large geometric graphs using admissible lower bounds derived from precomputed landmark triangle inequalities.",
+  "algorithm": "ALT A*-Landmarks Triangle-inequality route",
+  "data_structure": "Precomputed k=16 farthest-landmark distance tables and A* search",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -O3 -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O3 -std=c++20 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5294421348345309330"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/graphs/alt-landmarks-astar-road"
+}

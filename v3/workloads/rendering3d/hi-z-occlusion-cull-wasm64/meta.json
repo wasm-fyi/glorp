@@ -1,0 +1,42 @@
+{
+  "name": "hi-z-occlusion-cull-wasm64",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Software Hierarchical-Z (Hi-Z) occlusion culler building a conservative max-depth mipmap pyramid and rejecting occluded bounding boxes via SIMD128.",
+  "algorithm": "Hierarchical-Z (Hi-Z) mipmap depth culler (SIMD)",
+  "data_structure": "Max-depth mip pyramid + projected AABB depth test",
+  "language": "C",
+  "compiler": "clang 23 (LLVM wasm64 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16349651278479016381"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/rendering3d/hi-z-occlusion-cull"
+}

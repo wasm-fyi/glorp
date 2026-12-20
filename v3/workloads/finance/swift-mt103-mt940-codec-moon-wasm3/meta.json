@@ -1,0 +1,47 @@
+{
+  "name": "swift-mt103-mt940-codec-moon-wasm3",
+  "category": "Finance & Quantitative Trading",
+  "description": "SWIFT FIN message parser decoding MT103 wire instructions and MT940 end-of-day cash statements for automated Nostro reconciliation.",
+  "algorithm": "SWIFT FIN MT103/MT940 block-4 tag parser & match",
+  "data_structure": "Block `{1:..}{4:..}` scanner + `:61:` statement list",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+  "opt_profile": "--release",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2535122455185053045"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/finance/swift-mt103-mt940-codec"
+}

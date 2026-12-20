@@ -1,0 +1,42 @@
+{
+  "name": "colbert-maxsim-late-int-wasm64",
+  "description": "Ranks candidate documents using ColBERT late interaction: summing maximum cosine similarities across query-document token pairs.",
+  "category": "Machine Learning Inference",
+  "algorithm": "ColBERT multi-vector MaxSim reranker",
+  "data_structure": "Query/document token embedding matrices and MaxSim sum-of-max",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -O2 -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types) / native wasm64 target",
+  "opt_profile": "-O2 -std=c++20 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12780330402242224032"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/ml/colbert-maxsim-late-int"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "myers-bitap-simd-wasm64",
+  "category": "Indexing & Search",
+  "description": "Myers bit-parallel approximate string matching algorithm computing edit-distance rows in constant bit-ops extended to 128-char patterns via SIMD128.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -Oz -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types -mmutable-globals) / native wasm64 target",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "source": "src/main.cpp",
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5858616362871232871"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/indexing/myers-bitap-simd"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "ao-baked-lightmap-uv-zig-wasm3",
+  "description": "Offline 3D lightmap baker rasterizing mesh UV charts into texel world-positions/normals and tracing cosine-weighted ambient occlusion rays.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14655749505169618544"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/rendering3d/ao-baked-lightmap-uv"
+}

@@ -1,0 +1,18 @@
+[package]
+name = "point-in-polygon-winding"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+robust = { version = "1.2.0", default-features = false, features = ["no_std"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

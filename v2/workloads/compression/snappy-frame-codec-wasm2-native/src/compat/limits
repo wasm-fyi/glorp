@@ -1,0 +1,32 @@
+#ifndef GLORP_COMPAT_LIMITS_
+#define GLORP_COMPAT_LIMITS_
+#include <cstdint>
+#include <cstddef>
+namespace std {
+template <typename T> struct numeric_limits;
+template <> struct numeric_limits<uint32_t> {
+    static constexpr uint32_t max() noexcept { return 0xFFFFFFFFu; }
+    static constexpr uint32_t min() noexcept { return 0u; }
+};
+template <> struct numeric_limits<int32_t> {
+    static constexpr int32_t max() noexcept { return 0x7FFFFFFF; }
+    static constexpr int32_t min() noexcept { return -0x7FFFFFFF - 1; }
+};
+template <> struct numeric_limits<int64_t> {
+    static constexpr int64_t max() noexcept { return 0x7FFFFFFFFFFFFFFFLL; }
+    static constexpr int64_t min() noexcept { return -0x7FFFFFFFFFFFFFFFLL - 1; }
+};
+template <> struct numeric_limits<uint64_t> {
+    static constexpr uint64_t max() noexcept { return 0xFFFFFFFFFFFFFFFFULL; }
+    static constexpr uint64_t min() noexcept { return 0ULL; }
+};
+template <> struct numeric_limits<long> {
+    static constexpr long max() noexcept { return __LONG_MAX__; }
+    static constexpr long min() noexcept { return -__LONG_MAX__ - 1L; }
+};
+template <> struct numeric_limits<unsigned long> {
+    static constexpr unsigned long max() noexcept { return ~0UL; }
+    static constexpr unsigned long min() noexcept { return 0UL; }
+};
+}
+#endif

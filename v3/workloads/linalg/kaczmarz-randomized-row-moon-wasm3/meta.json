@@ -1,0 +1,47 @@
+{
+  "name": "kaczmarz-randomized-row-moon-wasm3",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Solves overdetermined tomographic linear systems via alias-table weighted randomized hyperplane projections and Chebyshev residual verification.",
+  "algorithm": "Randomized Kaczmarz row-action solver",
+  "data_structure": "Row-norm CDF alias table and sparse row projection loop",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+  "opt_profile": "--target wasm -O2",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11804437275687691343"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/kaczmarz-randomized-row"
+}

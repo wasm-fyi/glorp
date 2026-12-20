@@ -1,0 +1,34 @@
+{
+  "name": "mjpeg-huffman-baseline-codec-wasm64",
+  "description": "Encodes and decodes baseline Motion-JPEG camera streams using 4:2:2 and 4:2:0 YCbCr subsampling, 8x8 zigzag DCT/quantization, and ITU-T T.81 canonical Huffman entropy coding.",
+  "category": "Video Codecs & Processing",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3 / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1862062073310812573"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/video/mjpeg-huffman-baseline-codec"
+}

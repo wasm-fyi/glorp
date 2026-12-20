@@ -1,0 +1,47 @@
+{
+  "name": "bvh-sah-4wide-simd-scalar-simde",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "4-wide Quad-BVH (QBVH) raytracer flattening binary SAH trees into 4-child SOA nodes to intersect 4 bounding boxes simultaneously with SIMD128.",
+  "algorithm": "4-wide QBVH SAH traversal via SIMD128 AABB test",
+  "data_structure": "4-child SOA AABB nodes + 4-box SIMD ray slabs",
+  "language": "C++",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "meshoptimizer",
+      "version": "v0.21",
+      "repository": "https://github.com/zeux/meshoptimizer",
+      "license": "MIT"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11927755848632947594"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/rendering3d/bvh-sah-4wide-simd"
+}

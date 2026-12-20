@@ -1,0 +1,47 @@
+{
+  "name": "spatial-hash-uniform-grid-moon-wasm3",
+  "category": "Geometry",
+  "description": "Answers fixed-radius spatial neighbor queries in O(1) expected time using bulk-cleared open-addressed hash cells.",
+  "algorithm": "Open-addressed spatial hash neighborhood grid",
+  "data_structure": "Power-of-two linear-probing cell table and Morton keys",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+  "opt_profile": "release --target wasm + wasm-opt -O3",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3015011826818823838"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/geometry/spatial-hash-uniform-grid"
+}

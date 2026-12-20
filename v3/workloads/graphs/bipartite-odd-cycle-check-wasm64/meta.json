@@ -1,0 +1,42 @@
+{
+  "name": "bipartite-odd-cycle-check-wasm64",
+  "category": "Graph Algorithms",
+  "description": "Verifies bipartiteness or extracts an explicit odd-length cycle witness, then computes a tight 0.5+-approximated Max-Cut partition.",
+  "algorithm": "2-coloring BFS, odd-cycle witness & max-cut",
+  "data_structure": "BFS depth parity map and greedy local-swap Max-Cut refiner",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc -d:useMalloc) -> clang 23.1.7 (--target=wasm64 -O3 -flto -msimd128) / native wasm64 target",
+  "opt_profile": "-d:release --opt:speed --mm:arc +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14833152201829603749"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphs/bipartite-odd-cycle-check"
+}

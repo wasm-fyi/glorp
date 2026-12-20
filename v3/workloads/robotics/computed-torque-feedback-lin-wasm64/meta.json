@@ -1,0 +1,38 @@
+{
+  "name": "computed-torque-feedback-lin-wasm64",
+  "category": "Robotics, Control & SLAM",
+  "description": "Decouples nonlinear multi-joint robot arm inertia to achieve uniform precision across high-speed trajectories.",
+  "algorithm": "Computed-torque inverse-dynamics arm controller",
+  "data_structure": "M(q) mass matrix, Coriolis vector, and PD outer loop",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 -Os -> clang 23.1.7 (--target=wasm64 -Os -mbulk-memory -mmultivalue -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11975056274288673198"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/robotics/computed-torque-feedback-lin"
+}

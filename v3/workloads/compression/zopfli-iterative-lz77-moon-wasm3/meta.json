@@ -1,0 +1,43 @@
+{
+  "name": "zopfli-iterative-lz77-moon-wasm3",
+  "category": "Compression & Archiving",
+  "description": "Zopfli iterative cost-model shortest-path LZ77 Deflate optimizer with hash-chain sub-match window, dynamic canonical Huffman block encoder, and RFC-1951 Inflate verifier",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "source": "src/main.mbt",
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2213655634"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/compression/zopfli-iterative-lz77"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "cp-als-tensor-decomp-wasm64",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Decomposes 3-way tensors into a sum of rank-1 outer products via Alternating Least Squares and Khatri-Rao normal equations.",
+  "algorithm": "Canonical Polyadic (CP-ALS) 3-tensor decomp",
+  "data_structure": "3D tensor, Khatri-Rao product buffer and factor matrices",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23 (wasm64 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O3 --target wasm32 +simd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14877372353258668822"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/cp-als-tensor-decomp"
+}

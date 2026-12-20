@@ -1,0 +1,36 @@
+{
+  "name": "cubature-kalman-ckf-tracker-zig-wasm3",
+  "category": "Robotics, Control & SLAM",
+  "description": "Achieves numerically stable nonlinear state estimation in high dimensions via square-root cubature rules.",
+  "algorithm": "Arasaratnam 3rd-degree spherical-radial CKF",
+  "data_structure": "2N cubature point ensemble and QR square-root update",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseFast -mcpu=generic+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6081092470139448698"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/robotics/cubature-kalman-ckf-tracker"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "capillary-meniscus-young-laplace-wasm64",
+  "description": "Computes exact equilibrium shapes of sessile droplets, pendant menisci, and liquid bridges under surface tension.",
+  "category": "Fluids",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O2 -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "248547077723648601"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/fluids/capillary-meniscus-young-laplace"
+}

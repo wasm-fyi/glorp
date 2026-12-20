@@ -1,0 +1,8 @@
+build:
+    clang --target=wasm32 -mcpu=mvp -mbulk-memory -O2 -ffreestanding -fno-builtin -nostdlib -DNDEBUG -DSQLITE_OS_OTHER=1 -DSQLITE_THREADSAFE=0 -DSQLITE_OMIT_WAL -DSQLITE_OMIT_LOAD_EXTENSION -DSQLITE_OMIT_LOCALTIME -DSQLITE_TEMP_STORE=3 -DSQLITE_OMIT_DECLTYPE -DSQLITE_OMIT_PROGRESS_CALLBACK -DSQLITE_OMIT_SHARED_CACHE -DSQLITE_OMIT_GET_TABLE -DSQLITE_OMIT_TRACE -DSQLITE_OMIT_UTF16 -I../../../../vendor/sqlite3 -Isrc/shim -Isrc/shim/include -Wl,--no-entry,--export=benchmark,--gc-sections,--strip-all src/main.c ../../../../vendor/sqlite3/sqlite3.c src/shim/glorp_shim.c src/shim/glorp_math_fmt.c -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm raw.wasm

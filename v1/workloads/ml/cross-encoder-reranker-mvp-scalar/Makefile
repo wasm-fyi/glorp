@@ -1,0 +1,21 @@
+LDC := ldc2
+CC := /opt/homebrew/opt/llvm/bin/clang
+LD := /opt/homebrew/bin/wasm-ld
+DFLAGS := -mtriple=wasm32-unknown-unknown-wasm -betterC --release --boundscheck=off -O3
+CFLAGS := --target=wasm32 -O3 -ffunction-sections -fdata-sections -fno-builtin -nostdlib -I../../../../shared/wasm_shim -I../../../../shared/wasm_shim/include
+SRCS := src/math_simd.d src/transformer.d src/main.d
+TARGET := out.wasm
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS) src/wasm_rt.c Makefile
+	$(LDC) $(DFLAGS) -c -of=bench.o $(SRCS)
+	$(CC) $(CFLAGS) -c src/wasm_rt.c -o wasm_rt.o
+	$(CC) $(CFLAGS) -c ../../../../shared/wasm_shim/glorp_math_fmt.c -o glorp_math_fmt.o
+	$(LD) --no-entry --export=benchmark --gc-sections --strip-all -o $(TARGET) bench.o wasm_rt.o glorp_math_fmt.o
+	rm -f bench.o wasm_rt.o glorp_math_fmt.o
+
+clean:
+	rm -f $(TARGET) bench.o wasm_rt.o glorp_math_fmt.o

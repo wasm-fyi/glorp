@@ -1,0 +1,39 @@
+{
+  "name": "impulse-propagation-shockwave-wasm64",
+  "category": "Physics & Simulation",
+  "description": "Eliminates vertical compression wobble in tall rigid-body towers by freezing lower layers upward per pass.",
+  "algorithm": "Guendelman shock-propagation stack stabilizer",
+  "data_structure": "Topological contact-height DAG and impulse pass",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:size --mm:none) -> clang 23.1.7 (--target=wasm64 -Os -msimd128 -mbulk-memory -mmultivalue) / native wasm64 target",
+  "opt_profile": "-d:release --opt:size",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6512450309257288845"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/physics/impulse-propagation-shockwave"
+}

@@ -1,0 +1,10 @@
+build:
+    moon build --release --target wasm-gc
+    wasm-opt _build/wasm-gc/release/build/jump_flooding_distance_transform.wasm --all-features --disable-custom-descriptors -O3 -o out.wasm
+    rm -rf _build
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf _build out.wasm

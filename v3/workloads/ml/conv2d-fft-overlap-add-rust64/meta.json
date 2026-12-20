@@ -1,0 +1,56 @@
+{
+  "name": "conv2d-fft-overlap-add-rust64",
+  "description": "Computes large 11x11 2D convolutions via 2D radix-2 FFT pointwise complex multiplication and overlap-add stitching.",
+  "category": "Machine Learning Inference",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (b940084d7 2026-09-28), Cargo build-std, and LLD 23.1.7",
+  "opt_profile": "opt-level=3 lto=thin -C target-cpu=mvp",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "microfft",
+      "version": "0.6.0",
+      "repository": "https://gitlab.com/ra_kete/microfft-rs",
+      "license": "MIT"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    },
+    {
+      "name": "Rust compiler-builtins",
+      "version": "0.1.160",
+      "repository": "https://github.com/rust-lang/compiler-builtins",
+      "license": "MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0)",
+      "license_files": [
+        "Rust-compiler-builtins-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5663347551327519918"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/ml/conv2d-fft-overlap-add"
+}

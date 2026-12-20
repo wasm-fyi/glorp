@@ -1,0 +1,82 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let idiv = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds compressed adjacency for eight site crawls and computes fixed-point link rank.
+let offsets = Array.make(769, 0)
+let links = Array.make(6912, 0)
+let rank_scores = Array.make(768, 0)
+let next_scores = Array.make(768, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut crawl = 0
+  while (crawl < 8) {
+    let mut page = 0
+    let mut used = 0
+    while (page < 768) {
+      Array.set(page, used, offsets)
+      let mut degree = (page * 7 + idiv(page, 11) + crawl * 3) % 10
+      let mut j = 0
+      while (j < degree) {
+        let mut neighbor = (page * 13 + j * j * 31 + j * (crawl + 47) + crawl * 11) % 768
+        if (j < 3) {
+          neighbor = (idiv(page, 24)) * 24 + (page * 7 + j * 5 + crawl) % 24
+        }
+        Array.set(used, neighbor, links)
+        used = used + 1
+        j = j + 1
+      }
+      Array.set(page, 10000, rank_scores)
+      page = page + 1
+    }
+    Array.set(768, used, offsets)
+    let mut round = 0
+    while (round < 36) {
+      let mut dangling = 0
+      page = 0
+      while (page < 768) {
+        Array.set(page, 0, next_scores)
+        page = page + 1
+      }
+      page = 0
+      while (page < 768) {
+        let mut j = offsets[page]
+        let mut edge_end = offsets[page + 1]
+        if (j == edge_end) {
+          dangling = dangling + rank_scores[page]
+        } else {
+          let mut current_rank = rank_scores[page]
+          let mut share = idiv(current_rank, (edge_end - j))
+          while (j < edge_end) {
+            let mut neighbor = links[j]
+            Array.set(neighbor, next_scores[neighbor] + share, next_scores)
+            j = j + 1
+          }
+        }
+        page = page + 1
+      }
+      page = 0
+      while (page < 768) {
+        Array.set(page, 1300 + idiv((next_scores[page] + idiv(dangling, 768)) * 87, 100), rank_scores)
+        page = page + 1
+      }
+      digest = mix(digest, dangling)
+      round = round + 1
+    }
+    page = 0
+    while (page < 768) {
+      digest = mix(digest, rank_scores[page])
+      page = page + 1
+    }
+    crawl = crawl + 1
+  }
+  return digest
+}

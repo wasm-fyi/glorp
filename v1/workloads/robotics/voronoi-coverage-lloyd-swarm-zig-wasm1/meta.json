@@ -1,0 +1,36 @@
+{
+  "name": "voronoi-coverage-lloyd-swarm-zig-wasm1",
+  "category": "Robotics, Control & SLAM",
+  "description": "Deploys multi-drone sensor swarms toward optimal spatial monitoring configurations using clipped Voronoi cells.",
+  "algorithm": "Distributed Lloyd Voronoi multi-robot coverage",
+  "data_structure": "Clipped cell polygons and weighted sensory centroids",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseSmall -mcpu=generic+bulk_memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2191374360381256258"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/robotics/voronoi-coverage-lloyd-swarm"
+}

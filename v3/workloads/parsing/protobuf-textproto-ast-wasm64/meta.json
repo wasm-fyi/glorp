@@ -1,0 +1,38 @@
+{
+  "name": "protobuf-textproto-ast-wasm64",
+  "category": "Text, Parsing & Lexing",
+  "description": "Parses .proto schema definitions (syntax = \"proto3\", oneof, service) alongside human-readable TextFormat messages.",
+  "algorithm": "Protobuf .proto v3 IDL and TextFormat parser",
+  "data_structure": "Message/oneof/map/rpc AST arena and C-style escaped string concatenator",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none --opt:size) -> clang 23.1.7 (--target=wasm64 -Oz -mbulk-memory -msign-ext) + wasm-opt -Oz / native wasm64 target",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13003134473218085621"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/parsing/protobuf-textproto-ast"
+}

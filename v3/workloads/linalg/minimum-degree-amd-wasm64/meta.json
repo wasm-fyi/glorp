@@ -1,0 +1,34 @@
+{
+  "name": "minimum-degree-amd-wasm64",
+  "description": "Computes fill-reducing sparse Cholesky permutations by simulating elimination via quotient-graph element absorption, aggressive absorption, and symbolic factorization.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -Os -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "-Os -mcpu=mvp",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3258822491545320803"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/linalg/minimum-degree-amd"
+}

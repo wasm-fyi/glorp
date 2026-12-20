@@ -1,0 +1,34 @@
+{
+  "name": "mahony-explicit-cf-imu-wasm64",
+  "description": "Estimates attitude and gyro bias cleanly on resource-constrained drone flight controllers with minimal trig.",
+  "category": "Robotics & Control",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3 / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10505005847052286275"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/robotics/mahony-explicit-cf-imu"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "osc-sound-control-wasm64",
+  "description": "Packs and unpacks OSC real-time audio/control messages and timetagged bundles aligned to 32-bit word boundaries.",
+  "category": "Serialization & Data Formats",
+  "language": "C++",
+  "compiler": "clang++ 23 (--target=wasm64 -O2 -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1060070296854231937"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/serialization/osc-sound-control"
+}

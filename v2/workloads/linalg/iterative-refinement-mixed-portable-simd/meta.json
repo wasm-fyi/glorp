@@ -1,0 +1,40 @@
+{
+  "name": "iterative-refinement-mixed-portable-simd",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Mixed-precision f32-LU to f64 iterative refinement",
+  "data_structure": "f32 LU factorized copy alongside f64 residual accumulator",
+  "description": "Factors matrices in fast single precision and recovers full 64-bit accuracy via compensated residual iterative refinement.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm) + wasm-ld -mwasm64 / Binaryen 130 portable SIMD and memory32 lowering",
+  "opt_profile": "-O3 -betterC -mtriple=wasm64-unknown-unknown-wasm",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "extended-const",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17127152917530942132"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/linalg/iterative-refinement-mixed"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "martinez-rued-boolean-wasm64",
+  "category": "2D Graphics & Rendering",
+  "description": "Mart\u00ednez-Rueda-Feito plane-sweep polygon Boolean engine computing exact Union, Intersection, Difference, and XOR on concave polygons with holes.",
+  "algorithm": "Mart\u00ednez-Rueda sweep-line polygon Boolean ops",
+  "data_structure": "Event priority queue + sweep-line status RB-tree",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue) + wasm-opt -Os / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12024816083700240744"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/graphics2d/martinez-rued-boolean"
+}

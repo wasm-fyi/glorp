@@ -1,0 +1,34 @@
+{
+  "name": "ringbuffer-spsc-audio-fifo-wasm64",
+  "description": "Wait-free single-producer single-consumer (SPSC) power-of-two audio ring buffer using cache-aligned C11 atomic head/tail indices and split-wrap block copies for zero-allocation audio worklet IPC.",
+  "category": "Audio Synthesis & DSP",
+  "language": "C",
+  "compiler": "clang 23.1.7 (wasm64 -Os -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4987157844633998251"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/audio/ringbuffer-spsc-audio-fifo"
+}

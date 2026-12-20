@@ -1,0 +1,34 @@
+{
+  "name": "cpg-hopf-quadruped-gait-wasm64",
+  "description": "Generates smooth phase-locked quadruped leg trajectories and seamless gait transitions without central planners.",
+  "category": "Robotics",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --threads:off -d:release --opt:speed) -> clang 23.1.7 (--target=wasm64 -O3 -mcpu=mvp) + wasm-opt -O3 / native wasm64 target",
+  "opt_profile": "-d:release --opt:speed",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11150088062394027173"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/robotics/cpg-hopf-quadruped-gait"
+}

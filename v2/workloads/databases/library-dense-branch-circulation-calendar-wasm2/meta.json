@@ -1,0 +1,36 @@
+{
+  "name": "library-dense-branch-circulation-calendar-wasm2",
+  "description": "Densifies a six-week circulation calendar with empty branch and media cells before computing totals.",
+  "category": "Databases & Query Engines",
+  "language": "C",
+  "compiler": "Clang 23.1.7 and LLD 23.1.7",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "sqlite3",
+    "version": "3.49.1",
+    "repository": "https://www.sqlite.org/2025/sqlite-amalgamation-3490100.zip",
+    "license": "blessing",
+    "license_files": [
+      "sqlite3-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4055080"
+  ],
+  "license": "MIT"
+}

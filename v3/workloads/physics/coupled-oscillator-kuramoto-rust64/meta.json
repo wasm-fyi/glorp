@@ -1,0 +1,56 @@
+{
+  "name": "coupled-oscillator-kuramoto-rust64",
+  "description": "Simulates synchronization transitions across coupled mechanical, neural, and power-grid phase oscillators.",
+  "category": "Physics & Simulation",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (b940084d7 2026-09-28), Cargo build-std, and LLD 23.1.7",
+  "opt_profile": "release -C opt-level=3 -C lto=fat",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "libm + xxhash-rust",
+      "version": "0.2.16 + 0.8.21",
+      "repository": "https://github.com/rust-lang/libm",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    },
+    {
+      "name": "Rust compiler-builtins",
+      "version": "0.1.160",
+      "repository": "https://github.com/rust-lang/compiler-builtins",
+      "license": "MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0)",
+      "license_files": [
+        "Rust-compiler-builtins-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2605287327281383605"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/physics/coupled-oscillator-kuramoto"
+}

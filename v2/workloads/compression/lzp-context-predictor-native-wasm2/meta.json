@@ -1,0 +1,45 @@
+{
+  "description": "Order-3 Lempel-Ziv Prediction (LZP) compressor and decompressor using a 32K-entry rolling context hash table and 8-bit match-flag masks over structured text payloads.",
+  "category": "Compression & Archiving",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (b940084d7), LLD 23.1.7 / native Wasm 2.0 profile",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasmfyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10694755859965978809"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "lzp-context-predictor-native-wasm2",
+  "derived_from_workload": "v1/compression/lzp-context-predictor"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "ssz-eth2-merkle-wasm64",
+  "description": "Packs SSZ fixed-size vectors and variable-size lists using 4-byte offset tables and computes hash_tree_root Merkle roots.",
+  "category": "Serialization & Wire Formats",
+  "language": "C++",
+  "compiler": "clang++ 18.1.8 (--target=wasm64 -std=c++20 -O3 -mcpu=mvp, llvm-18) / native wasm64 target",
+  "opt_profile": "llvm-18",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3518529049551761909"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/serialization/ssz-eth2-merkle"
+}

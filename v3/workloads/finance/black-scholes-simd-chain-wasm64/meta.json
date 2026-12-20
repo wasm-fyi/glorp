@@ -1,0 +1,38 @@
+{
+  "name": "black-scholes-simd-chain-wasm64",
+  "category": "Finance & Quant",
+  "description": "High-throughput option-chain evaluator computing Black-Scholes fair prices and Delta/Vega simultaneously across 4 strikes per SIMD128 instruction.",
+  "algorithm": "SIMD128 4-lane vectorized option-chain pricer",
+  "data_structure": "SOA (S, K, T, r, sigma) SIMD128 vectors",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -flto -msimd128 -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O3 -flto",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12787198131471358602"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/finance/black-scholes-simd-chain"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "fgmres-flexible-krylov-wasm64",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Allows iteration-varying inner nonlinear/iterative preconditioners inside outer GMRES restarts without losing optimality.",
+  "algorithm": "Flexible GMRES (FGMRES) with variable precond",
+  "data_structure": "Dual Z/V Krylov basis arrays and inner SOR solver",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O3 -betterC -mattr=+simd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2057244404758651959"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/fgmres-flexible-krylov"
+}

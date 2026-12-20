@@ -1,0 +1,11 @@
+build:
+    zig build-exe src/main.zig -target wasm32-freestanding -mcpu=mvp -fllvm -fno-entry -rdynamic -O ReleaseSafe -fstrip -femit-bin=out.wasm
+    wasm-opt out.wasm --all-features --disable-memory64 --disable-multimemory --signext-lowering --llvm-memory-copy-fill-lowering --llvm-nontrapping-fptoint-lowering -O3 -o scalar-profile.wasm
+    mv scalar-profile.wasm out.wasm
+    rm -f out.wasm.o
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm out.wasm.o scalar-profile.wasm

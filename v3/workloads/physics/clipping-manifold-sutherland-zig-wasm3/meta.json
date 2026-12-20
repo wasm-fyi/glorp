@@ -1,0 +1,36 @@
+{
+  "name": "clipping-manifold-sutherland-zig-wasm3",
+  "category": "Physics & Simulation",
+  "description": "Generates stable 4-point resting contact patches between colliding 3D convex polyhedra and boxes.",
+  "algorithm": "Sutherland-Hodgman face-clipping contact manifold",
+  "data_structure": "Reference/incident face polygons and 4-point reducer",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseSmall -mcpu=generic+bulk_memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14614596680225699847"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/physics/clipping-manifold-sutherland"
+}

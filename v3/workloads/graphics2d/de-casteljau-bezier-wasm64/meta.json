@@ -1,0 +1,34 @@
+{
+  "name": "de-casteljau-bezier-wasm64",
+  "description": "Adaptive de Casteljau quadratic and cubic Bezier flattener subdividing to sub-pixel flatness tolerance and generating arc-length lookup tables.",
+  "category": "2D Graphics & Layout",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --threads:off --opt:size) -> clang 23.1.7 (--target=wasm64 -Os -mcpu=mvp) + wasm-opt -Os / native wasm64 target",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12917928122970371913"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/graphics2d/de-casteljau-bezier"
+}

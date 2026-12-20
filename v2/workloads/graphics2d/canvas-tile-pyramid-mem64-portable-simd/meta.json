@@ -1,0 +1,40 @@
+{
+  "name": "canvas-tile-pyramid-mem64-portable-simd",
+  "category": "2D Graphics & Rendering",
+  "description": "Gigapixel 2D canvas tile pyramid compositing vector strokes and raster layers across 13 zoom levels inside Wasm 3.0 memory64.",
+  "algorithm": "Gigapixel Z0-Z12 mipmap 2D canvas in memory64",
+  "data_structure": "Memory64 quadtree tile store + Lanczos downsample",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang 23.1.7 (wasm64) + wasm-ld -mwasm64 / Binaryen 130 portable SIMD and memory32 lowering",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8545284627853811265"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/graphics2d/canvas-tile-pyramid-mem64"
+}

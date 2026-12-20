@@ -1,0 +1,39 @@
+{
+  "name": "room-sweep-allocation-grain-wasm1",
+  "description": "Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.",
+  "category": "Cross-Compiler Suites",
+  "language": "Grain",
+  "compiler": "Grain 0.7.3 without tail calls and Binaryen 130 MVP lowering",
+  "backend_family": "grain-binaryen",
+  "backend_kind": "binaryen",
+  "intermediate_representation": "binaryen-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "room-sweep-allocation",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Grain standard library",
+    "version": "0.7.3",
+    "repository": "https://github.com/grain-lang/grain",
+    "license": "LGPL-3.0-or-later",
+    "license_files": [
+      "Grain-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.gr",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1421701"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

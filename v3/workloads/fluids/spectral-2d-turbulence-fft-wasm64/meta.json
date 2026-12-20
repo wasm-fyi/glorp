@@ -1,0 +1,43 @@
+{
+  "name": "spectral-2d-turbulence-fft-wasm64",
+  "description": "Pseudospectral 2D vorticity-streamfunction Navier-Stokes solver using KissFFT, 2/3 Orszag dealiasing, RK4 time integration, hyperviscosity, and SIMD128 nonlinear Jacobian evaluation to capture inverse energy cascades.",
+  "category": "Fluids & Continuum Mechanics",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 --release -mattr=+simd128 +bulk-memory) + clang/kissfft / native wasm64 target",
+  "opt_profile": "-O3 -release -mattr=+simd128",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "kissfft",
+      "version": "131.1.0",
+      "repository": "https://github.com/mborgerding/kissfft",
+      "license": "BSD-3-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18170032820765129792"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/fluids/spectral-2d-turbulence-fft"
+}

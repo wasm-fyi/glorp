@@ -1,0 +1,4 @@
+#ifndef GLORP_COMPAT_CASSERT_
+#define GLORP_COMPAT_CASSERT_
+#define assert(cond) do { if (!(cond)) __builtin_trap(); } while (0)
+#endif

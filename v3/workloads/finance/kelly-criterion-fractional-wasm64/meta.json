@@ -1,0 +1,34 @@
+{
+  "name": "kelly-criterion-fractional-wasm64",
+  "description": "Portfolio sizing engine solving optimal Kelly fractions across correlated betting/trading edges with fractional-Kelly drawdown risk limits.",
+  "category": "Finance & Quantitative Trading",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-betterC -mcpu=mvp -O3 --release) / native wasm64 target",
+  "opt_profile": "-O3 -release -betterC",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2490972297676822113"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/finance/kelly-criterion-fractional"
+}

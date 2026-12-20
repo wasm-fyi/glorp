@@ -1,0 +1,38 @@
+{
+  "name": "kafka-protocol-batch-wasm64",
+  "description": "Serializes and verifies Kafka v2 RecordBatches with compression attributes, transactional producer epochs, and CRC32C.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Apache Kafka v2 RecordBatch framing, delta-varints, and CRC32C",
+  "data_structure": "Batch header struct, base-timestamp/offset delta varints, and header arrays",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -Oz -mnontrapping-fptoint -mreference-types) / native wasm64 target",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "lz4 + miniz",
+    "version": "v1.10.0 / 3.0.2",
+    "repository": "https://github.com/lz4/lz4",
+    "license": "BSD-2-Clause / MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "saturating-float-to-int",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9912731809309637474"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/serialization/kafka-protocol-batch"
+}

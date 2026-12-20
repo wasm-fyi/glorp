@@ -1,0 +1,43 @@
+{
+  "name": "spring-damper-suspension-track-wasm64",
+  "description": "Simulates heavy armored/excavator tracked drivetrains with tensioned track links and torsion-bar bogies.",
+  "category": "Physics & Simulation",
+  "algorithm": "Tracked-vehicle multi-bogie & track-link solver",
+  "data_structure": "Coupled roadwheel hinges and closed-loop tension links",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -O2 -msimd128 -mbulk-memory -mmultivalue) / native wasm64 target",
+  "opt_profile": "-O2 -mbulk-memory",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "multi-value",
+    "simd128",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7281467227117076963"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/physics/spring-damper-suspension-track"
+}

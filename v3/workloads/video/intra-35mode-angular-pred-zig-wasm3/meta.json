@@ -1,0 +1,36 @@
+{
+  "name": "intra-35mode-angular-pred-zig-wasm3",
+  "category": "Video Codecs & Processing",
+  "description": "Predicts block textures along 33 directional angles plus DC and planar modes from decoded boundary pixels.",
+  "algorithm": "HEVC 35-mode directional angular intra predictor",
+  "data_structure": "Top/left reference pixel line and 1/32-pel filter",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseFast -mcpu=generic+simd128+bulk_memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2557461770070332026"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/video/intra-35mode-angular-pred"
+}

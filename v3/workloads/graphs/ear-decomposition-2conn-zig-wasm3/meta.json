@@ -1,0 +1,36 @@
+{
+  "name": "ear-decomposition-2conn-zig-wasm3",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Decomposes 2-edge/vertex-connected graphs into sequential open ears for fault-tolerant network routing and st-numbering.",
+  "algorithm": "Open ear decomposition for 2-connected graphs",
+  "data_structure": "DFS spanning tree with back-edge ear-ID labeling and path tracer",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseSmall +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17409900177042430530"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphs/ear-decomposition-2conn"
+}

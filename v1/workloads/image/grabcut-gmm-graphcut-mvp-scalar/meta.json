@@ -1,0 +1,34 @@
+{
+  "name": "grabcut-gmm-graphcut-mvp-scalar",
+  "category": "Image Codecs & Processing",
+  "description": "GrabCut interactive foreground segmentation alternating between 5-component Gaussian Mixture Model estimation and Boykov-Kolmogorov min-cut.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint) / scalar MVP profile",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10106255733482939133"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/image/grabcut-gmm-graphcut"
+}

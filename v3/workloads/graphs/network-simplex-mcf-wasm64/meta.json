@@ -1,0 +1,42 @@
+{
+  "name": "network-simplex-mcf-wasm64",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Solves large capacitated minimum-cost flow transshipment problems via Primal Network Simplex using block-search pricing and threaded spanning-tree pivots.",
+  "algorithm": "Network Simplex spanning-tree min-cost flow",
+  "data_structure": "Threaded spanning-tree basis (parent/depth/potential) and pivot cycle",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint,+multivalue,+reference-types,+mutable-globals) / native wasm64 target",
+  "opt_profile": "-O3 -betterC -mattr=+simd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9425895192100074787"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphs/network-simplex-mcf"
+}

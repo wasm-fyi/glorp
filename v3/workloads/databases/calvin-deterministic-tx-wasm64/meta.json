@@ -1,0 +1,42 @@
+{
+  "name": "calvin-deterministic-tx-wasm64",
+  "category": "Databases & Storage",
+  "description": "Calvin deterministic distributed database scheduler ordering read/write lock acquisitions across batches to guarantee identical execution without 2PC.",
+  "algorithm": "Deterministic sequencer + lock-order scheduler",
+  "data_structure": "Epoch tx batch + deterministic lock table + OLL",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types) / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16149202916981629650"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/databases/calvin-deterministic-tx"
+}

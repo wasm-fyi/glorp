@@ -1,0 +1,34 @@
+{
+  "name": "bellman-ford-spfa-neg-wasm64",
+  "description": "Detects negative-weight arbitrage cycles and computes shortest paths on negative-edge graphs via SLF/LLL-accelerated SPFA.",
+  "category": "Graphs & Network Flow",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 opt/llc/wasm-ld (-O3 --target wasm64 -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "-O3 --target wasm32",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5269470382890293243"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/graphs/bellman-ford-spfa-neg"
+}

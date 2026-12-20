@@ -1,0 +1,36 @@
+{
+  "name": "av1-tx-adst-flipadst-16x16-mvp-scalar",
+  "category": "Video Codecs & Processing",
+  "description": "Applies directional asymmetric DST/DCT combinations over 16x16 transform blocks using simd128 butterfly lanes.",
+  "algorithm": "AV1 hybrid DCT/ADST 16x16 separable transform",
+  "data_structure": "16x16 int32 transpose buffer and asymmetric sine butterflies",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -Os --release -mattr=+simd128,+sign-ext) / scalar MVP profile",
+  "opt_profile": "-Os -release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6775063572204522977"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/video/av1-tx-adst-flipadst-16x16"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "binaural-hrtf-itd-ild-panner-wasm64",
+  "description": "Positions 3D sound sources around a listener's head over headphones using crossfaded KEMAR HRIR convolutions, Woodworth-Schlosberg fractional ITD delay lines, KissFFT cepstral minimum-phase HRTF filter synthesis, and SIMD128 128-tap FIR spatialization.",
+  "category": "Audio & DSP",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -O3 -flto -msimd128 -mnontrapping-fptoint) + wasm-opt -O3 --converge / native wasm64 target",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "kissfft",
+    "version": "131.1.0",
+    "repository": "https://github.com/mborgerding/kissfft",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5889233758285148345"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/audio/binaural-hrtf-itd-ild-panner"
+}

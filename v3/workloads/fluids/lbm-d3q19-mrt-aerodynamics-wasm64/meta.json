@@ -1,0 +1,41 @@
+{
+  "name": "lbm-d3q19-mrt-aerodynamics-wasm64",
+  "description": "Simulates high-Reynolds 3D bluff-body drag and wake vortices stably using Gram-Schmidt MRT relaxation on an SoA 19-population D3Q19 grid with Smagorinsky LES eddy viscosity, Momentum Exchange Method force integration, and Q-criterion vortex core analysis.",
+  "category": "Fluid Dynamics & PDEs",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -Os --release +simd128 +sign-ext +bulk-memory) / native wasm64 target",
+  "opt_profile": "-Os -release",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "sign-extension",
+    "bulk-memory",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12366486781358244261"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/fluids/lbm-d3q19-mrt-aerodynamics"
+}

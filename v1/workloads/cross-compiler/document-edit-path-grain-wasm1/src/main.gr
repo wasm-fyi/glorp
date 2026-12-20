@@ -1,0 +1,94 @@
+module Workload
+from "array" include Array
+from "runtime/unsafe/wasmi32" include WasmI32
+
+// All fixture operands and quotients fit in Grain's immediate Number range.
+@unsafe
+let idiv = (a: Number, b: Number) => {
+  use WasmI32.{ (>>), (<<), (/), (|) }
+  let dividend = WasmI32.fromGrain(a) >> 1n
+  let divisor = WasmI32.fromGrain(b) >> 1n
+  WasmI32.toGrain(((dividend / divisor) << 1n) | 1n): Number
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Weighted edit distance and edit-script reconstruction for document revisions.
+let left = Array.make(320, 0)
+let right = Array.make(301, 0)
+let score = Array.make(97263, 0)
+let step = Array.make(97263, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut revision = 0
+  while (revision < 12) {
+    let mut i = 0
+    while (i < 320) {
+      Array.set(i, ((idiv(i, 7)) * 8191 + i * 131 + revision * (i % 43)) % 79, left)
+      i = i + 1
+    }
+    let mut j = 0
+    while (j < 301) {
+      Array.set(j, left[j + (idiv(j, 63)) * 3], right)
+      if ((j + revision) % 11 == 0) {
+        Array.set(j, (right[j] + j) % 79, right)
+      }
+      j = j + 1
+    }
+    i = 0
+    while (i <= 320) {
+      Array.set(i * 302, i * 3, score)
+      Array.set(i * 302, 1, step)
+      i = i + 1
+    }
+    j = 0
+    while (j <= 301) {
+      Array.set(j, j * 4, score)
+      Array.set(j, 2, step)
+      j = j + 1
+    }
+    i = 1
+    while (i <= 320) {
+      j = 1
+      while (j <= 301) {
+        let mut cell = i * 302 + j
+        let mut subCost = 6
+        if (left[i - 1] == right[j - 1]) {
+          subCost = 0
+        }
+        let mut best = score[cell - 303] + subCost
+        let mut move = 0
+        if (score[cell - 302] + 3 < best) {
+          best = score[cell - 302] + 3
+          move = 1
+        }
+        if (score[cell - 1] + 4 < best) {
+          best = score[cell - 1] + 4
+          move = 2
+        }
+        Array.set(cell, best, score)
+        Array.set(cell, move, step)
+        j = j + 1
+      }
+      i = i + 1
+    }
+    i = 320
+    j = 301
+    digest = mix(digest, score[i * 302 + j])
+    while (i != 0 || j != 0) {
+      let mut move = step[i * 302 + j]
+      digest = mix(digest, move)
+      if (move != 2) {
+        i = i - 1
+      }
+      if (move != 1) {
+        j = j - 1
+      }
+    }
+    revision = revision + 1
+  }
+  return digest
+}

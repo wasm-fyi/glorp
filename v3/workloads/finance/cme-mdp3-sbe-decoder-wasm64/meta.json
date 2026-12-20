@@ -1,0 +1,39 @@
+{
+  "name": "cme-mdp3-sbe-decoder-wasm64",
+  "category": "Finance & Quant",
+  "description": "Zero-copy CME MDP 3.0 SBE binary market-data decoder parsing Incremental Refresh books, Trade Summaries, and Security Definitions.",
+  "algorithm": "CME MDP 3.0 Simple Binary Encoding (SBE) decoder",
+  "data_structure": "Fixed-offset SBE template LUT + repeating groups",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O2 -mbulk-memory -msign-ext -mmultivalue) / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13143690822209977471"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/finance/cme-mdp3-sbe-decoder"
+}

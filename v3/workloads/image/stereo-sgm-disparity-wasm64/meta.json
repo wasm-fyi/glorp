@@ -1,0 +1,40 @@
+{
+  "name": "stereo-sgm-disparity-wasm64",
+  "category": "Image Codecs & Processing",
+  "description": "Semi-Global Matching (SGM) stereo depth estimator aggregating 5x5 Census-transform Hamming costs along 8 scanline directions with sub-pixel refinement.",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -fno-exceptions -fno-rtti -nostdlib) / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "mega",
+  "upstream": {
+    "name": "stb",
+    "version": "master",
+    "repository": "https://github.com/nothings/stb",
+    "license": "MIT OR Unlicense"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15482892762030964365"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/image/stereo-sgm-disparity"
+}

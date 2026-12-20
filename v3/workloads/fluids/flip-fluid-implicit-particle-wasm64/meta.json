@@ -1,0 +1,36 @@
+{
+  "name": "flip-fluid-implicit-particle-wasm64",
+  "description": "Zhu-Bridson FLIP velocity-delta liquid solver simulating energetic plunging ocean breakers over a sloped reef and twin colliding dam-breaks with an overhead pouring jet using a staggered MAC grid, SIMD128 Jacobi-PCG incompressible pressure projection, bulk-memory velocity snapshots, 95/5 FLIP/PIC blending, RK2 advection, and spatial-hash particle separation.",
+  "category": "Fluids & Continuum Mechanics",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 llc (-O3 +simd128 +bulk-memory) + wasm-opt -O3 --converge / native wasm64 target",
+  "opt_profile": "-O3 --wasm-simd128",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "94435321862869297"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/fluids/flip-fluid-implicit-particle"
+}

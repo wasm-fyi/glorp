@@ -1,0 +1,42 @@
+{
+  "name": "diffusion-curves-2d-wasm64",
+  "category": "2D Graphics & Rendering",
+  "description": "Orzan 2D vector Diffusion Curves rasterizer solving the harmonic Laplace equation across multi-level V-cycle multigrid pyramids via SIMD128.",
+  "algorithm": "Orzan 2D vector diffusion curves multigrid",
+  "data_structure": "V-cycle Jacobi multigrid solver + rasterized curve BC",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11764604200703885003"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphics2d/diffusion-curves-2d"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "total-least-squares-svd-wasm64",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Fits errors-in-variables linear models where both design matrix and observations contain noise via minimum-singular-vector projection.",
+  "algorithm": "Golub-Van Loan Total Least Squares",
+  "data_structure": "Augmented [A | b] dense matrix and right singular vector",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-O3 --emit-llvm) + clang 23.1.7 (--target=wasm64 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O3 --target wasm32 +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5257592566625912807"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/total-least-squares-svd"
+}

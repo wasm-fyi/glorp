@@ -1,0 +1,36 @@
+{
+  "name": "katz-eigenvector-central-zig-wasm3",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Computes spectral eigenvector and alpha-attenuated Katz centrality indices across connected social interaction networks.",
+  "algorithm": "Katz & Bonacich eigenvector centrality",
+  "data_structure": "Attenuated adjacency operator and convergence-checked power loop",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseSmall +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4620472889885838090"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphs/katz-eigenvector-central"
+}

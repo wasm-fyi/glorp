@@ -1,0 +1,36 @@
+{
+  "name": "sbe-fix-lowlatency-zig-wasm1",
+  "category": "Serialization & Data Formats",
+  "description": "Encodes and decodes ultra-low-latency SBE market-data messages with fixed-offset headers, bitsets, and nested repeating groups.",
+  "algorithm": "FIX Simple Binary Encoding (SBE) fixed-offset financial codec",
+  "data_structure": "Zero-allocation schema cursor, `blockLength` version guard, and repeating groups",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "llvm-23",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9512646994446158980"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/serialization/sbe-fix-lowlatency"
+}

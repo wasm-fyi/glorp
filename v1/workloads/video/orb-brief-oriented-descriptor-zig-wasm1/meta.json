@@ -1,0 +1,36 @@
+{
+  "name": "orb-brief-oriented-descriptor-zig-wasm1",
+  "category": "Video Codecs & Processing",
+  "description": "Extracts rotation-invariant 256-bit binary feature descriptors for real-time video SLAM and panoramic stitching.",
+  "algorithm": "oFAST orientation + rotated 256-bit rBRIEF",
+  "data_structure": "Image patch pyramid and 256-pair rotated test LUT",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseFast -mcpu=generic+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1431465456943744105"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/video/orb-brief-oriented-descriptor"
+}

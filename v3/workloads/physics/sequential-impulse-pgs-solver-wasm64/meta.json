@@ -1,0 +1,39 @@
+{
+  "name": "sequential-impulse-pgs-solver-wasm64",
+  "category": "Physics & Simulation",
+  "description": "Solves rigid-body contact and joint constraints iteratively in linear memory using SIMD-packed constraint rows.",
+  "algorithm": "Projected Gauss-Seidel Sequential Impulse solver",
+  "data_structure": "SoA Jacobian constraint rows and warm-start impulses",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 -Os -> clang 23.1.7 (--target=wasm64 -Os +simd128 +bulk-memory +multivalue) / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1679896075168793164"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/physics/sequential-impulse-pgs-solver"
+}

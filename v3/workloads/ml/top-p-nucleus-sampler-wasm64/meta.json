@@ -1,0 +1,42 @@
+{
+  "name": "top-p-nucleus-sampler-wasm64",
+  "category": "Machine Learning Inference",
+  "description": "Transforms raw LLM vocabulary logits via repetition penalty, temperature scaling, min-p/top-k truncation, and top-p nucleus sampling.",
+  "algorithm": "Temperature, top-k, min-p & top-p sampler",
+  "data_structure": "Vocabulary logit array, partial radix/quickselect and CDF scan",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O2 -msimd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7523508085073754572"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/ml/top-p-nucleus-sampler"
+}

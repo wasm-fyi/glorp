@@ -1,0 +1,34 @@
+{
+  "name": "qoi-streaming-frame-codec-wasm64",
+  "description": "Encodes and decodes lossless RGBA video frames at high speed using the QOI specification (64-entry running pixel hash array, RUN/INDEX/DIFF/LUMA/RGB/RGBA tags, and chunked streaming decode).",
+  "category": "Video Codecs & Processing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -mcpu=mvp --release -O2) + wasm-opt --mvp-features -O2 / native wasm64 target",
+  "opt_profile": "-O2 -betterC",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "qoi",
+    "version": "1.0",
+    "repository": "https://github.com/phoboslab/qoi",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3423113707476703906"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/video/qoi-streaming-frame-codec"
+}

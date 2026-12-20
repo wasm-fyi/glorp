@@ -38,7 +38,7 @@ These profiles built standalone application fixtures and passed strict tier vali
 | Rust 1.99.0 (`b940084d7`) with LLD 23.1.7 | `no_std` wasm32, MVP CPU, compressed linker relocations | `no_std` wasm32 with bulk initialization or SIMD128 | Relaxed SIMD selects the calibration curve for each sensor lane |
 | AssemblyScript 0.28.21 | Stub runtime with post-MVP features disabled | Stub runtime with bulk initialization or SIMD128 | Relaxed SIMD selects the calibration curve for each sensor lane |
 | TinyGo 0.41.1 with Go 1.26.0 | Freestanding wasm32 with post-MVP features disabled in the local target | Native bulk clearing of reusable working buffers | |
-| C3 0.8.7 with Clang and LLD 23.1.7 | Freestanding wasm32 LLVM IR, compiled for the MVP CPU | LLVM IR linked to a bulk-memory buffer reset for each case | |
+| C3 0.8.7 with Clang and LLD 23.1.7 | Freestanding wasm32 LLVM IR, compiled for the MVP CPU | LLVM IR linked to a bulk-memory buffer reset for each case | Freestanding wasm64 LLVM IR using 64-bit indexing |
 | Odin dev-2026-12 (`709b1cf51`) | Freestanding wasm32 with Binaryen 130 lowering memory initialization | Freestanding wasm32 with bulk clearing of per-case arrays | |
 | WX 0.10.0 | Binaryen 130 eliminated multi-value control flow in the meter, cache and sensor fixtures | Direct multi-value control flow | |
 | MoonBit 0.1.20261207 (`454d7df`) | Linear-memory output with Binaryen 130 lowering bulk operations, sign extensions and saturating conversions | Linear-memory output using bulk initialization of fixed arrays | WasmGC fixed arrays processed with custom descriptors disabled in Binaryen |
@@ -52,7 +52,9 @@ The meter-rollup builds from Wado, Dart, Kotlin, Wasm_of_ocaml, and TeaVM fail W
 
 Separate core profiles passed Wasm 2.0 validation and the dual-oracle memory probe. Motoko 2.3.1 uses Binaryen 130 to lower its 64-bit memory and tables. Porffor 0.61.12 uses its direct backend with WebAssembly exceptions disabled and retains multi-value results. Grain 0.7.3 disables tail calls for Wasm 2.0. The Wasm 1.0 Grain profile also lowers bulk operations and sign extensions.
 
-TeaVM 0.11.0 uses JDK 21.0.13.1 and its original linear-memory backend for the Wasm 1.0 and 2.0 profiles. The adapter supplies a fixed accounting clock and traps on diagnostics. Binaryen 130 lowers bulk operations for the MVP profile. TeaVM removed its original linear-memory backend in 0.14.0. [TeaVM 0.14.0 release notes](https://github.com/konsoletyper/teavm/discussions/1183)
+TeaVM 0.11.0 uses JDK 21.0.13.1 and its original linear-memory backend for the Wasm 1.0 and 2.0 profiles. These profiles report `teavm-wasm-linear` as their producer family. The adapter supplies a fixed accounting clock and traps on diagnostics. Binaryen 130 lowers bulk operations for the MVP profile. TeaVM removed its original linear-memory backend in 0.14.0. [TeaVM 0.14.0 release notes](https://github.com/konsoletyper/teavm/discussions/1183)
+
+C3 link recipes strip path-bearing DWARF sections. Odin maps project paths in runtime diagnostics to relative paths. The scalar SIMD ports use SIMDe 0.8.2 with Clang SIMD disabled, so the original vector API executes with scalar semantics.
 
 Rust 1.99.0 (`b940084d7`) can also build the native `wasm64-unknown-unknown` target. The standalone recipe uses Cargo's `build-std` with the pinned `rust-src` component and links a local trap handler with LLD 23.1.7.
 

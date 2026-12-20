@@ -1,0 +1,72 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Plans minimum-cost fleet charging with next-cheaper station indexes and a hard battery capacity.
+let energy = Array.make(192, 0)
+let price = Array.make(193, 0)
+let cheaper = Array.make(193, 0)
+let station_stack = Array.make(193, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut route = 0
+  while (route < 32) {
+    let mut i = 0
+    let mut capacity = 30 + route % 11
+    while (i < 192) {
+      Array.set(i, 2 + (i * 17 + route * 11 + quot(i, 9) * 23) % 13, energy)
+      Array.set(i, 3 + (i * 31 + route * 23 + quot(i, 11) * 17) % 113, price)
+      i = i + 1
+    }
+    Array.set(192, 0, price)
+    Array.set(0, 192, station_stack)
+    let mut used = 1
+    i = 192
+    while (i > 0) {
+      i = i - 1
+      let mut dropping = 1
+      while (used > 0 && dropping > 0) {
+        let mut ahead = station_stack[used - 1]
+        if (price[ahead] >= price[i]) {
+          used = used - 1
+        } else {
+          dropping = 0
+        }
+      }
+      Array.set(i, station_stack[used - 1], cheaper)
+      Array.set(used, i, station_stack)
+      used = used + 1
+    }
+    let mut stored = 0
+    let mut expense = 0
+    i = 0
+    while (i < 192) {
+      let mut desired = 0
+      let mut j = i
+      while (j < cheaper[i] && desired < capacity) {
+        desired = desired + energy[j]
+        j = j + 1
+      }
+      if (desired > capacity) {
+        desired = capacity
+      }
+      if (desired > stored) {
+        expense = expense + (desired - stored) * price[i]
+        stored = desired
+      }
+      stored = stored - energy[i]
+      i = i + 1
+    }
+    digest = mix(digest, expense)
+    route = route + 1
+  }
+  return digest
+}

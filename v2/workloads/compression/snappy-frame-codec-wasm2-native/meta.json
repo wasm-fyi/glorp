@@ -1,0 +1,34 @@
+{
+  "name": "snappy-frame-codec-wasm2-native",
+  "description": "Snappy LZ77 block and framing codec powered by upstream google/snappy 1.2.1 with Snappy framing chunks (stream identifier, compressed, uncompressed fallback, padding) and Castagnoli masked CRC32C checksum verification.",
+  "category": "Compression & Archiving",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Oz -mcpu=mvp -fno-exceptions -fno-rtti -nostdlib) / native Wasm 2.0 target",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "snappy",
+    "version": "1.2.1",
+    "repository": "https://github.com/google/snappy",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9330842958807788548"
+  ],
+  "license": "BSD-3-Clause",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/compression/snappy-frame-codec"
+}

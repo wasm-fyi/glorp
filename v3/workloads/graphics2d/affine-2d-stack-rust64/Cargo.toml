@@ -1,0 +1,20 @@
+[package]
+name = "affine-2d-stack"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+kurbo = { version = "0.11.3", default-features = false, features = ["libm"] }
+libm = { version = "0.2.16", default-features = false }
+xxhash-rust = { version = "0.8.21", default-features = false, features = ["xxh3"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

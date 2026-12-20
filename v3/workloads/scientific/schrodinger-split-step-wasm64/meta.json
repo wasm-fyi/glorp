@@ -1,0 +1,42 @@
+{
+  "name": "schrodinger-split-step-wasm64",
+  "category": "Scientific Computing",
+  "description": "Evolves time-dependent quantum wavepackets tunneling through double-well barriers via unitary split-step Fourier propagation.",
+  "algorithm": "Split-operator FFT quantum wavepacket sim",
+  "data_structure": "Complex 1D/2D wavefunction array and kinetic/potential operators",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 llc (-O3 --target wasm64 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +reference-types +multivalue) / native wasm64 target",
+  "opt_profile": "-O3 --target wasm32 +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "19991918436080291"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/scientific/schrodinger-split-step"
+}

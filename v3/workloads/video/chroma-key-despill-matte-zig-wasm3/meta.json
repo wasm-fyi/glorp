@@ -1,0 +1,36 @@
+{
+  "name": "chroma-key-despill-matte-zig-wasm3",
+  "category": "Video Codecs & Processing",
+  "description": "Extracts clean foreground alpha mattes from green/blue screens with automatic edge color-spill neutralization.",
+  "algorithm": "YCbCr/HSV spill-suppressed alpha chroma keyer",
+  "data_structure": "2D chroma distance LUT and morphological matte erode",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseSmall -mcpu=generic+bulk_memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7561880567138823667"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/video/chroma-key-despill-matte"
+}

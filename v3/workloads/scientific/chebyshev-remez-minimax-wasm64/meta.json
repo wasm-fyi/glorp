@@ -1,0 +1,42 @@
+{
+  "name": "chebyshev-remez-minimax-wasm64",
+  "category": "Scientific Computing",
+  "description": "Synthesizes optimal minimax polynomial approximations to transcendental functions (exp, erf, sin) by iterative Remez exchange.",
+  "algorithm": "Remez exchange minimax polynomial fitter",
+  "data_structure": "Alternating reference extrema set and equioscillation solver",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue) + wasm-opt -Os / native wasm64 target",
+  "opt_profile": "-Os -std=c++20 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14231419080053594490"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/scientific/chebyshev-remez-minimax"
+}

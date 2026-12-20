@@ -1,0 +1,38 @@
+{
+  "name": "wkb-geospatial-codec-wasm64",
+  "category": "Serialization & Data Formats",
+  "description": "Serializes and decodes OGC Well-Known Binary (WKB) 2D/3D Polygon and MultiPolygon geometries while computing bounding boxes via `simd128` `f64x2` min/max.",
+  "algorithm": "OGC Well-Known Binary (WKB) 2D/3D Polygon/MultiPolygon codec",
+  "data_structure": "Coordinate byte-order reader with `simd128` bounding-box min/max pass",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -flto -msimd128 -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11403961090547734722"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/serialization/wkb-geospatial-codec"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "pension-alm-cashflow-match-portable-simd",
+  "category": "Finance & Quant",
+  "algorithm": "40-year pension ALM cash-flow matching simplex LP",
+  "data_structure": "Bond-maturity cashflow matrix + revised simplex",
+  "description": "Asset-Liability Management solver constructing a minimum-cost bond dedication portfolio that covers 40 years of projected pension payouts.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -Os -release -betterC) + clang 23.1.7 (wasm64) + wasm-ld -mwasm64 / Binaryen 130 portable SIMD and memory32 lowering",
+  "opt_profile": "-Os -release -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9083924861928906919"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/finance/pension-alm-cashflow-match"
+}

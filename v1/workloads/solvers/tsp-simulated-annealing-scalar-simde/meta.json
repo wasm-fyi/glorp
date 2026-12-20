@@ -1,0 +1,47 @@
+{
+  "name": "tsp-simulated-annealing-scalar-simde",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "description": "Escapes local optima in combinatorial tour and layout problems via geometric/Lam-schedule Simulated Annealing.",
+  "algorithm": "Adaptive Simulated Annealing TSP & QAP solver",
+  "data_structure": "Tour array, delta-cost O(1) 2-opt/swap evaluator and Lam cooling schedule",
+  "language": "C",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-O3 -msimd128",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14003718992462625237"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/solvers/tsp-simulated-annealing"
+}

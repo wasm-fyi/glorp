@@ -1,0 +1,9 @@
+#ifndef GLORP_COMPAT_CSTDDEF_
+#define GLORP_COMPAT_CSTDDEF_
+#include <stddef.h>
+namespace std {
+using ::size_t;
+using ::ptrdiff_t;
+using nullptr_t = decltype(nullptr);
+}
+#endif

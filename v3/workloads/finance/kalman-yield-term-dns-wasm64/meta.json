@@ -1,0 +1,39 @@
+{
+  "name": "kalman-yield-term-dns-wasm64",
+  "category": "Finance & Quant",
+  "description": "Diebold-Li Dynamic Nelson-Siegel term-structure Kalman filter estimating latent Level, Slope, and Curvature factors across bond maturities.",
+  "algorithm": "Dynamic Nelson-Siegel Kalman state-space filter",
+  "data_structure": "3-factor (Level/Slope/Curvature) state covariance",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (-O2 --mm:none -msimd128 -mbulk-memory -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-O2 --mm:none",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd",
+    "nontrapping-fptoint",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10181390402538287799"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/finance/kalman-yield-term-dns"
+}

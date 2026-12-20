@@ -1,0 +1,42 @@
+{
+  "name": "preetham-hosek-sky-wasm64",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Hosek-Wilkie analytical sky-dome model evaluating solar elevation, atmospheric turbidity, and ground albedo across view directions.",
+  "algorithm": "Hosek-Wilkie 9-parameter spectral sky dome",
+  "data_structure": "RGB/spectral quintic polynomial LUT + solar limb",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types -mmutable-globals) / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17433752371401514882"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/rendering3d/preetham-hosek-sky"
+}

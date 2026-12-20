@@ -1,0 +1,41 @@
+{
+  "name": "fdn-hadamard-feedback-reverb-wasm64",
+  "description": "Synthesizes dense, coloration-free concert hall reverberation using an 8x8 lossless Walsh-Hadamard Feedback Delay Network with 8 coprime LFO-modulated interpolated delay lines, SIMD128 1-pole damping filters, and an early-reflection multitap network.",
+  "category": "Audio Synthesis & DSP",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -msimd128 -mbulk-memory) / native wasm64 target",
+  "opt_profile": "-O3 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3481538149260522612"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/audio/fdn-hadamard-feedback-reverb"
+}

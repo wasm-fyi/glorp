@@ -1,0 +1,35 @@
+{
+  "name": "audio-equalizer-overlap-add-wasm1",
+  "description": "Applies a seven-tap sample equalizer in the frequency domain and overlaps block tails to restore the continuous signal.",
+  "category": "Audio & DSP",
+  "language": "C",
+  "compiler": "Clang 23.1.7 and LLD 23.1.7 and Binaryen 130 sign-extension lowering",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "kissfft",
+    "version": "131.1.0",
+    "repository": "https://github.com/mborgerding/kissfft",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "kissfft-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9204069"
+  ],
+  "license": "MIT"
+}

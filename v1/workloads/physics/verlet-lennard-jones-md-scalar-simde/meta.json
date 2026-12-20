@@ -1,0 +1,47 @@
+{
+  "name": "verlet-lennard-jones-md-scalar-simde",
+  "description": "Simulates atomic crystal melting and noble-gas thermodynamics using SIMD pairwise 12-6 Lennard-Jones potentials.",
+  "category": "Physics & Simulation",
+  "algorithm": "Velocity-Verlet 12-6 Lennard-Jones MD engine",
+  "data_structure": "Verlet neighbor list and periodic box wrap boundaries",
+  "language": "C",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-O3 -msimd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14796177193177837689"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/physics/verlet-lennard-jones-md"
+}

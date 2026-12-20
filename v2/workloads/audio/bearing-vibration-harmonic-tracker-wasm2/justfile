@@ -1,0 +1,8 @@
+build:
+    clang --target=wasm32 -mcpu=mvp -msimd128 -mbulk-memory -O3 -ffp-contract=off -ffreestanding -fno-builtin -nostdlib -DNDEBUG -DFIXTURE=1 -Wl,--no-entry,--export=benchmark,--gc-sections,--strip-all -Isrc/kissfft -Isrc/shim -Isrc/shim/include src/main.c src/kissfft/kiss_fft.c src/shim/glorp_shim.c src/shim/glorp_math_fmt.c -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm raw.wasm

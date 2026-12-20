@@ -1,0 +1,42 @@
+{
+  "name": "subtitle-ass-raster-compositor-wasm64",
+  "category": "Video Codecs & Processing",
+  "description": "Rasterizes styled vector karaoke, drop-shadow, and clip-masked ASS subtitles onto video frames.",
+  "algorithm": "Anti-aliased scanline ASS/SSA subtitle blender",
+  "data_structure": "Coverage RLE span buffer and bezier edge-table",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm64 -O3 -flto +simd128 +bulk-memory +sign-ext +nontrapping-fptoint) + wasm-opt -O3 / native wasm64 target",
+  "opt_profile": "-O3 -flto -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "saturating-float-to-int",
+    "bulk-memory",
+    "sign-extension",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12349326645387926800"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/video/subtitle-ass-raster-compositor"
+}

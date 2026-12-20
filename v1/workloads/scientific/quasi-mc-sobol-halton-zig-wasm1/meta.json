@@ -1,0 +1,36 @@
+{
+  "name": "quasi-mc-sobol-halton-zig-wasm1",
+  "description": "Integrates high-dimensional smooth functions via Joe-Kuo Sobol low-discrepancy sequences with Owen scrambling.",
+  "category": "Scientific Computing",
+  "algorithm": "Sobol & Halton quasi-Monte Carlo integrator",
+  "data_structure": "Gray-code XOR direction numbers for 32-D Sobol sequences",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseFast +simd128",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16850017335645937467"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/scientific/quasi-mc-sobol-halton"
+}

@@ -1,0 +1,32 @@
+{
+  "description": "Vitter FGK dynamic adaptive Huffman coding using a sibling-property implicit node array and weight-block leader pointers, performing single-pass encoding, tree sliding/swapping, sibling-property verification, and bit-exact decoding across multi-regime corpora.",
+  "category": "Compression & Archiving",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 18.1.8 (--target=wasm64 -O3 -mcpu=mvp) / native wasm64 target",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3385338468058178720"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "adaptive-huffman-vitter-wasm64",
+  "derived_from_workload": "v1/compression/adaptive-huffman-vitter"
+}

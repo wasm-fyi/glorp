@@ -1,0 +1,34 @@
+{
+  "name": "shallow-water-saint-venant-wasm64",
+  "description": "Simulates ripples, river currents, and dam breaks using depth-integrated 2D Saint-Venant shallow-water equations with Lax-Wendroff flux and hydrostatic wet/dry reconstruction.",
+  "category": "Fluids",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -Os -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5929940447850323039"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/fluids/shallow-water-saint-venant"
+}

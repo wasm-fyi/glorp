@@ -1,0 +1,25 @@
+C3C := c3c
+CC := /opt/homebrew/opt/llvm/bin/clang
+OPT := /opt/homebrew/opt/llvm/bin/opt
+LLC := /opt/homebrew/opt/llvm/bin/llc
+WASM_LD := /opt/homebrew/bin/wasm-ld
+C3FLAGS := compile-only --target wasm64 --use-stdlib=no --single-module=yes --emit-llvm -O3
+CFLAGS := --target=wasm64 -O3 -mcpu=mvp -mno-sign-ext -mno-bulk-memory -mno-nontrapping-fptoint -fno-builtin -nostdlib -DGLORP_HEAP_BYTES=4096 -I../../../../shared/wasm_shim -I../../../../shared/wasm_shim/include
+SRCS := src/graph.c3 src/spfa.c3 src/main.c3
+TARGET := out.wasm
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS)
+	rm -rf obj llvm
+	$(C3C) $(C3FLAGS) $(SRCS)
+	$(OPT) -O3 -mtriple=wasm64-unknown-unknown -mcpu=mvp llvm/wasm64/*.ll -o llvm/opt.bc
+	$(LLC) -O3 -mtriple=wasm64-unknown-unknown -mcpu=mvp -filetype=obj llvm/opt.bc -o llvm/out.o
+	$(CC) $(CFLAGS) -c src/glorp64_shim.c -o llvm/shim.o
+	$(WASM_LD) -mwasm64 --no-entry --export=benchmark --gc-sections --strip-all -o $(TARGET) llvm/out.o llvm/shim.o
+	rm -rf obj llvm
+
+clean:
+	rm -rf $(TARGET) obj llvm

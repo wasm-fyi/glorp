@@ -1,0 +1,47 @@
+{
+  "name": "itch-50-market-feed-parser-native-wasm2",
+  "description": "NASDAQ ITCH 5.0 binary market-feed parser decoding System Event, Add Order, Execute, Cancel, Replace, and Trade messages with nanosecond timestamps.",
+  "category": "Finance & Quantitative Trading",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (b940084d7), LLD 23.1.7 / native Wasm 2.0 profile",
+  "opt_profile": "release-O3",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "byteorder + xxhash-rust",
+      "version": "1.5.1 + 0.8.21",
+      "repository": "https://github.com/BurntSushi/byteorder",
+      "license": "MIT OR Unlicense"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14003502818547207633"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/finance/itch-50-market-feed-parser"
+}

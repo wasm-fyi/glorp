@@ -1,0 +1,16 @@
+CC := /opt/homebrew/opt/llvm/bin/clang
+CFLAGS := --target=wasm64 -O2 -mcpu=mvp -fno-builtin -nostdlib -Wall -Wextra -Werror -I../../../../shared/wasm_shim -I../../../../shared/wasm_shim/include
+LDFLAGS := -Wl,--no-entry -Wl,--export=benchmark
+
+SRCS := src/shaper.c src/main.c src/glorp64_shim.c ../../../../shared/wasm_shim/glorp_math_fmt.c
+TARGET := out.wasm
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS) src/shaper.h Makefile
+	$(CC) $(CFLAGS) $(LDFLAGS) $(SRCS) -o $(TARGET)
+
+clean:
+	rm -f $(TARGET)

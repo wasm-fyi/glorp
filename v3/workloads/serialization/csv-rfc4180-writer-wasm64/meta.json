@@ -1,0 +1,34 @@
+{
+  "name": "csv-rfc4180-writer-wasm64",
+  "description": "Serializes tabular records to RFC 4180 CSV using a field-needs-quoting bitmask scanner and buffered CRLF row emitter, doubling internal quotes and escaping formula-injection prefixes.",
+  "category": "Serialization & Data Formats",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 20.1.8 (--target=wasm64 -O3 -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "llvm-20",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5474051607395318299"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/serialization/csv-rfc4180-writer"
+}

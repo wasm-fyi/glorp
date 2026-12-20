@@ -1,0 +1,39 @@
+{
+  "name": "monte-carlo-var-sobol-simd-wasm64",
+  "category": "Finance & Quant",
+  "description": "Quasi-Monte-Carlo portfolio VaR/CVaR engine generating 4-lane correlated Gaussian asset shocks via SIMD128 Sobol sequences and Cholesky factors.",
+  "algorithm": "SIMD128 Sobol QMC + Box-Muller correlated VaR",
+  "data_structure": "4-lane Sobol direction vectors + Cholesky L matrix",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -O3 -msimd128 -mbulk-memory -mnontrapping-fptoint -mmultivalue) + wasm-opt -O3 / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "saturating-float-to-int",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3088208437536545788"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/finance/monte-carlo-var-sobol-simd"
+}

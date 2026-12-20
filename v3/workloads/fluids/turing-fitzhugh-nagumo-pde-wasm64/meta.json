@@ -1,0 +1,34 @@
+{
+  "name": "turing-fitzhugh-nagumo-pde-wasm64",
+  "description": "Models cardiac action-potential propagation and rotating spiral wave turbulence on excitable media grids using an isotropic 9-point FitzHugh-Nagumo finite-difference PDE solver.",
+  "category": "Fluids",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed) -> clang 23.1.7 (--target=wasm64 -O3 -mcpu=mvp) + wasm-opt -O3 / native wasm64 target",
+  "opt_profile": "-d:release --opt:speed",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1231219478883975687"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/fluids/turing-fitzhugh-nagumo-pde"
+}

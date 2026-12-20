@@ -1,0 +1,51 @@
+{
+  "name": "geometric-se3-lee-quadrotor-wasm64",
+  "category": "Robotics, Control & SLAM",
+  "description": "Tracks aggressive inverted flips and high-speed aerobatic trajectories globally on SE(3) without gimbal lock.",
+  "algorithm": "Taeyoung Lee geometric SO(3)/SE(3) drone ctrl",
+  "data_structure": "Vee-map rotation matrix error and thrust/moment map",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -O3 -msimd128 -mbulk-memory -fno-exceptions) / native wasm64 target",
+  "opt_profile": "-O3 -msimd128 -fno-exceptions",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5503019732950480878"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/robotics/geometric-se3-lee-quadrotor"
+}

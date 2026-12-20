@@ -1,0 +1,102 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.
+let vertices_x = Array.make(20, 0)
+let vertices_y = Array.make(20, 0)
+let crossings = Array.make(20, 0)
+let coverage = Array.make(64, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut glyph = 0
+  while (glyph < 48) {
+    let mut vertex = 0
+    while (vertex < 20) {
+      let mut x = 18 + ((vertex * 37 + glyph * 17) % 29)
+      let mut y = 8 + ((vertex * 73 + glyph * 23) % 112)
+      if (vertex % 10 >= 5) {
+        x = 102 - x
+      }
+      Array.set(vertex, x, vertices_x)
+      Array.set(vertex, y, vertices_y)
+      vertex = vertex + 1
+    }
+    let mut row = 0
+    while (row < 64) {
+      let mut col = 0
+      while (col < 64) {
+        Array.set(col, 0, coverage)
+        col = col + 1
+      }
+      let mut subpixel = 0
+      while (subpixel < 2) {
+        let mut position = 2 * row + subpixel
+        let mut n = 0
+        vertex = 0
+        while (vertex < 20) {
+          let mut next_vertex = vertex + 1
+          if (vertex % 10 == 9) {
+            next_vertex = vertex - 9
+          }
+          let mut low = vertex
+          let mut high = next_vertex
+          if (vertices_y[low] > vertices_y[high]) {
+            low = next_vertex
+            high = vertex
+          }
+          let mut y_low = vertices_y[low]
+          let mut y_high = vertices_y[high]
+          if (position >= y_low && position < y_high) {
+            let mut x_low = vertices_x[low]
+            let mut x_high = vertices_x[high]
+            let mut dy = y_high - y_low
+            let mut numerator = x_low * (y_high - position) + x_high * (position - y_low)
+            let mut crossing = quot(numerator, dy)
+            let mut slot = n
+            let mut moving = 1
+            while (slot > 0 && moving > 0) {
+              if (crossings[slot - 1] > crossing) {
+                Array.set(slot, crossings[slot - 1], crossings)
+                slot = slot - 1
+              } else {
+                moving = 0
+              }
+            }
+            Array.set(slot, crossing, crossings)
+            n = n + 1
+          }
+          vertex = vertex + 1
+        }
+        let mut pair_index = 0
+        while (pair_index + 1 < n) {
+          let mut px = crossings[pair_index]
+          let mut stop = crossings[pair_index + 1]
+          while (px < stop) {
+            col = quot(px, 2)
+            Array.set(col, coverage[col] + 1, coverage)
+            px = px + 1
+          }
+          pair_index = pair_index + 2
+        }
+        subpixel = subpixel + 1
+      }
+      col = 0
+      while (col < 64) {
+        digest = mix(digest, coverage[col])
+        col = col + 1
+      }
+      row = row + 1
+    }
+    glyph = glyph + 1
+  }
+  return digest
+}

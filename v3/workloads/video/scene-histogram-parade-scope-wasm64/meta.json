@@ -1,0 +1,34 @@
+{
+  "name": "scene-histogram-parade-scope-wasm64",
+  "description": "Accumulates real-time color grading scopes (waveform, RGB parade, and vectorscope) from video frames.",
+  "category": "Video Codecs & Processing",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -Os -mcpu=mvp -nostdlib) + wasm-opt -Os / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2006127043660050774"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/video/scene-histogram-parade-scope"
+}

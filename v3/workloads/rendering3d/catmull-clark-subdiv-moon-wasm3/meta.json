@@ -1,0 +1,47 @@
+{
+  "name": "catmull-clark-subdiv-moon-wasm3",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Catmull-Clark recursive subdivision surface evaluator computing smooth limit surfaces and semi-sharp Loop-style edge creases.",
+  "algorithm": "Catmull-Clark quad-mesh subdivision + creases",
+  "data_structure": "Half-edge quad mesh + face/edge/vertex stencil rules",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df) and Binaryen 130",
+  "opt_profile": "moon-release-wasm",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "gc"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8622885463183206910"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/rendering3d/catmull-clark-subdiv"
+}

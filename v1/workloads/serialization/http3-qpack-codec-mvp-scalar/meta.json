@@ -1,0 +1,36 @@
+{
+  "name": "http3-qpack-codec-mvp-scalar",
+  "description": "Implements HTTP/3 QPACK header encoding/decoding with asynchronous encoder/decoder streams and Required Insert Count tracking.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "RFC 9204 HTTP/3 QPACK out-of-order header compression codec",
+  "data_structure": "Encoder/decoder instruction streams, blocked-stream counter, and dynamic ring",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--cpu:wasm32 --mm:arc -d:useMalloc -d:release) + clang 23.1.7 (-O2 -mbulk-memory -msign-ext) / scalar MVP profile",
+  "opt_profile": "-O2",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2178721542662811577"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/serialization/http3-qpack-codec"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "sabr-vol-smile-calibrator-zig-wasm3",
+  "category": "Finance & Quant",
+  "description": "Interest-rate and FX volatility smile calibrator fitting SABR (alpha, rho, nu) parameters across market risk-reversal and butterfly quotes.",
+  "algorithm": "Hagan SABR smile & Levenberg-Marquardt calibrator",
+  "data_structure": "Option-strip strike vector + 3x3 Jacobian solver",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10029538621336078423"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/finance/sabr-vol-smile-calibrator"
+}

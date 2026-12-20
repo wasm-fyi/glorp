@@ -1,0 +1,34 @@
+{
+  "name": "mqtt5-packet-codec-wasm64",
+  "description": "Encodes and validates MQTT v5.0 control packets, UTF-8 topic filters, QoS flags, and variable-length property bags.",
+  "category": "Serialization & Data Formats",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 llc/wasm-ld (-Os -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1063509039031997879"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/serialization/mqtt5-packet-codec"
+}

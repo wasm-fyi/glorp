@@ -1,0 +1,39 @@
+{
+  "name": "dupire-local-vol-pde-wasm64",
+  "category": "Finance & Quant",
+  "description": "Finite-difference Crank-Nicolson PDE solver pricing exotic payoffs across a calibrated Dupire local-volatility grid using tridiagonal sweeps.",
+  "algorithm": "Crank-Nicolson PDE over Dupire local-vol surface",
+  "data_structure": "2D strike-time grid + Thomas tridiagonal solver",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -Oz -msimd128 -mbulk-memory -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "saturating-float-to-int"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17051957432903349085"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/finance/dupire-local-vol-pde"
+}

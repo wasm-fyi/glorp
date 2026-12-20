@@ -1,0 +1,42 @@
+{
+  "name": "cauchy-matrix-factor-wasm64",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Factors Cauchy and Cauchy-like matrices in O(n^2) time using displacement-structure generator updates with partial pivoting.",
+  "algorithm": "GKO displacement-rank Cauchy LU solver",
+  "data_structure": "Generator pairs (x, y) and Cauchy displacement pivots",
+  "language": "C++",
+  "compiler": "clang++ 23 (LLVM wasm64 -Os -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-Os -std=c++20 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15226954212635845688"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/cauchy-matrix-factor"
+}

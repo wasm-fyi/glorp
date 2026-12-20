@@ -1,0 +1,38 @@
+{
+  "name": "kawase-dual-filter-bloom-wasm64",
+  "category": "Video Codecs & Processing",
+  "description": "Creates cinematic wide-radius glow and optical halation efficiently through chained downsample/upsample Kawase passes.",
+  "algorithm": "Iterative Dual Kawase pyramid bloom pass",
+  "data_structure": "Half-res mip pyramid buffers and 5/9-tap offset stencils",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -Os -msimd128 -mbulk-memory -msign-ext) / native wasm64 target",
+  "opt_profile": "-Os -mbulk-memory",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4881422168480654045"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/video/kawase-dual-filter-bloom"
+}

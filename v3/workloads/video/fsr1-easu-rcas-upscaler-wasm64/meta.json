@@ -1,0 +1,38 @@
+{
+  "name": "fsr1-easu-rcas-upscaler-wasm64",
+  "category": "Video Codecs & Processing",
+  "description": "Upscales rendered or video frames cleanly along dominant edge orientations using directional Lanczos kernels.",
+  "algorithm": "EASU edge-adaptive upscaler + RCAS sharpener",
+  "data_structure": "12-tap elliptical Lanczos directional kernel",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -msimd128 -mbulk-memory) / native wasm64 target",
+  "opt_profile": "-O3 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10385885194773159938"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/video/fsr1-easu-rcas-upscaler"
+}

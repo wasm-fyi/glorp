@@ -1,0 +1,36 @@
+{
+  "name": "svm-smo-rbf-solver-zig-wasm1",
+  "category": "Machine Learning Inference",
+  "description": "Trains binary RBF-kernel Support Vector Machines using Platt's Sequential Minimal Optimization with second-order working-set selection.",
+  "algorithm": "Platt SMO Support Vector Machine (RBF kernel)",
+  "data_structure": "Kernel row cache, alpha multipliers and KKT violation working set",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseSmall +simd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8275227883836781774"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/ml/svm-smo-rbf-solver"
+}

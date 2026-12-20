@@ -1,0 +1,111 @@
+module Workload
+from "array" include Array
+from "runtime/unsafe/wasmi32" include WasmI32
+
+// All fixture operands and quotients fit in Grain's immediate Number range.
+@unsafe
+let idiv = (a: Number, b: Number) => {
+  use WasmI32.{ (>>), (<<), (/), (|) }
+  let dividend = WasmI32.fromGrain(a) >> 1n
+  let divisor = WasmI32.fromGrain(b) >> 1n
+  WasmI32.toGrain(((dividend / divisor) << 1n) | 1n): Number
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Sobel gradients, non-maximum suppression and orientation histograms.
+let pixels = Array.make(12288, 0)
+let gradient = Array.make(12288, 0)
+let orientation = Array.make(12288, 0)
+let histogram = Array.make(192, 0)
+let absolute = (x) => {
+  if (x < 0) {
+    return (0 - x)
+  }
+  return x
+}
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut frame = 0
+  while (frame < 14) {
+    let mut i = 0
+    while (i < 12288) {
+      let mut x = i % 128
+      let mut y = idiv(i, 128)
+      Array.set(i, (x * x + y * 9 + frame * 21 + (idiv(x, 23)) * (idiv(y, 14)) * 71) % 256, pixels)
+      Array.set(i, 0, gradient)
+      i = i + 1
+    }
+    i = 0
+    while (i < 192) {
+      Array.set(i, 0, histogram)
+      i = i + 1
+    }
+    let mut y = 1
+    while (y < 95) {
+      let mut x = 1
+      while (x < 127) {
+        let mut p = y * 128 + x
+        let mut a = pixels[p - 129]
+        let mut b = pixels[p - 128]
+        let mut c = pixels[p - 127]
+        let mut d = pixels[p - 1]
+        let mut f = pixels[p + 1]
+        let mut g = pixels[p + 127]
+        let mut h = pixels[p + 128]
+        let mut j = pixels[p + 129]
+        let mut gx = c + 2 * f + j - a - 2 * d - g
+        let mut gy = g + 2 * h + j - a - 2 * b - c
+        let mut ax = absolute(gx)
+        let mut ay = absolute(gy)
+        let mut dir = 0
+        if (ay * 2 < ax) {
+          dir = 0
+        } else if (ax * 2 < ay) {
+          dir = 1
+        } else if (gx * gy >= 0) {
+          dir = 2
+        } else {
+          dir = 3
+        }
+        Array.set(p, dir, orientation)
+        Array.set(p, ax + ay, gradient)
+        x = x + 1
+      }
+      y = y + 1
+    }
+    y = 1
+    while (y < 95) {
+      let mut x = 1
+      while (x < 127) {
+        let mut p = y * 128 + x
+        let mut dir = orientation[p]
+        let mut offset = 1
+        if (dir == 1) {
+          offset = 128
+        } else if (dir == 2) {
+          offset = 129
+        } else if (dir == 3) {
+          offset = 127
+        }
+        let mut weight = gradient[p]
+        if (weight > gradient[p - offset] && weight >= gradient[p + offset]) {
+          let mut bin = ((idiv(y, 16)) * 8 + idiv(x, 16)) * 4 + dir
+          Array.set(bin, histogram[bin] + weight, histogram)
+        }
+        x = x + 1
+      }
+      y = y + 1
+    }
+    i = 0
+    while (i < 192) {
+      digest = mix(digest, histogram[i])
+      i = i + 1
+    }
+    frame = frame + 1
+  }
+  return digest
+}

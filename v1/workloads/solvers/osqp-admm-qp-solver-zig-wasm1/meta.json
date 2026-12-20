@@ -1,0 +1,36 @@
+{
+  "name": "osqp-admm-qp-solver-zig-wasm1",
+  "description": "Solves box- and inequality-constrained convex Quadratic Programs via ADMM operator splitting reusing a single LDL^T factorization.",
+  "category": "solvers",
+  "algorithm": "OSQP operator-splitting ADMM QP solver",
+  "data_structure": "Cached KKT sparse LDL^T, over-relaxed primal/dual vectors and rho adapt",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseFast +simd128",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10326253043282774935"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/solvers/osqp-admm-qp-solver"
+}

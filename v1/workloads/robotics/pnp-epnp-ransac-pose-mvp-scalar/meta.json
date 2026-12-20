@@ -1,0 +1,36 @@
+{
+  "name": "pnp-epnp-ransac-pose-mvp-scalar",
+  "category": "Robotics, Control & SLAM",
+  "description": "Estimates calibrated camera 6-DOF pose from 2D-3D landmark correspondences robustly against visual outliers.",
+  "algorithm": "Lepetit EPnP + RANSAC 2D-3D camera pose solver",
+  "data_structure": "4 virtual control-point Jacobian and 12x12 SVD nullspace",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -Os --release -mattr=+simd128,+sign-ext) / scalar MVP profile",
+  "opt_profile": "-Os -release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4670364335566691257"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/robotics/pnp-epnp-ransac-pose"
+}

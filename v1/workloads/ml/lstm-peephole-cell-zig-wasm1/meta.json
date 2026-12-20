@@ -1,0 +1,36 @@
+{
+  "name": "lstm-peephole-cell-zig-wasm1",
+  "category": "Machine Learning Inference",
+  "description": "Unrolls a multi-step Long Short-Term Memory cell with peephole cell connections and sigmoid/tanh gate nonlinearities.",
+  "algorithm": "LSTM sequence forward pass with peepholes",
+  "data_structure": "Hidden/cell state vectors and fused 4-gate (i,f,g,o) GEMV",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseFast +simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18296151234748926619"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/ml/lstm-peephole-cell"
+}

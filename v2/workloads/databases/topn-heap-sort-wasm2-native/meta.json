@@ -1,0 +1,32 @@
+{
+  "description": "Bounded Top-N ORDER BY LIMIT query operator maintaining a K-element heap in O(N log K) time without sorting the entire relation.",
+  "category": "Databases & Storage",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc -d:release --opt:size) -> clang 23 (--target=wasm32 -Os -mcpu=mvp) / native Wasm 2.0 target",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10360916851395460601"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "topn-heap-sort-wasm2-native",
+  "derived_from_workload": "v1/databases/topn-heap-sort"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "sugiyama-dag-draw-wasm64",
+  "description": "Sugiyama hierarchical DAG drawing pipeline executing cycle breaking, dummy-node layering, barycenter crossing minimization, and Brandes-K\u00f6pf alignment.",
+  "category": "2D Graphics & Rendering",
+  "algorithm": "Sugiyama layered DAG layout + Brandes-K\u00f6pf",
+  "data_structure": "Longest-path layering + barycenter sweep + x-coords",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:danger --mm:none) -> clang 18.1.8 (--target=wasm64 -O3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint) + wasm-opt -O3 / native wasm64 target",
+  "opt_profile": "nim-release-danger",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9325778899801299126"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphics2d/sugiyama-dag-draw"
+}

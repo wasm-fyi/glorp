@@ -1,0 +1,42 @@
+{
+  "name": "node2vec-random-walk-wasm64",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Generates p/q-biased second-order BFS/DFS random-walk node trajectories over weighted CSR graphs via alias-table O(1) sampling.",
+  "algorithm": "Node2Vec biased second-order random walk",
+  "data_structure": "Compressed neighbor hash lookup and alias-table transition sampler",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -Os -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mreference-types -mmultivalue) / native wasm64 target",
+  "opt_profile": "-Os -std=c++20 -msimd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5279090781958736651"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/graphs/node2vec-random-walk"
+}

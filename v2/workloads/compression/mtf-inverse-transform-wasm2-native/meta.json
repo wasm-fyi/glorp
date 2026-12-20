@@ -1,0 +1,32 @@
+{
+  "description": "Move-to-Front (MTF) 256-byte recency-ordered symbol permutation transform and inverse reconstruction with locality statistics and CRC32+FNV1a checksum verification.",
+  "category": "Compression & Archiving",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp, non-lto) / native Wasm 2.0 target",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11578335345803729275"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "mtf-inverse-transform-wasm2-native",
+  "derived_from_workload": "v1/compression/mtf-inverse-transform"
+}

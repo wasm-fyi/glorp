@@ -1,0 +1,36 @@
+{
+  "name": "vae-reparam-decoder-mvp-scalar",
+  "category": "Machine Learning Inference",
+  "description": "Samples latent codes via reparameterization and reconstructs structured 2D image patches through strided deconvolutional blocks.",
+  "algorithm": "Variational Autoencoder latent + decoder",
+  "data_structure": "Latent mu/logvar buffers, Box-Muller sample and upconv layers",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint) / scalar MVP profile",
+  "opt_profile": "-O3 -betterC -mattr=+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "401039342858237872"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/ml/vae-reparam-decoder"
+}

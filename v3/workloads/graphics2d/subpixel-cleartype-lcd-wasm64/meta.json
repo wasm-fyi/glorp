@@ -1,0 +1,42 @@
+{
+  "name": "subpixel-cleartype-lcd-wasm64",
+  "description": "ClearType-style LCD sub-pixel glyph rasterizer applying a 5-tap color-balanced FIR energy-preserving filter via SIMD128.",
+  "category": "2D Graphics & Rendering",
+  "algorithm": "LCD 3-subpixel RGB raster + 5-tap FIR de-fringe",
+  "data_structure": "3x horizontal supersample buffer + SIMD128 FIR filter",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (wasm64 -Os -flto +simd128 +bulk-memory +sign-ext +nontrapping-fptoint) + wasm-opt -Os / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13956199250323116836"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphics2d/subpixel-cleartype-lcd"
+}

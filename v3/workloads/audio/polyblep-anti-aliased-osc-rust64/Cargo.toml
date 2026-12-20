@@ -1,0 +1,19 @@
+[package]
+name = "polyblep-anti-aliased-osc"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+libm = { version = "0.2.15", default-features = false }
+xxhash-rust = { version = "0.8.15", default-features = false, features = ["xxh3"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

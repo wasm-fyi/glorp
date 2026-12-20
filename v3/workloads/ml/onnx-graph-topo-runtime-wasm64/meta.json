@@ -1,0 +1,34 @@
+{
+  "name": "onnx-graph-topo-runtime-wasm64",
+  "description": "Plans lifetime-reused tensor buffer offsets via Kahn topological sorting and interval graph coloring, then executes a multi-branch CNN+Residual+MLP inference DAG.",
+  "category": "Machine Learning & AI",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -mcpu=mvp -O3) + wasm-opt --mvp-features -O3 / native wasm64 target",
+  "opt_profile": "-O3 -betterC -mcpu=mvp",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1481457166576321482"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/ml/onnx-graph-topo-runtime"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "vp8-bool-decoder-loopfilter-wasm64",
+  "category": "Video Codecs & Processing",
+  "description": "Decodes VP8 WebM keyframes and inter-frames using binary boolean arithmetic decoding and 2nd-order WHT.",
+  "algorithm": "VP8 boolean entropy decoder + 4x4 WHT + filter",
+  "data_structure": "Probability tree context array and macroblock strip",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -Os --release +simd128 +bulk-memory +sign-ext +nontrapping-fptoint) / native wasm64 target",
+  "opt_profile": "-Os -release",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "multi-value",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4319022135669585459"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/video/vp8-bool-decoder-loopfilter"
+}

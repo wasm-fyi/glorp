@@ -1,0 +1,36 @@
+{
+  "name": "volumetric-froxel-fog-zig-wasm3",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "Froxel-based volumetric fog and god-rays renderer accumulating Henyey-Greenstein phase-scattered light and front-to-back transmittance.",
+  "algorithm": "Froxel 3D frustum volume + Henyey-Greenstein fog",
+  "data_structure": "160x90x64 froxel extinction/scatter + temporal accum",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), wasm64 target",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6171324398881543950"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/rendering3d/volumetric-froxel-fog"
+}
