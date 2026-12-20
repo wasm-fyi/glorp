@@ -1,0 +1,46 @@
+{
+  "name": "airfield-baggage-carousel-batching-rust-wasm2",
+  "description": "Assigns transit baggage to neighboring carousels using bounded lot capacity and inter-terminal exchange.",
+  "category": "Cross-Compiler Suites",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (b940084d7 2026-09-28) and LLD 23.1.7",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "rust-mir / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "airfield-baggage-carousel-batching",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4957920"
+  ],
+  "license": "MIT"
+}

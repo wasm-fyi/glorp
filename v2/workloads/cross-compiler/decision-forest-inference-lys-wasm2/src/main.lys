@@ -1,0 +1,102 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Executes a fixed-point decision forest over equipment readings with missing-value routing and class aggregation.
+val feature_id = bytes(2976 as u32)
+val thresholds = bytes(2976 as u32)
+val missing_direction = bytes(2976 as u32)
+val leaf_class = bytes(3072 as u32)
+val sensors = bytes(64 as u32)
+val scores = bytes(32 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var scenario = 0
+  loop {
+    if ((scenario < 22) == false) { break }
+    var tree = 0
+    loop {
+      if ((tree < 24) == false) { break }
+      var node_id = 0
+      loop {
+        if ((node_id < 31) == false) { break }
+        var index = tree * 31 + node_id
+        i32.store(feature_id.ptr as ref, (tree * 19 + node_id * 31 + scenario * 13) % 16, ((index) * 4) as u32)
+        i32.store(thresholds.ptr as ref, 80 + (index * 97 + scenario * 83 + (index / 17) * 31) % 364, ((index) * 4) as u32)
+        i32.store(missing_direction.ptr as ref, (tree * 71 + node_id * 59 + scenario * 43) % 2, ((index) * 4) as u32)
+        node_id = node_id + 1
+        continue
+      }
+      var leaf = 0
+      loop {
+        if ((leaf < 32) == false) { break }
+        var index = tree * 32 + leaf
+        i32.store(leaf_class.ptr as ref, (index * 13 + (index / 19) * 17 + scenario * 19) % 8, ((index) * 4) as u32)
+        leaf = leaf + 1
+        continue
+      }
+      tree = tree + 1
+      continue
+    }
+    var observation = 0
+    loop {
+      if ((observation < 1024) == false) { break }
+      var field = 0
+      loop {
+        if ((field < 16) == false) { break }
+        i32.store(sensors.ptr as ref, (observation * (13 + field * 17) + scenario * 31 + (observation / 23) * 19) % 512, ((field) * 4) as u32)
+        if ((observation * 31 + field * 37 + scenario * 23) % 43 < 8) {
+          i32.store(sensors.ptr as ref, -1, ((field) * 4) as u32)
+        }
+        field = field + 1
+        continue
+      }
+      fill(scores.ptr as i32, 0, 8 * 4)
+      var class_id = 8
+      tree = 0
+      loop {
+        if ((tree < 24) == false) { break }
+        var node_id = 0
+        loop {
+          if ((node_id < 31) == false) { break }
+          var index = tree * 31 + node_id
+          field = i32.load(feature_id.ptr as ref, ((index) * 4) as u32)
+          var value = i32.load(sensors.ptr as ref, ((field) * 4) as u32)
+          var direction = i32.load(missing_direction.ptr as ref, ((index) * 4) as u32)
+          if (value >= 0) {
+            direction = 0
+            if (value > i32.load(thresholds.ptr as ref, ((index) * 4) as u32)) {
+              direction = 1
+            }
+          }
+          node_id = 2 * node_id + direction + 1
+          continue
+        }
+        class_id = i32.load(leaf_class.ptr as ref, ((tree * 32 + node_id - 31) * 4) as u32)
+        i32.store(scores.ptr as ref, i32.load(scores.ptr as ref, ((class_id) * 4) as u32) + 1 + tree % 4, ((class_id) * 4) as u32)
+        tree = tree + 1
+        continue
+      }
+      var predicted = 0
+      class_id = 1
+      loop {
+        if ((class_id < 8) == false) { break }
+        if (i32.load(scores.ptr as ref, ((class_id) * 4) as u32) > i32.load(scores.ptr as ref, ((predicted) * 4) as u32)) {
+          predicted = class_id
+        }
+        class_id = class_id + 1
+        continue
+      }
+      digest = mix(digest, predicted * 128 + i32.load(scores.ptr as ref, ((predicted) * 4) as u32))
+      observation = observation + 1
+      continue
+    }
+    scenario = scenario + 1
+    continue
+  }
+  digest
+}

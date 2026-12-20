@@ -1,0 +1,113 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.
+val vertices_x = bytes(80 as u32)
+val vertices_y = bytes(80 as u32)
+val crossings = bytes(80 as u32)
+val coverage = bytes(256 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var glyph = 0
+  loop {
+    if ((glyph < 48) == false) { break }
+    var vertex = 0
+    loop {
+      if ((vertex < 20) == false) { break }
+      var x = 18 + ((vertex * 37 + glyph * 17) % 29)
+      var y = 8 + ((vertex * 73 + glyph * 23) % 112)
+      if (vertex % 10 >= 5) {
+        x = 102 - x
+      }
+      i32.store(vertices_x.ptr as ref, x, ((vertex) * 4) as u32)
+      i32.store(vertices_y.ptr as ref, y, ((vertex) * 4) as u32)
+      vertex = vertex + 1
+      continue
+    }
+    var row = 0
+    loop {
+      if ((row < 64) == false) { break }
+      fill(coverage.ptr as i32, 0, 64 * 4)
+      var col = 64
+      var subpixel = 0
+      loop {
+        if ((subpixel < 2) == false) { break }
+        var position = 2 * row + subpixel
+        var n = 0
+        vertex = 0
+        loop {
+          if ((vertex < 20) == false) { break }
+          var next_vertex = vertex + 1
+          if (vertex % 10 == 9) {
+            next_vertex = vertex - 9
+          }
+          var low = vertex
+          var high = next_vertex
+          if (i32.load(vertices_y.ptr as ref, ((low) * 4) as u32) > i32.load(vertices_y.ptr as ref, ((high) * 4) as u32)) {
+            low = next_vertex
+            high = vertex
+          }
+          var y_low = i32.load(vertices_y.ptr as ref, ((low) * 4) as u32)
+          var y_high = i32.load(vertices_y.ptr as ref, ((high) * 4) as u32)
+          if (position >= y_low && position < y_high) {
+            var x_low = i32.load(vertices_x.ptr as ref, ((low) * 4) as u32)
+            var x_high = i32.load(vertices_x.ptr as ref, ((high) * 4) as u32)
+            var dy = y_high - y_low
+            var numerator = x_low * (y_high - position) + x_high * (position - y_low)
+            var crossing = numerator / dy
+            var slot = n
+            var moving = 1
+            loop {
+              if ((slot > 0 && moving > 0) == false) { break }
+              if (i32.load(crossings.ptr as ref, ((slot - 1) * 4) as u32) > crossing) {
+                i32.store(crossings.ptr as ref, i32.load(crossings.ptr as ref, ((slot - 1) * 4) as u32), ((slot) * 4) as u32)
+                slot = slot - 1
+              } else {
+                moving = 0
+              }
+              continue
+            }
+            i32.store(crossings.ptr as ref, crossing, ((slot) * 4) as u32)
+            n = n + 1
+          }
+          vertex = vertex + 1
+          continue
+        }
+        var pair_index = 0
+        loop {
+          if ((pair_index + 1 < n) == false) { break }
+          var px = i32.load(crossings.ptr as ref, ((pair_index) * 4) as u32)
+          var stop = i32.load(crossings.ptr as ref, ((pair_index + 1) * 4) as u32)
+          loop {
+            if ((px < stop) == false) { break }
+            col = px / 2
+            i32.store(coverage.ptr as ref, i32.load(coverage.ptr as ref, ((col) * 4) as u32) + 1, ((col) * 4) as u32)
+            px = px + 1
+            continue
+          }
+          pair_index = pair_index + 2
+          continue
+        }
+        subpixel = subpixel + 1
+        continue
+      }
+      col = 0
+      loop {
+        if ((col < 64) == false) { break }
+        digest = mix(digest, i32.load(coverage.ptr as ref, ((col) * 4) as u32))
+        col = col + 1
+        continue
+      }
+      row = row + 1
+      continue
+    }
+    glyph = glyph + 1
+    continue
+  }
+  digest
+}

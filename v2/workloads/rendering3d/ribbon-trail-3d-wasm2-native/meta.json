@@ -1,0 +1,34 @@
+{
+  "name": "ribbon-trail-3d-wasm2-native",
+  "description": "3D ribbon trail mesh generator using twist-free Bishop parallel-transport frames along spline paths for sword arcs and contrails.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -Os) + wasm-opt --mvp-features -Os / native Wasm 2.0 target",
+  "opt_profile": "ldc2-Os-betterC",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10509220486660774867"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/rendering3d/ribbon-trail-3d"
+}

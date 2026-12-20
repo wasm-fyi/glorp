@@ -1,0 +1,8 @@
+build:
+    onyx build -r custom --no-core --no-type-info -DHas_Platform_File=true -o out.wasm src/main.onyx
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

@@ -1,0 +1,14 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    porf wasm --module --no-wasm-exceptions src/main.js raw.wasm
+    wasm-tools parse src/abi.wat -o abi.wasm
+    wasm-merge raw.wasm porffor abi.wasm adapter --all-features -o linked.wasm
+    wasm-opt linked.wasm --all-features --remove-unused-module-elements -O3 -o out.wasm
+    rm -f raw.wasm abi.wasm linked.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm linked.wasm

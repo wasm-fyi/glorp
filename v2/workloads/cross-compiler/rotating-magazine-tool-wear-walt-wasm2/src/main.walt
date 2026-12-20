@@ -1,0 +1,65 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Dispatches milling jobs across a rotating tool magazine and accounts for wear dependent tool retirement.
+const wear: i32[] = 0;
+const installed: i32[] = 288;
+const renewals: i32[] = 576;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let batch: i32 = 0;
+  while (batch < 34) {
+    fill(0, 0, 72 * 4);
+    fill(288, 0, 72 * 4);
+    let tool: i32 = 72;
+    fill(576, 0, 12 * 4);
+    let band: i32 = 12;
+    let operation: i32 = 0;
+    let cursor: i32 = batch % 72;
+    let service_time: i32 = 0;
+    while (operation < 2550) {
+      band = (29 * operation + 7 * (operation / 11) + 5 * batch) % 12;
+      let depth: i32 = 2 + (31 * operation + 3 * batch) % 35;
+      let distance: i32 = 0;
+      let found: i32 = 0;
+      while (distance < 72 && found == 0) {
+        tool = (cursor + distance) % 72;
+        if (tool % 12 == band) {
+          if (wear[tool] + depth < 210) {
+            wear[tool] = wear[tool] + depth;
+            installed[tool] = installed[tool] + 1;
+            cursor = tool;
+            service_time = service_time + distance + depth;
+            found = 1;
+          } else {
+            wear[tool] = 0;
+            renewals[band] = renewals[band] + 1;
+            service_time = service_time + 23 + distance;
+          }
+        }
+        distance = distance + 1;
+      }
+      operation = operation + 1;
+    }
+    band = 0;
+    while (band < 12) {
+      digest = mix(digest, renewals[band]);
+      band = band + 1;
+    }
+    tool = 0;
+    while (tool < 72) {
+      digest = mix(digest, installed[tool] + wear[tool]);
+      tool = tool + 1;
+    }
+    digest = mix(digest, service_time);
+    batch = batch + 1;
+  }
+  return digest;
+}

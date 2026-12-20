@@ -1,0 +1,5 @@
+name = "glorp/treewidth_min_fill_decomp"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Min-fill greedy tree decomposition, nice tree normalization, and DP solver in WasmGC"

@@ -1,0 +1,70 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Repairs short sensor impulses using two-level rolling histograms and median-centered deviation thresholds.
+const window: i32[] = 0;
+const histogram: i32[] = 512;
+const buckets: i32[] = 1536;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let channel: i32 = 0;
+  while (channel < 28) {
+    fill(512, 0, 256 * 4);
+    let value: i32 = 256;
+    fill(1536, 0, 16 * 4);
+    let group: i32 = 16;
+    let sample: i32 = 0;
+    let corrected: i32 = 0;
+    while (sample < 4096) {
+      let center: i32 = 80 + ((sample / 17) * 19 + channel * 17) % 95;
+      let reading: i32 = center + (sample * 97 + channel * 73) % 37 - 18;
+      if ((sample * 53 + channel * 47 + (sample / 13) * 19) % 83 < 6) {
+        reading = (sample * 97 + channel * 19) % 256;
+      }
+      let cursor: i32 = sample % 128;
+      let count: i32 = sample + 1;
+      if (sample >= 128) {
+        let dropped: i32 = window[cursor];
+        histogram[dropped] = histogram[dropped] - 1;
+        group = dropped / 16;
+        buckets[group] = buckets[group] - 1;
+        count = 128;
+      }
+      window[cursor] = reading;
+      histogram[reading] = histogram[reading] + 1;
+      group = reading / 16;
+      buckets[group] = buckets[group] + 1;
+      let rank: i32 = (count + 1) / 2;
+      group = 0;
+      while (rank > buckets[group]) {
+        rank = rank - buckets[group];
+        group = group + 1;
+      }
+      let median: i32 = 16 * group;
+      while (rank > histogram[median]) {
+        rank = rank - histogram[median];
+        median = median + 1;
+      }
+      let diff: i32 = reading - median;
+      if (diff < 0) {
+        diff = 0 - diff;
+      }
+      if (diff > 43 + channel % 11) {
+        corrected = corrected + 1;
+        reading = median;
+      }
+      digest = mix(digest, reading);
+      sample = sample + 1;
+    }
+    digest = mix(digest, corrected);
+    channel = channel + 1;
+  }
+  return digest;
+}

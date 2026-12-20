@@ -1,0 +1,10 @@
+build:
+    moon build --release --target wasm
+    cp _build/wasm/release/build/dominator_lengauer_tarjan.wasm out.wasm
+    rm -rf _build
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf _build out.wasm

@@ -1,0 +1,52 @@
+{
+  "name": "deflicker-luma-histogram-eq-wasm2-portable",
+  "category": "Video Codecs & Processing",
+  "description": "Eliminates timelapse and fluorescent exposure flicker by smoothing frame-level luminance curves over time.",
+  "algorithm": "Temporal moving-average luma deflicker filter",
+  "data_structure": "Rolling 15-frame histogram CDF matching buffer",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0; portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "release -C target-feature=+extended-const,+branch-hinting",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxhash-rust, smallvec, libm",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "MIT"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-MIT.txt",
+        "Rust-Apache-2.0.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11368608854119015561"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ],
+  "derived_from_workload": "v3/video/deflicker-luma-histogram-eq"
+}

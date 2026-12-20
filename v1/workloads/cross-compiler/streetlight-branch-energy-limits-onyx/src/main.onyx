@@ -1,0 +1,60 @@
+package runtime.vars
+link_options :: Link_Options.{}
+
+// Fold benchmark outputs in the same order as the independent model.
+mix :: (digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Runs neighborhood streetlight dimming with feeder caps, illumination constraints and temporally smoothed readings.
+electrical_load: [128]i32;
+illumination: [128]i32;
+dimming: [128]i32;
+#export "benchmark" benchmark
+benchmark :: () -> i32 {
+  digest := 17;
+  city := 0;
+  while (city < 26) {
+    lamp := 0;
+    while (lamp < 128) {
+      electrical_load[lamp] = 0;
+      dimming[lamp] = 0;
+      lamp = lamp + 1;
+    }
+    step_id := 0;
+    while (step_id < 217) {
+      lamp = 0;
+      while (lamp < 128) {
+        illumination[lamp] = 36 + (31 * lamp + 13 * step_id + 79 * city) % 144;
+        lamp = lamp + 1;
+      }
+      feeder := 0;
+      while (feeder < 16) {
+        consumed := 0;
+        idx := 0;
+        while (idx < 8) {
+          lamp = 8 * feeder + idx;
+          need := (illumination[lamp] + illumination[(lamp + 127) % 128]) / 2;
+          if (need < 100 && dimming[lamp] < 7 && consumed < 182) {
+            dimming[lamp] = dimming[lamp] + 1;
+          } elseif ((need > 110 || consumed > 194) && dimming[lamp] > 0) {
+            dimming[lamp] = dimming[lamp] - 1;
+          }
+          power := 3 + 5 * dimming[lamp];
+          electrical_load[lamp] = (electrical_load[lamp] * 7 + power * 16) / 8;
+          consumed = consumed + power;
+          idx = idx + 1;
+        }
+        feeder = feeder + 1;
+      }
+      step_id = step_id + 1;
+    }
+    lamp = 0;
+    while (lamp < 128) {
+      digest = mix(digest, electrical_load[lamp] * 9 + dimming[lamp]);
+      lamp = lamp + 1;
+    }
+    city = city + 1;
+  }
+  return digest;
+}

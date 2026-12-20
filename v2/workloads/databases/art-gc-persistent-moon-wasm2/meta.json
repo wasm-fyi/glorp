@@ -1,0 +1,47 @@
+{
+  "name": "art-gc-persistent-moon-wasm2",
+  "category": "Databases & Query Engines",
+  "description": "Persistent immutable Adaptive Radix Tree supporting O(log N) structural-sharing MVCC snapshots directly on WasmGC heap references.",
+  "algorithm": "Copy-on-write persistent ART on WasmGC heap",
+  "data_structure": "Immutable WasmGC Node4/16/48/256 + epoch snapshots",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "moon-release-wasm-gc",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "342196931275632026"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/databases/art-gc-persistent"
+}

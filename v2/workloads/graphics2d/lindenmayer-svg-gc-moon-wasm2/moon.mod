@@ -1,0 +1,5 @@
+name = "glorp/lindenmayer_svg_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Functional WasmGC L-System grammar expander and SVG path batch emitter"

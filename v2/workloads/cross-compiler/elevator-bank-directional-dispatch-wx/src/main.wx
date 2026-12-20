@@ -1,0 +1,86 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Assigns pickup calls across an elevator bank using route direction, car readiness and empty-travel costs.
+const floor_at_base: u32 = 0;
+const ready_at_base: u32 = 48;
+const trip_up_base: u32 = 96;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut shift: i32 = 0;
+  loop {
+    if (!(shift < 37)) { break };
+    local mut car: i32 = 0;
+    loop {
+      if (!(car < 12)) { break };
+      scratch_cell(ready_at_base, car).* = 0;
+      scratch_cell(trip_up_base, car).* = 0;
+      car = car + 1;
+    };
+    car = 0;
+    loop {
+      if (!(car < 12)) { break };
+      scratch_cell(floor_at_base, car).* = (car * 19 + shift) % 46;
+      car = car + 1;
+    };
+    local mut request: i32 = 0;
+    loop {
+      if (!(request < 950)) { break };
+      local mut time_slot: i32 = request / 8;
+      local mut from_floor: i32 = (request * 29 + request / 11 + 13 * shift) % 46;
+      local mut to_floor: i32 = (request * 11 + 5 * (request / 7) + shift) % 46;
+      local mut upward: i32 = 0;
+      if (to_floor > from_floor) {
+        upward = 1;
+      };
+      local mut best: i32 = 0;
+      local mut minimum: i32 = 1000000;
+      local mut best_board: i32 = 0;
+      car = 0;
+      loop {
+        if (!(car < 12)) { break };
+        local mut board: i32 = time_slot;
+        if (scratch_cell(ready_at_base, car).* > board) {
+          board = scratch_cell(ready_at_base, car).*;
+        };
+        local mut travel: i32 = scratch_cell(floor_at_base, car).* - from_floor;
+        if (travel < 0) {
+          travel = -travel;
+        };
+        board = board + travel;
+        local mut cost: i32 = board * 5 + travel * 2;
+        if (scratch_cell(trip_up_base, car).* != upward) {
+          cost = cost + 11;
+        };
+        if (cost < minimum) {
+          minimum = cost;
+          best = car;
+          best_board = board;
+        };
+        car = car + 1;
+      };
+      local mut ride: i32 = to_floor - from_floor;
+      if (ride < 0) {
+        ride = -ride;
+      };
+      scratch_cell(ready_at_base, best).* = best_board + ride + 3;
+      scratch_cell(floor_at_base, best).* = to_floor;
+      scratch_cell(trip_up_base, best).* = upward;
+      digest = mix(digest, best_board - time_slot + 73 * best);
+      request = request + 1;
+    };
+    shift = shift + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

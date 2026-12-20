@@ -1,0 +1,33 @@
+(module
+  (import "main" "memory" (memory $m0 i64 1))
+
+  ;; Branch-hinted 64-bit hash-bucket tuple probe using memory64 & branch-hinting
+  (func (export "hint_join_probe") (param $tup_ptr i64) (param $key i32) (param $mask i32) (result i32)
+    (local $idx i32)
+    (local $step i32)
+    (local $addr i64)
+    (local $k i32)
+    (local.set $idx (i32.and (i32.mul (local.get $key) (i32.const 0x9e3779b1)) (local.get $mask)))
+    (loop $probe
+      (local.set $addr
+        (i64.add (local.get $tup_ptr) (i64.extend_i32_u (i32.shl (local.get $idx) (i32.const 2))))
+      )
+      (local.set $k (i32.load $m0 (local.get $addr)))
+      (@metadata.code.branch_hint "\01")
+      (if (i32.eq (local.get $k) (local.get $key))
+        (then (return (i32.add (local.get $idx) (i32.const 1))))
+      )
+      (@metadata.code.branch_hint "\00")
+      (if (i32.eqz (local.get $k))
+        (then (return (i32.const 0)))
+      )
+      (local.set $idx (i32.and (i32.add (local.get $idx) (i32.const 1)) (local.get $mask)))
+      (local.set $step (i32.add (local.get $step) (i32.const 1)))
+      (@metadata.code.branch_hint "\01")
+      (if (i32.lt_u (local.get $step) (i32.const 16))
+        (then (br $probe))
+      )
+    )
+    (i32.const 0)
+  )
+)

@@ -1,0 +1,5 @@
+name = "glorp/quadtree_pr_point_region"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Point-Region Quadtree spatial range index in WasmGC"

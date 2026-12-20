@@ -1,0 +1,5 @@
+name = "glorp/crdt_automerge_rga"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Automerge-style Replicated Growable Array (RGA) text/JSON CRDT with causal op-DAG on Wasm 3.0 GC"

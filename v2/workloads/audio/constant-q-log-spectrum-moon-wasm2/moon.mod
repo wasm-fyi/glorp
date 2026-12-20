@@ -1,0 +1,5 @@
+name = "glorp/constant_q_log_spectrum"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Brown-Puckette sparse-kernel Constant-Q Transform across 7 musical octaves in WasmGC"

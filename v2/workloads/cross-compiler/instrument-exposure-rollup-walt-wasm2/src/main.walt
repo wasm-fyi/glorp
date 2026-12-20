@@ -1,0 +1,56 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 3 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.
+const luminance: i32[] = 0;
+const usable: i32[] = 81920;
+const tile_exposure: i32[] = 163840;
+const tile_saturation: i32[] = 164160;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let frame: i32 = 0;
+  while (frame < 18) {
+    let i: i32 = 0;
+    while (i < 20480) {
+      let x: i32 = i % 160;
+      let y: i32 = i / 160;
+      luminance[i] = (x * 31 + y * 19 + x * y * 13 + (x / 17) * frame * 47) % 1024;
+      let mask_value: i32 = 1;
+      if ((x * 11 + y * 17 + frame * 31) % 73 < 7) {
+        mask_value = 0;
+      }
+      usable[i] = mask_value;
+      i = i + 1;
+    }
+    fill(163840, 0, 80 * 4);
+    fill(164160, 0, 80 * 4);
+    i = 80;
+    i = 0;
+    while (i < 20480) {
+      let x: i32 = i % 160;
+      let y: i32 = i / 160;
+      let tile: i32 = (x / 16) + 10 * (y / 16);
+      let reading: i32 = luminance[i];
+      tile_exposure[tile] = tile_exposure[tile] + reading * usable[i];
+      if (reading >= 984 && usable[i] > 0) {
+        tile_saturation[tile] = tile_saturation[tile] + 1;
+      }
+      i = i + 1;
+    }
+    i = 0;
+    while (i < 80) {
+      digest = mix(digest, tile_exposure[i]);
+      digest = mix(digest, tile_saturation[i]);
+      i = i + 1;
+    }
+    frame = frame + 1;
+  }
+  return digest;
+}

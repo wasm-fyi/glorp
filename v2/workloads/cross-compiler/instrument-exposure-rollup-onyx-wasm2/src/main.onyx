@@ -1,0 +1,59 @@
+package runtime.vars
+link_options :: Link_Options.{}
+
+// Intrinsic bindings for bulk transfers between application working arrays.
+memory_copy :: (dst: rawptr, src: rawptr, count: i32) -> void #intrinsic ---
+memory_fill :: (dst: rawptr, value: u8, count: i32) -> void #intrinsic ---
+
+// Fold benchmark outputs in the same order as the independent model.
+mix :: (digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.
+luminance: [20480]i32;
+usable: [20480]i32;
+tile_exposure: [80]i32;
+tile_saturation: [80]i32;
+#export "benchmark" benchmark
+benchmark :: () -> i32 {
+  digest := 17;
+  frame := 0;
+  while (frame < 18) {
+    i := 0;
+    while (i < 20480) {
+      x := i % 160;
+      y := i / 160;
+      luminance[i] = (x * 31 + y * 19 + x * y * 13 + (x / 17) * frame * 47) % 1024;
+      mask_value := 1;
+      if ((x * 11 + y * 17 + frame * 31) % 73 < 7) {
+        mask_value = 0;
+      }
+      usable[i] = mask_value;
+      i = i + 1;
+    }
+    i = 80;
+    memory_fill(cast(rawptr) &tile_exposure[0], 0, 80 * 4);
+    memory_fill(cast(rawptr) &tile_saturation[0], 0, 80 * 4);
+    i = 0;
+    while (i < 20480) {
+      x := i % 160;
+      y := i / 160;
+      tile := (x / 16) + 10 * (y / 16);
+      reading := luminance[i];
+      tile_exposure[tile] = tile_exposure[tile] + reading * usable[i];
+      if (reading >= 984 && usable[i] > 0) {
+        tile_saturation[tile] = tile_saturation[tile] + 1;
+      }
+      i = i + 1;
+    }
+    i = 0;
+    while (i < 80) {
+      digest = mix(digest, tile_exposure[i]);
+      digest = mix(digest, tile_saturation[i]);
+      i = i + 1;
+    }
+    frame = frame + 1;
+  }
+  return digest;
+}

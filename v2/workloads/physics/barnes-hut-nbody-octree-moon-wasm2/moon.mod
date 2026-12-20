@@ -1,0 +1,5 @@
+name = "glorp/barnes_hut_nbody_octree"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "O(N log N) Barnes-Hut monopole octree N-body astrophysics engine on WasmGC"

@@ -1,0 +1,5 @@
+name = "glorp/rrb_vector_persistent_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Bagwell-Rompf Relaxed Radix Balanced (RRB) persistent vector on Wasm 3.0 GC"

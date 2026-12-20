@@ -1,0 +1,38 @@
+{
+  "name": "narrow-band-flip-ocean-wasm2-portable",
+  "category": "Fluid Dynamics & PDEs",
+  "algorithm": "Ferstl narrow-band surface-layer FLIP simulator",
+  "data_structure": "Memory64 active-tile MAC grid and surface-band particles",
+  "description": "Simulates deep breaking oceans cleanly by keeping FLIP particles only near the free surface and using pure grid deep down.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast +multi-memory +extended-const); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+extended_const",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4205146049460733094"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/fluids/narrow-band-flip-ocean"
+}

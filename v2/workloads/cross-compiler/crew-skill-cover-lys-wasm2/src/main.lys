@@ -1,0 +1,96 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Finds minimum-cost maintenance crews for required skill masks using snapshot dynamic programming.
+val optimal = bytes(2048 as u32)
+val next_cost = bytes(2048 as u32)
+val merged_map = bytes(2048 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var project = 0
+  loop {
+    if ((project < 48) == false) { break }
+    var subset = 0
+    loop {
+      if ((subset < 512) == false) { break }
+      i32.store(optimal.ptr as ref, 20000, ((subset) * 4) as u32)
+      subset = subset + 1
+      continue
+    }
+    i32.store(optimal.ptr as ref, 0, ((0) * 4) as u32)
+    var worker = 0
+    loop {
+      if ((worker < 57) == false) { break }
+      var skills = (worker * 53 + project * 31 + (worker / 11) * 173) % 512
+      var charge = 31 + (worker * 71 + project * 13 + (worker / 5) * 19) % 877
+      copy(next_cost.ptr as i32, optimal.ptr as i32, 512 * 4)
+      subset = 512
+      i32.store(merged_map.ptr as ref, skills, ((0) * 4) as u32)
+      var stride = 1
+      loop {
+        if ((stride < 512) == false) { break }
+        var added = 0
+        if ((skills / stride) % 2 == 0) {
+          added = stride
+        }
+        subset = 0
+        loop {
+          if ((subset < stride) == false) { break }
+          i32.store(merged_map.ptr as ref, i32.load(merged_map.ptr as ref, ((subset) * 4) as u32) + added, ((subset + stride) * 4) as u32)
+          subset = subset + 1
+          continue
+        }
+        stride = stride * 2
+        continue
+      }
+      subset = 0
+      loop {
+        if ((subset < 512) == false) { break }
+        var merged = i32.load(merged_map.ptr as ref, ((subset) * 4) as u32)
+        var quote = i32.load(optimal.ptr as ref, ((subset) * 4) as u32) + charge
+        if (quote < i32.load(next_cost.ptr as ref, ((merged) * 4) as u32)) {
+          i32.store(next_cost.ptr as ref, quote, ((merged) * 4) as u32)
+        }
+        subset = subset + 1
+        continue
+      }
+      copy(optimal.ptr as i32, next_cost.ptr as i32, 512 * 4)
+      subset = 512
+      worker = worker + 1
+      continue
+    }
+    var bit = 1
+    loop {
+      if ((bit < 512) == false) { break }
+      subset = 0
+      loop {
+        if ((subset < 512) == false) { break }
+        if ((subset / bit) % 2 == 0) {
+          var bigger = subset + bit
+          if (i32.load(optimal.ptr as ref, ((bigger) * 4) as u32) < i32.load(optimal.ptr as ref, ((subset) * 4) as u32)) {
+            i32.store(optimal.ptr as ref, i32.load(optimal.ptr as ref, ((bigger) * 4) as u32), ((subset) * 4) as u32)
+          }
+        }
+        subset = subset + 1
+        continue
+      }
+      bit = bit * 2
+      continue
+    }
+    subset = 0
+    loop {
+      if ((subset < 512) == false) { break }
+      digest = mix(digest, i32.load(optimal.ptr as ref, ((subset) * 4) as u32))
+      subset = subset + 1
+      continue
+    }
+    project = project + 1
+    continue
+  }
+  digest
+}

@@ -1,0 +1,62 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Tracks string envelope decay and sympathetically coupled dampers through repeated pedal changes.
+let amplitude = Array.make(88, 0)
+let target_amp = Array.make(88, 0)
+let release_tick = Array.make(88, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut performance = 0
+  while (performance < 45) {
+    let mut note = 0
+    while (note < 88) {
+      Array.set(note, 0, amplitude)
+      Array.set(note, 0, release_tick)
+      note = note + 1
+    }
+    let mut tick = 0
+    while (tick < 240) {
+      let mut attack = (17 * tick + 11 * performance) % 88
+      Array.set(attack, 370 + (19 * tick + 17 * performance) % 600, amplitude)
+      Array.set(attack, tick + 3 + tick % 17, release_tick)
+      let mut pedal = (quot(tick, 7) + performance) % 5
+      note = 0
+      while (note < 88) {
+        let mut level = amplitude[note]
+        if (tick >= release_tick[note]) {
+          level = quot(level * (7 + pedal), 13)
+        } else {
+          level = quot(level * 17, 19)
+        }
+        if (note >= 12 && pedal >= 3) {
+          level = level + quot(amplitude[note - 12], 19)
+        }
+        Array.set(note, level, target_amp)
+        note = note + 1
+      }
+      note = 0
+      let mut envelope = 0
+      while (note < 88) {
+        Array.set(note, target_amp[note], amplitude)
+        envelope = envelope + amplitude[note] * (1 + note % 7)
+        note = note + 1
+      }
+      if (tick % 6 == 5) {
+        digest = mix(digest, envelope)
+      }
+      tick = tick + 1
+    }
+    performance = performance + 1
+  }
+  return digest
+}

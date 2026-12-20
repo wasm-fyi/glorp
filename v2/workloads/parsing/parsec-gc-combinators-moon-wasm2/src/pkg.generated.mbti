@@ -1,0 +1,146 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "glorp/parsec_gc_combinators"
+
+// Values
+pub fn[A] alt(Parser[A], Parser[A]) -> Parser[A]
+
+pub fn benchmark() -> UInt64
+
+pub fn[L, A, R] between(Parser[L], Parser[R], Parser[A]) -> Parser[A]
+
+pub fn[A, B] bind(Parser[A], (A) -> Parser[B]) -> Parser[B]
+
+pub fn[A] chainl1(Parser[A], Parser[(A, A) -> A]) -> Parser[A]
+
+pub fn[A] chainr1(Parser[A], Parser[(A, A) -> A]) -> Parser[A]
+
+pub fn char_p(UInt16) -> Parser[UInt16]
+
+pub fn[A] choice(Array[Parser[A]]) -> Parser[A]
+
+pub fn csv_parser() -> Parser[Array[Array[String]]]
+
+pub fn[A] delay_p(() -> Parser[A]) -> Parser[A]
+
+pub fn eof_p() -> Parser[Unit]
+
+pub fn eval_expr(Expr, EnvNode?, Int32) -> EvalVal
+
+pub fn expr_parser() -> Parser[Expr]
+
+pub fn[T] fail_p(String) -> Parser[T]
+
+pub fn hash_jval(JVal, UInt64) -> UInt64
+
+pub fn ident_p() -> Parser[String]
+
+pub fn ini_parser() -> Parser[Array[IniSection]]
+
+pub fn int_lit_p() -> Parser[Int64]
+
+pub fn is_alnum_ch(UInt16) -> Bool
+
+pub fn is_alpha_ch(UInt16) -> Bool
+
+pub fn is_digit_ch(UInt16) -> Bool
+
+pub fn json_parser() -> Parser[JVal]
+
+pub fn[A] lexeme(Parser[A]) -> Parser[A]
+
+pub fn[A] many(Parser[A]) -> Parser[Array[A]]
+
+pub fn[A] many1(Parser[A]) -> Parser[Array[A]]
+
+pub fn[A, B] map(Parser[A], (A) -> B) -> Parser[B]
+
+pub fn[A] not_followed_by(Parser[A]) -> Parser[Unit]
+
+pub fn[A] optional_p(Parser[A]) -> Parser[A?]
+
+pub fn parse_expr_program(String) -> ParseResult[Expr]
+
+pub fn parse_json_doc(String) -> ParseResult[JVal]
+
+pub fn[T] pure(T) -> Parser[T]
+
+pub fn quoted_str_p() -> Parser[String]
+
+pub fn satisfy((UInt16) -> Bool, String) -> Parser[UInt16]
+
+pub fn[A, S] sep_by(Parser[A], Parser[S]) -> Parser[Array[A]]
+
+pub fn[A, B] seq_left(Parser[A], Parser[B]) -> Parser[A]
+
+pub fn[A, B] seq_right(Parser[A], Parser[B]) -> Parser[B]
+
+pub fn skip_ws() -> Parser[Unit]
+
+pub fn string_p(String) -> Parser[String]
+
+pub fn sym(String) -> Parser[String]
+
+pub fn take_while1((UInt16) -> Bool, String) -> Parser[String]
+
+// Errors
+
+// Types and methods
+pub struct EnvNode {
+  name : String
+  val : EvalVal
+  next : EnvNode?
+}
+
+pub enum EvalVal {
+  VInt(Int64)
+  VClosure(String, Expr, EnvNode?)
+}
+
+pub enum Expr {
+  ENum(Int64)
+  EVar(String)
+  ENeg(Expr)
+  EBin(String, Expr, Expr)
+  ELet(String, Expr, Expr)
+  EIf(Expr, Expr, Expr)
+  ELam(String, Expr)
+  EApp(Expr, Expr)
+}
+
+pub struct IniEntry {
+  key : String
+  val : String
+}
+
+pub struct IniSection {
+  name : String
+  entries : Array[IniEntry]
+}
+
+pub enum JVal {
+  JNull
+  JBool(Bool)
+  JNum(Int64, Int32)
+  JStr(String)
+  JArr(Array[JVal])
+  JObj(Array[(String, JVal)])
+}
+
+pub struct ParseInput {
+  src : String
+  pos : Int32
+}
+
+pub enum ParseResult[T] {
+  Ok(T, ParseInput)
+  Err(Int32, String)
+}
+
+pub struct Parser[T] {
+  run : (ParseInput) -> ParseResult[T]
+}
+pub fn[T] Parser::parse(Self[T], String) -> ParseResult[T]
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,53 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Solves hot water delivery and return temperatures across a district ring with weather driven withdrawal.
+let supply = Array.make(192, 0)
+let return_water = Array.make(192, 0)
+let demand = Array.make(192, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut weather = 0
+  while (weather < 30) {
+    let mut node = 0
+    while (node < 192) {
+      Array.set(node, 0, supply)
+      Array.set(node, 0, return_water)
+      node = node + 1
+    }
+    node = 0
+    while (node < 192) {
+      Array.set(node, 520 + (13 * node + 31 * weather) % 270, supply)
+      Array.set(node, 8 + (11 * node + 5 * quot(weather, 3)) % 83, demand)
+      node = node + 1
+    }
+    let mut sweep = 0
+    while (sweep < 22) {
+      node = 0
+      while (node < 192) {
+        let mut inlet = supply[(node + 191) % 192]
+        let mut outlet = quot(3 * supply[node] + inlet + 4 * (780 - demand[node]), 8)
+        Array.set(node, quot(3 * outlet + return_water[(node + 1) % 192], 4), return_water)
+        Array.set(node, outlet, supply)
+        node = node + 1
+      }
+      sweep = sweep + 1
+    }
+    node = 0
+    while (node < 192) {
+      digest = mix(digest, supply[node] - return_water[node] + 900)
+      node = node + 1
+    }
+    weather = weather + 1
+  }
+  return digest
+}

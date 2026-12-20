@@ -1,0 +1,69 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Allocates recurring journal advertisements to fixed page sections while balancing late editorial reservations.
+let occupancy = Array.make(64, 0)
+let base_section = Array.make(64, 0)
+let revenue = Array.make(8, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut issue = 0
+  while (issue < 71) {
+    let mut page = 0
+    while (page < 64) {
+      Array.set(page, 0, base_section)
+      Array.set(page, 0, occupancy)
+      page = page + 1
+    }
+    let mut service = 0
+    while (service < 8) {
+      Array.set(service, 0, revenue)
+      service = service + 1
+    }
+    page = 0
+    while (page < 64) {
+      Array.set(page, (3 * page + 11 * issue) % 8, base_section)
+      Array.set(page, (17 * page + 13 * issue) % 40, occupancy)
+      page = page + 1
+    }
+    let mut job = 0
+    while (job < 243) {
+      let mut section = (job * 67 + 19 * issue) % 8
+      let mut needed = 7 + (job * 29 + issue * 7) % 37
+      let mut bid = 47 + (job * 31 + issue * 13) % 204
+      let mut best = 64
+      let mut peak = 0
+      page = 0
+      while (page < 64) {
+        if (base_section[page] == section && occupancy[page] + needed <= 100 && occupancy[page] >= peak) {
+          peak = occupancy[page]
+          best = page
+        }
+        page = page + 1
+      }
+      if (best < 64) {
+        Array.set(best, occupancy[best] + needed, occupancy)
+        Array.set(section, revenue[section] + needed * bid, revenue)
+      } else {
+        Array.set(section, revenue[section] + quot(bid, 3), revenue)
+      }
+      job = job + 1
+    }
+    service = 0
+    while (service < 8) {
+      digest = mix(digest, revenue[service])
+      service = service + 1
+    }
+    issue = issue + 1
+  }
+  return digest
+}

@@ -1,0 +1,5 @@
+name = "glorp/solidity_subset_ast"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Solidity smart-contract, Yul assembly block, and storage-layout analyzer in WasmGC with exceptions"

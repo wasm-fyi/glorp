@@ -1,0 +1,9 @@
+build:
+    v3c -target=wasm -output=. src/main.v3
+    mv main.wasm out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

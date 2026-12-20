@@ -1,0 +1,47 @@
+{
+  "name": "go-mcts-uct-9x9-moon-wasm2",
+  "category": "Game AI & Search",
+  "algorithm": "9x9 Go MCTS-UCT with RAVE & Zobrist ko",
+  "data_structure": "Union-find stone chains, liberty bitsets, MCTS tree arena and RAVE stats",
+  "description": "Plays 9x9 Go using Monte Carlo Tree Search with UCT+RAVE exploration, incremental liberty tracking, superko Zobrist hashing, and Tromp-Taylor area scoring.",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "moonbitlang/core (math + deque)",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3482256069549590491"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/gameai/go-mcts-uct-9x9"
+}

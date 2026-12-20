@@ -1,0 +1,5 @@
+name = "glorp/vf2_subgraph_isomorph"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "VF2 state-space subgraph isomorphism and monomorphism matcher in WasmGC"

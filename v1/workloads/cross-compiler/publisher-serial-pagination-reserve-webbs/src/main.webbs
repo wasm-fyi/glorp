@@ -1,0 +1,83 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Allocates recurring journal advertisements to fixed page sections while balancing late editorial reservations.
+occupancy: ptr i32 = 0
+base_section: ptr i32 = 64
+revenue: ptr i32 = 128
+benchmark: fn () i32 {
+  digest: i32 = 0
+  issue: i32 = 0
+  page: i32 = 0
+  service: i32 = 0
+  job: i32 = 0
+  section: i32 = 0
+  needed: i32 = 0
+  bid: i32 = 0
+  best: i32 = 0
+  peak: i32 = 0
+  digest = 17
+  issue = 0
+  loop {
+    if ((issue < 71) == 0) break
+    page = 0
+    loop {
+      if ((page < 64) == 0) break
+      base_section[page] = 0
+      occupancy[page] = 0
+      page = page + 1
+    }
+    service = 0
+    loop {
+      if ((service < 8) == 0) break
+      revenue[service] = 0
+      service = service + 1
+    }
+    page = 0
+    loop {
+      if ((page < 64) == 0) break
+      base_section[page] = (3 * page + 11 * issue) % 8
+      occupancy[page] = (17 * page + 13 * issue) % 40
+      page = page + 1
+    }
+    job = 0
+    loop {
+      if ((job < 243) == 0) break
+      section = (job * 67 + 19 * issue) % 8
+      needed = 7 + (job * 29 + issue * 7) % 37
+      bid = 47 + (job * 31 + issue * 13) % 204
+      best = 64
+      peak = 0
+      page = 0
+      loop {
+        if ((page < 64) == 0) break
+        if (base_section[page] == section and occupancy[page] + needed <= 100 and occupancy[page] >= peak) {
+          peak = occupancy[page]
+          best = page
+        }
+        page = page + 1
+      }
+      if (best < 64) {
+        occupancy[best] = occupancy[best] + needed
+        revenue[section] = revenue[section] + needed * bid
+      } else {
+        revenue[section] = revenue[section] + bid / 3
+      }
+      job = job + 1
+    }
+    service = 0
+    loop {
+      if ((service < 8) == 0) break
+      digest = mix(digest, revenue[service])
+      service = service + 1
+    }
+    issue = issue + 1
+  }
+  return digest
+}
+
+export benchmark

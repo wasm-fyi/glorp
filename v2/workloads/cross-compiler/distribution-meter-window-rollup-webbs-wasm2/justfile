@@ -1,0 +1,14 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    node src/build.mjs
+    mv out.wasm app.wasm
+    wasm-tools parse src/bulk.wat -o bulk.wasm
+    wasm-merge app.wasm app bulk.wasm bulk --enable-bulk-memory -o out.wasm
+    rm -f app.wasm bulk.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm app.wasm bulk.wasm

@@ -1,0 +1,5 @@
+name = "glorp/antlr_allstar_atn"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "ANTLR4-style ALL(*) Augmented Transition Network adaptive LL(*) parser with WasmGC prediction DFA cache"

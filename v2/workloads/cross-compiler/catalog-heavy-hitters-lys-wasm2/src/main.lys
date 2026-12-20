@@ -1,0 +1,110 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Detects heavy-selling catalog items with a bounded Misra-Gries candidate set and an exact reconciliation pass.
+val keys = bytes(60 as u32)
+val scores = bytes(60 as u32)
+val exact = bytes(60 as u32)
+val orders = bytes(76800 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var market = 0
+  loop {
+    if ((market < 24) == false) { break }
+    fill(keys.ptr as i32, 0, 15 * 4)
+    fill(scores.ptr as i32, 0, 15 * 4)
+    fill(exact.ptr as i32, 0, 15 * 4)
+    var slot = 15
+    var order = 0
+    loop {
+      if ((order < 19200) == false) { break }
+      var sku = (order * 83 + (order / 91) * 31 + market * 37) % 8192
+      var channel = (order * 31 + (order / 41) * 9 + market * 11) % 89
+      if (channel < 35) {
+        sku = (market * 11 + channel % 3 * 79) % 8192
+      } else if (channel < 51) {
+        sku = (market * 13 + channel % 5 * 7) % 8192
+      }
+      i32.store(orders.ptr as ref, sku, ((order) * 4) as u32)
+      var vacancy = 15
+      var match_slot = 15
+      slot = 0
+      loop {
+        if ((slot < 15) == false) { break }
+        if (i32.load(scores.ptr as ref, ((slot) * 4) as u32) == 0 && vacancy == 15) {
+          vacancy = slot
+        }
+        if (i32.load(scores.ptr as ref, ((slot) * 4) as u32) > 0 && i32.load(keys.ptr as ref, ((slot) * 4) as u32) == sku) {
+          match_slot = slot
+        }
+        slot = slot + 1
+        continue
+      }
+      if (match_slot < 15) {
+        i32.store(scores.ptr as ref, i32.load(scores.ptr as ref, ((match_slot) * 4) as u32) + 1, ((match_slot) * 4) as u32)
+      } else if (vacancy < 15) {
+        i32.store(scores.ptr as ref, 1, ((vacancy) * 4) as u32)
+        i32.store(keys.ptr as ref, sku, ((vacancy) * 4) as u32)
+      } else {
+        slot = 0
+        loop {
+          if ((slot < 15) == false) { break }
+          i32.store(scores.ptr as ref, i32.load(scores.ptr as ref, ((slot) * 4) as u32) - 1, ((slot) * 4) as u32)
+          slot = slot + 1
+          continue
+        }
+      }
+      order = order + 1
+      continue
+    }
+    order = 0
+    loop {
+      if ((order < 19200) == false) { break }
+      slot = 0
+      loop {
+        if ((slot < 15) == false) { break }
+        if (i32.load(scores.ptr as ref, ((slot) * 4) as u32) > 0 && i32.load(keys.ptr as ref, ((slot) * 4) as u32) == i32.load(orders.ptr as ref, ((order) * 4) as u32)) {
+          i32.store(exact.ptr as ref, i32.load(exact.ptr as ref, ((slot) * 4) as u32) + 1, ((slot) * 4) as u32)
+        }
+        slot = slot + 1
+        continue
+      }
+      order = order + 1
+      continue
+    }
+    var cutoff = 0
+    var emitted = 1
+    loop {
+      if ((emitted > 0) == false) { break }
+      var winner = 8192
+      var count = 0
+      slot = 0
+      loop {
+        if ((slot < 15) == false) { break }
+        if (i32.load(exact.ptr as ref, ((slot) * 4) as u32) > 1200 && i32.load(keys.ptr as ref, ((slot) * 4) as u32) >= cutoff && i32.load(keys.ptr as ref, ((slot) * 4) as u32) < winner) {
+          winner = i32.load(keys.ptr as ref, ((slot) * 4) as u32)
+          count = i32.load(exact.ptr as ref, ((slot) * 4) as u32)
+        }
+        slot = slot + 1
+        continue
+      }
+      if (winner < 8192) {
+        digest = mix(digest, winner)
+        digest = mix(digest, count)
+        cutoff = winner + 1
+      } else {
+        emitted = 0
+      }
+      continue
+    }
+    digest = mix(digest, market)
+    market = market + 1
+    continue
+  }
+  digest
+}

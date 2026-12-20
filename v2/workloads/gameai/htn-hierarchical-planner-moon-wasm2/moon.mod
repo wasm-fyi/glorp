@@ -1,0 +1,5 @@
+name = "glorp/htn_hierarchical_planner"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Hierarchical Task Network (HTN) planner with compound method library and backtracking world-state stack in WasmGC"

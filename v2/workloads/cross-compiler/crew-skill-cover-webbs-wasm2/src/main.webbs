@@ -1,0 +1,102 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Finds minimum-cost maintenance crews for required skill masks using snapshot dynamic programming.
+optimal: ptr i32 = 0
+next_cost: ptr i32 = 512
+merged_map: ptr i32 = 1024
+benchmark: fn () i32 {
+  digest: i32 = 0
+  project: i32 = 0
+  subset: i32 = 0
+  worker: i32 = 0
+  skills: i32 = 0
+  charge: i32 = 0
+  stride: i32 = 0
+  added: i32 = 0
+  merged: i32 = 0
+  quote: i32 = 0
+  bit: i32 = 0
+  bigger: i32 = 0
+  digest = 17
+  project = 0
+  loop {
+    if ((project < 48) == 0) break
+    subset = 0
+    loop {
+      if ((subset < 512) == 0) break
+      optimal[subset] = 20000
+      subset = subset + 1
+    }
+    optimal[0] = 0
+    worker = 0
+    loop {
+      if ((worker < 57) == 0) break
+      skills = (worker * 53 + project * 31 + (worker / 11) * 173) % 512
+      charge = 31 + (worker * 71 + project * 13 + (worker / 5) * 19) % 877
+      copy(2048, 0, 512 * 4)
+      subset = 512
+      merged_map[0] = skills
+      stride = 1
+      loop {
+        if ((stride < 512) == 0) break
+        added = 0
+        if ((skills / stride) % 2 == 0) {
+          added = stride
+        }
+        subset = 0
+        loop {
+          if ((subset < stride) == 0) break
+          merged_map[subset + stride] = merged_map[subset] + added
+          subset = subset + 1
+        }
+        stride = stride * 2
+      }
+      subset = 0
+      loop {
+        if ((subset < 512) == 0) break
+        merged = merged_map[subset]
+        quote = optimal[subset] + charge
+        if (quote < next_cost[merged]) {
+          next_cost[merged] = quote
+        }
+        subset = subset + 1
+      }
+      copy(0, 2048, 512 * 4)
+      subset = 512
+      worker = worker + 1
+    }
+    bit = 1
+    loop {
+      if ((bit < 512) == 0) break
+      subset = 0
+      loop {
+        if ((subset < 512) == 0) break
+        if ((subset / bit) % 2 == 0) {
+          bigger = subset + bit
+          if (optimal[bigger] < optimal[subset]) {
+            optimal[subset] = optimal[bigger]
+          }
+        }
+        subset = subset + 1
+      }
+      bit = bit * 2
+    }
+    subset = 0
+    loop {
+      if ((subset < 512) == 0) break
+      digest = mix(digest, optimal[subset])
+      subset = subset + 1
+    }
+    project = project + 1
+  }
+  return digest
+}
+
+export benchmark

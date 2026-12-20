@@ -1,0 +1,98 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds compressed adjacency for eight site crawls and computes fixed-point link rank.
+offsets: ptr i32 = 0
+links: ptr i32 = 769
+rank_scores: ptr i32 = 7681
+next_scores: ptr i32 = 8449
+benchmark: fn () i32 {
+  digest: i32 = 0
+  crawl: i32 = 0
+  page: i32 = 0
+  used: i32 = 0
+  degree: i32 = 0
+  j: i32 = 0
+  neighbor: i32 = 0
+  iteration: i32 = 0
+  dangling: i32 = 0
+  edge_end: i32 = 0
+  current_rank: i32 = 0
+  share: i32 = 0
+  digest = 17
+  crawl = 0
+  loop {
+    if ((crawl < 8) == 0) break
+    page = 0
+    used = 0
+    loop {
+      if ((page < 768) == 0) break
+      offsets[page] = used
+      degree = (page * 7 + page / 11 + crawl * 3) % 10
+      j = 0
+      loop {
+        if ((j < degree) == 0) break
+        neighbor = (page * 13 + j * j * 31 + j * (crawl + 47) + crawl * 11) % 768
+        if (j < 3) {
+          neighbor = (page / 24) * 24 + (page * 7 + j * 5 + crawl) % 24
+        }
+        links[used] = neighbor
+        used = used + 1
+        j = j + 1
+      }
+      rank_scores[page] = 10000
+      page = page + 1
+    }
+    offsets[768] = used
+    iteration = 0
+    loop {
+      if ((iteration < 36) == 0) break
+      dangling = 0
+      fill(33796, 0, 768 * 4)
+      page = 768
+      page = 0
+      loop {
+        if ((page < 768) == 0) break
+        j = offsets[page]
+        edge_end = offsets[page + 1]
+        if (j == edge_end) {
+          dangling = dangling + rank_scores[page]
+        } else {
+          current_rank = rank_scores[page]
+          share = current_rank / (edge_end - j)
+          loop {
+            if ((j < edge_end) == 0) break
+            neighbor = links[j]
+            next_scores[neighbor] = next_scores[neighbor] + share
+            j = j + 1
+          }
+        }
+        page = page + 1
+      }
+      page = 0
+      loop {
+        if ((page < 768) == 0) break
+        rank_scores[page] = 1300 + (next_scores[page] + dangling / 768) * 87 / 100
+        page = page + 1
+      }
+      digest = mix(digest, dangling)
+      iteration = iteration + 1
+    }
+    page = 0
+    loop {
+      if ((page < 768) == 0) break
+      digest = mix(digest, rank_scores[page])
+      page = page + 1
+    }
+    crawl = crawl + 1
+  }
+  return digest
+}
+
+export benchmark

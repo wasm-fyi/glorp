@@ -1,0 +1,34 @@
+{
+  "name": "imap4-command-lexer-zig-wasm2",
+  "description": "Streaming RFC 9051 IMAP4rev2 recursive-descent protocol parser and session engine handling tagged commands, synchronizing and non-synchronizing {N+} literals, parenthesized sequence sets, recursive SEARCH ASTs, FETCH body sections/partials, and mailbox command execution.",
+  "category": "Networking & Routing Protocols",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), portable Wasm 2.0 profile",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12935749515669770165"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/networking/imap4-command-lexer"
+}

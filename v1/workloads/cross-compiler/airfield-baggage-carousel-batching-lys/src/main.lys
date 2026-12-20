@@ -1,0 +1,58 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Assigns transit baggage to neighboring carousels using bounded lot capacity and inter-terminal exchange.
+val bags = bytes(340 as u32)
+val exchanges = bytes(340 as u32)
+val failures = bytes(340 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var schedule = 0
+  loop {
+    if ((schedule < 31) == false) { break }
+    var line_id = 0
+    loop {
+      if ((line_id < 85) == false) { break }
+      i32.store(bags.ptr as ref, 0, ((line_id) * 4) as u32)
+      i32.store(exchanges.ptr as ref, 0, ((line_id) * 4) as u32)
+      i32.store(failures.ptr as ref, 0, ((line_id) * 4) as u32)
+      line_id = line_id + 1
+      continue
+    }
+    var flight = 0
+    loop {
+      if ((flight < 1910) == false) { break }
+      line_id = (17 * flight + 5 * (flight / 13) + schedule * 11) % 85
+      var candidate = (line_id + 23) % 85
+      var load_size = 7 + (flight * 31 + schedule * 13) % 147
+      if (i32.load(bags.ptr as ref, ((line_id) * 4) as u32) + load_size > 161 && i32.load(bags.ptr as ref, ((candidate) * 4) as u32) + load_size <= 161) {
+        i32.store(exchanges.ptr as ref, i32.load(exchanges.ptr as ref, ((line_id) * 4) as u32) + load_size, ((line_id) * 4) as u32)
+        line_id = candidate
+      }
+      if (i32.load(bags.ptr as ref, ((line_id) * 4) as u32) + load_size > 161) {
+        i32.store(failures.ptr as ref, i32.load(failures.ptr as ref, ((line_id) * 4) as u32) + load_size, ((line_id) * 4) as u32)
+      } else {
+        i32.store(bags.ptr as ref, i32.load(bags.ptr as ref, ((line_id) * 4) as u32) + load_size, ((line_id) * 4) as u32)
+      }
+      if (flight % 3 == 2) {
+        var exit_line = (31 * flight + schedule) % 85
+        i32.store(bags.ptr as ref, i32.load(bags.ptr as ref, ((exit_line) * 4) as u32) / 3, ((exit_line) * 4) as u32)
+      }
+      flight = flight + 1
+      continue
+    }
+    line_id = 0
+    loop {
+      if ((line_id < 85) == false) { break }
+      digest = mix(digest, i32.load(bags.ptr as ref, ((line_id) * 4) as u32) + 3 * i32.load(exchanges.ptr as ref, ((line_id) * 4) as u32) + 11 * i32.load(failures.ptr as ref, ((line_id) * 4) as u32))
+      line_id = line_id + 1
+      continue
+    }
+    schedule = schedule + 1
+    continue
+  }
+  digest
+}

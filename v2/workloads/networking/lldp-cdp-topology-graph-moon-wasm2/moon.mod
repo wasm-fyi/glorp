@@ -1,0 +1,5 @@
+name = "glorp/lldp_cdp_topology_graph"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "IEEE 802.1AB LLDP and CDP v2 TLV decoder with WasmGC L2 switch adjacency topology graph builder"

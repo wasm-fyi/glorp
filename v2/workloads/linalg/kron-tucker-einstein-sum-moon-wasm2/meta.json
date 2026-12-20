@@ -1,0 +1,47 @@
+{
+  "name": "kron-tucker-einstein-sum-moon-wasm2",
+  "category": "Linear Algebra & Solvers",
+  "description": "Plans optimal contraction order for multi-tensor Einstein index expressions and executes strided index permutations + GEMM.",
+  "algorithm": "General Einstein summation contraction planner",
+  "data_structure": "Pairwise cost-tree optimizer and strided transpose/GEMM engine",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "moonbitlang/core (hashmap, priority_queue)",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15069201999898480578"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/linalg/kron-tucker-einstein-sum"
+}

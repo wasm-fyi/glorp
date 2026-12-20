@@ -1,0 +1,5 @@
+name = "glorp/piet_retained_scene_gc"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Retained 2D vector scene graph with R-tree diff and dirty-rect invalidation on WasmGC"

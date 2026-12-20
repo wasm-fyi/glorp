@@ -1,0 +1,38 @@
+{
+  "name": "starburst-orc-vect-wasm2-portable",
+  "category": "Databases & Query Engines",
+  "description": "Vectorized columnar ORC reader using separate Wasm 3.0 linear memories for dictionary, string blob, and output batch buffers.",
+  "algorithm": "Multi-memory ORC stripe vector filter pushdown",
+  "data_structure": "Dedicated dictionary/stream memories + SIMD predicate eval",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "Zig Standard Library (std.hash.XxHash64, std.hash.Crc32)",
+      "version": "0.17.1",
+      "repository": "https://github.com/ziglang/zig",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4480033089833034929"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/databases/starburst-orc-vect"
+}

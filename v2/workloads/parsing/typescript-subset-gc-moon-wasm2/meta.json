@@ -1,0 +1,47 @@
+{
+  "name": "typescript-subset-gc-moon-wasm2",
+  "description": "Parses TypeScript interfaces, union/intersection types, generics, and async/await functions directly into typed WasmGC AST structs.",
+  "category": "Text, Parsing & Lexing",
+  "algorithm": "TypeScript-subset lexer and Pratt+RD parser into typed WasmGC ASTs",
+  "data_structure": "WasmGC algebraic AST nodes (Interface, Union, Generic, ArrowFn) and exceptions",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "lto",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9755909563437456005"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/parsing/typescript-subset-gc"
+}

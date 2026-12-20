@@ -1,0 +1,34 @@
+{
+  "name": "rca-1802-cosmac-wasm2-native",
+  "description": "RCA 1802 COSMAC CPU emulator modeling dynamic P and X 4-bit selectors designating any of 16 16-bit registers as program counter or data pointer, full instruction set, SCRT call/return, interrupts, and Q/EF/IO ports.",
+  "category": "CPU & Hardware Emulators",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -Os) / native Wasm 2.0 target",
+  "opt_profile": "ldc2-Os-betterC",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "667872435698699828"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/emulators/rca-1802-cosmac"
+}

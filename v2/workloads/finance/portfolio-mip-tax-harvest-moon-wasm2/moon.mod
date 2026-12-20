@@ -1,0 +1,5 @@
+name = "glorp/portfolio_mip_tax_harvest"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Automated wealth-management tax-loss harvesting and tracking-error QP rebalancer enforcing 30-day wash-sale bans in WasmGC"

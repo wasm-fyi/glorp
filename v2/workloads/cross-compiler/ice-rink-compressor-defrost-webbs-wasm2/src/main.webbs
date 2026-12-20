@@ -1,0 +1,67 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Models refrigeration hysteresis and staggered defrost schedules for a series of rink compressor circuits.
+cooling: ptr i32 = 0
+evaporator: ptr i32 = 32
+defrost: ptr i32 = 64
+benchmark: fn () i32 {
+  digest: i32 = 0
+  week: i32 = 0
+  circuit: i32 = 0
+  clock: i32 = 0
+  draw: i32 = 0
+  ambient: i32 = 0
+  digest = 17
+  week = 0
+  loop {
+    if ((week < 46) == 0) break
+    fill(0, 0, 32 * 4)
+    fill(256, 0, 32 * 4)
+    circuit = 32
+    circuit = 0
+    loop {
+      if ((circuit < 32) == 0) break
+      evaporator[circuit] = 190 + (17 * circuit + week * 11) % 79
+      circuit = circuit + 1
+    }
+    clock = 0
+    loop {
+      if ((clock < 1320) == 0) break
+      draw = 0
+      circuit = 0
+      loop {
+        if ((circuit < 32) == 0) break
+        ambient = 1 + (9 * (clock / 11) + week * 7 + circuit) % 7
+        if ((clock + 23 * circuit) % 137 == 0) {
+          defrost[circuit] = 4 + circuit % 7
+        }
+        if (defrost[circuit] > 0) {
+          cooling[circuit] = 0
+          defrost[circuit] = defrost[circuit] - 1
+        } else if (evaporator[circuit] > 211 + circuit % 11) {
+          cooling[circuit] = 1
+        } else if (evaporator[circuit] < 174 + circuit % 7) {
+          cooling[circuit] = 0
+        }
+        evaporator[circuit] = evaporator[circuit] + ambient - cooling[circuit] * (5 + circuit % 6)
+        draw = draw + cooling[circuit] * (83 + circuit) + defrost[circuit] * 9
+        circuit = circuit + 1
+      }
+      if (clock % 13 == 12) {
+        digest = mix(digest, draw)
+      }
+      clock = clock + 1
+    }
+    week = week + 1
+  }
+  return digest
+}
+
+export benchmark

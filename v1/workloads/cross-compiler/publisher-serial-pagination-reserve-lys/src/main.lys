@@ -1,0 +1,77 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Allocates recurring journal advertisements to fixed page sections while balancing late editorial reservations.
+val occupancy = bytes(256 as u32)
+val base_section = bytes(256 as u32)
+val revenue = bytes(32 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var issue = 0
+  loop {
+    if ((issue < 71) == false) { break }
+    var page = 0
+    loop {
+      if ((page < 64) == false) { break }
+      i32.store(base_section.ptr as ref, 0, ((page) * 4) as u32)
+      i32.store(occupancy.ptr as ref, 0, ((page) * 4) as u32)
+      page = page + 1
+      continue
+    }
+    var service = 0
+    loop {
+      if ((service < 8) == false) { break }
+      i32.store(revenue.ptr as ref, 0, ((service) * 4) as u32)
+      service = service + 1
+      continue
+    }
+    page = 0
+    loop {
+      if ((page < 64) == false) { break }
+      i32.store(base_section.ptr as ref, (3 * page + 11 * issue) % 8, ((page) * 4) as u32)
+      i32.store(occupancy.ptr as ref, (17 * page + 13 * issue) % 40, ((page) * 4) as u32)
+      page = page + 1
+      continue
+    }
+    var job = 0
+    loop {
+      if ((job < 243) == false) { break }
+      var section = (job * 67 + 19 * issue) % 8
+      var needed = 7 + (job * 29 + issue * 7) % 37
+      var bid = 47 + (job * 31 + issue * 13) % 204
+      var best = 64
+      var peak = 0
+      page = 0
+      loop {
+        if ((page < 64) == false) { break }
+        if (i32.load(base_section.ptr as ref, ((page) * 4) as u32) == section && i32.load(occupancy.ptr as ref, ((page) * 4) as u32) + needed <= 100 && i32.load(occupancy.ptr as ref, ((page) * 4) as u32) >= peak) {
+          peak = i32.load(occupancy.ptr as ref, ((page) * 4) as u32)
+          best = page
+        }
+        page = page + 1
+        continue
+      }
+      if (best < 64) {
+        i32.store(occupancy.ptr as ref, i32.load(occupancy.ptr as ref, ((best) * 4) as u32) + needed, ((best) * 4) as u32)
+        i32.store(revenue.ptr as ref, i32.load(revenue.ptr as ref, ((section) * 4) as u32) + needed * bid, ((section) * 4) as u32)
+      } else {
+        i32.store(revenue.ptr as ref, i32.load(revenue.ptr as ref, ((section) * 4) as u32) + bid / 3, ((section) * 4) as u32)
+      }
+      job = job + 1
+      continue
+    }
+    service = 0
+    loop {
+      if ((service < 8) == false) { break }
+      digest = mix(digest, i32.load(revenue.ptr as ref, ((service) * 4) as u32))
+      service = service + 1
+      continue
+    }
+    issue = issue + 1
+    continue
+  }
+  digest
+}

@@ -1,0 +1,47 @@
+{
+  "name": "dominator-lengauer-tarjan-moon-wasm2",
+  "category": "Graphs & Network Flow",
+  "description": "Computes exact immediate dominators and dominance frontiers in arbitrary control-flow graphs in near-linear O(m alpha(n)) time.",
+  "algorithm": "Lengauer-Tarjan immediate dominator tree",
+  "data_structure": "DFS spanning tree, semi-dominator eval-link DSU and idom buckets",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2683214474442115954"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/graphs/dominator-lengauer-tarjan"
+}

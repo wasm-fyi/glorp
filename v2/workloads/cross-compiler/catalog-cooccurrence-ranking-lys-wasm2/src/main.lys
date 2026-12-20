@@ -1,0 +1,94 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Builds an item co-occurrence index for basket data and selects top related items for each stocked product.
+val cooccurrence = bytes(65536 as u32)
+val basket = bytes(48 as u32)
+val priority = bytes(512 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var period = 0
+  loop {
+    if ((period < 22) == false) { break }
+    fill(cooccurrence.ptr as i32, 0, 16384 * 4)
+    var pos = 16384
+    var transaction = 0
+    loop {
+      if ((transaction < 640) == false) { break }
+      var count = 4 + (transaction * 19 + period * 31) % 9
+      var item = 0
+      loop {
+        if ((item < count) == false) { break }
+        var family = (transaction * 71 + (transaction / 17) * 13 + period * 41) % 16
+        i32.store(basket.ptr as ref, family * 8 + (transaction * (7 + item) + (item / 3) * 13 + period * 19) % 8, ((item) * 4) as u32)
+        if (item % 4 == 0) {
+          i32.store(basket.ptr as ref, (transaction * 97 + item * 71 + period * 19) % 128, ((item) * 4) as u32)
+        }
+        item = item + 1
+        continue
+      }
+      item = 0
+      loop {
+        if ((item < count) == false) { break }
+        var first = i32.load(basket.ptr as ref, ((item) * 4) as u32)
+        var next = item + 1
+        loop {
+          if ((next < count) == false) { break }
+          var second = i32.load(basket.ptr as ref, ((next) * 4) as u32)
+          if (first != second) {
+            pos = first * 128 + second
+            i32.store(cooccurrence.ptr as ref, i32.load(cooccurrence.ptr as ref, ((pos) * 4) as u32) + 1, ((pos) * 4) as u32)
+            pos = second * 128 + first
+            i32.store(cooccurrence.ptr as ref, i32.load(cooccurrence.ptr as ref, ((pos) * 4) as u32) + 1, ((pos) * 4) as u32)
+          }
+          next = next + 1
+          continue
+        }
+        item = item + 1
+        continue
+      }
+      transaction = transaction + 1
+      continue
+    }
+    var sku = 0
+    loop {
+      if ((sku < 128) == false) { break }
+      var other = 0
+      loop {
+        if ((other < 128) == false) { break }
+        i32.store(priority.ptr as ref, i32.load(cooccurrence.ptr as ref, ((sku * 128 + other) * 4) as u32), ((other) * 4) as u32)
+        other = other + 1
+        continue
+      }
+      var index = 0
+      loop {
+        if ((index < 6) == false) { break }
+        var selected = 0
+        other = 1
+        loop {
+          if ((other < 128) == false) { break }
+          if (i32.load(priority.ptr as ref, ((other) * 4) as u32) > i32.load(priority.ptr as ref, ((selected) * 4) as u32)) {
+            selected = other
+          }
+          other = other + 1
+          continue
+        }
+        digest = mix(digest, selected)
+        digest = mix(digest, i32.load(priority.ptr as ref, ((selected) * 4) as u32))
+        i32.store(priority.ptr as ref, -1, ((selected) * 4) as u32)
+        index = index + 1
+        continue
+      }
+      sku = sku + 1
+      continue
+    }
+    period = period + 1
+    continue
+  }
+  digest
+}

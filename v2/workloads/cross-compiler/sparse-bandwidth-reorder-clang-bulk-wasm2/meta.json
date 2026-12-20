@@ -1,0 +1,33 @@
+{
+  "name": "sparse-bandwidth-reorder-clang-bulk-wasm2",
+  "description": "Reorders sparse mesh rows with degree-sorted breadth-first passes and measures the resulting matrix bandwidth.",
+  "category": "Cross-Compiler Suites",
+  "language": "C",
+  "compiler": "Clang 23.1.7 and LLD 23.1.7 / native bulk-memory",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "sparse-bandwidth-reorder",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11774147"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,74 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Runs neighborhood streetlight dimming with feeder caps, illumination constraints and temporally smoothed readings.
+electrical_load: ptr i32 = 0
+illumination: ptr i32 = 128
+dimming: ptr i32 = 256
+benchmark: fn () i32 {
+  digest: i32 = 0
+  city: i32 = 0
+  lamp: i32 = 0
+  step_id: i32 = 0
+  feeder: i32 = 0
+  consumed: i32 = 0
+  idx: i32 = 0
+  need: i32 = 0
+  power: i32 = 0
+  digest = 17
+  city = 0
+  loop {
+    if ((city < 26) == 0) break
+    fill(0, 0, 128 * 4)
+    fill(1024, 0, 128 * 4)
+    lamp = 128
+    step_id = 0
+    loop {
+      if ((step_id < 217) == 0) break
+      lamp = 0
+      loop {
+        if ((lamp < 128) == 0) break
+        illumination[lamp] = 36 + (31 * lamp + 13 * step_id + 79 * city) % 144
+        lamp = lamp + 1
+      }
+      feeder = 0
+      loop {
+        if ((feeder < 16) == 0) break
+        consumed = 0
+        idx = 0
+        loop {
+          if ((idx < 8) == 0) break
+          lamp = 8 * feeder + idx
+          need = (illumination[lamp] + illumination[(lamp + 127) % 128]) / 2
+          if (need < 100 and dimming[lamp] < 7 and consumed < 182) {
+            dimming[lamp] = dimming[lamp] + 1
+          } else if ((need > 110 or consumed > 194) and dimming[lamp] > 0) {
+            dimming[lamp] = dimming[lamp] - 1
+          }
+          power = 3 + 5 * dimming[lamp]
+          electrical_load[lamp] = (electrical_load[lamp] * 7 + power * 16) / 8
+          consumed = consumed + power
+          idx = idx + 1
+        }
+        feeder = feeder + 1
+      }
+      step_id = step_id + 1
+    }
+    lamp = 0
+    loop {
+      if ((lamp < 128) == 0) break
+      digest = mix(digest, electrical_load[lamp] * 9 + dimming[lamp])
+      lamp = lamp + 1
+    }
+    city = city + 1
+  }
+  return digest
+}
+
+export benchmark

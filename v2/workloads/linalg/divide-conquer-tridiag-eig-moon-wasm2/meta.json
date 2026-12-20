@@ -1,0 +1,47 @@
+{
+  "name": "divide-conquer-tridiag-eig-moon-wasm2",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Cuppen divide-and-conquer tridiagonal eigensolver",
+  "data_structure": "Binary merge tree of secular equation roots and deflation masks",
+  "description": "Splits symmetric tridiagonal eigensystems recursively via rank-1 tearing, merges orthogonal subspaces via rational secular-equation solvers, and checks orthogonality.",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "moonbitlang/core (math)",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12467385690426769249"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/linalg/divide-conquer-tridiag-eig"
+}

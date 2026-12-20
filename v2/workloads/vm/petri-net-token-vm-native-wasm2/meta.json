@@ -1,0 +1,45 @@
+{
+  "name": "petri-net-token-vm-native-wasm2",
+  "description": "Colored Petri Net concurrent transition-firing workflow VM with pre/post incidence token matrices, inhibitor arcs, priority transition selector, and BFS reachability verifier checking deadlock freedom and linear P-invariant token conservation.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 / native Wasm 2.0 profile",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1291836113948076286"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/vm/petri-net-token-vm"
+}

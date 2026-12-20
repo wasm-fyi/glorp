@@ -1,0 +1,126 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking.
+ask_at: ptr i32 = 0
+bid_at: ptr i32 = 256
+limit_price: ptr i32 = 512
+quantity: ptr i32 = 2048
+side: ptr i32 = 3584
+benchmark: fn () i32 {
+  digest: i32 = 0
+  auction: i32 = 0
+  price: i32 = 0
+  order: i32 = 0
+  total_buy: i32 = 0
+  direction: i32 = 0
+  shares: i32 = 0
+  open_sell: i32 = 0
+  open_buy: i32 = 0
+  best_count: i32 = 0
+  imbalance: i32 = 0
+  proximity: i32 = 0
+  clearing: i32 = 0
+  count: i32 = 0
+  diff: i32 = 0
+  distance: i32 = 0
+  remaining_buy: i32 = 0
+  remaining_sell: i32 = 0
+  filled: i32 = 0
+  digest = 17
+  auction = 0
+  loop {
+    if ((auction < 32) == 0) break
+    fill(0, 0, 256 * 4)
+    fill(1024, 0, 256 * 4)
+    price = 256
+    order = 0
+    total_buy = 0
+    loop {
+      if ((order < 1536) == 0) break
+      direction = (order * 37 + (order / 17) * 31 + auction * 41) % 2
+      price = 60 + (order * 59 + (order / 37) * auction * 73 + auction * 19) % 137
+      shares = 1 + (order * 71 + auction * 31 + (order / 13) * 37) % 105
+      limit_price[order] = price
+      quantity[order] = shares
+      side[order] = direction
+      if (direction == 0) {
+        ask_at[price] = ask_at[price] + shares
+      } else {
+        bid_at[price] = bid_at[price] + shares
+        total_buy = total_buy + shares
+      }
+      order = order + 1
+    }
+    price = 0
+    open_sell = 0
+    open_buy = total_buy
+    best_count = 0
+    imbalance = 1000000
+    proximity = 1000000
+    clearing = 0
+    loop {
+      if ((price < 256) == 0) break
+      open_sell = open_sell + ask_at[price]
+      count = open_sell
+      if (open_buy < count) {
+        count = open_buy
+      }
+      diff = open_buy - open_sell
+      if (diff < 0) {
+        diff = 0 - diff
+      }
+      distance = price - (119 + auction % 16)
+      if (distance < 0) {
+        distance = 0 - distance
+      }
+      if (count > best_count or (count == best_count and diff < imbalance) or (count == best_count and diff == imbalance and distance < proximity)) {
+        best_count = count
+        imbalance = diff
+        proximity = distance
+        clearing = price
+      }
+      open_buy = open_buy - bid_at[price]
+      price = price + 1
+    }
+    digest = mix(digest, clearing)
+    digest = mix(digest, best_count)
+    remaining_buy = best_count
+    remaining_sell = best_count
+    order = 0
+    loop {
+      if ((order < 1536) == 0) break
+      filled = 0
+      shares = quantity[order]
+      if (side[order] == 0 and limit_price[order] <= clearing) {
+        filled = remaining_sell
+        if (shares < filled) {
+          filled = shares
+        }
+        remaining_sell = remaining_sell - filled
+      }
+      if (side[order] == 1 and limit_price[order] >= clearing) {
+        filled = remaining_buy
+        if (shares < filled) {
+          filled = shares
+        }
+        remaining_buy = remaining_buy - filled
+      }
+      if (filled > 0) {
+        digest = mix(digest, order)
+        digest = mix(digest, filled)
+      }
+      order = order + 1
+    }
+    auction = auction + 1
+  }
+  return digest
+}
+
+export benchmark

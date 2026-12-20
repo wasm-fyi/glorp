@@ -1,0 +1,34 @@
+{
+  "name": "lengauer-tarjan-dom-wasm2-native",
+  "description": "Lengauer-Tarjan near-linear O(E alpha(V)) immediate dominator solver using iterative DFS pre-order numbering, semi-dominator forest, size-balanced path-compressed eval/link, dominator tree Euler tour, dominance frontiers, and iterative CHK cross-verification.",
+  "category": "Compilers & Static Analysis",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp) / native Wasm 2.0 target",
+  "opt_profile": "lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14661646084082204263"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/compilers/lengauer-tarjan-dom"
+}

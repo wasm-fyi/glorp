@@ -1,0 +1,74 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Applies serpentine quantization and diffuses neighboring pigment errors across coarse scanned graphics.
+val current_error = bytes(400 as u32)
+val next_error = bytes(400 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var plate = 0
+  loop {
+    if ((plate < 16) == false) { break }
+    var pad = 0
+    loop {
+      if ((pad < 100) == false) { break }
+      i32.store(current_error.ptr as ref, 0, ((pad) * 4) as u32)
+      pad = pad + 1
+      continue
+    }
+    var row = 0
+    loop {
+      if ((row < 86) == false) { break }
+      pad = 0
+      loop {
+        if ((pad < 100) == false) { break }
+        i32.store(next_error.ptr as ref, 0, ((pad) * 4) as u32)
+        pad = pad + 1
+        continue
+      }
+      var x = 0
+      var direction = 1
+      if (row % 2 == 1) {
+        direction = -1
+      }
+      var density = 0
+      loop {
+        if ((x < 96) == false) { break }
+        var col = x + 2
+        if (direction < 0) {
+          col = 97 - x
+        }
+        var target = 172 + (103 * col + 131 * row + 97 * plate + col * row) % 682
+        var corrected = target + i32.load(current_error.ptr as ref, ((col) * 4) as u32) / 16
+        var dot_level = 0
+        if (corrected > 500) {
+          dot_level = 1000
+          density = density + 1 + col % 7
+        }
+        var error_value = corrected - dot_level
+        i32.store(current_error.ptr as ref, i32.load(current_error.ptr as ref, ((col + direction) * 4) as u32) + 7 * error_value, ((col + direction) * 4) as u32)
+        i32.store(next_error.ptr as ref, i32.load(next_error.ptr as ref, ((col - direction) * 4) as u32) + 3 * error_value, ((col - direction) * 4) as u32)
+        i32.store(next_error.ptr as ref, i32.load(next_error.ptr as ref, ((col) * 4) as u32) + 5 * error_value, ((col) * 4) as u32)
+        i32.store(next_error.ptr as ref, i32.load(next_error.ptr as ref, ((col + direction) * 4) as u32) + error_value, ((col + direction) * 4) as u32)
+        x = x + 1
+        continue
+      }
+      pad = 0
+      loop {
+        if ((pad < 100) == false) { break }
+        i32.store(current_error.ptr as ref, i32.load(next_error.ptr as ref, ((pad) * 4) as u32), ((pad) * 4) as u32)
+        pad = pad + 1
+        continue
+      }
+      digest = mix(digest, density)
+      row = row + 1
+      continue
+    }
+    plate = plate + 1
+    continue
+  }
+  digest
+}

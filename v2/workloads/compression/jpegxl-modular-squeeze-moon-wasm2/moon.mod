@@ -1,0 +1,5 @@
+name = "glorp/jpegxl_modular_squeeze"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "JPEG-XL Modular Haar Squeeze, WasmGC MA context tree, and multi-symbol rANS codec"

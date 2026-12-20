@@ -1,0 +1,122 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Clips survey mesh triangles to map tiles and accumulates conserved signed polygon area.
+x_points: ptr i32 = 0
+y_points: ptr i32 = 12
+next_x: ptr i32 = 24
+next_y: ptr i32 = 36
+benchmark: fn () i32 {
+  digest: i32 = 0
+  tile: i32 = 0
+  triangle: i32 = 0
+  i: i32 = 0
+  count: i32 = 0
+  boundary: i32 = 0
+  clips: i32 = 0
+  axis: i32 = 0
+  cutoff: i32 = 0
+  direction: i32 = 0
+  prior: i32 = 0
+  a: i32 = 0
+  b: i32 = 0
+  av: i32 = 0
+  bv: i32 = 0
+  low: i32 = 0
+  high: i32 = 0
+  other: i32 = 0
+  signed_area: i32 = 0
+  next_point: i32 = 0
+  digest = 17
+  tile = 0
+  loop {
+    if ((tile < 28) == 0) break
+    triangle = 0
+    loop {
+      if ((triangle < 576) == 0) break
+      i = 0
+      loop {
+        if ((i < 3) == 0) break
+        x_points[i] = (triangle * 173 + (triangle / 17) * i * 31 + tile * 13 + i * 137) % 384
+        y_points[i] = (triangle * 131 + (triangle / 19) * i * 17 + tile * 43 + i * 163) % 384
+        i = i + 1
+      }
+      count = 3
+      boundary = 0
+      loop {
+        if ((boundary < 4 and count > 0) == 0) break
+        clips = 0
+        axis = boundary % 2
+        cutoff = 64
+        direction = 1
+        if (boundary > 1) {
+          cutoff = 320
+          direction = -1
+        }
+        i = 0
+        loop {
+          if ((i < count) == 0) break
+          prior = (i + count - 1) % count
+          a = x_points[prior]
+          b = x_points[i]
+          av = y_points[prior]
+          bv = y_points[i]
+          if (axis == 1) {
+            a = y_points[prior]
+            b = y_points[i]
+            av = x_points[prior]
+            bv = x_points[i]
+          }
+          low = (a - cutoff) * direction
+          high = (b - cutoff) * direction
+          if ((low < 0 and high >= 0) or (low >= 0 and high < 0)) {
+            other = av + (bv - av) * (cutoff - a) / (b - a)
+            if (axis == 0) {
+              next_x[clips] = cutoff
+              next_y[clips] = other
+            } else {
+              next_x[clips] = other
+              next_y[clips] = cutoff
+            }
+            clips = clips + 1
+          }
+          if (high >= 0) {
+            next_x[clips] = x_points[i]
+            next_y[clips] = y_points[i]
+            clips = clips + 1
+          }
+          i = i + 1
+        }
+        copy(0, 96, clips * 4)
+        copy(48, 144, clips * 4)
+        i = clips
+        count = clips
+        boundary = boundary + 1
+      }
+      signed_area = 0
+      i = 0
+      loop {
+        if ((i < count) == 0) break
+        next_point = (i + 1) % count
+        signed_area = signed_area + x_points[i] * y_points[next_point] - x_points[next_point] * y_points[i]
+        i = i + 1
+      }
+      if (signed_area < 0) {
+        signed_area = 0 - signed_area
+      }
+      digest = mix(digest, count)
+      digest = mix(digest, signed_area)
+      triangle = triangle + 1
+    }
+    tile = tile + 1
+  }
+  return digest
+}
+
+export benchmark

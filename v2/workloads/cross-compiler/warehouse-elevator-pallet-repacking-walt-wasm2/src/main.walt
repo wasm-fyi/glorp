@@ -1,0 +1,56 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Reconciles pallet mass against bay axle limits and moves overflow stock through a neighboring consolidation lane.
+const mass: i32[] = 0;
+const overflow: i32[] = 360;
+const transferred: i32[] = 720;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let run_id: i32 = 0;
+  while (run_id < 36) {
+    fill(0, 0, 90 * 4);
+    fill(360, 0, 90 * 4);
+    fill(720, 0, 90 * 4);
+    let bay: i32 = 90;
+    let load_id: i32 = 0;
+    while (load_id < 3810) {
+      bay = (13 * load_id + 19 * (load_id / 7) + 23 * run_id) % 90;
+      let pieces: i32 = 24 + (5 * load_id + 11 * run_id) % 263;
+      let left: i32 = pieces;
+      let routes: i32 = 0;
+      while (left > 0 && routes < 4) {
+        let headroom: i32 = 1078 + (61 * bay + 19 * run_id) % 642 - mass[bay];
+        let moved: i32 = left;
+        if (headroom < moved) {
+          moved = headroom;
+        }
+        mass[bay] = mass[bay] + moved;
+        transferred[bay] = transferred[bay] + routes * moved;
+        left = left - moved;
+        bay = (bay + 11) % 90;
+        routes = routes + 1;
+      }
+      overflow[bay] = overflow[bay] + left;
+      if (load_id % 7 == 6) {
+        let served_bay: i32 = (37 * load_id + run_id) % 90;
+        mass[served_bay] = mass[served_bay] / 4;
+      }
+      load_id = load_id + 1;
+    }
+    bay = 0;
+    while (bay < 90) {
+      digest = mix(digest, mass[bay] + 5 * overflow[bay] + transferred[bay]);
+      bay = bay + 1;
+    }
+    run_id = run_id + 1;
+  }
+  return digest;
+}

@@ -1,0 +1,73 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Dispatches milling jobs across a rotating tool magazine and accounts for wear dependent tool retirement.
+let wear = Array.make(72, 0)
+let installed = Array.make(72, 0)
+let renewals = Array.make(12, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut batch = 0
+  while (batch < 34) {
+    let mut tool = 0
+    while (tool < 72) {
+      Array.set(tool, 0, wear)
+      Array.set(tool, 0, installed)
+      tool = tool + 1
+    }
+    let mut band = 0
+    while (band < 12) {
+      Array.set(band, 0, renewals)
+      band = band + 1
+    }
+    let mut operation = 0
+    let mut cursor = batch % 72
+    let mut service_time = 0
+    while (operation < 2550) {
+      band = (29 * operation + 7 * quot(operation, 11) + 5 * batch) % 12
+      let mut depth = 2 + (31 * operation + 3 * batch) % 35
+      let mut distance = 0
+      let mut found = 0
+      while (distance < 72 && found == 0) {
+        tool = (cursor + distance) % 72
+        if (tool % 12 == band) {
+          if (wear[tool] + depth < 210) {
+            Array.set(tool, wear[tool] + depth, wear)
+            Array.set(tool, installed[tool] + 1, installed)
+            cursor = tool
+            service_time = service_time + distance + depth
+            found = 1
+          } else {
+            Array.set(tool, 0, wear)
+            Array.set(band, renewals[band] + 1, renewals)
+            service_time = service_time + 23 + distance
+          }
+        }
+        distance = distance + 1
+      }
+      operation = operation + 1
+    }
+    band = 0
+    while (band < 12) {
+      digest = mix(digest, renewals[band])
+      band = band + 1
+    }
+    tool = 0
+    while (tool < 72) {
+      digest = mix(digest, installed[tool] + wear[tool])
+      tool = tool + 1
+    }
+    digest = mix(digest, service_time)
+    batch = batch + 1
+  }
+  return digest
+}

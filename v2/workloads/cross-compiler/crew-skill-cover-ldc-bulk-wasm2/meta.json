@@ -1,0 +1,33 @@
+{
+  "name": "crew-skill-cover-ldc-bulk-wasm2",
+  "description": "Finds minimum-cost maintenance crews for required skill masks using snapshot dynamic programming.",
+  "category": "Cross-Compiler Suites",
+  "language": "D",
+  "compiler": "LDC 1.43.0 and LLD 23.1.7 / native bulk-memory",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "crew-skill-cover",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11751598"
+  ],
+  "license": "MIT"
+}

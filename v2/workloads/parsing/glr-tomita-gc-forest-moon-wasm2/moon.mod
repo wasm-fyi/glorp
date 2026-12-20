@@ -1,0 +1,5 @@
+name = "glorp/glr_tomita_gc_forest"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Tomita GLR parser producing WasmGC SPPF parse forests"

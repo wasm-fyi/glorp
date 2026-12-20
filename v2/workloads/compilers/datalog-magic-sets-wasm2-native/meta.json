@@ -1,0 +1,37 @@
+{
+  "name": "datalog-magic-sets-wasm2-native",
+  "category": "Compilers, IR & Analyzers",
+  "description": "Transforms top-down Datalog queries with bound arguments via Magic-Sets rewriting so bottom-up evaluation stays goal-directed.",
+  "algorithm": "Datalog Magic-Sets goal-directed query-rewriting compiler in WasmGC",
+  "data_structure": "Adornment b/f binding-pattern graph and Magic-rule AST generator",
+  "language": "C",
+  "compiler": "clang 23.1.7 (--target=wasm64 -O3 -mbulk-memory, non-lto + branch-hinting) / native Wasm 2.0 target",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "branch-hinting",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/magic_sets.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4363530902509316561"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/compilers/datalog-magic-sets"
+}

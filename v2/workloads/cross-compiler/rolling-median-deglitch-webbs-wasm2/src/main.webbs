@@ -1,0 +1,89 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Repairs short sensor impulses using two-level rolling histograms and median-centered deviation thresholds.
+window: ptr i32 = 0
+histogram: ptr i32 = 128
+buckets: ptr i32 = 384
+benchmark: fn () i32 {
+  digest: i32 = 0
+  channel: i32 = 0
+  value: i32 = 0
+  group: i32 = 0
+  sample: i32 = 0
+  corrected: i32 = 0
+  center: i32 = 0
+  reading: i32 = 0
+  cursor: i32 = 0
+  count: i32 = 0
+  dropped: i32 = 0
+  rank: i32 = 0
+  median: i32 = 0
+  diff: i32 = 0
+  digest = 17
+  channel = 0
+  loop {
+    if ((channel < 28) == 0) break
+    fill(512, 0, 256 * 4)
+    value = 256
+    fill(1536, 0, 16 * 4)
+    group = 16
+    sample = 0
+    corrected = 0
+    loop {
+      if ((sample < 4096) == 0) break
+      center = 80 + ((sample / 17) * 19 + channel * 17) % 95
+      reading = center + (sample * 97 + channel * 73) % 37 - 18
+      if ((sample * 53 + channel * 47 + (sample / 13) * 19) % 83 < 6) {
+        reading = (sample * 97 + channel * 19) % 256
+      }
+      cursor = sample % 128
+      count = sample + 1
+      if (sample >= 128) {
+        dropped = window[cursor]
+        histogram[dropped] = histogram[dropped] - 1
+        group = dropped / 16
+        buckets[group] = buckets[group] - 1
+        count = 128
+      }
+      window[cursor] = reading
+      histogram[reading] = histogram[reading] + 1
+      group = reading / 16
+      buckets[group] = buckets[group] + 1
+      rank = (count + 1) / 2
+      group = 0
+      loop {
+        if ((rank > buckets[group]) == 0) break
+        rank = rank - buckets[group]
+        group = group + 1
+      }
+      median = 16 * group
+      loop {
+        if ((rank > histogram[median]) == 0) break
+        rank = rank - histogram[median]
+        median = median + 1
+      }
+      diff = reading - median
+      if (diff < 0) {
+        diff = 0 - diff
+      }
+      if (diff > 43 + channel % 11) {
+        corrected = corrected + 1
+        reading = median
+      }
+      digest = mix(digest, reading)
+      sample = sample + 1
+    }
+    digest = mix(digest, corrected)
+    channel = channel + 1
+  }
+  return digest
+}
+
+export benchmark

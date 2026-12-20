@@ -1,0 +1,5 @@
+name = "glorp/vector_quant_trace"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Potrace-style bitmap-to-vector tracer decomposing bilevel pixel masks into closed paths, optimal minimum-vertex polygons, and smooth cubic Beziers"

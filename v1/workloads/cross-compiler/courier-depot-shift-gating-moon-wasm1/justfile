@@ -1,0 +1,10 @@
+build:
+    moon build --release --target wasm
+    wasm-opt _build/wasm/release/build/courier_depot_shift_gating.wasm --all-features --disable-memory64 --disable-multimemory --signext-lowering --llvm-memory-copy-fill-lowering --llvm-nontrapping-fptoint-lowering -O3 -o out.wasm
+    rm -rf _build
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf _build out.wasm

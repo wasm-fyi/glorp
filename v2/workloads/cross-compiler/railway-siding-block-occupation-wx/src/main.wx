@@ -1,0 +1,66 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Simulates priority train reservations across ordered track blocks with time based siding release and clearances.
+const occupied_until_base: u32 = 0;
+const train_runs_base: u32 = 256;
+const reservation_base: u32 = 640;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut dispatch: i32 = 0;
+  loop {
+    if (!(dispatch < 48)) { break };
+    local mut block_id: i32 = 0;
+    loop {
+      if (!(block_id < 64)) { break };
+      scratch_cell(occupied_until_base, block_id).* = 0;
+      block_id = block_id + 1;
+    };
+    local mut train: i32 = 0;
+    loop {
+      if (!(train < 96)) { break };
+      scratch_cell(train_runs_base, train).* = (train * 19 + dispatch * 7) % 37;
+      scratch_cell(reservation_base, train).* = 1 + (train * 29 + dispatch * 5) % 23;
+      train = train + 1;
+    };
+    train = 0;
+    loop {
+      if (!(train < 96)) { break };
+      local mut start: i32 = (train * 23 + dispatch * 11) % 61;
+      local mut time_slot: i32 = scratch_cell(train_runs_base, train).* + train / 7;
+      local mut span: i32 = 2 + (train * 13 + dispatch) % 17;
+      local mut position: i32 = 0;
+      loop {
+        if (!(position < span)) { break };
+        block_id = (start + position * (1 + train % 4)) % 64;
+        if (scratch_cell(occupied_until_base, block_id).* > time_slot) {
+          time_slot = scratch_cell(occupied_until_base, block_id).*;
+        };
+        time_slot = time_slot + 1 + scratch_cell(reservation_base, train).* % 4;
+        scratch_cell(occupied_until_base, block_id).* = time_slot + 2 + scratch_cell(reservation_base, train).*;
+        position = position + 1;
+      };
+      digest = mix(digest, time_slot);
+      train = train + 1;
+    };
+    block_id = 0;
+    loop {
+      if (!(block_id < 64)) { break };
+      digest = mix(digest, scratch_cell(occupied_until_base, block_id).*);
+      block_id = block_id + 1;
+    };
+    dispatch = dispatch + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

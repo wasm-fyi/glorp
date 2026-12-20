@@ -1,0 +1,5 @@
+name = "glorp/unigram_viterbi_sentencepiece"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "SentencePiece Unigram Viterbi tokenizer with Double-Array Trie and EM subword lattice in WasmGC"

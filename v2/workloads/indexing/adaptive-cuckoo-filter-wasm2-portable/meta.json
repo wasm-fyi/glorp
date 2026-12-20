@@ -1,0 +1,38 @@
+{
+  "name": "adaptive-cuckoo-filter-wasm2-portable",
+  "category": "Indexing & Data Structures",
+  "description": "Adaptive Cuckoo Filter (ACF) dynamically swapping fingerprint hash functions upon false-positive feedback to eliminate recurring collisions.",
+  "algorithm": "Self-adapting Cuckoo Filter swapping hash seeds",
+  "data_structure": "4-slot fingerprint buckets + hash-table swap-on-FP",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7140800414947203662"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/indexing/adaptive-cuckoo-filter"
+}

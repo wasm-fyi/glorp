@@ -1,0 +1,108 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking.
+val ask_at = bytes(1024 as u32)
+val bid_at = bytes(1024 as u32)
+val limit_price = bytes(6144 as u32)
+val quantity = bytes(6144 as u32)
+val side = bytes(6144 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var auction = 0
+  loop {
+    if ((auction < 32) == false) { break }
+    fill(ask_at.ptr as i32, 0, 256 * 4)
+    fill(bid_at.ptr as i32, 0, 256 * 4)
+    var price = 256
+    var order = 0
+    var total_buy = 0
+    loop {
+      if ((order < 1536) == false) { break }
+      var direction = (order * 37 + (order / 17) * 31 + auction * 41) % 2
+      var price = 60 + (order * 59 + (order / 37) * auction * 73 + auction * 19) % 137
+      var shares = 1 + (order * 71 + auction * 31 + (order / 13) * 37) % 105
+      i32.store(limit_price.ptr as ref, price, ((order) * 4) as u32)
+      i32.store(quantity.ptr as ref, shares, ((order) * 4) as u32)
+      i32.store(side.ptr as ref, direction, ((order) * 4) as u32)
+      if (direction == 0) {
+        i32.store(ask_at.ptr as ref, i32.load(ask_at.ptr as ref, ((price) * 4) as u32) + shares, ((price) * 4) as u32)
+      } else {
+        i32.store(bid_at.ptr as ref, i32.load(bid_at.ptr as ref, ((price) * 4) as u32) + shares, ((price) * 4) as u32)
+        total_buy = total_buy + shares
+      }
+      order = order + 1
+      continue
+    }
+    price = 0
+    var open_sell = 0
+    var open_buy = total_buy
+    var best_count = 0
+    var imbalance = 1000000
+    var proximity = 1000000
+    var clearing = 0
+    loop {
+      if ((price < 256) == false) { break }
+      open_sell = open_sell + i32.load(ask_at.ptr as ref, ((price) * 4) as u32)
+      var count = open_sell
+      if (open_buy < count) {
+        count = open_buy
+      }
+      var diff = open_buy - open_sell
+      if (diff < 0) {
+        diff = 0 - diff
+      }
+      var distance = price - (119 + auction % 16)
+      if (distance < 0) {
+        distance = 0 - distance
+      }
+      if (count > best_count || (count == best_count && diff < imbalance) || (count == best_count && diff == imbalance && distance < proximity)) {
+        best_count = count
+        imbalance = diff
+        proximity = distance
+        clearing = price
+      }
+      open_buy = open_buy - i32.load(bid_at.ptr as ref, ((price) * 4) as u32)
+      price = price + 1
+      continue
+    }
+    digest = mix(digest, clearing)
+    digest = mix(digest, best_count)
+    var remaining_buy = best_count
+    var remaining_sell = best_count
+    order = 0
+    loop {
+      if ((order < 1536) == false) { break }
+      var filled = 0
+      var shares = i32.load(quantity.ptr as ref, ((order) * 4) as u32)
+      if (i32.load(side.ptr as ref, ((order) * 4) as u32) == 0 && i32.load(limit_price.ptr as ref, ((order) * 4) as u32) <= clearing) {
+        filled = remaining_sell
+        if (shares < filled) {
+          filled = shares
+        }
+        remaining_sell = remaining_sell - filled
+      }
+      if (i32.load(side.ptr as ref, ((order) * 4) as u32) == 1 && i32.load(limit_price.ptr as ref, ((order) * 4) as u32) >= clearing) {
+        filled = remaining_buy
+        if (shares < filled) {
+          filled = shares
+        }
+        remaining_buy = remaining_buy - filled
+      }
+      if (filled > 0) {
+        digest = mix(digest, order)
+        digest = mix(digest, filled)
+      }
+      order = order + 1
+      continue
+    }
+    auction = auction + 1
+    continue
+  }
+  digest
+}

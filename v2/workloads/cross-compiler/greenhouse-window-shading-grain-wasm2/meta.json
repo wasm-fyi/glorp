@@ -1,0 +1,39 @@
+{
+  "name": "greenhouse-window-shading-grain-wasm2",
+  "description": "Integrates moving exterior shadows across a greenhouse bay and resolves competing curtain levels.",
+  "category": "Cross-Compiler Suites",
+  "language": "Grain",
+  "compiler": "Grain 0.7.3 without tail calls",
+  "backend_family": "grain-binaryen",
+  "backend_kind": "binaryen",
+  "intermediate_representation": "binaryen-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "greenhouse-window-shading",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Grain standard library",
+    "version": "0.7.3",
+    "repository": "https://github.com/grain-lang/grain",
+    "license": "LGPL-3.0-or-later",
+    "license_files": [
+      "Grain-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.gr",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5353197"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

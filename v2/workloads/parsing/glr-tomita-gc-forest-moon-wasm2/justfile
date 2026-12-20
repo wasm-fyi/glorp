@@ -1,0 +1,10 @@
+build:
+    moon build --release --target wasm
+    cp _build/wasm/release/build/glr_tomita_gc_forest.wasm out.wasm
+    rm -rf _build
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf _build out.wasm

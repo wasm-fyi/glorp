@@ -1,0 +1,5 @@
+name = "glorp/crypto_zk_orderbook_batch"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Frequent batch-auction DEX clearing price solver and multi-asset ZK conservation verifier in WasmGC"

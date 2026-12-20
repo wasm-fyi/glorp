@@ -1,0 +1,100 @@
+package runtime.vars
+link_options :: Link_Options.{}
+
+// Intrinsic bindings for bulk transfers between application working arrays.
+memory_copy :: (dst: rawptr, src: rawptr, count: i32) -> void #intrinsic ---
+memory_fill :: (dst: rawptr, value: u8, count: i32) -> void #intrinsic ---
+
+// Fold benchmark outputs in the same order as the independent model.
+mix :: (digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.
+vertices_x: [20]i32;
+vertices_y: [20]i32;
+crossings: [20]i32;
+coverage: [64]i32;
+#export "benchmark" benchmark
+benchmark :: () -> i32 {
+  digest := 17;
+  glyph := 0;
+  while (glyph < 48) {
+    vertex := 0;
+    while (vertex < 20) {
+      x := 18 + ((vertex * 37 + glyph * 17) % 29);
+      y := 8 + ((vertex * 73 + glyph * 23) % 112);
+      if (vertex % 10 >= 5) {
+        x = 102 - x;
+      }
+      vertices_x[vertex] = x;
+      vertices_y[vertex] = y;
+      vertex = vertex + 1;
+    }
+    row := 0;
+    while (row < 64) {
+      col := 64;
+      memory_fill(cast(rawptr) &coverage[0], 0, 64 * 4);
+      subpixel := 0;
+      while (subpixel < 2) {
+        position := 2 * row + subpixel;
+        n := 0;
+        vertex = 0;
+        while (vertex < 20) {
+          next_vertex := vertex + 1;
+          if (vertex % 10 == 9) {
+            next_vertex = vertex - 9;
+          }
+          low := vertex;
+          high := next_vertex;
+          if (vertices_y[low] > vertices_y[high]) {
+            low = next_vertex;
+            high = vertex;
+          }
+          y_low := vertices_y[low];
+          y_high := vertices_y[high];
+          if (position >= y_low && position < y_high) {
+            x_low := vertices_x[low];
+            x_high := vertices_x[high];
+            dy := y_high - y_low;
+            numerator := x_low * (y_high - position) + x_high * (position - y_low);
+            crossing := numerator / dy;
+            slot := n;
+            moving := 1;
+            while (slot > 0 && moving > 0) {
+              if (crossings[slot - 1] > crossing) {
+                crossings[slot] = crossings[slot - 1];
+                slot = slot - 1;
+              } else {
+                moving = 0;
+              }
+            }
+            crossings[slot] = crossing;
+            n = n + 1;
+          }
+          vertex = vertex + 1;
+        }
+        pair_index := 0;
+        while (pair_index + 1 < n) {
+          px := crossings[pair_index];
+          stop := crossings[pair_index + 1];
+          while (px < stop) {
+            col = px / 2;
+            coverage[col] = coverage[col] + 1;
+            px = px + 1;
+          }
+          pair_index = pair_index + 2;
+        }
+        subpixel = subpixel + 1;
+      }
+      col = 0;
+      while (col < 64) {
+        digest = mix(digest, coverage[col]);
+        col = col + 1;
+      }
+      row = row + 1;
+    }
+    glyph = glyph + 1;
+  }
+  return digest;
+}

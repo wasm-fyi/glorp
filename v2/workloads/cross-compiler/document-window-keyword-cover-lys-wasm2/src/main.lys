@@ -1,0 +1,79 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates.
+val terms = bytes(8192 as u32)
+val required = bytes(256 as u32)
+val seen = bytes(256 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var volume = 0
+  loop {
+    if ((volume < 26) == false) { break }
+    var pos = 0
+    loop {
+      if ((pos < 2048) == false) { break }
+      i32.store(terms.ptr as ref, (pos * 23 + (pos / 11) * 73 + volume * 19 + (pos / 91) * volume) % 64, ((pos) * 4) as u32)
+      pos = pos + 1
+      continue
+    }
+    var request = 0
+    loop {
+      if ((request < 80) == false) { break }
+      fill(required.ptr as i32, 0, 64 * 4)
+      fill(seen.ptr as i32, 0, 64 * 4)
+      var term = 64
+      var remaining = 5 + request % 11
+      var size = remaining
+      var keyword = 0
+      loop {
+        if ((keyword < size) == false) { break }
+        term = (request * 137 + keyword * 71 + (keyword / 3) * 31 + volume * 97) % 64
+        i32.store(required.ptr as ref, i32.load(required.ptr as ref, ((term) * 4) as u32) + 1, ((term) * 4) as u32)
+        keyword = keyword + 1
+        continue
+      }
+      var left = 0
+      var right = 0
+      var best = 2049
+      var earliest = 2048
+      loop {
+        if ((right < 2048) == false) { break }
+        term = i32.load(terms.ptr as ref, ((right) * 4) as u32)
+        if (i32.load(seen.ptr as ref, ((term) * 4) as u32) < i32.load(required.ptr as ref, ((term) * 4) as u32)) {
+          remaining = remaining - 1
+        }
+        i32.store(seen.ptr as ref, i32.load(seen.ptr as ref, ((term) * 4) as u32) + 1, ((term) * 4) as u32)
+        loop {
+          if ((remaining == 0) == false) { break }
+          var length = right - left + 1
+          if (length < best) {
+            best = length
+            earliest = left
+          }
+          term = i32.load(terms.ptr as ref, ((left) * 4) as u32)
+          i32.store(seen.ptr as ref, i32.load(seen.ptr as ref, ((term) * 4) as u32) - 1, ((term) * 4) as u32)
+          if (i32.load(seen.ptr as ref, ((term) * 4) as u32) < i32.load(required.ptr as ref, ((term) * 4) as u32)) {
+            remaining = remaining + 1
+          }
+          left = left + 1
+          continue
+        }
+        right = right + 1
+        continue
+      }
+      digest = mix(digest, earliest)
+      digest = mix(digest, best)
+      request = request + 1
+      continue
+    }
+    volume = volume + 1
+    continue
+  }
+  digest
+}

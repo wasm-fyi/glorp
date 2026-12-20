@@ -1,0 +1,112 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Resolves bounded municipal pipe throughput with residual augmenting paths and saturated outlet accounting.
+residual: ptr i32 = 0
+queue: ptr i32 = 2304
+parent_node: ptr i32 = 2352
+benchmark: fn () i32 {
+  digest: i32 = 0
+  network: i32 = 0
+  i: i32 = 0
+  node_id: i32 = 0
+  target: i32 = 0
+  total: i32 = 0
+  searching: i32 = 0
+  read_index: i32 = 0
+  write_index: i32 = 0
+  water: i32 = 0
+  from_id: i32 = 0
+  capacity: i32 = 0
+  forward_index: i32 = 0
+  reverse_index: i32 = 0
+  digest = 17
+  network = 0
+  loop {
+    if ((network < 25) == 0) break
+    fill(0, 0, 2304 * 4)
+    i = 2304
+    node_id = 1
+    loop {
+      if ((node_id < 47) == 0) break
+      if (node_id < 13) {
+        residual[node_id] = 6 + (node_id * 19 + network * 23) % 37
+      }
+      if (node_id > 34) {
+        residual[node_id * 48 + 47] = 9 + (node_id * 43 + network * 11) % 29
+      }
+      target = node_id + 1
+      loop {
+        if ((target < 47) == 0) break
+        if ((node_id * 31 + target * 19 + network * 11) % 83 < 11 or target == node_id + 1) {
+          residual[node_id * 48 + target] = 1 + (node_id * 13 + target * 29 + network * 37) % 24
+        }
+        target = target + 1
+      }
+      node_id = node_id + 1
+    }
+    total = 0
+    searching = 1
+    loop {
+      if ((searching > 0) == 0) break
+      fill(9408, -1, 48 * 4)
+      i = 48
+      parent_node[0] = 0
+      queue[0] = 0
+      read_index = 0
+      write_index = 1
+      loop {
+        if ((read_index < write_index and parent_node[47] < 0) == 0) break
+        node_id = queue[read_index]
+        target = 0
+        loop {
+          if ((target < 48) == 0) break
+          if (parent_node[target] < 0 and residual[node_id * 48 + target] > 0) {
+            parent_node[target] = node_id
+            queue[write_index] = target
+            write_index = write_index + 1
+          }
+          target = target + 1
+        }
+        read_index = read_index + 1
+      }
+      if (parent_node[47] < 0) {
+        searching = 0
+      } else {
+        water = 1000
+        node_id = 47
+        loop {
+          if ((node_id > 0) == 0) break
+          from_id = parent_node[node_id]
+          capacity = residual[from_id * 48 + node_id]
+          if (capacity < water) {
+            water = capacity
+          }
+          node_id = from_id
+        }
+        node_id = 47
+        loop {
+          if ((node_id > 0) == 0) break
+          from_id = parent_node[node_id]
+          forward_index = from_id * 48 + node_id
+          reverse_index = node_id * 48 + from_id
+          residual[forward_index] = residual[forward_index] - water
+          residual[reverse_index] = residual[reverse_index] + water
+          node_id = from_id
+        }
+        total = total + water
+      }
+    }
+    digest = mix(digest, total)
+    network = network + 1
+  }
+  return digest
+}
+
+export benchmark

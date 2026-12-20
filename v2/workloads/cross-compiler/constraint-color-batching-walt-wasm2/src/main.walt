@@ -1,0 +1,62 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Schedules conflicting simulation constraints into independent update batches using greedy incidence coloring.
+const incident: i32[] = 0;
+const incidence_next: i32[] = 6144;
+const incidence_item: i32[] = 18432;
+const forbidden: i32[] = 30720;
+const batch_color: i32[] = 31232;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let scene: i32 = 0;
+  while (scene < 32) {
+    fill(0, 0, 1536 * 4);
+    let node_id: i32 = 1536;
+    fill(30720, 0, 128 * 4);
+    let color: i32 = 128;
+    let edge: i32 = 0;
+    while (edge < 1536) {
+      let first: i32 = (edge * 71 + (edge / 11) * 47 + scene * 29) % 1536;
+      let second: i32 = (first + 1 + (edge * 31 + scene * 17) % 53) % 1536;
+      let side_id: i32 = 0;
+      while (side_id < 2) {
+        node_id = first;
+        if (side_id == 1) {
+          node_id = second;
+        }
+        let item: i32 = incident[node_id];
+        while (item > 0) {
+          let prev: i32 = incidence_item[item - 1];
+          color = batch_color[prev];
+          forbidden[color] = edge + 1;
+          item = incidence_next[item - 1];
+        }
+        side_id = side_id + 1;
+      }
+      color = 0;
+      while (forbidden[color] == edge + 1) {
+        color = color + 1;
+      }
+      batch_color[edge] = color;
+      let base: i32 = 2 * edge;
+      incidence_item[base] = edge;
+      incidence_item[base + 1] = edge;
+      incidence_next[base] = incident[first];
+      incidence_next[base + 1] = incident[second];
+      incident[first] = base + 1;
+      incident[second] = base + 2;
+      digest = mix(digest, color);
+      edge = edge + 1;
+    }
+    scene = scene + 1;
+  }
+  return digest;
+}

@@ -1,0 +1,68 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Models refrigeration hysteresis and staggered defrost schedules for a series of rink compressor circuits.
+const cooling_base: u32 = 0;
+const evaporator_base: u32 = 128;
+const defrost_base: u32 = 256;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut week: i32 = 0;
+  loop {
+    if (!(week < 46)) { break };
+    local mut circuit: i32 = 0;
+    loop {
+      if (!(circuit < 32)) { break };
+      scratch_cell(cooling_base, circuit).* = 0;
+      scratch_cell(defrost_base, circuit).* = 0;
+      circuit = circuit + 1;
+    };
+    circuit = 0;
+    loop {
+      if (!(circuit < 32)) { break };
+      scratch_cell(evaporator_base, circuit).* = 190 + (17 * circuit + week * 11) % 79;
+      circuit = circuit + 1;
+    };
+    local mut clock: i32 = 0;
+    loop {
+      if (!(clock < 1320)) { break };
+      local mut draw: i32 = 0;
+      circuit = 0;
+      loop {
+        if (!(circuit < 32)) { break };
+        local mut ambient: i32 = 1 + (9 * (clock / 11) + week * 7 + circuit) % 7;
+        if ((clock + 23 * circuit) % 137 == 0) {
+          scratch_cell(defrost_base, circuit).* = 4 + circuit % 7;
+        };
+        if (scratch_cell(defrost_base, circuit).* > 0) {
+          scratch_cell(cooling_base, circuit).* = 0;
+          scratch_cell(defrost_base, circuit).* = scratch_cell(defrost_base, circuit).* - 1;
+        } else if (scratch_cell(evaporator_base, circuit).* > 211 + circuit % 11) {
+          scratch_cell(cooling_base, circuit).* = 1;
+        } else if (scratch_cell(evaporator_base, circuit).* < 174 + circuit % 7) {
+          scratch_cell(cooling_base, circuit).* = 0;
+        };
+        scratch_cell(evaporator_base, circuit).* = scratch_cell(evaporator_base, circuit).* + ambient - scratch_cell(cooling_base, circuit).* * (5 + circuit % 6);
+        draw = draw + scratch_cell(cooling_base, circuit).* * (83 + circuit) + scratch_cell(defrost_base, circuit).* * 9;
+        circuit = circuit + 1;
+      };
+      if (clock % 13 == 12) {
+        digest = mix(digest, draw);
+      };
+      clock = clock + 1;
+    };
+    week = week + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

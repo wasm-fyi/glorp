@@ -1,0 +1,141 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.
+val queue_head = bytes(64 as u32)
+val queue_tail = bytes(64 as u32)
+val queue_next = bytes(13824 as u32)
+val job_stock = bytes(13824 as u32)
+val job_sheets = bytes(13824 as u32)
+val job_duplex = bytes(13824 as u32)
+val job_color = bytes(13824 as u32)
+val machine_clock = bytes(384 as u32)
+val machine_stock = bytes(384 as u32)
+val machine_pages = bytes(384 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var shift = 0
+  loop {
+    if ((shift < 16) == false) { break }
+    fill(queue_head.ptr as i32, 0, 16 * 4)
+    fill(queue_tail.ptr as i32, 0, 16 * 4)
+    var bucket = 16
+    var printer = 0
+    loop {
+      if ((printer < 96) == false) { break }
+      i32.store(machine_clock.ptr as ref, (printer * 19 + shift * 7) % 28, ((printer) * 4) as u32)
+      i32.store(machine_stock.ptr as ref, (printer + shift) % 8, ((printer) * 4) as u32)
+      i32.store(machine_pages.ptr as ref, 0, ((printer) * 4) as u32)
+      printer = printer + 1
+      continue
+    }
+    var job = 0
+    loop {
+      if ((job < 3456) == false) { break }
+      var account = (job * 193 + (job / 17) * 87 + shift * 497) % 997
+      var due = (account * 311 + job * 53 + shift * 29) % 480
+      bucket = due / 30
+      i32.store(job_stock.ptr as ref, (account + job / 11) % 8, ((job) * 4) as u32)
+      i32.store(job_sheets.ptr as ref, 2 + (account * 71 + job * 59) % 889, ((job) * 4) as u32)
+      i32.store(job_duplex.ptr as ref, (account / 7 + job) % 3, ((job) * 4) as u32)
+      i32.store(job_color.ptr as ref, (account * 3 + job / 13) % 7, ((job) * 4) as u32)
+      i32.store(queue_next.ptr as ref, 0, ((job) * 4) as u32)
+      if (i32.load(queue_head.ptr as ref, ((bucket) * 4) as u32) == 0) {
+        i32.store(queue_head.ptr as ref, job + 1, ((bucket) * 4) as u32)
+      } else {
+        i32.store(queue_next.ptr as ref, job + 1, (((i32.load(queue_tail.ptr as ref, ((bucket) * 4) as u32) - 1)) * 4) as u32)
+      }
+      i32.store(queue_tail.ptr as ref, job + 1, ((bucket) * 4) as u32)
+      job = job + 1
+      continue
+    }
+    var late = 0
+    var setups = 0
+    var cleaning = 0
+    bucket = 0
+    loop {
+      if ((bucket < 16) == false) { break }
+      var token = i32.load(queue_head.ptr as ref, ((bucket) * 4) as u32)
+      loop {
+        if ((token > 0) == false) { break }
+        job = token - 1
+        var sheets = i32.load(job_sheets.ptr as ref, ((job) * 4) as u32)
+        var stock = i32.load(job_stock.ptr as ref, ((job) * 4) as u32)
+        var duplex = i32.load(job_duplex.ptr as ref, ((job) * 4) as u32)
+        var color = i32.load(job_color.ptr as ref, ((job) * 4) as u32)
+        var winner = 0
+        var best_end = 1000000
+        var changed_stock = 0
+        var service = 0
+        printer = 0
+        loop {
+          if ((printer < 96) == false) { break }
+          var capabilities = printer % 6
+          if ((color < 4 || capabilities > 1) && (duplex < 2 || capabilities % 3 > 0)) {
+            var setup = 0
+            if (i32.load(machine_stock.ptr as ref, ((printer) * 4) as u32) != stock) {
+              setup = 9 + stock * 2
+            }
+            var maintenance = 0
+            if (i32.load(machine_pages.ptr as ref, ((printer) * 4) as u32) / 2600 != (i32.load(machine_pages.ptr as ref, ((printer) * 4) as u32) + sheets) / 2600) {
+              maintenance = 27 + capabilities * 3
+            }
+            var throughput = 13 + (printer * 19 + capabilities * 23) % 49
+            if (stock > 5) {
+              throughput = throughput / 2
+            }
+            var start_time = i32.load(machine_clock.ptr as ref, ((printer) * 4) as u32)
+            var release_time = bucket * 21
+            if (start_time < release_time) {
+              start_time = release_time
+            }
+            var finish = start_time + setup + maintenance + (sheets + throughput - 1) / throughput
+            if (finish < best_end) {
+              winner = printer
+              best_end = finish
+              changed_stock = setup
+              service = maintenance
+            }
+          }
+          printer = printer + 1
+          continue
+        }
+        if (best_end > (bucket + 1) * 30) {
+          late = late + (best_end - (bucket + 1) * 30)
+        }
+        if (changed_stock > 0) {
+          setups = setups + 1
+        }
+        if (service > 0) {
+          cleaning = cleaning + 1
+        }
+        i32.store(machine_clock.ptr as ref, best_end, ((winner) * 4) as u32)
+        i32.store(machine_stock.ptr as ref, stock, ((winner) * 4) as u32)
+        i32.store(machine_pages.ptr as ref, i32.load(machine_pages.ptr as ref, ((winner) * 4) as u32) + sheets, ((winner) * 4) as u32)
+        digest = mix(digest, winner + 96 * (best_end % 113))
+        token = i32.load(queue_next.ptr as ref, ((job) * 4) as u32)
+        continue
+      }
+      bucket = bucket + 1
+      continue
+    }
+    digest = mix(digest, late)
+    digest = mix(digest, setups)
+    digest = mix(digest, cleaning)
+    printer = 0
+    loop {
+      if ((printer < 96) == false) { break }
+      digest = mix(digest, i32.load(machine_pages.ptr as ref, ((printer) * 4) as u32))
+      printer = printer + 1
+      continue
+    }
+    shift = shift + 1
+    continue
+  }
+  digest
+}

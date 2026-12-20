@@ -1,0 +1,83 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Assigns pickup calls across an elevator bank using route direction, car readiness and empty-travel costs.
+val floor_at = bytes(48 as u32)
+val ready_at = bytes(48 as u32)
+val trip_up = bytes(48 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var shift = 0
+  loop {
+    if ((shift < 37) == false) { break }
+    var car = 0
+    loop {
+      if ((car < 12) == false) { break }
+      i32.store(ready_at.ptr as ref, 0, ((car) * 4) as u32)
+      i32.store(trip_up.ptr as ref, 0, ((car) * 4) as u32)
+      car = car + 1
+      continue
+    }
+    car = 0
+    loop {
+      if ((car < 12) == false) { break }
+      i32.store(floor_at.ptr as ref, (car * 19 + shift) % 46, ((car) * 4) as u32)
+      car = car + 1
+      continue
+    }
+    var request = 0
+    loop {
+      if ((request < 950) == false) { break }
+      var time_slot = request / 8
+      var from_floor = (request * 29 + request / 11 + 13 * shift) % 46
+      var to_floor = (request * 11 + 5 * (request / 7) + shift) % 46
+      var upward = 0
+      if (to_floor > from_floor) {
+        upward = 1
+      }
+      var best = 0
+      var minimum = 1000000
+      var best_board = 0
+      car = 0
+      loop {
+        if ((car < 12) == false) { break }
+        var board = time_slot
+        if (i32.load(ready_at.ptr as ref, ((car) * 4) as u32) > board) {
+          board = i32.load(ready_at.ptr as ref, ((car) * 4) as u32)
+        }
+        var travel = i32.load(floor_at.ptr as ref, ((car) * 4) as u32) - from_floor
+        if (travel < 0) {
+          travel = -travel
+        }
+        board = board + travel
+        var cost = board * 5 + travel * 2
+        if (i32.load(trip_up.ptr as ref, ((car) * 4) as u32) != upward) {
+          cost = cost + 11
+        }
+        if (cost < minimum) {
+          minimum = cost
+          best = car
+          best_board = board
+        }
+        car = car + 1
+        continue
+      }
+      var ride = to_floor - from_floor
+      if (ride < 0) {
+        ride = -ride
+      }
+      i32.store(ready_at.ptr as ref, best_board + ride + 3, ((best) * 4) as u32)
+      i32.store(floor_at.ptr as ref, to_floor, ((best) * 4) as u32)
+      i32.store(trip_up.ptr as ref, upward, ((best) * 4) as u32)
+      digest = mix(digest, best_board - time_slot + 73 * best)
+      request = request + 1
+      continue
+    }
+    shift = shift + 1
+    continue
+  }
+  digest
+}

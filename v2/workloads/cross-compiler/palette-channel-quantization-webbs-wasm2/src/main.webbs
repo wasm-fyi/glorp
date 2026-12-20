@@ -1,0 +1,167 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Selects a 16-color palette with weighted mixture splitting and remaps pixels by nearest color.
+pixels: ptr i32 = 0
+weights: ptr i32 = 4096
+group_lo: ptr i32 = 4608
+group_hi: ptr i32 = 4624
+palette: ptr i32 = 4640
+benchmark: fn () i32 {
+  digest: i32 = 0
+  frame: i32 = 0
+  index: i32 = 0
+  x: i32 = 0
+  y: i32 = 0
+  r: i32 = 0
+  g: i32 = 0
+  b: i32 = 0
+  packed: i32 = 0
+  groups: i32 = 0
+  selected: i32 = 0
+  best: i32 = 0
+  group_id: i32 = 0
+  lo: i32 = 0
+  hi: i32 = 0
+  count: i32 = 0
+  color: i32 = 0
+  cost: i32 = 0
+  left_count: i32 = 0
+  sr: i32 = 0
+  sg: i32 = 0
+  sb: i32 = 0
+  weight: i32 = 0
+  distance: i32 = 0
+  nearest: i32 = 0
+  dr: i32 = 0
+  dg: i32 = 0
+  db: i32 = 0
+  error_value: i32 = 0
+  digest = 17
+  frame = 0
+  loop {
+    if ((frame < 28) == 0) break
+    fill(16384, 0, 512 * 4)
+    index = 512
+    index = 0
+    loop {
+      if ((index < 4096) == 0) break
+      x = index % 64
+      y = index / 64
+      r = (x / 9 + y / 15 + frame * 31 + index % 5) % 8
+      g = (y / 6 + x / 11 + frame * 17 + index % 7) % 8
+      b = (x / 11 + y / 13 + frame * 13 + index % 3) % 8
+      packed = r * 64 + g * 8 + b
+      pixels[index] = packed
+      weights[packed] = weights[packed] + 1
+      index = index + 1
+    }
+    group_lo[0] = 0
+    group_hi[0] = 511
+    groups = 1
+    loop {
+      if ((groups < 16) == 0) break
+      selected = 0
+      best = 0
+      group_id = 0
+      loop {
+        if ((group_id < groups) == 0) break
+        lo = group_lo[group_id]
+        hi = group_hi[group_id]
+        count = 0
+        color = lo
+        loop {
+          if ((color <= hi) == 0) break
+          count = count + weights[color]
+          color = color + 1
+        }
+        cost = count * (hi - lo)
+        if (cost > best) {
+          best = cost
+          selected = group_id
+        }
+        group_id = group_id + 1
+      }
+      lo = group_lo[selected]
+      hi = group_hi[selected]
+      count = 0
+      color = lo
+      loop {
+        if ((color <= hi) == 0) break
+        count = count + weights[color]
+        color = color + 1
+      }
+      color = lo
+      left_count = weights[color]
+      loop {
+        if ((2 * left_count < count and color < hi - 1) == 0) break
+        color = color + 1
+        left_count = left_count + weights[color]
+      }
+      group_hi[selected] = color
+      group_lo[groups] = color + 1
+      group_hi[groups] = hi
+      groups = groups + 1
+    }
+    group_id = 0
+    loop {
+      if ((group_id < groups) == 0) break
+      color = group_lo[group_id]
+      count = 0
+      sr = 0
+      sg = 0
+      sb = 0
+      loop {
+        if ((color <= group_hi[group_id]) == 0) break
+        weight = weights[color]
+        count = count + weight
+        sr = sr + weight * (color / 64)
+        sg = sg + weight * ((color / 8) % 8)
+        sb = sb + weight * (color % 8)
+        color = color + 1
+      }
+      palette[group_id] = 0
+      if (count > 0) {
+        palette[group_id] = (sr / count) * 64 + (sg / count) * 8 + sb / count
+      }
+      digest = mix(digest, palette[group_id])
+      group_id = group_id + 1
+    }
+    index = 0
+    loop {
+      if ((index < 4096) == 0) break
+      color = pixels[index]
+      r = color / 64
+      g = (color / 8) % 8
+      b = color % 8
+      distance = 1000
+      nearest = 0
+      group_id = 0
+      loop {
+        if ((group_id < groups) == 0) break
+        color = palette[group_id]
+        dr = r - color / 64
+        dg = g - (color / 8) % 8
+        db = b - color % 8
+        error_value = dr * dr * 2 + dg * dg * 3 + db * db
+        if (error_value < distance) {
+          distance = error_value
+          nearest = group_id
+        }
+        group_id = group_id + 1
+      }
+      digest = mix(digest, nearest)
+      index = index + 1
+    }
+    frame = frame + 1
+  }
+  return digest
+}
+
+export benchmark

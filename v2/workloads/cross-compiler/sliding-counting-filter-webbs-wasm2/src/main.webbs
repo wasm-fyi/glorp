@@ -1,0 +1,89 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Tracks duplicate sensor sessions with three counting-filter projections and an exact active-window audit.
+recent: ptr i32 = 0
+exact: ptr i32 = 384
+hashed: ptr i32 = 4480
+benchmark: fn () i32 {
+  digest: i32 = 0
+  site: i32 = 0
+  pos: i32 = 0
+  packet: i32 = 0
+  predicted: i32 = 0
+  duplicate: i32 = 0
+  false_positive: i32 = 0
+  slot: i32 = 0
+  previous_id: i32 = 0
+  a: i32 = 0
+  b: i32 = 0
+  c: i32 = 0
+  device_id: i32 = 0
+  digest = 17
+  site = 0
+  loop {
+    if ((site < 30) == 0) break
+    fill(17920, 0, 1024 * 4)
+    pos = 1024
+    fill(1536, 0, 4096 * 4)
+    pos = 4096
+    packet = 0
+    predicted = 0
+    duplicate = 0
+    false_positive = 0
+    loop {
+      if ((packet < 8192) == 0) break
+      slot = packet % 384
+      if (packet >= 384) {
+        previous_id = recent[slot]
+        a = (previous_id * 73 + (previous_id / 13) * 31 + site * 29) % 1024
+        b = (previous_id * 19 + (previous_id / 31) * 47 + site * 17) % 1024
+        c = (previous_id * 47 + (previous_id / 11) * 73 + site * 13) % 1024
+        hashed[a] = hashed[a] - 1
+        hashed[b] = hashed[b] - 1
+        hashed[c] = hashed[c] - 1
+        exact[previous_id] = exact[previous_id] - 1
+      }
+      device_id = (packet * 193 + (packet / 17) * 71 + site * 83) % 4096
+      if ((packet * 71 + site * 29) % 83 < 34) {
+        device_id = (packet * 53 + (packet / 23) * 71 + site * 17) % 384
+      }
+      a = (device_id * 73 + (device_id / 13) * 31 + site * 29) % 1024
+      b = (device_id * 19 + (device_id / 31) * 47 + site * 17) % 1024
+      c = (device_id * 47 + (device_id / 11) * 73 + site * 13) % 1024
+      if (hashed[a] > 0 and hashed[b] > 0 and hashed[c] > 0) {
+        predicted = predicted + 1
+        if (exact[device_id] == 0) {
+          false_positive = false_positive + 1
+        }
+      }
+      if (exact[device_id] > 0) {
+        duplicate = duplicate + 1
+      }
+      hashed[a] = hashed[a] + 1
+      hashed[b] = hashed[b] + 1
+      hashed[c] = hashed[c] + 1
+      exact[device_id] = exact[device_id] + 1
+      recent[slot] = device_id
+      if (packet % 67 == 0) {
+        digest = mix(digest, predicted)
+        digest = mix(digest, duplicate)
+        digest = mix(digest, false_positive)
+      }
+      packet = packet + 1
+    }
+    digest = mix(digest, predicted)
+    digest = mix(digest, duplicate)
+    digest = mix(digest, false_positive)
+    site = site + 1
+  }
+  return digest
+}
+
+export benchmark

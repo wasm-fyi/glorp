@@ -1,0 +1,82 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Dispatches milling jobs across a rotating tool magazine and accounts for wear dependent tool retirement.
+const wear_base: u32 = 0;
+const installed_base: u32 = 288;
+const renewals_base: u32 = 576;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut batch: i32 = 0;
+  loop {
+    if (!(batch < 34)) { break };
+    local mut tool: i32 = 0;
+    loop {
+      if (!(tool < 72)) { break };
+      scratch_cell(wear_base, tool).* = 0;
+      scratch_cell(installed_base, tool).* = 0;
+      tool = tool + 1;
+    };
+    local mut band: i32 = 0;
+    loop {
+      if (!(band < 12)) { break };
+      scratch_cell(renewals_base, band).* = 0;
+      band = band + 1;
+    };
+    local mut operation: i32 = 0;
+    local mut cursor: i32 = batch % 72;
+    local mut service_time: i32 = 0;
+    loop {
+      if (!(operation < 2550)) { break };
+      band = (29 * operation + 7 * (operation / 11) + 5 * batch) % 12;
+      local mut depth: i32 = 2 + (31 * operation + 3 * batch) % 35;
+      local mut distance: i32 = 0;
+      local mut found: i32 = 0;
+      loop {
+        if (!(distance < 72 && found == 0)) { break };
+        tool = (cursor + distance) % 72;
+        if (tool % 12 == band) {
+          if (scratch_cell(wear_base, tool).* + depth < 210) {
+            scratch_cell(wear_base, tool).* = scratch_cell(wear_base, tool).* + depth;
+            scratch_cell(installed_base, tool).* = scratch_cell(installed_base, tool).* + 1;
+            cursor = tool;
+            service_time = service_time + distance + depth;
+            found = 1;
+          } else {
+            scratch_cell(wear_base, tool).* = 0;
+            scratch_cell(renewals_base, band).* = scratch_cell(renewals_base, band).* + 1;
+            service_time = service_time + 23 + distance;
+          };
+        };
+        distance = distance + 1;
+      };
+      operation = operation + 1;
+    };
+    band = 0;
+    loop {
+      if (!(band < 12)) { break };
+      digest = mix(digest, scratch_cell(renewals_base, band).*);
+      band = band + 1;
+    };
+    tool = 0;
+    loop {
+      if (!(tool < 72)) { break };
+      digest = mix(digest, scratch_cell(installed_base, tool).* + scratch_cell(wear_base, tool).*);
+      tool = tool + 1;
+    };
+    digest = mix(digest, service_time);
+    batch = batch + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

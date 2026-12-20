@@ -1,0 +1,5 @@
+name = "glorp/css_gc_stylesheet"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "CSS3 stylesheet, @media query, custom --var, and calc() WasmGC parser with exceptions error recovery"

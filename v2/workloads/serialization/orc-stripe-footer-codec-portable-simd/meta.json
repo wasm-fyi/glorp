@@ -1,0 +1,46 @@
+{
+  "name": "orc-stripe-footer-codec-portable-simd",
+  "category": "Serialization & Data Formats",
+  "description": "Encodes and decodes Apache ORC columnar files with all 4 RLEv2 sub-encodings (SHORT_REPEAT, DIRECT, PATCHED_BASE, DELTA), Byte RLE, DICTIONARY_V2 string streams, LZ4 compression chunks, Murmur3-64 Bloom filters, Protobuf PostScript/Footer/StripeFooter/RowIndex codecs, and memory64 stripe offset directories.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -Os) + clang (--target=wasm64 -Os) + wasm-opt -Os / Binaryen 130 portable SIMD and memory32 lowering",
+  "opt_profile": "-Os",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "lz4",
+      "version": "1.10.0",
+      "repository": "https://github.com/lz4/lz4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "xxHash",
+      "version": "0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "mutable-globals",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7435825089098284393"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/serialization/orc-stripe-footer-codec"
+}

@@ -1,0 +1,58 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Simulates priority train reservations across ordered track blocks with time based siding release and clearances.
+let occupied_until = Array.make(64, 0)
+let train_runs = Array.make(96, 0)
+let reservation = Array.make(96, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut dispatch = 0
+  while (dispatch < 48) {
+    let mut block_id = 0
+    while (block_id < 64) {
+      Array.set(block_id, 0, occupied_until)
+      block_id = block_id + 1
+    }
+    let mut train = 0
+    while (train < 96) {
+      Array.set(train, (train * 19 + dispatch * 7) % 37, train_runs)
+      Array.set(train, 1 + (train * 29 + dispatch * 5) % 23, reservation)
+      train = train + 1
+    }
+    train = 0
+    while (train < 96) {
+      let mut start = (train * 23 + dispatch * 11) % 61
+      let mut time_slot = train_runs[train] + quot(train, 7)
+      let mut span = 2 + (train * 13 + dispatch) % 17
+      let mut position = 0
+      while (position < span) {
+        block_id = (start + position * (1 + train % 4)) % 64
+        if (occupied_until[block_id] > time_slot) {
+          time_slot = occupied_until[block_id]
+        }
+        time_slot = time_slot + 1 + reservation[train] % 4
+        Array.set(block_id, time_slot + 2 + reservation[train], occupied_until)
+        position = position + 1
+      }
+      digest = mix(digest, time_slot)
+      train = train + 1
+    }
+    block_id = 0
+    while (block_id < 64) {
+      digest = mix(digest, occupied_until[block_id])
+      block_id = block_id + 1
+    }
+    dispatch = dispatch + 1
+  }
+  return digest
+}

@@ -1,0 +1,34 @@
+{
+  "name": "pcap-ng-packet-scanner-wasm2-native",
+  "description": "PCAPng capture stream reader parsing Enhanced Packet Blocks, extracting Ethernet/IP/TCP/UDP 5-tuples, and computing per-flow byte histograms.",
+  "category": "Networking & Routing Protocols",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --threads:off --opt:size) -> clang 23.1.7 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os / native Wasm 2.0 target",
+  "opt_profile": "-Os --mm:arc",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8802954869358085879"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/networking/pcap-ng-packet-scanner"
+}

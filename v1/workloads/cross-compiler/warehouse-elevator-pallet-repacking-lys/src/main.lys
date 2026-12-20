@@ -1,0 +1,65 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Reconciles pallet mass against bay axle limits and moves overflow stock through a neighboring consolidation lane.
+val mass = bytes(360 as u32)
+val overflow = bytes(360 as u32)
+val transferred = bytes(360 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var run_id = 0
+  loop {
+    if ((run_id < 36) == false) { break }
+    var bay = 0
+    loop {
+      if ((bay < 90) == false) { break }
+      i32.store(mass.ptr as ref, 0, ((bay) * 4) as u32)
+      i32.store(overflow.ptr as ref, 0, ((bay) * 4) as u32)
+      i32.store(transferred.ptr as ref, 0, ((bay) * 4) as u32)
+      bay = bay + 1
+      continue
+    }
+    var load_id = 0
+    loop {
+      if ((load_id < 3810) == false) { break }
+      bay = (13 * load_id + 19 * (load_id / 7) + 23 * run_id) % 90
+      var pieces = 24 + (5 * load_id + 11 * run_id) % 263
+      var left = pieces
+      var routes = 0
+      loop {
+        if ((left > 0 && routes < 4) == false) { break }
+        var headroom = 1078 + (61 * bay + 19 * run_id) % 642 - i32.load(mass.ptr as ref, ((bay) * 4) as u32)
+        var moved = left
+        if (headroom < moved) {
+          moved = headroom
+        }
+        i32.store(mass.ptr as ref, i32.load(mass.ptr as ref, ((bay) * 4) as u32) + moved, ((bay) * 4) as u32)
+        i32.store(transferred.ptr as ref, i32.load(transferred.ptr as ref, ((bay) * 4) as u32) + routes * moved, ((bay) * 4) as u32)
+        left = left - moved
+        bay = (bay + 11) % 90
+        routes = routes + 1
+        continue
+      }
+      i32.store(overflow.ptr as ref, i32.load(overflow.ptr as ref, ((bay) * 4) as u32) + left, ((bay) * 4) as u32)
+      if (load_id % 7 == 6) {
+        var served_bay = (37 * load_id + run_id) % 90
+        i32.store(mass.ptr as ref, i32.load(mass.ptr as ref, ((served_bay) * 4) as u32) / 4, ((served_bay) * 4) as u32)
+      }
+      load_id = load_id + 1
+      continue
+    }
+    bay = 0
+    loop {
+      if ((bay < 90) == false) { break }
+      digest = mix(digest, i32.load(mass.ptr as ref, ((bay) * 4) as u32) + 5 * i32.load(overflow.ptr as ref, ((bay) * 4) as u32) + i32.load(transferred.ptr as ref, ((bay) * 4) as u32))
+      bay = bay + 1
+      continue
+    }
+    run_id = run_id + 1
+    continue
+  }
+  digest
+}

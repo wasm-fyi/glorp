@@ -1,0 +1,78 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Allocates recurring journal advertisements to fixed page sections while balancing late editorial reservations.
+const occupancy_base: u32 = 0;
+const base_section_base: u32 = 256;
+const revenue_base: u32 = 512;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut issue: i32 = 0;
+  loop {
+    if (!(issue < 71)) { break };
+    local mut page: i32 = 0;
+    loop {
+      if (!(page < 64)) { break };
+      scratch_cell(base_section_base, page).* = 0;
+      scratch_cell(occupancy_base, page).* = 0;
+      page = page + 1;
+    };
+    local mut service: i32 = 0;
+    loop {
+      if (!(service < 8)) { break };
+      scratch_cell(revenue_base, service).* = 0;
+      service = service + 1;
+    };
+    page = 0;
+    loop {
+      if (!(page < 64)) { break };
+      scratch_cell(base_section_base, page).* = (3 * page + 11 * issue) % 8;
+      scratch_cell(occupancy_base, page).* = (17 * page + 13 * issue) % 40;
+      page = page + 1;
+    };
+    local mut job: i32 = 0;
+    loop {
+      if (!(job < 243)) { break };
+      local mut section: i32 = (job * 67 + 19 * issue) % 8;
+      local mut needed: i32 = 7 + (job * 29 + issue * 7) % 37;
+      local mut bid: i32 = 47 + (job * 31 + issue * 13) % 204;
+      local mut best: i32 = 64;
+      local mut peak: i32 = 0;
+      page = 0;
+      loop {
+        if (!(page < 64)) { break };
+        if (scratch_cell(base_section_base, page).* == section && scratch_cell(occupancy_base, page).* + needed <= 100 && scratch_cell(occupancy_base, page).* >= peak) {
+          peak = scratch_cell(occupancy_base, page).*;
+          best = page;
+        };
+        page = page + 1;
+      };
+      if (best < 64) {
+        scratch_cell(occupancy_base, best).* = scratch_cell(occupancy_base, best).* + needed;
+        scratch_cell(revenue_base, section).* = scratch_cell(revenue_base, section).* + needed * bid;
+      } else {
+        scratch_cell(revenue_base, section).* = scratch_cell(revenue_base, section).* + bid / 3;
+      };
+      job = job + 1;
+    };
+    service = 0;
+    loop {
+      if (!(service < 8)) { break };
+      digest = mix(digest, scratch_cell(revenue_base, service).*);
+      service = service + 1;
+    };
+    issue = issue + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

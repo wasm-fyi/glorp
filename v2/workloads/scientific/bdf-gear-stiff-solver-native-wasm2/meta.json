@@ -1,0 +1,45 @@
+{
+  "name": "bdf-gear-stiff-solver-native-wasm2",
+  "description": "Integrates stiff atmospheric chemistry ODEs with Nordsieck variable-order (1 to 5) Backward Differentiation Formulas.",
+  "category": "Scientific Computing",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 / native Wasm 2.0 profile",
+  "opt_profile": "-o:speed -target:freestanding_wasm32",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11802158377800270741"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/scientific/bdf-gear-stiff-solver"
+}

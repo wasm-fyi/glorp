@@ -1,0 +1,38 @@
+{
+  "name": "ledger-merkle-auditable-db-wasm2-portable",
+  "category": "Finance & Quant",
+  "algorithm": "Memory64 append-only Merkle-auditable double-entry DB",
+  "data_structure": "64-bit append log + incremental SHA-256 Merkle tree",
+  "description": "Cryptographically auditable financial ledger storing millions of journal entries in memory64 and generating tamper-evident Merkle inclusion proofs.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "Zig Standard Library (std.crypto.hash.sha2.Sha256, std.hash.Wyhash)",
+      "version": "0.17.1",
+      "repository": "https://github.com/ziglang/zig",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6102934876455738890"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/finance/ledger-merkle-auditable-db"
+}

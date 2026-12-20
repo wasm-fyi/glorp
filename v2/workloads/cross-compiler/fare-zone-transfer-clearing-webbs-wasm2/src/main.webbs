@@ -1,0 +1,105 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Clears dated transit fare events with transfer windows, zone upgrades, daily caps, and operator settlement.
+last_time: ptr i32 = 0
+last_zone: ptr i32 = 1536
+paid_today: ptr i32 = 3072
+day_of_card: ptr i32 = 4608
+operator_money: ptr i32 = 6144
+benchmark: fn () i32 {
+  digest: i32 = 0
+  trace: i32 = 0
+  card: i32 = 0
+  day: i32 = 0
+  operator: i32 = 0
+  event: i32 = 0
+  waived: i32 = 0
+  minute: i32 = 0
+  timepoint: i32 = 0
+  region: i32 = 0
+  zone: i32 = 0
+  baseline: i32 = 0
+  cap: i32 = 0
+  fare: i32 = 0
+  upgrade: i32 = 0
+  digest = 17
+  trace = 0
+  loop {
+    if ((trace < 20) == 0) break
+    card = 0
+    loop {
+      if ((card < 1536) == 0) break
+      day_of_card[card] = -1
+      last_time[card] = -720
+      last_zone[card] = 0
+      paid_today[card] = 0
+      card = card + 1
+    }
+    day = 0
+    loop {
+      if ((day < 21) == 0) break
+      fill(24576, 0, 12 * 4)
+      operator = 12
+      event = 0
+      waived = 0
+      loop {
+        if ((event < 6144) == 0) break
+        minute = event * 15 / 64
+        timepoint = day * 1440 + minute
+        region = (trace * 29 + day * 7 + event / 96) % 37
+        card = (event * 109 + event / 13 * 37 + region * 41) % 1536
+        operator = (card * 19 + event / 7 + trace) % 12
+        zone = (event / 17 + operator * 3 + day * 5) % 8
+        baseline = 140 + 53 * zone + 7 * (operator % 3)
+        cap = 850 + 45 * (card % 5)
+        if (card % 11 < 4) {
+          baseline = baseline * 2 / 3
+          cap = cap * 2 / 3
+        }
+        if (day_of_card[card] != day) {
+          day_of_card[card] = day
+          paid_today[card] = 0
+        }
+        fare = baseline
+        if (timepoint - last_time[card] <= 87) {
+          upgrade = zone - last_zone[card]
+          fare = 0
+          if (upgrade > 0) {
+            fare = 53 * upgrade
+          }
+          if (fare > baseline) {
+            fare = baseline
+          }
+        }
+        if (paid_today[card] + fare > cap) {
+          fare = cap - paid_today[card]
+        }
+        waived = waived + baseline - fare
+        operator_money[operator] = operator_money[operator] + fare
+        paid_today[card] = paid_today[card] + fare
+        last_time[card] = timepoint
+        last_zone[card] = zone
+        event = event + 1
+      }
+      digest = mix(digest, waived)
+      operator = 0
+      loop {
+        if ((operator < 12) == 0) break
+        digest = mix(digest, operator_money[operator])
+        operator = operator + 1
+      }
+      day = day + 1
+    }
+    trace = trace + 1
+  }
+  return digest
+}
+
+export benchmark

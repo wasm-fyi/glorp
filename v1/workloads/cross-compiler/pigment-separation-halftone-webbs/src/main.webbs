@@ -1,0 +1,83 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Applies serpentine quantization and diffuses neighboring pigment errors across coarse scanned graphics.
+current_error: ptr i32 = 0
+next_error: ptr i32 = 100
+benchmark: fn () i32 {
+  digest: i32 = 0
+  plate: i32 = 0
+  pad: i32 = 0
+  row: i32 = 0
+  x: i32 = 0
+  direction: i32 = 0
+  density: i32 = 0
+  col: i32 = 0
+  target: i32 = 0
+  corrected: i32 = 0
+  dot_level: i32 = 0
+  error_value: i32 = 0
+  digest = 17
+  plate = 0
+  loop {
+    if ((plate < 16) == 0) break
+    pad = 0
+    loop {
+      if ((pad < 100) == 0) break
+      current_error[pad] = 0
+      pad = pad + 1
+    }
+    row = 0
+    loop {
+      if ((row < 86) == 0) break
+      pad = 0
+      loop {
+        if ((pad < 100) == 0) break
+        next_error[pad] = 0
+        pad = pad + 1
+      }
+      x = 0
+      direction = 1
+      if (row % 2 == 1) {
+        direction = -1
+      }
+      density = 0
+      loop {
+        if ((x < 96) == 0) break
+        col = x + 2
+        if (direction < 0) {
+          col = 97 - x
+        }
+        target = 172 + (103 * col + 131 * row + 97 * plate + col * row) % 682
+        corrected = target + current_error[col] / 16
+        dot_level = 0
+        if (corrected > 500) {
+          dot_level = 1000
+          density = density + 1 + col % 7
+        }
+        error_value = corrected - dot_level
+        current_error[col + direction] = current_error[col + direction] + 7 * error_value
+        next_error[col - direction] = next_error[col - direction] + 3 * error_value
+        next_error[col] = next_error[col] + 5 * error_value
+        next_error[col + direction] = next_error[col + direction] + error_value
+        x = x + 1
+      }
+      pad = 0
+      loop {
+        if ((pad < 100) == 0) break
+        current_error[pad] = next_error[pad]
+        pad = pad + 1
+      }
+      digest = mix(digest, density)
+      row = row + 1
+    }
+    plate = plate + 1
+  }
+  return digest
+}
+
+export benchmark

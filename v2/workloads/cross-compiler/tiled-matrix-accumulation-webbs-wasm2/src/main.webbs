@@ -1,0 +1,102 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Multiplies signed sensor calibration matrices in blocked order and folds row totals and extrema.
+left_map: ptr i32 = 0
+right_map: ptr i32 = 3072
+product_map: ptr i32 = 6144
+benchmark: fn () i32 {
+  digest: i32 = 0
+  run_id: i32 = 0
+  pos: i32 = 0
+  row: i32 = 0
+  col: i32 = 0
+  block_row: i32 = 0
+  block_col: i32 = 0
+  block_inner: i32 = 0
+  value: i32 = 0
+  inner: i32 = 0
+  largest: i32 = 0
+  accumulated: i32 = 0
+  digest = 17
+  run_id = 0
+  loop {
+    if ((run_id < 18) == 0) break
+    pos = 0
+    loop {
+      if ((pos < 3072) == 0) break
+      row = pos / 64
+      col = pos % 64
+      left_map[pos] = (47 * row + 71 * col + (row / 7) * (col / 11) * 31 + run_id * 19) % 117 - 57
+      right_map[pos] = (71 * row + 31 * col + (row / 9) * (col / 7) * 19 + run_id * 31) % 117 - 57
+      pos = pos + 1
+    }
+    fill(24576, 0, 2304 * 4)
+    pos = 2304
+    block_row = 0
+    loop {
+      if ((block_row < 48) == 0) break
+      block_col = 0
+      loop {
+        if ((block_col < 48) == 0) break
+        block_inner = 0
+        loop {
+          if ((block_inner < 64) == 0) break
+          row = block_row
+          loop {
+            if ((row < block_row + 8) == 0) break
+            col = block_col
+            loop {
+              if ((col < block_col + 8) == 0) break
+              value = product_map[row * 48 + col]
+              inner = block_inner
+              loop {
+                if ((inner < block_inner + 8) == 0) break
+                value = value + left_map[row * 64 + inner] * right_map[col * 64 + inner]
+                inner = inner + 1
+              }
+              product_map[row * 48 + col] = value
+              col = col + 1
+            }
+            row = row + 1
+          }
+          block_inner = block_inner + 8
+        }
+        block_col = block_col + 8
+      }
+      block_row = block_row + 8
+    }
+    row = 0
+    loop {
+      if ((row < 48) == 0) break
+      col = 0
+      largest = 0
+      accumulated = 0
+      loop {
+        if ((col < 48) == 0) break
+        value = product_map[row * 48 + col]
+        accumulated = accumulated + value
+        if (value < 0) {
+          value = 0 - value
+        }
+        if (value > largest) {
+          largest = value
+        }
+        col = col + 1
+      }
+      digest = mix(digest, largest)
+      digest = mix(digest, accumulated + 11000000)
+      row = row + 1
+    }
+    run_id = run_id + 1
+  }
+  return digest
+}
+
+export benchmark

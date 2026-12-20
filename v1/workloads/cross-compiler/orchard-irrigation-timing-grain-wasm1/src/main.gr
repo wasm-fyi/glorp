@@ -1,0 +1,61 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Integrates water usage and threshold driven valve duty in a multi-zone orchard across varying soil retention.
+let moisture = Array.make(128, 0)
+let duty = Array.make(128, 0)
+let flow = Array.make(128, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut weather = 0
+  while (weather < 36) {
+    let mut sector = 0
+    while (sector < 128) {
+      Array.set(sector, 0, duty)
+      Array.set(sector, 0, flow)
+      sector = sector + 1
+    }
+    sector = 0
+    while (sector < 128) {
+      Array.set(sector, (19 * sector + 23 * weather) % 213 + 310, moisture)
+      sector = sector + 1
+    }
+    let mut tick = 0
+    while (tick < 218) {
+      sector = 0
+      while (sector < 128) {
+        let mut dry = (17 * sector + 11 * tick + weather * 5) % 14 + 2
+        let mut rain_amount = (7 * tick + weather * 19) % 89
+        if (rain_amount < 9) {
+          dry = dry - 17
+        }
+        if (moisture[sector] < 290 && duty[sector] < 5) {
+          Array.set(sector, duty[sector] + 1, duty)
+        } else if (moisture[sector] > 431 && duty[sector] > 0) {
+          Array.set(sector, duty[sector] - 1, duty)
+        }
+        let mut delivered = duty[sector] * (3 + sector % 4)
+        Array.set(sector, flow[sector] + delivered, flow)
+        Array.set(sector, moisture[sector] - dry + delivered, moisture)
+        sector = sector + 1
+      }
+      tick = tick + 1
+    }
+    sector = 0
+    while (sector < 128) {
+      digest = mix(digest, moisture[sector] + flow[sector] * 3 + duty[sector])
+      sector = sector + 1
+    }
+    weather = weather + 1
+  }
+  return digest
+}

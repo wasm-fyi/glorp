@@ -1,0 +1,47 @@
+{
+  "name": "bgp-evpn-route-reflector-moon-wasm2",
+  "category": "Networking",
+  "algorithm": "BGP EVPN Type-2/5 route reflector with GC attribute sets",
+  "data_structure": "WasmGC canonicalized path-attribute interning map",
+  "description": "BGP EVPN route reflector interning extended-community sets in WasmGC, evaluating cluster-list loops, and reflecting MAC/IP/prefix routes to peers.",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "--release",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "moonbitlang/core (hashmap + buffer + deque)",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1768116542483708944"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/networking/bgp-evpn-route-reflector"
+}

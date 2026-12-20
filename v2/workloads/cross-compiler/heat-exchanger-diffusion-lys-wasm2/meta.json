@@ -1,0 +1,47 @@
+{
+  "name": "heat-exchanger-diffusion-lys-wasm2",
+  "description": "Advances a two-material heat exchanger with a conservative stencil, inlet conditions and buffered time steps.",
+  "category": "Cross-Compiler Suites",
+  "language": "Lys",
+  "compiler": "Lys 0.1.11-beta.0 2157e77771cd2722f466dbb98468450edd4891a2 / linked bulk-memory buffer transfers",
+  "backend_family": "lys-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "lys-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "heat-exchanger-diffusion",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "Lys runtime and standard library",
+      "version": "0.1.11-beta.0",
+      "repository": "https://github.com/lys-lang/lys",
+      "license": "MIT"
+    },
+    {
+      "name": "Lys compiler",
+      "version": "2157e77771cd2722f466dbb98468450edd4891a2",
+      "repository": "https://github.com/lys-lang/lys",
+      "license": "Apache-2.0",
+      "license_files": [
+        "Lys-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.lys",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11615468"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

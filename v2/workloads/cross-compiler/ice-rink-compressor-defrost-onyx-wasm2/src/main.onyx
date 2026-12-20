@@ -1,0 +1,59 @@
+package runtime.vars
+link_options :: Link_Options.{}
+
+// Intrinsic bindings for bulk transfers between application working arrays.
+memory_copy :: (dst: rawptr, src: rawptr, count: i32) -> void #intrinsic ---
+memory_fill :: (dst: rawptr, value: u8, count: i32) -> void #intrinsic ---
+
+// Fold benchmark outputs in the same order as the independent model.
+mix :: (digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Models refrigeration hysteresis and staggered defrost schedules for a series of rink compressor circuits.
+cooling: [32]i32;
+evaporator: [32]i32;
+defrost: [32]i32;
+#export "benchmark" benchmark
+benchmark :: () -> i32 {
+  digest := 17;
+  week := 0;
+  while (week < 46) {
+    circuit := 32;
+    memory_fill(cast(rawptr) &cooling[0], 0, 32 * 4);
+    memory_fill(cast(rawptr) &defrost[0], 0, 32 * 4);
+    circuit = 0;
+    while (circuit < 32) {
+      evaporator[circuit] = 190 + (17 * circuit + week * 11) % 79;
+      circuit = circuit + 1;
+    }
+    clock := 0;
+    while (clock < 1320) {
+      draw := 0;
+      circuit = 0;
+      while (circuit < 32) {
+        ambient := 1 + (9 * (clock / 11) + week * 7 + circuit) % 7;
+        if ((clock + 23 * circuit) % 137 == 0) {
+          defrost[circuit] = 4 + circuit % 7;
+        }
+        if (defrost[circuit] > 0) {
+          cooling[circuit] = 0;
+          defrost[circuit] = defrost[circuit] - 1;
+        } elseif (evaporator[circuit] > 211 + circuit % 11) {
+          cooling[circuit] = 1;
+        } elseif (evaporator[circuit] < 174 + circuit % 7) {
+          cooling[circuit] = 0;
+        }
+        evaporator[circuit] = evaporator[circuit] + ambient - cooling[circuit] * (5 + circuit % 6);
+        draw = draw + cooling[circuit] * (83 + circuit) + defrost[circuit] * 9;
+        circuit = circuit + 1;
+      }
+      if (clock % 13 == 12) {
+        digest = mix(digest, draw);
+      }
+      clock = clock + 1;
+    }
+    week = week + 1;
+  }
+  return digest;
+}

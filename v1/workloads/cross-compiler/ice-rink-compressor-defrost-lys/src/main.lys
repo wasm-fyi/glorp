@@ -1,0 +1,65 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Models refrigeration hysteresis and staggered defrost schedules for a series of rink compressor circuits.
+val cooling = bytes(128 as u32)
+val evaporator = bytes(128 as u32)
+val defrost = bytes(128 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var week = 0
+  loop {
+    if ((week < 46) == false) { break }
+    var circuit = 0
+    loop {
+      if ((circuit < 32) == false) { break }
+      i32.store(cooling.ptr as ref, 0, ((circuit) * 4) as u32)
+      i32.store(defrost.ptr as ref, 0, ((circuit) * 4) as u32)
+      circuit = circuit + 1
+      continue
+    }
+    circuit = 0
+    loop {
+      if ((circuit < 32) == false) { break }
+      i32.store(evaporator.ptr as ref, 190 + (17 * circuit + week * 11) % 79, ((circuit) * 4) as u32)
+      circuit = circuit + 1
+      continue
+    }
+    var clock = 0
+    loop {
+      if ((clock < 1320) == false) { break }
+      var draw = 0
+      circuit = 0
+      loop {
+        if ((circuit < 32) == false) { break }
+        var ambient = 1 + (9 * (clock / 11) + week * 7 + circuit) % 7
+        if ((clock + 23 * circuit) % 137 == 0) {
+          i32.store(defrost.ptr as ref, 4 + circuit % 7, ((circuit) * 4) as u32)
+        }
+        if (i32.load(defrost.ptr as ref, ((circuit) * 4) as u32) > 0) {
+          i32.store(cooling.ptr as ref, 0, ((circuit) * 4) as u32)
+          i32.store(defrost.ptr as ref, i32.load(defrost.ptr as ref, ((circuit) * 4) as u32) - 1, ((circuit) * 4) as u32)
+        } else if (i32.load(evaporator.ptr as ref, ((circuit) * 4) as u32) > 211 + circuit % 11) {
+          i32.store(cooling.ptr as ref, 1, ((circuit) * 4) as u32)
+        } else if (i32.load(evaporator.ptr as ref, ((circuit) * 4) as u32) < 174 + circuit % 7) {
+          i32.store(cooling.ptr as ref, 0, ((circuit) * 4) as u32)
+        }
+        i32.store(evaporator.ptr as ref, i32.load(evaporator.ptr as ref, ((circuit) * 4) as u32) + ambient - i32.load(cooling.ptr as ref, ((circuit) * 4) as u32) * (5 + circuit % 6), ((circuit) * 4) as u32)
+        draw = draw + i32.load(cooling.ptr as ref, ((circuit) * 4) as u32) * (83 + circuit) + i32.load(defrost.ptr as ref, ((circuit) * 4) as u32) * 9
+        circuit = circuit + 1
+        continue
+      }
+      if (clock % 13 == 12) {
+        digest = mix(digest, draw)
+      }
+      clock = clock + 1
+      continue
+    }
+    week = week + 1
+    continue
+  }
+  digest
+}

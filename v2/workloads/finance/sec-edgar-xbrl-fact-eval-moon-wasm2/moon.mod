@@ -1,0 +1,5 @@
+name = "glorp/sec_edgar_xbrl_fact_eval"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "SEC EDGAR XBRL financial-statement processor validating context periods, dimension axes, and US-GAAP calculation linkbase roll-up balances in WasmGC"

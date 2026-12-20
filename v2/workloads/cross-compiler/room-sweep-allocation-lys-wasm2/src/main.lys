@@ -1,0 +1,109 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.
+val active_heap = bytes(8192 as u32)
+val start_heads = bytes(2880 as u32)
+val event_links = bytes(8192 as u32)
+val release_times = bytes(8192 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var day = 0
+  loop {
+    if ((day < 24) == false) { break }
+    fill(start_heads.ptr as i32, 0, 720 * 4)
+    var minute = 720
+    var event_id = 1
+    loop {
+      if ((event_id < 2048) == false) { break }
+      var start = (event_id * 101 + (event_id % 17) * day * 13) % 720
+      if (event_id % 5 < 2) {
+        start = 220 + event_id % 96
+      }
+      i32.store(event_links.ptr as ref, i32.load(start_heads.ptr as ref, ((start) * 4) as u32), ((event_id) * 4) as u32)
+      i32.store(start_heads.ptr as ref, event_id, ((start) * 4) as u32)
+      i32.store(release_times.ptr as ref, start + 5 + (event_id * 19 + day * 11) % 125, ((event_id) * 4) as u32)
+      event_id = event_id + 1
+      continue
+    }
+    var used = 0
+    var peak = 0
+    minute = 0
+    loop {
+      if ((minute < 720) == false) { break }
+      var removing = 1
+      loop {
+        if ((removing > 0) == false) { break }
+        if (used == 0) {
+          removing = 0
+        } else if (i32.load(active_heap.ptr as ref, ((0) * 4) as u32) > minute) {
+          removing = 0
+        } else {
+          used = used - 1
+          var replacement = i32.load(active_heap.ptr as ref, ((used) * 4) as u32)
+          var slot = 0
+          var fixing = 1
+          loop {
+            if ((fixing > 0) == false) { break }
+            var child = 2 * slot + 1
+            if (child >= used) {
+              fixing = 0
+            } else {
+              if (child + 1 < used) {
+                if (i32.load(active_heap.ptr as ref, ((child + 1) * 4) as u32) < i32.load(active_heap.ptr as ref, ((child) * 4) as u32)) {
+                  child = child + 1
+                }
+              }
+              if (i32.load(active_heap.ptr as ref, ((child) * 4) as u32) >= replacement) {
+                fixing = 0
+              } else {
+                i32.store(active_heap.ptr as ref, i32.load(active_heap.ptr as ref, ((child) * 4) as u32), ((slot) * 4) as u32)
+                slot = child
+              }
+            }
+            continue
+          }
+          i32.store(active_heap.ptr as ref, replacement, ((slot) * 4) as u32)
+        }
+        continue
+      }
+      event_id = i32.load(start_heads.ptr as ref, ((minute) * 4) as u32)
+      loop {
+        if ((event_id > 0) == false) { break }
+        var release = i32.load(release_times.ptr as ref, ((event_id) * 4) as u32)
+        var slot = used
+        var fixing = 1
+        loop {
+          if ((slot > 0 && fixing > 0) == false) { break }
+          var parent = (slot - 1) / 2
+          if (i32.load(active_heap.ptr as ref, ((parent) * 4) as u32) <= release) {
+            fixing = 0
+          } else {
+            i32.store(active_heap.ptr as ref, i32.load(active_heap.ptr as ref, ((parent) * 4) as u32), ((slot) * 4) as u32)
+            slot = parent
+          }
+          continue
+        }
+        i32.store(active_heap.ptr as ref, release, ((slot) * 4) as u32)
+        used = used + 1
+        if (used > peak) {
+          peak = used
+        }
+        event_id = i32.load(event_links.ptr as ref, ((event_id) * 4) as u32)
+        continue
+      }
+      digest = mix(digest, used)
+      minute = minute + 1
+      continue
+    }
+    digest = mix(digest, peak)
+    day = day + 1
+    continue
+  }
+  digest
+}

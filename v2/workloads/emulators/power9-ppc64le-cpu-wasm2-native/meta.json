@@ -1,0 +1,40 @@
+{
+  "name": "power9-ppc64le-cpu-wasm2-native",
+  "category": "CPU & Hardware Emulators",
+  "description": "PowerPC 64-bit (ppc64le) emulator implementing rotate-and-mask RLWINM/RLDICL, 8-field condition register branches, and CTR loop decrement ops.",
+  "algorithm": "64-bit fixed-32 RISC + 8-field CR & CTR",
+  "data_structure": "32 GPRs + 8x4-bit CR + LR/CTR/XER + VSX regs",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang (--target=wasm64 -O3) / native Wasm 2.0 target",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "279489638149247095"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/emulators/power9-ppc64le-cpu"
+}

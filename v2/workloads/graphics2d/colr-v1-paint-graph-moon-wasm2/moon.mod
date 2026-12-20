@@ -1,0 +1,5 @@
+name = "glorp/colr_v1_paint_graph"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "OpenType COLRv1 recursive color-glyph paint DAG engine on Wasm 3.0 GC"

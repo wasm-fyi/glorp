@@ -1,0 +1,67 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Smooths per-depot dispatch demand under volume windows, short retry queues and hysteretic staffing limits.
+const accepted_base: u32 = 0;
+const waits_base: u32 = 256;
+const active_staff_base: u32 = 512;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut cycle: i32 = 0;
+  loop {
+    if (!(cycle < 33)) { break };
+    local mut depot: i32 = 0;
+    loop {
+      if (!(depot < 64)) { break };
+      scratch_cell(accepted_base, depot).* = 0;
+      scratch_cell(waits_base, depot).* = 0;
+      scratch_cell(active_staff_base, depot).* = 0;
+      depot = depot + 1;
+    };
+    local mut minute: i32 = 0;
+    loop {
+      if (!(minute < 360)) { break };
+      depot = 0;
+      loop {
+        if (!(depot < 64)) { break };
+        local mut inbound: i32 = (31 * depot + 29 * minute + (minute / 17) * cycle) % 91;
+        local mut waiting: i32 = scratch_cell(waits_base, depot).* + inbound;
+        if (waiting > 81 && scratch_cell(active_staff_base, depot).* < 6) {
+          scratch_cell(active_staff_base, depot).* = scratch_cell(active_staff_base, depot).* + 1;
+        } else if (waiting < 29 && scratch_cell(active_staff_base, depot).* > 0) {
+          scratch_cell(active_staff_base, depot).* = scratch_cell(active_staff_base, depot).* - 1;
+        };
+        local mut shipped: i32 = 14 + scratch_cell(active_staff_base, depot).* * 6 + depot % 11;
+        if (shipped > waiting) {
+          shipped = waiting;
+        };
+        scratch_cell(waits_base, depot).* = waiting - shipped;
+        if (scratch_cell(waits_base, depot).* > 137) {
+          scratch_cell(waits_base, depot).* = 137;
+        };
+        scratch_cell(accepted_base, depot).* = scratch_cell(accepted_base, depot).* + shipped;
+        depot = depot + 1;
+      };
+      minute = minute + 1;
+    };
+    depot = 0;
+    loop {
+      if (!(depot < 64)) { break };
+      digest = mix(digest, scratch_cell(accepted_base, depot).* + 91 * scratch_cell(waits_base, depot).* + scratch_cell(active_staff_base, depot).*);
+      depot = depot + 1;
+    };
+    cycle = cycle + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

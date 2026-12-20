@@ -1,0 +1,34 @@
+{
+  "name": "squad-formation-hungarian-wasm2-native",
+  "description": "Assigns squad members to rotating tactical formation slots with minimal path crossing via Hungarian matching and spring steering.",
+  "category": "Game AI & Procedural Generation",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp --release --boundscheck=off -O3) + wasm-opt --mvp-features -O3 / native Wasm 2.0 target",
+  "opt_profile": "-O3 -betterC -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18263858958428580762"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/gameai/squad-formation-hungarian"
+}

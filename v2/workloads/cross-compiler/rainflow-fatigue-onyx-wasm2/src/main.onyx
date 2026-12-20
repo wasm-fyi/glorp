@@ -1,0 +1,102 @@
+package runtime.vars
+link_options :: Link_Options.{}
+
+// Intrinsic bindings for bulk transfers between application working arrays.
+memory_copy :: (dst: rawptr, src: rawptr, count: i32) -> void #intrinsic ---
+memory_fill :: (dst: rawptr, value: u8, count: i32) -> void #intrinsic ---
+
+// Fold benchmark outputs in the same order as the independent model.
+mix :: (digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting.
+extrema: [3072]i32;
+cycle_histogram: [144]i32;
+#export "benchmark" benchmark
+benchmark :: () -> i32 {
+  digest := 17;
+  sensor := 0;
+  while (sensor < 32) {
+    bucket := 144;
+    memory_fill(cast(rawptr) &cycle_histogram[0], 0, 144 * 4);
+    count := 0;
+    direction := 0;
+    prev := 0;
+    sample := 0;
+    while (sample < 3072) {
+      phase := (sample * (3 + sensor % 5)) % 190;
+      if (phase > 95) {
+        phase = 190 - phase;
+      }
+      reading := 768 + phase * (5 + (sample / 317) % 5) + (sample * 19 + sensor * 71) % 143;
+      following := 0;
+      if (reading > prev) {
+        following = 1;
+      } elseif (reading < prev) {
+        following = 2;
+      }
+      reversal := 0;
+      if (sample == 0) {
+        reversal = 1;
+        following = 0;
+        prev = reading;
+      } elseif (direction != 0 && following != 0 && direction != following) {
+        reversal = 1;
+      }
+      if (reversal > 0) {
+        extrema[count] = prev;
+        count = count + 1;
+        more := 1;
+        while (count >= 4 && more > 0) {
+          left := extrema[count - 3] - extrema[count - 4];
+          middle := extrema[count - 2] - extrema[count - 3];
+          right := extrema[count - 1] - extrema[count - 2];
+          if (left < 0) {
+            left = 0 - left;
+          }
+          if (middle < 0) {
+            middle = 0 - middle;
+          }
+          if (right < 0) {
+            right = 0 - right;
+          }
+          if (middle <= left && middle <= right) {
+            bucket = middle / 8;
+            cycle_histogram[bucket] = cycle_histogram[bucket] + 2;
+            extrema[count - 3] = extrema[count - 1];
+            count = count - 2;
+          } else {
+            more = 0;
+          }
+        }
+      }
+      if (following > 0) {
+        direction = following;
+      }
+      prev = reading;
+      sample = sample + 1;
+    }
+    if (prev != extrema[count - 1]) {
+      extrema[count] = prev;
+      count = count + 1;
+    }
+    i := 1;
+    while (i < count) {
+      partial := extrema[i] - extrema[i - 1];
+      if (partial < 0) {
+        partial = 0 - partial;
+      }
+      bucket = partial / 8;
+      cycle_histogram[bucket] = cycle_histogram[bucket] + 1;
+      i = i + 1;
+    }
+    bucket = 0;
+    while (bucket < 144) {
+      digest = mix(digest, cycle_histogram[bucket]);
+      bucket = bucket + 1;
+    }
+    sensor = sensor + 1;
+  }
+  return digest;
+}

@@ -1,0 +1,5 @@
+name = "glorp/rle_wavelet_matrix"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Run-length compressed Wavelet Matrix for rank, select, and range-quantile queries on WasmGC"

@@ -1,0 +1,34 @@
+{
+  "name": "jps-jump-point-search-zig-wasm2",
+  "description": "Accelerates uniform-cost 2D grid pathfinding by an order of magnitude via Jump Point Search symmetry breaking and bit-scanned row jumps.",
+  "category": "Game AI & Procedural Generation",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), portable Wasm 2.0 profile",
+  "opt_profile": "ReleaseFast -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "zig-std",
+    "version": "0.17.1",
+    "repository": "https://github.com/ziglang/zig",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11344740313034333488"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/gameai/jps-jump-point-search"
+}

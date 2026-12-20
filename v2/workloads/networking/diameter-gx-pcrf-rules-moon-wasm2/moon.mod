@@ -1,0 +1,5 @@
+name = "glorp/diameter_gx_pcrf_rules"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "3GPP Diameter Gx CCR/CCA policy charging rule engine in WasmGC"

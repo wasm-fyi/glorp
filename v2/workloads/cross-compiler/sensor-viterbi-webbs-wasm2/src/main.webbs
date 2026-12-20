@@ -1,0 +1,95 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.
+previous_cost: ptr i32 = 0
+step_cost: ptr i32 = 8
+backtrace: ptr i32 = 16
+benchmark: fn () i32 {
+  digest: i32 = 0
+  session: i32 = 0
+  state: i32 = 0
+  tick: i32 = 0
+  hidden: i32 = 0
+  observed: i32 = 0
+  emission: i32 = 0
+  choice: i32 = 0
+  best: i32 = 0
+  prior: i32 = 0
+  change: i32 = 0
+  cost: i32 = 0
+  best_state: i32 = 0
+  digest = 17
+  session = 0
+  loop {
+    if ((session < 16) == 0) break
+    state = 0
+    loop {
+      if ((state < 8) == 0) break
+      previous_cost[state] = ((state + session) % 8) * 17
+      state = state + 1
+    }
+    tick = 0
+    loop {
+      if ((tick < 1536) == 0) break
+      hidden = (tick / 21 + session + (tick / 93) * 5) % 8
+      observed = (hidden * 13 + 5 + (tick * 19 + session * 7) % 11) % 37
+      if (tick % 19 < 3) {
+        observed = (tick * 31 + session * 13) % 37
+      }
+      state = 0
+      loop {
+        if ((state < 8) == 0) break
+        emission = observed - (state * 13 + 10) % 37
+        choice = 0
+        best = 10000000
+        prior = 0
+        loop {
+          if ((prior < 8) == 0) break
+          change = (8 + state - prior) % 8
+          cost = previous_cost[prior] + change * change + 3
+          if (change == 7) {
+            cost = previous_cost[prior] + 6
+          }
+          if (cost < best) {
+            best = cost
+            choice = prior
+          }
+          prior = prior + 1
+        }
+        step_cost[state] = best + emission * emission
+        backtrace[tick * 8 + state] = choice
+        state = state + 1
+      }
+      copy(0, 32, 8 * 4)
+      state = 8
+      tick = tick + 1
+    }
+    best_state = 0
+    state = 1
+    loop {
+      if ((state < 8) == 0) break
+      if (previous_cost[state] < previous_cost[best_state]) {
+        best_state = state
+      }
+      state = state + 1
+    }
+    digest = mix(digest, previous_cost[best_state])
+    loop {
+      if ((tick > 0) == 0) break
+      tick = tick - 1
+      digest = mix(digest, best_state)
+      best_state = backtrace[tick * 8 + best_state]
+    }
+    session = session + 1
+  }
+  return digest
+}
+
+export benchmark

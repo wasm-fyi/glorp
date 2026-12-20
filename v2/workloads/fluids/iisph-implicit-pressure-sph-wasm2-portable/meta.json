@@ -1,0 +1,38 @@
+{
+  "name": "iisph-implicit-pressure-sph-wasm2-portable",
+  "category": "Fluid Dynamics & PDEs",
+  "algorithm": "Ihmsen Implicit Incompressible SPH solver",
+  "data_structure": "Memory64 particle graph and diagonal-relaxed Jacobi",
+  "description": "Solves global pressure Poisson equations on million-particle SPH splashes with strict volume conservation.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast +relaxed-simd +multi-memory +extended-const); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+extended_const",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4170689468518246826"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/fluids/iisph-implicit-pressure-sph"
+}

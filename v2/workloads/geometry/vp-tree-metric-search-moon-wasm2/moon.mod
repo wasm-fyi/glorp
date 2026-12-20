@@ -1,0 +1,5 @@
+name = "glorp/vp_tree_metric_search"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Vantage-Point tree non-Euclidean metric k-NN search on WasmGC"

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const model = fileURLToPath(new URL('./reference.py', import.meta.url));
-const expected = JSON.parse(execFileSync('python3', [model], { encoding: 'utf8' }));
+const expected = JSON.parse(execFileSync('python3', ['-B', model], { encoding: 'utf8' }));
 const families = new Map(Object.keys(expected).map(group => [group, new Set()]));
 const count = fs.globSync('v[123]/workloads/cross-compiler/*/meta.json', { cwd: root }).map(file => {
   const meta = JSON.parse(fs.readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8'));

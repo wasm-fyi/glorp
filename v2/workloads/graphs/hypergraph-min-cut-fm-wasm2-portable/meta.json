@@ -1,0 +1,38 @@
+{
+  "name": "hypergraph-min-cut-fm-wasm2-portable",
+  "category": "Graphs & Network Flow",
+  "description": "Partitions VLSI netlist hypergraphs into balanced blocks minimizing cut hyperedges via O(pins) Fiduccia-Mattheyses gain passes.",
+  "algorithm": "Hypergraph Fiduccia-Mattheyses netlist cut",
+  "data_structure": "Pin-incidence netlists, dual-partition gain buckets and balance guard",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +tail_call+relaxed_simd); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7721351511779423040"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/graphs/hypergraph-min-cut-fm"
+}

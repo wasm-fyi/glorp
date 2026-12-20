@@ -1,0 +1,38 @@
+{
+  "name": "bwt-mem64-divsufsort-wasm2-portable",
+  "category": "Compression & Archiving",
+  "description": "Constructs exact suffix arrays for multi-hundred-megabyte BWT blocks using `divsufsort` LMS sorting in `memory64`.",
+  "algorithm": "Large-block `divsufsort` Burrows-Wheeler Transform in memory64",
+  "data_structure": "64-bit suffix-array and tandem-repeat induction buckets in `memory64`",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +tail-call, +bulk-memory); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6717651422295329333"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/compression/bwt-mem64-divsufsort"
+}

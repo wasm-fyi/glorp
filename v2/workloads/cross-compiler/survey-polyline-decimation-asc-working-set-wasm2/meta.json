@@ -1,0 +1,44 @@
+{
+  "name": "survey-polyline-decimation-asc-working-set-wasm2",
+  "description": "Simplifies dense survey tracks by recursive splitting with an L1-scaled point-to-line error bound.",
+  "category": "Cross-Compiler Suites",
+  "language": "AssemblyScript",
+  "compiler": "AssemblyScript 0.28.21 (stub runtime) / native bulk-memory",
+  "backend_family": "binaryen-asc",
+  "backend_kind": "binaryen",
+  "intermediate_representation": "binaryen-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "survey-polyline-decimation",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "AssemblyScript stub runtime",
+      "version": "0.28.21",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/AssemblyScript/assemblyscript",
+      "license_files": [
+        "AssemblyScript-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10221755"
+  ],
+  "license": "MIT"
+}

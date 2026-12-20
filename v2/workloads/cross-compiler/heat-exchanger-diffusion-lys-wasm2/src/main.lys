@@ -1,0 +1,82 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Advances a two-material heat exchanger with a conservative stencil, inlet conditions and buffered time steps.
+val temperatures = bytes(9216 as u32)
+val next_temperature = bytes(9216 as u32)
+val conductivity = bytes(9216 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var experiment = 0
+  loop {
+    if ((experiment < 18) == false) { break }
+    var cell = 0
+    loop {
+      if ((cell < 2304) == false) { break }
+      var x = cell % 48
+      var y = cell / 48
+      i32.store(temperatures.ptr as ref, 1150 + (x * 19 + y * 31 + experiment * 37) % 630, ((cell) * 4) as u32)
+      i32.store(conductivity.ptr as ref, 1 + ((x / 7) * (y / 5) + experiment) % 4, ((cell) * 4) as u32)
+      cell = cell + 1
+      continue
+    }
+    var tick = 0
+    loop {
+      if ((tick < 32) == false) { break }
+      cell = 0
+      loop {
+        if ((cell < 2304) == false) { break }
+        var x = cell % 48
+        var y = cell / 48
+        var here = i32.load(temperatures.ptr as ref, ((cell) * 4) as u32)
+        var update = 0
+        if (x > 0) {
+          var conduct = i32.load(conductivity.ptr as ref, ((cell) * 4) as u32) + i32.load(conductivity.ptr as ref, ((cell - 1) * 4) as u32)
+          update = update + conduct * (i32.load(temperatures.ptr as ref, ((cell - 1) * 4) as u32) - here)
+        } else {
+          update = update + 3 * (500 - here)
+        }
+        if (x < 47) {
+          var conduct = i32.load(conductivity.ptr as ref, ((cell) * 4) as u32) + i32.load(conductivity.ptr as ref, ((cell + 1) * 4) as u32)
+          update = update + conduct * (i32.load(temperatures.ptr as ref, ((cell + 1) * 4) as u32) - here)
+        } else {
+          update = update + 3 * (800 - here)
+        }
+        if (y > 0) {
+          var conduct = i32.load(conductivity.ptr as ref, ((cell) * 4) as u32) + i32.load(conductivity.ptr as ref, ((cell - 48) * 4) as u32)
+          update = update + conduct * (i32.load(temperatures.ptr as ref, ((cell - 48) * 4) as u32) - here)
+        } else {
+          update = update + 2 * (3200 + (tick * experiment + x * 31) % 440 - here)
+        }
+        if (y < 47) {
+          var conduct = i32.load(conductivity.ptr as ref, ((cell) * 4) as u32) + i32.load(conductivity.ptr as ref, ((cell + 48) * 4) as u32)
+          update = update + conduct * (i32.load(temperatures.ptr as ref, ((cell + 48) * 4) as u32) - here)
+        } else {
+          update = update + 2 * (2940 + (x * experiment + tick * 17) % 390 - here)
+        }
+        i32.store(next_temperature.ptr as ref, here + update / 40, ((cell) * 4) as u32)
+        cell = cell + 1
+        continue
+      }
+      copy(temperatures.ptr as i32, next_temperature.ptr as i32, 2304 * 4)
+      cell = 2304
+      tick = tick + 1
+      continue
+    }
+    cell = 0
+    loop {
+      if ((cell < 2304) == false) { break }
+      digest = mix(digest, i32.load(temperatures.ptr as ref, ((cell) * 4) as u32))
+      cell = cell + 1
+      continue
+    }
+    experiment = experiment + 1
+    continue
+  }
+  digest
+}

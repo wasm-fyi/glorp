@@ -1,0 +1,71 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Integrates moving exterior shadows across a greenhouse bay and resolves competing curtain levels.
+const zone_light_base: u32 = 0;
+const lighting_minutes_base: u32 = 384;
+const curtain_base: u32 = 768;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut day: i32 = 0;
+  loop {
+    if (!(day < 30)) { break };
+    local mut room: i32 = 0;
+    loop {
+      if (!(room < 96)) { break };
+      scratch_cell(lighting_minutes_base, room).* = 0;
+      scratch_cell(curtain_base, room).* = 0;
+      room = room + 1;
+    };
+    local mut hour: i32 = 0;
+    loop {
+      if (!(hour < 112)) { break };
+      room = 0;
+      loop {
+        if (!(room < 96)) { break };
+        local mut shade: i32 = (room * 37 + 7 * (hour / 5) + day * 19) % 77;
+        local mut solar: i32 = 48 + (hour * 31 + day * 11) % 137;
+        if (shade < 28) {
+          solar = solar * (23 + shade) / 63;
+        };
+        local mut desired: i32 = (room + 3 * day) % 37 + 101;
+        if (solar > desired + 19 && scratch_cell(curtain_base, room).* < 4) {
+          scratch_cell(curtain_base, room).* = scratch_cell(curtain_base, room).* + 1;
+        } else if (solar < desired - 12 && scratch_cell(curtain_base, room).* > 0) {
+          scratch_cell(curtain_base, room).* = scratch_cell(curtain_base, room).* - 1;
+        };
+        scratch_cell(zone_light_base, room).* = solar * (8 - scratch_cell(curtain_base, room).*) / 8;
+        room = room + 1;
+      };
+      room = 0;
+      loop {
+        if (!(room < 96)) { break };
+        local mut diffuse: i32 = (scratch_cell(zone_light_base, room).* * 6 + scratch_cell(zone_light_base, (room + 95) % 96).* + scratch_cell(zone_light_base, (room + 1) % 96).*) / 8;
+        if (diffuse >= 96) {
+          scratch_cell(lighting_minutes_base, room).* = scratch_cell(lighting_minutes_base, room).* + 5;
+        };
+        room = room + 1;
+      };
+      hour = hour + 1;
+    };
+    room = 0;
+    loop {
+      if (!(room < 96)) { break };
+      digest = mix(digest, scratch_cell(lighting_minutes_base, room).* * 3 + scratch_cell(curtain_base, room).*);
+      room = room + 1;
+    };
+    day = day + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

@@ -1,0 +1,32 @@
+{
+  "description": "AST/IR tail-recursion-to-loop (TRE) transformation pass detecting direct tail self-calls and associative-accumulator-introducible calls, rewriting functions into structured iterative while-loops with parameter rebinding and dual-interpreter equivalence verification.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -flto -mcpu=mvp, lto) / native Wasm 2.0 target",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1533924681620856944"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "tail-recursion-elim-wasm2-native",
+  "derived_from_workload": "v1/compilers/tail-recursion-elim"
+}

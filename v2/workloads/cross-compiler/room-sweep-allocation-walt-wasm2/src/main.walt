@@ -1,0 +1,97 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.
+const active_heap: i32[] = 0;
+const start_heads: i32[] = 8192;
+const event_links: i32[] = 11072;
+const release_times: i32[] = 19264;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let day: i32 = 0;
+  while (day < 24) {
+    fill(8192, 0, 720 * 4);
+    let minute: i32 = 720;
+    let event_id: i32 = 1;
+    while (event_id < 2048) {
+      let start: i32 = (event_id * 101 + (event_id % 17) * day * 13) % 720;
+      if (event_id % 5 < 2) {
+        start = 220 + event_id % 96;
+      }
+      event_links[event_id] = start_heads[start];
+      start_heads[start] = event_id;
+      release_times[event_id] = start + 5 + (event_id * 19 + day * 11) % 125;
+      event_id = event_id + 1;
+    }
+    let used: i32 = 0;
+    let peak: i32 = 0;
+    minute = 0;
+    while (minute < 720) {
+      let removing: i32 = 1;
+      while (removing > 0) {
+        if (used == 0) {
+          removing = 0;
+        } else if (active_heap[0] > minute) {
+          removing = 0;
+        } else {
+          used = used - 1;
+          let replacement: i32 = active_heap[used];
+          let slot: i32 = 0;
+          let fixing: i32 = 1;
+          while (fixing > 0) {
+            let child: i32 = 2 * slot + 1;
+            if (child >= used) {
+              fixing = 0;
+            } else {
+              if (child + 1 < used) {
+                if (active_heap[child + 1] < active_heap[child]) {
+                  child = child + 1;
+                }
+              }
+              if (active_heap[child] >= replacement) {
+                fixing = 0;
+              } else {
+                active_heap[slot] = active_heap[child];
+                slot = child;
+              }
+            }
+          }
+          active_heap[slot] = replacement;
+        }
+      }
+      event_id = start_heads[minute];
+      while (event_id > 0) {
+        let release: i32 = release_times[event_id];
+        let slot: i32 = used;
+        let fixing: i32 = 1;
+        while (slot > 0 && fixing > 0) {
+          let parent: i32 = (slot - 1) / 2;
+          if (active_heap[parent] <= release) {
+            fixing = 0;
+          } else {
+            active_heap[slot] = active_heap[parent];
+            slot = parent;
+          }
+        }
+        active_heap[slot] = release;
+        used = used + 1;
+        if (used > peak) {
+          peak = used;
+        }
+        event_id = event_links[event_id];
+      }
+      digest = mix(digest, used);
+      minute = minute + 1;
+    }
+    digest = mix(digest, peak);
+    day = day + 1;
+  }
+  return digest;
+}

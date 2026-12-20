@@ -1,0 +1,59 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Solves hot water delivery and return temperatures across a district ring with weather driven withdrawal.
+val supply = bytes(768 as u32)
+val return_water = bytes(768 as u32)
+val demand = bytes(768 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var weather = 0
+  loop {
+    if ((weather < 30) == false) { break }
+    var node = 0
+    loop {
+      if ((node < 192) == false) { break }
+      i32.store(supply.ptr as ref, 0, ((node) * 4) as u32)
+      i32.store(return_water.ptr as ref, 0, ((node) * 4) as u32)
+      node = node + 1
+      continue
+    }
+    node = 0
+    loop {
+      if ((node < 192) == false) { break }
+      i32.store(supply.ptr as ref, 520 + (13 * node + 31 * weather) % 270, ((node) * 4) as u32)
+      i32.store(demand.ptr as ref, 8 + (11 * node + 5 * (weather / 3)) % 83, ((node) * 4) as u32)
+      node = node + 1
+      continue
+    }
+    var sweep = 0
+    loop {
+      if ((sweep < 22) == false) { break }
+      node = 0
+      loop {
+        if ((node < 192) == false) { break }
+        var inlet = i32.load(supply.ptr as ref, (((node + 191) % 192) * 4) as u32)
+        var outlet = (3 * i32.load(supply.ptr as ref, ((node) * 4) as u32) + inlet + 4 * (780 - i32.load(demand.ptr as ref, ((node) * 4) as u32))) / 8
+        i32.store(return_water.ptr as ref, (3 * outlet + i32.load(return_water.ptr as ref, (((node + 1) % 192) * 4) as u32)) / 4, ((node) * 4) as u32)
+        i32.store(supply.ptr as ref, outlet, ((node) * 4) as u32)
+        node = node + 1
+        continue
+      }
+      sweep = sweep + 1
+      continue
+    }
+    node = 0
+    loop {
+      if ((node < 192) == false) { break }
+      digest = mix(digest, i32.load(supply.ptr as ref, ((node) * 4) as u32) - i32.load(return_water.ptr as ref, ((node) * 4) as u32) + 900)
+      node = node + 1
+      continue
+    }
+    weather = weather + 1
+    continue
+  }
+  digest
+}

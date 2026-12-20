@@ -1,0 +1,38 @@
+{
+  "name": "mctf-temporal-denoiser-wasm2-portable",
+  "category": "Video Codecs & Processing",
+  "description": "Reduces low-light ISO sensor grain dramatically across multi-frame motion-aligned neighborhoods without ghosting.",
+  "algorithm": "Motion-Compensated Temporal Filtering denoiser",
+  "data_structure": "Memory64 5-frame motion-warped pyramid and bilateral blend",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64+relaxed_simd+extended_const); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "ReleaseFast -mcpu=generic+memory64+relaxed_simd",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "Zig Standard Library (std.crypto.hash.Blake3, std.hash.Wyhash, std.Random.Xoshiro256, std.sort, std.heap.FixedBufferAllocator)",
+      "version": "0.17.1",
+      "repository": "https://github.com/ziglang/zig",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11175189070965890053"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/video/mctf-temporal-denoiser"
+}

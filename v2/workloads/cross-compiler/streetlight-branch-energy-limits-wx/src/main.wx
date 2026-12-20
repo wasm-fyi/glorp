@@ -1,0 +1,72 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Runs neighborhood streetlight dimming with feeder caps, illumination constraints and temporally smoothed readings.
+const electrical_load_base: u32 = 0;
+const illumination_base: u32 = 512;
+const dimming_base: u32 = 1024;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut city: i32 = 0;
+  loop {
+    if (!(city < 26)) { break };
+    local mut lamp: i32 = 0;
+    loop {
+      if (!(lamp < 128)) { break };
+      scratch_cell(electrical_load_base, lamp).* = 0;
+      scratch_cell(dimming_base, lamp).* = 0;
+      lamp = lamp + 1;
+    };
+    local mut step_id: i32 = 0;
+    loop {
+      if (!(step_id < 217)) { break };
+      lamp = 0;
+      loop {
+        if (!(lamp < 128)) { break };
+        scratch_cell(illumination_base, lamp).* = 36 + (31 * lamp + 13 * step_id + 79 * city) % 144;
+        lamp = lamp + 1;
+      };
+      local mut feeder: i32 = 0;
+      loop {
+        if (!(feeder < 16)) { break };
+        local mut consumed: i32 = 0;
+        local mut idx: i32 = 0;
+        loop {
+          if (!(idx < 8)) { break };
+          lamp = 8 * feeder + idx;
+          local mut need: i32 = (scratch_cell(illumination_base, lamp).* + scratch_cell(illumination_base, (lamp + 127) % 128).*) / 2;
+          if (need < 100 && scratch_cell(dimming_base, lamp).* < 7 && consumed < 182) {
+            scratch_cell(dimming_base, lamp).* = scratch_cell(dimming_base, lamp).* + 1;
+          } else if ((need > 110 || consumed > 194) && scratch_cell(dimming_base, lamp).* > 0) {
+            scratch_cell(dimming_base, lamp).* = scratch_cell(dimming_base, lamp).* - 1;
+          };
+          local mut power: i32 = 3 + 5 * scratch_cell(dimming_base, lamp).*;
+          scratch_cell(electrical_load_base, lamp).* = (scratch_cell(electrical_load_base, lamp).* * 7 + power * 16) / 8;
+          consumed = consumed + power;
+          idx = idx + 1;
+        };
+        feeder = feeder + 1;
+      };
+      step_id = step_id + 1;
+    };
+    lamp = 0;
+    loop {
+      if (!(lamp < 128)) { break };
+      digest = mix(digest, scratch_cell(electrical_load_base, lamp).* * 9 + scratch_cell(dimming_base, lamp).*);
+      lamp = lamp + 1;
+    };
+    city = city + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

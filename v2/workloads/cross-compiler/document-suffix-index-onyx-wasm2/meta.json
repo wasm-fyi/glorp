@@ -1,0 +1,33 @@
+{
+  "name": "document-suffix-index-onyx-wasm2",
+  "description": "Builds a suffix automaton for symbolized document blocks and checks streaming substring membership.",
+  "category": "Cross-Compiler Suites",
+  "language": "Onyx",
+  "compiler": "onyx v2611-beta",
+  "backend_family": "onyx-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "onyx-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "document-suffix-index",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.onyx",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2150609"
+  ],
+  "license": "MIT"
+}

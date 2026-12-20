@@ -1,0 +1,69 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Integrates water usage and threshold driven valve duty in a multi-zone orchard across varying soil retention.
+const moisture_base: u32 = 0;
+const duty_base: u32 = 512;
+const flow_base: u32 = 1024;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut weather: i32 = 0;
+  loop {
+    if (!(weather < 36)) { break };
+    local mut sector: i32 = 0;
+    loop {
+      if (!(sector < 128)) { break };
+      scratch_cell(duty_base, sector).* = 0;
+      scratch_cell(flow_base, sector).* = 0;
+      sector = sector + 1;
+    };
+    sector = 0;
+    loop {
+      if (!(sector < 128)) { break };
+      scratch_cell(moisture_base, sector).* = (19 * sector + 23 * weather) % 213 + 310;
+      sector = sector + 1;
+    };
+    local mut tick: i32 = 0;
+    loop {
+      if (!(tick < 218)) { break };
+      sector = 0;
+      loop {
+        if (!(sector < 128)) { break };
+        local mut dry: i32 = (17 * sector + 11 * tick + weather * 5) % 14 + 2;
+        local mut rain_amount: i32 = (7 * tick + weather * 19) % 89;
+        if (rain_amount < 9) {
+          dry = dry - 17;
+        };
+        if (scratch_cell(moisture_base, sector).* < 290 && scratch_cell(duty_base, sector).* < 5) {
+          scratch_cell(duty_base, sector).* = scratch_cell(duty_base, sector).* + 1;
+        } else if (scratch_cell(moisture_base, sector).* > 431 && scratch_cell(duty_base, sector).* > 0) {
+          scratch_cell(duty_base, sector).* = scratch_cell(duty_base, sector).* - 1;
+        };
+        local mut delivered: i32 = scratch_cell(duty_base, sector).* * (3 + sector % 4);
+        scratch_cell(flow_base, sector).* = scratch_cell(flow_base, sector).* + delivered;
+        scratch_cell(moisture_base, sector).* = scratch_cell(moisture_base, sector).* - dry + delivered;
+        sector = sector + 1;
+      };
+      tick = tick + 1;
+    };
+    sector = 0;
+    loop {
+      if (!(sector < 128)) { break };
+      digest = mix(digest, scratch_cell(moisture_base, sector).* + scratch_cell(flow_base, sector).* * 3 + scratch_cell(duty_base, sector).*);
+      sector = sector + 1;
+    };
+    weather = weather + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

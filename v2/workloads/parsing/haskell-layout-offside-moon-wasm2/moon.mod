@@ -1,0 +1,5 @@
+name = "glorp/haskell_layout_offside"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Haskell 2010 layout offside-rule lexer and expression/pattern parser"

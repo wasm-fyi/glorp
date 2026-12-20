@@ -1,0 +1,5 @@
+name = "glorp/parsec_gc_combinators"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Monadic parser combinator engine using Wasm 3.0 GC closures and typed function references"

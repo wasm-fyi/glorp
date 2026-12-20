@@ -1,0 +1,51 @@
+package runtime.vars
+link_options :: Link_Options.{}
+
+// Intrinsic bindings for bulk transfers between application working arrays.
+memory_copy :: (dst: rawptr, src: rawptr, count: i32) -> void #intrinsic ---
+memory_fill :: (dst: rawptr, value: u8, count: i32) -> void #intrinsic ---
+
+// Fold benchmark outputs in the same order as the independent model.
+mix :: (digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Solves hot water delivery and return temperatures across a district ring with weather driven withdrawal.
+supply: [192]i32;
+return_water: [192]i32;
+demand: [192]i32;
+#export "benchmark" benchmark
+benchmark :: () -> i32 {
+  digest := 17;
+  weather := 0;
+  while (weather < 30) {
+    node := 192;
+    memory_fill(cast(rawptr) &supply[0], 0, 192 * 4);
+    memory_fill(cast(rawptr) &return_water[0], 0, 192 * 4);
+    node = 0;
+    while (node < 192) {
+      supply[node] = 520 + (13 * node + 31 * weather) % 270;
+      demand[node] = 8 + (11 * node + 5 * (weather / 3)) % 83;
+      node = node + 1;
+    }
+    sweep := 0;
+    while (sweep < 22) {
+      node = 0;
+      while (node < 192) {
+        inlet := supply[(node + 191) % 192];
+        outlet := (3 * supply[node] + inlet + 4 * (780 - demand[node])) / 8;
+        return_water[node] = (3 * outlet + return_water[(node + 1) % 192]) / 4;
+        supply[node] = outlet;
+        node = node + 1;
+      }
+      sweep = sweep + 1;
+    }
+    node = 0;
+    while (node < 192) {
+      digest = mix(digest, supply[node] - return_water[node] + 900);
+      node = node + 1;
+    }
+    weather = weather + 1;
+  }
+  return digest;
+}

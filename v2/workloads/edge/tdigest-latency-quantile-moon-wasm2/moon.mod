@@ -1,0 +1,5 @@
+name = "glorp/tdigest_latency_quantile"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Merging t-digest streaming tail-latency quantile estimator with WasmGC merge tree"

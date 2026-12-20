@@ -1,0 +1,83 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 2 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix.
+const branch_zero: i32[] = 0;
+const branch_one: i32[] = 32768;
+const gateway: i32[] = 65536;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let zone: i32 = 0;
+  while (zone < 32) {
+    fill(0, 0, 8192 * 4);
+    fill(32768, 0, 8192 * 4);
+    fill(65536, 0, 8192 * 4);
+    let index: i32 = 8192;
+    let next_node: i32 = 2;
+    let entry_id: i32 = 0;
+    while (entry_id < 432) {
+      let address: i32 = (entry_id * 9337 + (entry_id / 17) * 9871 + zone * 9677) % 65536;
+      let length: i32 = 3 + (entry_id * 37 + (entry_id / 23) * 19 + zone * 13) % 14;
+      let cursor: i32 = 1;
+      let power: i32 = 32768;
+      let depth: i32 = 0;
+      while (depth < length) {
+        let bit: i32 = (address / power) % 2;
+        let child: i32 = branch_zero[cursor];
+        if (bit == 1) {
+          child = branch_one[cursor];
+        }
+        if (child == 0) {
+          child = next_node;
+          next_node = next_node + 1;
+          if (bit == 0) {
+            branch_zero[cursor] = child;
+          } else {
+            branch_one[cursor] = child;
+          }
+        }
+        cursor = child;
+        power = power / 2;
+        depth = depth + 1;
+      }
+      gateway[cursor] = 1 + (entry_id * 113 + zone * 71) % 251;
+      entry_id = entry_id + 1;
+    }
+    let query_id: i32 = 0;
+    while (query_id < 3072) {
+      let address: i32 = (query_id * 9311 + (query_id / 19) * 673 + zone * 397) % 65536;
+      let depth: i32 = 0;
+      let cursor: i32 = 1;
+      let power: i32 = 32768;
+      let selected: i32 = 0;
+      let longest: i32 = 0;
+      while (cursor > 0 && depth < 16) {
+        let bit: i32 = (address / power) % 2;
+        if (bit == 0) {
+          cursor = branch_zero[cursor];
+        } else {
+          cursor = branch_one[cursor];
+        }
+        depth = depth + 1;
+        if (cursor > 0) {
+          if (gateway[cursor] > 0) {
+            selected = gateway[cursor];
+            longest = depth;
+          }
+        }
+        power = power / 2;
+      }
+      digest = mix(digest, selected * 32 + longest);
+      query_id = query_id + 1;
+    }
+    zone = zone + 1;
+  }
+  return digest;
+}

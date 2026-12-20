@@ -1,0 +1,37 @@
+{
+  "name": "edge-cache-vary-key-norm-wasm2-native",
+  "category": "Edge & CDN Computing",
+  "description": "CDN cache-key normalizer canonicalizing URL percent-encoding, dropping UTM tracking query parameters, and hashing normalized `Vary` subsets.",
+  "algorithm": "Canonical CDN cache-key & Vary normalizer",
+  "data_structure": "Sorted query/header slice builder + FNV1a-128",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -Os --release) + clang 23.1.7 (wasm64) + wasm-ld -mwasm64 / native Wasm 2.0 target",
+  "opt_profile": "-Os -release -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14944230515961411293"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/edge/edge-cache-vary-key-norm"
+}

@@ -1,0 +1,64 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Simulates priority train reservations across ordered track blocks with time based siding release and clearances.
+val occupied_until = bytes(256 as u32)
+val train_runs = bytes(384 as u32)
+val reservation = bytes(384 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var dispatch = 0
+  loop {
+    if ((dispatch < 48) == false) { break }
+    var block_id = 0
+    loop {
+      if ((block_id < 64) == false) { break }
+      i32.store(occupied_until.ptr as ref, 0, ((block_id) * 4) as u32)
+      block_id = block_id + 1
+      continue
+    }
+    var train = 0
+    loop {
+      if ((train < 96) == false) { break }
+      i32.store(train_runs.ptr as ref, (train * 19 + dispatch * 7) % 37, ((train) * 4) as u32)
+      i32.store(reservation.ptr as ref, 1 + (train * 29 + dispatch * 5) % 23, ((train) * 4) as u32)
+      train = train + 1
+      continue
+    }
+    train = 0
+    loop {
+      if ((train < 96) == false) { break }
+      var start = (train * 23 + dispatch * 11) % 61
+      var time_slot = i32.load(train_runs.ptr as ref, ((train) * 4) as u32) + train / 7
+      var span = 2 + (train * 13 + dispatch) % 17
+      var position = 0
+      loop {
+        if ((position < span) == false) { break }
+        block_id = (start + position * (1 + train % 4)) % 64
+        if (i32.load(occupied_until.ptr as ref, ((block_id) * 4) as u32) > time_slot) {
+          time_slot = i32.load(occupied_until.ptr as ref, ((block_id) * 4) as u32)
+        }
+        time_slot = time_slot + 1 + i32.load(reservation.ptr as ref, ((train) * 4) as u32) % 4
+        i32.store(occupied_until.ptr as ref, time_slot + 2 + i32.load(reservation.ptr as ref, ((train) * 4) as u32), ((block_id) * 4) as u32)
+        position = position + 1
+        continue
+      }
+      digest = mix(digest, time_slot)
+      train = train + 1
+      continue
+    }
+    block_id = 0
+    loop {
+      if ((block_id < 64) == false) { break }
+      digest = mix(digest, i32.load(occupied_until.ptr as ref, ((block_id) * 4) as u32))
+      block_id = block_id + 1
+      continue
+    }
+    dispatch = dispatch + 1
+    continue
+  }
+  digest
+}

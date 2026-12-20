@@ -1,0 +1,34 @@
+{
+  "name": "timecode-smpte-dropframe-sync-wasm2-native",
+  "description": "Translates frame counters to SMPTE drop-frame timecodes while tracking audio-video presentation timestamp drift.",
+  "category": "Video Codecs & Processing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --threads:off -d:release --opt:speed) -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt -O3 / native Wasm 2.0 target",
+  "opt_profile": "-d:release --opt:speed",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3706138461186849328"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/video/timecode-smpte-dropframe-sync"
+}

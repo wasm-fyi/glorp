@@ -1,0 +1,54 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Calibrates thermal scanlines and routes masked hotspots through a separate gain curve before summing energy by sensor band.
+val band_exposure = bytes(64 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var frame = 0
+  loop {
+    if ((frame < 32) == false) { break }
+    fill(band_exposure.ptr as i32, 0, 16 * 4)
+    var band = 16
+    var sample = 0
+    loop {
+      if ((sample < 16384) == false) { break }
+      var x = sample % 128
+      var y = sample / 128
+      var raw_peak = (73 * x + 47 * y + 17 * frame + x * y * 3) % 4096
+      var dark = 80 + (11 * x + 5 * frame) % 240
+      var gain = 4 + (x / 8 + frame) % 7
+      var corrected = raw_peak - dark
+      if (corrected < 0) {
+        corrected = 0
+      }
+      if ((29 * x + 17 * y + 7 * frame) % 119 < 21) {
+        corrected = corrected / 4 + 704
+      } else {
+        corrected = corrected * gain / 8
+      }
+      if (corrected > 4095) {
+        corrected = 4095
+      }
+      band = x / 8
+      i32.store(band_exposure.ptr as ref, i32.load(band_exposure.ptr as ref, ((band) * 4) as u32) + corrected, ((band) * 4) as u32)
+      sample = sample + 1
+      continue
+    }
+    band = 0
+    loop {
+      if ((band < 16) == false) { break }
+      digest = mix(digest, i32.load(band_exposure.ptr as ref, ((band) * 4) as u32))
+      band = band + 1
+      continue
+    }
+    frame = frame + 1
+    continue
+  }
+  digest
+}

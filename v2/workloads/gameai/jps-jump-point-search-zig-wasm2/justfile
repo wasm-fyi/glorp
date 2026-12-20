@@ -1,0 +1,9 @@
+build:
+    zig build-exe src/main.zig -target wasm32-freestanding -mcpu=mvp+simd128+bulk_memory+sign_ext+nontrapping_fptoint+mutable_globals+multivalue+reference_types -fllvm -fno-entry -rdynamic -O ReleaseFast -fstrip -femit-bin=out.wasm
+    rm -f out.wasm.o
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm out.wasm.o scalar-profile.wasm

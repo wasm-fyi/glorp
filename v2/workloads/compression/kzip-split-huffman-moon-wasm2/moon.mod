@@ -1,0 +1,5 @@
+name = "glorp/kzip_split_huffman"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "KZIP optimal Deflate Huffman block-splitting dynamic programmer and RFC 1951 codec"

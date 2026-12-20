@@ -1,0 +1,34 @@
+{
+  "name": "warren-prolog-wam-wasm2-native",
+  "description": "Warren Abstract Machine (WAM) Prolog unification and backtracking VM executing get_structure, unify_variable, try_me_else, and trust instructions across Heap/Stack/Trail regions with conditional trailing undo on failure.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3 / native Wasm 2.0 target",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15867520042331569630"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/vm/warren-prolog-wam"
+}

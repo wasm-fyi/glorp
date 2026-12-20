@@ -1,0 +1,47 @@
+{
+  "name": "vf2-subgraph-isomorph-moon-wasm2",
+  "category": "Graphs & Network Flow",
+  "algorithm": "VF2 state-space subgraph isomorphism matcher",
+  "data_structure": "Core/in/out terminal frontier sets and feasibility rule evaluator",
+  "description": "Finds exact subgraph monomorphisms and induced matches between query pattern graphs and labeled target graphs via VF2.",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "moonbitlang/core (hashmap + hashset + deque)",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "410679539237576084"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/graphs/vf2-subgraph-isomorph"
+}

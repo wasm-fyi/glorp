@@ -1,0 +1,5 @@
+name = "glorp/lattice_spring_fsi_coupling"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Immersed-Boundary Peskin delta fluid-structure interaction solver for heart valves and swimming bodies on WasmGC"

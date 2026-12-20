@@ -1,0 +1,47 @@
+{
+  "name": "rebac-zanzibar-tuple-graph-moon-wasm2",
+  "category": "Edge & Serverless",
+  "algorithm": "Google Zanzibar ReBAC userset-rewrite evaluator",
+  "data_structure": "WasmGC relation-tuple graph and cycle-memo set",
+  "description": "Zanzibar-style Relationship-Based Access Control engine resolving `tuple_to_userset`, union, and intersection permission checks over WasmGC object graphs.",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "--release",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2950516697898068129"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/edge/rebac-zanzibar-tuple-graph"
+}

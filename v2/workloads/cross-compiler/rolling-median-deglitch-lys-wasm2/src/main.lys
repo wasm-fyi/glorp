@@ -1,0 +1,76 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Repairs short sensor impulses using two-level rolling histograms and median-centered deviation thresholds.
+val window = bytes(512 as u32)
+val histogram = bytes(1024 as u32)
+val buckets = bytes(64 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var channel = 0
+  loop {
+    if ((channel < 28) == false) { break }
+    fill(histogram.ptr as i32, 0, 256 * 4)
+    var value = 256
+    fill(buckets.ptr as i32, 0, 16 * 4)
+    var group = 16
+    var sample = 0
+    var corrected = 0
+    loop {
+      if ((sample < 4096) == false) { break }
+      var center = 80 + ((sample / 17) * 19 + channel * 17) % 95
+      var reading = center + (sample * 97 + channel * 73) % 37 - 18
+      if ((sample * 53 + channel * 47 + (sample / 13) * 19) % 83 < 6) {
+        reading = (sample * 97 + channel * 19) % 256
+      }
+      var cursor = sample % 128
+      var count = sample + 1
+      if (sample >= 128) {
+        var dropped = i32.load(window.ptr as ref, ((cursor) * 4) as u32)
+        i32.store(histogram.ptr as ref, i32.load(histogram.ptr as ref, ((dropped) * 4) as u32) - 1, ((dropped) * 4) as u32)
+        group = dropped / 16
+        i32.store(buckets.ptr as ref, i32.load(buckets.ptr as ref, ((group) * 4) as u32) - 1, ((group) * 4) as u32)
+        count = 128
+      }
+      i32.store(window.ptr as ref, reading, ((cursor) * 4) as u32)
+      i32.store(histogram.ptr as ref, i32.load(histogram.ptr as ref, ((reading) * 4) as u32) + 1, ((reading) * 4) as u32)
+      group = reading / 16
+      i32.store(buckets.ptr as ref, i32.load(buckets.ptr as ref, ((group) * 4) as u32) + 1, ((group) * 4) as u32)
+      var rank = (count + 1) / 2
+      group = 0
+      loop {
+        if ((rank > i32.load(buckets.ptr as ref, ((group) * 4) as u32)) == false) { break }
+        rank = rank - i32.load(buckets.ptr as ref, ((group) * 4) as u32)
+        group = group + 1
+        continue
+      }
+      var median = 16 * group
+      loop {
+        if ((rank > i32.load(histogram.ptr as ref, ((median) * 4) as u32)) == false) { break }
+        rank = rank - i32.load(histogram.ptr as ref, ((median) * 4) as u32)
+        median = median + 1
+        continue
+      }
+      var diff = reading - median
+      if (diff < 0) {
+        diff = 0 - diff
+      }
+      if (diff > 43 + channel % 11) {
+        corrected = corrected + 1
+        reading = median
+      }
+      digest = mix(digest, reading)
+      sample = sample + 1
+      continue
+    }
+    digest = mix(digest, corrected)
+    channel = channel + 1
+    continue
+  }
+  digest
+}

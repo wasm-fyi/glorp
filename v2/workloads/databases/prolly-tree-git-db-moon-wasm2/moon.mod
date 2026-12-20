@@ -1,0 +1,5 @@
+name = "glorp/prolly_tree_git_db"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Dolt/Noms-style content-addressed Prolly Tree database on Wasm 3.0 GC"

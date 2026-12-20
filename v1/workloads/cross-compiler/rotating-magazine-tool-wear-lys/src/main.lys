@@ -1,0 +1,81 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Dispatches milling jobs across a rotating tool magazine and accounts for wear dependent tool retirement.
+val wear = bytes(288 as u32)
+val installed = bytes(288 as u32)
+val renewals = bytes(48 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var batch = 0
+  loop {
+    if ((batch < 34) == false) { break }
+    var tool = 0
+    loop {
+      if ((tool < 72) == false) { break }
+      i32.store(wear.ptr as ref, 0, ((tool) * 4) as u32)
+      i32.store(installed.ptr as ref, 0, ((tool) * 4) as u32)
+      tool = tool + 1
+      continue
+    }
+    var band = 0
+    loop {
+      if ((band < 12) == false) { break }
+      i32.store(renewals.ptr as ref, 0, ((band) * 4) as u32)
+      band = band + 1
+      continue
+    }
+    var operation = 0
+    var cursor = batch % 72
+    var service_time = 0
+    loop {
+      if ((operation < 2550) == false) { break }
+      band = (29 * operation + 7 * (operation / 11) + 5 * batch) % 12
+      var depth = 2 + (31 * operation + 3 * batch) % 35
+      var distance = 0
+      var found = 0
+      loop {
+        if ((distance < 72 && found == 0) == false) { break }
+        tool = (cursor + distance) % 72
+        if (tool % 12 == band) {
+          if (i32.load(wear.ptr as ref, ((tool) * 4) as u32) + depth < 210) {
+            i32.store(wear.ptr as ref, i32.load(wear.ptr as ref, ((tool) * 4) as u32) + depth, ((tool) * 4) as u32)
+            i32.store(installed.ptr as ref, i32.load(installed.ptr as ref, ((tool) * 4) as u32) + 1, ((tool) * 4) as u32)
+            cursor = tool
+            service_time = service_time + distance + depth
+            found = 1
+          } else {
+            i32.store(wear.ptr as ref, 0, ((tool) * 4) as u32)
+            i32.store(renewals.ptr as ref, i32.load(renewals.ptr as ref, ((band) * 4) as u32) + 1, ((band) * 4) as u32)
+            service_time = service_time + 23 + distance
+          }
+        }
+        distance = distance + 1
+        continue
+      }
+      operation = operation + 1
+      continue
+    }
+    band = 0
+    loop {
+      if ((band < 12) == false) { break }
+      digest = mix(digest, i32.load(renewals.ptr as ref, ((band) * 4) as u32))
+      band = band + 1
+      continue
+    }
+    tool = 0
+    loop {
+      if ((tool < 72) == false) { break }
+      digest = mix(digest, i32.load(installed.ptr as ref, ((tool) * 4) as u32) + i32.load(wear.ptr as ref, ((tool) * 4) as u32))
+      tool = tool + 1
+      continue
+    }
+    digest = mix(digest, service_time)
+    batch = batch + 1
+    continue
+  }
+  digest
+}

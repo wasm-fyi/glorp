@@ -1,0 +1,5 @@
+name = "glorp/bpe_bytelevel_tokenizer"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "GPT-style byte-level BPE merge-rank tokenizer with UTF-8 round-trip verification in WasmGC"

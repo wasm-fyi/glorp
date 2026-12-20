@@ -1,0 +1,5 @@
+name = "glorp/roaring64_art_bitmap"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "64-bit Roaring bitmap with Adaptive Radix Tree (ART-4/16/48/256) directory on WasmGC"

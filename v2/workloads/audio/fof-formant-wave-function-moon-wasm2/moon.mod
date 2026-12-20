@@ -1,0 +1,5 @@
+name = "glorp/fof_formant_wave_function"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Xavier Rodet Formant Wave Function (FOF) operatic choir synthesizer with 5-formant GC grain pool"

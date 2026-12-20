@@ -1,0 +1,47 @@
+{
+  "name": "behavior-tree-blackboard-moon-wasm2",
+  "category": "Game AI & Search",
+  "algorithm": "Reactive Behavior Tree + typed blackboard VM",
+  "data_structure": "Flat pre-order BT node array (Sequence/Selector/Parallel/Decorator)",
+  "description": "Ticks reactive AI behavior trees with running-node memory, cooldown/inverter decorators, and typed key-value blackboard state.",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "moonbitlang/core (hashmap + math)",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6928128736937338527"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/gameai/behavior-tree-blackboard"
+}

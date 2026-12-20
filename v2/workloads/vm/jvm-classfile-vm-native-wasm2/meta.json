@@ -1,0 +1,45 @@
+{
+  "name": "jvm-classfile-vm-native-wasm2",
+  "description": "JVM binary classfile parser, constant-pool resolver, vtable linker, exact mark-and-sweep garbage collector, and stack-frame bytecode interpreter executing polymorphic invokevirtual dispatch, getfield/putfield, arrays, tableswitch, and multi-frame athrow exception tables.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 / native Wasm 2.0 profile",
+  "opt_profile": "lto",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasmfyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15430038885497886926"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/vm/jvm-classfile-vm"
+}

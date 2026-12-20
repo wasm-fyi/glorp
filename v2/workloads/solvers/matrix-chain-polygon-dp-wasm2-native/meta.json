@@ -1,0 +1,34 @@
+{
+  "name": "matrix-chain-polygon-dp-wasm2-native",
+  "description": "Computes optimal parenthesization for matrix multiplication chains and minimum-weight convex polygon triangulations via interval DP.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:arc -d:useMalloc) -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3 / native Wasm 2.0 target",
+  "opt_profile": "-d:release --opt:speed --mm:arc -mcpu=mvp",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12369397806385966169"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/solvers/matrix-chain-polygon-dp"
+}

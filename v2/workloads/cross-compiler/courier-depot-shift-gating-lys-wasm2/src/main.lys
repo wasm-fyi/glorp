@@ -1,0 +1,61 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Smooths per-depot dispatch demand under volume windows, short retry queues and hysteretic staffing limits.
+val accepted = bytes(256 as u32)
+val waits = bytes(256 as u32)
+val active_staff = bytes(256 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var cycle = 0
+  loop {
+    if ((cycle < 33) == false) { break }
+    fill(accepted.ptr as i32, 0, 64 * 4)
+    fill(waits.ptr as i32, 0, 64 * 4)
+    fill(active_staff.ptr as i32, 0, 64 * 4)
+    var depot = 64
+    var minute = 0
+    loop {
+      if ((minute < 360) == false) { break }
+      depot = 0
+      loop {
+        if ((depot < 64) == false) { break }
+        var inbound = (31 * depot + 29 * minute + (minute / 17) * cycle) % 91
+        var waiting = i32.load(waits.ptr as ref, ((depot) * 4) as u32) + inbound
+        if (waiting > 81 && i32.load(active_staff.ptr as ref, ((depot) * 4) as u32) < 6) {
+          i32.store(active_staff.ptr as ref, i32.load(active_staff.ptr as ref, ((depot) * 4) as u32) + 1, ((depot) * 4) as u32)
+        } else if (waiting < 29 && i32.load(active_staff.ptr as ref, ((depot) * 4) as u32) > 0) {
+          i32.store(active_staff.ptr as ref, i32.load(active_staff.ptr as ref, ((depot) * 4) as u32) - 1, ((depot) * 4) as u32)
+        }
+        var shipped = 14 + i32.load(active_staff.ptr as ref, ((depot) * 4) as u32) * 6 + depot % 11
+        if (shipped > waiting) {
+          shipped = waiting
+        }
+        i32.store(waits.ptr as ref, waiting - shipped, ((depot) * 4) as u32)
+        if (i32.load(waits.ptr as ref, ((depot) * 4) as u32) > 137) {
+          i32.store(waits.ptr as ref, 137, ((depot) * 4) as u32)
+        }
+        i32.store(accepted.ptr as ref, i32.load(accepted.ptr as ref, ((depot) * 4) as u32) + shipped, ((depot) * 4) as u32)
+        depot = depot + 1
+        continue
+      }
+      minute = minute + 1
+      continue
+    }
+    depot = 0
+    loop {
+      if ((depot < 64) == false) { break }
+      digest = mix(digest, i32.load(accepted.ptr as ref, ((depot) * 4) as u32) + 91 * i32.load(waits.ptr as ref, ((depot) * 4) as u32) + i32.load(active_staff.ptr as ref, ((depot) * 4) as u32))
+      depot = depot + 1
+      continue
+    }
+    cycle = cycle + 1
+    continue
+  }
+  digest
+}

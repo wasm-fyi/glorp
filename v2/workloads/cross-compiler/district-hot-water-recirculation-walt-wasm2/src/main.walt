@@ -1,0 +1,48 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Solves hot water delivery and return temperatures across a district ring with weather driven withdrawal.
+const supply: i32[] = 0;
+const return_water: i32[] = 768;
+const demand: i32[] = 1536;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let weather: i32 = 0;
+  while (weather < 30) {
+    fill(0, 0, 192 * 4);
+    fill(768, 0, 192 * 4);
+    let node: i32 = 192;
+    node = 0;
+    while (node < 192) {
+      supply[node] = 520 + (13 * node + 31 * weather) % 270;
+      demand[node] = 8 + (11 * node + 5 * (weather / 3)) % 83;
+      node = node + 1;
+    }
+    let sweep: i32 = 0;
+    while (sweep < 22) {
+      node = 0;
+      while (node < 192) {
+        let inlet: i32 = supply[(node + 191) % 192];
+        let outlet: i32 = (3 * supply[node] + inlet + 4 * (780 - demand[node])) / 8;
+        return_water[node] = (3 * outlet + return_water[(node + 1) % 192]) / 4;
+        supply[node] = outlet;
+        node = node + 1;
+      }
+      sweep = sweep + 1;
+    }
+    node = 0;
+    while (node < 192) {
+      digest = mix(digest, supply[node] - return_water[node] + 900);
+      node = node + 1;
+    }
+    weather = weather + 1;
+  }
+  return digest;
+}

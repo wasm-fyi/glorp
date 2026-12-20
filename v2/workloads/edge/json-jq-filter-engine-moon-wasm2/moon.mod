@@ -1,0 +1,5 @@
+name = "glorp/json_jq_filter_engine"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Streaming jq-subset pipe/map/select expression VM over WasmGC value streams"

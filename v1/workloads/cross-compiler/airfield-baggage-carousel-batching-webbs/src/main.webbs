@@ -1,0 +1,64 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Assigns transit baggage to neighboring carousels using bounded lot capacity and inter-terminal exchange.
+bags: ptr i32 = 0
+exchanges: ptr i32 = 85
+failures: ptr i32 = 170
+benchmark: fn () i32 {
+  digest: i32 = 0
+  schedule: i32 = 0
+  line_id: i32 = 0
+  flight: i32 = 0
+  candidate: i32 = 0
+  load_size: i32 = 0
+  exit_line: i32 = 0
+  digest = 17
+  schedule = 0
+  loop {
+    if ((schedule < 31) == 0) break
+    line_id = 0
+    loop {
+      if ((line_id < 85) == 0) break
+      bags[line_id] = 0
+      exchanges[line_id] = 0
+      failures[line_id] = 0
+      line_id = line_id + 1
+    }
+    flight = 0
+    loop {
+      if ((flight < 1910) == 0) break
+      line_id = (17 * flight + 5 * (flight / 13) + schedule * 11) % 85
+      candidate = (line_id + 23) % 85
+      load_size = 7 + (flight * 31 + schedule * 13) % 147
+      if (bags[line_id] + load_size > 161 and bags[candidate] + load_size <= 161) {
+        exchanges[line_id] = exchanges[line_id] + load_size
+        line_id = candidate
+      }
+      if (bags[line_id] + load_size > 161) {
+        failures[line_id] = failures[line_id] + load_size
+      } else {
+        bags[line_id] = bags[line_id] + load_size
+      }
+      if (flight % 3 == 2) {
+        exit_line = (31 * flight + schedule) % 85
+        bags[exit_line] = bags[exit_line] / 3
+      }
+      flight = flight + 1
+    }
+    line_id = 0
+    loop {
+      if ((line_id < 85) == 0) break
+      digest = mix(digest, bags[line_id] + 3 * exchanges[line_id] + 11 * failures[line_id])
+      line_id = line_id + 1
+    }
+    schedule = schedule + 1
+  }
+  return digest
+}
+
+export benchmark

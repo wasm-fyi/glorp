@@ -1,0 +1,67 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Reassembles overlapping out-of-order byte ranges with contiguous delivery and duplicate tracking.
+const received: i32[] = 0;
+const payload_bytes: i32[] = 16384;
+const burst_order: i32[] = 32768;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let stream_id: i32 = 0;
+  while (stream_id < 32) {
+    fill(0, 0, 4096 * 4);
+    fill(16384, 0, 4096 * 4);
+    let pos: i32 = 4096;
+    let item: i32 = 0;
+    while (item < 256) {
+      burst_order[item] = (73 * item + stream_id * 31) % 256;
+      item = item + 1;
+    }
+    item = 0;
+    let delivered: i32 = 0;
+    let duplicates: i32 = 0;
+    while (item < 256) {
+      let fragment: i32 = burst_order[item];
+      let base: i32 = fragment * 16;
+      let size: i32 = 16 + (fragment * 17 + stream_id * 13) % 27;
+      if (base + size > 4096) {
+        size = 4096 - base;
+      }
+      let local_pos: i32 = 0;
+      while (local_pos < size) {
+        pos = base + local_pos;
+        if (received[pos] == 1) {
+          duplicates = duplicates + 1;
+        } else {
+          received[pos] = 1;
+          payload_bytes[pos] = (pos * 193 + (pos / 19) * 173 + stream_id * 13) % 251;
+        }
+        local_pos = local_pos + 1;
+      }
+      let open_stream: i32 = 1;
+      let flushed: i32 = 0;
+      while (delivered < 4096 && open_stream > 0) {
+        if (received[delivered] == 1) {
+          digest = mix(digest, payload_bytes[delivered]);
+          delivered = delivered + 1;
+          flushed = flushed + 1;
+        } else {
+          open_stream = 0;
+        }
+      }
+      digest = mix(digest, flushed);
+      item = item + 1;
+    }
+    digest = mix(digest, delivered);
+    digest = mix(digest, duplicates);
+    stream_id = stream_id + 1;
+  }
+  return digest;
+}

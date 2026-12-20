@@ -1,0 +1,45 @@
+{
+  "name": "liveness-bitvec-dfa-native-wasm2",
+  "description": "Solves forward reaching-definitions and backward liveness bitvector dataflow equations over per-block gen/kill/in/out bitvector matrices using postorder and RPO worklists until fixed-point convergence.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Odin",
+  "compiler": "odin dev-2026-12 / native Wasm 2.0 profile",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasmfyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14913157695587938286"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/compilers/liveness-bitvec-dfa"
+}

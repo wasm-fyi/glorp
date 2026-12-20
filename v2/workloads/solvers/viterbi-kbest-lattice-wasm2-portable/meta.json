@@ -1,0 +1,38 @@
+{
+  "name": "viterbi-kbest-lattice-wasm2-portable",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Eppstein K-best lattice shortest-path decoder",
+  "data_structure": "Forward Dijkstra tree and persistent leftist heap of sidetrack edges",
+  "description": "Extracts the K highest-scoring paths through word/phoneme recognition DAG lattices without duplicates via Eppstein's path heap.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +simd128+relaxed_simd+tail_call+extended_const); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "wasm64 ReleaseFast +relaxed-simd",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5159047396559648558"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/solvers/viterbi-kbest-lattice"
+}

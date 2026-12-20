@@ -1,0 +1,59 @@
+package runtime.vars
+link_options :: Link_Options.{}
+
+// Intrinsic bindings for bulk transfers between application working arrays.
+memory_copy :: (dst: rawptr, src: rawptr, count: i32) -> void #intrinsic ---
+memory_fill :: (dst: rawptr, value: u8, count: i32) -> void #intrinsic ---
+
+// Fold benchmark outputs in the same order as the independent model.
+mix :: (digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Integrates water usage and threshold driven valve duty in a multi-zone orchard across varying soil retention.
+moisture: [128]i32;
+duty: [128]i32;
+flow: [128]i32;
+#export "benchmark" benchmark
+benchmark :: () -> i32 {
+  digest := 17;
+  weather := 0;
+  while (weather < 36) {
+    sector := 128;
+    memory_fill(cast(rawptr) &duty[0], 0, 128 * 4);
+    memory_fill(cast(rawptr) &flow[0], 0, 128 * 4);
+    sector = 0;
+    while (sector < 128) {
+      moisture[sector] = (19 * sector + 23 * weather) % 213 + 310;
+      sector = sector + 1;
+    }
+    tick := 0;
+    while (tick < 218) {
+      sector = 0;
+      while (sector < 128) {
+        dry := (17 * sector + 11 * tick + weather * 5) % 14 + 2;
+        rain_amount := (7 * tick + weather * 19) % 89;
+        if (rain_amount < 9) {
+          dry = dry - 17;
+        }
+        if (moisture[sector] < 290 && duty[sector] < 5) {
+          duty[sector] = duty[sector] + 1;
+        } elseif (moisture[sector] > 431 && duty[sector] > 0) {
+          duty[sector] = duty[sector] - 1;
+        }
+        delivered := duty[sector] * (3 + sector % 4);
+        flow[sector] = flow[sector] + delivered;
+        moisture[sector] = moisture[sector] - dry + delivered;
+        sector = sector + 1;
+      }
+      tick = tick + 1;
+    }
+    sector = 0;
+    while (sector < 128) {
+      digest = mix(digest, moisture[sector] + flow[sector] * 3 + duty[sector]);
+      sector = sector + 1;
+    }
+    weather = weather + 1;
+  }
+  return digest;
+}

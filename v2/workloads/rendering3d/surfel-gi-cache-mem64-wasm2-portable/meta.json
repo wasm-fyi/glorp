@@ -1,0 +1,38 @@
+{
+  "name": "surfel-gi-cache-mem64-wasm2-portable",
+  "category": "3D Rendering & Ray Tracing",
+  "description": "World-space Surfel Global Illumination cache maintaining persistent surface disks with temporal radiance filtering in Wasm 3.0 memory64.",
+  "algorithm": "Persistent world-space Surfel GI cache (mem64)",
+  "data_structure": "Memory64 spatial-hash surfel pool + projective spawn",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "ReleaseFast",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "Zig Standard Library (std.crypto.hash.Blake3, std.hash.Wyhash, std.math)",
+      "version": "0.17.1",
+      "repository": "https://github.com/ziglang/zig",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4995981615629438526"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/rendering3d/surfel-gi-cache-mem64"
+}

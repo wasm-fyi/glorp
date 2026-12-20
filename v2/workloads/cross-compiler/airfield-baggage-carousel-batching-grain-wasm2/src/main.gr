@@ -1,0 +1,56 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Assigns transit baggage to neighboring carousels using bounded lot capacity and inter-terminal exchange.
+let bags = Array.make(85, 0)
+let exchanges = Array.make(85, 0)
+let failures = Array.make(85, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut schedule = 0
+  while (schedule < 31) {
+    let mut line_id = 0
+    while (line_id < 85) {
+      Array.set(line_id, 0, bags)
+      Array.set(line_id, 0, exchanges)
+      Array.set(line_id, 0, failures)
+      line_id = line_id + 1
+    }
+    let mut flight = 0
+    while (flight < 1910) {
+      line_id = (17 * flight + 5 * quot(flight, 13) + schedule * 11) % 85
+      let mut candidate = (line_id + 23) % 85
+      let mut load_size = 7 + (flight * 31 + schedule * 13) % 147
+      if (bags[line_id] + load_size > 161 && bags[candidate] + load_size <= 161) {
+        Array.set(line_id, exchanges[line_id] + load_size, exchanges)
+        line_id = candidate
+      }
+      if (bags[line_id] + load_size > 161) {
+        Array.set(line_id, failures[line_id] + load_size, failures)
+      } else {
+        Array.set(line_id, bags[line_id] + load_size, bags)
+      }
+      if (flight % 3 == 2) {
+        let mut exit_line = (31 * flight + schedule) % 85
+        Array.set(exit_line, quot(bags[exit_line], 3), bags)
+      }
+      flight = flight + 1
+    }
+    line_id = 0
+    while (line_id < 85) {
+      digest = mix(digest, bags[line_id] + 3 * exchanges[line_id] + 11 * failures[line_id])
+      line_id = line_id + 1
+    }
+    schedule = schedule + 1
+  }
+  return digest
+}

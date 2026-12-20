@@ -1,0 +1,5 @@
+name = "glorp/vortex_in_cell_filament"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "3D Lagrangian vortex-particle Biot-Savart FMM octree wake simulator"

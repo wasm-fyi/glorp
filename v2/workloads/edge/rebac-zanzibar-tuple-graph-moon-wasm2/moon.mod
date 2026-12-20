@@ -1,0 +1,5 @@
+name = "glorp/rebac_zanzibar_tuple_graph"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Google Zanzibar-style ReBAC userset-rewrite evaluator over WasmGC relation-tuple graphs with cycle detection and MVCC zookies"

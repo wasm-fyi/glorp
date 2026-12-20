@@ -1,0 +1,71 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Runs neighborhood streetlight dimming with feeder caps, illumination constraints and temporally smoothed readings.
+val electrical_load = bytes(512 as u32)
+val illumination = bytes(512 as u32)
+val dimming = bytes(512 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var city = 0
+  loop {
+    if ((city < 26) == false) { break }
+    var lamp = 0
+    loop {
+      if ((lamp < 128) == false) { break }
+      i32.store(electrical_load.ptr as ref, 0, ((lamp) * 4) as u32)
+      i32.store(dimming.ptr as ref, 0, ((lamp) * 4) as u32)
+      lamp = lamp + 1
+      continue
+    }
+    var step_id = 0
+    loop {
+      if ((step_id < 217) == false) { break }
+      lamp = 0
+      loop {
+        if ((lamp < 128) == false) { break }
+        i32.store(illumination.ptr as ref, 36 + (31 * lamp + 13 * step_id + 79 * city) % 144, ((lamp) * 4) as u32)
+        lamp = lamp + 1
+        continue
+      }
+      var feeder = 0
+      loop {
+        if ((feeder < 16) == false) { break }
+        var consumed = 0
+        var idx = 0
+        loop {
+          if ((idx < 8) == false) { break }
+          lamp = 8 * feeder + idx
+          var need = (i32.load(illumination.ptr as ref, ((lamp) * 4) as u32) + i32.load(illumination.ptr as ref, (((lamp + 127) % 128) * 4) as u32)) / 2
+          if (need < 100 && i32.load(dimming.ptr as ref, ((lamp) * 4) as u32) < 7 && consumed < 182) {
+            i32.store(dimming.ptr as ref, i32.load(dimming.ptr as ref, ((lamp) * 4) as u32) + 1, ((lamp) * 4) as u32)
+          } else if ((need > 110 || consumed > 194) && i32.load(dimming.ptr as ref, ((lamp) * 4) as u32) > 0) {
+            i32.store(dimming.ptr as ref, i32.load(dimming.ptr as ref, ((lamp) * 4) as u32) - 1, ((lamp) * 4) as u32)
+          }
+          var power = 3 + 5 * i32.load(dimming.ptr as ref, ((lamp) * 4) as u32)
+          i32.store(electrical_load.ptr as ref, (i32.load(electrical_load.ptr as ref, ((lamp) * 4) as u32) * 7 + power * 16) / 8, ((lamp) * 4) as u32)
+          consumed = consumed + power
+          idx = idx + 1
+          continue
+        }
+        feeder = feeder + 1
+        continue
+      }
+      step_id = step_id + 1
+      continue
+    }
+    lamp = 0
+    loop {
+      if ((lamp < 128) == false) { break }
+      digest = mix(digest, i32.load(electrical_load.ptr as ref, ((lamp) * 4) as u32) * 9 + i32.load(dimming.ptr as ref, ((lamp) * 4) as u32))
+      lamp = lamp + 1
+      continue
+    }
+    city = city + 1
+    continue
+  }
+  digest
+}

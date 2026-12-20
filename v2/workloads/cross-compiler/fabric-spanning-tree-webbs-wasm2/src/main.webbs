@@ -1,0 +1,104 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds a minimum-cost fiber network from bucketed survey links with path-compressed disjoint sets.
+head_weight: ptr i32 = 0
+next_edge: ptr i32 = 257
+from_node: ptr i32 = 3330
+to_node: ptr i32 = 6403
+leader: ptr i32 = 9476
+size_group: ptr i32 = 9988
+benchmark: fn () i32 {
+  digest: i32 = 0
+  district: i32 = 0
+  weight: i32 = 0
+  node_id: i32 = 0
+  edge: i32 = 0
+  from_id: i32 = 0
+  to_id: i32 = 0
+  connected: i32 = 0
+  total: i32 = 0
+  a: i32 = 0
+  b: i32 = 0
+  prior: i32 = 0
+  swap: i32 = 0
+  digest = 17
+  district = 0
+  loop {
+    if ((district < 24) == 0) break
+    fill(0, 0, 257 * 4)
+    weight = 257
+    node_id = 0
+    loop {
+      if ((node_id < 512) == 0) break
+      leader[node_id] = node_id
+      size_group[node_id] = 1
+      node_id = node_id + 1
+    }
+    edge = 1
+    loop {
+      if ((edge <= 3072) == 0) break
+      from_id = (edge * 31 + (edge / 19) * 71 + district * 43) % 512
+      to_id = (from_id + 1 + (edge * 173 + district * 13) % 511) % 512
+      weight = 1 + (edge * 97 + (edge / 37) * 29 + district * 137) % 256
+      if (edge <= 512) {
+        from_id = edge - 1
+        to_id = edge % 512
+      }
+      from_node[edge] = from_id
+      to_node[edge] = to_id
+      next_edge[edge] = head_weight[weight]
+      head_weight[weight] = edge
+      edge = edge + 1
+    }
+    connected = 0
+    total = 0
+    weight = 1
+    loop {
+      if ((weight < 257 and connected < 511) == 0) break
+      edge = head_weight[weight]
+      loop {
+        if ((edge > 0 and connected < 511) == 0) break
+        a = from_node[edge]
+        b = to_node[edge]
+        loop {
+          if ((leader[a] != a) == 0) break
+          prior = leader[a]
+          leader[a] = leader[prior]
+          a = leader[a]
+        }
+        loop {
+          if ((leader[b] != b) == 0) break
+          prior = leader[b]
+          leader[b] = leader[prior]
+          b = leader[b]
+        }
+        if (a != b) {
+          if (size_group[a] < size_group[b]) {
+            swap = a
+            a = b
+            b = swap
+          }
+          leader[b] = a
+          size_group[a] = size_group[a] + size_group[b]
+          connected = connected + 1
+          total = total + weight
+        }
+        edge = next_edge[edge]
+      }
+      weight = weight + 1
+    }
+    digest = mix(digest, total)
+    digest = mix(digest, connected)
+    district = district + 1
+  }
+  return digest
+}
+
+export benchmark

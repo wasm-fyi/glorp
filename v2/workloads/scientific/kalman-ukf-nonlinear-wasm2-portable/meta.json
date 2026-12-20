@@ -1,0 +1,38 @@
+{
+  "name": "kalman-ukf-nonlinear-wasm2-portable",
+  "category": "Scientific Computing",
+  "algorithm": "Unscented Kalman Filter (UKF) sigma-point",
+  "data_structure": "Cholesky sigma-point matrix, state covariance and nonlinear update",
+  "description": "Tracks nonlinear range-bearing targets accurately using Merwe-scaled Unscented Transform sigma points without analytical Jacobians.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast +simd128 +relaxed-simd +tail-call); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "zig-stdlib",
+      "version": "0.17.1",
+      "repository": "https://github.com/ziglang/zig",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13247000025386311100"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/scientific/kalman-ukf-nonlinear"
+}

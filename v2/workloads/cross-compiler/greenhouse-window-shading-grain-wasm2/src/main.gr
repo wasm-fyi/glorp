@@ -1,0 +1,63 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Integrates moving exterior shadows across a greenhouse bay and resolves competing curtain levels.
+let zone_light = Array.make(96, 0)
+let lighting_minutes = Array.make(96, 0)
+let curtain = Array.make(96, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut day = 0
+  while (day < 30) {
+    let mut room = 0
+    while (room < 96) {
+      Array.set(room, 0, lighting_minutes)
+      Array.set(room, 0, curtain)
+      room = room + 1
+    }
+    let mut hour = 0
+    while (hour < 112) {
+      room = 0
+      while (room < 96) {
+        let mut shade = (room * 37 + 7 * quot(hour, 5) + day * 19) % 77
+        let mut solar = 48 + (hour * 31 + day * 11) % 137
+        if (shade < 28) {
+          solar = quot(solar * (23 + shade), 63)
+        }
+        let mut desired = (room + 3 * day) % 37 + 101
+        if (solar > desired + 19 && curtain[room] < 4) {
+          Array.set(room, curtain[room] + 1, curtain)
+        } else if (solar < desired - 12 && curtain[room] > 0) {
+          Array.set(room, curtain[room] - 1, curtain)
+        }
+        Array.set(room, quot(solar * (8 - curtain[room]), 8), zone_light)
+        room = room + 1
+      }
+      room = 0
+      while (room < 96) {
+        let mut diffuse = quot(zone_light[room] * 6 + zone_light[(room + 95) % 96] + zone_light[(room + 1) % 96], 8)
+        if (diffuse >= 96) {
+          Array.set(room, lighting_minutes[room] + 5, lighting_minutes)
+        }
+        room = room + 1
+      }
+      hour = hour + 1
+    }
+    room = 0
+    while (room < 96) {
+      digest = mix(digest, lighting_minutes[room] * 3 + curtain[room])
+      room = room + 1
+    }
+    day = day + 1
+  }
+  return digest
+}

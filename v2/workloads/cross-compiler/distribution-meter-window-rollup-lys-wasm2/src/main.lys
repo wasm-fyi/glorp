@@ -1,0 +1,56 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Reduces metered charging sessions into district tariff ledgers and reports interval deltas.
+val district_energy = bytes(288 as u32)
+val district_revenue = bytes(288 as u32)
+val service_class = bytes(288 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var billing_day = 0
+  loop {
+    if ((billing_day < 24) == false) { break }
+    fill(district_energy.ptr as i32, 0, 72 * 4)
+    fill(district_revenue.ptr as i32, 0, 72 * 4)
+    fill(service_class.ptr as i32, 0, 72 * 4)
+    var district = 72
+    var session = 0
+    loop {
+      if ((session < 4096) == false) { break }
+      district = (session * 97 + (session / 19) * 43 + billing_day * 31) % 72
+      var delivered = 40 + (session * 97 + (session / 7) * 137 + billing_day * 41) % 931
+      var hour = (session * 19 + billing_day * 17) % 24
+      var tariff = 17 + district % 9
+      if (hour >= 16 && hour < 21) {
+        tariff = tariff + 11
+      }
+      if ((session + billing_day * 7) % 37 == 0) {
+        i32.store(district_revenue.ptr as ref, i32.load(district_revenue.ptr as ref, ((district) * 4) as u32) - delivered * tariff, ((district) * 4) as u32)
+        i32.store(district_energy.ptr as ref, i32.load(district_energy.ptr as ref, ((district) * 4) as u32) - delivered, ((district) * 4) as u32)
+      } else {
+        i32.store(district_revenue.ptr as ref, i32.load(district_revenue.ptr as ref, ((district) * 4) as u32) + delivered * tariff, ((district) * 4) as u32)
+        i32.store(district_energy.ptr as ref, i32.load(district_energy.ptr as ref, ((district) * 4) as u32) + delivered, ((district) * 4) as u32)
+        i32.store(service_class.ptr as ref, i32.load(service_class.ptr as ref, ((district) * 4) as u32) + 1, ((district) * 4) as u32)
+      }
+      session = session + 1
+      continue
+    }
+    district = 0
+    loop {
+      if ((district < 72) == false) { break }
+      digest = mix(digest, i32.load(district_energy.ptr as ref, ((district) * 4) as u32) + 1000000)
+      digest = mix(digest, i32.load(district_revenue.ptr as ref, ((district) * 4) as u32) + 3000000)
+      digest = mix(digest, i32.load(service_class.ptr as ref, ((district) * 4) as u32))
+      district = district + 1
+      continue
+    }
+    billing_day = billing_day + 1
+    continue
+  }
+  digest
+}

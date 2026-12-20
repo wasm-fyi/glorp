@@ -1,0 +1,5 @@
+name = "glorp/svg_smil_keyframe_eval"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Declarative 2D timeline animation engine evaluating CSS cubic-bezier Newton inverses and RK4 spring physics over retained WasmGC nodes"

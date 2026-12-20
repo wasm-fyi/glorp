@@ -1,0 +1,47 @@
+{
+  "name": "spqr-triconnected-decomp-moon-wasm2",
+  "category": "Graphs & Network Flow",
+  "description": "Decomposes biconnected graphs into triconnected S, P, Q, and R components via Hopcroft-Tarjan virtual-edge palm-tree splitting and verifies planar embedding invariants.",
+  "algorithm": "Hopcroft-Tarjan 3-connected SPQR tree decomp",
+  "data_structure": "Palm-tree DFS split edges and S/P/Q/R virtual skeleton graph",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8623932939512108615"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/graphs/spqr-triconnected-decomp"
+}

@@ -1,0 +1,63 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Tracks string envelope decay and sympathetically coupled dampers through repeated pedal changes.
+val amplitude = bytes(352 as u32)
+val target_amp = bytes(352 as u32)
+val release_tick = bytes(352 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var performance = 0
+  loop {
+    if ((performance < 45) == false) { break }
+    fill(amplitude.ptr as i32, 0, 88 * 4)
+    fill(release_tick.ptr as i32, 0, 88 * 4)
+    var note = 88
+    var tick = 0
+    loop {
+      if ((tick < 240) == false) { break }
+      var attack = (17 * tick + 11 * performance) % 88
+      i32.store(amplitude.ptr as ref, 370 + (19 * tick + 17 * performance) % 600, ((attack) * 4) as u32)
+      i32.store(release_tick.ptr as ref, tick + 3 + tick % 17, ((attack) * 4) as u32)
+      var pedal = (tick / 7 + performance) % 5
+      note = 0
+      loop {
+        if ((note < 88) == false) { break }
+        var level = i32.load(amplitude.ptr as ref, ((note) * 4) as u32)
+        if (tick >= i32.load(release_tick.ptr as ref, ((note) * 4) as u32)) {
+          level = level * (7 + pedal) / 13
+        } else {
+          level = level * 17 / 19
+        }
+        if (note >= 12 && pedal >= 3) {
+          level = level + i32.load(amplitude.ptr as ref, ((note - 12) * 4) as u32) / 19
+        }
+        i32.store(target_amp.ptr as ref, level, ((note) * 4) as u32)
+        note = note + 1
+        continue
+      }
+      note = 0
+      var envelope = 0
+      loop {
+        if ((note < 88) == false) { break }
+        i32.store(amplitude.ptr as ref, i32.load(target_amp.ptr as ref, ((note) * 4) as u32), ((note) * 4) as u32)
+        envelope = envelope + i32.load(amplitude.ptr as ref, ((note) * 4) as u32) * (1 + note % 7)
+        note = note + 1
+        continue
+      }
+      if (tick % 6 == 5) {
+        digest = mix(digest, envelope)
+      }
+      tick = tick + 1
+      continue
+    }
+    performance = performance + 1
+    continue
+  }
+  digest
+}

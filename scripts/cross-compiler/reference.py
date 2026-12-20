@@ -2493,6 +2493,9 @@ def music_voicing_path_selection():
 
 if __name__ == '__main__':
     import sys
+
+    from application_reference import models as application_models
+
     sys.setrecursionlimit(4000)
     models = (route_grid, document_edit_path, telemetry_lzss, image_edge_histogram,
               warehouse_hash_join, weighted_calendar, stream_signatures, terrain_components,
@@ -2520,5 +2523,5 @@ if __name__ == '__main__':
               distribution_meter_window_rollup, instrument_exposure_rollup, cache_invalidation_fixed_point,
               wayfinding_label_placement, print_farm_job_routing, thermal_scan_adaptive_gain,
               reservoir_spillway_operations, fare_zone_transfer_clearing, archive_tape_restore_coalescing,
-              music_voicing_path_selection)
+              music_voicing_path_selection, *application_models)
     print(json.dumps({fn.__name__.replace('_', '-'): str(checksum(fn())) for fn in models}, indent=2))

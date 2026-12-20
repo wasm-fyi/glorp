@@ -1,0 +1,38 @@
+{
+  "name": "repo-triparty-collateral-wasm2-portable",
+  "category": "Finance & Quant",
+  "algorithm": "Tri-party Repo eligibility, haircut & WWR allocator",
+  "data_structure": "Collateral-rule table + memory64 bipartite matcher",
+  "description": "Tri-party Repo collateral optimization engine applying rating/tenor haircut schedules, wrong-way-risk exclusions, and issuer concentration caps.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSafe, +memory64+bulk_memory+sign_ext); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "Zig Standard Library (std.crypto.hash.Blake3, std.sort, std.heap.FixedBufferAllocator)",
+      "version": "0.17.1",
+      "repository": "https://github.com/ziglang/zig",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15349836490255285608"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/finance/repo-triparty-collateral"
+}

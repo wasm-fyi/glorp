@@ -1,0 +1,40 @@
+{
+  "name": "rob-rename-speculative-wasm2-native",
+  "category": "Emulators & Architecture Simulators",
+  "description": "4-wide speculative superscalar core modeling physical register file reclamation, branch-order-buffer checkpoints, and instant misprediction recovery.",
+  "algorithm": "4-wide checkpointed rename + branch mispredict flush",
+  "data_structure": "Physical register file + free-list + snapshot checkpoints",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3) + clang (--target=wasm64 -O3) + wasm-ld -mwasm64 / native Wasm 2.0 target",
+  "opt_profile": "ldc2-O3-betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "extended-const"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12311843464420658211"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/emulators/rob-rename-speculative"
+}

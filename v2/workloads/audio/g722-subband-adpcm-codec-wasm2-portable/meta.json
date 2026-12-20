@@ -1,0 +1,58 @@
+{
+  "name": "g722-subband-adpcm-codec-wasm2-portable",
+  "category": "Audio & DSP",
+  "algorithm": "ITU-T G.722 7kHz QMF split-band ADPCM codec",
+  "data_structure": "24-tap QMF mirror filterbank and dual ADPCM predictors",
+  "description": "Compresses wideband 16kHz speech to 64kbps via QMF subband splitting and backward-adaptive lattice predictors.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0; portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "release -C target-feature=+relaxed-simd,+tail-call",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-MIT.txt",
+        "Rust-Apache-2.0.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17455207106883600578"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ],
+  "derived_from_workload": "v3/audio/g722-subband-adpcm-codec"
+}

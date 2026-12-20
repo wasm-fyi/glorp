@@ -1,0 +1,38 @@
+{
+  "name": "canonical-correlation-cca-wasm2-portable",
+  "category": "Linear Algebra & Solvers",
+  "algorithm": "Regularized Canonical Correlation Analysis",
+  "data_structure": "Whitened cross-covariance SVD and canonical projection pairs",
+  "description": "Extracts maximally correlated linear projections between two multi-dimensional feature views via ridge-regularized whitened SVD.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall, +simd128+relaxed_simd+tail_call+extended_const); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "wasm64 ReleaseSmall +simd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "Zig Standard Library (std.hash.XxHash64, std.heap.FixedBufferAllocator, std.Random.SplitMix64)",
+      "version": "0.17.1",
+      "repository": "https://github.com/ziglang/zig",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "214794339372335565"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/linalg/canonical-correlation-cca"
+}

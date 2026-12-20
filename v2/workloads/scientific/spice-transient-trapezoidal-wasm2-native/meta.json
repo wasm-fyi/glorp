@@ -1,0 +1,34 @@
+{
+  "name": "spice-transient-trapezoidal-wasm2-native",
+  "description": "Simulates nonlinear transient circuits (4-diode bridge rectifier with Pi RLC filter, PWM buck converter with freewheeling diode and snubber, 5-stage diode-clamped RLC ladder, and common-emitter NPN BJT clipping amplifier) using Modified Nodal Analysis, Trapezoidal and variable-step Gear-2 reactive companion stamps, Shockley/Ebers-Moll pnjlim Newton iteration, LTE adaptive step control, and trapezoidal ringing suppression.",
+  "category": "Scientific Computing",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:none) -> clang 23.1.7 (--target=wasm32 -O3 -mcpu=mvp) + wasm-opt --mvp-features -O3 / native Wasm 2.0 target",
+  "opt_profile": "-d:release --opt:speed --mm:none -mcpu=mvp",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "756168073260579042"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/scientific/spice-transient-trapezoidal"
+}

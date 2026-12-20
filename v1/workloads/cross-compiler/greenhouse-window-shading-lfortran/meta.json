@@ -1,0 +1,33 @@
+{
+  "name": "greenhouse-window-shading-lfortran",
+  "description": "Integrates moving exterior shadows across a greenhouse bay and resolves competing curtain levels.",
+  "category": "Cross-Compiler Suites",
+  "language": "Fortran",
+  "compiler": "LFortran 0.71.0 + Binaryen 130",
+  "backend_family": "lfortran-wasm",
+  "backend_kind": "direct",
+  "intermediate_representation": "lfortran-asr",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "greenhouse-window-shading",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.f90",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5353197"
+  ],
+  "license": "MIT"
+}

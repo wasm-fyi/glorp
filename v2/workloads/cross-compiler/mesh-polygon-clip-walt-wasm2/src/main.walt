@@ -1,0 +1,95 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Clips survey mesh triangles to map tiles and accumulates conserved signed polygon area.
+const x_points: i32[] = 0;
+const y_points: i32[] = 48;
+const next_x: i32[] = 96;
+const next_y: i32[] = 144;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let tile: i32 = 0;
+  while (tile < 28) {
+    let triangle: i32 = 0;
+    while (triangle < 576) {
+      let i: i32 = 0;
+      while (i < 3) {
+        x_points[i] = (triangle * 173 + (triangle / 17) * i * 31 + tile * 13 + i * 137) % 384;
+        y_points[i] = (triangle * 131 + (triangle / 19) * i * 17 + tile * 43 + i * 163) % 384;
+        i = i + 1;
+      }
+      let count: i32 = 3;
+      let boundary: i32 = 0;
+      while (boundary < 4 && count > 0) {
+        let clips: i32 = 0;
+        let axis: i32 = boundary % 2;
+        let cutoff: i32 = 64;
+        let direction: i32 = 1;
+        if (boundary > 1) {
+          cutoff = 320;
+          direction = -1;
+        }
+        i = 0;
+        while (i < count) {
+          let prior: i32 = (i + count - 1) % count;
+          let a: i32 = x_points[prior];
+          let b: i32 = x_points[i];
+          let av: i32 = y_points[prior];
+          let bv: i32 = y_points[i];
+          if (axis == 1) {
+            a = y_points[prior];
+            b = y_points[i];
+            av = x_points[prior];
+            bv = x_points[i];
+          }
+          let low: i32 = (a - cutoff) * direction;
+          let high: i32 = (b - cutoff) * direction;
+          if ((low < 0 && high >= 0) || (low >= 0 && high < 0)) {
+            let other: i32 = av + (bv - av) * (cutoff - a) / (b - a);
+            if (axis == 0) {
+              next_x[clips] = cutoff;
+              next_y[clips] = other;
+            } else {
+              next_x[clips] = other;
+              next_y[clips] = cutoff;
+            }
+            clips = clips + 1;
+          }
+          if (high >= 0) {
+            next_x[clips] = x_points[i];
+            next_y[clips] = y_points[i];
+            clips = clips + 1;
+          }
+          i = i + 1;
+        }
+        copy(0, 96, clips * 4);
+        copy(48, 144, clips * 4);
+        i = clips;
+        count = clips;
+        boundary = boundary + 1;
+      }
+      let signed_area: i32 = 0;
+      i = 0;
+      while (i < count) {
+        let next_point: i32 = (i + 1) % count;
+        signed_area = signed_area + x_points[i] * y_points[next_point] - x_points[next_point] * y_points[i];
+        i = i + 1;
+      }
+      if (signed_area < 0) {
+        signed_area = 0 - signed_area;
+      }
+      digest = mix(digest, count);
+      digest = mix(digest, signed_area);
+      triangle = triangle + 1;
+    }
+    tile = tile + 1;
+  }
+  return digest;
+}

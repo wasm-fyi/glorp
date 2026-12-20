@@ -1,0 +1,5 @@
+name = "glorp/grammar_constrained_fsm"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "JSON-schema character-DFA compiler and bitset logit-masking autoregressive decoder in WasmGC"

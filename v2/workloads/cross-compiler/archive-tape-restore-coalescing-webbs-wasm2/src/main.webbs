@@ -1,0 +1,114 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Buckets archived file extents by tape and wraps contiguous requests into bounded restore reads.
+bucket_head: ptr i32 = 0
+chain_next: ptr i32 = 96
+extent_start: ptr i32 = 5216
+extent_blocks: ptr i32 = 10336
+benchmark: fn () i32 {
+  digest: i32 = 0
+  manifest: i32 = 0
+  tape: i32 = 0
+  request: i32 = 0
+  pending: i32 = 0
+  sorted: i32 = 0
+  previous: i32 = 0
+  cursor: i32 = 0
+  insert: i32 = 0
+  seek: i32 = 0
+  blocks: i32 = 0
+  reads: i32 = 0
+  left: i32 = 0
+  right: i32 = 0
+  start: i32 = 0
+  end: i32 = 0
+  digest = 17
+  manifest = 0
+  loop {
+    if ((manifest < 24) == 0) break
+    fill(0, 0, 96 * 4)
+    tape = 96
+    request = 0
+    loop {
+      if ((request < 5120) == 0) break
+      tape = (request * 17 + request / 73 * 29 + manifest * 13) % 96
+      extent_start[request] = (request * 31 + request / 5 * 17 + manifest * 47) % 8200
+      extent_blocks[request] = 1 + (request * 13 + manifest * 11) % 192
+      chain_next[request] = bucket_head[tape]
+      bucket_head[tape] = request + 1
+      request = request + 1
+    }
+    tape = 0
+    loop {
+      if ((tape < 96) == 0) break
+      pending = bucket_head[tape]
+      sorted = 0
+      loop {
+        if ((pending > 0) == 0) break
+        request = pending - 1
+        pending = chain_next[request]
+        previous = 0
+        cursor = sorted
+        insert = 1
+        loop {
+          if ((cursor > 0 and insert > 0) == 0) break
+          if (extent_start[cursor - 1] > extent_start[request]) {
+            insert = 0
+          } else {
+            previous = cursor
+            cursor = chain_next[cursor - 1]
+          }
+        }
+        chain_next[request] = cursor
+        if (previous == 0) {
+          sorted = request + 1
+        } else {
+          chain_next[previous - 1] = request + 1
+        }
+      }
+      seek = 0
+      blocks = 0
+      reads = 0
+      left = 0
+      right = 0
+      cursor = sorted
+      loop {
+        if ((cursor > 0) == 0) break
+        start = extent_start[cursor - 1]
+        end = start + extent_blocks[cursor - 1]
+        if (reads == 0 or start > right + 31 or end - left > 528) {
+          if (reads > 0) {
+            blocks = blocks + right - left
+          }
+          if (start > right) {
+            seek = seek + start - right
+          }
+          left = start
+          right = end
+          reads = reads + 1
+        } else if (end > right) {
+          right = end
+        }
+        cursor = chain_next[cursor - 1]
+      }
+      if (reads > 0) {
+        blocks = blocks + right - left
+      }
+      digest = mix(digest, seek)
+      digest = mix(digest, blocks)
+      digest = mix(digest, reads)
+      tape = tape + 1
+    }
+    manifest = manifest + 1
+  }
+  return digest
+}
+
+export benchmark

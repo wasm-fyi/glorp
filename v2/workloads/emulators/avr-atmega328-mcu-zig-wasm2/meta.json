@@ -1,0 +1,34 @@
+{
+  "name": "avr-atmega328-mcu-zig-wasm2",
+  "description": "Microchip AVR ATmega328P 8-bit microcontroller emulator with 32KB Harvard flash, 2KB SRAM, 32 GPRs, 2-word CALL/JMP/LDS/STS instructions, SREG arithmetic flags, and 8-bit Timer0 PWM compare matches and interrupts.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), portable Wasm 2.0 profile",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6217823441251556635"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/emulators/avr-atmega328-mcu"
+}

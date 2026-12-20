@@ -1,0 +1,75 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Reassembles overlapping out-of-order byte ranges with contiguous delivery and duplicate tracking.
+val received = bytes(16384 as u32)
+val payload_bytes = bytes(16384 as u32)
+val burst_order = bytes(1024 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var stream_id = 0
+  loop {
+    if ((stream_id < 32) == false) { break }
+    fill(received.ptr as i32, 0, 4096 * 4)
+    fill(payload_bytes.ptr as i32, 0, 4096 * 4)
+    var pos = 4096
+    var item = 0
+    loop {
+      if ((item < 256) == false) { break }
+      i32.store(burst_order.ptr as ref, (73 * item + stream_id * 31) % 256, ((item) * 4) as u32)
+      item = item + 1
+      continue
+    }
+    item = 0
+    var delivered = 0
+    var duplicates = 0
+    loop {
+      if ((item < 256) == false) { break }
+      var fragment = i32.load(burst_order.ptr as ref, ((item) * 4) as u32)
+      var base = fragment * 16
+      var size = 16 + (fragment * 17 + stream_id * 13) % 27
+      if (base + size > 4096) {
+        size = 4096 - base
+      }
+      var local_pos = 0
+      loop {
+        if ((local_pos < size) == false) { break }
+        pos = base + local_pos
+        if (i32.load(received.ptr as ref, ((pos) * 4) as u32) == 1) {
+          duplicates = duplicates + 1
+        } else {
+          i32.store(received.ptr as ref, 1, ((pos) * 4) as u32)
+          i32.store(payload_bytes.ptr as ref, (pos * 193 + (pos / 19) * 173 + stream_id * 13) % 251, ((pos) * 4) as u32)
+        }
+        local_pos = local_pos + 1
+        continue
+      }
+      var open_stream = 1
+      var flushed = 0
+      loop {
+        if ((delivered < 4096 && open_stream > 0) == false) { break }
+        if (i32.load(received.ptr as ref, ((delivered) * 4) as u32) == 1) {
+          digest = mix(digest, i32.load(payload_bytes.ptr as ref, ((delivered) * 4) as u32))
+          delivered = delivered + 1
+          flushed = flushed + 1
+        } else {
+          open_stream = 0
+        }
+        continue
+      }
+      digest = mix(digest, flushed)
+      item = item + 1
+      continue
+    }
+    digest = mix(digest, delivered)
+    digest = mix(digest, duplicates)
+    stream_id = stream_id + 1
+    continue
+  }
+  digest
+}

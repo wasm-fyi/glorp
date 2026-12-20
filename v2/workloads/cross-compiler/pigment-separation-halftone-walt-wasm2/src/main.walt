@@ -1,0 +1,57 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Applies serpentine quantization and diffuses neighboring pigment errors across coarse scanned graphics.
+const current_error: i32[] = 0;
+const next_error: i32[] = 400;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let plate: i32 = 0;
+  while (plate < 16) {
+    fill(0, 0, 100 * 4);
+    let pad: i32 = 100;
+    let row: i32 = 0;
+    while (row < 86) {
+      fill(400, 0, 100 * 4);
+      pad = 100;
+      let x: i32 = 0;
+      let direction: i32 = 1;
+      if (row % 2 == 1) {
+        direction = -1;
+      }
+      let density: i32 = 0;
+      while (x < 96) {
+        let col: i32 = x + 2;
+        if (direction < 0) {
+          col = 97 - x;
+        }
+        let target: i32 = 172 + (103 * col + 131 * row + 97 * plate + col * row) % 682;
+        let corrected: i32 = target + current_error[col] / 16;
+        let dot_level: i32 = 0;
+        if (corrected > 500) {
+          dot_level = 1000;
+          density = density + 1 + col % 7;
+        }
+        let error_value: i32 = corrected - dot_level;
+        current_error[col + direction] = current_error[col + direction] + 7 * error_value;
+        next_error[col - direction] = next_error[col - direction] + 3 * error_value;
+        next_error[col] = next_error[col] + 5 * error_value;
+        next_error[col + direction] = next_error[col + direction] + error_value;
+        x = x + 1;
+      }
+      copy(0, 400, 100 * 4);
+      pad = 100;
+      digest = mix(digest, density);
+      row = row + 1;
+    }
+    plate = plate + 1;
+  }
+  return digest;
+}

@@ -1,0 +1,110 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Builds a suffix automaton for symbolized document blocks and checks streaming substring membership.
+val trans = bytes(98304 as u32)
+val links = bytes(12288 as u32)
+val lengths = bytes(12288 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var document = 0
+  loop {
+    if ((document < 26) == false) { break }
+    fill(trans.ptr as i32, 0, 24576 * 4)
+    var i = 24576
+    i32.store(links.ptr as ref, 0, ((1) * 4) as u32)
+    i32.store(lengths.ptr as ref, 0, ((1) * 4) as u32)
+    var used = 2
+    var last = 1
+    var pos = 0
+    loop {
+      if ((pos < 1440) == false) { break }
+      var symbol = (pos * 31 + (pos / 13) * 19 + document * (pos % 37)) % 8
+      var fresh = used
+      used = used + 1
+      i32.store(lengths.ptr as ref, i32.load(lengths.ptr as ref, ((last) * 4) as u32) + 1, ((fresh) * 4) as u32)
+      var cursor = last
+      var updating = 1
+      loop {
+        if ((cursor > 0 && updating > 0) == false) { break }
+        var edge = 8 * cursor + symbol
+        if (i32.load(trans.ptr as ref, ((edge) * 4) as u32) == 0) {
+          i32.store(trans.ptr as ref, fresh, ((edge) * 4) as u32)
+          cursor = i32.load(links.ptr as ref, ((cursor) * 4) as u32)
+        } else {
+          updating = 0
+        }
+        continue
+      }
+      if (cursor == 0) {
+        i32.store(links.ptr as ref, 1, ((fresh) * 4) as u32)
+      } else {
+        var target = i32.load(trans.ptr as ref, ((8 * cursor + symbol) * 4) as u32)
+        if (i32.load(lengths.ptr as ref, ((cursor) * 4) as u32) + 1 == i32.load(lengths.ptr as ref, ((target) * 4) as u32)) {
+          i32.store(links.ptr as ref, target, ((fresh) * 4) as u32)
+        } else {
+          var copy = used
+          used = used + 1
+          i32.store(lengths.ptr as ref, i32.load(lengths.ptr as ref, ((cursor) * 4) as u32) + 1, ((copy) * 4) as u32)
+          i32.store(links.ptr as ref, i32.load(links.ptr as ref, ((target) * 4) as u32), ((copy) * 4) as u32)
+          i = 0
+          loop {
+            if ((i < 8) == false) { break }
+            i32.store(trans.ptr as ref, i32.load(trans.ptr as ref, ((8 * target + i) * 4) as u32), ((8 * copy + i) * 4) as u32)
+            i = i + 1
+            continue
+          }
+          updating = 1
+          loop {
+            if ((cursor > 0 && updating > 0) == false) { break }
+            var edge = 8 * cursor + symbol
+            if (i32.load(trans.ptr as ref, ((edge) * 4) as u32) == target) {
+              i32.store(trans.ptr as ref, copy, ((edge) * 4) as u32)
+              cursor = i32.load(links.ptr as ref, ((cursor) * 4) as u32)
+            } else {
+              updating = 0
+            }
+            continue
+          }
+          i32.store(links.ptr as ref, copy, ((target) * 4) as u32)
+          i32.store(links.ptr as ref, copy, ((fresh) * 4) as u32)
+        }
+      }
+      last = fresh
+      pos = pos + 1
+      continue
+    }
+    var query_id = 0
+    loop {
+      if ((query_id < 512) == false) { break }
+      var origin = (query_id * 71 + document * 29) % 1384
+      var size = 3 + (query_id * 31 + document * 21) % 53
+      var state = 1
+      var matched = 0
+      loop {
+        if ((matched < size && state > 0) == false) { break }
+        pos = origin + matched
+        var symbol = (pos * 31 + (pos / 13) * 19 + document * (pos % 37)) % 8
+        if (query_id % 3 == 0 && matched == size / 2) {
+          symbol = (symbol + 3) % 8
+        }
+        state = i32.load(trans.ptr as ref, ((8 * state + symbol) * 4) as u32)
+        if (state > 0) {
+          matched = matched + 1
+        }
+        continue
+      }
+      digest = mix(digest, matched)
+      query_id = query_id + 1
+      continue
+    }
+    document = document + 1
+    continue
+  }
+  digest
+}

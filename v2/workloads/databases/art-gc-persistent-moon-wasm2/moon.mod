@@ -1,0 +1,5 @@
+name = "glorp/art_gc_persistent"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Copy-on-write persistent Adaptive Radix Tree with MVCC epoch snapshots on Wasm 3.0 GC"

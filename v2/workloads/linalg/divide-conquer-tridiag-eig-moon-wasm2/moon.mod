@@ -1,0 +1,5 @@
+name = "glorp/divide_conquer_tridiag_eig"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Cuppen divide-and-conquer symmetric tridiagonal eigensolver with Gu-Eisenstat deflation and secular root finding on WasmGC"

@@ -1,0 +1,91 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Builds compressed adjacency for eight site crawls and computes fixed-point link rank.
+val offsets = bytes(3076 as u32)
+val links = bytes(27648 as u32)
+val rank_scores = bytes(3072 as u32)
+val next_scores = bytes(3072 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var crawl = 0
+  loop {
+    if ((crawl < 8) == false) { break }
+    var page = 0
+    var used = 0
+    loop {
+      if ((page < 768) == false) { break }
+      i32.store(offsets.ptr as ref, used, ((page) * 4) as u32)
+      var degree = (page * 7 + page / 11 + crawl * 3) % 10
+      var j = 0
+      loop {
+        if ((j < degree) == false) { break }
+        var neighbor = (page * 13 + j * j * 31 + j * (crawl + 47) + crawl * 11) % 768
+        if (j < 3) {
+          neighbor = (page / 24) * 24 + (page * 7 + j * 5 + crawl) % 24
+        }
+        i32.store(links.ptr as ref, neighbor, ((used) * 4) as u32)
+        used = used + 1
+        j = j + 1
+        continue
+      }
+      i32.store(rank_scores.ptr as ref, 10000, ((page) * 4) as u32)
+      page = page + 1
+      continue
+    }
+    i32.store(offsets.ptr as ref, used, ((768) * 4) as u32)
+    var round = 0
+    loop {
+      if ((round < 36) == false) { break }
+      var dangling = 0
+      fill(next_scores.ptr as i32, 0, 768 * 4)
+      page = 768
+      page = 0
+      loop {
+        if ((page < 768) == false) { break }
+        var j = i32.load(offsets.ptr as ref, ((page) * 4) as u32)
+        var edge_end = i32.load(offsets.ptr as ref, ((page + 1) * 4) as u32)
+        if (j == edge_end) {
+          dangling = dangling + i32.load(rank_scores.ptr as ref, ((page) * 4) as u32)
+        } else {
+          var current_rank = i32.load(rank_scores.ptr as ref, ((page) * 4) as u32)
+          var share = current_rank / (edge_end - j)
+          loop {
+            if ((j < edge_end) == false) { break }
+            var neighbor = i32.load(links.ptr as ref, ((j) * 4) as u32)
+            i32.store(next_scores.ptr as ref, i32.load(next_scores.ptr as ref, ((neighbor) * 4) as u32) + share, ((neighbor) * 4) as u32)
+            j = j + 1
+            continue
+          }
+        }
+        page = page + 1
+        continue
+      }
+      page = 0
+      loop {
+        if ((page < 768) == false) { break }
+        i32.store(rank_scores.ptr as ref, 1300 + (i32.load(next_scores.ptr as ref, ((page) * 4) as u32) + dangling / 768) * 87 / 100, ((page) * 4) as u32)
+        page = page + 1
+        continue
+      }
+      digest = mix(digest, dangling)
+      round = round + 1
+      continue
+    }
+    page = 0
+    loop {
+      if ((page < 768) == false) { break }
+      digest = mix(digest, i32.load(rank_scores.ptr as ref, ((page) * 4) as u32))
+      page = page + 1
+      continue
+    }
+    crawl = crawl + 1
+    continue
+  }
+  digest
+}

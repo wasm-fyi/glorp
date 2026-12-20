@@ -1,0 +1,5 @@
+name = "glorp/graphql_persisted_stitch"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Edge GraphQL AST normalizer, persisted-query matcher, and subgraph @key federation planner over WasmGC"

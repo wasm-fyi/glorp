@@ -1,0 +1,47 @@
+{
+  "name": "kzip-split-huffman-moon-wasm2",
+  "category": "Compression & Archiving",
+  "description": "KZIP-style optimal Deflate Huffman block-splitting dynamic programmer: generates LZ77 token streams, computes block-boundary bit-cost matrices with a WasmGC length-limited Huffman & RFC 1951 header estimator, solves optimal split cuts, encodes real RFC 1951 dynamic-Huffman blocks, and verifies bit-exact Inflate roundtrip.",
+  "algorithm": "KZIP optimal Huffman block-splitting dynamic programmer",
+  "data_structure": "Block-boundary cost matrix and WasmGC bit-cost tree estimator",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "549969530"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/compression/kzip-split-huffman"
+}

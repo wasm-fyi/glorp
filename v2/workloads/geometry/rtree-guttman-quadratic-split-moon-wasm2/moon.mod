@@ -1,0 +1,5 @@
+name = "glorp/rtree_guttman_quadratic_split"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Guttman R-tree dynamic 3D spatial index with quadratic splitting and CondenseTree reinsertion in WasmGC"

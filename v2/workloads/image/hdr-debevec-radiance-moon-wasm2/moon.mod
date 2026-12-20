@@ -1,0 +1,5 @@
+name = "glorp/hdr_debevec_radiance"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Debevec-Malik HDR radiometric calibrator and radiance merger on Wasm 3.0 GC"

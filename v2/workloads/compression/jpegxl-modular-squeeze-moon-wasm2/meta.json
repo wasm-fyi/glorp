@@ -1,0 +1,47 @@
+{
+  "name": "jpegxl-modular-squeeze-moon-wasm2",
+  "category": "Compression & Archiving",
+  "description": "Applies reversible YCoCg-R color transform and multi-scale 2D Haar Squeeze transforms, trains a WasmGC Meta-Adaptive (MA) decision tree over Modular pixel properties and predictors, and performs multi-symbol rANS entropy coding and exact lossless roundtrip decoding.",
+  "algorithm": "JPEG-XL Modular Haar Squeeze transform and MA context tree",
+  "data_structure": "WasmGC Meta-Adaptive (MA) decision-tree nodes and reversible Haar buffers",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "moonbitlang/core",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4280858980"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/compression/jpegxl-modular-squeeze"
+}

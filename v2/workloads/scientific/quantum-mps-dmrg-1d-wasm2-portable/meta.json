@@ -1,0 +1,38 @@
+{
+  "name": "quantum-mps-dmrg-1d-wasm2-portable",
+  "category": "Scientific Computing",
+  "description": "Evolves 1D quantum Heisenberg spin chains via Time-Evolving Block Decimation (TEBD) on truncated Matrix Product States with full SVD bond compression.",
+  "algorithm": "Matrix Product State TEBD 1D spin chain",
+  "data_structure": "Chain of rank-3 bond tensors and two-site Trotter SVD gates",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseSmall +simd128); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "wasm64 ReleaseSmall +simd128",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3338499728498178567"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/scientific/quantum-mps-dmrg-1d"
+}

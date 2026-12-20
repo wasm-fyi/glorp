@@ -1,0 +1,112 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Uses a bucketed planar index to answer density and nearest-distance queries for survey point clouds.
+buckets: ptr i32 = 0
+next_point: ptr i32 = 256
+point_x: ptr i32 = 2305
+point_y: ptr i32 = 4354
+benchmark: fn () i32 {
+  digest: i32 = 0
+  survey: i32 = 0
+  slot: i32 = 0
+  entity_id: i32 = 0
+  x: i32 = 0
+  y: i32 = 0
+  request: i32 = 0
+  radius: i32 = 0
+  cutoff: i32 = 0
+  closest: i32 = 0
+  count: i32 = 0
+  low_y: i32 = 0
+  high_y: i32 = 0
+  low_x: i32 = 0
+  high_x: i32 = 0
+  box_y: i32 = 0
+  box_x: i32 = 0
+  dx: i32 = 0
+  dy: i32 = 0
+  distance: i32 = 0
+  digest = 17
+  survey = 0
+  loop {
+    if ((survey < 28) == 0) break
+    fill(0, 0, 256 * 4)
+    slot = 256
+    entity_id = 1
+    loop {
+      if ((entity_id <= 2048) == 0) break
+      x = (entity_id * 109 + (entity_id / 37) * survey * 43 + survey * 71) % 1024
+      y = (entity_id * 157 + (entity_id / 19) * 31 + survey * 37) % 1024
+      slot = (y / 64) * 16 + x / 64
+      point_x[entity_id] = x
+      point_y[entity_id] = y
+      next_point[entity_id] = buckets[slot]
+      buckets[slot] = entity_id
+      entity_id = entity_id + 1
+    }
+    request = 0
+    loop {
+      if ((request < 160) == 0) break
+      x = (request * 71 + (request / 11) * survey * 37 + survey * 17) % 1024
+      y = (request * 193 + (request / 17) * 47 + survey * 53) % 1024
+      radius = 14 + (request * 13 + survey * 17) % 119
+      cutoff = radius * radius
+      closest = cutoff + 1
+      count = 0
+      low_y = 0
+      high_y = 15
+      low_x = 0
+      high_x = 15
+      if (x >= radius) {
+        low_x = (x - radius) / 64
+      }
+      if (y >= radius) {
+        low_y = (y - radius) / 64
+      }
+      if (x + radius < 1024) {
+        high_x = (x + radius) / 64
+      }
+      if (y + radius < 1024) {
+        high_y = (y + radius) / 64
+      }
+      box_y = low_y
+      loop {
+        if ((box_y <= high_y) == 0) break
+        box_x = low_x
+        loop {
+          if ((box_x <= high_x) == 0) break
+          entity_id = buckets[16 * box_y + box_x]
+          loop {
+            if ((entity_id > 0) == 0) break
+            dx = x - point_x[entity_id]
+            dy = y - point_y[entity_id]
+            distance = dx * dx + dy * dy
+            if (distance <= cutoff) {
+              count = count + 1
+              if (distance < closest) {
+                closest = distance
+              }
+            }
+            entity_id = next_point[entity_id]
+          }
+          box_x = box_x + 1
+        }
+        box_y = box_y + 1
+      }
+      digest = mix(digest, count)
+      digest = mix(digest, closest)
+      request = request + 1
+    }
+    survey = survey + 1
+  }
+  return digest
+}
+
+export benchmark

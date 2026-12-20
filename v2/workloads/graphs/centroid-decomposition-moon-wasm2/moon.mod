@@ -1,0 +1,5 @@
+name = "glorp/centroid_decomposition"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Tree centroid decomposition distance oracle with closest-marked-node and path-length distribution queries in WasmGC"

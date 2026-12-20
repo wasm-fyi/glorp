@@ -1,0 +1,38 @@
+{
+  "name": "xz-bcj-x86-filter-wasm2-portable",
+  "category": "Compression & Archiving",
+  "algorithm": "XZ/LZMA2 BCJ x86/ARM64 call/jump address converter + CRC64",
+  "data_structure": "Instruction-stream sliding filter and ECMA-182 CRC64 check in memory64",
+  "description": "Normalizes relative x86/ARM64 branch offsets into absolute addresses before LZMA2 compression and verifies CRC64 integrity.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +tail_call,+bulk_memory); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9076914774364147192"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/compression/xz-bcj-x86-filter"
+}

@@ -1,0 +1,8 @@
+build:
+    clang --target=wasm32 -mcpu=mvp -mbulk-memory -O3 -ffreestanding -fno-builtin -nostdlib -Wl,--no-entry,--export=benchmark,--strip-all src/main.c src/memory.c -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

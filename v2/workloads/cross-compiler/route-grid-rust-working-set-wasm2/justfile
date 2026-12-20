@@ -1,0 +1,8 @@
+build:
+    "$(rustup which --toolchain 1.99.0 rustc)" --target wasm32-unknown-unknown --edition 2021 --crate-name fixture --crate-type cdylib -C linker=wasm-ld -C target-cpu=mvp -C target-feature=+bulk-memory -C opt-level=3 -C panic=abort -C link-arg=--strip-all -C link-arg=--compress-relocations src/main.rs -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

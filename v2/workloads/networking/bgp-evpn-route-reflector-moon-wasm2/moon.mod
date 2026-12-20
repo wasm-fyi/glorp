@@ -1,0 +1,5 @@
+name = "glorp/bgp_evpn_route_reflector"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "BGP EVPN Type-2/5 route reflector with WasmGC path-attribute interning and loop detection"

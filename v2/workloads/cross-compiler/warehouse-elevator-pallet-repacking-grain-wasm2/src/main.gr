@@ -1,0 +1,61 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Reconciles pallet mass against bay axle limits and moves overflow stock through a neighboring consolidation lane.
+let mass = Array.make(90, 0)
+let overflow = Array.make(90, 0)
+let transferred = Array.make(90, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut run_id = 0
+  while (run_id < 36) {
+    let mut bay = 0
+    while (bay < 90) {
+      Array.set(bay, 0, mass)
+      Array.set(bay, 0, overflow)
+      Array.set(bay, 0, transferred)
+      bay = bay + 1
+    }
+    let mut load_id = 0
+    while (load_id < 3810) {
+      bay = (13 * load_id + 19 * quot(load_id, 7) + 23 * run_id) % 90
+      let mut pieces = 24 + (5 * load_id + 11 * run_id) % 263
+      let mut left = pieces
+      let mut routes = 0
+      while (left > 0 && routes < 4) {
+        let mut headroom = 1078 + (61 * bay + 19 * run_id) % 642 - mass[bay]
+        let mut moved = left
+        if (headroom < moved) {
+          moved = headroom
+        }
+        Array.set(bay, mass[bay] + moved, mass)
+        Array.set(bay, transferred[bay] + routes * moved, transferred)
+        left = left - moved
+        bay = (bay + 11) % 90
+        routes = routes + 1
+      }
+      Array.set(bay, overflow[bay] + left, overflow)
+      if (load_id % 7 == 6) {
+        let mut served_bay = (37 * load_id + run_id) % 90
+        Array.set(served_bay, quot(mass[served_bay], 4), mass)
+      }
+      load_id = load_id + 1
+    }
+    bay = 0
+    while (bay < 90) {
+      digest = mix(digest, mass[bay] + 5 * overflow[bay] + transferred[bay])
+      bay = bay + 1
+    }
+    run_id = run_id + 1
+  }
+  return digest
+}

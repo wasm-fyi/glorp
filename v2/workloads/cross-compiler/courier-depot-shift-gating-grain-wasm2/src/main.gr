@@ -1,0 +1,60 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Smooths per-depot dispatch demand under volume windows, short retry queues and hysteretic staffing limits.
+let accepted = Array.make(64, 0)
+let waits = Array.make(64, 0)
+let active_staff = Array.make(64, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut cycle = 0
+  while (cycle < 33) {
+    let mut depot = 0
+    while (depot < 64) {
+      Array.set(depot, 0, accepted)
+      Array.set(depot, 0, waits)
+      Array.set(depot, 0, active_staff)
+      depot = depot + 1
+    }
+    let mut minute = 0
+    while (minute < 360) {
+      depot = 0
+      while (depot < 64) {
+        let mut inbound = (31 * depot + 29 * minute + quot(minute, 17) * cycle) % 91
+        let mut waiting = waits[depot] + inbound
+        if (waiting > 81 && active_staff[depot] < 6) {
+          Array.set(depot, active_staff[depot] + 1, active_staff)
+        } else if (waiting < 29 && active_staff[depot] > 0) {
+          Array.set(depot, active_staff[depot] - 1, active_staff)
+        }
+        let mut shipped = 14 + active_staff[depot] * 6 + depot % 11
+        if (shipped > waiting) {
+          shipped = waiting
+        }
+        Array.set(depot, waiting - shipped, waits)
+        if (waits[depot] > 137) {
+          Array.set(depot, 137, waits)
+        }
+        Array.set(depot, accepted[depot] + shipped, accepted)
+        depot = depot + 1
+      }
+      minute = minute + 1
+    }
+    depot = 0
+    while (depot < 64) {
+      digest = mix(digest, accepted[depot] + 91 * waits[depot] + active_staff[depot])
+      depot = depot + 1
+    }
+    cycle = cycle + 1
+  }
+  return digest
+}

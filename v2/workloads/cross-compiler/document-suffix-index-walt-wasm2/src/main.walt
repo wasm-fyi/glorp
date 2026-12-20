@@ -1,0 +1,98 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 2 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds a suffix automaton for symbolized document blocks and checks streaming substring membership.
+const trans: i32[] = 0;
+const links: i32[] = 98304;
+const lengths: i32[] = 110592;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let document: i32 = 0;
+  while (document < 26) {
+    fill(0, 0, 24576 * 4);
+    let i: i32 = 24576;
+    links[1] = 0;
+    lengths[1] = 0;
+    let used: i32 = 2;
+    let last: i32 = 1;
+    let pos: i32 = 0;
+    while (pos < 1440) {
+      let symbol: i32 = (pos * 31 + (pos / 13) * 19 + document * (pos % 37)) % 8;
+      let fresh: i32 = used;
+      used = used + 1;
+      lengths[fresh] = lengths[last] + 1;
+      let cursor: i32 = last;
+      let updating: i32 = 1;
+      while (cursor > 0 && updating > 0) {
+        let edge: i32 = 8 * cursor + symbol;
+        if (trans[edge] == 0) {
+          trans[edge] = fresh;
+          cursor = links[cursor];
+        } else {
+          updating = 0;
+        }
+      }
+      if (cursor == 0) {
+        links[fresh] = 1;
+      } else {
+        let target: i32 = trans[8 * cursor + symbol];
+        if (lengths[cursor] + 1 == lengths[target]) {
+          links[fresh] = target;
+        } else {
+          let copy: i32 = used;
+          used = used + 1;
+          lengths[copy] = lengths[cursor] + 1;
+          links[copy] = links[target];
+          i = 0;
+          while (i < 8) {
+            trans[8 * copy + i] = trans[8 * target + i];
+            i = i + 1;
+          }
+          updating = 1;
+          while (cursor > 0 && updating > 0) {
+            let edge: i32 = 8 * cursor + symbol;
+            if (trans[edge] == target) {
+              trans[edge] = copy;
+              cursor = links[cursor];
+            } else {
+              updating = 0;
+            }
+          }
+          links[target] = copy;
+          links[fresh] = copy;
+        }
+      }
+      last = fresh;
+      pos = pos + 1;
+    }
+    let query_id: i32 = 0;
+    while (query_id < 512) {
+      let origin: i32 = (query_id * 71 + document * 29) % 1384;
+      let size: i32 = 3 + (query_id * 31 + document * 21) % 53;
+      let state: i32 = 1;
+      let matched: i32 = 0;
+      while (matched < size && state > 0) {
+        pos = origin + matched;
+        let symbol: i32 = (pos * 31 + (pos / 13) * 19 + document * (pos % 37)) % 8;
+        if (query_id % 3 == 0 && matched == size / 2) {
+          symbol = (symbol + 3) % 8;
+        }
+        state = trans[8 * state + symbol];
+        if (state > 0) {
+          matched = matched + 1;
+        }
+      }
+      digest = mix(digest, matched);
+      query_id = query_id + 1;
+    }
+    document = document + 1;
+  }
+  return digest;
+}

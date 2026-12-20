@@ -1,0 +1,47 @@
+{
+  "name": "sparse-lu-gilbert-peierls-moon-wasm2",
+  "category": "Linear Algebra & Numerical Methods",
+  "algorithm": "Gilbert-Peierls left-looking sparse LU",
+  "data_structure": "CSC input matrix, DFS topological reach stack and L/U factors",
+  "description": "Computes full sparse LU factorizations with AMD column ordering, DFS topological reachability traversal, and threshold partial pivoting.",
+  "language": "MoonBit",
+  "compiler": "MoonBit 0.1.20261207 (454d7df)",
+  "opt_profile": "--target wasm-gc -O2",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "moonbitlang/core (hashmap, priority_queue)",
+      "version": "0.1.20261207",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "MoonBit core",
+      "version": "0.1.20261207 toolchain",
+      "repository": "https://github.com/moonbitlang/core",
+      "license": "Apache-2.0",
+      "license_files": [
+        "MoonBit-core-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mbt",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14431700625093915942"
+  ],
+  "license": "MIT",
+  "backend_family": "moonbit-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "moonbit-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/linalg/sparse-lu-gilbert-peierls"
+}

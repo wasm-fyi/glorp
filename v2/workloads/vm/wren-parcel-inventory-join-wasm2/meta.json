@@ -1,0 +1,37 @@
+{
+  "name": "wren-parcel-inventory-join-wasm2",
+  "description": "Cold-chain inventory reconciliation interleaves independently yielding goods and claims feeds and accounts for unfilled quantities.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C",
+  "compiler": "Clang 23.1.7",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Wren",
+    "version": "0.4.0",
+    "repository": "https://github.com/wren-lang/wren",
+    "license": "MIT",
+    "license_files": [
+      "wren-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1182284"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/vm/wren-parcel-inventory-join-wasm1"
+}

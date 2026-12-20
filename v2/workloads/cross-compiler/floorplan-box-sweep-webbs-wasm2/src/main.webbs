@@ -1,0 +1,107 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Counts intersecting service zones in building plans with bucketed start events and an active box set.
+head_at: ptr i32 = 0
+next_box: ptr i32 = 256
+right_edge: ptr i32 = 1281
+top_edge: ptr i32 = 2306
+bottom_edge: ptr i32 = 3331
+active_box: ptr i32 = 4356
+benchmark: fn () i32 {
+  digest: i32 = 0
+  floor_id: i32 = 0
+  x: i32 = 0
+  box: i32 = 0
+  y: i32 = 0
+  active_count: i32 = 0
+  old: i32 = 0
+  kept: i32 = 0
+  overlaps: i32 = 0
+  covered: i32 = 0
+  i: i32 = 0
+  other: i32 = 0
+  y_lo: i32 = 0
+  y_hi: i32 = 0
+  right: i32 = 0
+  digest = 17
+  floor_id = 0
+  loop {
+    if ((floor_id < 24) == 0) break
+    fill(0, 0, 256 * 4)
+    x = 256
+    box = 1
+    loop {
+      if ((box <= 1024) == 0) break
+      x = ((box * 37 + floor_id * 43) + (box / 13) * 17) % 256
+      y = (box * 79 + floor_id * 11 + (box % 17) * 7) % 512
+      right_edge[box] = x + 2 + (box * 13 + floor_id) % 35
+      bottom_edge[box] = y
+      top_edge[box] = y + 2 + (box * 11 + floor_id * 17) % 50
+      next_box[box] = head_at[x]
+      head_at[x] = box
+      box = box + 1
+    }
+    active_count = 0
+    x = 0
+    loop {
+      if ((x < 256) == 0) break
+      old = 0
+      kept = 0
+      loop {
+        if ((old < active_count) == 0) break
+        box = active_box[old]
+        if (right_edge[box] > x) {
+          active_box[kept] = box
+          kept = kept + 1
+        }
+        old = old + 1
+      }
+      active_count = kept
+      box = head_at[x]
+      loop {
+        if ((box > 0) == 0) break
+        overlaps = 0
+        covered = 0
+        i = 0
+        loop {
+          if ((i < active_count) == 0) break
+          other = active_box[i]
+          y_lo = bottom_edge[box]
+          y_hi = top_edge[box]
+          if (bottom_edge[other] > y_lo) {
+            y_lo = bottom_edge[other]
+          }
+          if (top_edge[other] < y_hi) {
+            y_hi = top_edge[other]
+          }
+          if (y_lo < y_hi) {
+            overlaps = overlaps + 1
+            right = right_edge[box]
+            if (right_edge[other] < right) {
+              right = right_edge[other]
+            }
+            covered = covered + (right - x) * (y_hi - y_lo)
+          }
+          i = i + 1
+        }
+        digest = mix(digest, overlaps)
+        digest = mix(digest, covered)
+        active_box[active_count] = box
+        active_count = active_count + 1
+        box = next_box[box]
+      }
+      x = x + 1
+    }
+    floor_id = floor_id + 1
+  }
+  return digest
+}
+
+export benchmark

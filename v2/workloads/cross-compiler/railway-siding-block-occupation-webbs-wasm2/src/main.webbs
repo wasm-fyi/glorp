@@ -1,0 +1,67 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Simulates priority train reservations across ordered track blocks with time based siding release and clearances.
+occupied_until: ptr i32 = 0
+train_runs: ptr i32 = 64
+reservation: ptr i32 = 160
+benchmark: fn () i32 {
+  digest: i32 = 0
+  dispatch: i32 = 0
+  block_id: i32 = 0
+  train: i32 = 0
+  start: i32 = 0
+  time_slot: i32 = 0
+  span: i32 = 0
+  position: i32 = 0
+  digest = 17
+  dispatch = 0
+  loop {
+    if ((dispatch < 48) == 0) break
+    fill(0, 0, 64 * 4)
+    block_id = 64
+    train = 0
+    loop {
+      if ((train < 96) == 0) break
+      train_runs[train] = (train * 19 + dispatch * 7) % 37
+      reservation[train] = 1 + (train * 29 + dispatch * 5) % 23
+      train = train + 1
+    }
+    train = 0
+    loop {
+      if ((train < 96) == 0) break
+      start = (train * 23 + dispatch * 11) % 61
+      time_slot = train_runs[train] + train / 7
+      span = 2 + (train * 13 + dispatch) % 17
+      position = 0
+      loop {
+        if ((position < span) == 0) break
+        block_id = (start + position * (1 + train % 4)) % 64
+        if (occupied_until[block_id] > time_slot) {
+          time_slot = occupied_until[block_id]
+        }
+        time_slot = time_slot + 1 + reservation[train] % 4
+        occupied_until[block_id] = time_slot + 2 + reservation[train]
+        position = position + 1
+      }
+      digest = mix(digest, time_slot)
+      train = train + 1
+    }
+    block_id = 0
+    loop {
+      if ((block_id < 64) == 0) break
+      digest = mix(digest, occupied_until[block_id])
+      block_id = block_id + 1
+    }
+    dispatch = dispatch + 1
+  }
+  return digest
+}
+
+export benchmark

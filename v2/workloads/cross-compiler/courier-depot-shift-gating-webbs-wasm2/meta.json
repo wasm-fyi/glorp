@@ -1,0 +1,47 @@
+{
+  "name": "courier-depot-shift-gating-webbs-wasm2",
+  "description": "Smooths per-depot dispatch demand under volume windows, short retry queues and hysteretic staffing limits.",
+  "category": "Cross-Compiler Suites",
+  "language": "WebBS",
+  "compiler": "WebBS 49ff8f184126bf9abbaf1899781daad475de4be1 / linked bulk-memory buffer transfers",
+  "backend_family": "webbs-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "webbs-ast",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "courier-depot-shift-gating",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "WebBS compiler",
+      "version": "49ff8f184126bf9abbaf1899781daad475de4be1",
+      "repository": "https://github.com/mx-scissortail/WebBS",
+      "license": "MIT",
+      "license_files": [
+        "WebBS-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.webbs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4299492"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

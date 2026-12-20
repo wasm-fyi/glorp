@@ -1,0 +1,108 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 3 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Sobel gradients, non-maximum suppression and orientation histograms.
+pixels: ptr i32 = 0
+gradient: ptr i32 = 12288
+orientation: ptr i32 = 24576
+histogram: ptr i32 = 36864
+absolute: fn (x: i32) i32 {
+  if (x < 0) {
+    return (0 - x)
+  }
+  return x
+}
+benchmark: fn () i32 {
+  digest: i32 = 17
+  frame: i32 = 0
+  loop {
+    if ((frame < 14) == 0) break
+    i: i32 = 0
+    loop {
+      if ((i < 12288) == 0) break
+      x: i32 = i % 128
+      y: i32 = i / 128
+      pixels[i] = (x * x + y * 9 + frame * 21 + (x / 23) * (y / 14) * 71) % 256
+      gradient[i] = 0
+      i = i + 1
+    }
+    fill(147456, 0, 192 * 4)
+    i = 192
+    yGradient: i32 = 1
+    loop {
+      if ((yGradient < 95) == 0) break
+      xGradient: i32 = 1
+      loop {
+        if ((xGradient < 127) == 0) break
+        p: i32 = yGradient * 128 + xGradient
+        a: i32 = pixels[p - 129]
+        b: i32 = pixels[p - 128]
+        c: i32 = pixels[p - 127]
+        d: i32 = pixels[p - 1]
+        f: i32 = pixels[p + 1]
+        g: i32 = pixels[p + 127]
+        h: i32 = pixels[p + 128]
+        j: i32 = pixels[p + 129]
+        gx: i32 = c + 2 * f + j - a - 2 * d - g
+        gy: i32 = g + 2 * h + j - a - 2 * b - c
+        ax: i32 = absolute(gx)
+        ay: i32 = absolute(gy)
+        dir: i32 = 0
+        if (ay * 2 < ax) {
+          dir = 0
+        } else if (ax * 2 < ay) {
+          dir = 1
+        } else if (gx * gy >= 0) {
+          dir = 2
+        } else {
+          dir = 3
+        }
+        orientation[p] = dir
+        gradient[p] = ax + ay
+        xGradient = xGradient + 1
+      }
+      yGradient = yGradient + 1
+    }
+    ySuppress: i32 = 1
+    loop {
+      if ((ySuppress < 95) == 0) break
+      xSuppress: i32 = 1
+      loop {
+        if ((xSuppress < 127) == 0) break
+        p: i32 = ySuppress * 128 + xSuppress
+        dir: i32 = orientation[p]
+        offset: i32 = 1
+        if (dir == 1) {
+          offset = 128
+        } else if (dir == 2) {
+          offset = 129
+        } else if (dir == 3) {
+          offset = 127
+        }
+        weight: i32 = gradient[p]
+        if (weight > gradient[p - offset] and weight >= gradient[p + offset]) {
+          bin: i32 = ((ySuppress / 16) * 8 + xSuppress / 16) * 4 + dir
+          histogram[bin] = histogram[bin] + weight
+        }
+        xSuppress = xSuppress + 1
+      }
+      ySuppress = ySuppress + 1
+    }
+    i = 0
+    loop {
+      if ((i < 192) == 0) break
+      digest = mix(digest, histogram[i])
+      i = i + 1
+    }
+    frame = frame + 1
+  }
+  return digest
+}
+
+export benchmark

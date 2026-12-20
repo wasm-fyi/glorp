@@ -1,0 +1,68 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Reconciles pallet mass against bay axle limits and moves overflow stock through a neighboring consolidation lane.
+const mass_base: u32 = 0;
+const overflow_base: u32 = 360;
+const transferred_base: u32 = 720;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut run_id: i32 = 0;
+  loop {
+    if (!(run_id < 36)) { break };
+    local mut bay: i32 = 0;
+    loop {
+      if (!(bay < 90)) { break };
+      scratch_cell(mass_base, bay).* = 0;
+      scratch_cell(overflow_base, bay).* = 0;
+      scratch_cell(transferred_base, bay).* = 0;
+      bay = bay + 1;
+    };
+    local mut load_id: i32 = 0;
+    loop {
+      if (!(load_id < 3810)) { break };
+      bay = (13 * load_id + 19 * (load_id / 7) + 23 * run_id) % 90;
+      local mut pieces: i32 = 24 + (5 * load_id + 11 * run_id) % 263;
+      local mut left: i32 = pieces;
+      local mut routes: i32 = 0;
+      loop {
+        if (!(left > 0 && routes < 4)) { break };
+        local mut headroom: i32 = 1078 + (61 * bay + 19 * run_id) % 642 - scratch_cell(mass_base, bay).*;
+        local mut moved: i32 = left;
+        if (headroom < moved) {
+          moved = headroom;
+        };
+        scratch_cell(mass_base, bay).* = scratch_cell(mass_base, bay).* + moved;
+        scratch_cell(transferred_base, bay).* = scratch_cell(transferred_base, bay).* + routes * moved;
+        left = left - moved;
+        bay = (bay + 11) % 90;
+        routes = routes + 1;
+      };
+      scratch_cell(overflow_base, bay).* = scratch_cell(overflow_base, bay).* + left;
+      if (load_id % 7 == 6) {
+        local mut served_bay: i32 = (37 * load_id + run_id) % 90;
+        scratch_cell(mass_base, served_bay).* = scratch_cell(mass_base, served_bay).* / 4;
+      };
+      load_id = load_id + 1;
+    };
+    bay = 0;
+    loop {
+      if (!(bay < 90)) { break };
+      digest = mix(digest, scratch_cell(mass_base, bay).* + 5 * scratch_cell(overflow_base, bay).* + scratch_cell(transferred_base, bay).*);
+      bay = bay + 1;
+    };
+    run_id = run_id + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

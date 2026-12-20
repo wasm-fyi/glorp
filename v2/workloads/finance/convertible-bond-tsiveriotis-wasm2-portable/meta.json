@@ -1,0 +1,52 @@
+{
+  "name": "convertible-bond-tsiveriotis-wasm2-portable",
+  "category": "Finance & Quant",
+  "algorithm": "Tsiveriotis-Fernandes coupled PDE convertible pricer",
+  "data_structure": "Coupled equity/COCB binomial/PDE grid",
+  "description": "Convertible bond valuation engine solving the coupled Tsiveriotis-Fernandes PDE separating equity-conversion value from credit-risky debt floors.",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0; portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "release-Oz",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "nalgebra + libm + smallvec + xxhash-rust",
+      "version": "0.33.3 / 0.2.16 / 1.16.6 / 0.8.21",
+      "repository": "https://github.com/dimforge/nalgebra",
+      "license": "Apache-2.0 / MIT OR Apache-2.0 / BSL-1.0"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-MIT.txt",
+        "Rust-Apache-2.0.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6279768514516124679"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ],
+  "derived_from_workload": "v3/finance/convertible-bond-tsiveriotis"
+}

@@ -1,0 +1,72 @@
+package runtime.vars
+link_options :: Link_Options.{}
+
+// Intrinsic bindings for bulk transfers between application working arrays.
+memory_copy :: (dst: rawptr, src: rawptr, count: i32) -> void #intrinsic ---
+memory_fill :: (dst: rawptr, value: u8, count: i32) -> void #intrinsic ---
+
+// Fold benchmark outputs in the same order as the independent model.
+mix :: (digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates.
+terms: [2048]i32;
+required: [64]i32;
+seen: [64]i32;
+#export "benchmark" benchmark
+benchmark :: () -> i32 {
+  digest := 17;
+  volume := 0;
+  while (volume < 26) {
+    pos := 0;
+    while (pos < 2048) {
+      terms[pos] = (pos * 23 + (pos / 11) * 73 + volume * 19 + (pos / 91) * volume) % 64;
+      pos = pos + 1;
+    }
+    request := 0;
+    while (request < 80) {
+      term := 64;
+      memory_fill(cast(rawptr) &required[0], 0, 64 * 4);
+      memory_fill(cast(rawptr) &seen[0], 0, 64 * 4);
+      remaining := 5 + request % 11;
+      size := remaining;
+      keyword := 0;
+      while (keyword < size) {
+        term = (request * 137 + keyword * 71 + (keyword / 3) * 31 + volume * 97) % 64;
+        required[term] = required[term] + 1;
+        keyword = keyword + 1;
+      }
+      left := 0;
+      right := 0;
+      best := 2049;
+      earliest := 2048;
+      while (right < 2048) {
+        term = terms[right];
+        if (seen[term] < required[term]) {
+          remaining = remaining - 1;
+        }
+        seen[term] = seen[term] + 1;
+        while (remaining == 0) {
+          length := right - left + 1;
+          if (length < best) {
+            best = length;
+            earliest = left;
+          }
+          term = terms[left];
+          seen[term] = seen[term] - 1;
+          if (seen[term] < required[term]) {
+            remaining = remaining + 1;
+          }
+          left = left + 1;
+        }
+        right = right + 1;
+      }
+      digest = mix(digest, earliest);
+      digest = mix(digest, best);
+      request = request + 1;
+    }
+    volume = volume + 1;
+  }
+  return digest;
+}

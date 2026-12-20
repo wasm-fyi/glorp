@@ -1,0 +1,122 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 3 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion.
+queue_head: ptr i32 = 0
+queue_tail: ptr i32 = 8
+remaining: ptr i32 = 16
+arrival: ptr i32 = 8209
+next_ticket: ptr i32 = 16402
+promoted: ptr i32 = 24595
+benchmark: fn () i32 {
+  digest: i32 = 0
+  desk: i32 = 0
+  queue_id: i32 = 0
+  next_id: i32 = 0
+  tick: i32 = 0
+  finished: i32 = 0
+  waiting: i32 = 0
+  ticket: i32 = 0
+  tail_pos: i32 = 0
+  faster: i32 = 0
+  scheduled: i32 = 0
+  digest = 17
+  desk = 0
+  loop {
+    if ((desk < 34) == 0) break
+    fill(0, 0, 8 * 4)
+    fill(32, 0, 8 * 4)
+    queue_id = 8
+    next_id = 1
+    tick = 0
+    finished = 0
+    waiting = 0
+    loop {
+      if ((tick < 4880) == 0) break
+      if ((tick * 19 + desk * 17) % 13 < 4) {
+        ticket = next_id
+        next_id = next_id + 1
+        queue_id = (ticket * 71 + (ticket / 17) * 53 + desk * 31) % 8
+        remaining[ticket] = 1 + (ticket * 43 + desk * 17) % 13
+        arrival[ticket] = tick
+        promoted[ticket] = 0
+        next_ticket[ticket] = 0
+        if (queue_head[queue_id] == 0) {
+          queue_head[queue_id] = ticket
+        } else {
+          tail_pos = queue_tail[queue_id]
+          next_ticket[tail_pos] = ticket
+        }
+        queue_tail[queue_id] = ticket
+      }
+      queue_id = 7
+      loop {
+        if ((queue_id > 0) == 0) break
+        ticket = queue_head[queue_id]
+        if (ticket > 0 and tick - arrival[ticket] > 240 - 17 * queue_id) {
+          queue_head[queue_id] = next_ticket[ticket]
+          if (queue_head[queue_id] == 0) {
+            queue_tail[queue_id] = 0
+          }
+          next_ticket[ticket] = 0
+          promoted[ticket] = promoted[ticket] + 1
+          faster = queue_id - 1
+          if (queue_head[faster] == 0) {
+            queue_head[faster] = ticket
+          } else {
+            tail_pos = queue_tail[faster]
+            next_ticket[tail_pos] = ticket
+          }
+          queue_tail[faster] = ticket
+        }
+        queue_id = queue_id - 1
+      }
+      queue_id = 0
+      scheduled = 0
+      loop {
+        if ((queue_id < 8 and scheduled == 0) == 0) break
+        if (queue_head[queue_id] != 0) {
+          scheduled = queue_id + 1
+        }
+        queue_id = queue_id + 1
+      }
+      if (scheduled > 0) {
+        queue_id = scheduled - 1
+        ticket = queue_head[queue_id]
+        remaining[ticket] = remaining[ticket] - 1
+        queue_head[queue_id] = next_ticket[ticket]
+        if (queue_head[queue_id] == 0) {
+          queue_tail[queue_id] = 0
+        }
+        if (remaining[ticket] == 0) {
+          finished = finished + 1
+          waiting = waiting + tick - arrival[ticket]
+          digest = mix(digest, ticket)
+          digest = mix(digest, promoted[ticket])
+        } else {
+          next_ticket[ticket] = 0
+          if (queue_head[queue_id] == 0) {
+            queue_head[queue_id] = ticket
+          } else {
+            tail_pos = queue_tail[queue_id]
+            next_ticket[tail_pos] = ticket
+          }
+          queue_tail[queue_id] = ticket
+        }
+      }
+      tick = tick + 1
+    }
+    digest = mix(digest, finished)
+    digest = mix(digest, waiting)
+    desk = desk + 1
+  }
+  return digest
+}
+
+export benchmark

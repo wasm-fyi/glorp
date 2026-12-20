@@ -1,0 +1,95 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Replays a dynamically expanding job stream across worker deques with bounded work stealing and deterministic placement.
+val heads = bytes(32 as u32)
+val tails = bytes(32 as u32)
+val task_ids = bytes(32768 as u32)
+val completed = bytes(32 as u32)
+val busy_until = bytes(32 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var execution = 0
+  loop {
+    if ((execution < 28) == false) { break }
+    fill(heads.ptr as i32, 0, 8 * 4)
+    fill(tails.ptr as i32, 0, 8 * 4)
+    fill(completed.ptr as i32, 0, 8 * 4)
+    fill(busy_until.ptr as i32, 0, 8 * 4)
+    var worker = 8
+    var next_task = 1
+    var tick_index = 0
+    var total = 0
+    var stolen = 0
+    loop {
+      if ((tick_index < 2048) == false) { break }
+      if (tick_index % 11 == 0 && next_task < 900) {
+        worker = (tick_index * 71 + execution * 13) % 8
+        var tail_pos = i32.load(tails.ptr as ref, ((worker) * 4) as u32)
+        i32.store(task_ids.ptr as ref, next_task, ((worker * 1024 + tail_pos) * 4) as u32)
+        i32.store(tails.ptr as ref, tail_pos + 1, ((worker) * 4) as u32)
+        next_task = next_task + 1
+      }
+      worker = 0
+      loop {
+        if ((worker < 8) == false) { break }
+        if (tick_index >= i32.load(busy_until.ptr as ref, ((worker) * 4) as u32)) {
+          var job = 0
+          if (i32.load(heads.ptr as ref, ((worker) * 4) as u32) < i32.load(tails.ptr as ref, ((worker) * 4) as u32)) {
+            var tail_pos = i32.load(tails.ptr as ref, ((worker) * 4) as u32) - 1
+            job = i32.load(task_ids.ptr as ref, ((worker * 1024 + tail_pos) * 4) as u32)
+            i32.store(tails.ptr as ref, tail_pos, ((worker) * 4) as u32)
+          } else {
+            var offset = 1
+            loop {
+              if ((offset < 8 && job == 0) == false) { break }
+              var victim = (worker + offset) % 8
+              if (i32.load(tails.ptr as ref, ((victim) * 4) as u32) - i32.load(heads.ptr as ref, ((victim) * 4) as u32) > 1) {
+                var head_pos = i32.load(heads.ptr as ref, ((victim) * 4) as u32)
+                job = i32.load(task_ids.ptr as ref, ((victim * 1024 + head_pos) * 4) as u32)
+                i32.store(heads.ptr as ref, head_pos + 1, ((victim) * 4) as u32)
+                stolen = stolen + 1
+              }
+              offset = offset + 1
+              continue
+            }
+          }
+          if (job > 0) {
+            var duration = 1 + (job * 71 + execution * 37) % 19
+            i32.store(busy_until.ptr as ref, tick_index + duration, ((worker) * 4) as u32)
+            if ((job * 31 + execution) % 7 < 3 && next_task < 898) {
+              var tail_pos = i32.load(tails.ptr as ref, ((worker) * 4) as u32)
+              i32.store(task_ids.ptr as ref, next_task, ((worker * 1024 + tail_pos) * 4) as u32)
+              i32.store(task_ids.ptr as ref, next_task + 1, ((worker * 1024 + tail_pos + 1) * 4) as u32)
+              i32.store(tails.ptr as ref, tail_pos + 2, ((worker) * 4) as u32)
+              next_task = next_task + 2
+            }
+            i32.store(completed.ptr as ref, i32.load(completed.ptr as ref, ((worker) * 4) as u32) + duration, ((worker) * 4) as u32)
+            total = total + 1
+          }
+        }
+        worker = worker + 1
+        continue
+      }
+      tick_index = tick_index + 1
+      continue
+    }
+    digest = mix(digest, total)
+    digest = mix(digest, stolen)
+    worker = 0
+    loop {
+      if ((worker < 8) == false) { break }
+      digest = mix(digest, i32.load(completed.ptr as ref, ((worker) * 4) as u32))
+      worker = worker + 1
+      continue
+    }
+    execution = execution + 1
+    continue
+  }
+  digest
+}

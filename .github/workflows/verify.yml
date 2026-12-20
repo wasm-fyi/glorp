@@ -36,6 +36,7 @@ jobs:
       TIER: ${{ matrix.tier }}
       MEMORY_PART: ${{ matrix.memory }}
       EXPANSION_BASELINE: a14d894a36d320cb9562e9eeb123c912c7ab626c
+      GLORP_ORACLE_TIMEOUT_MS: '300000'
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0
@@ -68,8 +69,6 @@ jobs:
         run: node scripts/verify.mjs "$TIER" -j 4 --quiet --report=ci-verification-report.json
       - name: Probe post-warm-up memory stability of the new suites
         if: matrix.memory != 'skip'
-        env:
-          GLORP_ORACLE_TIMEOUT_MS: '300000'
         shell: bash
         run: |
           set -euo pipefail

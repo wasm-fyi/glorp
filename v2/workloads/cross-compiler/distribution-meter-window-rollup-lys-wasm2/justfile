@@ -1,0 +1,16 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    lys src/main.lys -o lys-output
+    wasm-tools strip --all lys-output.wasm -o out.wasm
+    rm -f lys-output.wasm lys-output.js
+    mv out.wasm app.wasm
+    wasm-tools parse src/bulk.wat -o bulk.wasm
+    wasm-merge app.wasm app bulk.wasm bulk --enable-bulk-memory -o out.wasm
+    rm -f app.wasm bulk.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm app.wasm bulk.wasm

@@ -1,0 +1,69 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Tracks string envelope decay and sympathetically coupled dampers through repeated pedal changes.
+const amplitude_base: u32 = 0;
+const target_amp_base: u32 = 352;
+const release_tick_base: u32 = 704;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut performance: i32 = 0;
+  loop {
+    if (!(performance < 45)) { break };
+    local mut note: i32 = 0;
+    loop {
+      if (!(note < 88)) { break };
+      scratch_cell(amplitude_base, note).* = 0;
+      scratch_cell(release_tick_base, note).* = 0;
+      note = note + 1;
+    };
+    local mut tick: i32 = 0;
+    loop {
+      if (!(tick < 240)) { break };
+      local mut attack: i32 = (17 * tick + 11 * performance) % 88;
+      scratch_cell(amplitude_base, attack).* = 370 + (19 * tick + 17 * performance) % 600;
+      scratch_cell(release_tick_base, attack).* = tick + 3 + tick % 17;
+      local mut pedal: i32 = (tick / 7 + performance) % 5;
+      note = 0;
+      loop {
+        if (!(note < 88)) { break };
+        local mut level: i32 = scratch_cell(amplitude_base, note).*;
+        if (tick >= scratch_cell(release_tick_base, note).*) {
+          level = level * (7 + pedal) / 13;
+        } else {
+          level = level * 17 / 19;
+        };
+        if (note >= 12 && pedal >= 3) {
+          level = level + scratch_cell(amplitude_base, note - 12).* / 19;
+        };
+        scratch_cell(target_amp_base, note).* = level;
+        note = note + 1;
+      };
+      note = 0;
+      local mut envelope: i32 = 0;
+      loop {
+        if (!(note < 88)) { break };
+        scratch_cell(amplitude_base, note).* = scratch_cell(target_amp_base, note).*;
+        envelope = envelope + scratch_cell(amplitude_base, note).* * (1 + note % 7);
+        note = note + 1;
+      };
+      if (tick % 6 == 5) {
+        digest = mix(digest, envelope);
+      };
+      tick = tick + 1;
+    };
+    performance = performance + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

@@ -1,0 +1,119 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.
+active_heap: ptr i32 = 0
+start_heads: ptr i32 = 2048
+event_links: ptr i32 = 2768
+release_times: ptr i32 = 4816
+benchmark: fn () i32 {
+  digest: i32 = 0
+  day: i32 = 0
+  minute: i32 = 0
+  event_id: i32 = 0
+  start: i32 = 0
+  used: i32 = 0
+  peak: i32 = 0
+  removing: i32 = 0
+  replacement: i32 = 0
+  slot: i32 = 0
+  fixing: i32 = 0
+  child: i32 = 0
+  release: i32 = 0
+  parent: i32 = 0
+  digest = 17
+  day = 0
+  loop {
+    if ((day < 24) == 0) break
+    fill(8192, 0, 720 * 4)
+    minute = 720
+    event_id = 1
+    loop {
+      if ((event_id < 2048) == 0) break
+      start = (event_id * 101 + (event_id % 17) * day * 13) % 720
+      if (event_id % 5 < 2) {
+        start = 220 + event_id % 96
+      }
+      event_links[event_id] = start_heads[start]
+      start_heads[start] = event_id
+      release_times[event_id] = start + 5 + (event_id * 19 + day * 11) % 125
+      event_id = event_id + 1
+    }
+    used = 0
+    peak = 0
+    minute = 0
+    loop {
+      if ((minute < 720) == 0) break
+      removing = 1
+      loop {
+        if ((removing > 0) == 0) break
+        if (used == 0) {
+          removing = 0
+        } else if (active_heap[0] > minute) {
+          removing = 0
+        } else {
+          used = used - 1
+          replacement = active_heap[used]
+          slot = 0
+          fixing = 1
+          loop {
+            if ((fixing > 0) == 0) break
+            child = 2 * slot + 1
+            if (child >= used) {
+              fixing = 0
+            } else {
+              if (child + 1 < used) {
+                if (active_heap[child + 1] < active_heap[child]) {
+                  child = child + 1
+                }
+              }
+              if (active_heap[child] >= replacement) {
+                fixing = 0
+              } else {
+                active_heap[slot] = active_heap[child]
+                slot = child
+              }
+            }
+          }
+          active_heap[slot] = replacement
+        }
+      }
+      event_id = start_heads[minute]
+      loop {
+        if ((event_id > 0) == 0) break
+        release = release_times[event_id]
+        slot = used
+        fixing = 1
+        loop {
+          if ((slot > 0 and fixing > 0) == 0) break
+          parent = (slot - 1) / 2
+          if (active_heap[parent] <= release) {
+            fixing = 0
+          } else {
+            active_heap[slot] = active_heap[parent]
+            slot = parent
+          }
+        }
+        active_heap[slot] = release
+        used = used + 1
+        if (used > peak) {
+          peak = used
+        }
+        event_id = event_links[event_id]
+      }
+      digest = mix(digest, used)
+      minute = minute + 1
+    }
+    digest = mix(digest, peak)
+    day = day + 1
+  }
+  return digest
+}
+
+export benchmark

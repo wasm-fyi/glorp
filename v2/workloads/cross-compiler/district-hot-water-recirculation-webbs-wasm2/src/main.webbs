@@ -1,0 +1,60 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Solves hot water delivery and return temperatures across a district ring with weather driven withdrawal.
+supply: ptr i32 = 0
+return_water: ptr i32 = 192
+demand: ptr i32 = 384
+benchmark: fn () i32 {
+  digest: i32 = 0
+  weather: i32 = 0
+  node: i32 = 0
+  sweep: i32 = 0
+  inlet: i32 = 0
+  outlet: i32 = 0
+  digest = 17
+  weather = 0
+  loop {
+    if ((weather < 30) == 0) break
+    fill(0, 0, 192 * 4)
+    fill(768, 0, 192 * 4)
+    node = 192
+    node = 0
+    loop {
+      if ((node < 192) == 0) break
+      supply[node] = 520 + (13 * node + 31 * weather) % 270
+      demand[node] = 8 + (11 * node + 5 * (weather / 3)) % 83
+      node = node + 1
+    }
+    sweep = 0
+    loop {
+      if ((sweep < 22) == 0) break
+      node = 0
+      loop {
+        if ((node < 192) == 0) break
+        inlet = supply[(node + 191) % 192]
+        outlet = (3 * supply[node] + inlet + 4 * (780 - demand[node])) / 8
+        return_water[node] = (3 * outlet + return_water[(node + 1) % 192]) / 4
+        supply[node] = outlet
+        node = node + 1
+      }
+      sweep = sweep + 1
+    }
+    node = 0
+    loop {
+      if ((node < 192) == 0) break
+      digest = mix(digest, supply[node] - return_water[node] + 900)
+      node = node + 1
+    }
+    weather = weather + 1
+  }
+  return digest
+}
+
+export benchmark

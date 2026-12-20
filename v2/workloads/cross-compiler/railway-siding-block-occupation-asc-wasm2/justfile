@@ -1,0 +1,8 @@
+build:
+    asc src/main.ts src/abort.ts --optimize --runtime stub --noAssert --use abort=src/abort/abort -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

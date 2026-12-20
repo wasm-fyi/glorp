@@ -1,0 +1,61 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Solves hot water delivery and return temperatures across a district ring with weather driven withdrawal.
+const supply_base: u32 = 0;
+const return_water_base: u32 = 768;
+const demand_base: u32 = 1536;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut weather: i32 = 0;
+  loop {
+    if (!(weather < 30)) { break };
+    local mut node: i32 = 0;
+    loop {
+      if (!(node < 192)) { break };
+      scratch_cell(supply_base, node).* = 0;
+      scratch_cell(return_water_base, node).* = 0;
+      node = node + 1;
+    };
+    node = 0;
+    loop {
+      if (!(node < 192)) { break };
+      scratch_cell(supply_base, node).* = 520 + (13 * node + 31 * weather) % 270;
+      scratch_cell(demand_base, node).* = 8 + (11 * node + 5 * (weather / 3)) % 83;
+      node = node + 1;
+    };
+    local mut sweep: i32 = 0;
+    loop {
+      if (!(sweep < 22)) { break };
+      node = 0;
+      loop {
+        if (!(node < 192)) { break };
+        local mut inlet: i32 = scratch_cell(supply_base, (node + 191) % 192).*;
+        local mut outlet: i32 = (3 * scratch_cell(supply_base, node).* + inlet + 4 * (780 - scratch_cell(demand_base, node).*)) / 8;
+        scratch_cell(return_water_base, node).* = (3 * outlet + scratch_cell(return_water_base, (node + 1) % 192).*) / 4;
+        scratch_cell(supply_base, node).* = outlet;
+        node = node + 1;
+      };
+      sweep = sweep + 1;
+    };
+    node = 0;
+    loop {
+      if (!(node < 192)) { break };
+      digest = mix(digest, scratch_cell(supply_base, node).* - scratch_cell(return_water_base, node).* + 900);
+      node = node + 1;
+    };
+    weather = weather + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

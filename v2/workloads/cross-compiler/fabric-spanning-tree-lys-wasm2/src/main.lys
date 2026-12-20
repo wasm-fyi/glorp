@@ -1,0 +1,95 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Builds a minimum-cost fiber network from bucketed survey links with path-compressed disjoint sets.
+val head_weight = bytes(1028 as u32)
+val next_edge = bytes(12292 as u32)
+val from_node = bytes(12292 as u32)
+val to_node = bytes(12292 as u32)
+val leader = bytes(2048 as u32)
+val size_group = bytes(2048 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var district = 0
+  loop {
+    if ((district < 24) == false) { break }
+    fill(head_weight.ptr as i32, 0, 257 * 4)
+    var weight = 257
+    var node_id = 0
+    loop {
+      if ((node_id < 512) == false) { break }
+      i32.store(leader.ptr as ref, node_id, ((node_id) * 4) as u32)
+      i32.store(size_group.ptr as ref, 1, ((node_id) * 4) as u32)
+      node_id = node_id + 1
+      continue
+    }
+    var edge = 1
+    loop {
+      if ((edge <= 3072) == false) { break }
+      var from_id = (edge * 31 + (edge / 19) * 71 + district * 43) % 512
+      var to_id = (from_id + 1 + (edge * 173 + district * 13) % 511) % 512
+      weight = 1 + (edge * 97 + (edge / 37) * 29 + district * 137) % 256
+      if (edge <= 512) {
+        from_id = edge - 1
+        to_id = edge % 512
+      }
+      i32.store(from_node.ptr as ref, from_id, ((edge) * 4) as u32)
+      i32.store(to_node.ptr as ref, to_id, ((edge) * 4) as u32)
+      i32.store(next_edge.ptr as ref, i32.load(head_weight.ptr as ref, ((weight) * 4) as u32), ((edge) * 4) as u32)
+      i32.store(head_weight.ptr as ref, edge, ((weight) * 4) as u32)
+      edge = edge + 1
+      continue
+    }
+    var connected = 0
+    var total = 0
+    weight = 1
+    loop {
+      if ((weight < 257 && connected < 511) == false) { break }
+      edge = i32.load(head_weight.ptr as ref, ((weight) * 4) as u32)
+      loop {
+        if ((edge > 0 && connected < 511) == false) { break }
+        var a = i32.load(from_node.ptr as ref, ((edge) * 4) as u32)
+        var b = i32.load(to_node.ptr as ref, ((edge) * 4) as u32)
+        loop {
+          if ((i32.load(leader.ptr as ref, ((a) * 4) as u32) != a) == false) { break }
+          var prior = i32.load(leader.ptr as ref, ((a) * 4) as u32)
+          i32.store(leader.ptr as ref, i32.load(leader.ptr as ref, ((prior) * 4) as u32), ((a) * 4) as u32)
+          a = i32.load(leader.ptr as ref, ((a) * 4) as u32)
+          continue
+        }
+        loop {
+          if ((i32.load(leader.ptr as ref, ((b) * 4) as u32) != b) == false) { break }
+          var prior = i32.load(leader.ptr as ref, ((b) * 4) as u32)
+          i32.store(leader.ptr as ref, i32.load(leader.ptr as ref, ((prior) * 4) as u32), ((b) * 4) as u32)
+          b = i32.load(leader.ptr as ref, ((b) * 4) as u32)
+          continue
+        }
+        if (a != b) {
+          if (i32.load(size_group.ptr as ref, ((a) * 4) as u32) < i32.load(size_group.ptr as ref, ((b) * 4) as u32)) {
+            var swap = a
+            a = b
+            b = swap
+          }
+          i32.store(leader.ptr as ref, a, ((b) * 4) as u32)
+          i32.store(size_group.ptr as ref, i32.load(size_group.ptr as ref, ((a) * 4) as u32) + i32.load(size_group.ptr as ref, ((b) * 4) as u32), ((a) * 4) as u32)
+          connected = connected + 1
+          total = total + weight
+        }
+        edge = i32.load(next_edge.ptr as ref, ((edge) * 4) as u32)
+        continue
+      }
+      weight = weight + 1
+      continue
+    }
+    digest = mix(digest, total)
+    digest = mix(digest, connected)
+    district = district + 1
+    continue
+  }
+  digest
+}

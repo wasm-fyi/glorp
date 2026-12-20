@@ -1,0 +1,62 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.
+val luminance = bytes(81920 as u32)
+val usable = bytes(81920 as u32)
+val tile_exposure = bytes(320 as u32)
+val tile_saturation = bytes(320 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var frame = 0
+  loop {
+    if ((frame < 18) == false) { break }
+    var i = 0
+    loop {
+      if ((i < 20480) == false) { break }
+      var x = i % 160
+      var y = i / 160
+      i32.store(luminance.ptr as ref, (x * 31 + y * 19 + x * y * 13 + (x / 17) * frame * 47) % 1024, ((i) * 4) as u32)
+      var mask_value = 1
+      if ((x * 11 + y * 17 + frame * 31) % 73 < 7) {
+        mask_value = 0
+      }
+      i32.store(usable.ptr as ref, mask_value, ((i) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    fill(tile_exposure.ptr as i32, 0, 80 * 4)
+    fill(tile_saturation.ptr as i32, 0, 80 * 4)
+    i = 80
+    i = 0
+    loop {
+      if ((i < 20480) == false) { break }
+      var x = i % 160
+      var y = i / 160
+      var tile = (x / 16) + 10 * (y / 16)
+      var reading = i32.load(luminance.ptr as ref, ((i) * 4) as u32)
+      i32.store(tile_exposure.ptr as ref, i32.load(tile_exposure.ptr as ref, ((tile) * 4) as u32) + reading * i32.load(usable.ptr as ref, ((i) * 4) as u32), ((tile) * 4) as u32)
+      if (reading >= 984 && i32.load(usable.ptr as ref, ((i) * 4) as u32) > 0) {
+        i32.store(tile_saturation.ptr as ref, i32.load(tile_saturation.ptr as ref, ((tile) * 4) as u32) + 1, ((tile) * 4) as u32)
+      }
+      i = i + 1
+      continue
+    }
+    i = 0
+    loop {
+      if ((i < 80) == false) { break }
+      digest = mix(digest, i32.load(tile_exposure.ptr as ref, ((i) * 4) as u32))
+      digest = mix(digest, i32.load(tile_saturation.ptr as ref, ((i) * 4) as u32))
+      i = i + 1
+      continue
+    }
+    frame = frame + 1
+    continue
+  }
+  digest
+}

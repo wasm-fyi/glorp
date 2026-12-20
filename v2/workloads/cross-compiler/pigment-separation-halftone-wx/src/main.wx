@@ -1,0 +1,76 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Applies serpentine quantization and diffuses neighboring pigment errors across coarse scanned graphics.
+const current_error_base: u32 = 0;
+const next_error_base: u32 = 400;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut plate: i32 = 0;
+  loop {
+    if (!(plate < 16)) { break };
+    local mut pad: i32 = 0;
+    loop {
+      if (!(pad < 100)) { break };
+      scratch_cell(current_error_base, pad).* = 0;
+      pad = pad + 1;
+    };
+    local mut row: i32 = 0;
+    loop {
+      if (!(row < 86)) { break };
+      pad = 0;
+      loop {
+        if (!(pad < 100)) { break };
+        scratch_cell(next_error_base, pad).* = 0;
+        pad = pad + 1;
+      };
+      local mut x: i32 = 0;
+      local mut direction: i32 = 1;
+      if (row % 2 == 1) {
+        direction = -1;
+      };
+      local mut density: i32 = 0;
+      loop {
+        if (!(x < 96)) { break };
+        local mut col: i32 = x + 2;
+        if (direction < 0) {
+          col = 97 - x;
+        };
+        local mut target: i32 = 172 + (103 * col + 131 * row + 97 * plate + col * row) % 682;
+        local mut corrected: i32 = target + scratch_cell(current_error_base, col).* / 16;
+        local mut dot_level: i32 = 0;
+        if (corrected > 500) {
+          dot_level = 1000;
+          density = density + 1 + col % 7;
+        };
+        local mut error_value: i32 = corrected - dot_level;
+        scratch_cell(current_error_base, col + direction).* = scratch_cell(current_error_base, col + direction).* + 7 * error_value;
+        scratch_cell(next_error_base, col - direction).* = scratch_cell(next_error_base, col - direction).* + 3 * error_value;
+        scratch_cell(next_error_base, col).* = scratch_cell(next_error_base, col).* + 5 * error_value;
+        scratch_cell(next_error_base, col + direction).* = scratch_cell(next_error_base, col + direction).* + error_value;
+        x = x + 1;
+      };
+      pad = 0;
+      loop {
+        if (!(pad < 100)) { break };
+        scratch_cell(current_error_base, pad).* = scratch_cell(next_error_base, pad).*;
+        pad = pad + 1;
+      };
+      digest = mix(digest, density);
+      row = row + 1;
+    };
+    plate = plate + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

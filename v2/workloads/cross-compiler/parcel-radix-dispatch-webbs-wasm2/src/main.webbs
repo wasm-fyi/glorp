@@ -1,0 +1,104 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 1 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Stable radix ordering and parcel weight reconciliation across 24 distribution centers.
+parcel_keys: ptr i32 = 0
+parcel_weights: ptr i32 = 2048
+sorted_keys: ptr i32 = 4096
+sorted_weights: ptr i32 = 6144
+buckets: ptr i32 = 8192
+benchmark: fn () i32 {
+  digest: i32 = 0
+  depot: i32 = 0
+  i: i32 = 0
+  destination: i32 = 0
+  service: i32 = 0
+  radix: i32 = 0
+  bucket: i32 = 0
+  pass_key: i32 = 0
+  offset: i32 = 0
+  count: i32 = 0
+  weight: i32 = 0
+  prev: i32 = 0
+  key: i32 = 0
+  digest = 17
+  depot = 0
+  loop {
+    if ((depot < 24) == 0) break
+    i = 0
+    loop {
+      if ((i < 2048) == 0) break
+      destination = (i * i + depot * 13 + (i / 19) * 17) % 113
+      service = (i * 13 + depot * 7 + i / 37) % 6
+      parcel_keys[i] = 128 * service + destination
+      parcel_weights[i] = (i * 31 + (i / 13) * 17 + depot * 13) % 983 + 17
+      i = i + 1
+    }
+    radix = 1
+    loop {
+      if ((radix <= 32) == 0) break
+      fill(32768, 0, 32 * 4)
+      bucket = 32
+      i = 0
+      loop {
+        if ((i < 2048) == 0) break
+        pass_key = parcel_keys[i]
+        bucket = (pass_key / radix) % 32
+        buckets[bucket] = buckets[bucket] + 1
+        i = i + 1
+      }
+      bucket = 0
+      offset = 0
+      loop {
+        if ((bucket < 32) == 0) break
+        count = buckets[bucket]
+        buckets[bucket] = offset
+        offset = offset + count
+        bucket = bucket + 1
+      }
+      i = 0
+      loop {
+        if ((i < 2048) == 0) break
+        pass_key = parcel_keys[i]
+        bucket = (pass_key / radix) % 32
+        offset = buckets[bucket]
+        sorted_keys[offset] = parcel_keys[i]
+        sorted_weights[offset] = parcel_weights[i]
+        buckets[bucket] = offset + 1
+        i = i + 1
+      }
+      copy(0, 16384, 2048 * 4)
+      copy(8192, 24576, 2048 * 4)
+      i = 2048
+      radix = radix * 32
+    }
+    weight = 0
+    prev = parcel_keys[0]
+    i = 0
+    loop {
+      if ((i < 2048) == 0) break
+      key = parcel_keys[i]
+      if (key != prev) {
+        digest = mix(digest, prev)
+        digest = mix(digest, weight)
+        weight = 0
+        prev = key
+      }
+      weight = weight + parcel_weights[i]
+      digest = mix(digest, parcel_weights[i])
+      i = i + 1
+    }
+    digest = mix(digest, prev)
+    digest = mix(digest, weight)
+    depot = depot + 1
+  }
+  return digest
+}
+
+export benchmark

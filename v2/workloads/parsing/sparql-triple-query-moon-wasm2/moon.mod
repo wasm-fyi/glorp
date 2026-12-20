@@ -1,0 +1,5 @@
+name = "glorp/sparql_triple_query"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "W3C SPARQL 1.1 RDF triple-pattern, property path, and OPTIONAL/FILTER query parser in WasmGC"

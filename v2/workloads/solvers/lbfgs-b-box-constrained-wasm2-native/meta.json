@@ -1,0 +1,34 @@
+{
+  "name": "lbfgs-b-box-constrained-wasm2-native",
+  "description": "Minimizes smooth nonlinear functions subject to simple lower/upper variable bounds via generalized Cauchy points and L-BFGS subspace minimization.",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O3) + wasm-opt -O3 / native Wasm 2.0 target",
+  "opt_profile": "-O3 -betterC -mcpu=mvp",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9779219895910610860"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/solvers/lbfgs-b-box-constrained"
+}

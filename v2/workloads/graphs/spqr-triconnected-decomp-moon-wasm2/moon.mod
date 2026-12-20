@@ -1,0 +1,5 @@
+name = "glorp/spqr_triconnected_decomp"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "Hopcroft-Tarjan linear-time 3-connected SPQR tree decomposition and planar embedding invariant verifier on Wasm 3.0 GC"

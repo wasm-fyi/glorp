@@ -1,0 +1,5 @@
+name = "glorp/nats_jetstream_subject_trie"
+version = "0.1.0"
+source = "src"
+license = "MIT"
+description = "NATS wildcard subject-token trie router and JetStream 64-bit sequence bitmap deduplication engine"

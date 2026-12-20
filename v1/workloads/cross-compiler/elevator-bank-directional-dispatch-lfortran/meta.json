@@ -1,0 +1,33 @@
+{
+  "name": "elevator-bank-directional-dispatch-lfortran",
+  "description": "Assigns pickup calls across an elevator bank using route direction, car readiness and empty-travel costs.",
+  "category": "Cross-Compiler Suites",
+  "language": "Fortran",
+  "compiler": "LFortran 0.71.0 + Binaryen 130",
+  "backend_family": "lfortran-wasm",
+  "backend_kind": "direct",
+  "intermediate_representation": "lfortran-asr",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "elevator-bank-directional-dispatch",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.f90",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8204156"
+  ],
+  "license": "MIT"
+}

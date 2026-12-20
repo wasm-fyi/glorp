@@ -1,0 +1,57 @@
+package runtime.vars
+link_options :: Link_Options.{}
+
+// Fold benchmark outputs in the same order as the independent model.
+mix :: (digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Smooths per-depot dispatch demand under volume windows, short retry queues and hysteretic staffing limits.
+accepted: [64]i32;
+waits: [64]i32;
+active_staff: [64]i32;
+#export "benchmark" benchmark
+benchmark :: () -> i32 {
+  digest := 17;
+  cycle := 0;
+  while (cycle < 33) {
+    depot := 0;
+    while (depot < 64) {
+      accepted[depot] = 0;
+      waits[depot] = 0;
+      active_staff[depot] = 0;
+      depot = depot + 1;
+    }
+    minute := 0;
+    while (minute < 360) {
+      depot = 0;
+      while (depot < 64) {
+        inbound := (31 * depot + 29 * minute + (minute / 17) * cycle) % 91;
+        waiting := waits[depot] + inbound;
+        if (waiting > 81 && active_staff[depot] < 6) {
+          active_staff[depot] = active_staff[depot] + 1;
+        } elseif (waiting < 29 && active_staff[depot] > 0) {
+          active_staff[depot] = active_staff[depot] - 1;
+        }
+        shipped := 14 + active_staff[depot] * 6 + depot % 11;
+        if (shipped > waiting) {
+          shipped = waiting;
+        }
+        waits[depot] = waiting - shipped;
+        if (waits[depot] > 137) {
+          waits[depot] = 137;
+        }
+        accepted[depot] = accepted[depot] + shipped;
+        depot = depot + 1;
+      }
+      minute = minute + 1;
+    }
+    depot = 0;
+    while (depot < 64) {
+      digest = mix(digest, accepted[depot] + 91 * waits[depot] + active_staff[depot]);
+      depot = depot + 1;
+    }
+    cycle = cycle + 1;
+  }
+  return digest;
+}

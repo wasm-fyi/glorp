@@ -1,0 +1,22 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    zig build
+    cp zig-out/bin/fpga-lut4-fabric-sim.wasm out.wasm
+    rm -rf .zig-cache zig-out
+
+    python3 src/portable_profile.py
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f portable-input.wasm portable-result.wasm
+    rm -rf zig-out .zig-cache out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm3 out.wasm && echo "wasm3: valid"; fi

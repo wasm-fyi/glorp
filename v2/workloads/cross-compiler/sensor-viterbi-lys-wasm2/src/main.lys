@@ -1,0 +1,86 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.
+val previous_cost = bytes(32 as u32)
+val step_cost = bytes(32 as u32)
+val backtrace = bytes(49152 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var session = 0
+  loop {
+    if ((session < 16) == false) { break }
+    var state = 0
+    loop {
+      if ((state < 8) == false) { break }
+      i32.store(previous_cost.ptr as ref, ((state + session) % 8) * 17, ((state) * 4) as u32)
+      state = state + 1
+      continue
+    }
+    var tick = 0
+    loop {
+      if ((tick < 1536) == false) { break }
+      var hidden = (tick / 21 + session + (tick / 93) * 5) % 8
+      var observed = (hidden * 13 + 5 + (tick * 19 + session * 7) % 11) % 37
+      if (tick % 19 < 3) {
+        observed = (tick * 31 + session * 13) % 37
+      }
+      state = 0
+      loop {
+        if ((state < 8) == false) { break }
+        var emission = observed - (state * 13 + 10) % 37
+        var choice = 0
+        var best = 10000000
+        var prior = 0
+        loop {
+          if ((prior < 8) == false) { break }
+          var change = (8 + state - prior) % 8
+          var cost = i32.load(previous_cost.ptr as ref, ((prior) * 4) as u32) + change * change + 3
+          if (change == 7) {
+            cost = i32.load(previous_cost.ptr as ref, ((prior) * 4) as u32) + 6
+          }
+          if (cost < best) {
+            best = cost
+            choice = prior
+          }
+          prior = prior + 1
+          continue
+        }
+        i32.store(step_cost.ptr as ref, best + emission * emission, ((state) * 4) as u32)
+        i32.store(backtrace.ptr as ref, choice, ((tick * 8 + state) * 4) as u32)
+        state = state + 1
+        continue
+      }
+      copy(previous_cost.ptr as i32, step_cost.ptr as i32, 8 * 4)
+      state = 8
+      tick = tick + 1
+      continue
+    }
+    var best_state = 0
+    state = 1
+    loop {
+      if ((state < 8) == false) { break }
+      if (i32.load(previous_cost.ptr as ref, ((state) * 4) as u32) < i32.load(previous_cost.ptr as ref, ((best_state) * 4) as u32)) {
+        best_state = state
+      }
+      state = state + 1
+      continue
+    }
+    digest = mix(digest, i32.load(previous_cost.ptr as ref, ((best_state) * 4) as u32))
+    loop {
+      if ((tick > 0) == false) { break }
+      tick = tick - 1
+      digest = mix(digest, best_state)
+      best_state = i32.load(backtrace.ptr as ref, ((tick * 8 + best_state) * 4) as u32)
+      continue
+    }
+    session = session + 1
+    continue
+  }
+  digest
+}

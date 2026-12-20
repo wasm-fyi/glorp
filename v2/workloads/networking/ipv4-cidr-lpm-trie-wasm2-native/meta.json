@@ -1,0 +1,34 @@
+{
+  "name": "ipv4-cidr-lpm-trie-wasm2-native",
+  "description": "IPv4 CIDR longest-prefix-match routing table built on a path-compressed 32-bit binary radix trie with next-hop leaf slots, supporting route insertion, deletion with path re-compression, linear-oracle verification, and batch lookups.",
+  "category": "Networking & Routing Protocols",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mcpu=mvp -O2 --release --boundscheck=off) / native Wasm 2.0 target",
+  "opt_profile": "-O2 -release -betterC",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "570682533018664998"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/networking/ipv4-cidr-lpm-trie"
+}

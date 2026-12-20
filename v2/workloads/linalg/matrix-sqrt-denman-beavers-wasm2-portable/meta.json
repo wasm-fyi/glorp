@@ -1,0 +1,38 @@
+{
+  "name": "matrix-sqrt-denman-beavers-wasm2-portable",
+  "category": "Linear Algebra & Solvers",
+  "description": "Computes the principal matrix square root A^(1/2) and its inverse via coupled product-scaling Denman-Beavers iterations.",
+  "algorithm": "Scaled Denman-Beavers matrix square root",
+  "data_structure": "Coupled Y_k / Z_k matrix inverse iteration buffers",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +memory64 +simd128 +relaxed-simd +tail-call +extended-const +bulk-memory); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "wasm64 ReleaseFast +relaxed-simd",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "Zig std",
+      "version": "0.17.1",
+      "repository": "https://github.com/ziglang/zig",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17014348066037658956"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/linalg/matrix-sqrt-denman-beavers"
+}

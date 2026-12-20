@@ -1,0 +1,104 @@
+import fill: fn (i32, i32, i32) void from "bulk/fill"
+import copy: fn (i32, i32, i32) void from "bulk/copy"
+import default_memory 2 void from "bulk/memory"
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix.
+branch_zero: ptr i32 = 0
+branch_one: ptr i32 = 8192
+gateway: ptr i32 = 16384
+benchmark: fn () i32 {
+  digest: i32 = 0
+  zone: i32 = 0
+  index: i32 = 0
+  next_node: i32 = 0
+  entry_id: i32 = 0
+  address: i32 = 0
+  length: i32 = 0
+  cursor: i32 = 0
+  power: i32 = 0
+  depth: i32 = 0
+  bit: i32 = 0
+  child: i32 = 0
+  query_id: i32 = 0
+  selected: i32 = 0
+  longest: i32 = 0
+  digest = 17
+  zone = 0
+  loop {
+    if ((zone < 32) == 0) break
+    fill(0, 0, 8192 * 4)
+    fill(32768, 0, 8192 * 4)
+    fill(65536, 0, 8192 * 4)
+    index = 8192
+    next_node = 2
+    entry_id = 0
+    loop {
+      if ((entry_id < 432) == 0) break
+      address = (entry_id * 9337 + (entry_id / 17) * 9871 + zone * 9677) % 65536
+      length = 3 + (entry_id * 37 + (entry_id / 23) * 19 + zone * 13) % 14
+      cursor = 1
+      power = 32768
+      depth = 0
+      loop {
+        if ((depth < length) == 0) break
+        bit = (address / power) % 2
+        child = branch_zero[cursor]
+        if (bit == 1) {
+          child = branch_one[cursor]
+        }
+        if (child == 0) {
+          child = next_node
+          next_node = next_node + 1
+          if (bit == 0) {
+            branch_zero[cursor] = child
+          } else {
+            branch_one[cursor] = child
+          }
+        }
+        cursor = child
+        power = power / 2
+        depth = depth + 1
+      }
+      gateway[cursor] = 1 + (entry_id * 113 + zone * 71) % 251
+      entry_id = entry_id + 1
+    }
+    query_id = 0
+    loop {
+      if ((query_id < 3072) == 0) break
+      address = (query_id * 9311 + (query_id / 19) * 673 + zone * 397) % 65536
+      depth = 0
+      cursor = 1
+      power = 32768
+      selected = 0
+      longest = 0
+      loop {
+        if ((cursor > 0 and depth < 16) == 0) break
+        bit = (address / power) % 2
+        if (bit == 0) {
+          cursor = branch_zero[cursor]
+        } else {
+          cursor = branch_one[cursor]
+        }
+        depth = depth + 1
+        if (cursor > 0) {
+          if (gateway[cursor] > 0) {
+            selected = gateway[cursor]
+            longest = depth
+          }
+        }
+        power = power / 2
+      }
+      digest = mix(digest, selected * 32 + longest)
+      query_id = query_id + 1
+    }
+    zone = zone + 1
+  }
+  return digest
+}
+
+export benchmark

@@ -1,0 +1,21 @@
+[package]
+name = "netflow-v9-template-decoder"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+byteorder = { version = "1.5", default-features = false }
+hashbrown = { version = "0.15", default-features = false, features = ["default-hasher"] }
+smallvec = { version = "1.16", default-features = false }
+xxhash-rust = { version = "0.8", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

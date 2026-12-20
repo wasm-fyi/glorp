@@ -1,0 +1,38 @@
+{
+  "name": "simplex-dual-phase1-wasm2-portable",
+  "category": "Constraint, SAT & Optimization Solvers",
+  "algorithm": "Two-phase Dual Simplex LP solver",
+  "data_structure": "Basis permutation, steepest-edge dual weights and bound-flipping",
+  "description": "Solves bounded Linear Programs from dual-feasible starting bases via two-phase Dual Simplex with long-step bound flipping.",
+  "language": "Zig",
+  "compiler": "zig 0.17.1 (wasm64-freestanding, ReleaseFast, +simd128+relaxed_simd+tail_call+extended_const); portable Wasm 2.0 profile with Binaryen 130",
+  "opt_profile": "wasm64 ReleaseFast +tail-call",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14254354480570813149"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v3/solvers/simplex-dual-phase1"
+}

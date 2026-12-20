@@ -1,0 +1,34 @@
+{
+  "name": "aruco-pose-kalman-docking-wasm2-native",
+  "description": "Guides mobile robots and drones onto charging docks using AprilTag/ArUco visual servoing and Kalman smoothing.",
+  "category": "Robotics, Control & SLAM",
+  "language": "C",
+  "compiler": "clang 23.1.2 (--target=wasm32 -Os -mcpu=mvp) + wasm-opt --mvp-features -Os / native Wasm 2.0 target",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "wasm2"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8722175647433456894"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/robotics/aruco-pose-kalman-docking"
+}

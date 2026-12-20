@@ -1,0 +1,20 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    make
+
+    wasm-opt out.wasm --all-features --disable-custom-descriptors --memory64-lowering --table64-lowering --remove-relaxed-simd -O3 -o target-profile.wasm
+    mv target-profile.wasm out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    make clean
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools stats out.wasm; fi

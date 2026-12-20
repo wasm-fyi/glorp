@@ -1,0 +1,103 @@
+#[extern "bulk" "fill"] fun fill(destination: i32, value: i32, bytes: i32): void = panic()
+#[extern "bulk" "copy"] fun copy(destination: i32, source: i32, bytes: i32): void = panic()
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Resolves bounded municipal pipe throughput with residual augmenting paths and saturated outlet accounting.
+val residual = bytes(9216 as u32)
+val queue = bytes(192 as u32)
+val parent_node = bytes(192 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var network = 0
+  loop {
+    if ((network < 25) == false) { break }
+    fill(residual.ptr as i32, 0, 2304 * 4)
+    var i = 2304
+    var node_id = 1
+    loop {
+      if ((node_id < 47) == false) { break }
+      if (node_id < 13) {
+        i32.store(residual.ptr as ref, 6 + (node_id * 19 + network * 23) % 37, ((node_id) * 4) as u32)
+      }
+      if (node_id > 34) {
+        i32.store(residual.ptr as ref, 9 + (node_id * 43 + network * 11) % 29, ((node_id * 48 + 47) * 4) as u32)
+      }
+      var target = node_id + 1
+      loop {
+        if ((target < 47) == false) { break }
+        if ((node_id * 31 + target * 19 + network * 11) % 83 < 11 || target == node_id + 1) {
+          i32.store(residual.ptr as ref, 1 + (node_id * 13 + target * 29 + network * 37) % 24, ((node_id * 48 + target) * 4) as u32)
+        }
+        target = target + 1
+        continue
+      }
+      node_id = node_id + 1
+      continue
+    }
+    var total = 0
+    var searching = 1
+    loop {
+      if ((searching > 0) == false) { break }
+      fill(parent_node.ptr as i32, -1, 48 * 4)
+      i = 48
+      i32.store(parent_node.ptr as ref, 0, ((0) * 4) as u32)
+      i32.store(queue.ptr as ref, 0, ((0) * 4) as u32)
+      var read_index = 0
+      var write_index = 1
+      loop {
+        if ((read_index < write_index && i32.load(parent_node.ptr as ref, ((47) * 4) as u32) < 0) == false) { break }
+        node_id = i32.load(queue.ptr as ref, ((read_index) * 4) as u32)
+        var target = 0
+        loop {
+          if ((target < 48) == false) { break }
+          if (i32.load(parent_node.ptr as ref, ((target) * 4) as u32) < 0 && i32.load(residual.ptr as ref, ((node_id * 48 + target) * 4) as u32) > 0) {
+            i32.store(parent_node.ptr as ref, node_id, ((target) * 4) as u32)
+            i32.store(queue.ptr as ref, target, ((write_index) * 4) as u32)
+            write_index = write_index + 1
+          }
+          target = target + 1
+          continue
+        }
+        read_index = read_index + 1
+        continue
+      }
+      if (i32.load(parent_node.ptr as ref, ((47) * 4) as u32) < 0) {
+        searching = 0
+      } else {
+        var water = 1000
+        node_id = 47
+        loop {
+          if ((node_id > 0) == false) { break }
+          var from_id = i32.load(parent_node.ptr as ref, ((node_id) * 4) as u32)
+          var capacity = i32.load(residual.ptr as ref, ((from_id * 48 + node_id) * 4) as u32)
+          if (capacity < water) {
+            water = capacity
+          }
+          node_id = from_id
+          continue
+        }
+        node_id = 47
+        loop {
+          if ((node_id > 0) == false) { break }
+          var from_id = i32.load(parent_node.ptr as ref, ((node_id) * 4) as u32)
+          var forward_index = from_id * 48 + node_id
+          var reverse_index = node_id * 48 + from_id
+          i32.store(residual.ptr as ref, i32.load(residual.ptr as ref, ((forward_index) * 4) as u32) - water, ((forward_index) * 4) as u32)
+          i32.store(residual.ptr as ref, i32.load(residual.ptr as ref, ((reverse_index) * 4) as u32) + water, ((reverse_index) * 4) as u32)
+          node_id = from_id
+          continue
+        }
+        total = total + water
+      }
+      continue
+    }
+    digest = mix(digest, total)
+    network = network + 1
+    continue
+  }
+  digest
+}

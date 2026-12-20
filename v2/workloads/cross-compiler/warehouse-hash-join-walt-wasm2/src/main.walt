@@ -1,0 +1,62 @@
+type ArrayTransfer = (i32, i32, i32) => void;
+import { fill: ArrayTransfer, copy: ArrayTransfer } from 'bulk';
+
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Build-side chaining and grouped fact/dimension aggregation with duplicate keys.
+const heads: i32[] = 0;
+const links: i32[] = 4096;
+const sku: i32[] = 16384;
+const price: i32[] = 28672;
+const totals: i32[] = 40960;
+const counts: i32[] = 41344;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let week: i32 = 0;
+  while (week < 18) {
+    fill(0, -1, 1024 * 4);
+    let i: i32 = 1024;
+    fill(40960, 0, 96 * 4);
+    fill(41344, 0, 96 * 4);
+    i = 96;
+    i = 0;
+    while (i < 3072) {
+      let key: i32 = (i * 853 + (i / 9) * 149 + week * 67) % 2707;
+      let slot: i32 = (key * 677) % 1024;
+      sku[i] = key;
+      price[i] = (i * 557 + week * 17) % 1909 + 1;
+      links[i] = heads[slot];
+      heads[slot] = i;
+      i = i + 1;
+    }
+    i = 0;
+    while (i < 8192) {
+      let key: i32 = (i * 619 + (i / 21) * 411 + week * 107) % 3019;
+      let quantity: i32 = ((i * 17) % 23) + 1;
+      let record: i32 = heads[(key * 677) % 1024];
+      let region: i32 = (i / 63) % 12;
+      while (record >= 0) {
+        if (sku[record] == key) {
+          let group: i32 = region * 8 + (record * 11 + week) % 8;
+          totals[group] = totals[group] + price[record] * quantity;
+          counts[group] = counts[group] + 1;
+        }
+        record = links[record];
+      }
+      i = i + 1;
+    }
+    i = 0;
+    while (i < 96) {
+      digest = mix(digest, totals[i]);
+      digest = mix(digest, counts[i]);
+      i = i + 1;
+    }
+    week = week + 1;
+  }
+  return digest;
+}

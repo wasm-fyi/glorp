@@ -1,0 +1,33 @@
+{
+  "name": "survey-polyline-decimation-ldc-working-set-wasm2",
+  "description": "Simplifies dense survey tracks by recursive splitting with an L1-scaled point-to-line error bound.",
+  "category": "Cross-Compiler Suites",
+  "language": "D",
+  "compiler": "LDC 1.43.0 and LLD 23.1.7 / native bulk-memory",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "survey-polyline-decimation",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10221755"
+  ],
+  "license": "MIT"
+}
