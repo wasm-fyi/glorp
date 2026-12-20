@@ -1,0 +1,51 @@
+{
+  "name": "first-fit-sector-allocation-haskell",
+  "description": "Allocates first-fit contiguous sectors for resized and deleted records on a bounded storage volume.",
+  "category": "Databases & Query Engines",
+  "language": "Haskell",
+  "compiler": "GHC 9.14.1.20261206 and Binaryen 130",
+  "backend_family": "ghc-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "ghc-cmm",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "complexity": "medium",
+  "wasm_version": "2.0",
+  "features": [
+    "simd128",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/WaterAllocation.hs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14245480"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "GHC",
+      "version": "9.14.1.20261206",
+      "repository": "https://gitlab.haskell.org/ghc/ghc",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "Haskell-ghc-9.14.1.20261206-LICENSE.txt",
+        "Haskell-base-4.22.1.0-LICENSE.txt",
+        "Haskell-ghc-bignum-1.4-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "Haskell containers",
+      "version": "0.8.1",
+      "repository": "https://github.com/haskell/containers",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "Haskell-containers-0.8.1-LICENSE.txt"
+      ]
+    }
+  ],
+  "derived_from_workload": "v1/databases/first-fit-sector-allocation-v",
+  "cross_compiler_group": "first-fit-sector-allocation"
+}

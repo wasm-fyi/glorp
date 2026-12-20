@@ -4,10 +4,10 @@ The macOS arm64 run verified the checked-in modules with V8 **16.2.67**, Wasmtim
 
 | Tier | Required validator | Required rejection | Passed | Failed |
 |---|---|---|---:|---:|
-| V1 | Wasm 1.0 | — | 4,060 | 0 |
-| V2 | Wasm 2.0 | Wasm 1.0 | 4,115 | 0 |
-| V3 | Wasm 3.0 | Wasm 2.0 | 4,157 | 0 |
-| **Total** | | | **12,332** | **0** |
+| V1 | Wasm 1.0 | — | 4,082 | 0 |
+| V2 | Wasm 2.0 | Wasm 1.0 | 4,189 | 0 |
+| V3 | Wasm 3.0 | Wasm 2.0 | 4,162 | 0 |
+| **Total** | | | **12,433** | **0** |
 
 The verifier checks that the original artifact is core Wasm and has zero imports. It invokes each benchmark twice in one instance per engine and compares the unsigned bit pattern of the returned `i32` or `i64` against both engines and the declared checksum. It renames WASI lifecycle exports on a temporary copy where necessary to keep Wasmtime's linker from treating a benchmark as a command. A Wasm start section still runs once per instance.
 
@@ -30,7 +30,7 @@ The initial expansion and the two balance batches before the parity goal passed 
 
 The [memory-stability report](memory-stability-report.json) records all 5,808 additions and their checkpoint evidence. Two Grain projects timed out under concurrent builds and passed serial retry on identical artifacts. The [rebuild report](expansion-rebuild-report.json) records 5,808 byte-identical clean builds. The manifest audit matched all 4,566 baseline entries against `a14d894a`, and the expansion inventory found no changes to baseline workload files.
 
-The [producer expansion report](producer-expansion-report.json) records the same-instance memory probes and byte-identical clean rebuilds for all 1,958 additions from the stock Go, V, Scala.js, Swift, Free Pascal, GHC, Wasocaml, Hoot, J2Wasm and .NET AOT batches. Every manifest entry from the published 10,374-workload baseline matched. The Hoot floorplan port passed its second memory probe at the CI timeout on an identical artifact.
+The [producer expansion report](producer-expansion-report.json) records the same-instance memory probes and byte-identical clean rebuilds for all 2,059 additions from the stock Go, V, Scala.js, Swift, Free Pascal, GHC, Wasocaml, Hoot, J2Wasm and .NET AOT batches. Every manifest entry from the published 10,374-workload baseline matched. The Hoot floorplan port passed its second memory probe at the CI timeout on an identical artifact.
 
 The [expansion inventory](scripts/tier-expansion-inventory.mjs) reports the new projects relative to the selected baseline. `node scripts/rebuild-expansion.mjs --baseline 0531a072b7e30bca6a6c034e005cfead71f88bcd -j 8` checks the new projects in fresh directories with the documented producer toolchains.
 

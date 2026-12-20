@@ -1,0 +1,51 @@
+{
+  "name": "pigment-separation-halftone-dotnet-aot",
+  "description": "Applies serpentine quantization and diffuses neighboring pigment errors across coarse scanned graphics.",
+  "category": "Cross-Compiler Suites",
+  "language": "C#",
+  "compiler": ".NET 11.0.101, Mono WASI AOT 11.0.1, WASI SDK 33.0, Binaryen 130",
+  "backend_family": "mono-aot-wasm",
+  "backend_kind": "llvm",
+  "intermediate_representation": "mono-ir-llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "pigment-separation-halftone",
+  "complexity": "medium",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Program.cs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9278641"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": ".NET runtime",
+      "version": "11.0.1",
+      "repository": "https://github.com/dotnet/runtime",
+      "license": "MIT",
+      "license_files": [
+        "DotNet-Runtime-LICENSE.txt",
+        "DotNet-Runtime-THIRD-PARTY-NOTICES.txt"
+      ]
+    },
+    {
+      "name": "wasi-libc",
+      "version": "161b3195fc25 (WASI SDK 33.0)",
+      "repository": "https://github.com/WebAssembly/wasi-libc",
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "license_files": [
+        "wasi-libc-LICENSE.txt",
+        "wasi-libc-LICENSE-APACHE.txt",
+        "wasi-libc-LICENSE-APACHE-LLVM.txt",
+        "wasi-libc-LICENSE-MIT.txt"
+      ]
+    }
+  ]
+}

@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T08:42:21.480Z",
-  "count": 4157,
-  "total_bytes": 158645463,
+  "generated_at": "2026-12-20T08:43:20.430Z",
+  "count": 4162,
+  "total_bytes": 158776513,
   "categories": [
     "audio",
     "bioinformatics",
@@ -105013,6 +105013,61 @@
       "sha256": "10075662a964849c0f16d5cc97b5577e4ba56e82dbd027bfeeb567740c554ff9"
     },
     {
+      "id": "dataprocessing/delivery-quantile-window-scalajs",
+      "name": "delivery-quantile-window-scalajs",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reports rolling delivery-time percentiles using a fixed-capacity ranked frequency index.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "derived_from_workload": "v1/dataprocessing/delivery-quantile-window-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/delivery-quantile-window-scalajs/out.wasm",
+      "source": "workloads/dataprocessing/delivery-quantile-window-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3066888"
+      ],
+      "license": "MIT",
+      "bytes": 42703,
+      "sha256": "f72de5283b7b15923eb6713b49261b3c0c9333944c7f0fc2a4e4b262c28f0aea"
+    },
+    {
       "id": "dataprocessing/depot-transfers-wasocaml",
       "name": "depot-transfers-wasocaml",
       "family": "dataprocessing",
@@ -106444,6 +106499,62 @@
       "license": "MIT",
       "bytes": 463,
       "sha256": "b26fccadc0b888388bbeb72f41364012edabf930c6c30cacbd9223a3424bea6a"
+    },
+    {
+      "id": "dataprocessing/subtitle-track-resolution-scalajs",
+      "name": "subtitle-track-resolution-scalajs",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Resolves overlapping subtitle cues by track priority and start time and records actual caption transitions.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "subtitle-track-resolution",
+      "derived_from_workload": "v1/dataprocessing/subtitle-track-resolution-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/subtitle-track-resolution-scalajs/out.wasm",
+      "source": "workloads/dataprocessing/subtitle-track-resolution-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12695949"
+      ],
+      "license": "MIT",
+      "bytes": 42708,
+      "sha256": "6e42a21356c85fe0fedd0d7febddda16e37006e736f8d87d49fe47abd9a1a93e"
     },
     {
       "id": "dataprocessing/subtitle-track-resolution-swift",
@@ -165467,6 +165578,59 @@
       "sha256": "ccb0c972c50d60a54ffe65431ed53e5857a11d95728cd5c516ff7ae7669468e5"
     },
     {
+      "id": "scientific/robust-slope-calibration-swift",
+      "name": "robust-slope-calibration-swift",
+      "family": "scientific",
+      "kind": "workload",
+      "category": "Scientific",
+      "description": "Calibrates noisy instrument readings by estimating median pairwise slopes and a robust intercept.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "robust-slope-calibration",
+      "derived_from_workload": "v1/scientific/robust-slope-calibration-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/scientific/robust-slope-calibration-swift/out.wasm",
+      "source": "workloads/scientific/robust-slope-calibration-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12559095"
+      ],
+      "license": "MIT",
+      "bytes": 1715,
+      "sha256": "6e335d3dd48312d4d120ac8c018c973ab0a9f94ecab1004431572649f1338901"
+    },
+    {
       "id": "scientific/rosenbrock-w-rodas4",
       "name": "rosenbrock-w-rodas4",
       "family": "scientific",
@@ -170216,6 +170380,115 @@
       "license": "MIT",
       "bytes": 451,
       "sha256": "ad894dcaeda3140d6998bda022d365fe041b5a4ecc0c7f18c9595ae9071fac02"
+    },
+    {
+      "id": "solvers/deadline-radio-scalajs",
+      "name": "deadline-radio-scalajs",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Schedules time-sliced radio transmissions by deadline, accounting for missed frames and preemptions.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "deadline-radio",
+      "derived_from_workload": "v1/solvers/deadline-radio-v",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/solvers/deadline-radio-scalajs/out.wasm",
+      "source": "workloads/solvers/deadline-radio-scalajs/src/main/scala/Application.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1638851"
+      ],
+      "license": "MIT",
+      "bytes": 42729,
+      "sha256": "9544adbce50b5c36fd22101e3b05d05b6cc8bd1ca9f47e0f01f492d18b7a3ba3"
+    },
+    {
+      "id": "solvers/deadline-radio-swift",
+      "name": "deadline-radio-swift",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Schedules time-sliced radio transmissions by deadline, accounting for missed frames and preemptions.",
+      "language": "Swift",
+      "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7",
+      "backend_family": "llvm-swift",
+      "backend_kind": "llvm",
+      "intermediate_representation": "swift-sil-llvm-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "deadline-radio",
+      "derived_from_workload": "v1/solvers/deadline-radio-v",
+      "upstream": [
+        {
+          "name": "Swift",
+          "version": "6.3.3",
+          "repository": "https://github.com/swiftlang/swift",
+          "license": "Apache-2.0 with Swift Runtime Library Exception",
+          "license_files": [
+            "Swift-LICENSE.txt"
+          ]
+        },
+        {
+          "name": "LLVM compiler-rt",
+          "version": "23.1.7",
+          "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "license_files": [
+            "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "memory64"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/solvers/deadline-radio-swift/out.wasm",
+      "source": "workloads/solvers/deadline-radio-swift/src/Benchmark.swift",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1638851"
+      ],
+      "license": "MIT",
+      "bytes": 1195,
+      "sha256": "4ca60d29db47768c2f850749d1b09e0b1f1f8c565f6c84c5fb2e53e83998ae4f"
     },
     {
       "id": "solvers/deadline-radio-wasocaml",
