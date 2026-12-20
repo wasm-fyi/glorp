@@ -1,0 +1,140 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.
+image: ptr i32 = 0
+lifting: ptr i32 = 4096
+benchmark: fn () i32 {
+  digest: i32 = 0
+  tile: i32 = 0
+  pos: i32 = 0
+  y: i32 = 0
+  x: i32 = 0
+  span: i32 = 0
+  axis: i32 = 0
+  scan: i32 = 0
+  starting: i32 = 0
+  stride: i32 = 0
+  pair: i32 = 0
+  half: i32 = 0
+  p: i32 = 0
+  a: i32 = 0
+  d: i32 = 0
+  pixel: i32 = 0
+  detail: i32 = 0
+  avg: i32 = 0
+  digest = 17
+  tile = 0
+  loop {
+    if ((tile < 28) == 0) break
+    pos = 0
+    loop {
+      if ((pos < 4096) == 0) break
+      y = pos / 64
+      x = pos % 64
+      image[pos] = (x * 13 + y * 17 + (x / 9) * (y / 13) * 71 + tile * 19) % 257 + (x * y * 31 + tile) % 23
+      pos = pos + 1
+    }
+    span = 64
+    loop {
+      if ((span > 8) == 0) break
+      axis = 0
+      loop {
+        if ((axis < 2) == 0) break
+        scan = 0
+        loop {
+          if ((scan < span) == 0) break
+          starting = scan * 64
+          stride = 1
+          if (axis == 1) {
+            starting = scan
+            stride = 64
+          }
+          pair = 0
+          half = span / 2
+          loop {
+            if ((pair < half) == 0) break
+            p = starting + pair * 2 * stride
+            a = image[p]
+            d = image[p + stride] - a
+            lifting[pair] = a + d / 2
+            lifting[pair + half] = d
+            pair = pair + 1
+          }
+          pixel = 0
+          loop {
+            if ((pixel < span) == 0) break
+            image[starting + pixel * stride] = lifting[pixel]
+            pixel = pixel + 1
+          }
+          scan = scan + 1
+        }
+        axis = axis + 1
+      }
+      span = span / 2
+    }
+    pos = 0
+    loop {
+      if ((pos < 4096) == 0) break
+      if (pos / 64 >= 8 or pos % 64 >= 8) {
+        detail = image[pos]
+        if (detail > -13 and detail < 13) {
+          image[pos] = 0
+        }
+      }
+      pos = pos + 1
+    }
+    span = 16
+    loop {
+      if ((span <= 64) == 0) break
+      axis = 0
+      loop {
+        if ((axis < 2) == 0) break
+        scan = 0
+        loop {
+          if ((scan < span) == 0) break
+          starting = scan
+          stride = 64
+          if (axis == 1) {
+            starting = scan * 64
+            stride = 1
+          }
+          pair = 0
+          half = span / 2
+          loop {
+            if ((pair < half) == 0) break
+            avg = image[starting + pair * stride]
+            d = image[starting + (pair + half) * stride]
+            a = avg - d / 2
+            lifting[2 * pair] = a
+            lifting[2 * pair + 1] = a + d
+            pair = pair + 1
+          }
+          pixel = 0
+          loop {
+            if ((pixel < span) == 0) break
+            image[starting + pixel * stride] = lifting[pixel]
+            pixel = pixel + 1
+          }
+          scan = scan + 1
+        }
+        axis = axis + 1
+      }
+      span = span * 2
+    }
+    pos = 0
+    loop {
+      if ((pos < 4096) == 0) break
+      digest = mix(digest, image[pos] + 1024)
+      pos = pos + 1
+    }
+    tile = tile + 1
+  }
+  return digest
+}
+
+export benchmark

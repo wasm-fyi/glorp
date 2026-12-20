@@ -1,0 +1,66 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Computes minimum interchange costs for every pair of stops across commuter timetable snapshots.
+val interchange = bytes(16384 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var snapshot = 0
+  loop {
+    if ((snapshot < 16) == false) { break }
+    var pos = 0
+    loop {
+      if ((pos < 4096) == false) { break }
+      var origin = pos / 64
+      var destination = pos % 64
+      var weight = 8192
+      if (origin == destination) {
+        weight = 0
+      } else if ((origin * 17 + destination * 31 + snapshot * 13) % 97 < 10) {
+        weight = 1 + (pos * 29 + snapshot * 43) % 149
+      } else if (destination == (origin + 1) % 64) {
+        weight = 8 + (origin + snapshot) % 23
+      }
+      i32.store(interchange.ptr as ref, weight, ((pos) * 4) as u32)
+      pos = pos + 1
+      continue
+    }
+    var via = 0
+    loop {
+      if ((via < 64) == false) { break }
+      var origin = 0
+      loop {
+        if ((origin < 64) == false) { break }
+        var first_leg = i32.load(interchange.ptr as ref, ((origin * 64 + via) * 4) as u32)
+        var destination = 0
+        loop {
+          if ((destination < 64) == false) { break }
+          pos = origin * 64 + destination
+          var cost = first_leg + i32.load(interchange.ptr as ref, ((via * 64 + destination) * 4) as u32)
+          if (cost < i32.load(interchange.ptr as ref, ((pos) * 4) as u32)) {
+            i32.store(interchange.ptr as ref, cost, ((pos) * 4) as u32)
+          }
+          destination = destination + 1
+          continue
+        }
+        origin = origin + 1
+        continue
+      }
+      via = via + 1
+      continue
+    }
+    pos = 0
+    loop {
+      if ((pos < 4096) == false) { break }
+      digest = mix(digest, i32.load(interchange.ptr as ref, ((pos) * 4) as u32))
+      pos = pos + 1
+      continue
+    }
+    snapshot = snapshot + 1
+    continue
+  }
+  digest
+}

@@ -1,0 +1,114 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Applies sparse normal equations with row weights and regularization to successive reconstruction frames.
+column_index: ptr i32 = 0
+matrix_entry: ptr i32 = 5120
+row_starts: ptr i32 = 10240
+projection: ptr i32 = 10881
+estimate: ptr i32 = 11521
+gradient: ptr i32 = 12033
+benchmark: fn () i32 {
+  digest: i32 = 0
+  frame: i32 = 0
+  row: i32 = 0
+  used: i32 = 0
+  count: i32 = 0
+  entry: i32 = 0
+  column: i32 = 0
+  iteration: i32 = 0
+  end_row: i32 = 0
+  s: i32 = 0
+  corrected: i32 = 0
+  digest = 17
+  frame = 0
+  loop {
+    if ((frame < 18) == 0) break
+    row = 0
+    used = 0
+    loop {
+      if ((row < 640) == 0) break
+      row_starts[row] = used
+      count = 2 + (row * 19 + frame * 11) % 7
+      entry = 0
+      loop {
+        if ((entry < count) == 0) break
+        column_index[used] = (row * 17 + entry * entry * 23 + frame * 7) % 512
+        matrix_entry[used] = 1 + (row * 13 + entry * 29 + frame) % 11
+        used = used + 1
+        entry = entry + 1
+      }
+      projection[row] = 0
+      row = row + 1
+    }
+    row_starts[640] = used
+    column = 0
+    loop {
+      if ((column < 512) == 0) break
+      estimate[column] = (column * 97 + frame * 19) % 251
+      gradient[column] = 0
+      column = column + 1
+    }
+    iteration = 0
+    loop {
+      if ((iteration < 24) == 0) break
+      row = 0
+      loop {
+        if ((row < 640) == 0) break
+        entry = row_starts[row]
+        end_row = row_starts[row + 1]
+        s = 0
+        loop {
+          if ((entry < end_row) == 0) break
+          column = column_index[entry]
+          s = s + matrix_entry[entry] * estimate[column]
+          entry = entry + 1
+        }
+        projection[row] = s * (1 + row % 5)
+        row = row + 1
+      }
+      row = 0
+      loop {
+        if ((row < 640) == 0) break
+        entry = row_starts[row]
+        end_row = row_starts[row + 1]
+        loop {
+          if ((entry < end_row) == 0) break
+          column = column_index[entry]
+          gradient[column] = gradient[column] + matrix_entry[entry] * projection[row]
+          entry = entry + 1
+        }
+        row = row + 1
+      }
+      column = 0
+      loop {
+        if ((column < 512) == 0) break
+        corrected = gradient[column] + 97 * estimate[column]
+        estimate[column] = (corrected / 37 + column * 17) % 251
+        gradient[column] = 0
+        column = column + 1
+      }
+      iteration = iteration + 1
+    }
+    column = 0
+    loop {
+      if ((column < 512) == 0) break
+      digest = mix(digest, estimate[column])
+      column = column + 1
+    }
+    row = 0
+    loop {
+      if ((row < 640) == 0) break
+      digest = mix(digest, projection[row])
+      row = row + 1
+    }
+    frame = frame + 1
+  }
+  return digest
+}
+
+export benchmark

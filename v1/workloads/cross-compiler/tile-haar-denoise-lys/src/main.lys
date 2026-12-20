@@ -1,0 +1,133 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.
+val image = bytes(16384 as u32)
+val lifting = bytes(256 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var tile = 0
+  loop {
+    if ((tile < 28) == false) { break }
+    var pos = 0
+    loop {
+      if ((pos < 4096) == false) { break }
+      var y = pos / 64
+      var x = pos % 64
+      i32.store(image.ptr as ref, (x * 13 + y * 17 + (x / 9) * (y / 13) * 71 + tile * 19) % 257 + (x * y * 31 + tile) % 23, ((pos) * 4) as u32)
+      pos = pos + 1
+      continue
+    }
+    var span = 64
+    loop {
+      if ((span > 8) == false) { break }
+      var axis = 0
+      loop {
+        if ((axis < 2) == false) { break }
+        var scan = 0
+        loop {
+          if ((scan < span) == false) { break }
+          var starting = scan * 64
+          var stride = 1
+          if (axis == 1) {
+            starting = scan
+            stride = 64
+          }
+          var pair = 0
+          var half = span / 2
+          loop {
+            if ((pair < half) == false) { break }
+            var p = starting + pair * 2 * stride
+            var a = i32.load(image.ptr as ref, ((p) * 4) as u32)
+            var d = i32.load(image.ptr as ref, ((p + stride) * 4) as u32) - a
+            i32.store(lifting.ptr as ref, a + d / 2, ((pair) * 4) as u32)
+            i32.store(lifting.ptr as ref, d, ((pair + half) * 4) as u32)
+            pair = pair + 1
+            continue
+          }
+          var pixel = 0
+          loop {
+            if ((pixel < span) == false) { break }
+            i32.store(image.ptr as ref, i32.load(lifting.ptr as ref, ((pixel) * 4) as u32), ((starting + pixel * stride) * 4) as u32)
+            pixel = pixel + 1
+            continue
+          }
+          scan = scan + 1
+          continue
+        }
+        axis = axis + 1
+        continue
+      }
+      span = span / 2
+      continue
+    }
+    pos = 0
+    loop {
+      if ((pos < 4096) == false) { break }
+      if (pos / 64 >= 8 || pos % 64 >= 8) {
+        var detail = i32.load(image.ptr as ref, ((pos) * 4) as u32)
+        if (detail > -13 && detail < 13) {
+          i32.store(image.ptr as ref, 0, ((pos) * 4) as u32)
+        }
+      }
+      pos = pos + 1
+      continue
+    }
+    span = 16
+    loop {
+      if ((span <= 64) == false) { break }
+      var axis = 0
+      loop {
+        if ((axis < 2) == false) { break }
+        var scan = 0
+        loop {
+          if ((scan < span) == false) { break }
+          var starting = scan
+          var stride = 64
+          if (axis == 1) {
+            starting = scan * 64
+            stride = 1
+          }
+          var pair = 0
+          var half = span / 2
+          loop {
+            if ((pair < half) == false) { break }
+            var avg = i32.load(image.ptr as ref, ((starting + pair * stride) * 4) as u32)
+            var d = i32.load(image.ptr as ref, ((starting + (pair + half) * stride) * 4) as u32)
+            var a = avg - d / 2
+            i32.store(lifting.ptr as ref, a, ((2 * pair) * 4) as u32)
+            i32.store(lifting.ptr as ref, a + d, ((2 * pair + 1) * 4) as u32)
+            pair = pair + 1
+            continue
+          }
+          var pixel = 0
+          loop {
+            if ((pixel < span) == false) { break }
+            i32.store(image.ptr as ref, i32.load(lifting.ptr as ref, ((pixel) * 4) as u32), ((starting + pixel * stride) * 4) as u32)
+            pixel = pixel + 1
+            continue
+          }
+          scan = scan + 1
+          continue
+        }
+        axis = axis + 1
+        continue
+      }
+      span = span * 2
+      continue
+    }
+    pos = 0
+    loop {
+      if ((pos < 4096) == false) { break }
+      digest = mix(digest, i32.load(image.ptr as ref, ((pos) * 4) as u32) + 1024)
+      pos = pos + 1
+      continue
+    }
+    tile = tile + 1
+    continue
+  }
+  digest
+}

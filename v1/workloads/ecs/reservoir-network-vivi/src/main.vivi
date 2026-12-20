@@ -1,0 +1,86 @@
+// Simulates staged runoff and downstream releases in a directed watershed.
+component Basin {
+    identifier: i32
+    receiver: i32
+    slope: i32
+}
+component Reservoir {
+    stored: i32
+    capacity: i32
+    gate: i32
+}
+component Gauge {
+    exported: i32
+    overflow: i32
+}
+
+global tick_index: i32 = 0
+global checksum: i32 = 17
+
+system OpenBasins {
+    let i: i32 = 0
+    while i < 1536 {
+        spawn {
+            Basin { identifier: i, receiver: (i * 29 + 17) % 1536, slope: 1 + i % 9 }
+            Reservoir { stored: 14 + (i * 11) % 95, capacity: 130 + (i * 17) % 113, gate: 7 + i % 19 }
+            Gauge { exported: 0, overflow: 0 }
+        }
+        i = i + 1
+    }
+}
+
+system ClearReceipts {
+    checksum = 17 + tick_index
+    let i: i32 = 0
+    while i < 1536 {
+        mem_store_i32(1048580 + i * 4, 0)
+        i = i + 1
+    }
+}
+
+system ReleaseWater {
+    query { read Basin, write Reservoir, write Gauge }
+    each(basin: Basin, storage: Reservoir, gauge: Gauge) {
+        let rain: i32 = (tick_index * 13 + basin.identifier * 19 + (basin.identifier / 17) * 7) % 41
+        let evaporation: i32 = (basin.identifier + tick_index) % 5
+        storage.stored = storage.stored + rain
+        if storage.stored >= evaporation {
+            storage.stored = storage.stored - evaporation
+        } else {
+            storage.stored = 0
+        }
+        let transfer: i32 = 0
+        if storage.stored > storage.capacity {
+            transfer = storage.stored - storage.capacity
+            gauge.overflow = gauge.overflow + transfer
+        }
+        if storage.stored > storage.capacity / 2 {
+            transfer = transfer + storage.gate + basin.slope
+        }
+        storage.stored = storage.stored - transfer
+        if basin.identifier % 23 == 0 {
+            gauge.exported = gauge.exported + transfer
+        } else {
+            let outlet: i32 = 1048580 + basin.receiver * 4
+            mem_store_i32(outlet, mem_load_i32(outlet) + transfer)
+        }
+    }
+}
+
+system ReceiveWater {
+    query { read Basin, write Reservoir, read Gauge }
+    each(basin: Basin, storage: Reservoir, gauge: Gauge) {
+        storage.stored = storage.stored + mem_load_i32(1048580 + basin.identifier * 4)
+        checksum = (checksum * 31 + storage.stored * 5 + gauge.exported * 7 + gauge.overflow * 3) % 16777213
+    }
+}
+
+system RecordGauges {
+    mem_store_i32(1048576, checksum)
+    tick_index = tick_index + 1
+}
+
+world Watershed {
+    init { OpenBasins }
+    systems { ClearReceipts, ReleaseWater, ReceiveWater, RecordGauges }
+}

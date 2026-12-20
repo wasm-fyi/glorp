@@ -1,0 +1,80 @@
+default_memory 9 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds a counted radix trie for inventory label collation and answers observed-prefix queries.
+children: ptr i32 = 0
+counts: ptr i32 = 131072
+letters: ptr i32 = 139264
+benchmark: fn () i32 {
+  digest: i32 = 0
+  depot: i32 = 0
+  pos: i32 = 0
+  item: i32 = 0
+  next_node: i32 = 0
+  length: i32 = 0
+  symbol: i32 = 0
+  node_id: i32 = 0
+  edge: i32 = 0
+  child: i32 = 0
+  digest = 17
+  depot = 0
+  loop {
+    if ((depot < 12) == 0) break
+    pos = 0
+    loop {
+      if ((pos < 131072) == 0) break
+      children[pos] = 0
+      pos = pos + 1
+    }
+    item = 0
+    next_node = 1
+    loop {
+      if ((item < 512) == 0) break
+      length = 5 + (item * 17 + depot) % 8
+      pos = 0
+      loop {
+        if ((pos < length) == 0) break
+        symbol = ((item / 11) * (pos + 7) * 13 + item * (19 + pos) + depot * 5) % 16
+        if (pos < 3) {
+          symbol = ((item / 19) * (pos + 7) + depot * 3) % 16
+        }
+        letters[pos] = symbol
+        pos = pos + 1
+      }
+      node_id = 0
+      pos = 0
+      loop {
+        if ((pos < length) == 0) break
+        edge = node_id * 16 + letters[pos]
+        child = children[edge]
+        if (child == 0) {
+          child = next_node
+          next_node = next_node + 1
+          children[edge] = child
+          counts[child] = 0
+        }
+        counts[child] = counts[child] + 1
+        node_id = child
+        pos = pos + 1
+      }
+      node_id = 0
+      pos = 0
+      loop {
+        if ((pos < length - 2) == 0) break
+        node_id = children[node_id * 16 + letters[pos]]
+        digest = mix(digest, counts[node_id])
+        pos = pos + 1
+      }
+      item = item + 1
+    }
+    digest = mix(digest, next_node)
+    depot = depot + 1
+  }
+  return digest
+}
+
+export benchmark

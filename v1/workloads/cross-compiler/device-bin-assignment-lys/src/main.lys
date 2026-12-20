@@ -1,0 +1,118 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials.
+val cost_matrix = bytes(16900 as u32)
+val row_potential = bytes(260 as u32)
+val col_potential = bytes(260 as u32)
+val assignment = bytes(260 as u32)
+val predecessor = bytes(260 as u32)
+val best_slack = bytes(260 as u32)
+val visited = bytes(260 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var shift_id = 0
+  loop {
+    if ((shift_id < 22) == false) { break }
+    var row = 0
+    loop {
+      if ((row <= 64) == false) { break }
+      i32.store(assignment.ptr as ref, 0, ((row) * 4) as u32)
+      i32.store(row_potential.ptr as ref, 0, ((row) * 4) as u32)
+      i32.store(col_potential.ptr as ref, 0, ((row) * 4) as u32)
+      var col = 1
+      loop {
+        if ((col <= 64) == false) { break }
+        var distance = row - col
+        var congestion = (row * 19 + col * 31 + shift_id * 13) % 103
+        i32.store(cost_matrix.ptr as ref, distance * distance + congestion + (row * col + shift_id) % 127, ((row * 65 + col) * 4) as u32)
+        col = col + 1
+        continue
+      }
+      row = row + 1
+      continue
+    }
+    row = 1
+    loop {
+      if ((row <= 64) == false) { break }
+      i32.store(assignment.ptr as ref, row, ((0) * 4) as u32)
+      var cursor = 0
+      var col = 0
+      loop {
+        if ((col <= 64) == false) { break }
+        i32.store(visited.ptr as ref, 0, ((col) * 4) as u32)
+        i32.store(best_slack.ptr as ref, 1000000, ((col) * 4) as u32)
+        col = col + 1
+        continue
+      }
+      var searching = 1
+      loop {
+        if ((searching > 0) == false) { break }
+        i32.store(visited.ptr as ref, 1, ((cursor) * 4) as u32)
+        var candidate_row = i32.load(assignment.ptr as ref, ((cursor) * 4) as u32)
+        var increment = 1000000
+        var next_cursor = 0
+        col = 1
+        loop {
+          if ((col <= 64) == false) { break }
+          if (i32.load(visited.ptr as ref, ((col) * 4) as u32) == 0) {
+            var reduced = i32.load(cost_matrix.ptr as ref, ((candidate_row * 65 + col) * 4) as u32) - i32.load(row_potential.ptr as ref, ((candidate_row) * 4) as u32) - i32.load(col_potential.ptr as ref, ((col) * 4) as u32)
+            if (reduced < i32.load(best_slack.ptr as ref, ((col) * 4) as u32)) {
+              i32.store(best_slack.ptr as ref, reduced, ((col) * 4) as u32)
+              i32.store(predecessor.ptr as ref, cursor, ((col) * 4) as u32)
+            }
+            if (i32.load(best_slack.ptr as ref, ((col) * 4) as u32) < increment) {
+              increment = i32.load(best_slack.ptr as ref, ((col) * 4) as u32)
+              next_cursor = col
+            }
+          }
+          col = col + 1
+          continue
+        }
+        col = 0
+        loop {
+          if ((col <= 64) == false) { break }
+          if (i32.load(visited.ptr as ref, ((col) * 4) as u32) > 0) {
+            var assigned_row = i32.load(assignment.ptr as ref, ((col) * 4) as u32)
+            i32.store(row_potential.ptr as ref, i32.load(row_potential.ptr as ref, ((assigned_row) * 4) as u32) + increment, ((assigned_row) * 4) as u32)
+            i32.store(col_potential.ptr as ref, i32.load(col_potential.ptr as ref, ((col) * 4) as u32) - increment, ((col) * 4) as u32)
+          } else {
+            i32.store(best_slack.ptr as ref, i32.load(best_slack.ptr as ref, ((col) * 4) as u32) - increment, ((col) * 4) as u32)
+          }
+          col = col + 1
+          continue
+        }
+        cursor = next_cursor
+        if (i32.load(assignment.ptr as ref, ((cursor) * 4) as u32) == 0) {
+          searching = 0
+        }
+        continue
+      }
+      loop {
+        if ((cursor > 0) == false) { break }
+        var previous_col = i32.load(predecessor.ptr as ref, ((cursor) * 4) as u32)
+        i32.store(assignment.ptr as ref, i32.load(assignment.ptr as ref, ((previous_col) * 4) as u32), ((cursor) * 4) as u32)
+        cursor = previous_col
+        continue
+      }
+      row = row + 1
+      continue
+    }
+    var col = 1
+    var total = 0
+    loop {
+      if ((col <= 64) == false) { break }
+      row = i32.load(assignment.ptr as ref, ((col) * 4) as u32)
+      total = total + i32.load(cost_matrix.ptr as ref, ((row * 65 + col) * 4) as u32)
+      col = col + 1
+      continue
+    }
+    digest = mix(digest, total)
+    shift_id = shift_id + 1
+    continue
+  }
+  digest
+}

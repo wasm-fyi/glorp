@@ -1,0 +1,97 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials.
+global mut cost_matrix: Array<i32> = Array::<i32>::new(4225);
+global mut row_potential: Array<i32> = Array::<i32>::new(65);
+global mut col_potential: Array<i32> = Array::<i32>::new(65);
+global mut assignment: Array<i32> = Array::<i32>::new(65);
+global mut predecessor: Array<i32> = Array::<i32>::new(65);
+global mut best_slack: Array<i32> = Array::<i32>::new(65);
+global mut visited: Array<i32> = Array::<i32>::new(65);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut shift_id = 0;
+  while (shift_id < 22) {
+    let mut row = 0;
+    while (row <= 64) {
+      assignment.set(row, 0);
+      row_potential.set(row, 0);
+      col_potential.set(row, 0);
+      let mut col = 1;
+      while (col <= 64) {
+        let mut distance = row - col;
+        let mut congestion = (row * 19 + col * 31 + shift_id * 13) % 103;
+        cost_matrix.set(row * 65 + col, distance * distance + congestion + (row * col + shift_id) % 127);
+        col = col + 1;
+      }
+      row = row + 1;
+    }
+    row = 1;
+    while (row <= 64) {
+      assignment.set(0, row);
+      let mut cursor = 0;
+      let mut col = 0;
+      while (col <= 64) {
+        visited.set(col, 0);
+        best_slack.set(col, 1000000);
+        col = col + 1;
+      }
+      let mut searching = 1;
+      while (searching > 0) {
+        visited.set(cursor, 1);
+        let mut candidate_row = assignment[cursor];
+        let mut increment = 1000000;
+        let mut next_cursor = 0;
+        col = 1;
+        while (col <= 64) {
+          if (visited[col] == 0) {
+            let mut reduced = cost_matrix[candidate_row * 65 + col] - row_potential[candidate_row] - col_potential[col];
+            if (reduced < best_slack[col]) {
+              best_slack.set(col, reduced);
+              predecessor.set(col, cursor);
+            }
+            if (best_slack[col] < increment) {
+              increment = best_slack[col];
+              next_cursor = col;
+            }
+          }
+          col = col + 1;
+        }
+        col = 0;
+        while (col <= 64) {
+          if (visited[col] > 0) {
+            let mut assigned_row = assignment[col];
+            row_potential.set(assigned_row, row_potential[assigned_row] + increment);
+            col_potential.set(col, col_potential[col] - increment);
+          } else {
+            best_slack.set(col, best_slack[col] - increment);
+          }
+          col = col + 1;
+        }
+        cursor = next_cursor;
+        if (assignment[cursor] == 0) {
+          searching = 0;
+        }
+      }
+      while (cursor > 0) {
+        let mut previous_col = predecessor[cursor];
+        assignment.set(cursor, assignment[previous_col]);
+        cursor = previous_col;
+      }
+      row = row + 1;
+    }
+    let mut col = 1;
+    let mut total = 0;
+    while (col <= 64) {
+      row = assignment[col];
+      total = total + cost_matrix[row * 65 + col];
+      col = col + 1;
+    }
+    digest = mix(digest, total);
+    shift_id = shift_id + 1;
+  }
+  return digest;
+}

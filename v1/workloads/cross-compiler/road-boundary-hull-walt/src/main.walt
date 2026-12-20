@@ -1,0 +1,82 @@
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points.
+const x_values: i32[] = 0;
+const y_values: i32[] = 3072;
+const bucket_head: i32[] = 6144;
+const bucket_next: i32[] = 10240;
+const hull_stack: i32[] = 13316;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let parcel: i32 = 0;
+  while (parcel < 26) {
+    let x: i32 = 0;
+    while (x < 1024) {
+      bucket_head[x] = 0;
+      x = x + 1;
+    }
+    let point: i32 = 1;
+    while (point <= 768) {
+      x = (point * 89 + parcel * 31) % 1024;
+      bucket_next[point] = bucket_head[x];
+      bucket_head[x] = point;
+      point = point + 1;
+    }
+    x = 0;
+    point = 0;
+    while (x < 1024) {
+      let candidate: i32 = bucket_head[x];
+      if (candidate > 0) {
+        x_values[point] = x;
+        y_values[point] = (candidate * 83 + (candidate / 17) * 59 + parcel * 23) % 1024;
+        point = point + 1;
+      }
+      x = x + 1;
+    }
+    let used: i32 = 0;
+    let pass_id: i32 = 0;
+    while (pass_id < 2) {
+      let c: i32 = 0;
+      let threshold: i32 = used;
+      while (c < point) {
+        let i: i32 = c;
+        if (pass_id > 0) {
+          i = point - c - 1;
+        }
+        let dropping: i32 = 1;
+        while (used >= threshold + 2 && dropping > 0) {
+          let a: i32 = hull_stack[used - 2];
+          let b: i32 = hull_stack[used - 1];
+          let turn: i32 = (x_values[b] - x_values[a]) * (y_values[i] - y_values[a]) - (y_values[b] - y_values[a]) * (x_values[i] - x_values[a]);
+          if (turn <= 0) {
+            used = used - 1;
+          } else {
+            dropping = 0;
+          }
+        }
+        hull_stack[used] = i;
+        used = used + 1;
+        c = c + 1;
+      }
+      used = used - 1;
+      pass_id = pass_id + 1;
+    }
+    let i: i32 = 0;
+    let area2: i32 = 0;
+    while (i < used) {
+      let current: i32 = hull_stack[i];
+      let successor: i32 = hull_stack[(i + 1) % used];
+      area2 = area2 + x_values[current] * y_values[successor] - y_values[current] * x_values[successor];
+      i = i + 1;
+    }
+    digest = mix(digest, used);
+    digest = mix(digest, area2);
+    parcel = parcel + 1;
+  }
+  return digest;
+}

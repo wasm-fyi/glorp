@@ -1,0 +1,97 @@
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.
+const vertices_x: i32[] = 0;
+const vertices_y: i32[] = 80;
+const crossings: i32[] = 160;
+const coverage: i32[] = 240;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let glyph: i32 = 0;
+  while (glyph < 48) {
+    let vertex: i32 = 0;
+    while (vertex < 20) {
+      let x: i32 = 18 + ((vertex * 37 + glyph * 17) % 29);
+      let y: i32 = 8 + ((vertex * 73 + glyph * 23) % 112);
+      if (vertex % 10 >= 5) {
+        x = 102 - x;
+      }
+      vertices_x[vertex] = x;
+      vertices_y[vertex] = y;
+      vertex = vertex + 1;
+    }
+    let row: i32 = 0;
+    while (row < 64) {
+      let col: i32 = 0;
+      while (col < 64) {
+        coverage[col] = 0;
+        col = col + 1;
+      }
+      let subpixel: i32 = 0;
+      while (subpixel < 2) {
+        let position: i32 = 2 * row + subpixel;
+        let n: i32 = 0;
+        vertex = 0;
+        while (vertex < 20) {
+          let next_vertex: i32 = vertex + 1;
+          if (vertex % 10 == 9) {
+            next_vertex = vertex - 9;
+          }
+          let low: i32 = vertex;
+          let high: i32 = next_vertex;
+          if (vertices_y[low] > vertices_y[high]) {
+            low = next_vertex;
+            high = vertex;
+          }
+          let y_low: i32 = vertices_y[low];
+          let y_high: i32 = vertices_y[high];
+          if (position >= y_low && position < y_high) {
+            let x_low: i32 = vertices_x[low];
+            let x_high: i32 = vertices_x[high];
+            let dy: i32 = y_high - y_low;
+            let numerator: i32 = x_low * (y_high - position) + x_high * (position - y_low);
+            let crossing: i32 = numerator / dy;
+            let slot: i32 = n;
+            let moving: i32 = 1;
+            while (slot > 0 && moving > 0) {
+              if (crossings[slot - 1] > crossing) {
+                crossings[slot] = crossings[slot - 1];
+                slot = slot - 1;
+              } else {
+                moving = 0;
+              }
+            }
+            crossings[slot] = crossing;
+            n = n + 1;
+          }
+          vertex = vertex + 1;
+        }
+        let pair_index: i32 = 0;
+        while (pair_index + 1 < n) {
+          let px: i32 = crossings[pair_index];
+          let stop: i32 = crossings[pair_index + 1];
+          while (px < stop) {
+            col = px / 2;
+            coverage[col] = coverage[col] + 1;
+            px = px + 1;
+          }
+          pair_index = pair_index + 2;
+        }
+        subpixel = subpixel + 1;
+      }
+      col = 0;
+      while (col < 64) {
+        digest = mix(digest, coverage[col]);
+        col = col + 1;
+      }
+      row = row + 1;
+    }
+    glyph = glyph + 1;
+  }
+  return digest;
+}

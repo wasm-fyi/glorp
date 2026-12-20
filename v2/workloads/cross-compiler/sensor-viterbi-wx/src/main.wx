@@ -1,0 +1,89 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.
+const previous_cost_base: u32 = 0;
+const step_cost_base: u32 = 32;
+const backtrace_base: u32 = 64;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut session: i32 = 0;
+  loop {
+    if (!(session < 16)) { break };
+    local mut state: i32 = 0;
+    loop {
+      if (!(state < 8)) { break };
+      scratch_cell(previous_cost_base, state).* = ((state + session) % 8) * 17;
+      state = state + 1;
+    };
+    local mut tick: i32 = 0;
+    loop {
+      if (!(tick < 1536)) { break };
+      local mut hidden: i32 = (tick / 21 + session + (tick / 93) * 5) % 8;
+      local mut observed: i32 = (hidden * 13 + 5 + (tick * 19 + session * 7) % 11) % 37;
+      if (tick % 19 < 3) {
+        observed = (tick * 31 + session * 13) % 37;
+      };
+      state = 0;
+      loop {
+        if (!(state < 8)) { break };
+        local mut emission: i32 = observed - (state * 13 + 10) % 37;
+        local mut choice: i32 = 0;
+        local mut best: i32 = 10000000;
+        local mut prior: i32 = 0;
+        loop {
+          if (!(prior < 8)) { break };
+          local mut change: i32 = (8 + state - prior) % 8;
+          local mut cost: i32 = scratch_cell(previous_cost_base, prior).* + change * change + 3;
+          if (change == 7) {
+            cost = scratch_cell(previous_cost_base, prior).* + 6;
+          };
+          if (cost < best) {
+            best = cost;
+            choice = prior;
+          };
+          prior = prior + 1;
+        };
+        scratch_cell(step_cost_base, state).* = best + emission * emission;
+        scratch_cell(backtrace_base, tick * 8 + state).* = choice;
+        state = state + 1;
+      };
+      state = 0;
+      loop {
+        if (!(state < 8)) { break };
+        scratch_cell(previous_cost_base, state).* = scratch_cell(step_cost_base, state).*;
+        state = state + 1;
+      };
+      tick = tick + 1;
+    };
+    local mut best_state: i32 = 0;
+    state = 1;
+    loop {
+      if (!(state < 8)) { break };
+      if (scratch_cell(previous_cost_base, state).* < scratch_cell(previous_cost_base, best_state).*) {
+        best_state = state;
+      };
+      state = state + 1;
+    };
+    digest = mix(digest, scratch_cell(previous_cost_base, best_state).*);
+    loop {
+      if (!(tick > 0)) { break };
+      tick = tick - 1;
+      digest = mix(digest, best_state);
+      best_state = scratch_cell(backtrace_base, tick * 8 + best_state).*;
+    };
+    session = session + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

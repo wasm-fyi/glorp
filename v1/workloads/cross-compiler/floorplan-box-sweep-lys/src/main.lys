@@ -1,0 +1,98 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Counts intersecting service zones in building plans with bucketed start events and an active box set.
+val head_at = bytes(1024 as u32)
+val next_box = bytes(4100 as u32)
+val right_edge = bytes(4100 as u32)
+val top_edge = bytes(4100 as u32)
+val bottom_edge = bytes(4100 as u32)
+val active_box = bytes(4100 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var floor_id = 0
+  loop {
+    if ((floor_id < 24) == false) { break }
+    var x = 0
+    loop {
+      if ((x < 256) == false) { break }
+      i32.store(head_at.ptr as ref, 0, ((x) * 4) as u32)
+      x = x + 1
+      continue
+    }
+    var box = 1
+    loop {
+      if ((box <= 1024) == false) { break }
+      x = ((box * 37 + floor_id * 43) + (box / 13) * 17) % 256
+      var y = (box * 79 + floor_id * 11 + (box % 17) * 7) % 512
+      i32.store(right_edge.ptr as ref, x + 2 + (box * 13 + floor_id) % 35, ((box) * 4) as u32)
+      i32.store(bottom_edge.ptr as ref, y, ((box) * 4) as u32)
+      i32.store(top_edge.ptr as ref, y + 2 + (box * 11 + floor_id * 17) % 50, ((box) * 4) as u32)
+      i32.store(next_box.ptr as ref, i32.load(head_at.ptr as ref, ((x) * 4) as u32), ((box) * 4) as u32)
+      i32.store(head_at.ptr as ref, box, ((x) * 4) as u32)
+      box = box + 1
+      continue
+    }
+    var active_count = 0
+    x = 0
+    loop {
+      if ((x < 256) == false) { break }
+      var old = 0
+      var kept = 0
+      loop {
+        if ((old < active_count) == false) { break }
+        box = i32.load(active_box.ptr as ref, ((old) * 4) as u32)
+        if (i32.load(right_edge.ptr as ref, ((box) * 4) as u32) > x) {
+          i32.store(active_box.ptr as ref, box, ((kept) * 4) as u32)
+          kept = kept + 1
+        }
+        old = old + 1
+        continue
+      }
+      active_count = kept
+      box = i32.load(head_at.ptr as ref, ((x) * 4) as u32)
+      loop {
+        if ((box > 0) == false) { break }
+        var overlaps = 0
+        var covered = 0
+        var i = 0
+        loop {
+          if ((i < active_count) == false) { break }
+          var other = i32.load(active_box.ptr as ref, ((i) * 4) as u32)
+          var y_lo = i32.load(bottom_edge.ptr as ref, ((box) * 4) as u32)
+          var y_hi = i32.load(top_edge.ptr as ref, ((box) * 4) as u32)
+          if (i32.load(bottom_edge.ptr as ref, ((other) * 4) as u32) > y_lo) {
+            y_lo = i32.load(bottom_edge.ptr as ref, ((other) * 4) as u32)
+          }
+          if (i32.load(top_edge.ptr as ref, ((other) * 4) as u32) < y_hi) {
+            y_hi = i32.load(top_edge.ptr as ref, ((other) * 4) as u32)
+          }
+          if (y_lo < y_hi) {
+            overlaps = overlaps + 1
+            var right = i32.load(right_edge.ptr as ref, ((box) * 4) as u32)
+            if (i32.load(right_edge.ptr as ref, ((other) * 4) as u32) < right) {
+              right = i32.load(right_edge.ptr as ref, ((other) * 4) as u32)
+            }
+            covered = covered + (right - x) * (y_hi - y_lo)
+          }
+          i = i + 1
+          continue
+        }
+        digest = mix(digest, overlaps)
+        digest = mix(digest, covered)
+        i32.store(active_box.ptr as ref, box, ((active_count) * 4) as u32)
+        active_count = active_count + 1
+        box = i32.load(next_box.ptr as ref, ((box) * 4) as u32)
+        continue
+      }
+      x = x + 1
+      continue
+    }
+    floor_id = floor_id + 1
+    continue
+  }
+  digest
+}

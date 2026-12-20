@@ -1,0 +1,99 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Counts intersecting service zones in building plans with bucketed start events and an active box set.
+const head_at_base: u32 = 0;
+const next_box_base: u32 = 1024;
+const right_edge_base: u32 = 5124;
+const top_edge_base: u32 = 9224;
+const bottom_edge_base: u32 = 13324;
+const active_box_base: u32 = 17424;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut floor_id: i32 = 0;
+  loop {
+    if (!(floor_id < 24)) { break };
+    local mut x: i32 = 0;
+    loop {
+      if (!(x < 256)) { break };
+      scratch_cell(head_at_base, x).* = 0;
+      x = x + 1;
+    };
+    local mut box: i32 = 1;
+    loop {
+      if (!(box <= 1024)) { break };
+      x = ((box * 37 + floor_id * 43) + (box / 13) * 17) % 256;
+      local mut y: i32 = (box * 79 + floor_id * 11 + (box % 17) * 7) % 512;
+      scratch_cell(right_edge_base, box).* = x + 2 + (box * 13 + floor_id) % 35;
+      scratch_cell(bottom_edge_base, box).* = y;
+      scratch_cell(top_edge_base, box).* = y + 2 + (box * 11 + floor_id * 17) % 50;
+      scratch_cell(next_box_base, box).* = scratch_cell(head_at_base, x).*;
+      scratch_cell(head_at_base, x).* = box;
+      box = box + 1;
+    };
+    local mut active_count: i32 = 0;
+    x = 0;
+    loop {
+      if (!(x < 256)) { break };
+      local mut old: i32 = 0;
+      local mut kept: i32 = 0;
+      loop {
+        if (!(old < active_count)) { break };
+        box = scratch_cell(active_box_base, old).*;
+        if (scratch_cell(right_edge_base, box).* > x) {
+          scratch_cell(active_box_base, kept).* = box;
+          kept = kept + 1;
+        };
+        old = old + 1;
+      };
+      active_count = kept;
+      box = scratch_cell(head_at_base, x).*;
+      loop {
+        if (!(box > 0)) { break };
+        local mut overlaps: i32 = 0;
+        local mut covered: i32 = 0;
+        local mut i: i32 = 0;
+        loop {
+          if (!(i < active_count)) { break };
+          local mut other: i32 = scratch_cell(active_box_base, i).*;
+          local mut y_lo: i32 = scratch_cell(bottom_edge_base, box).*;
+          local mut y_hi: i32 = scratch_cell(top_edge_base, box).*;
+          if (scratch_cell(bottom_edge_base, other).* > y_lo) {
+            y_lo = scratch_cell(bottom_edge_base, other).*;
+          };
+          if (scratch_cell(top_edge_base, other).* < y_hi) {
+            y_hi = scratch_cell(top_edge_base, other).*;
+          };
+          if (y_lo < y_hi) {
+            overlaps = overlaps + 1;
+            local mut right: i32 = scratch_cell(right_edge_base, box).*;
+            if (scratch_cell(right_edge_base, other).* < right) {
+              right = scratch_cell(right_edge_base, other).*;
+            };
+            covered = covered + (right - x) * (y_hi - y_lo);
+          };
+          i = i + 1;
+        };
+        digest = mix(digest, overlaps);
+        digest = mix(digest, covered);
+        scratch_cell(active_box_base, active_count).* = box;
+        active_count = active_count + 1;
+        box = scratch_cell(next_box_base, box).*;
+      };
+      x = x + 1;
+    };
+    floor_id = floor_id + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

@@ -1,0 +1,73 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Builds a counted radix trie for inventory label collation and answers observed-prefix queries.
+val children = bytes(524288 as u32)
+val counts = bytes(32768 as u32)
+val letters = bytes(60 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var depot = 0
+  loop {
+    if ((depot < 12) == false) { break }
+    var pos = 0
+    loop {
+      if ((pos < 131072) == false) { break }
+      i32.store(children.ptr as ref, 0, ((pos) * 4) as u32)
+      pos = pos + 1
+      continue
+    }
+    var item = 0
+    var next_node = 1
+    loop {
+      if ((item < 512) == false) { break }
+      var length = 5 + (item * 17 + depot) % 8
+      pos = 0
+      loop {
+        if ((pos < length) == false) { break }
+        var symbol = ((item / 11) * (pos + 7) * 13 + item * (19 + pos) + depot * 5) % 16
+        if (pos < 3) {
+          symbol = ((item / 19) * (pos + 7) + depot * 3) % 16
+        }
+        i32.store(letters.ptr as ref, symbol, ((pos) * 4) as u32)
+        pos = pos + 1
+        continue
+      }
+      var node_id = 0
+      pos = 0
+      loop {
+        if ((pos < length) == false) { break }
+        var edge = node_id * 16 + i32.load(letters.ptr as ref, ((pos) * 4) as u32)
+        var child = i32.load(children.ptr as ref, ((edge) * 4) as u32)
+        if (child == 0) {
+          child = next_node
+          next_node = next_node + 1
+          i32.store(children.ptr as ref, child, ((edge) * 4) as u32)
+          i32.store(counts.ptr as ref, 0, ((child) * 4) as u32)
+        }
+        i32.store(counts.ptr as ref, i32.load(counts.ptr as ref, ((child) * 4) as u32) + 1, ((child) * 4) as u32)
+        node_id = child
+        pos = pos + 1
+        continue
+      }
+      node_id = 0
+      pos = 0
+      loop {
+        if ((pos < length - 2) == false) { break }
+        node_id = i32.load(children.ptr as ref, ((node_id * 16 + i32.load(letters.ptr as ref, ((pos) * 4) as u32)) * 4) as u32)
+        digest = mix(digest, i32.load(counts.ptr as ref, ((node_id) * 4) as u32))
+        pos = pos + 1
+        continue
+      }
+      item = item + 1
+      continue
+    }
+    digest = mix(digest, next_node)
+    depot = depot + 1
+    continue
+  }
+  digest
+}

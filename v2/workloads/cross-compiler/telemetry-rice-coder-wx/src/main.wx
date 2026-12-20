@@ -1,0 +1,121 @@
+#[memory_limits{ min_pages: 3, max_pages: 3 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples.
+const readings_base: u32 = 0;
+const residuals_base: u32 = 6144;
+const packet_base: u32 = 12288;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut record_id: i32 = 0;
+  loop {
+    if (!(record_id < 24)) { break };
+    local mut offset: i32 = 0;
+    local mut previous: i32 = 1024;
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 1536)) { break };
+      local mut sample: i32 = 960 + (i / 48) * 7 + (i % 48) * (1 + (record_id + i / 193) % 5);
+      sample = sample + (i * 11 + record_id * 31) % (3 + (i / 128) % 17);
+      local mut delta: i32 = sample - previous;
+      local mut code: i32 = 2 * delta;
+      if (delta < 0) {
+        code = 0 - 2 * delta - 1;
+      };
+      scratch_cell(readings_base, i).* = sample;
+      scratch_cell(residuals_base, i).* = code;
+      previous = sample;
+      i = i + 1;
+    };
+    local mut base: i32 = 0;
+    loop {
+      if (!(base < 1536)) { break };
+      local mut sum: i32 = 0;
+      i = base;
+      loop {
+        if (!(i < base + 48)) { break };
+        sum = sum + scratch_cell(residuals_base, i).*;
+        i = i + 1;
+      };
+      local mut divisor: i32 = 1;
+      loop {
+        if (!(divisor * 96 < sum)) { break };
+        divisor = divisor * 2;
+      };
+      scratch_cell(packet_base, offset).* = divisor;
+      offset = offset + 1;
+      i = base;
+      loop {
+        if (!(i < base + 48)) { break };
+        local mut code: i32 = scratch_cell(residuals_base, i).*;
+        local mut prefix: i32 = code / divisor;
+        loop {
+          if (!(prefix > 0)) { break };
+          scratch_cell(packet_base, offset).* = 0;
+          offset = offset + 1;
+          prefix = prefix - 1;
+        };
+        scratch_cell(packet_base, offset).* = 1;
+        offset = offset + 1;
+        local mut remain: i32 = code % divisor;
+        local mut weight: i32 = 1;
+        loop {
+          if (!(weight < divisor)) { break };
+          scratch_cell(packet_base, offset).* = (remain / weight) % 2;
+          offset = offset + 1;
+          weight = weight * 2;
+        };
+        i = i + 1;
+      };
+      base = base + 48;
+    };
+    digest = mix(digest, offset);
+    previous = 1024;
+    offset = 0;
+    base = 0;
+    loop {
+      if (!(base < 1536)) { break };
+      local mut divisor: i32 = scratch_cell(packet_base, offset).*;
+      offset = offset + 1;
+      i = base;
+      loop {
+        if (!(i < base + 48)) { break };
+        local mut code: i32 = 0;
+        loop {
+          if (!(scratch_cell(packet_base, offset).* == 0)) { break };
+          code = code + divisor;
+          offset = offset + 1;
+        };
+        offset = offset + 1;
+        local mut weight: i32 = 1;
+        loop {
+          if (!(weight < divisor)) { break };
+          code = code + weight * scratch_cell(packet_base, offset).*;
+          offset = offset + 1;
+          weight = weight * 2;
+        };
+        local mut delta: i32 = code / 2;
+        if (code % 2 > 0) {
+          delta = 0 - delta - 1;
+        };
+        previous = previous + delta;
+        digest = mix(digest, previous + scratch_cell(readings_base, i).*);
+        i = i + 1;
+      };
+      base = base + 48;
+    };
+    record_id = record_id + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

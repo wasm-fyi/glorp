@@ -1,0 +1,36 @@
+{
+  "name": "rainflow-fatigue-motoko",
+  "description": "Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting.",
+  "category": "Cross-Compiler Suites",
+  "language": "Motoko",
+  "compiler": "moc 2.3.1 + Binaryen 130",
+  "backend_family": "motoko-moc",
+  "backend_kind": "direct",
+  "intermediate_representation": "motoko-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "rainflow-fatigue",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Motoko runtime system",
+    "version": "2.3.1",
+    "repository": "https://github.com/caffeinelabs/motoko",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mo",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6996821"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

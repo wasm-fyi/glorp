@@ -1,0 +1,72 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Fits rolling fixed-point sensor calibration lines, predicting each incoming sample before updating the window.
+const past_input_base: u32 = 0;
+const past_output_base: u32 = 356;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut channel: i32 = 0;
+  loop {
+    if (!(channel < 32)) { break };
+    local mut n: i32 = 0;
+    local mut slot: i32 = 0;
+    local mut sx: i32 = 0;
+    local mut sy: i32 = 0;
+    local mut sxx: i32 = 0;
+    local mut sxy: i32 = 0;
+    local mut t: i32 = 0;
+    loop {
+      if (!(t < 8192)) { break };
+      local mut input_value: i32 = (t * 37 + channel * 13 + (t / 41) * 17) % 128;
+      local mut response: i32 = 160 + input_value * (4 + (t / 641 + channel) % 5) + (t * 113 + channel * 31) % 61;
+      if (n > 4) {
+        local mut variance: i32 = n * sxx - sx * sx;
+        local mut covariance: i32 = n * sxy - sx * sy;
+        local mut slope: i32 = 0;
+        if (variance > 0) {
+          slope = (4 * covariance) / variance;
+        };
+        local mut center: i32 = sy / n;
+        local mut origin: i32 = sx / n;
+        local mut forecast: i32 = center + (slope * (input_value - origin)) / 4;
+        local mut deviation: i32 = response - forecast;
+        if (deviation < 0) {
+          deviation = 0 - deviation;
+        };
+        digest = mix(digest, deviation * 31 + 4 * forecast + 8192);
+      };
+      if (n == 89) {
+        local mut old_x: i32 = scratch_cell(past_input_base, slot).*;
+        local mut old_y: i32 = scratch_cell(past_output_base, slot).*;
+        sx = sx - old_x;
+        sy = sy - old_y;
+        sxx = sxx - old_x * old_x;
+        sxy = sxy - old_x * old_y;
+      } else {
+        n = n + 1;
+      };
+      scratch_cell(past_input_base, slot).* = input_value;
+      scratch_cell(past_output_base, slot).* = response;
+      sx = sx + input_value;
+      sy = sy + response;
+      sxx = sxx + input_value * input_value;
+      sxy = sxy + input_value * response;
+      slot = (slot + 1) % 89;
+      t = t + 1;
+    };
+    channel = channel + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

@@ -1,0 +1,110 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting.
+val extrema = bytes(12288 as u32)
+val cycle_histogram = bytes(576 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var sensor = 0
+  loop {
+    if ((sensor < 32) == false) { break }
+    var bucket = 0
+    loop {
+      if ((bucket < 144) == false) { break }
+      i32.store(cycle_histogram.ptr as ref, 0, ((bucket) * 4) as u32)
+      bucket = bucket + 1
+      continue
+    }
+    var count = 0
+    var direction = 0
+    var prev = 0
+    var sample = 0
+    loop {
+      if ((sample < 3072) == false) { break }
+      var phase = (sample * (3 + sensor % 5)) % 190
+      if (phase > 95) {
+        phase = 190 - phase
+      }
+      var reading = 768 + phase * (5 + (sample / 317) % 5) + (sample * 19 + sensor * 71) % 143
+      var following = 0
+      if (reading > prev) {
+        following = 1
+      } else if (reading < prev) {
+        following = 2
+      }
+      var reversal = 0
+      if (sample == 0) {
+        reversal = 1
+        following = 0
+        prev = reading
+      } else if (direction != 0 && following != 0 && direction != following) {
+        reversal = 1
+      }
+      if (reversal > 0) {
+        i32.store(extrema.ptr as ref, prev, ((count) * 4) as u32)
+        count = count + 1
+        var more = 1
+        loop {
+          if ((count >= 4 && more > 0) == false) { break }
+          var left = i32.load(extrema.ptr as ref, ((count - 3) * 4) as u32) - i32.load(extrema.ptr as ref, ((count - 4) * 4) as u32)
+          var middle = i32.load(extrema.ptr as ref, ((count - 2) * 4) as u32) - i32.load(extrema.ptr as ref, ((count - 3) * 4) as u32)
+          var right = i32.load(extrema.ptr as ref, ((count - 1) * 4) as u32) - i32.load(extrema.ptr as ref, ((count - 2) * 4) as u32)
+          if (left < 0) {
+            left = 0 - left
+          }
+          if (middle < 0) {
+            middle = 0 - middle
+          }
+          if (right < 0) {
+            right = 0 - right
+          }
+          if (middle <= left && middle <= right) {
+            bucket = middle / 8
+            i32.store(cycle_histogram.ptr as ref, i32.load(cycle_histogram.ptr as ref, ((bucket) * 4) as u32) + 2, ((bucket) * 4) as u32)
+            i32.store(extrema.ptr as ref, i32.load(extrema.ptr as ref, ((count - 1) * 4) as u32), ((count - 3) * 4) as u32)
+            count = count - 2
+          } else {
+            more = 0
+          }
+          continue
+        }
+      }
+      if (following > 0) {
+        direction = following
+      }
+      prev = reading
+      sample = sample + 1
+      continue
+    }
+    if (prev != i32.load(extrema.ptr as ref, ((count - 1) * 4) as u32)) {
+      i32.store(extrema.ptr as ref, prev, ((count) * 4) as u32)
+      count = count + 1
+    }
+    var i = 1
+    loop {
+      if ((i < count) == false) { break }
+      var partial = i32.load(extrema.ptr as ref, ((i) * 4) as u32) - i32.load(extrema.ptr as ref, ((i - 1) * 4) as u32)
+      if (partial < 0) {
+        partial = 0 - partial
+      }
+      bucket = partial / 8
+      i32.store(cycle_histogram.ptr as ref, i32.load(cycle_histogram.ptr as ref, ((bucket) * 4) as u32) + 1, ((bucket) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    bucket = 0
+    loop {
+      if ((bucket < 144) == false) { break }
+      digest = mix(digest, i32.load(cycle_histogram.ptr as ref, ((bucket) * 4) as u32))
+      bucket = bucket + 1
+      continue
+    }
+    sensor = sensor + 1
+    continue
+  }
+  digest
+}

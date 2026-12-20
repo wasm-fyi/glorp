@@ -1,0 +1,106 @@
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.
+const image: i32[] = 0;
+const lifting: i32[] = 16384;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let tile: i32 = 0;
+  while (tile < 28) {
+    let pos: i32 = 0;
+    while (pos < 4096) {
+      let y: i32 = pos / 64;
+      let x: i32 = pos % 64;
+      image[pos] = (x * 13 + y * 17 + (x / 9) * (y / 13) * 71 + tile * 19) % 257 + (x * y * 31 + tile) % 23;
+      pos = pos + 1;
+    }
+    let span: i32 = 64;
+    while (span > 8) {
+      let axis: i32 = 0;
+      while (axis < 2) {
+        let scan: i32 = 0;
+        while (scan < span) {
+          let starting: i32 = scan * 64;
+          let stride: i32 = 1;
+          if (axis == 1) {
+            starting = scan;
+            stride = 64;
+          }
+          let pair: i32 = 0;
+          let half: i32 = span / 2;
+          while (pair < half) {
+            let p: i32 = starting + pair * 2 * stride;
+            let a: i32 = image[p];
+            let d: i32 = image[p + stride] - a;
+            lifting[pair] = a + d / 2;
+            lifting[pair + half] = d;
+            pair = pair + 1;
+          }
+          let pixel: i32 = 0;
+          while (pixel < span) {
+            image[starting + pixel * stride] = lifting[pixel];
+            pixel = pixel + 1;
+          }
+          scan = scan + 1;
+        }
+        axis = axis + 1;
+      }
+      span = span / 2;
+    }
+    pos = 0;
+    while (pos < 4096) {
+      if (pos / 64 >= 8 || pos % 64 >= 8) {
+        let detail: i32 = image[pos];
+        if (detail > -13 && detail < 13) {
+          image[pos] = 0;
+        }
+      }
+      pos = pos + 1;
+    }
+    span = 16;
+    while (span <= 64) {
+      let axis: i32 = 0;
+      while (axis < 2) {
+        let scan: i32 = 0;
+        while (scan < span) {
+          let starting: i32 = scan;
+          let stride: i32 = 64;
+          if (axis == 1) {
+            starting = scan * 64;
+            stride = 1;
+          }
+          let pair: i32 = 0;
+          let half: i32 = span / 2;
+          while (pair < half) {
+            let avg: i32 = image[starting + pair * stride];
+            let d: i32 = image[starting + (pair + half) * stride];
+            let a: i32 = avg - d / 2;
+            lifting[2 * pair] = a;
+            lifting[2 * pair + 1] = a + d;
+            pair = pair + 1;
+          }
+          let pixel: i32 = 0;
+          while (pixel < span) {
+            image[starting + pixel * stride] = lifting[pixel];
+            pixel = pixel + 1;
+          }
+          scan = scan + 1;
+        }
+        axis = axis + 1;
+      }
+      span = span * 2;
+    }
+    pos = 0;
+    while (pos < 4096) {
+      digest = mix(digest, image[pos] + 1024);
+      pos = pos + 1;
+    }
+    tile = tile + 1;
+  }
+  return digest;
+}

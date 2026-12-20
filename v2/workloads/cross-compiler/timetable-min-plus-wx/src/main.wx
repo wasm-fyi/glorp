@@ -1,0 +1,68 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Computes minimum interchange costs for every pair of stops across commuter timetable snapshots.
+const interchange_base: u32 = 0;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut snapshot: i32 = 0;
+  loop {
+    if (!(snapshot < 16)) { break };
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 4096)) { break };
+      local mut origin: i32 = pos / 64;
+      local mut destination: i32 = pos % 64;
+      local mut weight: i32 = 8192;
+      if (origin == destination) {
+        weight = 0;
+      } else if ((origin * 17 + destination * 31 + snapshot * 13) % 97 < 10) {
+        weight = 1 + (pos * 29 + snapshot * 43) % 149;
+      } else if (destination == (origin + 1) % 64) {
+        weight = 8 + (origin + snapshot) % 23;
+      };
+      scratch_cell(interchange_base, pos).* = weight;
+      pos = pos + 1;
+    };
+    local mut via: i32 = 0;
+    loop {
+      if (!(via < 64)) { break };
+      local mut origin: i32 = 0;
+      loop {
+        if (!(origin < 64)) { break };
+        local mut first_leg: i32 = scratch_cell(interchange_base, origin * 64 + via).*;
+        local mut destination: i32 = 0;
+        loop {
+          if (!(destination < 64)) { break };
+          pos = origin * 64 + destination;
+          local mut cost: i32 = first_leg + scratch_cell(interchange_base, via * 64 + destination).*;
+          if (cost < scratch_cell(interchange_base, pos).*) {
+            scratch_cell(interchange_base, pos).* = cost;
+          };
+          destination = destination + 1;
+        };
+        origin = origin + 1;
+      };
+      via = via + 1;
+    };
+    pos = 0;
+    loop {
+      if (!(pos < 4096)) { break };
+      digest = mix(digest, scratch_cell(interchange_base, pos).*);
+      pos = pos + 1;
+    };
+    snapshot = snapshot + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

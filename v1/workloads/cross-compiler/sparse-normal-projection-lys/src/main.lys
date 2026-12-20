@@ -1,0 +1,112 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Applies sparse normal equations with row weights and regularization to successive reconstruction frames.
+val column_index = bytes(20480 as u32)
+val matrix_entry = bytes(20480 as u32)
+val row_starts = bytes(2564 as u32)
+val projection = bytes(2560 as u32)
+val estimate = bytes(2048 as u32)
+val gradient = bytes(2048 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var frame = 0
+  loop {
+    if ((frame < 18) == false) { break }
+    var row = 0
+    var used = 0
+    loop {
+      if ((row < 640) == false) { break }
+      i32.store(row_starts.ptr as ref, used, ((row) * 4) as u32)
+      var count = 2 + (row * 19 + frame * 11) % 7
+      var entry = 0
+      loop {
+        if ((entry < count) == false) { break }
+        i32.store(column_index.ptr as ref, (row * 17 + entry * entry * 23 + frame * 7) % 512, ((used) * 4) as u32)
+        i32.store(matrix_entry.ptr as ref, 1 + (row * 13 + entry * 29 + frame) % 11, ((used) * 4) as u32)
+        used = used + 1
+        entry = entry + 1
+        continue
+      }
+      i32.store(projection.ptr as ref, 0, ((row) * 4) as u32)
+      row = row + 1
+      continue
+    }
+    i32.store(row_starts.ptr as ref, used, ((640) * 4) as u32)
+    var column = 0
+    loop {
+      if ((column < 512) == false) { break }
+      i32.store(estimate.ptr as ref, (column * 97 + frame * 19) % 251, ((column) * 4) as u32)
+      i32.store(gradient.ptr as ref, 0, ((column) * 4) as u32)
+      column = column + 1
+      continue
+    }
+    var iteration = 0
+    loop {
+      if ((iteration < 24) == false) { break }
+      row = 0
+      loop {
+        if ((row < 640) == false) { break }
+        var entry = i32.load(row_starts.ptr as ref, ((row) * 4) as u32)
+        var end_row = i32.load(row_starts.ptr as ref, ((row + 1) * 4) as u32)
+        var s = 0
+        loop {
+          if ((entry < end_row) == false) { break }
+          column = i32.load(column_index.ptr as ref, ((entry) * 4) as u32)
+          s = s + i32.load(matrix_entry.ptr as ref, ((entry) * 4) as u32) * i32.load(estimate.ptr as ref, ((column) * 4) as u32)
+          entry = entry + 1
+          continue
+        }
+        i32.store(projection.ptr as ref, s * (1 + row % 5), ((row) * 4) as u32)
+        row = row + 1
+        continue
+      }
+      row = 0
+      loop {
+        if ((row < 640) == false) { break }
+        var entry = i32.load(row_starts.ptr as ref, ((row) * 4) as u32)
+        var end_row = i32.load(row_starts.ptr as ref, ((row + 1) * 4) as u32)
+        loop {
+          if ((entry < end_row) == false) { break }
+          column = i32.load(column_index.ptr as ref, ((entry) * 4) as u32)
+          i32.store(gradient.ptr as ref, i32.load(gradient.ptr as ref, ((column) * 4) as u32) + i32.load(matrix_entry.ptr as ref, ((entry) * 4) as u32) * i32.load(projection.ptr as ref, ((row) * 4) as u32), ((column) * 4) as u32)
+          entry = entry + 1
+          continue
+        }
+        row = row + 1
+        continue
+      }
+      column = 0
+      loop {
+        if ((column < 512) == false) { break }
+        var corrected = i32.load(gradient.ptr as ref, ((column) * 4) as u32) + 97 * i32.load(estimate.ptr as ref, ((column) * 4) as u32)
+        i32.store(estimate.ptr as ref, (corrected / 37 + column * 17) % 251, ((column) * 4) as u32)
+        i32.store(gradient.ptr as ref, 0, ((column) * 4) as u32)
+        column = column + 1
+        continue
+      }
+      iteration = iteration + 1
+      continue
+    }
+    column = 0
+    loop {
+      if ((column < 512) == false) { break }
+      digest = mix(digest, i32.load(estimate.ptr as ref, ((column) * 4) as u32))
+      column = column + 1
+      continue
+    }
+    row = 0
+    loop {
+      if ((row < 640) == false) { break }
+      digest = mix(digest, i32.load(projection.ptr as ref, ((row) * 4) as u32))
+      row = row + 1
+      continue
+    }
+    frame = frame + 1
+    continue
+  }
+  digest
+}

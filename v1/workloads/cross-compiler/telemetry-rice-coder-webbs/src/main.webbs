@@ -1,0 +1,130 @@
+default_memory 3 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples.
+readings: ptr i32 = 0
+residuals: ptr i32 = 1536
+packet: ptr i32 = 3072
+benchmark: fn () i32 {
+  digest: i32 = 0
+  record_id: i32 = 0
+  offset: i32 = 0
+  previous: i32 = 0
+  i: i32 = 0
+  sample: i32 = 0
+  delta: i32 = 0
+  code: i32 = 0
+  base: i32 = 0
+  sum: i32 = 0
+  divisor: i32 = 0
+  prefix: i32 = 0
+  remain: i32 = 0
+  weight: i32 = 0
+  digest = 17
+  record_id = 0
+  loop {
+    if ((record_id < 24) == 0) break
+    offset = 0
+    previous = 1024
+    i = 0
+    loop {
+      if ((i < 1536) == 0) break
+      sample = 960 + (i / 48) * 7 + (i % 48) * (1 + (record_id + i / 193) % 5)
+      sample = sample + (i * 11 + record_id * 31) % (3 + (i / 128) % 17)
+      delta = sample - previous
+      code = 2 * delta
+      if (delta < 0) {
+        code = 0 - 2 * delta - 1
+      }
+      readings[i] = sample
+      residuals[i] = code
+      previous = sample
+      i = i + 1
+    }
+    base = 0
+    loop {
+      if ((base < 1536) == 0) break
+      sum = 0
+      i = base
+      loop {
+        if ((i < base + 48) == 0) break
+        sum = sum + residuals[i]
+        i = i + 1
+      }
+      divisor = 1
+      loop {
+        if ((divisor * 96 < sum) == 0) break
+        divisor = divisor * 2
+      }
+      packet[offset] = divisor
+      offset = offset + 1
+      i = base
+      loop {
+        if ((i < base + 48) == 0) break
+        code = residuals[i]
+        prefix = code / divisor
+        loop {
+          if ((prefix > 0) == 0) break
+          packet[offset] = 0
+          offset = offset + 1
+          prefix = prefix - 1
+        }
+        packet[offset] = 1
+        offset = offset + 1
+        remain = code % divisor
+        weight = 1
+        loop {
+          if ((weight < divisor) == 0) break
+          packet[offset] = (remain / weight) % 2
+          offset = offset + 1
+          weight = weight * 2
+        }
+        i = i + 1
+      }
+      base = base + 48
+    }
+    digest = mix(digest, offset)
+    previous = 1024
+    offset = 0
+    base = 0
+    loop {
+      if ((base < 1536) == 0) break
+      divisor = packet[offset]
+      offset = offset + 1
+      i = base
+      loop {
+        if ((i < base + 48) == 0) break
+        code = 0
+        loop {
+          if ((packet[offset] == 0) == 0) break
+          code = code + divisor
+          offset = offset + 1
+        }
+        offset = offset + 1
+        weight = 1
+        loop {
+          if ((weight < divisor) == 0) break
+          code = code + weight * packet[offset]
+          offset = offset + 1
+          weight = weight * 2
+        }
+        delta = code / 2
+        if (code % 2 > 0) {
+          delta = 0 - delta - 1
+        }
+        previous = previous + delta
+        digest = mix(digest, previous + readings[i])
+        i = i + 1
+      }
+      base = base + 48
+    }
+    record_id = record_id + 1
+  }
+  return digest
+}
+
+export benchmark

@@ -1,0 +1,75 @@
+#[memory_limits{ min_pages: 9, max_pages: 9 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds a counted radix trie for inventory label collation and answers observed-prefix queries.
+const children_base: u32 = 0;
+const counts_base: u32 = 524288;
+const letters_base: u32 = 557056;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut depot: i32 = 0;
+  loop {
+    if (!(depot < 12)) { break };
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 131072)) { break };
+      scratch_cell(children_base, pos).* = 0;
+      pos = pos + 1;
+    };
+    local mut item: i32 = 0;
+    local mut next_node: i32 = 1;
+    loop {
+      if (!(item < 512)) { break };
+      local mut length: i32 = 5 + (item * 17 + depot) % 8;
+      pos = 0;
+      loop {
+        if (!(pos < length)) { break };
+        local mut symbol: i32 = ((item / 11) * (pos + 7) * 13 + item * (19 + pos) + depot * 5) % 16;
+        if (pos < 3) {
+          symbol = ((item / 19) * (pos + 7) + depot * 3) % 16;
+        };
+        scratch_cell(letters_base, pos).* = symbol;
+        pos = pos + 1;
+      };
+      local mut node_id: i32 = 0;
+      pos = 0;
+      loop {
+        if (!(pos < length)) { break };
+        local mut edge: i32 = node_id * 16 + scratch_cell(letters_base, pos).*;
+        local mut child: i32 = scratch_cell(children_base, edge).*;
+        if (child == 0) {
+          child = next_node;
+          next_node = next_node + 1;
+          scratch_cell(children_base, edge).* = child;
+          scratch_cell(counts_base, child).* = 0;
+        };
+        scratch_cell(counts_base, child).* = scratch_cell(counts_base, child).* + 1;
+        node_id = child;
+        pos = pos + 1;
+      };
+      node_id = 0;
+      pos = 0;
+      loop {
+        if (!(pos < length - 2)) { break };
+        node_id = scratch_cell(children_base, node_id * 16 + scratch_cell(letters_base, pos).*).*;
+        digest = mix(digest, scratch_cell(counts_base, node_id).*);
+        pos = pos + 1;
+      };
+      item = item + 1;
+    };
+    digest = mix(digest, next_node);
+    depot = depot + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

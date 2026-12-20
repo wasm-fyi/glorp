@@ -1,0 +1,34 @@
+{
+  "name": "floorplan-box-sweep-wado",
+  "description": "Counts intersecting service zones in building plans with bucketed start events and an active box set.",
+  "category": "Cross-Compiler Suites",
+  "language": "Wado",
+  "compiler": "wado 0.0.55 + Binaryen 130",
+  "backend_family": "wado-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "wado-hir / wado-wir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "floorplan-box-sweep",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Wado standard library",
+    "version": "0.0.55",
+    "repository": "https://github.com/wado-lang/wado",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wado",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4150921"
+  ],
+  "license": "MIT"
+}

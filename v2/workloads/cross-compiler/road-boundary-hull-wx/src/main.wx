@@ -1,0 +1,97 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points.
+const x_values_base: u32 = 0;
+const y_values_base: u32 = 3072;
+const bucket_head_base: u32 = 6144;
+const bucket_next_base: u32 = 10240;
+const hull_stack_base: u32 = 13316;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut parcel: i32 = 0;
+  loop {
+    if (!(parcel < 26)) { break };
+    local mut x: i32 = 0;
+    loop {
+      if (!(x < 1024)) { break };
+      scratch_cell(bucket_head_base, x).* = 0;
+      x = x + 1;
+    };
+    local mut point: i32 = 1;
+    loop {
+      if (!(point <= 768)) { break };
+      x = (point * 89 + parcel * 31) % 1024;
+      scratch_cell(bucket_next_base, point).* = scratch_cell(bucket_head_base, x).*;
+      scratch_cell(bucket_head_base, x).* = point;
+      point = point + 1;
+    };
+    x = 0;
+    point = 0;
+    loop {
+      if (!(x < 1024)) { break };
+      local mut candidate: i32 = scratch_cell(bucket_head_base, x).*;
+      if (candidate > 0) {
+        scratch_cell(x_values_base, point).* = x;
+        scratch_cell(y_values_base, point).* = (candidate * 83 + (candidate / 17) * 59 + parcel * 23) % 1024;
+        point = point + 1;
+      };
+      x = x + 1;
+    };
+    local mut used: i32 = 0;
+    local mut pass_id: i32 = 0;
+    loop {
+      if (!(pass_id < 2)) { break };
+      local mut c: i32 = 0;
+      local mut threshold: i32 = used;
+      loop {
+        if (!(c < point)) { break };
+        local mut i: i32 = c;
+        if (pass_id > 0) {
+          i = point - c - 1;
+        };
+        local mut dropping: i32 = 1;
+        loop {
+          if (!(used >= threshold + 2 && dropping > 0)) { break };
+          local mut a: i32 = scratch_cell(hull_stack_base, used - 2).*;
+          local mut b: i32 = scratch_cell(hull_stack_base, used - 1).*;
+          local mut turn: i32 = (scratch_cell(x_values_base, b).* - scratch_cell(x_values_base, a).*) * (scratch_cell(y_values_base, i).* - scratch_cell(y_values_base, a).*) - (scratch_cell(y_values_base, b).* - scratch_cell(y_values_base, a).*) * (scratch_cell(x_values_base, i).* - scratch_cell(x_values_base, a).*);
+          if (turn <= 0) {
+            used = used - 1;
+          } else {
+            dropping = 0;
+          };
+        };
+        scratch_cell(hull_stack_base, used).* = i;
+        used = used + 1;
+        c = c + 1;
+      };
+      used = used - 1;
+      pass_id = pass_id + 1;
+    };
+    local mut i: i32 = 0;
+    local mut area2: i32 = 0;
+    loop {
+      if (!(i < used)) { break };
+      local mut current: i32 = scratch_cell(hull_stack_base, i).*;
+      local mut successor: i32 = scratch_cell(hull_stack_base, (i + 1) % used).*;
+      area2 = area2 + scratch_cell(x_values_base, current).* * scratch_cell(y_values_base, successor).* - scratch_cell(y_values_base, current).* * scratch_cell(x_values_base, successor).*;
+      i = i + 1;
+    };
+    digest = mix(digest, used);
+    digest = mix(digest, area2);
+    parcel = parcel + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

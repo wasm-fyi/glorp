@@ -1,0 +1,116 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials.
+const cost_matrix_base: u32 = 0;
+const row_potential_base: u32 = 16900;
+const col_potential_base: u32 = 17160;
+const assignment_base: u32 = 17420;
+const predecessor_base: u32 = 17680;
+const best_slack_base: u32 = 17940;
+const visited_base: u32 = 18200;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut shift_id: i32 = 0;
+  loop {
+    if (!(shift_id < 22)) { break };
+    local mut row: i32 = 0;
+    loop {
+      if (!(row <= 64)) { break };
+      scratch_cell(assignment_base, row).* = 0;
+      scratch_cell(row_potential_base, row).* = 0;
+      scratch_cell(col_potential_base, row).* = 0;
+      local mut col: i32 = 1;
+      loop {
+        if (!(col <= 64)) { break };
+        local mut distance: i32 = row - col;
+        local mut congestion: i32 = (row * 19 + col * 31 + shift_id * 13) % 103;
+        scratch_cell(cost_matrix_base, row * 65 + col).* = distance * distance + congestion + (row * col + shift_id) % 127;
+        col = col + 1;
+      };
+      row = row + 1;
+    };
+    row = 1;
+    loop {
+      if (!(row <= 64)) { break };
+      scratch_cell(assignment_base, 0).* = row;
+      local mut cursor: i32 = 0;
+      local mut col: i32 = 0;
+      loop {
+        if (!(col <= 64)) { break };
+        scratch_cell(visited_base, col).* = 0;
+        scratch_cell(best_slack_base, col).* = 1000000;
+        col = col + 1;
+      };
+      local mut searching: i32 = 1;
+      loop {
+        if (!(searching > 0)) { break };
+        scratch_cell(visited_base, cursor).* = 1;
+        local mut candidate_row: i32 = scratch_cell(assignment_base, cursor).*;
+        local mut increment: i32 = 1000000;
+        local mut next_cursor: i32 = 0;
+        col = 1;
+        loop {
+          if (!(col <= 64)) { break };
+          if (scratch_cell(visited_base, col).* == 0) {
+            local mut reduced: i32 = scratch_cell(cost_matrix_base, candidate_row * 65 + col).* - scratch_cell(row_potential_base, candidate_row).* - scratch_cell(col_potential_base, col).*;
+            if (reduced < scratch_cell(best_slack_base, col).*) {
+              scratch_cell(best_slack_base, col).* = reduced;
+              scratch_cell(predecessor_base, col).* = cursor;
+            };
+            if (scratch_cell(best_slack_base, col).* < increment) {
+              increment = scratch_cell(best_slack_base, col).*;
+              next_cursor = col;
+            };
+          };
+          col = col + 1;
+        };
+        col = 0;
+        loop {
+          if (!(col <= 64)) { break };
+          if (scratch_cell(visited_base, col).* > 0) {
+            local mut assigned_row: i32 = scratch_cell(assignment_base, col).*;
+            scratch_cell(row_potential_base, assigned_row).* = scratch_cell(row_potential_base, assigned_row).* + increment;
+            scratch_cell(col_potential_base, col).* = scratch_cell(col_potential_base, col).* - increment;
+          } else {
+            scratch_cell(best_slack_base, col).* = scratch_cell(best_slack_base, col).* - increment;
+          };
+          col = col + 1;
+        };
+        cursor = next_cursor;
+        if (scratch_cell(assignment_base, cursor).* == 0) {
+          searching = 0;
+        };
+      };
+      loop {
+        if (!(cursor > 0)) { break };
+        local mut previous_col: i32 = scratch_cell(predecessor_base, cursor).*;
+        scratch_cell(assignment_base, cursor).* = scratch_cell(assignment_base, previous_col).*;
+        cursor = previous_col;
+      };
+      row = row + 1;
+    };
+    local mut col: i32 = 1;
+    local mut total: i32 = 0;
+    loop {
+      if (!(col <= 64)) { break };
+      row = scratch_cell(assignment_base, col).*;
+      total = total + scratch_cell(cost_matrix_base, row * 65 + col).*;
+      col = col + 1;
+    };
+    digest = mix(digest, total);
+    shift_id = shift_id + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

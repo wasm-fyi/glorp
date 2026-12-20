@@ -266,10 +266,413 @@ def link_graph_rank():
         yield from scores
 
 
+def sensor_viterbi():
+    for session in range(16):
+        states = [(17 * ((state + session) % 8), b'') for state in range(8)]
+        for tick in range(1536):
+            hidden = (tick // 21 + session + 5 * (tick // 93)) % 8
+            observed = (13 * hidden + 5 + (19 * tick + 7 * session) % 11) % 37
+            if tick % 19 < 3:
+                observed = (31 * tick + 13 * session) % 37
+            updated = []
+            for state in range(8):
+                alternatives = []
+                for prior, (cost, path) in enumerate(states):
+                    change = (state - prior) % 8
+                    alternatives.append((cost + (6 if change == 7 else change ** 2 + 3), path))
+                cost, path = min(alternatives, key=lambda entry: entry[0])
+                updated.append((cost + (observed - (13 * state + 10) % 37) ** 2, path + bytes([state])))
+            states = updated
+        cost, path = min(states, key=lambda entry: entry[0])
+        yield cost
+        yield from reversed(path)
+
+
+def room_sweep_allocation():
+    for day in range(24):
+        changes = [0] * 850
+        for event in range(1, 2048):
+            start = (101 * event + 13 * (event % 17) * day) % 720
+            if event % 5 < 2:
+                start = 220 + event % 96
+            duration = 5 + (19 * event + 11 * day) % 125
+            changes[start] += 1
+            changes[start + duration] -= 1
+        active = 0
+        peak = 0
+        for delta in changes[:720]:
+            active += delta
+            peak = max(peak, active)
+            yield active
+        yield peak
+
+
+def tile_haar_denoise():
+    def truncate_half(value):
+        return value // 2 if value >= 0 else -(-value // 2)
+
+    def forward(values):
+        pairs = list(zip(values[::2], values[1::2]))
+        return ([a + truncate_half(b - a) for a, b in pairs] +
+                [b - a for a, b in pairs])
+
+    def inverse(values):
+        size = len(values) // 2
+        recovered = []
+        for average, detail in zip(values[:size], values[size:]):
+            first = average - truncate_half(detail)
+            recovered.extend((first, first + detail))
+        return recovered
+
+    for tile in range(28):
+        grid = [[(13 * x + 17 * y + 71 * (x // 9) * (y // 13) + 19 * tile) % 257
+                 + (31 * x * y + tile) % 23 for x in range(64)] for y in range(64)]
+        for size in (64, 32, 16):
+            for row in grid[:size]:
+                row[:size] = forward(row[:size])
+            for x in range(size):
+                transformed = forward([row[x] for row in grid[:size]])
+                for y, value in enumerate(transformed):
+                    grid[y][x] = value
+        for y, row in enumerate(grid):
+            for x, value in enumerate(row):
+                if max(x, y) >= 8 and abs(value) < 13:
+                    row[x] = 0
+        for size in (16, 32, 64):
+            for x in range(size):
+                transformed = inverse([row[x] for row in grid[:size]])
+                for y, value in enumerate(transformed):
+                    grid[y][x] = value
+            for row in grid[:size]:
+                row[:size] = inverse(row[:size])
+        yield from (value + 1024 for row in grid for value in row)
+
+
+def inventory_quantiles():
+    from bisect import bisect_left, insort
+    for region in range(14):
+        stock = [1 + (23 * item + 69 * (item // 11) + 7 * region) % 1024 for item in range(3072)]
+        ordered = sorted(stock)
+        for order in range(3072):
+            item = (19 * order + 7 * region) % 3072
+            price = stock[item]
+            updated = 1 + (5 * price + 39 * (order % 17) + region) % 1024
+            stock[item] = updated
+            del ordered[bisect_left(ordered, price)]
+            insort(ordered, updated)
+            if order % 13 == 0:
+                yield ordered[(179 * order + 7 * region) % 3072]
+
+
+def timetable_min_plus():
+    def edge(start, stop, snapshot):
+        if start == stop:
+            return 0
+        if (17 * start + 31 * stop + 13 * snapshot) % 97 < 10:
+            return 1 + (29 * (64 * start + stop) + 43 * snapshot) % 149
+        if stop == (start + 1) % 64:
+            return 8 + (start + snapshot) % 23
+        return None
+
+    for snapshot in range(16):
+        network = [[(stop, cost) for stop in range(64)
+                    if (cost := edge(start, stop, snapshot)) is not None]
+                   for start in range(64)]
+        for start in range(64):
+            distances = [8192] * 64
+            queue = [(0, start)]
+            distances[start] = 0
+            while queue:
+                distance, stop = heappop(queue)
+                if distance != distances[stop]:
+                    continue
+                for other, cost in network[stop]:
+                    if distance + cost < distances[other]:
+                        distances[other] = distance + cost
+                        heappush(queue, (distances[other], other))
+            yield from distances
+
+
+def label_collation_trie():
+    from collections import Counter
+    for depot in range(12):
+        occurrences = Counter()
+        for item in range(512):
+            length = 5 + (17 * item + depot) % 8
+            label = bytes(
+                ((item // 19) * (pos + 7) + 3 * depot) % 16 if pos < 3
+                else ((item // 11) * (pos + 7) * 13 + item * (19 + pos) + 5 * depot) % 16
+                for pos in range(length)
+            )
+            prefixes = [label[:size] for size in range(1, length + 1)]
+            occurrences.update(prefixes)
+            yield from (occurrences[prefix] for prefix in prefixes[:-2])
+        yield len(occurrences) + 1
+
+
+def antenna_beam_calibration():
+    for group in range(20):
+        targets = [900 + (193 * cell + (cell // 19) * 37 + 79 * group) % 2800 for cell in range(288)]
+        diagonals = [15 + (11 * cell + group) % 8 for cell in range(288)]
+        neighbors = [[(cell + offset, weight) for offset, weight, condition
+                      in ((-1, 2, cell % 24 > 0), (1, 1, cell % 24 < 23),
+                          (-24, 3, cell >= 24), (24, 2, cell < 264)) if condition]
+                     for cell in range(288)]
+        solution = [0] * 288
+        for _ in range(40):
+            for cell, links in enumerate(neighbors):
+                solution[cell] = (32 * targets[cell] + sum(solution[other] * weight for other, weight in links)) // diagonals[cell]
+        for cell, links in enumerate(neighbors):
+            yield solution[cell]
+            yield 256 + 32 * targets[cell] + sum(solution[other] * weight for other, weight in links) - diagonals[cell] * solution[cell]
+
+
+def font_contour_coverage():
+    from fractions import Fraction
+    for glyph in range(48):
+        points = []
+        for vertex in range(20):
+            x = 18 + (37 * vertex + 17 * glyph) % 29
+            if vertex % 10 >= 5:
+                x = 102 - x
+            points.append((x, 8 + (73 * vertex + 23 * glyph) % 112))
+        edges = [sorted((p, q), key=lambda point: point[1])
+                 for contour in (points[:10], points[10:])
+                 for p, q in zip(contour, contour[1:] + contour[:1])]
+        for row in range(64):
+            accum = [0] * 64
+            for y in (2 * row, 2 * row + 1):
+                crossings = sorted(int(x1 + Fraction((x2 - x1) * (y - y1), y2 - y1))
+                                   for (x1, y1), (x2, y2) in edges if y1 <= y < y2)
+                for left, right in zip(crossings[::2], crossings[1::2]):
+                    for sample in range(left, right):
+                        accum[sample // 2] += 1
+            yield from accum
+
+
+def sparse_normal_projection():
+    from collections import defaultdict
+    for frame in range(18):
+        rows = []
+        for r in range(640):
+            entries = defaultdict(int)
+            for j in range(2 + (19 * r + 11 * frame) % 7):
+                entries[(17 * r + 23 * j ** 2 + 7 * frame) % 512] += 1 + (13 * r + 29 * j + frame) % 11
+            rows.append(entries)
+        transpose = [dict() for _ in range(512)]
+        for r, entries in enumerate(rows):
+            for c, weight in entries.items():
+                transpose[c][r] = weight
+        estimates = [(97 * c + 19 * frame) % 251 for c in range(512)]
+        for _ in range(24):
+            measurements = [(1 + r % 5) * sum(weight * estimates[c] for c, weight in entries.items())
+                            for r, entries in enumerate(rows)]
+            estimates = [((97 * estimates[c] + sum(weight * measurements[r] for r, weight in contributions.items()))
+                          // 37 + 17 * c) % 251
+                         for c, contributions in enumerate(transpose)]
+        yield from estimates
+        yield from measurements
+
+
+def scan_adaptive_threshold():
+    from itertools import groupby
+    for scan in range(32):
+        raster = []
+        for y in range(64):
+            row = []
+            for x in range(96):
+                value = 126 + (13 * x + 19 * (y // 11) + 7 * scan) % 113
+                if (x + 7 * y + 13 * (scan // 2)) % 31 < 8:
+                    value = value // 3 + x * y % 19
+                row.append(value)
+            raster.append(row)
+        for y, row in enumerate(raster):
+            classified = []
+            for x, pixel in enumerate(row):
+                pixels = [value for nearby in raster[max(0, y - 4):y + 5]
+                          for value in nearby[max(0, x - 5):x + 6]]
+                average = sum(pixels) // len(pixels)
+                spread = sum(value * value for value in pixels) // len(pixels) - average ** 2
+                classified.append(pixel < average - (18 if spread > 2600 else 9))
+            x = 0
+            for ink, group in groupby(classified):
+                width = sum(1 for _ in group)
+                if ink:
+                    yield 128 * x + width
+                x += width
+            yield 16384 + y
+
+
+def floorplan_box_sweep():
+    for floor in range(24):
+        boxes = []
+        for box in range(1, 1025):
+            x = (37 * box + 43 * floor + 17 * (box // 13)) % 256
+            y = (79 * box + 11 * floor + 7 * (box % 17)) % 512
+            boxes.append((x, -box, y, x + 2 + (13 * box + floor) % 35,
+                          y + 2 + (11 * box + 17 * floor) % 50))
+        seen = []
+        for x, _, y, right, top in sorted(boxes):
+            seen = [b for b in seen if b[1] > x]
+            overlaps = [(min(right, end) - x) * (min(top, upper) - max(y, bottom))
+                        for bottom, end, upper in seen if min(top, upper) > max(y, bottom)]
+            yield len(overlaps)
+            yield sum(overlaps)
+            seen.append((y, right, top))
+
+
+def device_bin_assignment():
+    size = 64
+    sink = 2 * size + 1
+    for shift in range(22):
+        graph = [[] for _ in range(sink + 1)]
+
+        def connect(left, right, fare):
+            graph[left].append([right, len(graph[right]), 1, fare])
+            graph[right].append([left, len(graph[left]) - 1, 0, -fare])
+
+        for row in range(1, size + 1):
+            connect(0, row, 0)
+            for col in range(1, size + 1):
+                cost = (row - col) ** 2 + (19 * row + 31 * col + 13 * shift) % 103 + (row * col + shift) % 127
+                connect(row, size + col, cost)
+        for col in range(1, size + 1):
+            connect(size + col, sink, 0)
+
+        potentials = [0] * len(graph)
+        total = 0
+        for _ in range(size):
+            queue = [(0, 0)]
+            distances = [10 ** 9] * len(graph)
+            distances[0] = 0
+            parents = [None] * len(graph)
+            while queue:
+                distance, node = heappop(queue)
+                if distance != distances[node]:
+                    continue
+                for idx, (neighbor, _, capacity, fare) in enumerate(graph[node]):
+                    proposal = distance + fare + potentials[node] - potentials[neighbor]
+                    if capacity and proposal < distances[neighbor]:
+                        distances[neighbor] = proposal
+                        parents[neighbor] = node, idx
+                        heappush(queue, (proposal, neighbor))
+            assert parents[sink] is not None
+            for node, distance in enumerate(distances):
+                if distance < 10 ** 9:
+                    potentials[node] += distance
+            node = sink
+            while node:
+                previous, idx = parents[node]
+                _, reverse, _, fare = graph[previous][idx]
+                graph[previous][idx][2] = 0
+                graph[node][reverse][2] = 1
+                total += fare
+                node = previous
+        yield total
+
+
+def rainflow_fatigue():
+    for sensor in range(32):
+        trace = []
+        for sample in range(3072):
+            phase = sample * (3 + sensor % 5) % 190
+            trace.append(768 + min(phase, 190 - phase) * (5 + sample // 317 % 5)
+                         + (19 * sample + 71 * sensor) % 143)
+        distinct = [trace[0]]
+        distinct.extend(value for previous, value in zip(trace, trace[1:]) if value != previous)
+        reversals = [distinct[0]] + [b for a, b, c in zip(distinct, distinct[1:], distinct[2:])
+                                      if (b - a) * (c - b) < 0]
+        stack = []
+        histogram = [0] * 144
+        for point in reversals:
+            stack.append(point)
+            while len(stack) >= 4:
+                a, b, c, d = stack[-4:]
+                count_range = abs(b - c)
+                if count_range > min(abs(a - b), abs(c - d)):
+                    break
+                del stack[-3:-1]
+                histogram[count_range // 8] += 2
+        if distinct[-1] != stack[-1]:
+            stack.append(distinct[-1])
+        for a, b in zip(stack, stack[1:]):
+            histogram[abs(b - a) // 8] += 1
+        yield from histogram
+
+
+def telemetry_rice_coder():
+    for record in range(24):
+        samples = [960 + 7 * (i // 48) + i % 48 * (1 + (record + i // 193) % 5)
+                   + (11 * i + 31 * record) % (3 + i // 128 % 17) for i in range(1536)]
+        encoded_sizes = 0
+        deltas = [b - a for a, b in zip([1024] + samples, samples)]
+        residuals = [2 * delta if delta >= 0 else -2 * delta - 1 for delta in deltas]
+        for start in range(0, len(samples), 48):
+            block = residuals[start:start + 48]
+            k = 0
+            while 96 << k < sum(block):
+                k += 1
+            encoded_sizes += sum((residual >> k) + 1 + k for residual in block) + 1
+        yield encoded_sizes
+        yield from (2 * value for value in samples)
+
+
+def rolling_origin_regression():
+    def quot(value, divisor):
+        return value // divisor if value >= 0 else -(-value // divisor)
+
+    for channel in range(32):
+        window = deque(maxlen=89)
+        for t in range(8192):
+            x = (37 * t + 13 * channel + 17 * (t // 41)) % 128
+            y = 160 + x * (4 + (t // 641 + channel) % 5) + (113 * t + 31 * channel) % 61
+            if len(window) > 4:
+                n = len(window)
+                sx = sum(prior for prior, _ in window)
+                sy = sum(measured for _, measured in window)
+                variance = n * sum(prior ** 2 for prior, _ in window) - sx ** 2
+                covary = n * sum(prior * measured for prior, measured in window) - sx * sy
+                slope = quot(4 * covary, variance) if variance else 0
+                forecast = sy // n + quot(slope * (x - sx // n), 4)
+                yield 31 * abs(y - forecast) + 4 * forecast + 8192
+            window.append((x, y))
+
+
+def road_boundary_hull():
+    def cross(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    def distance(a, b):
+        return (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2
+
+    for parcel in range(26):
+        points = [((89 * point + 31 * parcel) % 1024,
+                   (83 * point + 59 * (point // 17) + 23 * parcel) % 1024)
+                  for point in range(1, 769)]
+        start = min(points)
+        hull = [start]
+        while True:
+            last = hull[-1]
+            candidate = points[0] if points[0] != last else points[1]
+            for point in points:
+                direction = cross(last, candidate, point)
+                if direction < 0 or (direction == 0 and distance(last, point) > distance(last, candidate)):
+                    candidate = point
+            if candidate == start:
+                break
+            hull.append(candidate)
+        yield len(hull)
+        yield abs(sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(hull, hull[1:] + hull[:1])))
+
+
 if __name__ == '__main__':
     import sys
     sys.setrecursionlimit(4000)
     models = (route_grid, document_edit_path, telemetry_lzss, image_edge_histogram,
               warehouse_hash_join, weighted_calendar, stream_signatures, terrain_components,
-              parcel_radix_dispatch, panorama_seam_carve, link_graph_rank)
+              parcel_radix_dispatch, panorama_seam_carve, link_graph_rank,
+              sensor_viterbi, room_sweep_allocation, tile_haar_denoise, inventory_quantiles,
+              timetable_min_plus, label_collation_trie, antenna_beam_calibration, font_contour_coverage,
+              sparse_normal_projection, scan_adaptive_threshold, floorplan_box_sweep, device_bin_assignment,
+              rainflow_fatigue, telemetry_rice_coder, rolling_origin_regression, road_boundary_hull)
     print(json.dumps({fn.__name__.replace('_', '-'): str(checksum(fn())) for fn in models}, indent=2))

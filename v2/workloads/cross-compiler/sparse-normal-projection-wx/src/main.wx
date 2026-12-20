@@ -1,0 +1,108 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Applies sparse normal equations with row weights and regularization to successive reconstruction frames.
+const column_index_base: u32 = 0;
+const matrix_entry_base: u32 = 20480;
+const row_starts_base: u32 = 40960;
+const projection_base: u32 = 43524;
+const estimate_base: u32 = 46084;
+const gradient_base: u32 = 48132;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut frame: i32 = 0;
+  loop {
+    if (!(frame < 18)) { break };
+    local mut row: i32 = 0;
+    local mut used: i32 = 0;
+    loop {
+      if (!(row < 640)) { break };
+      scratch_cell(row_starts_base, row).* = used;
+      local mut count: i32 = 2 + (row * 19 + frame * 11) % 7;
+      local mut entry: i32 = 0;
+      loop {
+        if (!(entry < count)) { break };
+        scratch_cell(column_index_base, used).* = (row * 17 + entry * entry * 23 + frame * 7) % 512;
+        scratch_cell(matrix_entry_base, used).* = 1 + (row * 13 + entry * 29 + frame) % 11;
+        used = used + 1;
+        entry = entry + 1;
+      };
+      scratch_cell(projection_base, row).* = 0;
+      row = row + 1;
+    };
+    scratch_cell(row_starts_base, 640).* = used;
+    local mut column: i32 = 0;
+    loop {
+      if (!(column < 512)) { break };
+      scratch_cell(estimate_base, column).* = (column * 97 + frame * 19) % 251;
+      scratch_cell(gradient_base, column).* = 0;
+      column = column + 1;
+    };
+    local mut iteration: i32 = 0;
+    loop {
+      if (!(iteration < 24)) { break };
+      row = 0;
+      loop {
+        if (!(row < 640)) { break };
+        local mut entry: i32 = scratch_cell(row_starts_base, row).*;
+        local mut end_row: i32 = scratch_cell(row_starts_base, row + 1).*;
+        local mut s: i32 = 0;
+        loop {
+          if (!(entry < end_row)) { break };
+          column = scratch_cell(column_index_base, entry).*;
+          s = s + scratch_cell(matrix_entry_base, entry).* * scratch_cell(estimate_base, column).*;
+          entry = entry + 1;
+        };
+        scratch_cell(projection_base, row).* = s * (1 + row % 5);
+        row = row + 1;
+      };
+      row = 0;
+      loop {
+        if (!(row < 640)) { break };
+        local mut entry: i32 = scratch_cell(row_starts_base, row).*;
+        local mut end_row: i32 = scratch_cell(row_starts_base, row + 1).*;
+        loop {
+          if (!(entry < end_row)) { break };
+          column = scratch_cell(column_index_base, entry).*;
+          scratch_cell(gradient_base, column).* = scratch_cell(gradient_base, column).* + scratch_cell(matrix_entry_base, entry).* * scratch_cell(projection_base, row).*;
+          entry = entry + 1;
+        };
+        row = row + 1;
+      };
+      column = 0;
+      loop {
+        if (!(column < 512)) { break };
+        local mut corrected: i32 = scratch_cell(gradient_base, column).* + 97 * scratch_cell(estimate_base, column).*;
+        scratch_cell(estimate_base, column).* = (corrected / 37 + column * 17) % 251;
+        scratch_cell(gradient_base, column).* = 0;
+        column = column + 1;
+      };
+      iteration = iteration + 1;
+    };
+    column = 0;
+    loop {
+      if (!(column < 512)) { break };
+      digest = mix(digest, scratch_cell(estimate_base, column).*);
+      column = column + 1;
+    };
+    row = 0;
+    loop {
+      if (!(row < 640)) { break };
+      digest = mix(digest, scratch_cell(projection_base, row).*);
+      row = row + 1;
+    };
+    frame = frame + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

@@ -1,0 +1,134 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.
+vertices_x: ptr i32 = 0
+vertices_y: ptr i32 = 20
+crossings: ptr i32 = 40
+coverage: ptr i32 = 60
+benchmark: fn () i32 {
+  digest: i32 = 0
+  glyph: i32 = 0
+  vertex: i32 = 0
+  x: i32 = 0
+  y: i32 = 0
+  row: i32 = 0
+  col: i32 = 0
+  subpixel: i32 = 0
+  position: i32 = 0
+  n: i32 = 0
+  next_vertex: i32 = 0
+  low: i32 = 0
+  high: i32 = 0
+  y_low: i32 = 0
+  y_high: i32 = 0
+  x_low: i32 = 0
+  x_high: i32 = 0
+  dy: i32 = 0
+  numerator: i32 = 0
+  crossing: i32 = 0
+  slot: i32 = 0
+  moving: i32 = 0
+  pair_index: i32 = 0
+  px: i32 = 0
+  stop: i32 = 0
+  digest = 17
+  glyph = 0
+  loop {
+    if ((glyph < 48) == 0) break
+    vertex = 0
+    loop {
+      if ((vertex < 20) == 0) break
+      x = 18 + ((vertex * 37 + glyph * 17) % 29)
+      y = 8 + ((vertex * 73 + glyph * 23) % 112)
+      if (vertex % 10 >= 5) {
+        x = 102 - x
+      }
+      vertices_x[vertex] = x
+      vertices_y[vertex] = y
+      vertex = vertex + 1
+    }
+    row = 0
+    loop {
+      if ((row < 64) == 0) break
+      col = 0
+      loop {
+        if ((col < 64) == 0) break
+        coverage[col] = 0
+        col = col + 1
+      }
+      subpixel = 0
+      loop {
+        if ((subpixel < 2) == 0) break
+        position = 2 * row + subpixel
+        n = 0
+        vertex = 0
+        loop {
+          if ((vertex < 20) == 0) break
+          next_vertex = vertex + 1
+          if (vertex % 10 == 9) {
+            next_vertex = vertex - 9
+          }
+          low = vertex
+          high = next_vertex
+          if (vertices_y[low] > vertices_y[high]) {
+            low = next_vertex
+            high = vertex
+          }
+          y_low = vertices_y[low]
+          y_high = vertices_y[high]
+          if (position >= y_low and position < y_high) {
+            x_low = vertices_x[low]
+            x_high = vertices_x[high]
+            dy = y_high - y_low
+            numerator = x_low * (y_high - position) + x_high * (position - y_low)
+            crossing = numerator / dy
+            slot = n
+            moving = 1
+            loop {
+              if ((slot > 0 and moving > 0) == 0) break
+              if (crossings[slot - 1] > crossing) {
+                crossings[slot] = crossings[slot - 1]
+                slot = slot - 1
+              } else {
+                moving = 0
+              }
+            }
+            crossings[slot] = crossing
+            n = n + 1
+          }
+          vertex = vertex + 1
+        }
+        pair_index = 0
+        loop {
+          if ((pair_index + 1 < n) == 0) break
+          px = crossings[pair_index]
+          stop = crossings[pair_index + 1]
+          loop {
+            if ((px < stop) == 0) break
+            col = px / 2
+            coverage[col] = coverage[col] + 1
+            px = px + 1
+          }
+          pair_index = pair_index + 2
+        }
+        subpixel = subpixel + 1
+      }
+      col = 0
+      loop {
+        if ((col < 64) == 0) break
+        digest = mix(digest, coverage[col])
+        col = col + 1
+      }
+      row = row + 1
+    }
+    glyph = glyph + 1
+  }
+  return digest
+}
+
+export benchmark

@@ -1,0 +1,104 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.
+global mut image: Array<i32> = Array::<i32>::new(4096);
+global mut lifting: Array<i32> = Array::<i32>::new(64);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut tile = 0;
+  while (tile < 28) {
+    let mut pos = 0;
+    while (pos < 4096) {
+      let mut y = pos / 64;
+      let mut x = pos % 64;
+      image.set(pos, (x * 13 + y * 17 + (x / 9) * (y / 13) * 71 + tile * 19) % 257 + (x * y * 31 + tile) % 23);
+      pos = pos + 1;
+    }
+    let mut span = 64;
+    while (span > 8) {
+      let mut axis = 0;
+      while (axis < 2) {
+        let mut scan = 0;
+        while (scan < span) {
+          let mut starting = scan * 64;
+          let mut stride = 1;
+          if (axis == 1) {
+            starting = scan;
+            stride = 64;
+          }
+          let mut pair = 0;
+          let mut half = span / 2;
+          while (pair < half) {
+            let mut p = starting + pair * 2 * stride;
+            let mut a = image[p];
+            let mut d = image[p + stride] - a;
+            lifting.set(pair, a + d / 2);
+            lifting.set(pair + half, d);
+            pair = pair + 1;
+          }
+          let mut pixel = 0;
+          while (pixel < span) {
+            image.set(starting + pixel * stride, lifting[pixel]);
+            pixel = pixel + 1;
+          }
+          scan = scan + 1;
+        }
+        axis = axis + 1;
+      }
+      span = span / 2;
+    }
+    pos = 0;
+    while (pos < 4096) {
+      if (pos / 64 >= 8 || pos % 64 >= 8) {
+        let mut detail = image[pos];
+        if (detail > -13 && detail < 13) {
+          image.set(pos, 0);
+        }
+      }
+      pos = pos + 1;
+    }
+    span = 16;
+    while (span <= 64) {
+      let mut axis = 0;
+      while (axis < 2) {
+        let mut scan = 0;
+        while (scan < span) {
+          let mut starting = scan;
+          let mut stride = 64;
+          if (axis == 1) {
+            starting = scan * 64;
+            stride = 1;
+          }
+          let mut pair = 0;
+          let mut half = span / 2;
+          while (pair < half) {
+            let mut avg = image[starting + pair * stride];
+            let mut d = image[starting + (pair + half) * stride];
+            let mut a = avg - d / 2;
+            lifting.set(2 * pair, a);
+            lifting.set(2 * pair + 1, a + d);
+            pair = pair + 1;
+          }
+          let mut pixel = 0;
+          while (pixel < span) {
+            image.set(starting + pixel * stride, lifting[pixel]);
+            pixel = pixel + 1;
+          }
+          scan = scan + 1;
+        }
+        axis = axis + 1;
+      }
+      span = span * 2;
+    }
+    pos = 0;
+    while (pos < 4096) {
+      digest = mix(digest, image[pos] + 1024);
+      pos = pos + 1;
+    }
+    tile = tile + 1;
+  }
+  return digest;
+}

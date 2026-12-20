@@ -1,0 +1,112 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.
+const active_heap_base: u32 = 0;
+const start_heads_base: u32 = 8192;
+const event_links_base: u32 = 11072;
+const release_times_base: u32 = 19264;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut day: i32 = 0;
+  loop {
+    if (!(day < 24)) { break };
+    local mut minute: i32 = 0;
+    loop {
+      if (!(minute < 720)) { break };
+      scratch_cell(start_heads_base, minute).* = 0;
+      minute = minute + 1;
+    };
+    local mut event_id: i32 = 1;
+    loop {
+      if (!(event_id < 2048)) { break };
+      local mut start: i32 = (event_id * 101 + (event_id % 17) * day * 13) % 720;
+      if (event_id % 5 < 2) {
+        start = 220 + event_id % 96;
+      };
+      scratch_cell(event_links_base, event_id).* = scratch_cell(start_heads_base, start).*;
+      scratch_cell(start_heads_base, start).* = event_id;
+      scratch_cell(release_times_base, event_id).* = start + 5 + (event_id * 19 + day * 11) % 125;
+      event_id = event_id + 1;
+    };
+    local mut used: i32 = 0;
+    local mut peak: i32 = 0;
+    minute = 0;
+    loop {
+      if (!(minute < 720)) { break };
+      local mut removing: i32 = 1;
+      loop {
+        if (!(removing > 0)) { break };
+        if (used == 0) {
+          removing = 0;
+        } else if (scratch_cell(active_heap_base, 0).* > minute) {
+          removing = 0;
+        } else {
+          used = used - 1;
+          local mut replacement: i32 = scratch_cell(active_heap_base, used).*;
+          local mut slot: i32 = 0;
+          local mut fixing: i32 = 1;
+          loop {
+            if (!(fixing > 0)) { break };
+            local mut child: i32 = 2 * slot + 1;
+            if (child >= used) {
+              fixing = 0;
+            } else {
+              if (child + 1 < used) {
+                if (scratch_cell(active_heap_base, child + 1).* < scratch_cell(active_heap_base, child).*) {
+                  child = child + 1;
+                };
+              };
+              if (scratch_cell(active_heap_base, child).* >= replacement) {
+                fixing = 0;
+              } else {
+                scratch_cell(active_heap_base, slot).* = scratch_cell(active_heap_base, child).*;
+                slot = child;
+              };
+            };
+          };
+          scratch_cell(active_heap_base, slot).* = replacement;
+        };
+      };
+      event_id = scratch_cell(start_heads_base, minute).*;
+      loop {
+        if (!(event_id > 0)) { break };
+        local mut release: i32 = scratch_cell(release_times_base, event_id).*;
+        local mut slot: i32 = used;
+        local mut fixing: i32 = 1;
+        loop {
+          if (!(slot > 0 && fixing > 0)) { break };
+          local mut parent: i32 = (slot - 1) / 2;
+          if (scratch_cell(active_heap_base, parent).* <= release) {
+            fixing = 0;
+          } else {
+            scratch_cell(active_heap_base, slot).* = scratch_cell(active_heap_base, parent).*;
+            slot = parent;
+          };
+        };
+        scratch_cell(active_heap_base, slot).* = release;
+        used = used + 1;
+        if (used > peak) {
+          peak = used;
+        };
+        event_id = scratch_cell(event_links_base, event_id).*;
+      };
+      digest = mix(digest, used);
+      minute = minute + 1;
+    };
+    digest = mix(digest, peak);
+    day = day + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

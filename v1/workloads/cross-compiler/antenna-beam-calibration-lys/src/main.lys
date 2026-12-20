@@ -1,0 +1,77 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks.
+val estimate = bytes(1152 as u32)
+val target_signal = bytes(1152 as u32)
+val diagonal = bytes(1152 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var sweep_group = 0
+  loop {
+    if ((sweep_group < 20) == false) { break }
+    var cell = 0
+    loop {
+      if ((cell < 288) == false) { break }
+      i32.store(target_signal.ptr as ref, 900 + (cell * 193 + (cell / 19) * 37 + sweep_group * 79) % 2800, ((cell) * 4) as u32)
+      i32.store(diagonal.ptr as ref, 15 + (cell * 11 + sweep_group) % 8, ((cell) * 4) as u32)
+      i32.store(estimate.ptr as ref, 0, ((cell) * 4) as u32)
+      cell = cell + 1
+      continue
+    }
+    var pass_id = 0
+    loop {
+      if ((pass_id < 40) == false) { break }
+      cell = 0
+      loop {
+        if ((cell < 288) == false) { break }
+        var residual = 32 * i32.load(target_signal.ptr as ref, ((cell) * 4) as u32)
+        if (cell % 24 > 0) {
+          residual = residual + 2 * i32.load(estimate.ptr as ref, ((cell - 1) * 4) as u32)
+        }
+        if (cell % 24 < 23) {
+          residual = residual + i32.load(estimate.ptr as ref, ((cell + 1) * 4) as u32)
+        }
+        if (cell >= 24) {
+          residual = residual + 3 * i32.load(estimate.ptr as ref, ((cell - 24) * 4) as u32)
+        }
+        if (cell < 264) {
+          residual = residual + 2 * i32.load(estimate.ptr as ref, ((cell + 24) * 4) as u32)
+        }
+        var coefficient = i32.load(diagonal.ptr as ref, ((cell) * 4) as u32)
+        i32.store(estimate.ptr as ref, residual / coefficient, ((cell) * 4) as u32)
+        cell = cell + 1
+        continue
+      }
+      pass_id = pass_id + 1
+      continue
+    }
+    cell = 0
+    loop {
+      if ((cell < 288) == false) { break }
+      var residual = 32 * i32.load(target_signal.ptr as ref, ((cell) * 4) as u32)
+      if (cell % 24 > 0) {
+        residual = residual + 2 * i32.load(estimate.ptr as ref, ((cell - 1) * 4) as u32)
+      }
+      if (cell % 24 < 23) {
+        residual = residual + i32.load(estimate.ptr as ref, ((cell + 1) * 4) as u32)
+      }
+      if (cell >= 24) {
+        residual = residual + 3 * i32.load(estimate.ptr as ref, ((cell - 24) * 4) as u32)
+      }
+      if (cell < 264) {
+        residual = residual + 2 * i32.load(estimate.ptr as ref, ((cell + 24) * 4) as u32)
+      }
+      digest = mix(digest, i32.load(estimate.ptr as ref, ((cell) * 4) as u32))
+      digest = mix(digest, residual - i32.load(diagonal.ptr as ref, ((cell) * 4) as u32) * i32.load(estimate.ptr as ref, ((cell) * 4) as u32) + 256)
+      cell = cell + 1
+      continue
+    }
+    sweep_group = sweep_group + 1
+    continue
+  }
+  digest
+}

@@ -1,0 +1,97 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points.
+val x_values = bytes(3072 as u32)
+val y_values = bytes(3072 as u32)
+val bucket_head = bytes(4096 as u32)
+val bucket_next = bytes(3076 as u32)
+val hull_stack = bytes(6144 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var parcel = 0
+  loop {
+    if ((parcel < 26) == false) { break }
+    var x = 0
+    loop {
+      if ((x < 1024) == false) { break }
+      i32.store(bucket_head.ptr as ref, 0, ((x) * 4) as u32)
+      x = x + 1
+      continue
+    }
+    var point = 1
+    loop {
+      if ((point <= 768) == false) { break }
+      x = (point * 89 + parcel * 31) % 1024
+      i32.store(bucket_next.ptr as ref, i32.load(bucket_head.ptr as ref, ((x) * 4) as u32), ((point) * 4) as u32)
+      i32.store(bucket_head.ptr as ref, point, ((x) * 4) as u32)
+      point = point + 1
+      continue
+    }
+    x = 0
+    point = 0
+    loop {
+      if ((x < 1024) == false) { break }
+      var candidate = i32.load(bucket_head.ptr as ref, ((x) * 4) as u32)
+      if (candidate > 0) {
+        i32.store(x_values.ptr as ref, x, ((point) * 4) as u32)
+        i32.store(y_values.ptr as ref, (candidate * 83 + (candidate / 17) * 59 + parcel * 23) % 1024, ((point) * 4) as u32)
+        point = point + 1
+      }
+      x = x + 1
+      continue
+    }
+    var used = 0
+    var pass_id = 0
+    loop {
+      if ((pass_id < 2) == false) { break }
+      var c = 0
+      var threshold = used
+      loop {
+        if ((c < point) == false) { break }
+        var i = c
+        if (pass_id > 0) {
+          i = point - c - 1
+        }
+        var dropping = 1
+        loop {
+          if ((used >= threshold + 2 && dropping > 0) == false) { break }
+          var a = i32.load(hull_stack.ptr as ref, ((used - 2) * 4) as u32)
+          var b = i32.load(hull_stack.ptr as ref, ((used - 1) * 4) as u32)
+          var turn = (i32.load(x_values.ptr as ref, ((b) * 4) as u32) - i32.load(x_values.ptr as ref, ((a) * 4) as u32)) * (i32.load(y_values.ptr as ref, ((i) * 4) as u32) - i32.load(y_values.ptr as ref, ((a) * 4) as u32)) - (i32.load(y_values.ptr as ref, ((b) * 4) as u32) - i32.load(y_values.ptr as ref, ((a) * 4) as u32)) * (i32.load(x_values.ptr as ref, ((i) * 4) as u32) - i32.load(x_values.ptr as ref, ((a) * 4) as u32))
+          if (turn <= 0) {
+            used = used - 1
+          } else {
+            dropping = 0
+          }
+          continue
+        }
+        i32.store(hull_stack.ptr as ref, i, ((used) * 4) as u32)
+        used = used + 1
+        c = c + 1
+        continue
+      }
+      used = used - 1
+      pass_id = pass_id + 1
+      continue
+    }
+    var i = 0
+    var area2 = 0
+    loop {
+      if ((i < used) == false) { break }
+      var current = i32.load(hull_stack.ptr as ref, ((i) * 4) as u32)
+      var successor = i32.load(hull_stack.ptr as ref, (((i + 1) % used) * 4) as u32)
+      area2 = area2 + i32.load(x_values.ptr as ref, ((current) * 4) as u32) * i32.load(y_values.ptr as ref, ((successor) * 4) as u32) - i32.load(y_values.ptr as ref, ((current) * 4) as u32) * i32.load(x_values.ptr as ref, ((successor) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    digest = mix(digest, used)
+    digest = mix(digest, area2)
+    parcel = parcel + 1
+    continue
+  }
+  digest
+}

@@ -1,0 +1,114 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.
+const vertices_x_base: u32 = 0;
+const vertices_y_base: u32 = 80;
+const crossings_base: u32 = 160;
+const coverage_base: u32 = 240;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut glyph: i32 = 0;
+  loop {
+    if (!(glyph < 48)) { break };
+    local mut vertex: i32 = 0;
+    loop {
+      if (!(vertex < 20)) { break };
+      local mut x: i32 = 18 + ((vertex * 37 + glyph * 17) % 29);
+      local mut y: i32 = 8 + ((vertex * 73 + glyph * 23) % 112);
+      if (vertex % 10 >= 5) {
+        x = 102 - x;
+      };
+      scratch_cell(vertices_x_base, vertex).* = x;
+      scratch_cell(vertices_y_base, vertex).* = y;
+      vertex = vertex + 1;
+    };
+    local mut row: i32 = 0;
+    loop {
+      if (!(row < 64)) { break };
+      local mut col: i32 = 0;
+      loop {
+        if (!(col < 64)) { break };
+        scratch_cell(coverage_base, col).* = 0;
+        col = col + 1;
+      };
+      local mut subpixel: i32 = 0;
+      loop {
+        if (!(subpixel < 2)) { break };
+        local mut position: i32 = 2 * row + subpixel;
+        local mut n: i32 = 0;
+        vertex = 0;
+        loop {
+          if (!(vertex < 20)) { break };
+          local mut next_vertex: i32 = vertex + 1;
+          if (vertex % 10 == 9) {
+            next_vertex = vertex - 9;
+          };
+          local mut low: i32 = vertex;
+          local mut high: i32 = next_vertex;
+          if (scratch_cell(vertices_y_base, low).* > scratch_cell(vertices_y_base, high).*) {
+            low = next_vertex;
+            high = vertex;
+          };
+          local mut y_low: i32 = scratch_cell(vertices_y_base, low).*;
+          local mut y_high: i32 = scratch_cell(vertices_y_base, high).*;
+          if (position >= y_low && position < y_high) {
+            local mut x_low: i32 = scratch_cell(vertices_x_base, low).*;
+            local mut x_high: i32 = scratch_cell(vertices_x_base, high).*;
+            local mut dy: i32 = y_high - y_low;
+            local mut numerator: i32 = x_low * (y_high - position) + x_high * (position - y_low);
+            local mut crossing: i32 = numerator / dy;
+            local mut slot: i32 = n;
+            local mut moving: i32 = 1;
+            loop {
+              if (!(slot > 0 && moving > 0)) { break };
+              if (scratch_cell(crossings_base, slot - 1).* > crossing) {
+                scratch_cell(crossings_base, slot).* = scratch_cell(crossings_base, slot - 1).*;
+                slot = slot - 1;
+              } else {
+                moving = 0;
+              };
+            };
+            scratch_cell(crossings_base, slot).* = crossing;
+            n = n + 1;
+          };
+          vertex = vertex + 1;
+        };
+        local mut pair_index: i32 = 0;
+        loop {
+          if (!(pair_index + 1 < n)) { break };
+          local mut px: i32 = scratch_cell(crossings_base, pair_index).*;
+          local mut stop: i32 = scratch_cell(crossings_base, pair_index + 1).*;
+          loop {
+            if (!(px < stop)) { break };
+            col = px / 2;
+            scratch_cell(coverage_base, col).* = scratch_cell(coverage_base, col).* + 1;
+            px = px + 1;
+          };
+          pair_index = pair_index + 2;
+        };
+        subpixel = subpixel + 1;
+      };
+      col = 0;
+      loop {
+        if (!(col < 64)) { break };
+        digest = mix(digest, scratch_cell(coverage_base, col).*);
+        col = col + 1;
+      };
+      row = row + 1;
+    };
+    glyph = glyph + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

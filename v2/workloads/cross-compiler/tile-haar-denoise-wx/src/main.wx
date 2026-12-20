@@ -1,0 +1,127 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.
+const image_base: u32 = 0;
+const lifting_base: u32 = 16384;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut tile: i32 = 0;
+  loop {
+    if (!(tile < 28)) { break };
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 4096)) { break };
+      local mut y: i32 = pos / 64;
+      local mut x: i32 = pos % 64;
+      scratch_cell(image_base, pos).* = (x * 13 + y * 17 + (x / 9) * (y / 13) * 71 + tile * 19) % 257 + (x * y * 31 + tile) % 23;
+      pos = pos + 1;
+    };
+    local mut span: i32 = 64;
+    loop {
+      if (!(span > 8)) { break };
+      local mut axis: i32 = 0;
+      loop {
+        if (!(axis < 2)) { break };
+        local mut scan: i32 = 0;
+        loop {
+          if (!(scan < span)) { break };
+          local mut starting: i32 = scan * 64;
+          local mut stride: i32 = 1;
+          if (axis == 1) {
+            starting = scan;
+            stride = 64;
+          };
+          local mut pair: i32 = 0;
+          local mut half: i32 = span / 2;
+          loop {
+            if (!(pair < half)) { break };
+            local mut p: i32 = starting + pair * 2 * stride;
+            local mut a: i32 = scratch_cell(image_base, p).*;
+            local mut d: i32 = scratch_cell(image_base, p + stride).* - a;
+            scratch_cell(lifting_base, pair).* = a + d / 2;
+            scratch_cell(lifting_base, pair + half).* = d;
+            pair = pair + 1;
+          };
+          local mut pixel: i32 = 0;
+          loop {
+            if (!(pixel < span)) { break };
+            scratch_cell(image_base, starting + pixel * stride).* = scratch_cell(lifting_base, pixel).*;
+            pixel = pixel + 1;
+          };
+          scan = scan + 1;
+        };
+        axis = axis + 1;
+      };
+      span = span / 2;
+    };
+    pos = 0;
+    loop {
+      if (!(pos < 4096)) { break };
+      if (pos / 64 >= 8 || pos % 64 >= 8) {
+        local mut detail: i32 = scratch_cell(image_base, pos).*;
+        if (detail > -13 && detail < 13) {
+          scratch_cell(image_base, pos).* = 0;
+        };
+      };
+      pos = pos + 1;
+    };
+    span = 16;
+    loop {
+      if (!(span <= 64)) { break };
+      local mut axis: i32 = 0;
+      loop {
+        if (!(axis < 2)) { break };
+        local mut scan: i32 = 0;
+        loop {
+          if (!(scan < span)) { break };
+          local mut starting: i32 = scan;
+          local mut stride: i32 = 64;
+          if (axis == 1) {
+            starting = scan * 64;
+            stride = 1;
+          };
+          local mut pair: i32 = 0;
+          local mut half: i32 = span / 2;
+          loop {
+            if (!(pair < half)) { break };
+            local mut avg: i32 = scratch_cell(image_base, starting + pair * stride).*;
+            local mut d: i32 = scratch_cell(image_base, starting + (pair + half) * stride).*;
+            local mut a: i32 = avg - d / 2;
+            scratch_cell(lifting_base, 2 * pair).* = a;
+            scratch_cell(lifting_base, 2 * pair + 1).* = a + d;
+            pair = pair + 1;
+          };
+          local mut pixel: i32 = 0;
+          loop {
+            if (!(pixel < span)) { break };
+            scratch_cell(image_base, starting + pixel * stride).* = scratch_cell(lifting_base, pixel).*;
+            pixel = pixel + 1;
+          };
+          scan = scan + 1;
+        };
+        axis = axis + 1;
+      };
+      span = span * 2;
+    };
+    pos = 0;
+    loop {
+      if (!(pos < 4096)) { break };
+      digest = mix(digest, scratch_cell(image_base, pos).* + 1024);
+      pos = pos + 1;
+    };
+    tile = tile + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

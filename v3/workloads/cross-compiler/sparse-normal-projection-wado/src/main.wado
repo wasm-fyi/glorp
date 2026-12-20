@@ -1,0 +1,87 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Applies sparse normal equations with row weights and regularization to successive reconstruction frames.
+global mut column_index: Array<i32> = Array::<i32>::new(5120);
+global mut matrix_entry: Array<i32> = Array::<i32>::new(5120);
+global mut row_starts: Array<i32> = Array::<i32>::new(641);
+global mut projection: Array<i32> = Array::<i32>::new(640);
+global mut estimate: Array<i32> = Array::<i32>::new(512);
+global mut gradient: Array<i32> = Array::<i32>::new(512);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut frame = 0;
+  while (frame < 18) {
+    let mut row = 0;
+    let mut used = 0;
+    while (row < 640) {
+      row_starts.set(row, used);
+      let mut count = 2 + (row * 19 + frame * 11) % 7;
+      let mut entry = 0;
+      while (entry < count) {
+        column_index.set(used, (row * 17 + entry * entry * 23 + frame * 7) % 512);
+        matrix_entry.set(used, 1 + (row * 13 + entry * 29 + frame) % 11);
+        used = used + 1;
+        entry = entry + 1;
+      }
+      projection.set(row, 0);
+      row = row + 1;
+    }
+    row_starts.set(640, used);
+    let mut column = 0;
+    while (column < 512) {
+      estimate.set(column, (column * 97 + frame * 19) % 251);
+      gradient.set(column, 0);
+      column = column + 1;
+    }
+    let mut iteration = 0;
+    while (iteration < 24) {
+      row = 0;
+      while (row < 640) {
+        let mut entry = row_starts[row];
+        let mut end_row = row_starts[row + 1];
+        let mut s = 0;
+        while (entry < end_row) {
+          column = column_index[entry];
+          s = s + matrix_entry[entry] * estimate[column];
+          entry = entry + 1;
+        }
+        projection.set(row, s * (1 + row % 5));
+        row = row + 1;
+      }
+      row = 0;
+      while (row < 640) {
+        let mut entry = row_starts[row];
+        let mut end_row = row_starts[row + 1];
+        while (entry < end_row) {
+          column = column_index[entry];
+          gradient.set(column, gradient[column] + matrix_entry[entry] * projection[row]);
+          entry = entry + 1;
+        }
+        row = row + 1;
+      }
+      column = 0;
+      while (column < 512) {
+        let mut corrected = gradient[column] + 97 * estimate[column];
+        estimate.set(column, (corrected / 37 + column * 17) % 251);
+        gradient.set(column, 0);
+        column = column + 1;
+      }
+      iteration = iteration + 1;
+    }
+    column = 0;
+    while (column < 512) {
+      digest = mix(digest, estimate[column]);
+      column = column + 1;
+    }
+    row = 0;
+    while (row < 640) {
+      digest = mix(digest, projection[row]);
+      row = row + 1;
+    }
+    frame = frame + 1;
+  }
+  return digest;
+}
