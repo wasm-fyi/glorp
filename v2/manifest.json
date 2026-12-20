@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "2.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T00:49:02.044Z",
-  "count": 1151,
-  "total_bytes": 31230338,
+  "generated_at": "2026-12-20T01:01:43.442Z",
+  "count": 1191,
+  "total_bytes": 32103217,
   "categories": [
     "audio",
     "bioinformatics",
@@ -5914,6 +5914,82 @@
       "sha256": "602281b651b85cbfda1dd18c723088bb0daf8c73e5879e7eca60b6fb29571239"
     },
     {
+      "id": "cross-compiler/assembly-expression-parser-wa",
+      "name": "assembly-expression-parser-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Parses nested assembly expressions into checked material costs, leaf counts and component depth.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "assembly-expression-parser",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/assembly-expression-parser-wa/out.wasm",
+      "source": "workloads/cross-compiler/assembly-expression-parser-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3211197"
+      ],
+      "license": "MIT",
+      "bytes": 48873,
+      "sha256": "e645b2f80ac2f223d2d47c484eb265f4d57329923ab43077e3551df2c1668547"
+    },
+    {
+      "id": "cross-compiler/assembly-expression-parser-wx",
+      "name": "assembly-expression-parser-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Parses nested assembly expressions into checked material costs, leaf counts and component depth.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "assembly-expression-parser",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/assembly-expression-parser-wx/out.wasm",
+      "source": "workloads/cross-compiler/assembly-expression-parser-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "3211197"
+      ],
+      "license": "MIT",
+      "bytes": 1006,
+      "sha256": "c338d6e4e8bffa80b7047665aa7929698e7715d26da4d9678749a01a0ed8cae9"
+    },
+    {
       "id": "cross-compiler/associative-cache-writeback-wa",
       "name": "associative-cache-writeback-wa",
       "family": "cross-compiler",
@@ -6292,6 +6368,82 @@
       "license": "MIT",
       "bytes": 1362,
       "sha256": "eaf83eacf1afb087f5b97ac0ada8f14310c72cc752ed9562300b0270d4c97796"
+    },
+    {
+      "id": "cross-compiler/column-patched-bitpacking-wa",
+      "name": "column-patched-bitpacking-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Encodes narrow integer data pages with block bit widths and a sparse table of full-width exceptions.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "column-patched-bitpacking",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/column-patched-bitpacking-wa/out.wasm",
+      "source": "workloads/cross-compiler/column-patched-bitpacking-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1643518"
+      ],
+      "license": "MIT",
+      "bytes": 55864,
+      "sha256": "7e8be61ed90179686227b2091d76cc2fd16bb8c54470af57d12658a46e21caa8"
+    },
+    {
+      "id": "cross-compiler/column-patched-bitpacking-wx",
+      "name": "column-patched-bitpacking-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Encodes narrow integer data pages with block bit widths and a sparse table of full-width exceptions.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "column-patched-bitpacking",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/column-patched-bitpacking-wx/out.wasm",
+      "source": "workloads/cross-compiler/column-patched-bitpacking-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1643518"
+      ],
+      "license": "MIT",
+      "bytes": 1100,
+      "sha256": "e85671cc3253fa3b11f3c9c3193d979f1c2bcde12ea79fd28661298921b74941"
     },
     {
       "id": "cross-compiler/columnar-run-merge-wa",
@@ -7016,6 +7168,82 @@
       "sha256": "a6dcd9a6eae76cda7dcf47d40df1cbc70da0b0cae336dfc1ad279bab04c1bfb8"
     },
     {
+      "id": "cross-compiler/document-window-keyword-cover-wa",
+      "name": "document-window-keyword-cover-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-window-keyword-cover",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/document-window-keyword-cover-wa/out.wasm",
+      "source": "workloads/cross-compiler/document-window-keyword-cover-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4768113"
+      ],
+      "license": "MIT",
+      "bytes": 22565,
+      "sha256": "e32a7d45ce1316342834fef18d8c36a8416e13f1eea9db3485dafec9f727c171"
+    },
+    {
+      "id": "cross-compiler/document-window-keyword-cover-wx",
+      "name": "document-window-keyword-cover-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "document-window-keyword-cover",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/document-window-keyword-cover-wx/out.wasm",
+      "source": "workloads/cross-compiler/document-window-keyword-cover-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4768113"
+      ],
+      "license": "MIT",
+      "bytes": 831,
+      "sha256": "1a6b2f9d8c111f7d1c137a4a90ab967e172ea2c65a28bc774000a311b0774af5"
+    },
+    {
       "id": "cross-compiler/elevation-water-retention-wa",
       "name": "elevation-water-retention-wa",
       "family": "cross-compiler",
@@ -7548,6 +7776,82 @@
       "sha256": "49803d35eb238ae5f28a5e4b749593b4e98bbce875f4169f5f69c38d350105e4"
     },
     {
+      "id": "cross-compiler/geofence-union-area-wa",
+      "name": "geofence-union-area-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Sweeps geofence rectangles to compute union area and boundary length over a raster coordinate domain.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "geofence-union-area",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/geofence-union-area-wa/out.wasm",
+      "source": "workloads/cross-compiler/geofence-union-area-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14096111"
+      ],
+      "license": "MIT",
+      "bytes": 29416,
+      "sha256": "b8e7644084332cf73908950499827537e39bb89915dcc5f958a4f8a8d0fe560e"
+    },
+    {
+      "id": "cross-compiler/geofence-union-area-wx",
+      "name": "geofence-union-area-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Sweeps geofence rectangles to compute union area and boundary length over a raster coordinate domain.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "geofence-union-area",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/geofence-union-area-wx/out.wasm",
+      "source": "workloads/cross-compiler/geofence-union-area-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "14096111"
+      ],
+      "license": "MIT",
+      "bytes": 1020,
+      "sha256": "6c856827acf1e8b0bf9c00a70fc5c309cfc2c91dbc243222a2a4735a02c062fd"
+    },
+    {
       "id": "cross-compiler/heat-exchanger-diffusion-wa",
       "name": "heat-exchanger-diffusion-wa",
       "family": "cross-compiler",
@@ -7738,6 +8042,82 @@
       "sha256": "daff24a1fcba6ffbdf393cd86156d3cefae1e67d859506e6c8773722a2caf6ce"
     },
     {
+      "id": "cross-compiler/image-row-predictor-selection-wa",
+      "name": "image-row-predictor-selection-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Evaluates five lossless image row predictors, records residual choices, and reconstructs filtered scanlines.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "image-row-predictor-selection",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/image-row-predictor-selection-wa/out.wasm",
+      "source": "workloads/cross-compiler/image-row-predictor-selection-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2796109"
+      ],
+      "license": "MIT",
+      "bytes": 65324,
+      "sha256": "efaff6861a08313f66a9183b192d3da7296c3d6a5ef753c46577f7b0bd775183"
+    },
+    {
+      "id": "cross-compiler/image-row-predictor-selection-wx",
+      "name": "image-row-predictor-selection-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Evaluates five lossless image row predictors, records residual choices, and reconstructs filtered scanlines.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "image-row-predictor-selection",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/image-row-predictor-selection-wx/out.wasm",
+      "source": "workloads/cross-compiler/image-row-predictor-selection-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2796109"
+      ],
+      "license": "MIT",
+      "bytes": 1334,
+      "sha256": "e8a3dbe4d4ed3d8c37e0fa3ed46e2e557b351da688dfb958c5a24e607bbba80b"
+    },
+    {
       "id": "cross-compiler/inventory-quantiles-wa",
       "name": "inventory-quantiles-wa",
       "family": "cross-compiler",
@@ -7812,6 +8192,82 @@
       "license": "MIT",
       "bytes": 889,
       "sha256": "3016d80c7b43458249444d36f81ae5f8b01ec16ebee8c30ace0da81e6d0ef5ba"
+    },
+    {
+      "id": "cross-compiler/inverted-posting-rank-select-wa",
+      "name": "inverted-posting-rank-select-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Updates an inverted posting bitmap and answers offset ranks and selected document positions.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inverted-posting-rank-select",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/inverted-posting-rank-select-wa/out.wasm",
+      "source": "workloads/cross-compiler/inverted-posting-rank-select-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2255026"
+      ],
+      "license": "MIT",
+      "bytes": 39133,
+      "sha256": "14bd7598c1ad52968e9e20b3bbc51b84130b97047aa3552ec7c78dac79038fa0"
+    },
+    {
+      "id": "cross-compiler/inverted-posting-rank-select-wx",
+      "name": "inverted-posting-rank-select-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Updates an inverted posting bitmap and answers offset ranks and selected document positions.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "inverted-posting-rank-select",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/inverted-posting-rank-select-wx/out.wasm",
+      "source": "workloads/cross-compiler/inverted-posting-rank-select-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2255026"
+      ],
+      "license": "MIT",
+      "bytes": 915,
+      "sha256": "e700a355d1a4f20f568aa233d00723b813a38b0b3b429e77c32ca758a52e8df4"
     },
     {
       "id": "cross-compiler/kinematic-trajectory-resample-wa",
@@ -8726,6 +9182,82 @@
       "sha256": "bf98fe8dba989ef9f7c4a6133ed64dd5999b8d2cbc3fd2ac9970c0d8c1ef171c"
     },
     {
+      "id": "cross-compiler/pareto-resource-selection-wa",
+      "name": "pareto-resource-selection-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts nondominated capacity options across cost, latency and energy using an ordered dominance index.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "pareto-resource-selection",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/pareto-resource-selection-wa/out.wasm",
+      "source": "workloads/cross-compiler/pareto-resource-selection-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16728275"
+      ],
+      "license": "MIT",
+      "bytes": 32182,
+      "sha256": "0bcc777e0103738748a090718c696bbb2a2305b95ff929ad2396ba827a6b3a7d"
+    },
+    {
+      "id": "cross-compiler/pareto-resource-selection-wx",
+      "name": "pareto-resource-selection-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Extracts nondominated capacity options across cost, latency and energy using an ordered dominance index.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "pareto-resource-selection",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/pareto-resource-selection-wx/out.wasm",
+      "source": "workloads/cross-compiler/pareto-resource-selection-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "16728275"
+      ],
+      "license": "MIT",
+      "bytes": 1046,
+      "sha256": "9e629608fc4e8e0af7041fe58cf1c684cdc8402623bc9216e249b3580b1b2688"
+    },
+    {
       "id": "cross-compiler/pipe-network-maxflow-wa",
       "name": "pipe-network-maxflow-wa",
       "family": "cross-compiler",
@@ -8876,6 +9408,82 @@
       "license": "MIT",
       "bytes": 925,
       "sha256": "fab1a35e079d19bfcfca924a68a0a25de275977ee9e84d9df9dae5e04e200611"
+    },
+    {
+      "id": "cross-compiler/preemptive-ticket-dispatch-wa",
+      "name": "preemptive-ticket-dispatch-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "preemptive-ticket-dispatch",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/preemptive-ticket-dispatch-wa/out.wasm",
+      "source": "workloads/cross-compiler/preemptive-ticket-dispatch-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1035902"
+      ],
+      "license": "MIT",
+      "bytes": 146838,
+      "sha256": "d257c59adb9c148be330ba4e3e9cdf712f880ca77f07b8ffd02a9a0eb59b1e72"
+    },
+    {
+      "id": "cross-compiler/preemptive-ticket-dispatch-wx",
+      "name": "preemptive-ticket-dispatch-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "preemptive-ticket-dispatch",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/preemptive-ticket-dispatch-wx/out.wasm",
+      "source": "workloads/cross-compiler/preemptive-ticket-dispatch-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1035902"
+      ],
+      "license": "MIT",
+      "bytes": 1268,
+      "sha256": "016268beba5b60656cd0049f81969ef09e4b8b2e593a3b2325e7670ab234e057"
     },
     {
       "id": "cross-compiler/query-predicate-rpn-wa",
@@ -9258,6 +9866,234 @@
       "sha256": "0eae528cead179cd89b422f0e8096ae7d8fb89507fd9e872c4cc1921e8a14378"
     },
     {
+      "id": "cross-compiler/robot-arm-waypoint-follow-wa",
+      "name": "robot-arm-waypoint-follow-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Tracks planar waypoints with a three-link arm using discrete coordinate descent and joint-motion costs.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "robot-arm-waypoint-follow",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/robot-arm-waypoint-follow-wa/out.wasm",
+      "source": "workloads/cross-compiler/robot-arm-waypoint-follow-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10467829"
+      ],
+      "license": "MIT",
+      "bytes": 14763,
+      "sha256": "bf76ca210e5713995b98d0640fa739242326a46adb4fb1f584ceba13718b923b"
+    },
+    {
+      "id": "cross-compiler/robot-arm-waypoint-follow-wx",
+      "name": "robot-arm-waypoint-follow-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Tracks planar waypoints with a three-link arm using discrete coordinate descent and joint-motion costs.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "robot-arm-waypoint-follow",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/robot-arm-waypoint-follow-wx/out.wasm",
+      "source": "workloads/cross-compiler/robot-arm-waypoint-follow-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10467829"
+      ],
+      "license": "MIT",
+      "bytes": 1003,
+      "sha256": "cab83972f98ad14011516a4a3c6a146d18cdc8810e5a4b06b5de23524e162b02"
+    },
+    {
+      "id": "cross-compiler/robust-camera-offset-wa",
+      "name": "robust-camera-offset-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Estimates camera translation from sparse feature correspondences with bounded-consensus scoring and a robust refinement.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "robust-camera-offset",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/robust-camera-offset-wa/out.wasm",
+      "source": "workloads/cross-compiler/robust-camera-offset-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6684527"
+      ],
+      "license": "MIT",
+      "bytes": 16421,
+      "sha256": "be4427eaa9f7a33fad7c4a15d581cb12714260caa0c0750989dbdee274afb7a6"
+    },
+    {
+      "id": "cross-compiler/robust-camera-offset-wx",
+      "name": "robust-camera-offset-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Estimates camera translation from sparse feature correspondences with bounded-consensus scoring and a robust refinement.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "robust-camera-offset",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/robust-camera-offset-wx/out.wasm",
+      "source": "workloads/cross-compiler/robust-camera-offset-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "6684527"
+      ],
+      "license": "MIT",
+      "bytes": 883,
+      "sha256": "7fce65d3d648fc9bd07aa2f2c01fba46aff9d23156f253b51e5315e84a95e385"
+    },
+    {
+      "id": "cross-compiler/rolling-median-deglitch-wa",
+      "name": "rolling-median-deglitch-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Repairs short sensor impulses using two-level rolling histograms and median-centered deviation thresholds.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rolling-median-deglitch",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rolling-median-deglitch-wa/out.wasm",
+      "source": "workloads/cross-compiler/rolling-median-deglitch-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12773132"
+      ],
+      "license": "MIT",
+      "bytes": 15553,
+      "sha256": "5daaa270a64f96296e7678afe469f58aab2d6af0cd0ba002028befb124a4a62e"
+    },
+    {
+      "id": "cross-compiler/rolling-median-deglitch-wx",
+      "name": "rolling-median-deglitch-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Repairs short sensor impulses using two-level rolling histograms and median-centered deviation thresholds.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "rolling-median-deglitch",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/rolling-median-deglitch-wx/out.wasm",
+      "source": "workloads/cross-compiler/rolling-median-deglitch-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "12773132"
+      ],
+      "license": "MIT",
+      "bytes": 847,
+      "sha256": "4e4f3e8dcbff6be34e3c2cb15186109ad55d77f3f37da43dfe2d3a875402d185"
+    },
+    {
       "id": "cross-compiler/rolling-origin-regression-wa",
       "name": "rolling-origin-regression-wa",
       "family": "cross-compiler",
@@ -9524,6 +10360,82 @@
       "sha256": "5cd5fdcf91ad854dbc196008ec5009140c8cf760927b383c0d3192fd482d1b29"
     },
     {
+      "id": "cross-compiler/route-prefix-longest-match-wa",
+      "name": "route-prefix-longest-match-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "route-prefix-longest-match",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/route-prefix-longest-match-wa/out.wasm",
+      "source": "workloads/cross-compiler/route-prefix-longest-match-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2083863"
+      ],
+      "license": "MIT",
+      "bytes": 112300,
+      "sha256": "242983940b1d3e305b6f4c34a29ade6aadf727087700920b46e510206006ebf5"
+    },
+    {
+      "id": "cross-compiler/route-prefix-longest-match-wx",
+      "name": "route-prefix-longest-match-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "route-prefix-longest-match",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/route-prefix-longest-match-wx/out.wasm",
+      "source": "workloads/cross-compiler/route-prefix-longest-match-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2083863"
+      ],
+      "license": "MIT",
+      "bytes": 855,
+      "sha256": "1b74669becd7e7f86f8ac0759c85a1ff2402e6e92adb3cc2ab8447d665852f70"
+    },
+    {
       "id": "cross-compiler/scan-adaptive-threshold-wa",
       "name": "scan-adaptive-threshold-wa",
       "family": "cross-compiler",
@@ -9600,6 +10512,158 @@
       "sha256": "743dbd309f0d68e9129f4fe0928f04f2bea9e5bc6fefc71bea7f90dddf8f02df"
     },
     {
+      "id": "cross-compiler/scene-aabb-ray-candidates-wa",
+      "name": "scene-aabb-ray-candidates-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a static bounding-volume tree and enumerates candidate occluders for fixed-point visibility rays.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "scene-aabb-ray-candidates",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/scene-aabb-ray-candidates-wa/out.wasm",
+      "source": "workloads/cross-compiler/scene-aabb-ray-candidates-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2501505"
+      ],
+      "license": "MIT",
+      "bytes": 26093,
+      "sha256": "c84562e70b39072da4e1b7cad4fb1100668f6912a98afaaa7915952e1099fcae"
+    },
+    {
+      "id": "cross-compiler/scene-aabb-ray-candidates-wx",
+      "name": "scene-aabb-ray-candidates-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a static bounding-volume tree and enumerates candidate occluders for fixed-point visibility rays.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "scene-aabb-ray-candidates",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/scene-aabb-ray-candidates-wx/out.wasm",
+      "source": "workloads/cross-compiler/scene-aabb-ray-candidates-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "2501505"
+      ],
+      "license": "MIT",
+      "bytes": 1354,
+      "sha256": "924a48e8e76e6bd3356251328239739438b77a53d8b3e9e6f1e4151074a1fee2"
+    },
+    {
+      "id": "cross-compiler/sensor-alarm-hysteresis-wa",
+      "name": "sensor-alarm-hysteresis-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Classifies sampled equipment alarms with filtered readings, asymmetric thresholds and persistence timers.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sensor-alarm-hysteresis",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sensor-alarm-hysteresis-wa/out.wasm",
+      "source": "workloads/cross-compiler/sensor-alarm-hysteresis-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8939569"
+      ],
+      "license": "MIT",
+      "bytes": 15848,
+      "sha256": "4acb0e8775bcbea4b68164863f960c5172cb7eadec7c62033a36b3d94f0f0bf9"
+    },
+    {
+      "id": "cross-compiler/sensor-alarm-hysteresis-wx",
+      "name": "sensor-alarm-hysteresis-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Classifies sampled equipment alarms with filtered readings, asymmetric thresholds and persistence timers.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sensor-alarm-hysteresis",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sensor-alarm-hysteresis-wx/out.wasm",
+      "source": "workloads/cross-compiler/sensor-alarm-hysteresis-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "8939569"
+      ],
+      "license": "MIT",
+      "bytes": 961,
+      "sha256": "a2cc2286de6f2ab6a9a67975145054848610f6e64317a260088b1e3477ab1e33"
+    },
+    {
       "id": "cross-compiler/sensor-viterbi-wa",
       "name": "sensor-viterbi-wa",
       "family": "cross-compiler",
@@ -9674,6 +10738,82 @@
       "license": "MIT",
       "bytes": 808,
       "sha256": "d14e0315fdcba49c3634bce5144ccabad33ca3d9a873988aa95c1568f1a7fa86"
+    },
+    {
+      "id": "cross-compiler/sliding-counting-filter-wa",
+      "name": "sliding-counting-filter-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Tracks duplicate sensor sessions with three counting-filter projections and an exact active-window audit.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sliding-counting-filter",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sliding-counting-filter-wa/out.wasm",
+      "source": "workloads/cross-compiler/sliding-counting-filter-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5077513"
+      ],
+      "license": "MIT",
+      "bytes": 37163,
+      "sha256": "1394fc60b7fe93ed3ce9534e0f32ac16c7344faa2ed714142e05ab030fa0b57e"
+    },
+    {
+      "id": "cross-compiler/sliding-counting-filter-wx",
+      "name": "sliding-counting-filter-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Tracks duplicate sensor sessions with three counting-filter projections and an exact active-window audit.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sliding-counting-filter",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sliding-counting-filter-wx/out.wasm",
+      "source": "workloads/cross-compiler/sliding-counting-filter-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "5077513"
+      ],
+      "license": "MIT",
+      "bytes": 1152,
+      "sha256": "49f6d43d01a0c9d913f3da6c48319dbef9b54624bcb52487bd660f0303aa2704"
     },
     {
       "id": "cross-compiler/snapshot-merge-reconcile-wa",
@@ -9826,6 +10966,82 @@
       "license": "MIT",
       "bytes": 852,
       "sha256": "f5d9c00e2d9e9d99d854a3d3b0df0e986fc321ab39a459ff10dadda0c9f8efa4"
+    },
+    {
+      "id": "cross-compiler/sparse-bandwidth-reorder-wa",
+      "name": "sparse-bandwidth-reorder-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reorders sparse mesh rows with degree-sorted breadth-first passes and measures the resulting matrix bandwidth.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-bandwidth-reorder",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sparse-bandwidth-reorder-wa/out.wasm",
+      "source": "workloads/cross-compiler/sparse-bandwidth-reorder-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11774147"
+      ],
+      "license": "MIT",
+      "bytes": 48488,
+      "sha256": "559eae27b9ab3ca6c344a73195305ad6e1e9216f7a7341454e483840cbf53ea5"
+    },
+    {
+      "id": "cross-compiler/sparse-bandwidth-reorder-wx",
+      "name": "sparse-bandwidth-reorder-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Reorders sparse mesh rows with degree-sorted breadth-first passes and measures the resulting matrix bandwidth.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "sparse-bandwidth-reorder",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/sparse-bandwidth-reorder-wx/out.wasm",
+      "source": "workloads/cross-compiler/sparse-bandwidth-reorder-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "11774147"
+      ],
+      "license": "MIT",
+      "bytes": 1448,
+      "sha256": "ac1ad41977148a4eceb2b389417e89b43f6df82daca3e1fb6e3bc96975fb7379"
     },
     {
       "id": "cross-compiler/sparse-normal-projection-wa",
@@ -10170,6 +11386,82 @@
       "sha256": "e8fde34bc6bd611defcf05de40fe9a84c1b20f9a5a88a563a81a5294ca2993bc"
     },
     {
+      "id": "cross-compiler/survey-polyline-decimation-wa",
+      "name": "survey-polyline-decimation-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Simplifies dense survey tracks by recursive splitting with an L1-scaled point-to-line error bound.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "survey-polyline-decimation",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/survey-polyline-decimation-wa/out.wasm",
+      "source": "workloads/cross-compiler/survey-polyline-decimation-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10221755"
+      ],
+      "license": "MIT",
+      "bytes": 22012,
+      "sha256": "aa2fad7962e3c3779a3d865f8cc7a43538b8488d78e21e5224e3705bbbf562ef"
+    },
+    {
+      "id": "cross-compiler/survey-polyline-decimation-wx",
+      "name": "survey-polyline-decimation-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Simplifies dense survey tracks by recursive splitting with an L1-scaled point-to-line error bound.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "survey-polyline-decimation",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/survey-polyline-decimation-wx/out.wasm",
+      "source": "workloads/cross-compiler/survey-polyline-decimation-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "10221755"
+      ],
+      "license": "MIT",
+      "bytes": 835,
+      "sha256": "aee440d8f026de757749487873a9bcbf14903dd54e4257c647d54fd1f2b482c9"
+    },
+    {
       "id": "cross-compiler/telemetry-lzss-asc",
       "name": "telemetry-lzss-asc",
       "family": "cross-compiler",
@@ -10282,6 +11574,82 @@
       "license": "MIT",
       "bytes": 1012,
       "sha256": "ffe2a6744f98f9a48ea6e0313e977050c2baabc1bcfe4daf6ea719e834d17ded"
+    },
+    {
+      "id": "cross-compiler/telemetry-prefix-code-wa",
+      "name": "telemetry-prefix-code-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a deterministic Huffman tree for telemetry symbols and traverses its emitted prefix codes.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-prefix-code",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/telemetry-prefix-code-wa/out.wasm",
+      "source": "workloads/cross-compiler/telemetry-prefix-code-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4582700"
+      ],
+      "license": "MIT",
+      "bytes": 21621,
+      "sha256": "ef5bee5bd8e2fa578671c803f58c875bdf99a5b56b3401a69bcee0c4bda36623"
+    },
+    {
+      "id": "cross-compiler/telemetry-prefix-code-wx",
+      "name": "telemetry-prefix-code-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Builds a deterministic Huffman tree for telemetry symbols and traverses its emitted prefix codes.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "telemetry-prefix-code",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/telemetry-prefix-code-wx/out.wasm",
+      "source": "workloads/cross-compiler/telemetry-prefix-code-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "4582700"
+      ],
+      "license": "MIT",
+      "bytes": 1083,
+      "sha256": "2550c7a782ed32edc300c01d47fd0a17a341d1f0cb9ee563c1e18f06f161d616"
     },
     {
       "id": "cross-compiler/telemetry-range-envelope-wa",
@@ -10854,6 +12222,82 @@
       "sha256": "3101888a9e050d0ef098d6ab3d40ca9ec5a2347bae9c375a9b0a201e73ce0208"
     },
     {
+      "id": "cross-compiler/tiled-matrix-accumulation-wa",
+      "name": "tiled-matrix-accumulation-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Multiplies signed sensor calibration matrices in blocked order and folds row totals and extrema.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tiled-matrix-accumulation",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/tiled-matrix-accumulation-wa/out.wasm",
+      "source": "workloads/cross-compiler/tiled-matrix-accumulation-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15184663"
+      ],
+      "license": "MIT",
+      "bytes": 47726,
+      "sha256": "3b189e983fe31d109a351a9c898a3fa5c635bb2ea4693b6f8e8e896389a9bb98"
+    },
+    {
+      "id": "cross-compiler/tiled-matrix-accumulation-wx",
+      "name": "tiled-matrix-accumulation-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Multiplies signed sensor calibration matrices in blocked order and folds row totals and extrema.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "tiled-matrix-accumulation",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/tiled-matrix-accumulation-wx/out.wasm",
+      "source": "workloads/cross-compiler/tiled-matrix-accumulation-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "15184663"
+      ],
+      "license": "MIT",
+      "bytes": 825,
+      "sha256": "3e406634be8513b00ff8cde8224a4a41b976a8230a1ac336f3b8a8a619ca0d31"
+    },
+    {
       "id": "cross-compiler/time-window-event-join-wa",
       "name": "time-window-event-join-wa",
       "family": "cross-compiler",
@@ -11080,6 +12524,82 @@
       "license": "MIT",
       "bytes": 851,
       "sha256": "cbfc4be7289a35011c656e676636e21aa0a1e2586e6ddaf452fc9bce4abf43ac"
+    },
+    {
+      "id": "cross-compiler/vision-convolution-inference-wa",
+      "name": "vision-convolution-inference-wa",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Runs a quantized vision layer with grouped convolution, bias, activation and spatial max pooling.",
+      "language": "Wa",
+      "compiler": "wa v1.8.0",
+      "backend_family": "wa-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wa-ssa / wat",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "vision-convolution-inference",
+      "upstream": {
+        "name": "Wa runtime and compiler-provided WAT",
+        "version": "1.8.0",
+        "repository": "https://github.com/wa-lang/wa",
+        "license": "AGPL-3.0-only AND MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/vision-convolution-inference-wa/out.wasm",
+      "source": "workloads/cross-compiler/vision-convolution-inference-wa/src/main.wa",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1540948"
+      ],
+      "license": "MIT",
+      "bytes": 33925,
+      "sha256": "0287a6bb9061d0344d041bda2c977e464b852918e7e7f4f4a9e7732f15fa1088"
+    },
+    {
+      "id": "cross-compiler/vision-convolution-inference-wx",
+      "name": "vision-convolution-inference-wx",
+      "family": "cross-compiler",
+      "kind": "workload",
+      "category": "Cross-Compiler Suites",
+      "description": "Runs a quantized vision layer with grouped convolution, bias, activation and spatial max pooling.",
+      "language": "WX",
+      "compiler": "wx 0.10.0",
+      "backend_family": "wx-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "wx-ir",
+      "runtime_model": "linear-memory",
+      "provenance": "cross-compiler",
+      "cross_compiler_group": "vision-convolution-inference",
+      "upstream": {
+        "name": "glorp",
+        "version": "1.0.0",
+        "repository": "https://github.com/wasm-fyi/glorp",
+        "license": "MIT"
+      },
+      "wasm_version": "2.0",
+      "features": [
+        "multi-value"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/cross-compiler/vision-convolution-inference-wx/out.wasm",
+      "source": "workloads/cross-compiler/vision-convolution-inference-wx/src/main.wx",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1540948"
+      ],
+      "license": "MIT",
+      "bytes": 1005,
+      "sha256": "a609e6afe1dc403fd8fc7349f6e8a084f85af6022683f07bffba083647d17800"
     },
     {
       "id": "cross-compiler/voxel-interior-surface-wa",
