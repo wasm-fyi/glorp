@@ -1,0 +1,67 @@
+(import (scheme base))
+
+(define (p-mix digest value)
+  (remainder (+ (* digest 31) value) 16777213))
+
+(define p-accepted (make-vector 64 0))
+(define p-waits (make-vector 64 0))
+(define p-active-staff (make-vector 64 0))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-cycle 0))
+      (let iterate ()
+        (when (< p-cycle 33)
+          (let ((p-depot 0))
+            (let iterate ()
+              (when (< p-depot 64)
+                (vector-set! p-accepted p-depot 0)
+                (vector-set! p-waits p-depot 0)
+                (vector-set! p-active-staff p-depot 0)
+                (set! p-depot (+ p-depot 1))
+                (iterate)))
+            (let ((p-minute 0))
+              (let iterate ()
+                (when (< p-minute 360)
+                  (set! p-depot 0)
+                  (let iterate ()
+                    (when (< p-depot 64)
+                      (let ((p-inbound (remainder (+ (+ (* 31 p-depot) (* 29 p-minute)) (* (quotient p-minute 17) p-cycle)) 91)))
+                        (let ((p-waiting (+ (vector-ref p-waits p-depot) p-inbound)))
+                          (if (and (> p-waiting 81) (< (vector-ref p-active-staff p-depot) 6))
+                              (begin
+                                (vector-set! p-active-staff p-depot (+ (vector-ref p-active-staff p-depot) 1)))
+                              (begin
+                                (if (and (< p-waiting 29) (> (vector-ref p-active-staff p-depot) 0))
+                                    (begin
+                                      (vector-set! p-active-staff p-depot (- (vector-ref p-active-staff p-depot) 1)))
+                                    (begin
+                                      #f))))
+                          (let ((p-shipped (+ (+ 14 (* (vector-ref p-active-staff p-depot) 6)) (remainder p-depot 11))))
+                            (if (> p-shipped p-waiting)
+                                (begin
+                                  (set! p-shipped p-waiting))
+                                (begin
+                                  #f))
+                            (vector-set! p-waits p-depot (- p-waiting p-shipped))
+                            (if (> (vector-ref p-waits p-depot) 137)
+                                (begin
+                                  (vector-set! p-waits p-depot 137))
+                                (begin
+                                  #f))
+                            (vector-set! p-accepted p-depot (+ (vector-ref p-accepted p-depot) p-shipped))
+                            (set! p-depot (+ p-depot 1)))))
+                      (iterate)))
+                  (set! p-minute (+ p-minute 1))
+                  (iterate)))
+              (set! p-depot 0)
+              (let iterate ()
+                (when (< p-depot 64)
+                  (set! p-digest (p-mix p-digest (+ (+ (vector-ref p-accepted p-depot) (* 91 (vector-ref p-waits p-depot))) (vector-ref p-active-staff p-depot))))
+                  (set! p-depot (+ p-depot 1))
+                  (iterate)))
+              (set! p-cycle (+ p-cycle 1))))
+          (iterate)))
+      p-digest)))
+
+(p-benchmark)

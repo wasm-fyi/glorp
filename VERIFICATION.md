@@ -4,14 +4,14 @@ The macOS arm64 run verified the checked-in modules with V8 **16.2.67**, Wasmtim
 
 | Tier | Required validator | Required rejection | Passed | Failed |
 |---|---|---|---:|---:|
-| V1 | Wasm 1.0 | — | 3,841 | 0 |
-| V2 | Wasm 2.0 | Wasm 1.0 | 3,801 | 0 |
-| V3 | Wasm 3.0 | Wasm 2.0 | 3,678 | 0 |
-| **Total** | | | **11,320** | **0** |
+| V1 | Wasm 1.0 | — | 3,951 | 0 |
+| V2 | Wasm 2.0 | Wasm 1.0 | 3,907 | 0 |
+| V3 | Wasm 3.0 | Wasm 2.0 | 4,012 | 0 |
+| **Total** | | | **11,870** | **0** |
 
 The verifier checks that the original artifact is core Wasm and has zero imports. It invokes each benchmark twice in one instance per engine and compares the unsigned bit pattern of the returned `i32` or `i64` against both engines and the declared checksum. It renames WASI lifecycle exports on a temporary copy where necessary to keep Wasmtime's linker from treating a benchmark as a command. A Wasm start section still runs once per instance.
 
-The [CI workflow](.github/workflows/verify.yml) runs the independent reference models, the full corpus check, and the memory probe on the added suites with pinned macOS arm64 engine archives. It checks each tier in a separate job and distributes each tier’s memory probe across four producer-balanced jobs. Those jobs allow up to 300 seconds per engine. The first hosted run at parity timed out on the Grain radar probe at the 180-second limit. The optimized port preserves the original fixture and checksum. The first Linux x86-64 run found eight matching dual-oracle results that differed from the recorded checksums and seven oracle process failures, all in legacy workloads. The checked-in checksums therefore use macOS arm64 as their CI reference platform. The opcode audit counts actual instructions from disassembly, including constant expressions where applicable. Full tier coverage is 171/171, 435/435 and 495/495. The [coverage report](coverage-report.json) records the static opcode pairs within function bodies, their module counts, and structural metrics.
+The [CI workflow](.github/workflows/verify.yml) runs the independent reference models, the full corpus check, and the memory probe on the added suites with pinned macOS arm64 engine archives. It checks each tier in a separate job and distributes each tier’s memory probe across four producer-balanced jobs. The memory shards allow up to 300 seconds per engine. When every failure in a shard is an engine timeout, CI retries those workload paths serially with a 600-second limit and uploads both reports. The existing Grain Pareto selection port timed out in hosted CI and passed the local serial retry on the identical artifact. The first hosted run at parity timed out on the Grain radar probe at the 180-second limit. The optimized port preserves the original fixture and checksum. The first Linux x86-64 run found eight matching dual-oracle results that differed from the recorded checksums and seven oracle process failures, all in legacy workloads. The checked-in checksums therefore use macOS arm64 as their CI reference platform. The opcode audit counts actual instructions from disassembly, including constant expressions where applicable. Full tier coverage is 171/171, 435/435 and 495/495. The [coverage report](coverage-report.json) records the static opcode pairs within function bodies, their module counts, and structural metrics.
 
 ```sh
 atock -t test -d "glorp: full dual-oracle verification" -- \
@@ -30,7 +30,7 @@ The initial expansion and the two balance batches before the parity goal passed 
 
 The [memory-stability report](memory-stability-report.json) records all 5,808 additions and their checkpoint evidence. Two Grain projects timed out under concurrent builds and passed serial retry on identical artifacts. The [rebuild report](expansion-rebuild-report.json) records 5,808 byte-identical clean builds. The manifest audit matched all 4,566 baseline entries against `a14d894a`, and the expansion inventory found no changes to baseline workload files.
 
-The [producer expansion report](producer-expansion-report.json) records the same-instance memory probes and byte-identical clean rebuilds for all 946 additions from the stock Go, V, Scala.js, Swift, Free Pascal, GHC, Wasocaml, Hoot, J2Wasm and .NET AOT batches. Every manifest entry from the published 10,374-workload baseline matched.
+The [producer expansion report](producer-expansion-report.json) records the same-instance memory probes and byte-identical clean rebuilds for all 1,496 additions from the stock Go, V, Scala.js, Swift, Free Pascal, GHC, Wasocaml, Hoot, J2Wasm and .NET AOT batches. Every manifest entry from the published 10,374-workload baseline matched. The Hoot floorplan port passed its second memory probe at the CI timeout on an identical artifact.
 
 The [expansion inventory](scripts/tier-expansion-inventory.mjs) reports the new projects relative to the selected baseline. `node scripts/rebuild-expansion.mjs --baseline 0531a072b7e30bca6a6c034e005cfead71f88bcd -j 8` checks the new projects in fresh directories with the documented producer toolchains.
 

@@ -1,0 +1,117 @@
+(import (scheme base))
+
+(define (p-mix digest value)
+  (remainder (+ (* digest 31) value) 16777213))
+
+(define p-min-x (make-vector 512 0))
+(define p-max-x (make-vector 512 0))
+(define p-min-y (make-vector 512 0))
+(define p-max-y (make-vector 512 0))
+(define p-pending (make-vector 512 0))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-scene 0))
+      (let iterate ()
+        (when (< p-scene 26)
+          (let ((p-item 0))
+            (let iterate ()
+              (when (< p-item 256)
+                (let ((p-sector-x (remainder (quotient p-item 16) 4)))
+                  (let ((p-sector-y (remainder (quotient p-item 64) 4)))
+                    (let ((p-x (+ (* p-sector-x 128) (remainder (+ (* p-item 97) (* p-scene 71)) 113))))
+                      (let ((p-y (+ (* p-sector-y 128) (remainder (+ (* p-item 71) (* p-scene 97)) 113))))
+                        (vector-set! p-min-x (+ 256 p-item) p-x)
+                        (vector-set! p-min-y (+ 256 p-item) p-y)
+                        (vector-set! p-max-x (+ 256 p-item) (+ (+ p-x 4) (remainder (+ (* p-item 43) (* p-scene 17)) 29)))
+                        (vector-set! p-max-y (+ 256 p-item) (+ (+ p-y 4) (remainder (+ (* p-item 37) (* p-scene 23)) 25)))
+                        (set! p-item (+ p-item 1))))))
+                (iterate)))
+            (let ((p-node-id 255))
+              (let iterate ()
+                (when (> p-node-id 0)
+                  (let ((p-left (* 2 p-node-id)))
+                    (let ((p-right (+ p-left 1)))
+                      (vector-set! p-min-x p-node-id (vector-ref p-min-x p-left))
+                      (vector-set! p-min-y p-node-id (vector-ref p-min-y p-left))
+                      (vector-set! p-max-x p-node-id (vector-ref p-max-x p-left))
+                      (vector-set! p-max-y p-node-id (vector-ref p-max-y p-left))
+                      (if (< (vector-ref p-min-x p-right) (vector-ref p-min-x p-node-id))
+                          (begin
+                            (vector-set! p-min-x p-node-id (vector-ref p-min-x p-right)))
+                          (begin
+                            #f))
+                      (if (< (vector-ref p-min-y p-right) (vector-ref p-min-y p-node-id))
+                          (begin
+                            (vector-set! p-min-y p-node-id (vector-ref p-min-y p-right)))
+                          (begin
+                            #f))
+                      (if (> (vector-ref p-max-x p-right) (vector-ref p-max-x p-node-id))
+                          (begin
+                            (vector-set! p-max-x p-node-id (vector-ref p-max-x p-right)))
+                          (begin
+                            #f))
+                      (if (> (vector-ref p-max-y p-right) (vector-ref p-max-y p-node-id))
+                          (begin
+                            (vector-set! p-max-y p-node-id (vector-ref p-max-y p-right)))
+                          (begin
+                            #f))
+                      (set! p-node-id (- p-node-id 1))))
+                  (iterate)))
+              (let ((p-ray-id 0))
+                (let iterate ()
+                  (when (< p-ray-id 320)
+                    (let ((p-x (remainder (+ (* p-ray-id 29) (* p-scene 47)) 99)))
+                      (let ((p-y (remainder (+ (+ (* p-ray-id 31) (* p-scene 67)) (* (quotient p-ray-id 17) 13)) 512)))
+                        (let ((p-slope (- (remainder (+ (* p-ray-id 53) (* p-scene 23)) 145) 72)))
+                          (let ((p-hits 0))
+                            (let ((p-hit-ids 0))
+                              (vector-set! p-pending 0 1)
+                              (let ((p-depth 1))
+                                (let iterate ()
+                                  (when (> p-depth 0)
+                                    (set! p-depth (- p-depth 1))
+                                    (set! p-node-id (vector-ref p-pending p-depth))
+                                    (let ((p-start-x (vector-ref p-min-x p-node-id)))
+                                      (let ((p-stop-x (vector-ref p-max-x p-node-id)))
+                                        (if (> p-x p-start-x)
+                                            (begin
+                                              (set! p-start-x p-x))
+                                            (begin
+                                              #f))
+                                        (if (<= p-start-x p-stop-x)
+                                            (begin
+                                              (let ((p-at-start (+ (* 64 p-y) (* p-slope (- p-start-x p-x)))))
+                                                (let ((p-at-stop (+ (* 64 p-y) (* p-slope (- p-stop-x p-x)))))
+                                                  (let ((p-bottom p-at-start))
+                                                    (let ((p-top p-at-stop))
+                                                      (if (> p-at-start p-at-stop)
+                                                          (begin
+                                                            (set! p-bottom p-at-stop)
+                                                            (set! p-top p-at-start))
+                                                          (begin
+                                                            #f))
+                                                      (if (and (>= p-top (* 64 (vector-ref p-min-y p-node-id))) (<= p-bottom (* 64 (vector-ref p-max-y p-node-id))))
+                                                          (begin
+                                                            (if (>= p-node-id 256)
+                                                                (begin
+                                                                  (set! p-hits (+ p-hits 1))
+                                                                  (set! p-hit-ids (- (+ p-hit-ids p-node-id) 255)))
+                                                                (begin
+                                                                  (vector-set! p-pending p-depth (+ (* 2 p-node-id) 1))
+                                                                  (vector-set! p-pending (+ p-depth 1) (* 2 p-node-id))
+                                                                  (set! p-depth (+ p-depth 2)))))
+                                                          (begin
+                                                            #f)))))))
+                                            (begin
+                                              #f))))
+                                    (iterate)))
+                                (set! p-digest (p-mix p-digest p-hits))
+                                (set! p-digest (p-mix p-digest p-hit-ids))
+                                (set! p-ray-id (+ p-ray-id 1))))))))
+                    (iterate)))
+                (set! p-scene (+ p-scene 1)))))
+          (iterate)))
+      p-digest)))
+
+(p-benchmark)

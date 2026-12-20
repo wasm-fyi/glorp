@@ -1,0 +1,58 @@
+(import (scheme base))
+
+(define (p-mix digest value)
+  (remainder (+ (* digest 31) value) 16777213))
+
+(define p-bags (make-vector 85 0))
+(define p-exchanges (make-vector 85 0))
+(define p-failures (make-vector 85 0))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-schedule 0))
+      (let iterate ()
+        (when (< p-schedule 31)
+          (let ((p-line-id 0))
+            (let iterate ()
+              (when (< p-line-id 85)
+                (vector-set! p-bags p-line-id 0)
+                (vector-set! p-exchanges p-line-id 0)
+                (vector-set! p-failures p-line-id 0)
+                (set! p-line-id (+ p-line-id 1))
+                (iterate)))
+            (let ((p-flight 0))
+              (let iterate ()
+                (when (< p-flight 1910)
+                  (set! p-line-id (remainder (+ (+ (* 17 p-flight) (* 5 (quotient p-flight 13))) (* p-schedule 11)) 85))
+                  (let ((p-candidate (remainder (+ p-line-id 23) 85)))
+                    (let ((p-load-size (+ 7 (remainder (+ (* p-flight 31) (* p-schedule 13)) 147))))
+                      (if (and (> (+ (vector-ref p-bags p-line-id) p-load-size) 161) (<= (+ (vector-ref p-bags p-candidate) p-load-size) 161))
+                          (begin
+                            (vector-set! p-exchanges p-line-id (+ (vector-ref p-exchanges p-line-id) p-load-size))
+                            (set! p-line-id p-candidate))
+                          (begin
+                            #f))
+                      (if (> (+ (vector-ref p-bags p-line-id) p-load-size) 161)
+                          (begin
+                            (vector-set! p-failures p-line-id (+ (vector-ref p-failures p-line-id) p-load-size)))
+                          (begin
+                            (vector-set! p-bags p-line-id (+ (vector-ref p-bags p-line-id) p-load-size))))
+                      (if (= (remainder p-flight 3) 2)
+                          (begin
+                            (let ((p-exit-line (remainder (+ (* 31 p-flight) p-schedule) 85)))
+                              (vector-set! p-bags p-exit-line (quotient (vector-ref p-bags p-exit-line) 3))))
+                          (begin
+                            #f))
+                      (set! p-flight (+ p-flight 1))))
+                  (iterate)))
+              (set! p-line-id 0)
+              (let iterate ()
+                (when (< p-line-id 85)
+                  (set! p-digest (p-mix p-digest (+ (+ (vector-ref p-bags p-line-id) (* 3 (vector-ref p-exchanges p-line-id))) (* 11 (vector-ref p-failures p-line-id)))))
+                  (set! p-line-id (+ p-line-id 1))
+                  (iterate)))
+              (set! p-schedule (+ p-schedule 1))))
+          (iterate)))
+      p-digest)))
+
+(p-benchmark)

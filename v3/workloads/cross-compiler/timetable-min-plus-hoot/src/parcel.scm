@@ -1,0 +1,68 @@
+(import (scheme base))
+
+(define (p-mix digest value)
+  (remainder (+ (* digest 31) value) 16777213))
+
+(define p-interchange (make-vector 4096 0))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-snapshot 0))
+      (let iterate ()
+        (when (< p-snapshot 16)
+          (let ((p-pos 0))
+            (let iterate ()
+              (when (< p-pos 4096)
+                (let ((p-origin (quotient p-pos 64)))
+                  (let ((p-destination (remainder p-pos 64)))
+                    (let ((p-weight 8192))
+                      (if (= p-origin p-destination)
+                          (begin
+                            (set! p-weight 0))
+                          (begin
+                            (if (< (remainder (+ (+ (* p-origin 17) (* p-destination 31)) (* p-snapshot 13)) 97) 10)
+                                (begin
+                                  (set! p-weight (+ 1 (remainder (+ (* p-pos 29) (* p-snapshot 43)) 149))))
+                                (begin
+                                  (if (= p-destination (remainder (+ p-origin 1) 64))
+                                      (begin
+                                        (set! p-weight (+ 8 (remainder (+ p-origin p-snapshot) 23))))
+                                      (begin
+                                        #f))))))
+                      (vector-set! p-interchange p-pos p-weight)
+                      (set! p-pos (+ p-pos 1)))))
+                (iterate)))
+            (let ((p-via 0))
+              (let iterate ()
+                (when (< p-via 64)
+                  (let ((p-origin 0))
+                    (let iterate ()
+                      (when (< p-origin 64)
+                        (let ((p-first-leg (vector-ref p-interchange (+ (* p-origin 64) p-via))))
+                          (let ((p-destination 0))
+                            (let iterate ()
+                              (when (< p-destination 64)
+                                (set! p-pos (+ (* p-origin 64) p-destination))
+                                (let ((p-cost (+ p-first-leg (vector-ref p-interchange (+ (* p-via 64) p-destination)))))
+                                  (if (< p-cost (vector-ref p-interchange p-pos))
+                                      (begin
+                                        (vector-set! p-interchange p-pos p-cost))
+                                      (begin
+                                        #f))
+                                  (set! p-destination (+ p-destination 1)))
+                                (iterate)))
+                            (set! p-origin (+ p-origin 1))))
+                        (iterate)))
+                    (set! p-via (+ p-via 1)))
+                  (iterate)))
+              (set! p-pos 0)
+              (let iterate ()
+                (when (< p-pos 4096)
+                  (set! p-digest (p-mix p-digest (vector-ref p-interchange p-pos)))
+                  (set! p-pos (+ p-pos 1))
+                  (iterate)))
+              (set! p-snapshot (+ p-snapshot 1))))
+          (iterate)))
+      p-digest)))
+
+(p-benchmark)

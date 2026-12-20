@@ -1,0 +1,118 @@
+(import (scheme base))
+
+(define (p-mix digest value)
+  (remainder (+ (* digest 31) value) 16777213))
+
+(define p-keys (make-vector 15 0))
+(define p-scores (make-vector 15 0))
+(define p-exact (make-vector 15 0))
+(define p-orders (make-vector 19200 0))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-market 0))
+      (let iterate ()
+        (when (< p-market 24)
+          (let ((p-slot 0))
+            (let iterate ()
+              (when (< p-slot 15)
+                (vector-set! p-keys p-slot 0)
+                (vector-set! p-scores p-slot 0)
+                (vector-set! p-exact p-slot 0)
+                (set! p-slot (+ p-slot 1))
+                (iterate)))
+            (let ((p-order 0))
+              (let iterate ()
+                (when (< p-order 19200)
+                  (let ((p-sku (remainder (+ (+ (* p-order 83) (* (quotient p-order 91) 31)) (* p-market 37)) 8192)))
+                    (let ((p-channel (remainder (+ (+ (* p-order 31) (* (quotient p-order 41) 9)) (* p-market 11)) 89)))
+                      (if (< p-channel 35)
+                          (begin
+                            (set! p-sku (remainder (+ (* p-market 11) (* (remainder p-channel 3) 79)) 8192)))
+                          (begin
+                            (if (< p-channel 51)
+                                (begin
+                                  (set! p-sku (remainder (+ (* p-market 13) (* (remainder p-channel 5) 7)) 8192)))
+                                (begin
+                                  #f))))
+                      (vector-set! p-orders p-order p-sku)
+                      (let ((p-vacancy 15))
+                        (let ((p-match-slot 15))
+                          (set! p-slot 0)
+                          (let iterate ()
+                            (when (< p-slot 15)
+                              (if (and (= (vector-ref p-scores p-slot) 0) (= p-vacancy 15))
+                                  (begin
+                                    (set! p-vacancy p-slot))
+                                  (begin
+                                    #f))
+                              (if (and (> (vector-ref p-scores p-slot) 0) (= (vector-ref p-keys p-slot) p-sku))
+                                  (begin
+                                    (set! p-match-slot p-slot))
+                                  (begin
+                                    #f))
+                              (set! p-slot (+ p-slot 1))
+                              (iterate)))
+                          (if (< p-match-slot 15)
+                              (begin
+                                (vector-set! p-scores p-match-slot (+ (vector-ref p-scores p-match-slot) 1)))
+                              (begin
+                                (if (< p-vacancy 15)
+                                    (begin
+                                      (vector-set! p-scores p-vacancy 1)
+                                      (vector-set! p-keys p-vacancy p-sku))
+                                    (begin
+                                      (set! p-slot 0)
+                                      (let iterate ()
+                                        (when (< p-slot 15)
+                                          (vector-set! p-scores p-slot (- (vector-ref p-scores p-slot) 1))
+                                          (set! p-slot (+ p-slot 1))
+                                          (iterate)))))))
+                          (set! p-order (+ p-order 1))))))
+                  (iterate)))
+              (set! p-order 0)
+              (let iterate ()
+                (when (< p-order 19200)
+                  (set! p-slot 0)
+                  (let iterate ()
+                    (when (< p-slot 15)
+                      (if (and (> (vector-ref p-scores p-slot) 0) (= (vector-ref p-keys p-slot) (vector-ref p-orders p-order)))
+                          (begin
+                            (vector-set! p-exact p-slot (+ (vector-ref p-exact p-slot) 1)))
+                          (begin
+                            #f))
+                      (set! p-slot (+ p-slot 1))
+                      (iterate)))
+                  (set! p-order (+ p-order 1))
+                  (iterate)))
+              (let ((p-cutoff 0))
+                (let ((p-emitted 1))
+                  (let iterate ()
+                    (when (> p-emitted 0)
+                      (let ((p-winner 8192))
+                        (let ((p-count 0))
+                          (set! p-slot 0)
+                          (let iterate ()
+                            (when (< p-slot 15)
+                              (if (and (> (vector-ref p-exact p-slot) 1200) (>= (vector-ref p-keys p-slot) p-cutoff) (< (vector-ref p-keys p-slot) p-winner))
+                                  (begin
+                                    (set! p-winner (vector-ref p-keys p-slot))
+                                    (set! p-count (vector-ref p-exact p-slot)))
+                                  (begin
+                                    #f))
+                              (set! p-slot (+ p-slot 1))
+                              (iterate)))
+                          (if (< p-winner 8192)
+                              (begin
+                                (set! p-digest (p-mix p-digest p-winner))
+                                (set! p-digest (p-mix p-digest p-count))
+                                (set! p-cutoff (+ p-winner 1)))
+                              (begin
+                                (set! p-emitted 0)))))
+                      (iterate)))
+                  (set! p-digest (p-mix p-digest p-market))
+                  (set! p-market (+ p-market 1))))))
+          (iterate)))
+      p-digest)))
+
+(p-benchmark)

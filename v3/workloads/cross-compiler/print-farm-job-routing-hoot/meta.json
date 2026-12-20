@@ -1,0 +1,40 @@
+{
+  "name": "print-farm-job-routing-hoot",
+  "description": "Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.",
+  "category": "Cross-Compiler Suites",
+  "language": "Scheme",
+  "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+  "backend_family": "hoot-wasmgc",
+  "backend_kind": "direct",
+  "intermediate_representation": "guile-cps",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "print-farm-job-routing",
+  "complexity": "heavy",
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "tail-call",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/parcel.scm",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7815621"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Spritely Hoot",
+      "version": "d76b42b3a9c7",
+      "repository": "https://codeberg.org/spritely/hoot",
+      "license": "Apache-2.0",
+      "license_files": [
+        "Hoot-LICENSE.txt"
+      ]
+    }
+  ]
+}

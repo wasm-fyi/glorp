@@ -1,0 +1,117 @@
+(import (scheme base))
+
+(define (p-mix digest value)
+  (remainder (+ (* digest 31) value) 16777213))
+
+(define p-summed (make-vector 6305 0))
+(define p-squared (make-vector 6305 0))
+(define p-sampled (make-vector 6144 0))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-scan-id 0))
+      (let iterate ()
+        (when (< p-scan-id 32)
+          (let ((p-x 0))
+            (let iterate ()
+              (when (< p-x 97)
+                (vector-set! p-summed p-x 0)
+                (vector-set! p-squared p-x 0)
+                (set! p-x (+ p-x 1))
+                (iterate)))
+            (let ((p-y 0))
+              (let iterate ()
+                (when (< p-y 64)
+                  (let ((p-row-sum 0))
+                    (let ((p-row-square 0))
+                      (vector-set! p-summed (* (+ p-y 1) 97) 0)
+                      (vector-set! p-squared (* (+ p-y 1) 97) 0)
+                      (set! p-x 0)
+                      (let iterate ()
+                        (when (< p-x 96)
+                          (let ((p-pixel (+ 126 (remainder (+ (+ (* p-x 13) (* 19 (quotient p-y 11))) (* 7 p-scan-id)) 113))))
+                            (if (< (remainder (+ (+ p-x (* p-y 7)) (* (quotient p-scan-id 2) 13)) 31) 8)
+                                (begin
+                                  (set! p-pixel (+ (quotient p-pixel 3) (remainder (* p-x p-y) 19))))
+                                (begin
+                                  #f))
+                            (vector-set! p-sampled (+ (* p-y 96) p-x) p-pixel)
+                            (set! p-row-sum (+ p-row-sum p-pixel))
+                            (set! p-row-square (+ p-row-square (* p-pixel p-pixel)))
+                            (vector-set! p-summed (+ (+ (* (+ p-y 1) 97) p-x) 1) (+ p-row-sum (vector-ref p-summed (+ (+ (* p-y 97) p-x) 1))))
+                            (vector-set! p-squared (+ (+ (* (+ p-y 1) 97) p-x) 1) (+ p-row-square (vector-ref p-squared (+ (+ (* p-y 97) p-x) 1))))
+                            (set! p-x (+ p-x 1)))
+                          (iterate)))
+                      (set! p-y (+ p-y 1))))
+                  (iterate)))
+              (set! p-y 0)
+              (let iterate ()
+                (when (< p-y 64)
+                  (set! p-x 0)
+                  (let ((p-run 0))
+                    (let iterate ()
+                      (when (< p-x 96)
+                        (let ((p-left 0))
+                          (let ((p-right 96))
+                            (let ((p-top 0))
+                              (let ((p-bottom 64))
+                                (if (>= p-x 5)
+                                    (begin
+                                      (set! p-left (- p-x 5)))
+                                    (begin
+                                      #f))
+                                (if (< p-x 90)
+                                    (begin
+                                      (set! p-right (+ p-x 6)))
+                                    (begin
+                                      #f))
+                                (if (>= p-y 4)
+                                    (begin
+                                      (set! p-top (- p-y 4)))
+                                    (begin
+                                      #f))
+                                (if (< p-y 59)
+                                    (begin
+                                      (set! p-bottom (+ p-y 5)))
+                                    (begin
+                                      #f))
+                                (let ((p-area (* (- p-right p-left) (- p-bottom p-top))))
+                                  (let ((p-ul (+ (* p-top 97) p-left)))
+                                    (let ((p-ur (+ (* p-top 97) p-right)))
+                                      (let ((p-ll (+ (* p-bottom 97) p-left)))
+                                        (let ((p-lr (+ (* p-bottom 97) p-right)))
+                                          (let ((p-local-sum (- (- (+ (vector-ref p-summed p-lr) (vector-ref p-summed p-ul)) (vector-ref p-summed p-ur)) (vector-ref p-summed p-ll))))
+                                            (let ((p-local-square (- (- (+ (vector-ref p-squared p-lr) (vector-ref p-squared p-ul)) (vector-ref p-squared p-ur)) (vector-ref p-squared p-ll))))
+                                              (let ((p-avg (quotient p-local-sum p-area)))
+                                                (let ((p-spread (- (quotient p-local-square p-area) (* p-avg p-avg))))
+                                                  (let ((p-cut (- p-avg 9)))
+                                                    (if (> p-spread 2600)
+                                                        (begin
+                                                          (set! p-cut (- p-avg 18)))
+                                                        (begin
+                                                          #f))
+                                                    (if (< (vector-ref p-sampled (+ (* p-y 96) p-x)) p-cut)
+                                                        (begin
+                                                          (set! p-run (+ p-run 1)))
+                                                        (begin
+                                                          (if (> p-run 0)
+                                                              (begin
+                                                                (set! p-digest (p-mix p-digest (+ (* (- p-x p-run) 128) p-run)))
+                                                                (set! p-run 0))
+                                                              (begin
+                                                                #f))))
+                                                    (set! p-x (+ p-x 1))))))))))))))))
+                        (iterate)))
+                    (if (> p-run 0)
+                        (begin
+                          (set! p-digest (p-mix p-digest (+ (* (- 96 p-run) 128) p-run))))
+                        (begin
+                          #f))
+                    (set! p-digest (p-mix p-digest (+ 16384 p-y)))
+                    (set! p-y (+ p-y 1)))
+                  (iterate)))
+              (set! p-scan-id (+ p-scan-id 1))))
+          (iterate)))
+      p-digest)))
+
+(p-benchmark)

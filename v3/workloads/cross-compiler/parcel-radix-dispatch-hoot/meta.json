@@ -1,0 +1,40 @@
+{
+  "name": "parcel-radix-dispatch-hoot",
+  "description": "Stable radix ordering and parcel weight reconciliation across 24 distribution centers.",
+  "category": "Cross-Compiler Suites",
+  "language": "Scheme",
+  "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+  "backend_family": "hoot-wasmgc",
+  "backend_kind": "direct",
+  "intermediate_representation": "guile-cps",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "parcel-radix-dispatch",
+  "complexity": "medium",
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "tail-call",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/parcel.scm",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6929285"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Spritely Hoot",
+      "version": "d76b42b3a9c7",
+      "repository": "https://codeberg.org/spritely/hoot",
+      "license": "Apache-2.0",
+      "license_files": [
+        "Hoot-LICENSE.txt"
+      ]
+    }
+  ]
+}

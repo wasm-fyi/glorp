@@ -1,0 +1,57 @@
+(import (scheme base))
+
+(define (p-mix digest value)
+  (remainder (+ (* digest 31) value) 16777213))
+
+(define p-band-exposure (make-vector 16 0))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-frame 0))
+      (let iterate ()
+        (when (< p-frame 32)
+          (let ((p-band 0))
+            (let iterate ()
+              (when (< p-band 16)
+                (vector-set! p-band-exposure p-band 0)
+                (set! p-band (+ p-band 1))
+                (iterate)))
+            (let ((p-sample 0))
+              (let iterate ()
+                (when (< p-sample 16384)
+                  (let ((p-x (remainder p-sample 128)))
+                    (let ((p-y (quotient p-sample 128)))
+                      (let ((p-raw-peak (remainder (+ (+ (+ (* 73 p-x) (* 47 p-y)) (* 17 p-frame)) (* (* p-x p-y) 3)) 4096)))
+                        (let ((p-dark (+ 80 (remainder (+ (* 11 p-x) (* 5 p-frame)) 240))))
+                          (let ((p-gain (+ 4 (remainder (+ (quotient p-x 8) p-frame) 7))))
+                            (let ((p-corrected (- p-raw-peak p-dark)))
+                              (if (< p-corrected 0)
+                                  (begin
+                                    (set! p-corrected 0))
+                                  (begin
+                                    #f))
+                              (if (< (remainder (+ (+ (* 29 p-x) (* 17 p-y)) (* 7 p-frame)) 119) 21)
+                                  (begin
+                                    (set! p-corrected (+ (quotient p-corrected 4) 704)))
+                                  (begin
+                                    (set! p-corrected (quotient (* p-corrected p-gain) 8))))
+                              (if (> p-corrected 4095)
+                                  (begin
+                                    (set! p-corrected 4095))
+                                  (begin
+                                    #f))
+                              (set! p-band (quotient p-x 8))
+                              (vector-set! p-band-exposure p-band (+ (vector-ref p-band-exposure p-band) p-corrected))
+                              (set! p-sample (+ p-sample 1))))))))
+                  (iterate)))
+              (set! p-band 0)
+              (let iterate ()
+                (when (< p-band 16)
+                  (set! p-digest (p-mix p-digest (vector-ref p-band-exposure p-band)))
+                  (set! p-band (+ p-band 1))
+                  (iterate)))
+              (set! p-frame (+ p-frame 1))))
+          (iterate)))
+      p-digest)))
+
+(p-benchmark)

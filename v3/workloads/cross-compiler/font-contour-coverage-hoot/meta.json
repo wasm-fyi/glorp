@@ -1,0 +1,40 @@
+{
+  "name": "font-contour-coverage-hoot",
+  "description": "Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.",
+  "category": "Cross-Compiler Suites",
+  "language": "Scheme",
+  "compiler": "Hoot d76b42b3a9c7, Guile 3.0.11 and Binaryen 130",
+  "backend_family": "hoot-wasmgc",
+  "backend_kind": "direct",
+  "intermediate_representation": "guile-cps",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "font-contour-coverage",
+  "complexity": "medium",
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "tail-call",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/parcel.scm",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14916768"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Spritely Hoot",
+      "version": "d76b42b3a9c7",
+      "repository": "https://codeberg.org/spritely/hoot",
+      "license": "Apache-2.0",
+      "license_files": [
+        "Hoot-LICENSE.txt"
+      ]
+    }
+  ]
+}

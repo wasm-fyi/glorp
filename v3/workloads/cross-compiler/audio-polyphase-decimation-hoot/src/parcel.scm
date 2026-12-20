@@ -1,0 +1,87 @@
+(import (scheme base))
+
+(define (p-mix digest value)
+  (remainder (+ (* digest 31) value) 16777213))
+
+(define p-signal-block (make-vector 4128 0))
+(define p-filter-tap (make-vector 32 0))
+
+(define (p-benchmark)
+  (let ((p-digest 17))
+    (let ((p-track 0))
+      (let iterate ()
+        (when (< p-track 30)
+          (let ((p-slot 0))
+            (let iterate ()
+              (when (< p-slot 32)
+                (let ((p-distance p-slot))
+                  (if (>= p-slot 16)
+                      (begin
+                        (set! p-distance (- 31 p-slot)))
+                      (begin
+                        #f))
+                  (let ((p-coefficient (* p-distance (+ p-distance 1))))
+                    (if (and (< (remainder p-distance 6) 3) (< p-distance 12))
+                        (begin
+                          (set! p-coefficient (- 0 p-coefficient)))
+                        (begin
+                          #f))
+                    (vector-set! p-filter-tap p-slot p-coefficient)
+                    (vector-set! p-signal-block p-slot 0)
+                    (set! p-slot (+ p-slot 1))))
+                (iterate)))
+            (let ((p-i 0))
+              (let iterate ()
+                (when (< p-i 4096)
+                  (let ((p-phase (remainder (* p-i (+ 31 (remainder p-track 11))) 1024)))
+                    (if (>= p-phase 512)
+                        (begin
+                          (set! p-phase (- 1023 p-phase)))
+                        (begin
+                          #f))
+                    (let ((p-overtone (remainder (+ (* p-i (+ 47 (remainder p-track 13))) (* (quotient p-i 79) 17)) 576)))
+                      (if (>= p-overtone 288)
+                          (begin
+                            (set! p-overtone (- 575 p-overtone)))
+                          (begin
+                            #f))
+                      (vector-set! p-signal-block (+ p-i 32) (+ (+ (* (- p-phase 256) 31) (* (- p-overtone 144) 13)) (remainder (+ (* p-i 157) (* p-track 13)) 89)))
+                      (set! p-i (+ p-i 1))))
+                  (iterate)))
+              (let ((p-current 0))
+                (let iterate ()
+                  (when (< p-current 4096)
+                    (let ((p-phase 0))
+                      (let ((p-filtered 0))
+                        (let iterate ()
+                          (when (< p-phase 4)
+                            (set! p-slot p-phase)
+                            (let ((p-partial 0))
+                              (let iterate ()
+                                (when (< p-slot 32)
+                                  (set! p-partial (+ p-partial (* (vector-ref p-filter-tap p-slot) (vector-ref p-signal-block (- (+ p-current 32) p-slot)))))
+                                  (set! p-slot (+ p-slot 4))
+                                  (iterate)))
+                              (set! p-filtered (+ p-filtered p-partial))
+                              (set! p-phase (+ p-phase 1)))
+                            (iterate)))
+                        (let ((p-sample (quotient p-filtered 256)))
+                          (if (> p-sample 16000)
+                              (begin
+                                (let ((p-excess (- p-sample 16000)))
+                                  (set! p-sample (+ 16000 (quotient p-excess 4)))))
+                              (begin
+                                (if (< p-sample (- 16000))
+                                    (begin
+                                      (let ((p-excess (+ p-sample 16000)))
+                                        (set! p-sample (+ (- 16000) (quotient p-excess 4)))))
+                                    (begin
+                                      #f))))
+                          (set! p-digest (p-mix p-digest (+ p-sample 65536)))
+                          (set! p-current (+ p-current 4)))))
+                    (iterate)))
+                (set! p-track (+ p-track 1)))))
+          (iterate)))
+      p-digest)))
+
+(p-benchmark)
