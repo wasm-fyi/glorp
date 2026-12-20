@@ -13,12 +13,15 @@ const { values: options } = parseArgs({
     jobs: { type: 'string', short: 'j', default: '8' },
     report: { type: 'string' },
     'targets-file': { type: 'string' },
+    baseline: { type: 'string' },
   },
 });
 const jobs = Number(options.jobs);
 if (!Number.isSafeInteger(jobs) || jobs < 1) throw new Error('jobs must be a positive integer');
 
-const ledger = JSON.parse(execFileSync(process.execPath, ['scripts/tier-expansion-inventory.mjs'], {
+const inventoryArgs = ['scripts/tier-expansion-inventory.mjs'];
+if (options.baseline) inventoryArgs.push('--baseline', options.baseline, '--no-tier-cap');
+const ledger = JSON.parse(execFileSync(process.execPath, inventoryArgs, {
   cwd: root,
   encoding: 'utf8',
   maxBuffer: 32 * 1024 * 1024,

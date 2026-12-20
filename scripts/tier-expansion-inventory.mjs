@@ -4,10 +4,16 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const baseline = 'a14d894a36d320cb9562e9eeb123c912c7ab626c';
-const target = 3458;
+const { values } = parseArgs({ options: {
+  baseline: { type: 'string', default: 'a14d894a36d320cb9562e9eeb123c912c7ab626c' },
+  'no-tier-cap': { type: 'boolean', default: false },
+} });
+const baseline = values.baseline;
+if (!/^[0-9a-f]{40}$/.test(baseline)) throw new Error('The baseline must be a full commit SHA');
+const target = values['no-tier-cap'] ? null : 3458;
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
 const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const before = JSON.parse(git('show', `${baseline}:manifest.json`));
@@ -54,16 +60,16 @@ for (const tier of tiers) {
   }
   const originalCount = [...languages.values()].reduce((sum, count) => sum + count.baseline, 0);
   const count = originalCount + newWorkloads.length;
-  if (count > target) throw new Error(`${tier} exceeds the requested workload count of ${target}`);
+  if (target !== null && count > target) throw new Error(`${tier} exceeds the requested workload count of ${target}`);
 
   // Project the original language mix to the final tier size. Allocate the
   // rounding remainder by fractional share to keep the projections additive.
   const shares = [...languages].filter(([, totals]) => totals.baseline > 0).map(([language, totals]) => {
-    const weighted = totals.baseline * target;
+    const weighted = totals.baseline * (target ?? count);
     return { language, whole: Math.floor(weighted / originalCount), remainder: weighted % originalCount };
   });
   shares.sort((a, b) => b.remainder - a.remainder || a.language.localeCompare(b.language));
-  const roundedSeats = target - shares.reduce((sum, share) => sum + share.whole, 0);
+  const roundedSeats = (target ?? count) - shares.reduce((sum, share) => sum + share.whole, 0);
   const languageProjections = new Map(shares.map((share, i) => [share.language, share.whole + Number(i < roundedSeats)]));
   for (const [language, totals] of languages) {
     totals.projectedFromBaselineMix = languageProjections.get(language) ?? 0;
@@ -74,7 +80,7 @@ for (const tier of tiers) {
     original: originalCount,
     count,
     toDouble: Math.max(0, originalCount * 2 - count),
-    toTarget: target - count,
+    toTarget: target === null ? null : target - count,
     languages: Object.fromEntries([...languages].sort()),
     complexity,
     distinctNewFixtures: fixtures.size,

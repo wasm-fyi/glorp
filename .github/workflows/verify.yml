@@ -35,7 +35,7 @@ jobs:
     env:
       TIER: ${{ matrix.tier }}
       MEMORY_PART: ${{ matrix.memory }}
-      EXPANSION_BASELINE: a14d894a36d320cb9562e9eeb123c912c7ab626c
+      EXPANSION_BASELINE: 0531a072b7e30bca6a6c034e005cfead71f88bcd
       GLORP_ORACLE_TIMEOUT_MS: '300000'
     steps:
       - uses: actions/checkout@v7.0.1
@@ -73,7 +73,7 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin "$EXPANSION_BASELINE"
-          node scripts/tier-expansion-inventory.mjs > "$RUNNER_TEMP/glorp-inventory.json"
+          node scripts/tier-expansion-inventory.mjs --baseline "$EXPANSION_BASELINE" --no-tier-cap > "$RUNNER_TEMP/glorp-inventory.json"
           node --input-type=module > "$RUNNER_TEMP/glorp-targets.txt" <<'JS'
           import fs from 'node:fs';
           import path from 'node:path';
