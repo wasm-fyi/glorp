@@ -1,0 +1,47 @@
+{
+  "name": "matrix-exponential-pade-native-mvp",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Computes the matrix exponential exp(A) to machine accuracy using Higham's optimal scaling-and-squaring [13/13] Pade approximant.",
+  "algorithm": "Scaling-and-squaring Pade [13/13] expm",
+  "data_structure": "Matrix power accumulators (A^2, A^4, A^6) and squaring loop",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-o:speed -target:freestanding_wasm32 +simd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17748357483515175006"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/matrix-exponential-pade"
+}

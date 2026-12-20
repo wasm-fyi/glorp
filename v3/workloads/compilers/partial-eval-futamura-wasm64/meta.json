@@ -1,0 +1,39 @@
+{
+  "name": "partial-eval-futamura-wasm64",
+  "description": "Online partial evaluator (first Futamura projection) with Static/Dynamic binding-time tracking, polyvariant memoization, saturating float-to-int constant folding, and residual IR generation.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -Oz -mnontrapping-fptoint -mreference-types -msimd128 -mbulk-memory -msign-ext) + wasm-opt -Oz / native wasm64 target",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "saturating-float-to-int",
+    "reference-types",
+    "simd",
+    "bulk-memory",
+    "sign-ext"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4268776965116411080"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/compilers/partial-eval-futamura"
+}

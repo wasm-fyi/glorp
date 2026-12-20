@@ -1,0 +1,45 @@
+{
+  "name": "pic-particle-in-cell-fluid-native-mvp",
+  "description": "Simulates viscous liquid pouring by transferring particle velocities onto a staggered MAC projection grid using quadratic B-spline splat weights and SIMD128 pressure projection.",
+  "category": "Fluids & Continuum Mechanics",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-o:aggressive +simd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "271152763936954984"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/fluids/pic-particle-in-cell-fluid"
+}

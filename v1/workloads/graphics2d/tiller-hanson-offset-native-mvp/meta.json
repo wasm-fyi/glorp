@@ -1,0 +1,47 @@
+{
+  "name": "tiller-hanson-offset-native-mvp",
+  "category": "2D Graphics & Rendering",
+  "description": "Tiller-Hanson parallel B\u00e9zier curve offsetter adaptively subdividing cubic segments where offset curvature diverges or cusps occur.",
+  "algorithm": "Tiller-Hanson adaptive cubic B\u00e9zier offsetter",
+  "data_structure": "Subdivision flatness queue + cusp self-intersect trim",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "odin-size-freestanding",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15840328682577205049"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphics2d/tiller-hanson-offset"
+}

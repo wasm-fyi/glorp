@@ -1,0 +1,36 @@
+{
+  "name": "go-tromp-taylor-liberty-mvp-scalar",
+  "description": "Tracks Go group liberties, eye heuristics, and captures while solving deep tactical ladder sequences via recursive search.",
+  "category": "Game AI & Search",
+  "algorithm": "Go chain union-find liberties & ladder search",
+  "data_structure": "Go board grid, chain DSU parent/liberty arrays and ladder capture DFS",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -O3 -mattr=+simd128,+bulk-memory,+sign-ext,+nontrapping-fptoint) / scalar MVP profile",
+  "opt_profile": "-O3 -betterC -mattr=+simd128",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9611433718323987142"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/gameai/go-tromp-taylor-liberty"
+}

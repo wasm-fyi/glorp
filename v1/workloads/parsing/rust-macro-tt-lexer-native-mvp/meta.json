@@ -1,0 +1,63 @@
+{
+  "name": "rust-macro-tt-lexer-native-mvp",
+  "category": "Text, Parsing & Lexing",
+  "description": "Lexes Rust tokens into nested TokenTree groups distinguishing 'a lifetimes from char literals and r#ident raw identifiers.",
+  "algorithm": "Rust TokenTree delimiter-matching lexer with raw strings and lifetimes",
+  "data_structure": "Brace/bracket/paren TT tree, r###\"...\"### scanner, and 'a lifetime rules",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 / LLD 23.1.7; scalar MVP with Binaryen 130",
+  "opt_profile": "llvm-20",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "memchr + xxhash-rust",
+      "version": "2.8.4 + 0.8.21",
+      "repository": "https://github.com/BurntSushi/memchr",
+      "license": "Unlicense OR MIT"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    }
+  ],
+  "third_party": [
+    {
+      "name": "memchr",
+      "version": "2.8.4",
+      "repository": "https://github.com/BurntSushi/memchr",
+      "license": "Unlicense OR MIT"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7492757477238836970"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/parsing/rust-macro-tt-lexer"
+}

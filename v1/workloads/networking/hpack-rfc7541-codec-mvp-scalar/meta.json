@@ -1,0 +1,36 @@
+{
+  "name": "hpack-rfc7541-codec-mvp-scalar",
+  "description": "HTTP/2 HPACK header compression and decompression engine managing dynamic table eviction, integer prefix coding, and canonical Huffman decoding.",
+  "category": "networking",
+  "algorithm": "RFC 7541 HPACK dynamic ring table and Huffman decoder",
+  "data_structure": "Circular header-entry ring and 256-node Huffman LUT",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-Os --emit-llvm) + clang 23.1.7 (-Os -msimd128 -mbulk-memory -msign-ext -mmultivalue) / scalar MVP profile",
+  "opt_profile": "-Os",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11691432200131168603"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/networking/hpack-rfc7541-codec"
+}

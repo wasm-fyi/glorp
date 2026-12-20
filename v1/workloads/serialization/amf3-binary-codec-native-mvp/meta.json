@@ -1,0 +1,47 @@
+{
+  "name": "amf3-binary-codec-native-mvp",
+  "category": "Serialization & Data Formats",
+  "description": "Encodes and decodes AMF3 ByteArrays, Vector<T>, and cyclic objects using U29 integers and separate string/trait/object tables.",
+  "algorithm": "Adobe Action Message Format 3 (AMF3) reference-table binary codec",
+  "data_structure": "U29 variable-length integer cursor and string/object/trait reference tables",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9422618743874769391"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/serialization/amf3-binary-codec"
+}

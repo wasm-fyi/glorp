@@ -1,0 +1,47 @@
+{
+  "name": "crc32c-castagnoli-simd-scalar-simde",
+  "description": "Vectorized CRC32C Castagnoli checksum engine accelerating iSCSI, SCTP, and Kafka packet integrity verification via 128-bit polynomial folding.",
+  "category": "networking",
+  "algorithm": "SIMD128 folded polynomial CRC32C Castagnoli checksum",
+  "data_structure": "Precomputed 128-bit folding constant table",
+  "language": "C",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12651895035930332456"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/networking/crc32c-castagnoli-simd"
+}

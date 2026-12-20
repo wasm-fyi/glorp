@@ -1,0 +1,47 @@
+{
+  "name": "bloom-cuckoo-waf-blocklist-scalar-simde",
+  "category": "Edge & CDN Computing",
+  "description": "Dynamic WAF IP/JA3 blocklist backed by a 4-way Cuckoo filter using SIMD128 4-lane fingerprint probing and cuckoo-kick relocation.",
+  "algorithm": "SIMD-probed 4-slot Cuckoo filter with deletions",
+  "data_structure": "16-bit fingerprint 4-way bucket table",
+  "language": "C",
+  "compiler": "Clang 23.1.7, SIMDe 0.8.2 scalar fallback and Binaryen 130",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "SIMDe",
+      "version": "0.8.2",
+      "license": "MIT",
+      "repository": "https://github.com/simd-everywhere/simde",
+      "license_files": [
+        "SIMDe-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15497581389722831775"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/edge/bloom-cuckoo-waf-blocklist"
+}

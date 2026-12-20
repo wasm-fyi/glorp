@@ -1,0 +1,47 @@
+{
+  "name": "contact-persistence-cache-native-mvp",
+  "category": "Physics & Simulation",
+  "description": "Warm-starts sequential impulse solvers across frames while pruning drifted points and maximizing manifold area.",
+  "algorithm": "4-point contact manifold warm-starting cache",
+  "data_structure": "Hash-keyed body-pair manifold table and impulse cache",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-o:size -no-bounds-check",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17669308627323081749"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/physics/contact-persistence-cache"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "css-grid-track-sizer-native-mvp",
+  "category": "2D Graphics & Rendering",
+  "description": "CSS Grid Level 1 layout engine solving multi-pass intrinsic track sizing (`min-content`/`max-content`/`fr`) and dense grid item placement.",
+  "algorithm": "CSS Grid 2-axis fr/minmax & dense auto-placement",
+  "data_structure": "2D occupancy bitmap + intrinsic track size solver",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "odin-o2-freestanding",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15142044134075860958"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphics2d/css-grid-track-sizer"
+}

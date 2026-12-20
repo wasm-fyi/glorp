@@ -1,0 +1,47 @@
+{
+  "name": "hilbert-analytic-ssb-shifter-native-mvp",
+  "category": "Audio Synthesis & DSP",
+  "description": "Shifts all audio frequencies by a constant Hertz offset without harmonic distortion using analytic I/Q signals.",
+  "algorithm": "90-degree phase-splitting Hilbert SSB shifter",
+  "data_structure": "Dual-branch 6-stage all-pass IIR quadrature pair",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-o:aggressive +simd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5196461540395256126"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/audio/hilbert-analytic-ssb-shifter"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "mdct-vorbis-window-bank-native-mvp",
+  "description": "Executes critically sampled MDCT analysis and time-domain aliasing cancellation synthesis via simd128 butterflies.",
+  "category": "Audio & DSP",
+  "algorithm": "Modified Discrete Cosine Transform Princen-Bradley",
+  "data_structure": "N/2 FFT pre/post-twiddle buffer and Vorbis slope window",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-o:size -no-bounds-check",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9827128314629607849"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/audio/mdct-vorbis-window-bank"
+}

@@ -1,0 +1,22 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    GOROOT="$HOME/.gvm/gos/go1.26.0" PATH="$HOME/.gvm/gos/go1.26.0/bin:$PATH" tinygo build -target=wasm-unknown -opt=s -scheduler=none -gc=leaking -no-debug -o out.wasm ./src
+    wasm-opt --enable-simd --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int --enable-reference-types --enable-multivalue --enable-mutable-globals -Os out.wasm -o out.wasm
+
+    wasm-opt out.wasm --all-features --disable-memory64 --disable-multimemory --signext-lowering --llvm-memory-copy-fill-lowering --llvm-nontrapping-fptoint-lowering -O3 -o mvp-profile.wasm
+    mv mvp-profile.wasm out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f mvp-profile.wasm
+    rm -f out.wasm
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm1 out.wasm && echo "wasm1: valid"; fi

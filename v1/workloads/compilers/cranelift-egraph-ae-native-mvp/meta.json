@@ -1,0 +1,45 @@
+{
+  "name": "cranelift-egraph-ae-native-mvp",
+  "description": "Acyclic e-graph (aegraph) mid-end GVN, LICM, and algebraic simplifier with scoped union-nodes, multi-value block parameters, and skeleton CFG elaboration",
+  "category": "Compilers & Static Analysis",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-Oz",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "Cranelift (wasmtime)",
+      "version": "29.0.0",
+      "repository": "https://github.com/bytecodealliance/wasmtime",
+      "license": "Apache-2.0 WITH LLVM-exception"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7491933994657673030"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/compilers/cranelift-egraph-ae"
+}

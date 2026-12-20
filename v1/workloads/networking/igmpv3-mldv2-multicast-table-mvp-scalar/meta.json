@@ -1,0 +1,36 @@
+{
+  "name": "igmpv3-mldv2-multicast-table-mvp-scalar",
+  "category": "Networking",
+  "algorithm": "IGMPv3/MLDv2 SSM source-filter group state tracker",
+  "data_structure": "Sorted IPv6 source-set arrays per multicast group",
+  "description": "Multicast router membership tracker evaluating IGMPv3/MLDv2 TO_INCLUDE/TO_EXCLUDE/ALLOW/BLOCK group records over memory64 source-list tables.",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 --release) + clang (wasm64) + wasm-ld -mwasm64 / scalar MVP profile",
+  "opt_profile": "-O3 -release -betterC",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2237956059813293709"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v3/networking/igmpv3-mldv2-multicast-table"
+}

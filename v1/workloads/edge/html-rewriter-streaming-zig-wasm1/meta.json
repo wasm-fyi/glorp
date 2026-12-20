@@ -1,0 +1,36 @@
+{
+  "name": "html-rewriter-streaming-zig-wasm1",
+  "category": "Edge & CDN Computing",
+  "description": "Cloudflare-Workers-style streaming HTMLRewriter rewriting `<a href>`, `<script nonce>`, and `<img srcset>` across arbitrary chunk boundaries.",
+  "algorithm": "Streaming HTML5 tokenizer & attribute rewriter",
+  "data_structure": "Chunked tag-attribute FSM and bulk-copy buffer",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "869483899942100218"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/edge/html-rewriter-streaming"
+}

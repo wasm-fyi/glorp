@@ -1,0 +1,47 @@
+{
+  "name": "em-gev-extreme-value-native-mvp",
+  "category": "Scientific Computing",
+  "description": "Fits Gumbel/Frechet/Weibull Generalized Extreme Value tail distributions using Hosking L-moments initialization and damped Newton MLE.",
+  "algorithm": "Generalized Extreme Value MLE & L-moments",
+  "data_structure": "Sorted block-maxima sample, probability-weighted moments and BFGS",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-o:speed -target:freestanding_wasm32 +simd128",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2530454610265154915"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/scientific/em-gev-extreme-value"
+}

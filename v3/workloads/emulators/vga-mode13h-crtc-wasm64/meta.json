@@ -1,0 +1,39 @@
+{
+  "name": "vga-mode13h-crtc-wasm64",
+  "description": "IBM VGA hardware emulator modeling 4-plane read/write modes, ALU rotate/XOR latches, Mode-X unchained page flipping, and 18-bit palette DAC.",
+  "category": "CPU & Hardware Emulators",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + LLVM 23 llc (-O3 +simd128 +bulk-memory +sign-ext +nontrapping-fptoint +reference-types +multivalue) / native wasm64 target",
+  "opt_profile": "c3-O3-freestanding",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9322964284083736413"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/emulators/vga-mode13h-crtc"
+}

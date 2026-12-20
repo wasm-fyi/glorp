@@ -1,0 +1,36 @@
+{
+  "name": "zmachine-v5-story-vm-wasm64",
+  "description": "Interprets Z-Machine v5 opcodes over packed 16-bit memory images manipulating object attributes, properties, and call frames.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -Oz -mreference-types -mmultivalue -Xclang -target-abi -Xclang experimental-mv -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint) + wasm-opt -Oz / native wasm64 target",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5943619448281773155"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/vm/zmachine-v5-story-vm"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "zk-rollup-merkle-state-diff-native-mvp",
+  "category": "Finance & Quantitative Trading",
+  "description": "Rollup sequencer state-transition engine verifying signed L2 transfer batches, checking nonces/balances, and updating Sparse Merkle roots.",
+  "algorithm": "L2 rollup batch state-root Sparse Merkle updater",
+  "data_structure": "Depth-32 Sparse Merkle Tree + nonce/balance checks",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-o:size",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12968351943328727249"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/finance/zk-rollup-merkle-state-diff"
+}

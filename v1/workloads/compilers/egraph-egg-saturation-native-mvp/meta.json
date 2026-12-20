@@ -1,0 +1,59 @@
+{
+  "name": "egraph-egg-saturation-native-mvp",
+  "description": "Equality Saturation (egg-style e-graph) term rewriter and DP extractor with union-find e-class arena, hashconsed e-nodes, compiled e-matching bytecode VM, known-bits & constant-folding semilattice analysis, bidirectional algebraic and bit-twiddling rewrite rules, and upward congruence-closure.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 / LLD 23.1.7; scalar MVP with Binaryen 130",
+  "opt_profile": "-Os",
+  "complexity": "mega",
+  "upstream": [
+    {
+      "name": "rustc-hash",
+      "version": "2.1.5",
+      "repository": "https://github.com/rust-lang/rustc-hash",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7817391703650546957"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/compilers/egraph-egg-saturation"
+}

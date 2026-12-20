@@ -1,0 +1,46 @@
+{
+  "name": "vector-columnar-vm-wasm64",
+  "description": "Executes columnar filter, projection, hash-probe, and aggregation pipelines on 1024-row batches with `simd128` SIMD predicates.",
+  "algorithm": "DuckDB/Velox-style 1024-row vectorized SQL execution VM via simd128",
+  "data_structure": "1024-element columnar vectors, selection-vector indices, and `simd128` predicates",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C++",
+  "compiler": "clang++ 18.1.8 (--target=wasm64 -O3 -std=c++20 -msimd128 -mreference-types -mbulk-memory) + wasm-ld 18.1.8 / native wasm64 target",
+  "opt_profile": "llvm-18",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "yyjson",
+      "version": "0.10.0",
+      "repository": "https://github.com/ibireme/yyjson",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8582063474857092058"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/vm/vector-columnar-vm"
+}

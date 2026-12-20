@@ -1,0 +1,34 @@
+{
+  "name": "tail-duplication-hot-zig-wasm1",
+  "description": "Trace-guided tail duplication compiler pass forming single-entry multi-exit linear superblocks from profile-weighted CFGs to unlock constant propagation and copy folding.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 (LLVM backend), scalar MVP profile",
+  "opt_profile": "ReleaseSmall",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13052062697399884096"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-zig",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/compilers/tail-duplication-hot"
+}

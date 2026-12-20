@@ -1,0 +1,36 @@
+{
+  "name": "wren-relay-shift-fold-wasm1",
+  "description": "Relay fanout scheduling carries cooling limits and diverted demand across capacity constrained service windows.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C",
+  "compiler": "Clang 23.1.7 / Binaryen 130 scalar lowering",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Wren",
+    "version": "0.4.0",
+    "repository": "https://github.com/wren-lang/wren",
+    "license": "MIT",
+    "license_files": [
+      "wren-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "24527207"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library"
+}

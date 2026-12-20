@@ -1,0 +1,23 @@
+C3C := c3c
+LLC := /opt/homebrew/opt/llvm/bin/llc
+LD := /opt/homebrew/bin/wasm-ld
+C3FLAGS := compile-only --target wasm32 --use-stdlib=no --single-module=yes --emit-llvm -O3
+LLCFLAGS := -mtriple=wasm32 -O3 -filetype=obj
+LDFLAGS := --no-entry --export=benchmark --gc-sections --strip-all
+SRCS := src/vga_regs.c3 src/vga_hw.c3 src/vga_raster.c3 src/main.c3
+TARGET := out.wasm
+
+.PHONY: all clean
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS) Makefile
+	rm -rf obj llvm
+	mkdir -p obj
+	$(C3C) $(C3FLAGS) $(SRCS)
+	$(LLC) $(LLCFLAGS) llvm/wasm32/*.ll -o obj/out.o
+	$(LD) $(LDFLAGS) obj/out.o -o $(TARGET)
+	rm -rf obj llvm
+
+clean:
+	rm -rf $(TARGET) obj llvm

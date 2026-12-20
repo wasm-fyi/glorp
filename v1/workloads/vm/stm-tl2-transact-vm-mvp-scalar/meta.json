@@ -1,0 +1,36 @@
+{
+  "name": "stm-tl2-transact-vm-mvp-scalar",
+  "description": "Executes simulated concurrent memory transactions using TL2 read-set validation, write-buffering, and atomic commit checks.",
+  "algorithm": "Software Transactional Memory (TL2) optimistic concurrency VM",
+  "data_structure": "Global version-clock, thread-local read/write logs, and lock-stripe table",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mattr=+bulk-memory,+reference-types,+sign-ext,+nontrapping-fptoint -O2) / scalar MVP profile",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14880609530639226364"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/vm/stm-tl2-transact-vm"
+}

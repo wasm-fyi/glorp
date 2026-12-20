@@ -1,0 +1,41 @@
+{
+  "name": "expr-jit-trampoline-wasm64",
+  "description": "Threaded bytecode interpreter dispatching funcref handler tables with dynamic opcode patching, instrumentation profiling hooks, superinstruction fusion, and saturating float-to-int conversions.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release) -> clang 20.1.8 (--target=wasm64 -O3 -mnontrapping-fptoint -mreference-types -msimd128, nostdlib) / native wasm64 target",
+  "opt_profile": "llvm-20",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "saturating-float-to-int",
+    "reference-types",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "multi-value",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11659071508167638764"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/vm/expr-jit-trampoline"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "polyhedral-loop-tile-wasm64",
+  "description": "Polyhedral loop-nest skewing, interchange, and tiling optimizer using affine inequality matrices, unimodular matrix inversion, dependence polyhedra legality checks, and Fourier-Motzkin bound projection.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 -> clang 23.1.7 (--target=wasm64 -O3 -flto -mbulk-memory -msign-ext -msimd128) + wasm-opt -O3 / native wasm64 target",
+  "opt_profile": "lto",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext",
+    "simd",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16742942918918036349"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/compilers/polyhedral-loop-tile"
+}

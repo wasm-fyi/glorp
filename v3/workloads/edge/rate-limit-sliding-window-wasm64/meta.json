@@ -1,0 +1,34 @@
+{
+  "name": "rate-limit-sliding-window-wasm64",
+  "description": "Memory-compact sliding-window rate limiter interpolating current and prior fixed-window counts across 64k tenant keys with exact boundary transitions.",
+  "category": "Edge Computing & Distributed Systems",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--cpu:wasm64 --os:standalone --mm:none -d:release) + clang 23.1.7 (-O2 -mcpu=mvp) + wasm-opt --mvp-features -O2 / native wasm64 target",
+  "opt_profile": "-O2 --mm:none",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10141825137679688685"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/edge/rate-limit-sliding-window"
+}

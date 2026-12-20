@@ -1,0 +1,22 @@
+[package]
+name = "turn-relay-allocation"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+crc32fast = { version = "1.4", default-features = false }
+hmac = { version = "0.12", default-features = false }
+md-5 = { version = "0.10", default-features = false }
+sha1 = { version = "0.10", default-features = false }
+xxhash-rust = { version = "0.8", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

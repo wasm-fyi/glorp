@@ -1,0 +1,47 @@
+{
+  "name": "smile-jackson-binary-native-mvp",
+  "category": "Serialization & Data Formats",
+  "description": "Serializes repetitive JSON object streams using Jackson Smile shared-string backreference tables and compact 7-bit ASCII modes.",
+  "algorithm": "Jackson Smile shared-key/value backreference binary JSON codec",
+  "data_structure": "64-slot/1024-slot key and string value ring tables with 7-bit UTF-8 framing",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "non-lto",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16360848604838750944"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/serialization/smile-jackson-binary"
+}

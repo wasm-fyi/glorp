@@ -1,0 +1,36 @@
+{
+  "name": "canary-weighted-splitter-mvp-scalar",
+  "category": "Edge & CDN Computing",
+  "description": "Canary deployment traffic router combining Nginx-style smooth weighted round-robin distribution with cookie-sticky consistent-hash pinning.",
+  "algorithm": "Smooth weighted round-robin + sticky canary split",
+  "data_structure": "Weight-deficit array and consistent hash fallback",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-betterC -O2 -release) / scalar MVP profile",
+  "opt_profile": "-O2 -release -betterC",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10827897049274395619"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/edge/canary-weighted-splitter"
+}

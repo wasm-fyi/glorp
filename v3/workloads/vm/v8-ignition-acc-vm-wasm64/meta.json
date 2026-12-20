@@ -1,0 +1,36 @@
+{
+  "name": "v8-ignition-acc-vm-wasm64",
+  "description": "Interprets Ignition-style accumulator bytecode optimizing property loads/stores through hidden-class transitions and inline caches.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none -d:release) -> clang 23.1.7 (--target=wasm64 -O3 -fno-lto -msimd128 -mmultivalue -Xclang -target-abi -Xclang experimental-mv, nostdlib) / native wasm64 target",
+  "opt_profile": "non-lto",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9199104781293242497"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/vm/v8-ignition-acc-vm"
+}

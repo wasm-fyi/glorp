@@ -1,0 +1,47 @@
+{
+  "name": "isotonic-pava-calibration-native-mvp",
+  "category": "Machine Learning Inference",
+  "description": "Calibrates uncalibrated classifier scores into monotonic empirical probabilities in O(N log N) via Pool Adjacent Violators.",
+  "algorithm": "Pool Adjacent Violators (PAVA) calibrator",
+  "data_structure": "Monotonic block stack with pooled weights and target sums",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-o:speed -target:freestanding_wasm32 +simd128",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14154905105443929393"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/ml/isotonic-pava-calibration"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "cil-dotnet-stack-vm-mvp-scalar",
+  "description": "Executes .NET CIL bytecode (ldfld, box, unbox.any, callvirt) supporting value-type structs, generics, and try/finally blocks.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 / LLVM 23.1.2 (-mtriple=wasm32-unknown-unknown-wasm -betterC -mattr=+bulk-memory,+reference-types,+sign-ext,+nontrapping-fptoint -O3) / scalar MVP profile",
+  "opt_profile": "llvm-23",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8796510135071339138"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/vm/cil-dotnet-stack-vm"
+}

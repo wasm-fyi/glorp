@@ -1,0 +1,40 @@
+{
+  "name": "tensor-microkernel-vm-wasm64",
+  "description": "Interprets quantized neural-network opcodes (`CONV2D_INT8`, `MATMUL`, `RELU6`, `SOFTMAX`) accelerated with `simd128` integer dot products.",
+  "algorithm": "TinyML quantized `int8` tensor-bytecode interpreter via i8x16/i16x8",
+  "data_structure": "Flat tensor arena, quant-scale table, and `simd128` `dot`/`extmul` microkernels",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -O3 -std=c++20 -msimd128 -mbulk-memory -mnontrapping-fptoint -mreference-types) + wasm-opt -O3 / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "xxHash",
+    "version": "v0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "saturating-float-to-int",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1261844258219773344"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/vm/tensor-microkernel-vm"
+}

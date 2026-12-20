@@ -1,0 +1,47 @@
+{
+  "name": "waveshaper-adaa-antiderivative-native-mvp",
+  "category": "Audio & DSP",
+  "description": "Eliminates harsh intermodulation aliasing in nonlinear tanh/soft-clip distortion without high oversampling factors.",
+  "algorithm": "Second-order Antiderivative Antialiasing saturator",
+  "data_structure": "Two-sample state history and ill-conditioned guard",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-o:speed -target:js_wasm32 +simd128",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2831010275050548022"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/audio/waveshaper-adaa-antiderivative"
+}

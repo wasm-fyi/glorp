@@ -1,0 +1,32 @@
+{
+  "description": "DEC PDP-11 16-bit ISA emulator decoding single/double-operand opcodes across register, deferred, autoincrement, and indexed addressing modes.",
+  "category": "CPU & Hardware Emulators",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -mcpu=mvp -O3) / native wasm64 target",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "16366084529293548964"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "name": "pdp11-isa-cpu-wasm64",
+  "derived_from_workload": "v1/emulators/pdp11-isa-cpu"
+}

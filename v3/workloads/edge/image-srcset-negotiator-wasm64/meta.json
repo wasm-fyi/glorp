@@ -1,0 +1,38 @@
+{
+  "name": "image-srcset-negotiator-wasm64",
+  "category": "Edge & CDN Computing",
+  "description": "Edge responsive-image optimizer matching `Accept` (AVIF/WebP/JPEG), `Width`, `DPR`, and `Save-Data` hints to select optimal CDN rendition parameters.",
+  "algorithm": "Client-Hints DPR/Width/Accept image negotiator",
+  "data_structure": "Candidate `(width, dpr, format)` scored matrix",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm64 -Os -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types) / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "nontrapping-fptoint",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6570607024912576911"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/edge/image-srcset-negotiator"
+}

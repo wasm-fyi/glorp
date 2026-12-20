@@ -1,0 +1,47 @@
+{
+  "name": "eth-mac-mii-ring-native-mvp",
+  "description": "Gigabit Ethernet MAC emulator handling scatter-gather TX/RX descriptor rings, IEEE 802.3 FCS-32 verification, VLAN tagging, and PAUSE flow control.",
+  "category": "CPU & Hardware Emulators",
+  "algorithm": "Descriptor ring DMA + Ethernet FCS-32 offload",
+  "data_structure": "64-entry TX/RX descriptor rings + packet SRAM arena",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "odin-o2-freestanding",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15173310286829004120"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/emulators/eth-mac-mii-ring"
+}

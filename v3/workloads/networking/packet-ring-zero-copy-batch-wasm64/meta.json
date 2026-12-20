@@ -1,0 +1,39 @@
+{
+  "name": "packet-ring-zero-copy-batch-wasm64",
+  "description": "Zero-copy packet descriptor ring engine dispatching 64-packet batches through `funcref` table hooks and bulk-copying UMEM completion entries.",
+  "category": "networking",
+  "algorithm": "AF_XDP-style descriptor ring batch consumer/producer",
+  "data_structure": "Power-of-2 descriptor ring and funcref filter hooks",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-O2 --emit-llvm) + clang 23.1.7 (-O2 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types -mmutable-globals) / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "reference-types",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2879240411032931748"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/networking/packet-ring-zero-copy-batch"
+}

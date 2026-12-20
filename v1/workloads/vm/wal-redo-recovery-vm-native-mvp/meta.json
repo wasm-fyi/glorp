@@ -1,0 +1,67 @@
+{
+  "name": "wal-redo-recovery-vm-native-mvp",
+  "description": "Replays database Write-Ahead Log physiological redo/CLR records in order to reconstruct consistent buffer-pool pages after crash.",
+  "algorithm": "ARIES-style database WAL redo/undo recovery VM using bulk-memory",
+  "data_structure": "Dirty-page table, transaction log-record scanner, and `memory.copy` page redo",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 / LLD 23.1.7; scalar MVP with Binaryen 130",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "lz4_flex",
+      "version": "0.14.2",
+      "repository": "https://github.com/PSeitz/lz4_flex",
+      "license": "MIT"
+    },
+    {
+      "name": "xxhash-rust",
+      "version": "0.8.21",
+      "repository": "https://github.com/DoumanAsh/xxhash-rust",
+      "license": "BSL-1.0"
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17054067671638026906"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/vm/wal-redo-recovery-vm"
+}

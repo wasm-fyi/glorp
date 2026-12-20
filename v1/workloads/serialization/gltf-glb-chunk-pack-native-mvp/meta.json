@@ -1,0 +1,49 @@
+{
+  "name": "gltf-glb-chunk-pack-native-mvp",
+  "description": "Packages glTF 2.0 JSON scene graphs and binary accessor buffers into 4-byte-aligned .glb containers and validates chunk lengths.",
+  "category": "Serialization & Data Formats",
+  "algorithm": "Khronos glTF 2.0 .glb binary JSON+BIN chunk packager",
+  "data_structure": "12-byte magic header, 4-byte space/zero chunk padding, and bulk-memory merge",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 / LLD 23.1.7; scalar MVP with Binaryen 130",
+  "opt_profile": "llvm-23",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "serde_json + glam + crc32fast + bytemuck",
+      "version": "1.0 / 0.29 / 1.5 / 1.25",
+      "repository": "https://github.com/serde-rs/json",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4699905478598036813"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/serialization/gltf-glb-chunk-pack"
+}

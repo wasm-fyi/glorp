@@ -1,0 +1,47 @@
+{
+  "name": "procrustes-orthogonal-align-native-mvp",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Finds the optimal proper rotation matrix R in SO(d) minimizing ||R*A - B||_F via SVD with reflection determinant guard.",
+  "algorithm": "Orthogonal Procrustes & Kabsch 3D alignment",
+  "data_structure": "Cross-covariance matrix and determinant-corrected SVD rotation",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-o:speed -target:freestanding_wasm32 +simd128",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9368373198255664767"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/procrustes-orthogonal-align"
+}

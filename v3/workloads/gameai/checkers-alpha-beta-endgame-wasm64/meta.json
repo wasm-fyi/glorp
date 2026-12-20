@@ -1,0 +1,34 @@
+{
+  "name": "checkers-alpha-beta-endgame-wasm64",
+  "description": "Generates forced multi-jump capture chains in 8x8 Checkers using 32-bit shift masks and searches deep lines with iterative-deepening alpha-beta.",
+  "category": "Game AI & Procedural Generation",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -mcpu=mvp -O3) + wasm-opt --mvp-features -O3 / native wasm64 target",
+  "opt_profile": "-O3 -betterC -mcpu=mvp",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5063954539197939394"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/gameai/checkers-alpha-beta-endgame"
+}

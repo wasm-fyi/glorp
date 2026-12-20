@@ -1,0 +1,36 @@
+{
+  "name": "nan-boxed-externref-wasm64",
+  "description": "Bridges dynamic bytecode values to opaque host capabilities using Wasm reference-types tables without exposing raw pointers.",
+  "category": "Virtual Machines & Bytecode Engines",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-Oz) + LLVM 23 llc/clang (-Oz +reference-types +sign-ext) + wasm-opt -Oz / native wasm64 target",
+  "opt_profile": "-Oz",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "sign-extension",
+    "reference-types"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13135401172786808975"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/vm/nan-boxed-externref"
+}

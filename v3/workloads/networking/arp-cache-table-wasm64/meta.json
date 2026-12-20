@@ -1,0 +1,34 @@
+{
+  "name": "arp-cache-table-wasm64",
+  "description": "Fixed-capacity Ethernet/IPv4 ARP cache managing Incomplete/Reachable/Stale entry transitions, gratuitous ARP updates, and queued packet drains.",
+  "category": "Networking",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-d:release --opt:speed --mm:none) -> clang 23.1.7 (--target=wasm64 -O2 -mcpu=mvp) + wasm-opt --mvp-features -O2 / native wasm64 target",
+  "opt_profile": "-O2 --mm:none",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14369624424228247601"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/networking/arp-cache-table"
+}

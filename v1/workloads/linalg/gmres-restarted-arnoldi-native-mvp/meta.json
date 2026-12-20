@@ -1,0 +1,65 @@
+{
+  "name": "gmres-restarted-arnoldi-native-mvp",
+  "category": "Linear Algebra & Numerical Methods",
+  "description": "Minimizes Euclidean residuals over m-dimensional Krylov subspaces for general nonsymmetric sparse systems using incremental Givens rotations.",
+  "algorithm": "Restarted GMRES(m) with Givens Hessenberg",
+  "data_structure": "CSR operator, m-column Arnoldi basis and upper triangular R",
+  "language": "Go (TinyGo)",
+  "compiler": "TinyGo 0.41.1 with Go 1.26.0; scalar MVP with Binaryen 130",
+  "opt_profile": "-opt=2 -scheduler=none -gc=leaking",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "TinyGo runtime",
+      "version": "0.41.1",
+      "repository": "https://github.com/tinygo-org/tinygo",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "TinyGo-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "Go toolchain libraries",
+      "version": "1.26.0",
+      "repository": "https://github.com/golang/go",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "TinyGo LLVM compiler-rt builtins",
+      "version": "0.41.1 toolchain",
+      "repository": "https://github.com/llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "license_files": [
+        "TinyGo-LLVM-compiler-rt-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13521682991103000953"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-tinygo",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/linalg/gmres-restarted-arnoldi"
+}

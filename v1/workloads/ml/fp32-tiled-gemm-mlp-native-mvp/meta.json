@@ -1,0 +1,65 @@
+{
+  "name": "fp32-tiled-gemm-mlp-native-mvp",
+  "category": "Machine Learning Inference",
+  "description": "Evaluates a 4-layer dense fp32 MLP with tanh-approximated GELU activations using L1-tiled matrix multiplication.",
+  "algorithm": "Cache-blocked fp32 GEMM MLP with GELU",
+  "data_structure": "Row-major activation buffers and 4x8 packed weight panels",
+  "language": "Go (TinyGo)",
+  "compiler": "TinyGo 0.41.1 with Go 1.26.0; scalar MVP with Binaryen 130",
+  "opt_profile": "-opt=z -scheduler=none -gc=leaking",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "TinyGo runtime",
+      "version": "0.41.1",
+      "repository": "https://github.com/tinygo-org/tinygo",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "TinyGo-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "Go toolchain libraries",
+      "version": "1.26.0",
+      "repository": "https://github.com/golang/go",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "TinyGo LLVM compiler-rt builtins",
+      "version": "0.41.1 toolchain",
+      "repository": "https://github.com/llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "license_files": [
+        "TinyGo-LLVM-compiler-rt-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5480560759516236414"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-tinygo",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/ml/fp32-tiled-gemm-mlp"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "gre-erspan-decap-wasm64",
+  "description": "GRE and ERSPAN Type II/III mirror-traffic decapsulator validating checksum/key/sequence flags and extracting inner Ethernet timestamps.",
+  "category": "networking",
+  "algorithm": "RFC 2890 GRE & ERSPAN Type II/III decapsulator",
+  "data_structure": "Tunnel key/sequence table and inner-L2 cursor",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (-O2 --mm:none) + clang 18 (-O2 -msimd128 -mbulk-memory -msign-ext -mmultivalue) / native wasm64 target",
+  "opt_profile": "-O2 --mm:none",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "sign-ext",
+    "multivalue"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7826050686286174907"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/networking/gre-erspan-decap"
+}

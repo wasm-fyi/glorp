@@ -1,0 +1,41 @@
+{
+  "name": "modulo-sched-swing-wasm64",
+  "description": "Swing Modulo Scheduling (SMS) software pipeliner computing ResMII/RecMII lower bounds, ASAP/ALAP mobility, swing node ordering, modulo reservation table scheduling, and prologue/kernel/epilogue verification.",
+  "category": "Compilers & Static Analysis",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:none) -> clang 23.1.7 (--target=wasm64 -O2 -msimd128 -mreference-types) + wasm-opt -O2 / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd",
+    "reference-types",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13929352996417158016"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/compilers/modulo-sched-swing"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "http-simd-header-scanner-wasm64",
+  "description": "High-throughput HTTP/1.1 header scanner using SIMD128 byte comparisons to locate CRLF boundaries, colons, and invalid control characters.",
+  "category": "networking",
+  "algorithm": "SIMD128 vectorized HTTP/1.x CRLF and delimiter scanner",
+  "data_structure": "16-byte SIMD mask bit-iterator and header slices",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -O2 -std=c++20 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types -mmutable-globals) / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "lightweight",
+  "upstream": [
+    {
+      "name": "picohttpparser",
+      "version": "master",
+      "repository": "https://github.com/h2o/picohttpparser",
+      "license": "MIT"
+    },
+    {
+      "name": "xxHash",
+      "version": "v0.8.2",
+      "repository": "https://github.com/Cyan4973/xxHash",
+      "license": "BSD-2-Clause"
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3279357523214033030"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/networking/http-simd-header-scanner"
+}

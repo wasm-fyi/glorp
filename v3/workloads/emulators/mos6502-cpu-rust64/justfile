@@ -1,0 +1,15 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    clang --target=wasm64 -ffreestanding -O2 -c src/trap.c -o trap.o
+    RUSTC_BOOTSTRAP=1 RUSTC="$(rustup which --toolchain 1.99.0 rustc)" rustup run 1.99.0 cargo rustc --locked --release --target wasm64-unknown-unknown --target-dir target -Z build-std=core,alloc,compiler_builtins -- -C linker=wasm-ld -C link-arg=-mwasm64 -C link-arg=trap.o -C link-arg=--strip-all -C link-arg=--compress-relocations
+    cp target/wasm64-unknown-unknown/release/mos6502_cpu.wasm out.wasm
+    rm -rf target
+    rm -f trap.o
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf target
+    rm -f trap.o out.wasm

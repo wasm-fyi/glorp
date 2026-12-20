@@ -1,0 +1,22 @@
+[package]
+name = "nginx-conf-block-ast"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+regex-lite = "0.1.9"
+rustc-hash = "2.1.5"
+smallvec = { version = "1.16.6", default-features = false }
+xxhash-rust = { version = "0.8.21", default-features = false, features = ["xxh64"] }
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 1
+panic = "abort"
+strip = true

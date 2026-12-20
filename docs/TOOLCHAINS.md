@@ -7,7 +7,7 @@ Each admitted backend builds a core Wasm module from the workload's own source t
 | Producer | Pin | Tier and build requirements |
 |---|---|---|
 | [Onyx](https://github.com/onyx-lang/onyx/releases/tag/v2611-beta) | v2611-beta | V1. Use the macOS arm64 compiler-only archive and set `ONYX_PATH` to its extracted root. The custom runtime needs no host services. |
-| [Virgil](https://github.com/titzer/virgil/tree/78a59a0f5fae9404abe0ec498fb3e9054077650c) | `78a59a0f5fae9404abe0ec498fb3e9054077650c` | V1. Put the source tree's `bin` directory and a JDK on `PATH` for the bootstrap launcher on macOS arm64. |
+| [Virgil](https://github.com/titzer/virgil/tree/78a59a0f5fae9404abe0ec498fb3e9054077650c) | `78a59a0f5fae9404abe0ec498fb3e9054077650c` | V1 and V3. Put the source tree's `bin` directory and a JDK on `PATH` for the bootstrap launcher on macOS arm64. The V3 builds use `-target=wasm-gc` and call the compiler's heap initializer from a core start section. |
 | [Wa](https://github.com/wa-lang/wa/releases/tag/v1.8.0) | 1.8.0 | V2. Use the `unknown` platform and the bundled runtime. |
 | [WX](https://github.com/wxlanguage/wx/releases/tag/v0.10.0) | 0.10.0 | V2. The backend emits typed loops and a fixed scratch memory. |
 | [Walt](https://www.npmjs.com/package/walt-compiler/v/0.21.0) | 0.21.0 | V1. Run `npm install` in the standalone project before `just build`. |
@@ -54,7 +54,7 @@ Separate core profiles passed Wasm 2.0 validation and the dual-oracle memory pro
 
 TeaVM 0.11.0 uses JDK 21.0.13.1 and its original linear-memory backend for the Wasm 1.0 and 2.0 profiles. These profiles report `teavm-wasm-linear` as their producer family. The adapter supplies a fixed accounting clock and traps on diagnostics. Binaryen 130 lowers bulk operations for the MVP profile. TeaVM removed its original linear-memory backend in 0.14.0. [TeaVM 0.14.0 release notes](https://github.com/konsoletyper/teavm/discussions/1183)
 
-C3 link recipes strip path-bearing DWARF sections. Odin maps project paths in runtime diagnostics to relative paths. The scalar SIMD ports use SIMDe 0.8.2 with Clang SIMD disabled, so the original vector API executes with scalar semantics.
+C3 link recipes strip path-bearing DWARF sections. Odin maps project paths in runtime diagnostics to relative paths. The ownership checker builds without ThinLTO to keep its function order reproducible between checkouts. The scalar SIMD ports use SIMDe 0.8.2 with Clang SIMD disabled, so the original vector API executes with scalar semantics.
 
 Rust 1.99.0 (`b940084d7`) can also build the native `wasm64-unknown-unknown` target. The standalone recipe uses Cargo's `build-std` with the pinned `rust-src` component and links a local trap handler with LLD 23.1.7.
 

@@ -1,0 +1,42 @@
+{
+  "name": "dsp56001-motorola-wasm64",
+  "description": "Motorola DSP56001 24-bit audio DSP emulator executing parallel X/Y memory moves alongside 56-bit MAC arithmetic and modulo ring buffers.",
+  "category": "CPU & Hardware Emulators",
+  "algorithm": "Parallel X/Y Harvard move + 56-bit ALU",
+  "data_structure": "X0/X1/Y0/Y1 + 56-bit A/B accumulators + R0-R7/M0-M7",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -std=c++20 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types -mmutable-globals) / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "kissfft + xxHash",
+    "version": "131.1.0 + v0.8.2",
+    "repository": "https://github.com/mborgerding/kissfft",
+    "license": "BSD-3-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128",
+    "bulk-memory",
+    "sign-extension",
+    "saturating-float-to-int",
+    "reference-types",
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17962935357122045455"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/emulators/dsp56001-motorola"
+}

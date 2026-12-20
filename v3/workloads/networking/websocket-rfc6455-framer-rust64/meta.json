@@ -1,0 +1,56 @@
+{
+  "name": "websocket-rfc6455-framer-rust64",
+  "description": "Stateful WebSocket RFC 6455 frame decoder handling extended 16/64-bit payload lengths, 32-bit XOR unmasking, fragmentation, and UTF-8 close codes.",
+  "category": "Networking & Routing Protocols",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (b940084d7 2026-09-28), Cargo build-std, and LLD 23.1.7",
+  "opt_profile": "release-Os",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "sha1 + base64 + xxhash-rust",
+      "version": "0.10.7 / 0.22.1 / 0.8.21",
+      "repository": "https://github.com/RustCrypto/hashes",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license": "MIT OR Apache-2.0",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    },
+    {
+      "name": "Rust compiler-builtins",
+      "version": "0.1.160",
+      "repository": "https://github.com/rust-lang/compiler-builtins",
+      "license": "MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0)",
+      "license_files": [
+        "Rust-compiler-builtins-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11607641542001098501"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/networking/websocket-rfc6455-framer"
+}

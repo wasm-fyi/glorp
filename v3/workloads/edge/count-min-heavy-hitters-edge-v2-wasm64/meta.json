@@ -1,0 +1,43 @@
+{
+  "name": "count-min-heavy-hitters-edge-v2-wasm64",
+  "category": "Edge & CDN Computing",
+  "description": "DDoS traffic monitor combining conservative-update Count-Min Sketch counters with a bounded min-heap to report top-K heavy-hitter prefixes.",
+  "algorithm": "Conservative-update Count-Min Sketch + top-K heap",
+  "data_structure": "4-row 32-bit counter matrix and min-heap",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 (-Os --emit-llvm) + clang 23.1.7 (-Os -msimd128 -mbulk-memory) / native wasm64 target",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "multivalue",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "17946418983457263360"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/edge/count-min-heavy-hitters-edge-v2"
+}

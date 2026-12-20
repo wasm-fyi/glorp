@@ -1,0 +1,36 @@
+{
+  "name": "opa-rego-trie-evaluator-mvp-scalar",
+  "description": "OPA-style policy evaluator indexing Rego rules by input path prefixes and performing backtracking unification over nested JSON request contexts.",
+  "category": "Edge & CDN Computing",
+  "algorithm": "Datalog/OPA Rego indexed rule & JSON unification VM",
+  "data_structure": "Indexed rule-head trie and binding frame stack",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types) / scalar MVP profile",
+  "opt_profile": "-Os",
+  "complexity": "mega",
+  "upstream": {
+    "name": "yyjson + xxHash + tiny-regex-c",
+    "version": "0.10.0 / v0.8.2 / master",
+    "repository": "https://github.com/ibireme/yyjson",
+    "license": "MIT / BSD-2-Clause / Unlicense"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11703769343800929845"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/edge/opa-rego-trie-evaluator"
+}

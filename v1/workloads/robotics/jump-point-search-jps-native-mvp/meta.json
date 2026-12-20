@@ -1,0 +1,47 @@
+{
+  "name": "jump-point-search-jps-native-mvp",
+  "category": "Robotics, Control & SLAM",
+  "description": "Speeds up uniform-cost 2D grid pathfinding by an order of magnitude via symmetry-breaking straight/diagonal jumps.",
+  "algorithm": "Harabor-Grastien Jump Point Search grid planner",
+  "data_structure": "Bitpacked occupancy rows and forced-neighbor jump scan",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-o:speed -target:js_wasm32 +simd128",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14864515116272991088"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/robotics/jump-point-search-jps"
+}

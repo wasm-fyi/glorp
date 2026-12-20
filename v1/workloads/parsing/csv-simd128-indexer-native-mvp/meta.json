@@ -1,0 +1,47 @@
+{
+  "name": "csv-simd128-indexer-native-mvp",
+  "category": "Text, Parsing & Lexing",
+  "description": "Indexes RFC 4180 CSV field and row boundaries in parallel by computing in-quote masks via `simd128` and extracting unquoted commas.",
+  "algorithm": "Two-stage SIMD CSV parser with quote-parity XOR and comma bitmasks",
+  "data_structure": "`simd128` quote-state prefix-XOR mask and 16-bit field-end offset index",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "ReleaseSafe",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15885257936967124382"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/parsing/csv-simd128-indexer"
+}

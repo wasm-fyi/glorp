@@ -1,0 +1,47 @@
+{
+  "name": "gomory-hu-cut-tree-native-mvp",
+  "category": "Graph Algorithms & Network Flow",
+  "description": "Constructs the Gomory-Hu equivalent flow tree encoding exact all-pairs minimum s-t cut values using only n-1 max-flow computations.",
+  "algorithm": "Gomory-Hu all-pairs min-cut tree builder",
+  "data_structure": "Contracted equivalence partition and n-1 Dinic s-t min-cut calls",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "-o:speed -target:freestanding_wasm32 +simd128",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15790986716274522503"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphs/gomory-hu-cut-tree"
+}

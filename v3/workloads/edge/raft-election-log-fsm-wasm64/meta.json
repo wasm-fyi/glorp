@@ -1,0 +1,34 @@
+{
+  "name": "raft-election-log-fsm-wasm64",
+  "description": "Multi-node Raft consensus simulator running randomized election timeouts, RequestVote log-up-to-date checks, AppendEntries conflict rollback, and commits.",
+  "category": "Edge & Distributed Systems",
+  "language": "C++",
+  "compiler": "clang++ 23.1.7 (--target=wasm64 -O2 -std=c++20 -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "-O2",
+  "complexity": "mega",
+  "upstream": {
+    "name": "xxHash",
+    "version": "0.8.2",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "license": "BSD-2-Clause"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.cpp",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3748467724319282640"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v1/edge/raft-election-log-fsm"
+}

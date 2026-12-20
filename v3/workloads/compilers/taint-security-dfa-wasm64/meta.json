@@ -1,0 +1,38 @@
+{
+  "name": "taint-security-dfa-wasm64",
+  "description": "Interprocedural context-sensitive taint-flow static security analyzer computing call-graph function summaries and detecting unsanitized paths from HTTP/CLI/env sources to SQL, shell, path, and HTML sinks.",
+  "category": "Compilers, IR & Analyzers",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm64 -O3 -mbulk-memory -mreference-types -msimd128, non-lto) / native wasm64 target",
+  "opt_profile": "non-lto",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "reference-types",
+    "simd",
+    "sign-extension"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2018601749851098338"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/compilers/taint-security-dfa"
+}

@@ -33,12 +33,12 @@ It uses **dozens of real open-source libraries** separated into specific Wasm 1.
 
 | Tier | Wasm Spec | Workloads | Languages | Compiled `.wasm` | Median / Max Size | Spec Opcode Coverage |
 |---|---|---:|---:|---:|---:|---|
-| `v1/` | Wasm 1.0 (MVP) | 3,098 | 22 | 52.0 MiB | 3.4 KiB / 857.3 KiB | **171/171 (100%)** MVP |
+| `v1/` | Wasm 1.0 (MVP) | 3,292 | 22 | 55.7 MiB | 3.9 KiB / 857.3 KiB | **171/171 (100%)** MVP |
 | `v2/` | Wasm 2.0 | 2,382 | 18 | 68.0 MiB | 12.5 KiB / 856.1 KiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
-| `v3/` | Wasm 3.0 | 3,227 | 18 | 98.1 MiB | 12.7 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
-| **Total** | **1.0 + 2.0 + 3.0** | **8,707** | **29** | **218.0 MiB** | **0.4 KiB – 953.4 KiB** | **100% across all 3 tiers · 33 domains · 28 primary backend families** |
+| `v3/` | Wasm 3.0 | 3,458 | 19 | 102.6 MiB | 12.7 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
+| **Total** | **1.0 + 2.0 + 3.0** | **9,132** | **29** | **226.3 MiB** | **0.4 KiB – 953.4 KiB** | **100% across all 3 tiers · 33 domains · 28 primary backend families** |
 
-The corpus includes 4293 ports across 101 cross-compiler groups, 101 Vivi workloads and 6 compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
+The corpus includes 4382 ports across 101 cross-compiler groups, 101 Vivi workloads and 6 compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
 
 ## Build & usage
 

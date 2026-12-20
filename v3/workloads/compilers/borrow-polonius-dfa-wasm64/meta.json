@@ -1,0 +1,41 @@
+{
+  "name": "borrow-polonius-dfa-wasm64",
+  "description": "Polonius Datalog-formulated Rust borrow checker over CFG points computing point-sensitive origin-contains-loan, subset closure, initialization, and move/aliasing errors",
+  "category": "Compilers & Static Analysis",
+  "language": "D",
+  "compiler": "ldc2 1.43.0 (-mtriple=wasm64-unknown-unknown-wasm -betterC -O3 +multivalue) / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Polonius",
+    "version": "0.13.0",
+    "repository": "https://github.com/rust-lang/polonius",
+    "license": "MIT OR Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "multi-value",
+    "simd",
+    "bulk-memory",
+    "sign-ext",
+    "nontrapping-fptoint",
+    "reference-types",
+    "mutable-globals"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.d",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12590768278617646389"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-ldc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/compilers/borrow-polonius-dfa"
+}

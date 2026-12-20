@@ -1,0 +1,45 @@
+{
+  "name": "bril-ssa-to-wasm-native-mvp",
+  "description": "Bril educational compiler IR optimizer parsing JSON CFGs, converting to SSA, running LVN and TDCE passes, and lowering to Wasm 2.0 multi-value bytecode",
+  "category": "Compilers & Static Analysis",
+  "language": "AssemblyScript",
+  "compiler": "AssemblyScript 0.28.21; scalar MVP with Binaryen 130",
+  "opt_profile": "-Os",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "Bril",
+      "version": "1.0.0",
+      "repository": "https://github.com/sampsyo/bril",
+      "license": "MIT"
+    },
+    {
+      "name": "AssemblyScript stub runtime",
+      "version": "0.28.21",
+      "repository": "https://github.com/AssemblyScript/assemblyscript",
+      "license": "Apache-2.0",
+      "license_files": [
+        "AssemblyScript-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "18231442978426696841"
+  ],
+  "license": "MIT",
+  "backend_family": "binaryen-asc",
+  "backend_kind": "binaryen",
+  "intermediate_representation": "binaryen-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "derived_from_workload": "v2/compilers/bril-ssa-to-wasm"
+}

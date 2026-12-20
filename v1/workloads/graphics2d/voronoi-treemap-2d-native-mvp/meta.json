@@ -1,0 +1,65 @@
+{
+  "name": "voronoi-treemap-2d-native-mvp",
+  "category": "2D Graphics & Rendering",
+  "description": "Weighted Voronoi Treemap layout engine clipping convex polygonal hierarchies via power-diagram half-planes to match target hierarchical areas.",
+  "algorithm": "Power-diagram weighted Voronoi treemap layout",
+  "data_structure": "Laguerre-Voronoi half-plane clipper + weight optimizer",
+  "language": "Go (TinyGo)",
+  "compiler": "TinyGo 0.41.1 with Go 1.26.0; scalar MVP with Binaryen 130",
+  "opt_profile": "tinygo-opt-2",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "TinyGo runtime",
+      "version": "0.41.1",
+      "repository": "https://github.com/tinygo-org/tinygo",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "TinyGo-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "Go toolchain libraries",
+      "version": "1.26.0",
+      "repository": "https://github.com/golang/go",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "TinyGo LLVM compiler-rt builtins",
+      "version": "0.41.1 toolchain",
+      "repository": "https://github.com/llvm/llvm-project",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "license_files": [
+        "TinyGo-LLVM-compiler-rt-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3499852096749518856"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-tinygo",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/graphics2d/voronoi-treemap-2d"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "glulx-32bit-story-vm-wasm64",
+  "description": "Glulx 32-bit portable interactive-fiction stack/local bytecode VM executing big-endian story RAM images, variable-length addressing modes, call stubs, `aload`/`callf`/`stkcopy`/`linearsearch`/`binarysearch`, and compressed Huffman string tables.",
+  "category": "Virtual Machines & Interpreters",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 -> clang 23.1.7 (--target=wasm64 -Oz -mcpu=mvp) + wasm-opt -Oz / native wasm64 target",
+  "opt_profile": "-Oz",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9584169152017467516"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/vm/glulx-32bit-story-vm"
+}

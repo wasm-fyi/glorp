@@ -1,0 +1,47 @@
+{
+  "name": "websocket-rfc6455-simd-native-mvp",
+  "category": "Serialization & Data Formats",
+  "description": "Encodes fragmented WebSocket binary/text frames and unmasks payloads at 16 bytes per cycle using `simd128` `v128.xor`.",
+  "algorithm": "RFC 6455 WebSocket frame encoder and simd128 4-byte XOR unmasker",
+  "data_structure": "Frame header bitfield packer and 16-byte replicated `v128` masking key",
+  "language": "Odin",
+  "compiler": "Odin dev-709b1cf51; scalar MVP with Binaryen 130",
+  "opt_profile": "ReleaseFast",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Odin runtime",
+      "version": "709b1cf51",
+      "repository": "https://github.com/odin-lang/Odin",
+      "license": "Zlib",
+      "license_files": [
+        "Odin-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.odin",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14850725163015526179"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-odin",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/serialization/websocket-rfc6455-simd"
+}

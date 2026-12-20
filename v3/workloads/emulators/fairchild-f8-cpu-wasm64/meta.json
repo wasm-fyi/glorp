@@ -1,0 +1,34 @@
+{
+  "name": "fairchild-f8-cpu-wasm64",
+  "description": "Fairchild F8 8-bit CPU emulator executing 6-bit indirect scratchpad register (ISAR) auto-inc/dec ops and split data counter memory fetches.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --opt:size) -> clang 23.1.7 (--target=wasm64 -Oz -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10682064799280236215"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/emulators/fairchild-f8-cpu"
+}

@@ -1,0 +1,22 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build:
+    make -s out.wasm
+    rm -rf .nimcache
+    find . -maxdepth 1 -name '*.o' -delete
+
+    wasm-opt out.wasm --all-features --disable-memory64 --disable-multimemory --disable-custom-descriptors --signext-lowering --llvm-memory-copy-fill-lowering --llvm-nontrapping-fptoint-lowering -O3 -o target-profile.wasm
+    mv target-profile.wasm out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    make -s clean
+
+info:
+    @cat meta.json
+    @if [ -f out.wasm ]; then ls -lh out.wasm; wasm-tools validate --features=wasm1 out.wasm && echo "wasm2: valid"; fi

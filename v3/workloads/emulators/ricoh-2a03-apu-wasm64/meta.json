@@ -1,0 +1,34 @@
+{
+  "name": "ricoh-2a03-apu-wasm64",
+  "description": "NES Ricoh 2A03 Audio Processing Unit emulator synthesizing two pulse channels with sweep and envelope units, triangle linear-counter channel, 15-bit LFSR noise (short/long modes), 1-bit DMC delta modulation, and 4/5-step frame sequencer.",
+  "category": "CPU & Hardware Emulators",
+  "language": "Nim",
+  "compiler": "nim 2.4.4 (--mm:arc --threads:off --opt:size) -> clang 23.1.7 (--target=wasm64 -Os -mcpu=mvp) / native wasm64 target",
+  "opt_profile": "nim-size-arc",
+  "complexity": "lightweight",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasmfyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.nim",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2104147884396110598"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-clang",
+  "backend_kind": "transpiled",
+  "intermediate_representation": "c / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v1/emulators/ricoh-2a03-apu"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "vxlan-geneve-tunnel-encap-wasm64",
+  "description": "Datacenter overlay packet engine parsing and rewriting VXLAN VNI headers and variable-length Geneve critical/non-critical TLV options.",
+  "category": "networking",
+  "algorithm": "VXLAN & Geneve TLV overlay encapsulation engine",
+  "data_structure": "VNI tenant table and Geneve option iterator",
+  "language": "C3",
+  "compiler": "c3c 0.8.7 + clang 23.1.7 (--target=wasm64 -O3 -msimd128 -mbulk-memory -msign-ext -mnontrapping-fptoint -mmultivalue -mreference-types) / native wasm64 target",
+  "opt_profile": "-O3",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "bulk-memory",
+    "sign-ext",
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c3",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "13301946012396322721"
+  ],
+  "license": "MIT",
+  "backend_family": "llvm-c3c",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/networking/vxlan-geneve-tunnel-encap"
+}

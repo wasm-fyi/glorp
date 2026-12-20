@@ -1,0 +1,11 @@
+build:
+    v3c -target=wasm-gc -output=. src/main.v3
+    wasm-tools parse src/start.wat -o start.wasm
+    wasm-merge main.wasm virgil start.wasm glue --all-features --disable-custom-descriptors -o out.wasm
+    rm -f main.wasm start.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm main.wasm start.wasm

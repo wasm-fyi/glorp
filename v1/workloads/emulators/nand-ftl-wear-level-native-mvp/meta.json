@@ -1,0 +1,45 @@
+{
+  "name": "nand-ftl-wear-level-native-mvp",
+  "description": "NAND Flash Translation Layer (FTL) simulator maintaining L2P mapping tables, valid-page bitmaps, greedy garbage collection, and static wear leveling.",
+  "category": "CPU & Hardware Emulators",
+  "language": "AssemblyScript",
+  "compiler": "AssemblyScript 0.28.21; scalar MVP with Binaryen 130",
+  "opt_profile": "asc-optimize-stub",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "AssemblyScript stub runtime",
+      "version": "0.28.21",
+      "repository": "https://github.com/AssemblyScript/assemblyscript",
+      "license": "Apache-2.0",
+      "license_files": [
+        "AssemblyScript-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/index.ts",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7791449052262529572"
+  ],
+  "license": "MIT",
+  "backend_family": "binaryen-asc",
+  "backend_kind": "binaryen",
+  "intermediate_representation": "binaryen-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "derived_from_workload": "v2/emulators/nand-ftl-wear-level"
+}
