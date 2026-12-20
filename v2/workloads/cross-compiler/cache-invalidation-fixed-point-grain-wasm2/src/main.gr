@@ -1,0 +1,95 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.
+let dependency_left = Array.make(1360, 0)
+let dependency_right = Array.make(1360, 0)
+let invalidation = Array.make(1360, 0)
+let visited_pass = Array.make(1360, 0)
+let job_duration = Array.make(1360, 0)
+let schedule = Array.make(1360, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut checkout_id = 0
+  while (checkout_id < 24) {
+    let mut node_id = 0
+    while (node_id < 1360) {
+      let mut stage = quot(node_id, 16)
+      if (stage == 0) {
+        Array.set(node_id, node_id, dependency_left)
+        Array.set(node_id, node_id, dependency_right)
+      } else {
+        let mut parent_base = (stage - 1) * 16
+        let mut stripe = (node_id * 31 + checkout_id * 17) % 16
+        Array.set(node_id, parent_base + stripe, dependency_left)
+        Array.set(node_id, parent_base + (stripe + 1 + stage % 11) % 16, dependency_right)
+      }
+      Array.set(node_id, 0, invalidation)
+      Array.set(node_id, 0, visited_pass)
+      Array.set(node_id, 0, schedule)
+      Array.set(node_id, 1 + (node_id * 47 + checkout_id * 31 + stage * 17) % 59, job_duration)
+      node_id = node_id + 1
+    }
+    let mut update = 0
+    while (update < 4) {
+      let mut leaf = (checkout_id * 31 + update * 47 + quot(update, 7)) % 16
+      Array.set(leaf, update + 1, invalidation)
+      let mut lower = 16 + (checkout_id * 71 + update * 13) % 640
+      Array.set(lower, update + 1, invalidation)
+      let mut wave = 0
+      let mut changed = 1
+      while (changed > 0) {
+        changed = 0
+        node_id = 1360
+        while (node_id > 16) {
+          node_id = node_id - 1
+          if (invalidation[node_id] < update + 1) {
+            let mut left = dependency_left[node_id]
+            let mut right = dependency_right[node_id]
+            if (invalidation[left] == update + 1 || invalidation[right] == update + 1) {
+              Array.set(node_id, update + 1, invalidation)
+              Array.set(node_id, wave + 1, visited_pass)
+              changed = changed + 1
+            }
+          }
+        }
+        wave = wave + 1
+      }
+      node_id = 0
+      let mut duration = 0
+      while (node_id < 1360) {
+        if (invalidation[node_id] == update + 1) {
+          let mut delay = 0
+          if (node_id >= 16) {
+            let mut left = dependency_left[node_id]
+            let mut right = dependency_right[node_id]
+            if (invalidation[left] == update + 1) {
+              delay = schedule[left]
+            }
+            if (invalidation[right] == update + 1 && schedule[right] > delay) {
+              delay = schedule[right]
+            }
+          }
+          duration = delay + job_duration[node_id]
+          Array.set(node_id, duration, schedule)
+          digest = mix(digest, 17 * duration + visited_pass[node_id])
+          Array.set(node_id, 0, visited_pass)
+        }
+        node_id = node_id + 1
+      }
+      digest = mix(digest, wave)
+      update = update + 1
+    }
+    checkout_id = checkout_id + 1
+  }
+  return digest
+}

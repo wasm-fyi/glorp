@@ -1,0 +1,10 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+ <modelVersion>4.0.0</modelVersion>
+ <groupId>fyi.wasm.glorp</groupId><artifactId>inventory-quantiles</artifactId><version>1</version>
+ <properties><maven.compiler.release>17</maven.compiler.release></properties>
+ <dependencies><dependency><groupId>org.teavm</groupId><artifactId>teavm-interop</artifactId><version>0.11.0</version></dependency><dependency><groupId>org.teavm</groupId><artifactId>teavm-classlib</artifactId><version>0.11.0</version></dependency></dependencies>
+ <build><plugins><plugin><groupId>org.teavm</groupId><artifactId>teavm-maven-plugin</artifactId><version>0.11.0</version>
+ <executions><execution><goals><goal>compile</goal></goals></execution></executions>
+ <configuration><mainClass>Workload</mainClass><targetType>WEBASSEMBLY</targetType><targetFileName>probe.wasm</targetFileName><targetDirectory>${project.build.directory}</targetDirectory></configuration>
+ </plugin></plugins></build>
+</project>

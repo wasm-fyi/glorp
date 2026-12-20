@@ -1,0 +1,85 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns.
+let bin_counts = Array.make(1025, 0)
+let inventory = Array.make(3072, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut region = 0
+  while (region < 14) {
+    let mut pos = 0
+    while (pos < 1025) {
+      Array.set(pos, 0, bin_counts)
+      pos = pos + 1
+    }
+    let mut item = 0
+    while (item < 3072) {
+      let mut price = 1 + (item * 23 + quot(item, 11) * 69 + region * 7) % 1024
+      Array.set(item, price, inventory)
+      pos = price
+      while (pos <= 1024) {
+        Array.set(pos, bin_counts[pos] + 1, bin_counts)
+        let mut step = 1
+        while (quot(pos, step) % 2 == 0) {
+          step = step * 2
+        }
+        pos = pos + step
+      }
+      item = item + 1
+    }
+    let mut order = 0
+    while (order < 3072) {
+      item = (order * 19 + region * 7) % 3072
+      let mut old_price = inventory[item]
+      let mut new_price = 1 + (old_price * 5 + (order % 17) * 39 + region) % 1024
+      Array.set(item, new_price, inventory)
+      pos = old_price
+      while (pos <= 1024) {
+        Array.set(pos, bin_counts[pos] - 1, bin_counts)
+        let mut step = 1
+        while (quot(pos, step) % 2 == 0) {
+          step = step * 2
+        }
+        pos = pos + step
+      }
+      pos = new_price
+      while (pos <= 1024) {
+        Array.set(pos, bin_counts[pos] + 1, bin_counts)
+        let mut step = 1
+        while (quot(pos, step) % 2 == 0) {
+          step = step * 2
+        }
+        pos = pos + step
+      }
+      if (order % 13 == 0) {
+        let mut target = 1 + (order * 179 + region * 7) % 3072
+        let mut jump = 1024
+        pos = 0
+        while (jump > 0) {
+          let mut candidate = pos + jump
+          if (candidate <= 1024) {
+            if (bin_counts[candidate] < target) {
+              target = target - bin_counts[candidate]
+              pos = candidate
+            }
+          }
+          jump = quot(jump, 2)
+        }
+        digest = mix(digest, pos + 1)
+      }
+      order = order + 1
+    }
+    region = region + 1
+  }
+  return digest
+}

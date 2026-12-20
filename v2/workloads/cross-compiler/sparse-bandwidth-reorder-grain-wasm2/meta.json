@@ -1,0 +1,39 @@
+{
+  "name": "sparse-bandwidth-reorder-grain-wasm2",
+  "description": "Reorders sparse mesh rows with degree-sorted breadth-first passes and measures the resulting matrix bandwidth.",
+  "category": "Cross-Compiler Suites",
+  "language": "Grain",
+  "compiler": "Grain 0.7.3 without tail calls",
+  "backend_family": "grain-binaryen",
+  "backend_kind": "binaryen",
+  "intermediate_representation": "binaryen-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "sparse-bandwidth-reorder",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Grain standard library",
+    "version": "0.7.3",
+    "repository": "https://github.com/grain-lang/grain",
+    "license": "LGPL-3.0-or-later",
+    "license_files": [
+      "Grain-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.gr",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11774147"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

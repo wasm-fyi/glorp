@@ -1,0 +1,70 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Schedules conflicting simulation constraints into independent update batches using greedy incidence coloring.
+let incident = Array.make(1536, 0)
+let incidence_next = Array.make(3072, 0)
+let incidence_item = Array.make(3072, 0)
+let forbidden = Array.make(128, 0)
+let batch_color = Array.make(1536, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut scene = 0
+  while (scene < 32) {
+    let mut node_id = 0
+    while (node_id < 1536) {
+      Array.set(node_id, 0, incident)
+      node_id = node_id + 1
+    }
+    let mut color = 0
+    while (color < 128) {
+      Array.set(color, 0, forbidden)
+      color = color + 1
+    }
+    let mut edge = 0
+    while (edge < 1536) {
+      let mut first = (edge * 71 + quot(edge, 11) * 47 + scene * 29) % 1536
+      let mut second = (first + 1 + (edge * 31 + scene * 17) % 53) % 1536
+      let mut side_id = 0
+      while (side_id < 2) {
+        node_id = first
+        if (side_id == 1) {
+          node_id = second
+        }
+        let mut item = incident[node_id]
+        while (item > 0) {
+          let mut prev = incidence_item[item - 1]
+          color = batch_color[prev]
+          Array.set(color, edge + 1, forbidden)
+          item = incidence_next[item - 1]
+        }
+        side_id = side_id + 1
+      }
+      color = 0
+      while (forbidden[color] == edge + 1) {
+        color = color + 1
+      }
+      Array.set(edge, color, batch_color)
+      let mut base = 2 * edge
+      Array.set(base, edge, incidence_item)
+      Array.set(base + 1, edge, incidence_item)
+      Array.set(base, incident[first], incidence_next)
+      Array.set(base + 1, incident[second], incidence_next)
+      Array.set(first, base + 1, incident)
+      Array.set(second, base + 2, incident)
+      digest = mix(digest, color)
+      edge = edge + 1
+    }
+    scene = scene + 1
+  }
+  return digest
+}

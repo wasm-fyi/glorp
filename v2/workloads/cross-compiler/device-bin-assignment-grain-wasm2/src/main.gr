@@ -1,0 +1,104 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials.
+let cost_matrix = Array.make(4225, 0)
+let row_potential = Array.make(65, 0)
+let col_potential = Array.make(65, 0)
+let assignment = Array.make(65, 0)
+let predecessor = Array.make(65, 0)
+let best_slack = Array.make(65, 0)
+let visited = Array.make(65, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut shift_id = 0
+  while (shift_id < 22) {
+    let mut row = 0
+    while (row <= 64) {
+      Array.set(row, 0, assignment)
+      Array.set(row, 0, row_potential)
+      Array.set(row, 0, col_potential)
+      let mut col = 1
+      while (col <= 64) {
+        let mut distance = row - col
+        let mut congestion = (row * 19 + col * 31 + shift_id * 13) % 103
+        Array.set(row * 65 + col, distance * distance + congestion + (row * col + shift_id) % 127, cost_matrix)
+        col = col + 1
+      }
+      row = row + 1
+    }
+    row = 1
+    while (row <= 64) {
+      Array.set(0, row, assignment)
+      let mut cursor = 0
+      let mut col = 0
+      while (col <= 64) {
+        Array.set(col, 0, visited)
+        Array.set(col, 1000000, best_slack)
+        col = col + 1
+      }
+      let mut searching = 1
+      while (searching > 0) {
+        Array.set(cursor, 1, visited)
+        let mut candidate_row = assignment[cursor]
+        let mut increment = 1000000
+        let mut next_cursor = 0
+        col = 1
+        while (col <= 64) {
+          if (visited[col] == 0) {
+            let mut reduced = cost_matrix[candidate_row * 65 + col] - row_potential[candidate_row] - col_potential[col]
+            if (reduced < best_slack[col]) {
+              Array.set(col, reduced, best_slack)
+              Array.set(col, cursor, predecessor)
+            }
+            if (best_slack[col] < increment) {
+              increment = best_slack[col]
+              next_cursor = col
+            }
+          }
+          col = col + 1
+        }
+        col = 0
+        while (col <= 64) {
+          if (visited[col] > 0) {
+            let mut assigned_row = assignment[col]
+            Array.set(assigned_row, row_potential[assigned_row] + increment, row_potential)
+            Array.set(col, col_potential[col] - increment, col_potential)
+          } else {
+            Array.set(col, best_slack[col] - increment, best_slack)
+          }
+          col = col + 1
+        }
+        cursor = next_cursor
+        if (assignment[cursor] == 0) {
+          searching = 0
+        }
+      }
+      while (cursor > 0) {
+        let mut previous_col = predecessor[cursor]
+        Array.set(cursor, assignment[previous_col], assignment)
+        cursor = previous_col
+      }
+      row = row + 1
+    }
+    let mut col = 1
+    let mut total = 0
+    while (col <= 64) {
+      row = assignment[col]
+      total = total + cost_matrix[row * 65 + col]
+      col = col + 1
+    }
+    digest = mix(digest, total)
+    shift_id = shift_id + 1
+  }
+  return digest
+}

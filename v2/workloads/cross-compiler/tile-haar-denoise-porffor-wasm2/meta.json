@@ -1,0 +1,39 @@
+{
+  "name": "tile-haar-denoise-porffor-wasm2",
+  "description": "Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.",
+  "category": "Cross-Compiler Suites",
+  "language": "JavaScript",
+  "compiler": "Porffor 0.61.12 ba4813d21a5b1f013d2beaf9973ae25d84c340c1 + Binaryen 130 / exception-free direct emission with Binaryen 130",
+  "backend_family": "porffor-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "porffor-wasm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "tile-haar-denoise",
+  "complexity": "heavy",
+  "upstream": {
+    "name": "Porffor runtime",
+    "version": "0.61.12 (ba4813d21a5b1f013d2beaf9973ae25d84c340c1)",
+    "repository": "https://github.com/CanadaHonk/porffor",
+    "license": "MIT",
+    "license_files": [
+      "Porffor-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.js",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6929992"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

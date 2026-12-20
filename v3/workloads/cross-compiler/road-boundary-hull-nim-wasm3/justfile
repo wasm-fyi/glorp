@@ -1,0 +1,12 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    nim c --cpu:wasm64 --os:standalone --mm:none --threads:off --tlsEmulation:off --noMain --compileOnly --nimcache:.nimcache -d:release --opt:speed src/main.nim
+    nim_lib="$(nim dump --dump.format:json src/main.nim | node -p 'JSON.parse(require("node:fs").readFileSync(0,"utf8")).libpath')"; clang --target=wasm64 -mcpu=mvp -O3 -ffreestanding -fno-builtin -nostdlib -I"$nim_lib" -Isrc -Wl,--no-entry,--export=benchmark,--gc-sections,--strip-all .nimcache/*.c src/memory.c -o out.wasm
+    rm -rf .nimcache
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf .nimcache out.wasm

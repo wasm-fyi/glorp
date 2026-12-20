@@ -1,0 +1,125 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Computes fill levels and stormwater storage for tiled terrain with a boundary-seeded priority flood.
+let heights = Array.make(1792, 0)
+let levels = Array.make(1792, 0)
+let heap_cell = Array.make(1792, 0)
+let heap_level = Array.make(1792, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut storm = 0
+  while (storm < 16) {
+    let mut used = 0
+    let mut cell = 0
+    while (cell < 1792) {
+      let mut x = cell % 56
+      let mut y = quot(cell, 56)
+      let mut height = 30 + (x * 37 + y * 19 + storm * 31) % 35
+      height = height + (quot(x, 7) * quot(y, 5) * 19 + storm * 13) % 107
+      Array.set(cell, height, heights)
+      Array.set(cell, 0, levels)
+      if (x == 0 || x == 55 || y == 0 || y == 31) {
+        Array.set(cell, height, levels)
+        let mut slot = used
+        let mut sorting = 1
+        while (slot > 0 && sorting > 0) {
+          let mut parent = quot(slot - 1, 2)
+          if (heap_level[parent] > height) {
+            Array.set(slot, heap_level[parent], heap_level)
+            Array.set(slot, heap_cell[parent], heap_cell)
+            slot = parent
+          } else {
+            sorting = 0
+          }
+        }
+        Array.set(slot, height, heap_level)
+        Array.set(slot, cell, heap_cell)
+        used = used + 1
+      }
+      cell = cell + 1
+    }
+    while (used > 0) {
+      cell = heap_cell[0]
+      let mut height = heap_level[0]
+      used = used - 1
+      let mut replacement = heap_cell[used]
+      let mut priority = heap_level[used]
+      let mut slot = 0
+      let mut sorting = 1
+      while (sorting > 0) {
+        let mut child = slot * 2 + 1
+        if (child >= used) {
+          sorting = 0
+        } else {
+          if (child + 1 < used) {
+            if (heap_level[child + 1] < heap_level[child]) {
+              child = child + 1
+            }
+          }
+          if (heap_level[child] < priority) {
+            Array.set(slot, heap_level[child], heap_level)
+            Array.set(slot, heap_cell[child], heap_cell)
+            slot = child
+          } else {
+            sorting = 0
+          }
+        }
+      }
+      Array.set(slot, priority, heap_level)
+      Array.set(slot, replacement, heap_cell)
+      let mut direction = 0
+      while (direction < 4) {
+        let mut neighbor = cell
+        if (direction == 0 && cell % 56 > 0) {
+          neighbor = cell - 1
+        } else if (direction == 1 && cell % 56 < 55) {
+          neighbor = cell + 1
+        } else if (direction == 2 && cell >= 56) {
+          neighbor = cell - 56
+        } else if (direction == 3 && cell < 1736) {
+          neighbor = cell + 56
+        }
+        if (levels[neighbor] == 0) {
+          let mut cap = heights[neighbor]
+          if (cap < height) {
+            cap = height
+          }
+          Array.set(neighbor, cap, levels)
+          slot = used
+          sorting = 1
+          while (slot > 0 && sorting > 0) {
+            let mut parent = quot(slot - 1, 2)
+            if (heap_level[parent] > cap) {
+              Array.set(slot, heap_level[parent], heap_level)
+              Array.set(slot, heap_cell[parent], heap_cell)
+              slot = parent
+            } else {
+              sorting = 0
+            }
+          }
+          Array.set(slot, cap, heap_level)
+          Array.set(slot, neighbor, heap_cell)
+          used = used + 1
+        }
+        direction = direction + 1
+      }
+    }
+    cell = 0
+    while (cell < 1792) {
+      digest = mix(digest, levels[cell] - heights[cell])
+      cell = cell + 1
+    }
+    storm = storm + 1
+  }
+  return digest
+}

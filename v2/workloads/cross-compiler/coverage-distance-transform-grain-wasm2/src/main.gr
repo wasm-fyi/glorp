@@ -1,0 +1,119 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Computes exact nearest-hub squared distances with separable one-dimensional lower envelopes.
+let base_map = Array.make(3072, 0)
+let horizontal = Array.make(3072, 0)
+let result_map = Array.make(3072, 0)
+let ridge = Array.make(64, 0)
+let boundary = Array.make(64, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut district = 0
+  while (district < 22) {
+    let mut x = 0
+    while (x < 3072) {
+      Array.set(x, 16384, base_map)
+      if ((x * 97 + quot(x, 29) * 43 + 17 * district) % 199 < 4) {
+        Array.set(x, 0, base_map)
+      }
+      x = x + 1
+    }
+    let mut axis = 0
+    while (axis < 2) {
+      let mut lines = 48
+      let mut span = 64
+      let mut stride = 1
+      if (axis == 1) {
+        lines = 64
+        span = 48
+        stride = 64
+      }
+      let mut line_id = 0
+      while (line_id < lines) {
+        let mut origin = line_id * 64
+        if (axis == 1) {
+          origin = line_id
+        }
+        let mut size = 1
+        Array.set(0, 0, ridge)
+        Array.set(0, (0 - 16384), boundary)
+        let mut pos = 1
+        while (pos < span) {
+          let mut p = origin + pos * stride
+          let mut current = base_map[p]
+          if (axis == 1) {
+            current = horizontal[p]
+          }
+          let mut start_at = 0
+          let mut searching = 1
+          while (searching > 0) {
+            let mut prior = ridge[size - 1]
+            let mut q = origin + prior * stride
+            let mut previous = base_map[q]
+            if (axis == 1) {
+              previous = horizontal[q]
+            }
+            let mut numerator = current + pos * pos - previous - prior * prior
+            let mut denominator = 2 * (pos - prior)
+            start_at = quot(numerator, denominator)
+            if (numerator > 0 && numerator % denominator > 0) {
+              start_at = start_at + 1
+            }
+            if (start_at > boundary[size - 1]) {
+              searching = 0
+            } else {
+              size = size - 1
+            }
+          }
+          Array.set(size, pos, ridge)
+          Array.set(size, start_at, boundary)
+          size = size + 1
+          pos = pos + 1
+        }
+        let mut v = 0
+        pos = 0
+        while (pos < span) {
+          let mut next_id = v + 1
+          let mut choosing = 1
+          while (next_id < size && choosing > 0) {
+            if (boundary[next_id] <= pos) {
+              v = next_id
+              next_id = next_id + 1
+            } else {
+              choosing = 0
+            }
+          }
+          let mut source_id = ridge[v]
+          let mut delta = pos - source_id
+          let mut q = origin + source_id * stride
+          let mut p = origin + pos * stride
+          if (axis == 0) {
+            Array.set(p, base_map[q] + delta * delta, horizontal)
+          } else {
+            Array.set(p, horizontal[q] + delta * delta, result_map)
+          }
+          pos = pos + 1
+        }
+        line_id = line_id + 1
+      }
+      axis = axis + 1
+    }
+    x = 0
+    while (x < 3072) {
+      digest = mix(digest, result_map[x])
+      x = x + 1
+    }
+    district = district + 1
+  }
+  return digest
+}

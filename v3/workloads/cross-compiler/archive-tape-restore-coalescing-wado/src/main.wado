@@ -1,0 +1,89 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Buckets archived file extents by tape and wraps contiguous requests into bounded restore reads.
+global mut bucket_head: Array<i32> = Array::<i32>::new(96);
+global mut chain_next: Array<i32> = Array::<i32>::new(5120);
+global mut extent_start: Array<i32> = Array::<i32>::new(5120);
+global mut extent_blocks: Array<i32> = Array::<i32>::new(5120);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut manifest = 0;
+  while (manifest < 24) {
+    let mut tape = 0;
+    while (tape < 96) {
+      bucket_head.set(tape, 0);
+      tape = tape + 1;
+    }
+    let mut request = 0;
+    while (request < 5120) {
+      tape = (request * 17 + request / 73 * 29 + manifest * 13) % 96;
+      extent_start.set(request, (request * 31 + request / 5 * 17 + manifest * 47) % 8200);
+      extent_blocks.set(request, 1 + (request * 13 + manifest * 11) % 192);
+      chain_next.set(request, bucket_head[tape]);
+      bucket_head.set(tape, request + 1);
+      request = request + 1;
+    }
+    tape = 0;
+    while (tape < 96) {
+      let mut pending = bucket_head[tape];
+      let mut sorted = 0;
+      while (pending > 0) {
+        request = pending - 1;
+        pending = chain_next[request];
+        let mut previous = 0;
+        let mut cursor = sorted;
+        let mut insert = 1;
+        while (cursor > 0 && insert > 0) {
+          if (extent_start[cursor - 1] > extent_start[request]) {
+            insert = 0;
+          } else {
+            previous = cursor;
+            cursor = chain_next[cursor - 1];
+          }
+        }
+        chain_next.set(request, cursor);
+        if (previous == 0) {
+          sorted = request + 1;
+        } else {
+          chain_next.set(previous - 1, request + 1);
+        }
+      }
+      let mut seek = 0;
+      let mut blocks = 0;
+      let mut reads = 0;
+      let mut left = 0;
+      let mut right = 0;
+      let mut cursor = sorted;
+      while (cursor > 0) {
+        let mut start = extent_start[cursor - 1];
+        let mut end = start + extent_blocks[cursor - 1];
+        if (reads == 0 || start > right + 31 || end - left > 528) {
+          if (reads > 0) {
+            blocks = blocks + right - left;
+          }
+          if (start > right) {
+            seek = seek + start - right;
+          }
+          left = start;
+          right = end;
+          reads = reads + 1;
+        } else if (end > right) {
+          right = end;
+        }
+        cursor = chain_next[cursor - 1];
+      }
+      if (reads > 0) {
+        blocks = blocks + right - left;
+      }
+      digest = mix(digest, seek);
+      digest = mix(digest, blocks);
+      digest = mix(digest, reads);
+      tape = tape + 1;
+    }
+    manifest = manifest + 1;
+  }
+  return digest;
+}

@@ -1,0 +1,39 @@
+{
+  "name": "snapshot-merge-reconcile-motoko-wasm2",
+  "description": "Reconciles three ordered catalog replicas using revision precedence, deletion tombstones and streamed checksums.",
+  "category": "Cross-Compiler Suites",
+  "language": "Motoko",
+  "compiler": "moc 2.3.1 + Binaryen 130 / memory64 and table64 lowering with Binaryen 130",
+  "backend_family": "motoko-moc",
+  "backend_kind": "direct",
+  "intermediate_representation": "motoko-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "snapshot-merge-reconcile",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Motoko runtime system",
+    "version": "2.3.1",
+    "repository": "https://github.com/caffeinelabs/motoko",
+    "license": "Apache-2.0",
+    "license_files": [
+      "Motoko-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mo",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12336132"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

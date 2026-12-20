@@ -1,0 +1,104 @@
+// Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 24 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let checkout_id: i32 = fixture.index
+      let node_id: i32 = 0
+      while node_id < 1360 {
+        let stage: i32 = (node_id / 16)
+        if stage == 0 {
+          mem_store_i32(1048580 + 4 * (node_id), node_id)
+          mem_store_i32(1054020 + 4 * (node_id), node_id)
+        } else {
+          let parent_base: i32 = ((stage - 1) * 16)
+          let stripe: i32 = (((node_id * 31) + (checkout_id * 17)) % 16)
+          mem_store_i32(1048580 + 4 * (node_id), (parent_base + stripe))
+          mem_store_i32(1054020 + 4 * (node_id), (parent_base + (((stripe + 1) + (stage % 11)) % 16)))
+        }
+        mem_store_i32(1059460 + 4 * (node_id), 0)
+        mem_store_i32(1064900 + 4 * (node_id), 0)
+        mem_store_i32(1075780 + 4 * (node_id), 0)
+        mem_store_i32(1070340 + 4 * (node_id), (1 + ((((node_id * 47) + (checkout_id * 31)) + (stage * 17)) % 59)))
+        node_id = (node_id + 1)
+      }
+      let update: i32 = 0
+      while update < 4 {
+        let leaf: i32 = ((((checkout_id * 31) + (update * 47)) + (update / 7)) % 16)
+        mem_store_i32(1059460 + 4 * (leaf), (update + 1))
+        let lower: i32 = (16 + (((checkout_id * 71) + (update * 13)) % 640))
+        mem_store_i32(1059460 + 4 * (lower), (update + 1))
+        let wave: i32 = 0
+        let changed: i32 = 1
+        while changed > 0 {
+          changed = 0
+          node_id = 1360
+          while node_id > 16 {
+            node_id = (node_id - 1)
+            if mem_load_i32(1059460 + 4 * (node_id)) < (update + 1) {
+              let left: i32 = mem_load_i32(1048580 + 4 * (node_id))
+              let right: i32 = mem_load_i32(1054020 + 4 * (node_id))
+              if (mem_load_i32(1059460 + 4 * (left)) == (update + 1) or mem_load_i32(1059460 + 4 * (right)) == (update + 1)) {
+                mem_store_i32(1059460 + 4 * (node_id), (update + 1))
+                mem_store_i32(1064900 + 4 * (node_id), (wave + 1))
+                changed = (changed + 1)
+              }
+            }
+          }
+          wave = (wave + 1)
+        }
+        node_id = 0
+        let duration: i32 = 0
+        while node_id < 1360 {
+          if mem_load_i32(1059460 + 4 * (node_id)) == (update + 1) {
+            let delay: i32 = 0
+            if node_id >= 16 {
+              let left_2: i32 = mem_load_i32(1048580 + 4 * (node_id))
+              let right_2: i32 = mem_load_i32(1054020 + 4 * (node_id))
+              if mem_load_i32(1059460 + 4 * (left_2)) == (update + 1) {
+                delay = mem_load_i32(1075780 + 4 * (left_2))
+              }
+              if (mem_load_i32(1059460 + 4 * (right_2)) == (update + 1) and mem_load_i32(1075780 + 4 * (right_2)) > delay) {
+                delay = mem_load_i32(1075780 + 4 * (right_2))
+              }
+            }
+            duration = (delay + mem_load_i32(1070340 + 4 * (node_id)))
+            mem_store_i32(1075780 + 4 * (node_id), duration)
+            digest = mix(digest, ((17 * duration) + mem_load_i32(1064900 + 4 * (node_id))))
+            mem_store_i32(1064900 + 4 * (node_id), 0)
+          }
+          node_id = (node_id + 1)
+        }
+        digest = mix(digest, wave)
+        update = (update + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

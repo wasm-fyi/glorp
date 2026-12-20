@@ -1,0 +1,39 @@
+{
+  "name": "columnar-run-merge-teavm-wasm1",
+  "description": "Merges independently sorted log runs with a stable tournament tree and aggregates equal timestamp buckets.",
+  "category": "Cross-Compiler Suites",
+  "language": "Java",
+  "compiler": "TeaVM 0.11.0 linear-memory backend, JDK 21.0.13.1, Maven 3.9.12 and Binaryen 130",
+  "backend_family": "teavm-wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "java-bytecode / teavm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "columnar-run-merge",
+  "complexity": "medium",
+  "upstream": {
+    "name": "TeaVM class library",
+    "version": "0.11.0",
+    "repository": "https://github.com/konsoletyper/teavm",
+    "license": "Apache-2.0",
+    "license_files": [
+      "TeaVM-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main/java/Workload.java",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1824725"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

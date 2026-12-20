@@ -1,0 +1,96 @@
+// Chooses playable four-part chord voicings with phrase anchors, hand-span limits, and smooth movement.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 28 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let piece: i32 = fixture.index
+      let item: i32 = 0
+      while item < 96 {
+        mem_store_i32(1048580 + 4 * (item), 0)
+        mem_store_i32(1048964 + 4 * (item), 0)
+        mem_store_i32(1049348 + 4 * (item), 0)
+        item = (item + 1)
+      }
+      let beat: i32 = 0
+      while beat < 384 {
+        let root: i32 = ((((beat * 17) + ((beat / 5) * 3)) + (piece * 11)) % 12)
+        let quality: i32 = (((beat / 7) + (piece * 11)) % 4)
+        let phrase: i32 = (beat % 16)
+        item = 0
+        while item < 96 {
+          let low: i32 = ((39 + root) + (((item * 7) + (piece * 11)) % 25))
+          let high: i32 = ((low + 7) + (((quality * 71) + (item * 17)) % 22))
+          let score: i32 = 1000000
+          if ((high - low) <= 22 and high < 92) {
+            let local_cost: i32 = ((((high / 3) + (low / 5)) + (quality * 17)) % 23)
+            if (phrase == 15 and (item % 4) != 0) {
+              local_cost = (local_cost + 47)
+            }
+            if beat == 0 {
+              score = local_cost
+            } else {
+              let previous: i32 = 0
+              while previous < 96 {
+                let lower_jump: i32 = (low - mem_load_i32(1048580 + 4 * (previous)))
+                let upper_jump: i32 = (high - mem_load_i32(1048964 + 4 * (previous)))
+                if lower_jump < 0 {
+                  lower_jump = (0 - lower_jump)
+                }
+                if upper_jump < 0 {
+                  upper_jump = (0 - upper_jump)
+                }
+                let step: i32 = (((mem_load_i32(1049348 + 4 * (previous)) + (3 * lower_jump)) + (5 * upper_jump)) + local_cost)
+                if ((lower_jump + upper_jump) < 21 and step < score) {
+                  score = step
+                }
+                previous = (previous + 1)
+              }
+            }
+          }
+          mem_store_i32(1049732 + 4 * (item), score)
+          item = (item + 1)
+        }
+        let best: i32 = 1000000
+        item = 0
+        while item < 96 {
+          mem_store_i32(1048580 + 4 * (item), ((39 + root) + (((item * 7) + (piece * 11)) % 25)))
+          mem_store_i32(1048964 + 4 * (item), ((mem_load_i32(1048580 + 4 * (item)) + 7) + (((quality * 71) + (item * 17)) % 22)))
+          mem_store_i32(1049348 + 4 * (item), mem_load_i32(1049732 + 4 * (item)))
+          if mem_load_i32(1049732 + 4 * (item)) < best {
+            best = mem_load_i32(1049732 + 4 * (item))
+          }
+          item = (item + 1)
+        }
+        digest = mix(digest, best)
+        beat = (beat + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

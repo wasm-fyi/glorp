@@ -1,0 +1,102 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds a static bounding-volume tree and enumerates candidate occluders for fixed-point visibility rays.
+let min_x = Array.make(512, 0)
+let max_x = Array.make(512, 0)
+let min_y = Array.make(512, 0)
+let max_y = Array.make(512, 0)
+let pending = Array.make(512, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut scene = 0
+  while (scene < 26) {
+    let mut item = 0
+    while (item < 256) {
+      let mut sector_x = quot(item, 16) % 4
+      let mut sector_y = quot(item, 64) % 4
+      let mut x = sector_x * 128 + (item * 97 + scene * 71) % 113
+      let mut y = sector_y * 128 + (item * 71 + scene * 97) % 113
+      Array.set(256 + item, x, min_x)
+      Array.set(256 + item, y, min_y)
+      Array.set(256 + item, x + 4 + (item * 43 + scene * 17) % 29, max_x)
+      Array.set(256 + item, y + 4 + (item * 37 + scene * 23) % 25, max_y)
+      item = item + 1
+    }
+    let mut node_id = 255
+    while (node_id > 0) {
+      let mut left = 2 * node_id
+      let mut right = left + 1
+      Array.set(node_id, min_x[left], min_x)
+      Array.set(node_id, min_y[left], min_y)
+      Array.set(node_id, max_x[left], max_x)
+      Array.set(node_id, max_y[left], max_y)
+      if (min_x[right] < min_x[node_id]) {
+        Array.set(node_id, min_x[right], min_x)
+      }
+      if (min_y[right] < min_y[node_id]) {
+        Array.set(node_id, min_y[right], min_y)
+      }
+      if (max_x[right] > max_x[node_id]) {
+        Array.set(node_id, max_x[right], max_x)
+      }
+      if (max_y[right] > max_y[node_id]) {
+        Array.set(node_id, max_y[right], max_y)
+      }
+      node_id = node_id - 1
+    }
+    let mut ray_id = 0
+    while (ray_id < 320) {
+      let mut x = (ray_id * 29 + scene * 47) % 99
+      let mut y = (ray_id * 31 + scene * 67 + quot(ray_id, 17) * 13) % 512
+      let mut slope = (ray_id * 53 + scene * 23) % 145 - 72
+      let mut hits = 0
+      let mut hit_ids = 0
+      Array.set(0, 1, pending)
+      let mut depth = 1
+      while (depth > 0) {
+        depth = depth - 1
+        node_id = pending[depth]
+        let mut start_x = min_x[node_id]
+        let mut stop_x = max_x[node_id]
+        if (x > start_x) {
+          start_x = x
+        }
+        if (start_x <= stop_x) {
+          let mut at_start = 64 * y + slope * (start_x - x)
+          let mut at_stop = 64 * y + slope * (stop_x - x)
+          let mut bottom = at_start
+          let mut top = at_stop
+          if (at_start > at_stop) {
+            bottom = at_stop
+            top = at_start
+          }
+          if (top >= 64 * min_y[node_id] && bottom <= 64 * max_y[node_id]) {
+            if (node_id >= 256) {
+              hits = hits + 1
+              hit_ids = hit_ids + node_id - 255
+            } else {
+              Array.set(depth, 2 * node_id + 1, pending)
+              Array.set(depth + 1, 2 * node_id, pending)
+              depth = depth + 2
+            }
+          }
+        }
+      }
+      digest = mix(digest, hits)
+      digest = mix(digest, hit_ids)
+      ray_id = ray_id + 1
+    }
+    scene = scene + 1
+  }
+  return digest
+}

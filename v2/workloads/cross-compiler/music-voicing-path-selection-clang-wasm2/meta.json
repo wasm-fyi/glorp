@@ -1,0 +1,33 @@
+{
+  "name": "music-voicing-path-selection-clang-wasm2",
+  "description": "Chooses playable four-part chord voicings with phrase anchors, hand-span limits, and smooth movement.",
+  "category": "Cross-Compiler Suites",
+  "language": "C",
+  "compiler": "Clang 23.1.7 and LLD 23.1.7",
+  "backend_family": "llvm-clang",
+  "backend_kind": "llvm",
+  "intermediate_representation": "llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "music-voicing-path-selection",
+  "complexity": "mega",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8736405"
+  ],
+  "license": "MIT"
+}

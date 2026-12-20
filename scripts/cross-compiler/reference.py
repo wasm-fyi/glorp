@@ -2435,6 +2435,62 @@ def fare_zone_transfer_clearing():
             yield from settlement
 
 
+def archive_tape_restore_coalescing():
+    for manifest in range(24):
+        volumes = [[] for _ in range(96)]
+        for request in reversed(range(5120)):
+            tape = (17 * request + 29 * (request // 73) + 13 * manifest) % 96
+            start = (31 * request + 17 * (request // 5) + 47 * manifest) % 8200
+            stop = start + 1 + (13 * request + 11 * manifest) % 192
+            volumes[tape].append((start, stop))
+        for group in volumes:
+            reads = []
+            for start, stop in sorted(group, key=lambda extent: extent[0]):
+                if reads and start <= reads[-1][1] + 31 and stop <= reads[-1][0] + 528:
+                    old_start, old_stop = reads[-1]
+                    reads[-1] = old_start, max(old_stop, stop)
+                else:
+                    reads.append((start, stop))
+            old_right = 0
+            seek = 0
+            for left, right in reads:
+                seek += max(0, left - old_right)
+                old_right = right
+            yield seek
+            yield sum(right - left for left, right in reads)
+            yield len(reads)
+
+
+def music_voicing_path_selection():
+    from collections import defaultdict
+
+    for piece in range(28):
+        scores = {}
+        for beat in range(384):
+            root = (17 * beat + 3 * (beat // 5) + 11 * piece) % 12
+            quality = (beat // 7 + 11 * piece) % 4
+            frontier = defaultdict(lambda: 1000000)
+            for item in range(96):
+                lower = 39 + root + (7 * item + 11 * piece) % 25
+                upper = lower + 7 + (71 * quality + 17 * item) % 22
+                if upper - lower > 22 or upper >= 92:
+                    continue
+                penalty = (upper // 3 + lower // 5 + 17 * quality) % 23
+                if beat % 16 == 15 and item % 4:
+                    penalty += 47
+                if beat == 0:
+                    frontier[lower, upper] = min(frontier[lower, upper], penalty)
+                else:
+                    for (old_lower, old_upper), cost in scores.items():
+                        bass = abs(lower - old_lower)
+                        treble = abs(upper - old_upper)
+                        if bass + treble <= 20:
+                            offer = penalty + cost + 3 * bass + 5 * treble
+                            frontier[lower, upper] = min(frontier[lower, upper], offer)
+            scores = {pair: cost for pair, cost in frontier.items() if cost < 1000000}
+            yield min(scores.values(), default=1000000)
+
+
 if __name__ == '__main__':
     import sys
     sys.setrecursionlimit(4000)
@@ -2463,5 +2519,6 @@ if __name__ == '__main__':
               assembly_expression_parser, scene_aabb_ray_candidates, rolling_median_deglitch, survey_polyline_decimation,
               distribution_meter_window_rollup, instrument_exposure_rollup, cache_invalidation_fixed_point,
               wayfinding_label_placement, print_farm_job_routing, thermal_scan_adaptive_gain,
-              reservoir_spillway_operations, fare_zone_transfer_clearing)
+              reservoir_spillway_operations, fare_zone_transfer_clearing, archive_tape_restore_coalescing,
+              music_voicing_path_selection)
     print(json.dumps({fn.__name__.replace('_', '-'): str(checksum(fn())) for fn in models}, indent=2))

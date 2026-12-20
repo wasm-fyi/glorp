@@ -1,0 +1,85 @@
+module Workload
+from "array" include Array
+from "runtime/unsafe/wasmi32" include WasmI32
+
+// All fixture operands and quotients fit in Grain's immediate Number range.
+@unsafe
+let idiv = (a: Number, b: Number) => {
+  use WasmI32.{ (>>), (<<), (/), (|) }
+  let dividend = WasmI32.fromGrain(a) >> 1n
+  let divisor = WasmI32.fromGrain(b) >> 1n
+  WasmI32.toGrain(((dividend / divisor) << 1n) | 1n): Number
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Stable sort, binary-search predecessor index, DP and optimal job reconstruction.
+let start = Array.make(384, 0)
+let finish = Array.make(384, 0)
+let reward = Array.make(384, 0)
+let prev = Array.make(384, 0)
+let optimum = Array.make(385, 0)
+let take = Array.make(384, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut calendar = 0
+  while (calendar < 60) {
+    let mut i = 0
+    while (i < 384) {
+      let mut s = (i * 941 + (idiv(i, 17)) * 53 + calendar * 829) % 4096
+      let mut e = s + (i * i + calendar * 23) % 127 + 1
+      let mut w = (i * 127 + calendar * (i % 19)) % 281 + 1
+      let mut j = i
+      while (j > 0 && finish[j - 1] > e) {
+        Array.set(j, finish[j - 1], finish)
+        Array.set(j, reward[j - 1], reward)
+        Array.set(j, start[j - 1], start)
+        j = j - 1
+      }
+      Array.set(j, e, finish)
+      Array.set(j, w, reward)
+      Array.set(j, s, start)
+      i = i + 1
+    }
+    Array.set(0, 0, optimum)
+    i = 0
+    while (i < 384) {
+      let mut lo = 0
+      let mut hi = i
+      while (lo < hi) {
+        let mut mid = idiv((lo + hi), 2)
+        if (finish[mid] <= start[i]) {
+          lo = mid + 1
+        } else {
+          hi = mid
+        }
+      }
+      Array.set(i, lo, prev)
+      let mut gain = reward[i] + optimum[lo]
+      Array.set(i, 0, take)
+      Array.set(i + 1, optimum[i], optimum)
+      if (gain > optimum[i]) {
+        Array.set(i, 1, take)
+        Array.set(i + 1, gain, optimum)
+      }
+      i = i + 1
+    }
+    i = 384
+    digest = mix(digest, optimum[i])
+    while (i > 0) {
+      let mut j = i - 1
+      if (take[j] != 0) {
+        digest = mix(digest, start[j])
+        digest = mix(digest, finish[j])
+        i = prev[j]
+      } else {
+        i = j
+      }
+    }
+    calendar = calendar + 1
+  }
+  return digest
+}

@@ -1,0 +1,104 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Chooses playable four-part chord voicings with phrase anchors, hand-span limits, and smooth movement.
+candidate_low: ptr i32 = 0
+candidate_high: ptr i32 = 96
+previous_score: ptr i32 = 192
+next_score: ptr i32 = 288
+benchmark: fn () i32 {
+  digest: i32 = 0
+  piece: i32 = 0
+  item: i32 = 0
+  beat: i32 = 0
+  root: i32 = 0
+  quality: i32 = 0
+  phrase: i32 = 0
+  low: i32 = 0
+  high: i32 = 0
+  score: i32 = 0
+  local_cost: i32 = 0
+  previous: i32 = 0
+  lower_jump: i32 = 0
+  upper_jump: i32 = 0
+  step: i32 = 0
+  best: i32 = 0
+  digest = 17
+  piece = 0
+  loop {
+    if ((piece < 28) == 0) break
+    item = 0
+    loop {
+      if ((item < 96) == 0) break
+      candidate_low[item] = 0
+      candidate_high[item] = 0
+      previous_score[item] = 0
+      item = item + 1
+    }
+    beat = 0
+    loop {
+      if ((beat < 384) == 0) break
+      root = (beat * 17 + beat / 5 * 3 + piece * 11) % 12
+      quality = (beat / 7 + piece * 11) % 4
+      phrase = beat % 16
+      item = 0
+      loop {
+        if ((item < 96) == 0) break
+        low = 39 + root + (item * 7 + piece * 11) % 25
+        high = low + 7 + (quality * 71 + item * 17) % 22
+        score = 1000000
+        if (high - low <= 22 and high < 92) {
+          local_cost = (high / 3 + low / 5 + quality * 17) % 23
+          if (phrase == 15 and item % 4 != 0) {
+            local_cost = local_cost + 47
+          }
+          if (beat == 0) {
+            score = local_cost
+          } else {
+            previous = 0
+            loop {
+              if ((previous < 96) == 0) break
+              lower_jump = low - candidate_low[previous]
+              upper_jump = high - candidate_high[previous]
+              if (lower_jump < 0) {
+                lower_jump = 0 - lower_jump
+              }
+              if (upper_jump < 0) {
+                upper_jump = 0 - upper_jump
+              }
+              step = previous_score[previous] + 3 * lower_jump + 5 * upper_jump + local_cost
+              if (lower_jump + upper_jump < 21 and step < score) {
+                score = step
+              }
+              previous = previous + 1
+            }
+          }
+        }
+        next_score[item] = score
+        item = item + 1
+      }
+      best = 1000000
+      item = 0
+      loop {
+        if ((item < 96) == 0) break
+        candidate_low[item] = 39 + root + (item * 7 + piece * 11) % 25
+        candidate_high[item] = candidate_low[item] + 7 + (quality * 71 + item * 17) % 22
+        previous_score[item] = next_score[item]
+        if (next_score[item] < best) {
+          best = next_score[item]
+        }
+        item = item + 1
+      }
+      digest = mix(digest, best)
+      beat = beat + 1
+    }
+    piece = piece + 1
+  }
+  return digest
+}
+
+export benchmark

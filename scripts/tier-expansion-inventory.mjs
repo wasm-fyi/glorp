@@ -48,7 +48,7 @@ for (const tier of tiers) {
     languages.set(meta.language, count);
     const level = meta.complexity ?? 'unspecified';
     complexity[level] = (complexity[level] ?? 0) + 1;
-    const fixture = meta.cross_compiler_group ?? meta.name;
+    const fixture = meta.cross_compiler_group ?? meta.derived_from_workload ?? meta.name;
     fixtures.add(fixture);
     newWorkloads.push({ directory, fixture, language: meta.language, complexity: level, sha256 });
   }

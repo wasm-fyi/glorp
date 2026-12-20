@@ -1,0 +1,78 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Repairs short sensor impulses using two-level rolling histograms and median-centered deviation thresholds.
+let window = Array.make(128, 0)
+let histogram = Array.make(256, 0)
+let buckets = Array.make(16, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut channel = 0
+  while (channel < 28) {
+    let mut value = 0
+    while (value < 256) {
+      Array.set(value, 0, histogram)
+      value = value + 1
+    }
+    let mut group = 0
+    while (group < 16) {
+      Array.set(group, 0, buckets)
+      group = group + 1
+    }
+    let mut sample = 0
+    let mut corrected = 0
+    while (sample < 4096) {
+      let mut center = 80 + (quot(sample, 17) * 19 + channel * 17) % 95
+      let mut reading = center + (sample * 97 + channel * 73) % 37 - 18
+      if ((sample * 53 + channel * 47 + quot(sample, 13) * 19) % 83 < 6) {
+        reading = (sample * 97 + channel * 19) % 256
+      }
+      let mut cursor = sample % 128
+      let mut count = sample + 1
+      if (sample >= 128) {
+        let mut dropped = window[cursor]
+        Array.set(dropped, histogram[dropped] - 1, histogram)
+        group = quot(dropped, 16)
+        Array.set(group, buckets[group] - 1, buckets)
+        count = 128
+      }
+      Array.set(cursor, reading, window)
+      Array.set(reading, histogram[reading] + 1, histogram)
+      group = quot(reading, 16)
+      Array.set(group, buckets[group] + 1, buckets)
+      let mut rank = quot(count + 1, 2)
+      group = 0
+      while (rank > buckets[group]) {
+        rank = rank - buckets[group]
+        group = group + 1
+      }
+      let mut median = 16 * group
+      while (rank > histogram[median]) {
+        rank = rank - histogram[median]
+        median = median + 1
+      }
+      let mut diff = reading - median
+      if (diff < 0) {
+        diff = 0 - diff
+      }
+      if (diff > 43 + channel % 11) {
+        corrected = corrected + 1
+        reading = median
+      }
+      digest = mix(digest, reading)
+      sample = sample + 1
+    }
+    digest = mix(digest, corrected)
+    channel = channel + 1
+  }
+  return digest
+}

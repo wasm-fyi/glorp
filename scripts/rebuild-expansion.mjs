@@ -12,6 +12,7 @@ const { values: options } = parseArgs({
   options: {
     jobs: { type: 'string', short: 'j', default: '8' },
     report: { type: 'string' },
+    'targets-file': { type: 'string' },
   },
 });
 const jobs = Number(options.jobs);
@@ -22,7 +23,19 @@ const ledger = JSON.parse(execFileSync(process.execPath, ['scripts/tier-expansio
   encoding: 'utf8',
   maxBuffer: 32 * 1024 * 1024,
 }));
-const original = Object.values(ledger.tiers).flatMap(tier => tier.newWorkloads);
+const expansion = Object.values(ledger.tiers).flatMap(tier => tier.newWorkloads);
+const targetsFile = options['targets-file'];
+let workloads = expansion;
+if (targetsFile) {
+  const indexed = new Map(expansion.map(workload => [workload.directory, workload]));
+  const entries = (await fs.readFile(targetsFile, 'utf8')).split(/\r?\n/).filter(Boolean);
+  workloads = [...new Set(entries)].map(directory => {
+    const entry = indexed.get(path.relative(root, path.resolve(directory)));
+    if (!entry) throw new Error(`Unknown expansion workload in ${targetsFile}: ${directory}`);
+    return entry;
+  });
+}
+if (workloads.length === 0) throw new Error('No expansion workloads selected');
 const scratch = path.join(root, 'build');
 await fs.mkdir(scratch, { recursive: true });
 const checkout = await fs.mkdtemp(path.join(scratch, 'verify-rebuild-'));
@@ -33,9 +46,9 @@ try {
   for (const dir of ['shared', 'scripts', 'vendor']) {
     await fs.symlink(path.join(root, dir), path.join(checkout, dir), 'dir');
   }
-  await Promise.all(Array.from({ length: Math.min(jobs, original.length) }, async () => {
-    while (next < original.length) {
-      const { directory, sha256 } = original[next++];
+  await Promise.all(Array.from({ length: Math.min(jobs, workloads.length) }, async () => {
+    while (next < workloads.length) {
+      const { directory, sha256 } = workloads[next++];
       const cwd = path.join(checkout, directory);
       const source = path.join(root, directory);
       try {

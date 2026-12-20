@@ -1,0 +1,9 @@
+build:
+    wa build --target unknown --optimize -o out.wasm src/main.wa
+    rm -f out.wat out.fset
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm

@@ -1,0 +1,14 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    JAVA_HOME="${GLORP_TEAVM_JDK21:-/opt/homebrew/opt/openjdk@21}" mvn --batch-mode package
+    wasm-tools print target/probe.wasm | awk '!/^[ ]+\(export / || /^[ ]+\(export "(benchmark|memory)"/' | wasm-tools parse -o target/core.wasm
+    wasm-tools parse src/runtime.wat -o target/runtime.wasm
+    wasm-merge target/core.wasm java target/runtime.wasm teavm --all-features --disable-custom-descriptors -o target/linked.wasm
+    wasm-opt target/linked.wasm --all-features --disable-custom-descriptors --remove-unused-module-elements -O3 -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf target out.wasm

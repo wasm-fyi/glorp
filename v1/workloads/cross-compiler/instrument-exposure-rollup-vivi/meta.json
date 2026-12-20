@@ -1,0 +1,39 @@
+{
+  "name": "instrument-exposure-rollup-vivi",
+  "description": "Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors.",
+  "category": "Cross-Compiler Suites",
+  "language": "Vivi",
+  "compiler": "vivi e48c19b0933c2c51d02f70cb6bc8879ee6f367db and Binaryen 130",
+  "backend_family": "vivi-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "vivi-ast / soa-layout",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ],
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "instrument-exposure-rollup",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Vivi ECS runtime",
+    "version": "e48c19b0933c2c51d02f70cb6bc8879ee6f367db",
+    "repository": "https://github.com/esengine/vivi",
+    "license": "MIT",
+    "license_files": [
+      "vivi-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.vivi",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "8963668"
+  ],
+  "license": "MIT"
+}

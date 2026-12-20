@@ -1,0 +1,69 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Computes directional terrain shadows and direct solar exposure from integer horizon envelopes.
+let ground = Array.make(3072, 0)
+let exposed = Array.make(3072, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut latitude = 0
+  while (latitude < 24) {
+    let mut pos = 0
+    while (pos < 3072) {
+      let mut x = pos % 64
+      let mut y = quot(pos, 64)
+      Array.set(pos, 45 + (quot(x, 5) * quot(y, 7) * 19 + latitude * 53) % 173 + (x * 31 + y * 13 + latitude * 37) % 57, ground)
+      Array.set(pos, 0, exposed)
+      pos = pos + 1
+    }
+    let mut direction = 0
+    while (direction < 4) {
+      let mut slope = 3 + (direction * 13 + latitude * 19) % 27
+      let mut lines = 48
+      let mut steps = 64
+      if (direction > 1) {
+        lines = 64
+        steps = 48
+      }
+      let mut line_id = 0
+      while (line_id < lines) {
+        let mut step_id = 0
+        let mut skyline = 0
+        while (step_id < steps) {
+          pos = line_id * 64 + step_id
+          if (direction == 1) {
+            pos = line_id * 64 + 63 - step_id
+          } else if (direction == 2) {
+            pos = 64 * step_id + line_id
+          } else if (direction == 3) {
+            pos = 64 * (47 - step_id) + line_id
+          }
+          let mut projection = ground[pos] * 16 + slope * step_id
+          if (projection >= skyline) {
+            Array.set(pos, exposed[pos] + 20 + slope, exposed)
+            skyline = projection
+          }
+          step_id = step_id + 1
+        }
+        line_id = line_id + 1
+      }
+      direction = direction + 1
+    }
+    pos = 0
+    while (pos < 3072) {
+      digest = mix(digest, exposed[pos])
+      pos = pos + 1
+    }
+    latitude = latitude + 1
+  }
+  return digest
+}

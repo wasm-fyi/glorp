@@ -1,0 +1,139 @@
+// Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 16 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let shift: i32 = fixture.index
+      let bucket: i32 = 0
+      while bucket < 16 {
+        mem_store_i32(1048580 + 4 * (bucket), 0)
+        mem_store_i32(1048644 + 4 * (bucket), 0)
+        bucket = (bucket + 1)
+      }
+      let printer: i32 = 0
+      while printer < 96 {
+        mem_store_i32(1117828 + 4 * (printer), (((printer * 19) + (shift * 7)) % 28))
+        mem_store_i32(1118212 + 4 * (printer), ((printer + shift) % 8))
+        mem_store_i32(1118596 + 4 * (printer), 0)
+        printer = (printer + 1)
+      }
+      let job: i32 = 0
+      while job < 3456 {
+        let account: i32 = ((((job * 193) + ((job / 17) * 87)) + (shift * 497)) % 997)
+        let due: i32 = ((((account * 311) + (job * 53)) + (shift * 29)) % 480)
+        bucket = (due / 30)
+        mem_store_i32(1062532 + 4 * (job), ((account + (job / 11)) % 8))
+        mem_store_i32(1076356 + 4 * (job), (2 + (((account * 71) + (job * 59)) % 889)))
+        mem_store_i32(1090180 + 4 * (job), (((account / 7) + job) % 3))
+        mem_store_i32(1104004 + 4 * (job), (((account * 3) + (job / 13)) % 7))
+        mem_store_i32(1048708 + 4 * (job), 0)
+        if mem_load_i32(1048580 + 4 * (bucket)) == 0 {
+          mem_store_i32(1048580 + 4 * (bucket), (job + 1))
+        } else {
+          mem_store_i32(1048708 + 4 * ((mem_load_i32(1048644 + 4 * (bucket)) - 1)), (job + 1))
+        }
+        mem_store_i32(1048644 + 4 * (bucket), (job + 1))
+        job = (job + 1)
+      }
+      let late: i32 = 0
+      let setups: i32 = 0
+      let cleaning: i32 = 0
+      bucket = 0
+      while bucket < 16 {
+        let token: i32 = mem_load_i32(1048580 + 4 * (bucket))
+        while token > 0 {
+          job = (token - 1)
+          let sheets: i32 = mem_load_i32(1076356 + 4 * (job))
+          let stock: i32 = mem_load_i32(1062532 + 4 * (job))
+          let duplex: i32 = mem_load_i32(1090180 + 4 * (job))
+          let color: i32 = mem_load_i32(1104004 + 4 * (job))
+          let winner: i32 = 0
+          let best_end: i32 = 1000000
+          let changed_stock: i32 = 0
+          let service: i32 = 0
+          printer = 0
+          while printer < 96 {
+            let capabilities: i32 = (printer % 6)
+            if ((color < 4 or capabilities > 1) and (duplex < 2 or (capabilities % 3) > 0)) {
+              let setup: i32 = 0
+              if mem_load_i32(1118212 + 4 * (printer)) != stock {
+                setup = (9 + (stock * 2))
+              }
+              let maintenance: i32 = 0
+              if (mem_load_i32(1118596 + 4 * (printer)) / 2600) != ((mem_load_i32(1118596 + 4 * (printer)) + sheets) / 2600) {
+                maintenance = (27 + (capabilities * 3))
+              }
+              let throughput: i32 = (13 + (((printer * 19) + (capabilities * 23)) % 49))
+              if stock > 5 {
+                throughput = (throughput / 2)
+              }
+              let start_time: i32 = mem_load_i32(1117828 + 4 * (printer))
+              let release_time: i32 = (bucket * 21)
+              if start_time < release_time {
+                start_time = release_time
+              }
+              let finish: i32 = (((start_time + setup) + maintenance) + (((sheets + throughput) - 1) / throughput))
+              if finish < best_end {
+                winner = printer
+                best_end = finish
+                changed_stock = setup
+                service = maintenance
+              }
+            }
+            printer = (printer + 1)
+          }
+          if best_end > ((bucket + 1) * 30) {
+            late = (late + (best_end - ((bucket + 1) * 30)))
+          }
+          if changed_stock > 0 {
+            setups = (setups + 1)
+          }
+          if service > 0 {
+            cleaning = (cleaning + 1)
+          }
+          mem_store_i32(1117828 + 4 * (winner), best_end)
+          mem_store_i32(1118212 + 4 * (winner), stock)
+          mem_store_i32(1118596 + 4 * (winner), (mem_load_i32(1118596 + 4 * (winner)) + sheets))
+          digest = mix(digest, (winner + (96 * (best_end % 113))))
+          token = mem_load_i32(1048708 + 4 * (job))
+        }
+        bucket = (bucket + 1)
+      }
+      digest = mix(digest, late)
+      digest = mix(digest, setups)
+      digest = mix(digest, cleaning)
+      printer = 0
+      while printer < 96 {
+        digest = mix(digest, mem_load_i32(1118596 + 4 * (printer)))
+        printer = (printer + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

@@ -1,0 +1,109 @@
+// Buckets archived file extents by tape and wraps contiguous requests into bounded restore reads.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 24 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let manifest: i32 = fixture.index
+      let tape: i32 = 0
+      while tape < 96 {
+        mem_store_i32(1048580 + 4 * (tape), 0)
+        tape = (tape + 1)
+      }
+      let request: i32 = 0
+      while request < 5120 {
+        tape = ((((request * 17) + ((request / 73) * 29)) + (manifest * 13)) % 96)
+        mem_store_i32(1069444 + 4 * (request), ((((request * 31) + ((request / 5) * 17)) + (manifest * 47)) % 8200))
+        mem_store_i32(1089924 + 4 * (request), (1 + (((request * 13) + (manifest * 11)) % 192)))
+        mem_store_i32(1048964 + 4 * (request), mem_load_i32(1048580 + 4 * (tape)))
+        mem_store_i32(1048580 + 4 * (tape), (request + 1))
+        request = (request + 1)
+      }
+      tape = 0
+      while tape < 96 {
+        let pending: i32 = mem_load_i32(1048580 + 4 * (tape))
+        let sorted: i32 = 0
+        while pending > 0 {
+          request = (pending - 1)
+          pending = mem_load_i32(1048964 + 4 * (request))
+          let previous: i32 = 0
+          let cursor: i32 = sorted
+          let insert: i32 = 1
+          while (cursor > 0 and insert > 0) {
+            if mem_load_i32(1069444 + 4 * ((cursor - 1))) > mem_load_i32(1069444 + 4 * (request)) {
+              insert = 0
+            } else {
+              previous = cursor
+              cursor = mem_load_i32(1048964 + 4 * ((cursor - 1)))
+            }
+          }
+          mem_store_i32(1048964 + 4 * (request), cursor)
+          if previous == 0 {
+            sorted = (request + 1)
+          } else {
+            mem_store_i32(1048964 + 4 * ((previous - 1)), (request + 1))
+          }
+        }
+        let seek: i32 = 0
+        let blocks: i32 = 0
+        let reads: i32 = 0
+        let left: i32 = 0
+        let right: i32 = 0
+        let cursor_2: i32 = sorted
+        while cursor_2 > 0 {
+          let start: i32 = mem_load_i32(1069444 + 4 * ((cursor_2 - 1)))
+          let end: i32 = (start + mem_load_i32(1089924 + 4 * ((cursor_2 - 1))))
+          if (reads == 0 or start > (right + 31) or (end - left) > 528) {
+            if reads > 0 {
+              blocks = ((blocks + right) - left)
+            }
+            if start > right {
+              seek = ((seek + start) - right)
+            }
+            left = start
+            right = end
+            reads = (reads + 1)
+          } else {
+            if end > right {
+              right = end
+            }
+          }
+          cursor_2 = mem_load_i32(1048964 + 4 * ((cursor_2 - 1)))
+        }
+        if reads > 0 {
+          blocks = ((blocks + right) - left)
+        }
+        digest = mix(digest, seek)
+        digest = mix(digest, blocks)
+        digest = mix(digest, reads)
+        tape = (tape + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

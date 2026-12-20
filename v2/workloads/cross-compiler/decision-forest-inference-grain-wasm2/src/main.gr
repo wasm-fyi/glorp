@@ -1,0 +1,91 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Executes a fixed-point decision forest over equipment readings with missing-value routing and class aggregation.
+let feature_id = Array.make(744, 0)
+let thresholds = Array.make(744, 0)
+let missing_direction = Array.make(744, 0)
+let leaf_class = Array.make(768, 0)
+let sensors = Array.make(16, 0)
+let scores = Array.make(8, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut scenario = 0
+  while (scenario < 22) {
+    let mut tree = 0
+    while (tree < 24) {
+      let mut node_id = 0
+      while (node_id < 31) {
+        let mut index = tree * 31 + node_id
+        Array.set(index, (tree * 19 + node_id * 31 + scenario * 13) % 16, feature_id)
+        Array.set(index, 80 + (index * 97 + scenario * 83 + quot(index, 17) * 31) % 364, thresholds)
+        Array.set(index, (tree * 71 + node_id * 59 + scenario * 43) % 2, missing_direction)
+        node_id = node_id + 1
+      }
+      let mut leaf = 0
+      while (leaf < 32) {
+        let mut index = tree * 32 + leaf
+        Array.set(index, (index * 13 + quot(index, 19) * 17 + scenario * 19) % 8, leaf_class)
+        leaf = leaf + 1
+      }
+      tree = tree + 1
+    }
+    let mut observation = 0
+    while (observation < 1024) {
+      let mut field = 0
+      while (field < 16) {
+        Array.set(field, (observation * (13 + field * 17) + scenario * 31 + quot(observation, 23) * 19) % 512, sensors)
+        if ((observation * 31 + field * 37 + scenario * 23) % 43 < 8) {
+          Array.set(field, -1, sensors)
+        }
+        field = field + 1
+      }
+      let mut class_id = 0
+      while (class_id < 8) {
+        Array.set(class_id, 0, scores)
+        class_id = class_id + 1
+      }
+      tree = 0
+      while (tree < 24) {
+        let mut node_id = 0
+        while (node_id < 31) {
+          let mut index = tree * 31 + node_id
+          field = feature_id[index]
+          let mut value = sensors[field]
+          let mut direction = missing_direction[index]
+          if (value >= 0) {
+            direction = 0
+            if (value > thresholds[index]) {
+              direction = 1
+            }
+          }
+          node_id = 2 * node_id + direction + 1
+        }
+        class_id = leaf_class[tree * 32 + node_id - 31]
+        Array.set(class_id, scores[class_id] + 1 + tree % 4, scores)
+        tree = tree + 1
+      }
+      let mut predicted = 0
+      class_id = 1
+      while (class_id < 8) {
+        if (scores[class_id] > scores[predicted]) {
+          predicted = class_id
+        }
+        class_id = class_id + 1
+      }
+      digest = mix(digest, predicted * 128 + scores[predicted])
+      observation = observation + 1
+    }
+    scenario = scenario + 1
+  }
+  return digest
+}

@@ -1,0 +1,90 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+
+// Scans phased-array range spectra with rolling guard-cell CFAR estimates and local peak consolidation.
+let spectral = Array.make(576, 0)
+let prefixSum = Array.make(577, 0)
+
+let mix = (digest, value) => (digest * 31 + value) % 16777213
+
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut sweep = 0
+  while (sweep < 32) {
+    let sweepEnergy = Int32.toNumber(Int32.rem(Int32.fromNumber(sweep * 13), 83l))
+    let sweepSpike = sweep * 13
+    let mut beam = 0
+    while (beam < 70) {
+      let peak = (beam * 29 + sweep * 43) % 539 + 15
+      let mut energyPhase = (beam * 71) % 83
+      let mut spikePhase = (beam * 17 + sweepSpike) % 113
+      let mut nextBand = 17
+      let mut total = 0
+      Array.set(0, 0, prefixSum)
+      let mut bucket = 0
+      while (bucket < 576) {
+        let mut added = bucket - peak
+        if (added < 0) {
+          added = 0 - added
+        }
+        let mut energy = 12 + energyPhase
+        if (added < 8) {
+          energy = energy + 340 - 26 * added
+        }
+        if (spikePhase < 3) {
+          energy = energy + 72
+        }
+        total = total + energy
+        Array.set(bucket, energy, spectral)
+        Array.set(bucket + 1, total, prefixSum)
+        bucket = bucket + 1
+
+        // Each bucket advances the combined residue by 131 ≡ 48 mod 83.
+        // The quotient term advances only at the start of a new band.
+        energyPhase = energyPhase + 48
+        if (energyPhase >= 83) {
+          energyPhase = energyPhase - 83
+        }
+        if (bucket == nextBand) {
+          energyPhase = energyPhase + sweepEnergy
+          if (energyPhase >= 83) {
+            energyPhase = energyPhase - 83
+          }
+          nextBand = nextBand + 17
+        }
+        spikePhase = spikePhase + 19
+        if (spikePhase >= 113) {
+          spikePhase = spikePhase - 113
+        }
+      }
+      bucket = 15
+      let mut inCluster = false
+      let mut clusterPeak = 0
+      let mut clusterEnergy = 0
+      while (bucket < 561) {
+        let training = prefixSum[bucket - 2] - prefixSum[bucket - 15]
+          + prefixSum[bucket + 16] - prefixSum[bucket + 3]
+        let energy = spectral[bucket]
+        if (energy * 26 > training * 3) {
+          if (!inCluster || energy > clusterEnergy) {
+            clusterPeak = bucket
+            clusterEnergy = energy
+          }
+          inCluster = true
+        } else if (inCluster) {
+          digest = mix(mix(digest, clusterPeak), clusterEnergy)
+          inCluster = false
+        }
+        bucket = bucket + 1
+      }
+      if (inCluster) {
+        digest = mix(mix(digest, clusterPeak), clusterEnergy)
+      }
+      digest = mix(digest, beam)
+      beam = beam + 1
+    }
+    sweep = sweep + 1
+  }
+  return digest
+}

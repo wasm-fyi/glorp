@@ -1,0 +1,79 @@
+#![no_std]
+#![allow(unused_mut, unused_parens)]
+
+extern "C" {
+    fn glorp_abort() -> !;
+}
+
+#[panic_handler]
+fn panic(_: &core::panic::PanicInfo) -> ! {
+    unsafe { glorp_abort() }
+}
+
+static mut RECEIVED: [i32; 4096] = [0; 4096];
+static mut PAYLOAD_BYTES: [i32; 4096] = [0; 4096];
+static mut BURST_ORDER: [i32; 256] = [0; 256];
+
+// Fold benchmark outputs in the same order as the independent model.
+unsafe fn mix(digest: i32, value: i32) -> i32 {
+  return ((digest * 31) + value) % 16777213;
+}
+
+// Reassembles overlapping out-of-order byte ranges with contiguous delivery and duplicate tracking.
+#[no_mangle]
+pub unsafe extern "C" fn benchmark() -> i32 {
+  let mut digest: i32 = 17;
+  let mut stream_id: i32 = 0;
+  while stream_id < 32 {
+    let mut pos: i32 = 0;
+    while pos < 4096 {
+      RECEIVED[(pos) as usize] = 0;
+      PAYLOAD_BYTES[(pos) as usize] = 0;
+      pos = pos + 1;
+    }
+    let mut item: i32 = 0;
+    while item < 256 {
+      BURST_ORDER[(item) as usize] = ((73 * item) + (stream_id * 31)) % 256;
+      item = item + 1;
+    }
+    item = 0;
+    let mut delivered: i32 = 0;
+    let mut duplicates: i32 = 0;
+    while item < 256 {
+      let mut fragment: i32 = BURST_ORDER[(item) as usize];
+      let mut base: i32 = fragment * 16;
+      let mut size: i32 = 16 + (((fragment * 17) + (stream_id * 13)) % 27);
+      if (base + size) > 4096 {
+        size = 4096 - base;
+      }
+      let mut local_pos: i32 = 0;
+      while local_pos < size {
+        pos = base + local_pos;
+        if RECEIVED[(pos) as usize] == 1 {
+          duplicates = duplicates + 1;
+        } else {
+          RECEIVED[(pos) as usize] = 1;
+          PAYLOAD_BYTES[(pos) as usize] = (((pos * 193) + ((pos / 19) * 173)) + (stream_id * 13)) % 251;
+        }
+        local_pos = local_pos + 1;
+      }
+      let mut open_stream: i32 = 1;
+      let mut flushed: i32 = 0;
+      while (delivered < 4096 && open_stream > 0) {
+        if RECEIVED[(delivered) as usize] == 1 {
+          digest = mix(digest, PAYLOAD_BYTES[(delivered) as usize]);
+          delivered = delivered + 1;
+          flushed = flushed + 1;
+        } else {
+          open_stream = 0;
+        }
+      }
+      digest = mix(digest, flushed);
+      item = item + 1;
+    }
+    digest = mix(digest, delivered);
+    digest = mix(digest, duplicates);
+    stream_id = stream_id + 1;
+  }
+  return digest;
+}

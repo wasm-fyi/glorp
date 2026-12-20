@@ -1,0 +1,99 @@
+// Clears dated transit fare events with transfer windows, zone upgrades, daily caps, and operator settlement.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 20 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let trace: i32 = fixture.index
+      let card: i32 = 0
+      while card < 1536 {
+        mem_store_i32(1067012 + 4 * (card), (-1))
+        mem_store_i32(1048580 + 4 * (card), (-720))
+        mem_store_i32(1054724 + 4 * (card), 0)
+        mem_store_i32(1060868 + 4 * (card), 0)
+        card = (card + 1)
+      }
+      let day: i32 = 0
+      while day < 21 {
+        let operator: i32 = 0
+        while operator < 12 {
+          mem_store_i32(1073156 + 4 * (operator), 0)
+          operator = (operator + 1)
+        }
+        let event: i32 = 0
+        let waived: i32 = 0
+        while event < 6144 {
+          let minute: i32 = ((event * 15) / 64)
+          let timepoint: i32 = ((day * 1440) + minute)
+          let region: i32 = ((((trace * 29) + (day * 7)) + (event / 96)) % 37)
+          card = ((((event * 109) + ((event / 13) * 37)) + (region * 41)) % 1536)
+          operator = ((((card * 19) + (event / 7)) + trace) % 12)
+          let zone: i32 = ((((event / 17) + (operator * 3)) + (day * 5)) % 8)
+          let baseline: i32 = ((140 + (53 * zone)) + (7 * (operator % 3)))
+          let cap: i32 = (850 + (45 * (card % 5)))
+          if (card % 11) < 4 {
+            baseline = ((baseline * 2) / 3)
+            cap = ((cap * 2) / 3)
+          }
+          if mem_load_i32(1067012 + 4 * (card)) != day {
+            mem_store_i32(1067012 + 4 * (card), day)
+            mem_store_i32(1060868 + 4 * (card), 0)
+          }
+          let fare: i32 = baseline
+          if (timepoint - mem_load_i32(1048580 + 4 * (card))) <= 87 {
+            let upgrade: i32 = (zone - mem_load_i32(1054724 + 4 * (card)))
+            fare = 0
+            if upgrade > 0 {
+              fare = (53 * upgrade)
+            }
+            if fare > baseline {
+              fare = baseline
+            }
+          }
+          if (mem_load_i32(1060868 + 4 * (card)) + fare) > cap {
+            fare = (cap - mem_load_i32(1060868 + 4 * (card)))
+          }
+          waived = ((waived + baseline) - fare)
+          mem_store_i32(1073156 + 4 * (operator), (mem_load_i32(1073156 + 4 * (operator)) + fare))
+          mem_store_i32(1060868 + 4 * (card), (mem_load_i32(1060868 + 4 * (card)) + fare))
+          mem_store_i32(1048580 + 4 * (card), timepoint)
+          mem_store_i32(1054724 + 4 * (card), zone)
+          event = (event + 1)
+        }
+        digest = mix(digest, waived)
+        operator = 0
+        while operator < 12 {
+          digest = mix(digest, mem_load_i32(1073156 + 4 * (operator)))
+          operator = (operator + 1)
+        }
+        day = (day + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

@@ -1,0 +1,91 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Chooses playable four-part chord voicings with phrase anchors, hand-span limits, and smooth movement.
+val candidate_low = bytes(384 as u32)
+val candidate_high = bytes(384 as u32)
+val previous_score = bytes(384 as u32)
+val next_score = bytes(384 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var piece = 0
+  loop {
+    if ((piece < 28) == false) { break }
+    var item = 0
+    loop {
+      if ((item < 96) == false) { break }
+      i32.store(candidate_low.ptr as ref, 0, ((item) * 4) as u32)
+      i32.store(candidate_high.ptr as ref, 0, ((item) * 4) as u32)
+      i32.store(previous_score.ptr as ref, 0, ((item) * 4) as u32)
+      item = item + 1
+      continue
+    }
+    var beat = 0
+    loop {
+      if ((beat < 384) == false) { break }
+      var root = (beat * 17 + beat / 5 * 3 + piece * 11) % 12
+      var quality = (beat / 7 + piece * 11) % 4
+      var phrase = beat % 16
+      item = 0
+      loop {
+        if ((item < 96) == false) { break }
+        var low = 39 + root + (item * 7 + piece * 11) % 25
+        var high = low + 7 + (quality * 71 + item * 17) % 22
+        var score = 1000000
+        if (high - low <= 22 && high < 92) {
+          var local_cost = (high / 3 + low / 5 + quality * 17) % 23
+          if (phrase == 15 && item % 4 != 0) {
+            local_cost = local_cost + 47
+          }
+          if (beat == 0) {
+            score = local_cost
+          } else {
+            var previous = 0
+            loop {
+              if ((previous < 96) == false) { break }
+              var lower_jump = low - i32.load(candidate_low.ptr as ref, ((previous) * 4) as u32)
+              var upper_jump = high - i32.load(candidate_high.ptr as ref, ((previous) * 4) as u32)
+              if (lower_jump < 0) {
+                lower_jump = 0 - lower_jump
+              }
+              if (upper_jump < 0) {
+                upper_jump = 0 - upper_jump
+              }
+              var step = i32.load(previous_score.ptr as ref, ((previous) * 4) as u32) + 3 * lower_jump + 5 * upper_jump + local_cost
+              if (lower_jump + upper_jump < 21 && step < score) {
+                score = step
+              }
+              previous = previous + 1
+              continue
+            }
+          }
+        }
+        i32.store(next_score.ptr as ref, score, ((item) * 4) as u32)
+        item = item + 1
+        continue
+      }
+      var best = 1000000
+      item = 0
+      loop {
+        if ((item < 96) == false) { break }
+        i32.store(candidate_low.ptr as ref, 39 + root + (item * 7 + piece * 11) % 25, ((item) * 4) as u32)
+        i32.store(candidate_high.ptr as ref, i32.load(candidate_low.ptr as ref, ((item) * 4) as u32) + 7 + (quality * 71 + item * 17) % 22, ((item) * 4) as u32)
+        i32.store(previous_score.ptr as ref, i32.load(next_score.ptr as ref, ((item) * 4) as u32), ((item) * 4) as u32)
+        if (i32.load(next_score.ptr as ref, ((item) * 4) as u32) < best) {
+          best = i32.load(next_score.ptr as ref, ((item) * 4) as u32)
+        }
+        item = item + 1
+        continue
+      }
+      digest = mix(digest, best)
+      beat = beat + 1
+      continue
+    }
+    piece = piece + 1
+    continue
+  }
+  digest
+}

@@ -1,0 +1,39 @@
+{
+  "name": "robust-camera-offset-grain-wasm2",
+  "description": "Estimates camera translation from sparse feature correspondences with bounded-consensus scoring and a robust refinement.",
+  "category": "Cross-Compiler Suites",
+  "language": "Grain",
+  "compiler": "Grain 0.7.3 without tail calls",
+  "backend_family": "grain-binaryen",
+  "backend_kind": "binaryen",
+  "intermediate_representation": "binaryen-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "robust-camera-offset",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Grain standard library",
+    "version": "0.7.3",
+    "repository": "https://github.com/grain-lang/grain",
+    "license": "LGPL-3.0-or-later",
+    "license_files": [
+      "Grain-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.gr",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6684527"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

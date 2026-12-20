@@ -17,9 +17,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: v1, tier: v1, verify: true, memory: all}
-          - {name: v2, tier: v2, verify: true, memory: all}
+          - {name: v1, tier: v1, verify: true, memory: skip}
+          - {name: v2, tier: v2, verify: true, memory: skip}
           - {name: v3, tier: v3, verify: true, memory: skip}
+          - {name: v1-memory-1, tier: v1, verify: false, memory: '0'}
+          - {name: v1-memory-2, tier: v1, verify: false, memory: '1'}
+          - {name: v1-memory-3, tier: v1, verify: false, memory: '2'}
+          - {name: v1-memory-4, tier: v1, verify: false, memory: '3'}
+          - {name: v2-memory-1, tier: v2, verify: false, memory: '0'}
+          - {name: v2-memory-2, tier: v2, verify: false, memory: '1'}
+          - {name: v2-memory-3, tier: v2, verify: false, memory: '2'}
+          - {name: v2-memory-4, tier: v2, verify: false, memory: '3'}
           - {name: v3-memory-1, tier: v3, verify: false, memory: '0'}
           - {name: v3-memory-2, tier: v3, verify: false, memory: '1'}
           - {name: v3-memory-3, tier: v3, verify: false, memory: '2'}
@@ -53,7 +61,7 @@ jobs:
           printf '%s\n' "$RUNNER_TEMP/v8" "$RUNNER_TEMP/wasmtime-v46.0.1-aarch64-macos" \
             "$RUNNER_TEMP/wasm-tools-1.260.0-aarch64-macos" >> "$GITHUB_PATH"
       - name: Check cross-compiler reference results
-        if: matrix.tier == 'v1'
+        if: matrix.tier == 'v1' && matrix.verify
         run: node scripts/cross-compiler/check.mjs
       - name: Verify tier and export checksums with V8 and Wasmtime
         if: matrix.verify
@@ -61,7 +69,7 @@ jobs:
       - name: Probe post-warm-up memory stability of the new suites
         if: matrix.memory != 'skip'
         env:
-          GLORP_ORACLE_TIMEOUT_MS: ${{ matrix.tier == 'v3' && '300000' || '180000' }}
+          GLORP_ORACLE_TIMEOUT_MS: '300000'
         shell: bash
         run: |
           set -euo pipefail
@@ -80,7 +88,7 @@ jobs:
           for (const project of [...projects].sort()) {
             const { backend_family: family } = JSON.parse(fs.readFileSync(path.join(project, 'meta.json'), 'utf8'));
             const count = seen.get(family) ?? 0;
-            if (part === 'all' || count % 4 === Number(part)) console.log(project);
+            if (count % 4 === Number(part)) console.log(project);
             seen.set(family, count + 1);
           }
           JS

@@ -1,0 +1,55 @@
+{
+  "name": "assembly-expression-parser-rust-wasm3",
+  "description": "Parses nested assembly expressions into checked material costs, leaf counts and component depth.",
+  "category": "Cross-Compiler Suites",
+  "language": "Rust",
+  "compiler": "rustc 1.99.0 (b940084d7 2026-09-28), Cargo build-std, and LLD 23.1.7",
+  "backend_family": "llvm-rustc",
+  "backend_kind": "llvm",
+  "intermediate_representation": "rust-mir / llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "assembly-expression-parser",
+  "complexity": "medium",
+  "upstream": [
+    {
+      "name": "glorp",
+      "version": "1.0.0",
+      "repository": "https://github.com/wasm-fyi/glorp",
+      "license": "MIT"
+    },
+    {
+      "name": "Rust core",
+      "version": "1.99.0",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/rust-lang/rust",
+      "license_files": [
+        "Rust-Apache-2.0.txt",
+        "Rust-MIT.txt",
+        "Rust-COPYRIGHT-library.html"
+      ]
+    },
+    {
+      "name": "Rust compiler-builtins",
+      "version": "0.1.160",
+      "repository": "https://github.com/rust-lang/compiler-builtins",
+      "license": "MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0)",
+      "license_files": [
+        "Rust-compiler-builtins-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/lib.rs",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3211197"
+  ],
+  "license": "MIT"
+}

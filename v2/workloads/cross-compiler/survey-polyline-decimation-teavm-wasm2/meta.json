@@ -1,0 +1,39 @@
+{
+  "name": "survey-polyline-decimation-teavm-wasm2",
+  "description": "Simplifies dense survey tracks by recursive splitting with an L1-scaled point-to-line error bound.",
+  "category": "Cross-Compiler Suites",
+  "language": "Java",
+  "compiler": "TeaVM 0.11.0 linear-memory backend, JDK 21.0.13.1, Maven 3.9.12 and Binaryen 130",
+  "backend_family": "teavm-wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "java-bytecode / teavm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "survey-polyline-decimation",
+  "complexity": "medium",
+  "upstream": {
+    "name": "TeaVM class library",
+    "version": "0.11.0",
+    "repository": "https://github.com/konsoletyper/teavm",
+    "license": "Apache-2.0",
+    "license_files": [
+      "TeaVM-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main/java/Workload.java",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "10221755"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

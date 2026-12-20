@@ -1,0 +1,88 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix.
+let branch_zero = Array.make(8192, 0)
+let branch_one = Array.make(8192, 0)
+let gateway = Array.make(8192, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut zone = 0
+  while (zone < 32) {
+    let mut index = 0
+    while (index < 8192) {
+      Array.set(index, 0, branch_zero)
+      Array.set(index, 0, branch_one)
+      Array.set(index, 0, gateway)
+      index = index + 1
+    }
+    let mut next_node = 2
+    let mut entry_id = 0
+    while (entry_id < 432) {
+      let mut address = (entry_id * 9337 + quot(entry_id, 17) * 9871 + zone * 9677) % 65536
+      let mut length = 3 + (entry_id * 37 + quot(entry_id, 23) * 19 + zone * 13) % 14
+      let mut cursor = 1
+      let mut power = 32768
+      let mut depth = 0
+      while (depth < length) {
+        let mut bit = quot(address, power) % 2
+        let mut child = branch_zero[cursor]
+        if (bit == 1) {
+          child = branch_one[cursor]
+        }
+        if (child == 0) {
+          child = next_node
+          next_node = next_node + 1
+          if (bit == 0) {
+            Array.set(cursor, child, branch_zero)
+          } else {
+            Array.set(cursor, child, branch_one)
+          }
+        }
+        cursor = child
+        power = quot(power, 2)
+        depth = depth + 1
+      }
+      Array.set(cursor, 1 + (entry_id * 113 + zone * 71) % 251, gateway)
+      entry_id = entry_id + 1
+    }
+    let mut query_id = 0
+    while (query_id < 3072) {
+      let mut address = (query_id * 9311 + quot(query_id, 19) * 673 + zone * 397) % 65536
+      let mut depth = 0
+      let mut cursor = 1
+      let mut power = 32768
+      let mut selected = 0
+      let mut longest = 0
+      while (cursor > 0 && depth < 16) {
+        let mut bit = quot(address, power) % 2
+        if (bit == 0) {
+          cursor = branch_zero[cursor]
+        } else {
+          cursor = branch_one[cursor]
+        }
+        depth = depth + 1
+        if (cursor > 0) {
+          if (gateway[cursor] > 0) {
+            selected = gateway[cursor]
+            longest = depth
+          }
+        }
+        power = quot(power, 2)
+      }
+      digest = mix(digest, selected * 32 + longest)
+      query_id = query_id + 1
+    }
+    zone = zone + 1
+  }
+  return digest
+}
