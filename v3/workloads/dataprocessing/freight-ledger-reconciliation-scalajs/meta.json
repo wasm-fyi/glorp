@@ -1,0 +1,49 @@
+{
+  "name": "freight-ledger-reconciliation-scalajs",
+  "description": "Reconciles freight receipt and loading events against immutable depot inventories, retaining rejected loads in a shortage count.",
+  "category": "Data Processing",
+  "language": "Scala",
+  "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+  "backend_family": "scalajs-wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "scalajs-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "derived-benchmark",
+  "complexity": "lightweight",
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main/scala/Freight.scala",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1053"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Scala",
+      "version": "2.13.18",
+      "repository": "https://github.com/scala/scala",
+      "license": "Apache-2.0",
+      "license_files": [
+        "Scala-LICENSE.txt",
+        "Scala-NOTICE.txt"
+      ]
+    },
+    {
+      "name": "Scala.js",
+      "version": "1.23.0",
+      "repository": "https://github.com/scala-js/scala-js",
+      "license": "Apache-2.0",
+      "license_files": [
+        "Scala.js-LICENSE.txt",
+        "Scala.js-NOTICE.txt"
+      ]
+    }
+  ]
+}

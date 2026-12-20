@@ -1,0 +1,8 @@
+build:
+    "${V_WASM:-v}" -b wasm -prod -o out.wasm src/main.v
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm profile.wasm

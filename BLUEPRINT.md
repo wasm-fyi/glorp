@@ -1,24 +1,34 @@
-# glorp Blueprint — 10,374 WebAssembly Workloads
+# glorp Blueprint — 10,379 WebAssembly Workloads
 
 The [workload registry](workloads.jsonl) lists every standalone project. The [toolchain notes](docs/TOOLCHAINS.md) record producer pins and core ABI adaptations.
 
-## Expansion checkpoint
+## Published 10,374-workload checkpoint
 
-| Wasm tier | Original | Current | Still needed to double | Still needed for 3,458 |
+| Wasm tier | Original | Checkpoint | Still needed to double | Still needed for 3,458 |
 |---|---:|---:|---:|---:|
 | 1.0 | 1,646 | 3,458 | 0 | 0 |
 | 2.0 | 1,191 | 3,458 | 0 | 0 |
 | 3.0 | 1,729 | 3,458 | 0 | 0 |
 
-The [expansion inventory](scripts/tier-expansion-inventory.mjs) reports additions, fixture identities, complexity and the gap against the original language mix.
+The [expansion inventory](scripts/tier-expansion-inventory.mjs) reports additions, fixture identities and complexity. Use `--baseline 0531a072b7e30bca6a6c034e005cfead71f88bcd --no-tier-cap` to track additions relative to the published checkpoint.
+
+The next producer portfolios use that checkpoint's rounded mean of 157 workloads per qualifying Wasm 1.0 or 2.0 profile and 182 per qualifying Wasm 3.0 profile.
+
+| Producer | Wasm tier | Admitted | Remaining to target |
+|---|---|---:|---:|
+| Stock Go | 1.0 | 1 | 156 |
+| Stock Go | 2.0 | 1 | 156 |
+| V | 1.0 | 1 | 156 |
+| V | 2.0 | 1 | 156 |
+| Scala.js | 3.0 | 1 | 181 |
 
 ## Tier & Complexity Distribution
 
 | Tier | Wasm Spec | Total | Lightweight | Medium | Heavy | Mega | Other |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `v1/` | Wasm 1.0 | 3,458 | 473 | 2420 | 393 | 94 | 78 |
-| `v2/` | Wasm 2.0 | 3,458 | 486 | 2274 | 497 | 142 | 59 |
-| `v3/` | Wasm 3.0 | 3,458 | 446 | 2140 | 622 | 203 | 47 |
+| `v1/` | Wasm 1.0 | 3,460 | 474 | 2420 | 394 | 94 | 78 |
+| `v2/` | Wasm 2.0 | 3,460 | 487 | 2274 | 498 | 142 | 59 |
+| `v3/` | Wasm 3.0 | 3,459 | 447 | 2140 | 622 | 203 | 47 |
 
 Other includes legacy complexity labels and entries without a complexity field.
 
@@ -30,6 +40,7 @@ Other includes legacy complexity labels and entries without a complexity field.
 |---|---|---:|---:|---:|---:|
 | `binaryen-asc` | binaryen | 216 | 178 | 48 | 442 |
 | `dart2wasm-gc` | direct | 0 | 0 | 101 | 101 |
+| `go-gc` | direct | 1 | 1 | 0 | 2 |
 | `grain-binaryen` | binaryen | 109 | 108 | 99 | 316 |
 | `kotlin-wasm-gc` | direct | 0 | 0 | 101 | 101 |
 | `lfortran-wasm` | direct | 115 | 0 | 0 | 115 |
@@ -45,8 +56,10 @@ Other includes legacy complexity labels and entries without a complexity field.
 | `motoko-moc` | direct | 0 | 99 | 100 | 199 |
 | `onyx-native` | direct | 115 | 64 | 0 | 179 |
 | `porffor-native` | direct | 0 | 110 | 100 | 210 |
+| `scalajs-wasm-gc` | direct | 0 | 0 | 1 | 1 |
 | `teavm-wasm-gc` | direct | 0 | 0 | 101 | 101 |
 | `teavm-wasm-linear` | direct | 113 | 113 | 0 | 226 |
+| `v-native` | direct | 1 | 1 | 0 | 2 |
 | `virgil-v3c` | direct | 115 | 0 | 89 | 204 |
 | `vivi-native` | direct | 101 | 0 | 0 | 101 |
 | `wa-native` | direct | 0 | 115 | 0 | 115 |

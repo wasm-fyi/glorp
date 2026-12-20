@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "1.0+2.0+3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T05:14:58.134Z",
-  "count": 10374,
-  "total_bytes": 255787411,
+  "generated_at": "2026-12-20T06:12:07.903Z",
+  "count": 10379,
+  "total_bytes": 266740573,
   "categories": [
     "audio",
     "bioinformatics",
@@ -96598,6 +96598,50 @@
       "sha256": "9c6f8ca05ec7c780d65126fc6241b346f518de951cde057c854dc31285e0fff9"
     },
     {
+      "id": "v1/dataprocessing/warehouse-pickup-register",
+      "name": "warehouse-pickup-register",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reconciles a warehouse CSV ledger, writes sorted JSON pickup receipts to a ZIP archive, and validates the reopened archive.",
+      "language": "Go",
+      "compiler": "Go 1.27.1 and Binaryen 130",
+      "backend_family": "go-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "go-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "upstream-library",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "minimum_code_bytes": 3145728,
+      "upstream": [
+        {
+          "name": "Go",
+          "version": "1.27.1",
+          "license": "BSD-3-Clause",
+          "repository": "https://github.com/golang/go",
+          "license_files": [
+            "Go-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/dataprocessing/warehouse-pickup-register/out.wasm",
+      "source": "v1/workloads/dataprocessing/warehouse-pickup-register/src/main.go",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "970800972"
+      ],
+      "license": "MIT",
+      "bytes": 5383560,
+      "sha256": "dd485858ffa8258a9f99640b850abfd5180c0c55315ffb6210cf918b3b8e5212"
+    },
+    {
       "id": "v1/ecs/coldchain-depot-vivi",
       "name": "coldchain-depot-vivi",
       "family": "ecs",
@@ -135492,6 +135536,46 @@
       "license": "MIT",
       "bytes": 135339,
       "sha256": "c7af09e03c953b0619b11ecca050adaa08cf4e6a07018dffc5edee1fdb01e84d"
+    },
+    {
+      "id": "v1/solvers/freight-loading-dispatch-v",
+      "name": "freight-loading-dispatch-v",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Chooses the highest-priority subset of shipments that can load before their deadlines in a fixed dispatch order.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v1/workloads/solvers/freight-loading-dispatch-v/out.wasm",
+      "source": "v1/workloads/solvers/freight-loading-dispatch-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "60"
+      ],
+      "license": "MIT",
+      "bytes": 2470,
+      "sha256": "a96700342e5871da7a3ef53bb9ec275bf9210b76067143e8192034c280383f64"
     },
     {
       "id": "v1/solvers/gauss-newton-robust-huber-zig-wasm1",
@@ -228743,6 +228827,54 @@
       "sha256": "e9d66d69e0845e512a71a9789593d2136ddc80b23b23bfc222b0890a0d15c697"
     },
     {
+      "id": "v2/dataprocessing/warehouse-pickup-register",
+      "name": "warehouse-pickup-register",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reconciles a warehouse CSV ledger, writes sorted JSON pickup receipts to a ZIP archive, and validates the reopened archive.",
+      "language": "Go",
+      "compiler": "Go 1.27.1 and Binaryen 130",
+      "backend_family": "go-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "go-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "upstream-library",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "minimum_code_bytes": 3145728,
+      "upstream": [
+        {
+          "name": "Go",
+          "version": "1.27.1",
+          "license": "BSD-3-Clause",
+          "repository": "https://github.com/golang/go",
+          "license_files": [
+            "Go-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory",
+        "sign-extension",
+        "nontrapping-fptoint"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/dataprocessing/warehouse-pickup-register/out.wasm",
+      "source": "v2/workloads/dataprocessing/warehouse-pickup-register/src/main.go",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "970800972"
+      ],
+      "license": "MIT",
+      "bytes": 5378381,
+      "sha256": "3ae9ea1feb7313efc98bbc97082d07c70a2f9558be07e3f9ae4c17d64f1f7b63"
+    },
+    {
       "id": "v2/edge/ab-test-stratified-bucket-wasm2-native",
       "name": "ab-test-stratified-bucket-wasm2-native",
       "family": "edge",
@@ -282147,6 +282279,48 @@
       "license": "MIT",
       "bytes": 61372,
       "sha256": "e9876fd778da806777d59f929fbd3648b5005e62d80ae6d138e9e0dbf91901b6"
+    },
+    {
+      "id": "v2/solvers/freight-loading-dispatch-v",
+      "name": "freight-loading-dispatch-v",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Chooses the highest-priority subset of shipments that can load before their deadlines in a fixed dispatch order.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "2.0",
+      "features": [
+        "bulk-memory"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v2/workloads/solvers/freight-loading-dispatch-v/out.wasm",
+      "source": "v2/workloads/solvers/freight-loading-dispatch-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "60"
+      ],
+      "license": "MIT",
+      "bytes": 2327,
+      "sha256": "d4e2273aa8fd22f8fff62f04b033fd3279a4451969995f1f76005de685c95936"
     },
     {
       "id": "v2/solvers/gauss-newton-robust-huber",
@@ -368200,6 +368374,60 @@
       "license": "MIT",
       "bytes": 36137,
       "sha256": "23adc5b6abfbededa0e873da590ae00245910d6a8ab0b1b089e4dcbb44fb5826"
+    },
+    {
+      "id": "v3/dataprocessing/freight-ledger-reconciliation-scalajs",
+      "name": "freight-ledger-reconciliation-scalajs",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reconciles freight receipt and loading events against immutable depot inventories, retaining rejected loads in a shortage count.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "v3/workloads/dataprocessing/freight-ledger-reconciliation-scalajs/out.wasm",
+      "source": "v3/workloads/dataprocessing/freight-ledger-reconciliation-scalajs/src/main/scala/Freight.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1053"
+      ],
+      "license": "MIT",
+      "bytes": 186424,
+      "sha256": "33425571757965ac13c30b1d08f0c9e6d9130a51e173ee02d1f8fb60a62afcb5"
     },
     {
       "id": "v3/edge/ab-test-stratified-bucket-wasm64",

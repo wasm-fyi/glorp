@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "1.0",
   "mvp_validated": true,
-  "generated_at": "2026-12-20T05:14:58.134Z",
-  "count": 3458,
-  "total_bytes": 60126028,
+  "generated_at": "2026-12-20T06:12:07.903Z",
+  "count": 3460,
+  "total_bytes": 65512058,
   "categories": [
     "audio",
     "bioinformatics",
@@ -14,6 +14,7 @@
     "cross-compiler",
     "crypto",
     "databases",
+    "dataprocessing",
     "ecs",
     "edge",
     "emulators",
@@ -96597,6 +96598,50 @@
       "sha256": "9c6f8ca05ec7c780d65126fc6241b346f518de951cde057c854dc31285e0fff9"
     },
     {
+      "id": "dataprocessing/warehouse-pickup-register",
+      "name": "warehouse-pickup-register",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reconciles a warehouse CSV ledger, writes sorted JSON pickup receipts to a ZIP archive, and validates the reopened archive.",
+      "language": "Go",
+      "compiler": "Go 1.27.1 and Binaryen 130",
+      "backend_family": "go-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "go-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "upstream-library",
+      "additional_backend_families": [
+        "wat-handcrafted"
+      ],
+      "minimum_code_bytes": 3145728,
+      "upstream": [
+        {
+          "name": "Go",
+          "version": "1.27.1",
+          "license": "BSD-3-Clause",
+          "repository": "https://github.com/golang/go",
+          "license_files": [
+            "Go-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/warehouse-pickup-register/out.wasm",
+      "source": "workloads/dataprocessing/warehouse-pickup-register/src/main.go",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "970800972"
+      ],
+      "license": "MIT",
+      "bytes": 5383560,
+      "sha256": "dd485858ffa8258a9f99640b850abfd5180c0c55315ffb6210cf918b3b8e5212"
+    },
+    {
       "id": "ecs/coldchain-depot-vivi",
       "name": "coldchain-depot-vivi",
       "family": "ecs",
@@ -135491,6 +135536,46 @@
       "license": "MIT",
       "bytes": 135339,
       "sha256": "c7af09e03c953b0619b11ecca050adaa08cf4e6a07018dffc5edee1fdb01e84d"
+    },
+    {
+      "id": "solvers/freight-loading-dispatch-v",
+      "name": "freight-loading-dispatch-v",
+      "family": "solvers",
+      "kind": "workload",
+      "category": "Solvers",
+      "description": "Chooses the highest-priority subset of shipments that can load before their deadlines in a fixed dispatch order.",
+      "language": "V",
+      "compiler": "V 0.5.3 c5e0272 and Binaryen 130",
+      "backend_family": "v-native",
+      "backend_kind": "direct",
+      "intermediate_representation": "v-ssa",
+      "runtime_model": "linear-memory",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "V",
+          "version": "0.5.3 c5e0272",
+          "repository": "https://github.com/vlang/v",
+          "license": "MIT",
+          "license_files": [
+            "V-LICENSE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "1.0",
+      "features": [],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/solvers/freight-loading-dispatch-v/out.wasm",
+      "source": "workloads/solvers/freight-loading-dispatch-v/src/main.v",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "60"
+      ],
+      "license": "MIT",
+      "bytes": 2470,
+      "sha256": "a96700342e5871da7a3ef53bb9ec275bf9210b76067143e8192034c280383f64"
     },
     {
       "id": "solvers/gauss-newton-robust-huber-zig-wasm1",

@@ -60,9 +60,9 @@ Rust 1.99.0 (`b940084d7`) can also build the native `wasm64-unknown-unknown` tar
 
 The V2 Walt, WebBS and Lys helpers implement the same working-buffer copies and clears as their scalar profiles. Each link resolves those functions and the associated memory inside a zero-import core module. Their metadata records WAT as an additional producer. The pinned Lys source includes an Apache 2.0 license file. Its package metadata declares MIT. Compiler source attributions link the repository license text in [LICENSES](../LICENSES/).
 
-## Local qualification builds
+## New producer profiles
 
-These builds use V8 16.2.67, Wasmtime 46.0.1, and wasm-tools 1.260.0. The published workload totals exclude the qualification fixtures.
+These builds use V8 16.2.67, Wasmtime 46.0.1, and wasm-tools 1.260.0. The first admitted Go, V and Scala.js profiles each have a standalone project in the corpus.
 
 | Target | Result |
 |---|---|

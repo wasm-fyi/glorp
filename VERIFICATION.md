@@ -4,10 +4,10 @@ The macOS arm64 run verified the checked-in modules with V8 **16.2.67**, Wasmtim
 
 | Tier | Required validator | Required rejection | Passed | Failed |
 |---|---|---|---:|---:|
-| V1 | Wasm 1.0 | — | 3,458 | 0 |
-| V2 | Wasm 2.0 | Wasm 1.0 | 3,458 | 0 |
-| V3 | Wasm 3.0 | Wasm 2.0 | 3,458 | 0 |
-| **Total** | | | **10,374** | **0** |
+| V1 | Wasm 1.0 | — | 3,460 | 0 |
+| V2 | Wasm 2.0 | Wasm 1.0 | 3,460 | 0 |
+| V3 | Wasm 3.0 | Wasm 2.0 | 3,459 | 0 |
+| **Total** | | | **10,379** | **0** |
 
 The verifier checks that the original artifact is core Wasm and has zero imports. It invokes each benchmark twice in one instance per engine and compares the unsigned bit pattern of the returned `i32` or `i64` against both engines and the declared checksum. It renames WASI lifecycle exports on a temporary copy where necessary to keep Wasmtime's linker from treating a benchmark as a command. A Wasm start section still runs once per instance.
 
@@ -18,7 +18,8 @@ atock -t test -d "glorp: full dual-oracle verification" -- \
   node scripts/verify.mjs --all -j 12 --report
 
 mkdir -p build
-node scripts/tier-expansion-inventory.mjs > build/expansion-inventory.json
+node scripts/tier-expansion-inventory.mjs \
+  --baseline 0531a072b7e30bca6a6c034e005cfead71f88bcd --no-tier-cap > build/expansion-inventory.json
 node -e 'for (const tier of Object.values(require("./build/expansion-inventory.json").tiers)) for (const item of tier.newWorkloads) console.log(item.directory)' > build/expansion-targets.txt
 atock -t test -d "glorp: new workload memory stability" -- \
   env GLORP_ORACLE_TIMEOUT_MS=300000 node scripts/verify.mjs \
@@ -29,6 +30,8 @@ The initial expansion and the two balance batches before the parity goal passed 
 
 The [memory-stability report](memory-stability-report.json) records all 5,808 additions and their checkpoint evidence. Two Grain projects timed out under concurrent builds and passed serial retry on identical artifacts. The [rebuild report](expansion-rebuild-report.json) records 5,808 byte-identical clean builds. The manifest audit matched all 4,566 baseline entries against `a14d894a`, and the expansion inventory found no changes to baseline workload files.
 
-The [expansion inventory](scripts/tier-expansion-inventory.mjs) reports the remaining tier gaps and a language allocation projected from the baseline mix. `node scripts/rebuild-expansion.mjs -j 8 --report expansion-rebuild-report.json` checks all expansion projects in fresh directories with the documented producer toolchains.
+The [producer expansion report](producer-expansion-report.json) records the same-instance memory probe and byte-identical clean rebuilds for the first five stock Go, V and Scala.js projects. Every manifest entry from the published 10,374-workload baseline matched.
+
+The [expansion inventory](scripts/tier-expansion-inventory.mjs) reports the new projects relative to the selected baseline. `node scripts/rebuild-expansion.mjs --baseline 0531a072b7e30bca6a6c034e005cfead71f88bcd -j 8` checks the new projects in fresh directories with the documented producer toolchains.
 
 The memory probe adds observable exports to a temporary copy for every linear memory, including unexported and memory64 memories. After four warm-up calls, it checks the checksum on 16 more calls and compares each memory's page count before and after that window in both engines. This detects continued page growth during the observation window. Heap reuse within a fixed page count and WasmGC heap consumption are outside the measurement.

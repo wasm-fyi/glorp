@@ -1,0 +1,82 @@
+{
+  "baseline": "0531a072b7e30bca6a6c034e005cfead71f88bcd",
+  "batches": [
+    {
+      "memory": {
+        "schema": 1,
+        "scope": "selection",
+        "platform": "darwin-arm64",
+        "tools": {
+          "d8": "V8 version 16.2.67",
+          "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+          "wasm-tools": "wasm-tools 1.260.0"
+        },
+        "calls_per_instance": 20,
+        "memory_probe": {
+          "warmup_calls": 4,
+          "measured_calls": 16,
+          "modules_with_memory": 4
+        },
+        "total": {
+          "passed": 5,
+          "failed": 0
+        },
+        "tiers": {
+          "v1": {
+            "passed": 2,
+            "failed": 0
+          },
+          "v2": {
+            "passed": 2,
+            "failed": 0
+          },
+          "v3": {
+            "passed": 1,
+            "failed": 0
+          }
+        },
+        "passed_inventory_sha256": "2cc92bd0c9bb8a2192a66a5a2930c25ec96e1411874f73b7ad79681cfdd94398",
+        "compiler_declarations": {
+          "go-gc": {
+            "Go 1.27.1 and Binaryen 130": 2
+          },
+          "v-native": {
+            "V 0.5.3 c5e0272 and Binaryen 130": 1,
+            "V 0.5.3 c5e0272": 1
+          },
+          "scalajs-wasm-gc": {
+            "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7": 1
+          }
+        },
+        "failures": []
+      },
+      "rebuilds": [
+        {
+          "directory": "v1/workloads/dataprocessing/warehouse-pickup-register",
+          "sha256": "dd485858ffa8258a9f99640b850abfd5180c0c55315ffb6210cf918b3b8e5212",
+          "passed": true
+        },
+        {
+          "directory": "v1/workloads/solvers/freight-loading-dispatch-v",
+          "sha256": "a96700342e5871da7a3ef53bb9ec275bf9210b76067143e8192034c280383f64",
+          "passed": true
+        },
+        {
+          "directory": "v2/workloads/dataprocessing/warehouse-pickup-register",
+          "sha256": "3ae9ea1feb7313efc98bbc97082d07c70a2f9558be07e3f9ae4c17d64f1f7b63",
+          "passed": true
+        },
+        {
+          "directory": "v2/workloads/solvers/freight-loading-dispatch-v",
+          "sha256": "d4e2273aa8fd22f8fff62f04b033fd3279a4451969995f1f76005de685c95936",
+          "passed": true
+        },
+        {
+          "directory": "v3/workloads/dataprocessing/freight-ledger-reconciliation-scalajs",
+          "sha256": "33425571757965ac13c30b1d08f0c9e6d9130a51e173ee02d1f8fb60a62afcb5",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

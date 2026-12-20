@@ -1,0 +1,43 @@
+{
+  "name": "warehouse-pickup-register",
+  "description": "Reconciles a warehouse CSV ledger, writes sorted JSON pickup receipts to a ZIP archive, and validates the reopened archive.",
+  "category": "Data Processing",
+  "language": "Go",
+  "compiler": "Go 1.27.1 and Binaryen 130",
+  "backend_family": "go-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "go-ssa",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "complexity": "heavy",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory",
+    "sign-extension",
+    "nontrapping-fptoint"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.go",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "970800972"
+  ],
+  "minimum_code_bytes": 3145728,
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ],
+  "upstream": [
+    {
+      "name": "Go",
+      "version": "1.27.1",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/golang/go",
+      "license_files": [
+        "Go-LICENSE.txt"
+      ]
+    }
+  ]
+}

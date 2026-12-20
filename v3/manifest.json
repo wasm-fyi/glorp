@@ -2,9 +2,9 @@
   "schema": 2,
   "wasm_version": "3.0",
   "mvp_validated": false,
-  "generated_at": "2026-12-20T05:14:58.134Z",
-  "count": 3458,
-  "total_bytes": 107561208,
+  "generated_at": "2026-12-20T06:12:07.903Z",
+  "count": 3459,
+  "total_bytes": 107747632,
   "categories": [
     "audio",
     "bioinformatics",
@@ -78026,6 +78026,60 @@
       "license": "MIT",
       "bytes": 36137,
       "sha256": "23adc5b6abfbededa0e873da590ae00245910d6a8ab0b1b089e4dcbb44fb5826"
+    },
+    {
+      "id": "dataprocessing/freight-ledger-reconciliation-scalajs",
+      "name": "freight-ledger-reconciliation-scalajs",
+      "family": "dataprocessing",
+      "kind": "workload",
+      "category": "Data Processing",
+      "description": "Reconciles freight receipt and loading events against immutable depot inventories, retaining rejected loads in a shortage count.",
+      "language": "Scala",
+      "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+      "backend_family": "scalajs-wasm-gc",
+      "backend_kind": "direct",
+      "intermediate_representation": "scalajs-ir",
+      "runtime_model": "wasm-gc",
+      "provenance": "derived-benchmark",
+      "upstream": [
+        {
+          "name": "Scala",
+          "version": "2.13.18",
+          "repository": "https://github.com/scala/scala",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala-LICENSE.txt",
+            "Scala-NOTICE.txt"
+          ]
+        },
+        {
+          "name": "Scala.js",
+          "version": "1.23.0",
+          "repository": "https://github.com/scala-js/scala-js",
+          "license": "Apache-2.0",
+          "license_files": [
+            "Scala.js-LICENSE.txt",
+            "Scala.js-NOTICE.txt"
+          ]
+        }
+      ],
+      "wasm_version": "3.0",
+      "features": [
+        "gc",
+        "exceptions"
+      ],
+      "abi": "core",
+      "imports": "none",
+      "wasm": "workloads/dataprocessing/freight-ledger-reconciliation-scalajs/out.wasm",
+      "source": "workloads/dataprocessing/freight-ledger-reconciliation-scalajs/src/main/scala/Freight.scala",
+      "export": "benchmark",
+      "args": [],
+      "expected": [
+        "1053"
+      ],
+      "license": "MIT",
+      "bytes": 186424,
+      "sha256": "33425571757965ac13c30b1d08f0c9e6d9130a51e173ee02d1f8fb60a62afcb5"
     },
     {
       "id": "edge/ab-test-stratified-bucket-wasm64",

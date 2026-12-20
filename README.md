@@ -25,7 +25,7 @@ It uses **dozens of real open-source libraries** separated into specific Wasm 1.
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-headers/toolchains.svg#still">
-    <img src=".github/readme-headers/toolchains.svg" width="100%" alt="C and C++ (Clang and LLVM), Rust, Zig, AssemblyScript and Binaryen, MoonBit, Go and TinyGo, Odin, C3, Nim, D, WebAssembly Text, Virgil, Grain, Fortran, Motoko, Onyx, JavaScript (Porffor), Kotlin, Dart, OCaml, Java (TeaVM), Wa, Wado, WX, Lys, Walt, WebBS, and Vivi (ESEngine)">
+    <img src=".github/readme-headers/toolchains.svg" width="100%" alt="C and C++ (Clang and LLVM), Rust, Zig, AssemblyScript and Binaryen, MoonBit, Go and TinyGo, Odin, C3, Nim, D, WebAssembly Text, Virgil, Grain, Fortran, Motoko, Onyx, JavaScript (Porffor), Kotlin, Dart, OCaml, Java (TeaVM), Wa, Wado, WX, Lys, Walt, WebBS, Vivi (ESEngine), Scala.js, and V">
   </picture>
 </p>
 
@@ -33,10 +33,10 @@ It uses **dozens of real open-source libraries** separated into specific Wasm 1.
 
 | Tier | Wasm Spec | Workloads | Languages | Compiled `.wasm` | Median / Max Size | Spec Opcode Coverage |
 |---|---|---:|---:|---:|---:|---|
-| `v1/` | Wasm 1.0 (MVP) | 3,458 | 22 | 57.3 MiB | 3.6 KiB / 857.3 KiB | **171/171 (100%)** MVP |
-| `v2/` | Wasm 2.0 | 3,458 | 22 | 84.0 MiB | 10.1 KiB / 856.1 KiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
-| `v3/` | Wasm 3.0 | 3,458 | 19 | 102.6 MiB | 12.7 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
-| **Total** | **1.0 + 2.0 + 3.0** | **10,374** | **29** | **243.9 MiB** | **0.4 KiB – 953.4 KiB** | **100% across all 3 tiers · 33 domains · 28 primary backend families** |
+| `v1/` | Wasm 1.0 (MVP) | 3,460 | 24 | 62.5 MiB | 3.6 KiB / 5.1 MiB | **171/171 (100%)** MVP |
+| `v2/` | Wasm 2.0 | 3,460 | 24 | 89.2 MiB | 10.1 KiB / 5.1 MiB | **435/435 (100%)** MVP + Wasm 2.0 + SIMD128 |
+| `v3/` | Wasm 3.0 | 3,459 | 20 | 102.8 MiB | 12.7 KiB / 953.4 KiB | **495/495 (100%)** MVP + Wasm 2.0 + GC + typed references + tail calls + exceptions + relaxed SIMD |
+| **Total** | **1.0 + 2.0 + 3.0** | **10,379** | **32** | **254.4 MiB** | **432 B – 5.1 MiB** | **100% across all 3 tiers · 33 domains · 31 primary backend families** |
 
 The corpus includes 5,181 ports across 115 cross-compiler groups, 101 Vivi workloads and 6 compiler-stress workloads. See the [blueprint](BLUEPRINT.md), [verification report](VERIFICATION.md), [toolchain notes](docs/TOOLCHAINS.md), and [workload registry](workloads.jsonl).
 
@@ -51,6 +51,7 @@ The corpus includes 5,181 ports across 115 cross-compiler groups, 101 Vivi workl
 | D | Systems language built here with LDC’s BetterC profile. | 257 | 281 | 303 | 841 | 445 B–950.2 KiB |
 | Dart | Application language with a WasmGC backend. | 0 | 0 | 101 | 101 | 5.1 KiB–6.5 KiB |
 | Fortran | Numerical computing language built here with LFortran. | 115 | 0 | 0 | 115 | 1.2 KiB–2.5 KiB |
+| Go | Go compiled with the standard gc toolchain and WASI reactor runtime. | 1 | 1 | 0 | 2 | 5,378,381–5,383,560 B |
 | Go (TinyGo) | Go compiled with TinyGo for freestanding Wasm. | 251 | 208 | 0 | 459 | 1.1 KiB–227.0 KiB |
 | Grain | Functional language designed for WebAssembly. | 109 | 108 | 99 | 316 | 99.3 KiB–128.9 KiB |
 | Java | JVM language compiled to linear-memory Wasm and WasmGC with TeaVM. | 113 | 113 | 101 | 327 | 1.0 KiB–22.7 KiB |
@@ -64,6 +65,8 @@ The corpus includes 5,181 ports across 115 cross-compiler groups, 101 Vivi workl
 | Odin | Data-oriented systems programming language. | 263 | 237 | 0 | 500 | 627 B–56.8 KiB |
 | Onyx | Statically typed language that emits Wasm directly. | 115 | 64 | 0 | 179 | 669 B–1.6 KiB |
 | Rust | Systems language with ownership and borrowing. | 220 | 198 | 293 | 711 | 467 B–953.4 KiB |
+| Scala | JVM language compiled to bare WasmGC with Scala.js. | 0 | 0 | 1 | 1 | 182.1 KiB |
+| V | Systems programming language with a native SSA-to-Wasm backend. | 1 | 1 | 0 | 2 | 2.3 KiB–2.4 KiB |
 | Virgil | Systems language with linear-memory and WasmGC backends. | 115 | 0 | 89 | 204 | 586 B–763.7 KiB |
 | Vivi | Entity-component-system language for simulation and games. | 101 | 0 | 0 | 101 | 618 B–1.5 KiB |
 | Wa | General-purpose language designed for WebAssembly. | 0 | 115 | 0 | 115 | 12.6 KiB–776.4 KiB |
