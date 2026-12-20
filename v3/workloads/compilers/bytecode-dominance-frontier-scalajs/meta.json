@@ -1,0 +1,50 @@
+{
+  "name": "bytecode-dominance-frontier-scalajs",
+  "description": "Builds dominators and dominance frontiers for branching bytecode control-flow graphs.",
+  "category": "Compilers",
+  "language": "Scala",
+  "compiler": "Scala 2.13.18, Scala.js 1.23.0, sbt 1.11.7",
+  "backend_family": "scalajs-wasm-gc",
+  "backend_kind": "direct",
+  "intermediate_representation": "scalajs-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "complexity": "medium",
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main/scala/Application.scala",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5736308"
+  ],
+  "license": "MIT",
+  "upstream": [
+    {
+      "name": "Scala",
+      "version": "2.13.18",
+      "repository": "https://github.com/scala/scala",
+      "license": "Apache-2.0",
+      "license_files": [
+        "Scala-LICENSE.txt",
+        "Scala-NOTICE.txt"
+      ]
+    },
+    {
+      "name": "Scala.js",
+      "version": "1.23.0",
+      "repository": "https://github.com/scala-js/scala-js",
+      "license": "Apache-2.0",
+      "license_files": [
+        "Scala.js-LICENSE.txt",
+        "Scala.js-NOTICE.txt"
+      ]
+    }
+  ],
+  "cross_compiler_group": "bytecode-dominance-frontier"
+}

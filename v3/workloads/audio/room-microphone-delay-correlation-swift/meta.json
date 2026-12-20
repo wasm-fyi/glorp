@@ -1,0 +1,60 @@
+{
+  "name": "room-microphone-delay-correlation-swift",
+  "description": "Estimates a primary arrival delay from frequency-domain cross-correlation with a weaker later reflection.",
+  "category": "Audio & DSP",
+  "language": "Swift",
+  "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7",
+  "backend_family": "llvm-swift",
+  "backend_kind": "llvm",
+  "intermediate_representation": "swift-sil-llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "Swift",
+      "version": "6.3.3",
+      "repository": "https://github.com/swiftlang/swift",
+      "license": "Apache-2.0 with Swift Runtime Library Exception",
+      "license_files": [
+        "Swift-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "kissfft",
+      "version": "131.1.0",
+      "repository": "https://github.com/mborgerding/kissfft",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "kissfft-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "LLVM compiler-rt",
+      "version": "23.1.7",
+      "repository": "https://github.com/llvm/llvm-project/tree/llvmorg-23.1.7/compiler-rt",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "license_files": [
+        "LLVM-Compiler-RT-23.1.7-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "3.0",
+  "features": [
+    "memory64",
+    "simd128"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Benchmark.swift",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2285453"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "llvm-clang"
+  ],
+  "derived_from_workload": "v1/audio/room-microphone-delay-correlation-wasm1"
+}

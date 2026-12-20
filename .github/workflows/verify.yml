@@ -64,6 +64,11 @@ jobs:
       - name: Check cross-compiler reference results
         if: matrix.tier == 'v1' && matrix.verify
         run: node scripts/cross-compiler/check.mjs
+      - name: Audit published producer expansion evidence
+        if: matrix.tier == 'v1' && matrix.verify
+        run: |
+          git fetch --no-tags --depth=1 origin "$EXPANSION_BASELINE"
+          node scripts/audit-producer-expansion.mjs
       - name: Verify tier and export checksums with V8 and Wasmtime
         if: matrix.verify
         run: node scripts/verify.mjs "$TIER" -j 4 --quiet --report=ci-verification-report.json

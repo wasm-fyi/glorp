@@ -1,0 +1,51 @@
+{
+  "name": "http-replay-request-coalescing-swift",
+  "description": "Parses pipelined catalog HTTP requests from fragmented replay buffers, coalesces repeated lookups, and accumulates origin traffic estimates per depot.",
+  "category": "Networking, HTTP & Protocol Framing",
+  "language": "Swift",
+  "compiler": "Swift 6.3.3 with bundled Clang and LLD 23.1.7",
+  "backend_family": "llvm-swift",
+  "backend_kind": "llvm",
+  "intermediate_representation": "swift-sil-llvm-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "upstream-library",
+  "complexity": "heavy",
+  "upstream": [
+    {
+      "name": "Swift",
+      "version": "6.3.3",
+      "repository": "https://github.com/swiftlang/swift",
+      "license": "Apache-2.0 with Swift Runtime Library Exception",
+      "license_files": [
+        "Swift-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "picohttpparser",
+      "version": "master snapshot 688d3b3ce6bd8a55",
+      "source_sha256": "688d3b3ce6bd8a55d924c3c5a922fe1c287f083054590d96827dd7250a25d596",
+      "repository": "https://github.com/h2o/picohttpparser",
+      "license": "MIT",
+      "license_files": [
+        "picohttpparser-LICENSE.txt"
+      ]
+    }
+  ],
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/Benchmark.swift",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "7995856"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "llvm-clang"
+  ],
+  "derived_from_workload": "v1/networking/http-replay-request-coalescing-wasm1"
+}

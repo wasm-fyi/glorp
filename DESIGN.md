@@ -56,6 +56,8 @@
 | 31 | `cross-compiler` | Cross-Compiler Suites |
 | 32 | `dataprocessing` | Data Processing & Pipelines |
 | 33 | `ecs` | Entity Component Systems |
+| 34 | `storage` | Record Pages & Storage Engines |
+| 35 | `telemetry` | Monitoring & Streaming Statistics |
 
 ## Producers and Coverage
 

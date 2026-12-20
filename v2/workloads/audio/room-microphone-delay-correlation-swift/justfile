@@ -1,0 +1,16 @@
+build:
+    mkdir -p .build
+    cp src/Benchmark.swift .build/Benchmark.swift
+    cd .build && "${SWIFT_WASM:-swiftc}" -target wasm32-unknown-none-wasm -enable-experimental-feature Embedded -enable-experimental-feature Extern -Xfrontend -disable-stack-protector -wmo -O -parse-as-library -emit-ir Benchmark.swift -o app.ll
+    "${SWIFT_WASM_CLANG:-clang}" --target=wasm32-unknown-none-wasm -O3 -msimd128 -mbulk-memory -mbulk-memory-opt -ffp-contract=off -c .build/app.ll -o .build/app.o
+    "${SWIFT_WASM_CLANG:-clang}" --target=wasm32-unknown-none-wasm -O3 -msimd128 -mbulk-memory -mbulk-memory-opt -ffreestanding -fno-builtin -ffp-contract=off -DNDEBUG -DGLORP_HEAP_BYTES=1048576 -Isrc/kissfft -Isrc/shim -Isrc/shim/include -c src/Bridge.c -o .build/Bridge.o
+    "${SWIFT_WASM_CLANG:-clang}" --target=wasm32-unknown-none-wasm -O3 -msimd128 -mbulk-memory -mbulk-memory-opt -ffreestanding -fno-builtin -ffp-contract=off -DNDEBUG -DGLORP_HEAP_BYTES=1048576 -Isrc/kissfft -Isrc/shim -Isrc/shim/include -c src/kissfft/kiss_fft.c -o .build/kiss_fft.o
+    "${SWIFT_WASM_CLANG:-clang}" --target=wasm32-unknown-none-wasm -O3 -msimd128 -mbulk-memory -mbulk-memory-opt -ffreestanding -fno-builtin -ffp-contract=off -DNDEBUG -DGLORP_HEAP_BYTES=1048576 -Isrc/kissfft -Isrc/shim -Isrc/shim/include -c src/shim/glorp_shim.c -o .build/glorp_shim.o
+    "${SWIFT_WASM_CLANG:-clang}" --target=wasm32-unknown-none-wasm -O3 -msimd128 -mbulk-memory -mbulk-memory-opt -ffreestanding -fno-builtin -ffp-contract=off -DNDEBUG -DGLORP_HEAP_BYTES=1048576 -Isrc/kissfft -Isrc/shim -Isrc/shim/include -c src/shim/glorp_math_fmt.c -o .build/glorp_math_fmt.o
+    wasm-ld --no-entry --export=benchmark --gc-sections --strip-all .build/app.o .build/Bridge.o .build/kiss_fft.o .build/glorp_shim.o .build/glorp_math_fmt.o -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf out.wasm .build

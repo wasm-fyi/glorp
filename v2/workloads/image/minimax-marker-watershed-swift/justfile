@@ -1,0 +1,13 @@
+build:
+    mkdir -p .build
+    cp src/Benchmark.swift .build/Benchmark.swift
+    cd .build && "${SWIFT_WASM:-swiftc}" -target wasm32-unknown-none-wasm -enable-experimental-feature Embedded -enable-experimental-feature Extern -wmo -O -parse-as-library -emit-ir Benchmark.swift -o app.ll
+    "${SWIFT_WASM_CLANG:-clang}" --target=wasm32-unknown-none-wasm -O3 -msimd128 -mbulk-memory -c .build/app.ll -o .build/app.o
+    "${SWIFT_WASM_CLANG:-clang}" --target=wasm32-unknown-none-wasm -O3 -mbulk-memory -mbulk-memory-opt -c src/PriorityReset.c -o .build/copy.o
+    wasm-ld --no-entry --export=benchmark --gc-sections --strip-all .build/app.o .build/copy.o -o out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf out.wasm .build
