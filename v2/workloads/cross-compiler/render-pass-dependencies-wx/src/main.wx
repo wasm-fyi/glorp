@@ -1,0 +1,88 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Resolves render-pass prerequisites into execution order and computes the resource graph critical path.
+const consumers_base: u32 = 0;
+const edge_next_base: u32 = 12288;
+const head_out_base: u32 = 24576;
+const indegree_base: u32 = 28672;
+const earliest_base: u32 = 32768;
+const durations_base: u32 = 36864;
+const pending_base: u32 = 40960;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut scene: i32 = 0;
+  loop {
+    if (!(scene < 32)) { break };
+    local mut pass_id: i32 = 0;
+    loop {
+      if (!(pass_id < 1024)) { break };
+      scratch_cell(head_out_base, pass_id).* = 0;
+      scratch_cell(indegree_base, pass_id).* = 0;
+      scratch_cell(earliest_base, pass_id).* = 0;
+      scratch_cell(durations_base, pass_id).* = 1 + (pass_id * 19 + (pass_id / 17) * 31 + scene * 13) % 57;
+      pass_id = pass_id + 1;
+    };
+    local mut edge: i32 = 0;
+    pass_id = 1;
+    loop {
+      if (!(pass_id < 1024)) { break };
+      local mut count: i32 = 1 + (pass_id * 31 + scene * 11) % 3;
+      local mut j: i32 = 0;
+      loop {
+        if (!(j < count)) { break };
+        local mut producer: i32 = (pass_id * (19 + j) + scene * (13 + j * 19) + (pass_id / 31) * 11) % pass_id;
+        scratch_cell(consumers_base, edge).* = pass_id;
+        scratch_cell(edge_next_base, edge).* = scratch_cell(head_out_base, producer).*;
+        scratch_cell(head_out_base, producer).* = edge + 1;
+        scratch_cell(indegree_base, pass_id).* = scratch_cell(indegree_base, pass_id).* + 1;
+        edge = edge + 1;
+        j = j + 1;
+      };
+      pass_id = pass_id + 1;
+    };
+    local mut read_index: i32 = 0;
+    local mut write_index: i32 = 1;
+    scratch_cell(pending_base, 0).* = 0;
+    loop {
+      if (!(read_index < write_index)) { break };
+      pass_id = scratch_cell(pending_base, read_index).*;
+      edge = scratch_cell(head_out_base, pass_id).*;
+      local mut finish: i32 = scratch_cell(earliest_base, pass_id).* + scratch_cell(durations_base, pass_id).*;
+      loop {
+        if (!(edge > 0)) { break };
+        local mut consumer: i32 = scratch_cell(consumers_base, edge - 1).*;
+        if (finish > scratch_cell(earliest_base, consumer).*) {
+          scratch_cell(earliest_base, consumer).* = finish;
+        };
+        scratch_cell(indegree_base, consumer).* = scratch_cell(indegree_base, consumer).* - 1;
+        if (scratch_cell(indegree_base, consumer).* == 0) {
+          scratch_cell(pending_base, write_index).* = consumer;
+          write_index = write_index + 1;
+        };
+        edge = scratch_cell(edge_next_base, edge - 1).*;
+      };
+      read_index = read_index + 1;
+    };
+    pass_id = 0;
+    loop {
+      if (!(pass_id < 1024)) { break };
+      digest = mix(digest, scratch_cell(earliest_base, pass_id).*);
+      pass_id = pass_id + 1;
+    };
+    digest = mix(digest, write_index);
+    scene = scene + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

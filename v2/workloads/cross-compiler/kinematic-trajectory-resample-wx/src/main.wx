@@ -1,0 +1,99 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Resamples irregular encoder readings using monotone cubic interpolation and tracks acceleration changes.
+const timestamps_base: u32 = 0;
+const positions_base: u32 = 768;
+const tangent_base: u32 = 1536;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut shaft: i32 = 0;
+  loop {
+    if (!(shaft < 36)) { break };
+    local mut tick: i32 = 0;
+    local mut value: i32 = 2048;
+    local mut point: i32 = 0;
+    loop {
+      if (!(point < 192)) { break };
+      tick = tick + 4 + (point * 41 + shaft * 29 + (point / 17) * 11) % 17;
+      local mut speed: i32 = (point * 17 + shaft * 31 + (point / 23) * 7) % 71 - 30;
+      value = value + speed;
+      scratch_cell(timestamps_base, point).* = tick;
+      scratch_cell(positions_base, point).* = value;
+      scratch_cell(tangent_base, point).* = 0;
+      point = point + 1;
+    };
+    point = 1;
+    loop {
+      if (!(point < 191)) { break };
+      local mut left: i32 = scratch_cell(positions_base, point).* - scratch_cell(positions_base, point - 1).*;
+      local mut right: i32 = scratch_cell(positions_base, point + 1).* - scratch_cell(positions_base, point).*;
+      if (left * right > 0) {
+        local mut dtl: i32 = scratch_cell(timestamps_base, point).* - scratch_cell(timestamps_base, point - 1).*;
+        local mut dtr: i32 = scratch_cell(timestamps_base, point + 1).* - scratch_cell(timestamps_base, point).*;
+        scratch_cell(tangent_base, point).* = (left + right) * 64 / (dtl + dtr);
+        local mut low: i32 = left * 64 / dtl;
+        local mut high: i32 = right * 64 / dtr;
+        if (low < 0) {
+          low = 0 - low;
+        };
+        if (high < 0) {
+          high = 0 - high;
+        };
+        if (high < low) {
+          low = high;
+        };
+        if (scratch_cell(tangent_base, point).* > 2 * low) {
+          scratch_cell(tangent_base, point).* = 2 * low;
+        };
+        if (scratch_cell(tangent_base, point).* < 0 - 2 * low) {
+          scratch_cell(tangent_base, point).* = 0 - 2 * low;
+        };
+      };
+      point = point + 1;
+    };
+    local mut span: i32 = 0;
+    local mut filtered: i32 = scratch_cell(positions_base, 0).*;
+    local mut previous: i32 = scratch_cell(positions_base, 0).*;
+    local mut last_slope: i32 = 0;
+    tick = scratch_cell(timestamps_base, 0).*;
+    loop {
+      if (!(tick < scratch_cell(timestamps_base, 191).*)) { break };
+      loop {
+        if (!(scratch_cell(timestamps_base, span + 1).* <= tick)) { break };
+        span = span + 1;
+      };
+      local mut interval: i32 = scratch_cell(timestamps_base, span + 1).* - scratch_cell(timestamps_base, span).*;
+      local mut offset: i32 = (tick - scratch_cell(timestamps_base, span).*) * 64 / interval;
+      local mut t2: i32 = offset * offset / 64;
+      local mut t3: i32 = t2 * offset / 64;
+      local mut a: i32 = 2 * t3 - 3 * t2 + 64;
+      local mut b: i32 = t3 - 2 * t2 + offset;
+      local mut c: i32 = 3 * t2 - 2 * t3;
+      local mut d: i32 = t3 - t2;
+      local mut left_slope: i32 = scratch_cell(tangent_base, span).* * interval / 64;
+      local mut right_slope: i32 = scratch_cell(tangent_base, span + 1).* * interval / 64;
+      value = (a * scratch_cell(positions_base, span).* + b * left_slope + c * scratch_cell(positions_base, span + 1).* + d * right_slope) / 64;
+      filtered = (3 * filtered + value) / 4;
+      local mut slope: i32 = filtered - previous;
+      local mut acceleration: i32 = slope - last_slope;
+      digest = mix(digest, 8192 + filtered * 2 + acceleration);
+      previous = filtered;
+      last_slope = slope;
+      tick = tick + 3;
+    };
+    shaft = shaft + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

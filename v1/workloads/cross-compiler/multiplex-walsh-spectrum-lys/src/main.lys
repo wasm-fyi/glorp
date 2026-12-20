@@ -1,0 +1,113 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Decodes multiplexed instrument channels and ranks dominant Walsh coefficients over synchronized sample blocks.
+val sample_block = bytes(1024 as u32)
+val power = bytes(1024 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var instrument = 0
+  loop {
+    if ((instrument < 32) == false) { break }
+    var bin = 0
+    loop {
+      if ((bin < 256) == false) { break }
+      i32.store(power.ptr as ref, 0, ((bin) * 4) as u32)
+      bin = bin + 1
+      continue
+    }
+    var frame = 0
+    loop {
+      if ((frame < 24) == false) { break }
+      var sample = 0
+      loop {
+        if ((sample < 256) == false) { break }
+        var carriers = 0
+        var lane = 1
+        loop {
+          if ((lane <= 8) == false) { break }
+          var speaker = (instrument * 37 + frame * 11 + lane * 53) % 256
+          var code_sign = 1
+          var address = sample
+          loop {
+            if ((address > 0 && speaker > 0) == false) { break }
+            if (address % 2 == 1 && speaker % 2 == 1) {
+              code_sign = 0 - code_sign
+            }
+            address = address / 2
+            speaker = speaker / 2
+            continue
+          }
+          carriers = carriers + code_sign * (13 + lane * lane + frame % 7)
+          lane = lane + 1
+          continue
+        }
+        i32.store(sample_block.ptr as ref, carriers + (sample * 31 + instrument * 13 + frame * 17) % 61 - 30, ((sample) * 4) as u32)
+        sample = sample + 1
+        continue
+      }
+      var stride = 1
+      loop {
+        if ((stride < 256) == false) { break }
+        var group = 0
+        loop {
+          if ((group < 256) == false) { break }
+          var item = 0
+          loop {
+            if ((item < stride) == false) { break }
+            var left = group + item
+            var right = left + stride
+            var a = i32.load(sample_block.ptr as ref, ((left) * 4) as u32)
+            var b = i32.load(sample_block.ptr as ref, ((right) * 4) as u32)
+            i32.store(sample_block.ptr as ref, a + b, ((left) * 4) as u32)
+            i32.store(sample_block.ptr as ref, a - b, ((right) * 4) as u32)
+            item = item + 1
+            continue
+          }
+          group = group + stride * 2
+          continue
+        }
+        stride = stride * 2
+        continue
+      }
+      bin = 0
+      loop {
+        if ((bin < 256) == false) { break }
+        var coefficient = i32.load(sample_block.ptr as ref, ((bin) * 4) as u32)
+        if (coefficient < 0) {
+          coefficient = 0 - coefficient
+        }
+        i32.store(power.ptr as ref, i32.load(power.ptr as ref, ((bin) * 4) as u32) + coefficient, ((bin) * 4) as u32)
+        bin = bin + 1
+        continue
+      }
+      frame = frame + 1
+      continue
+    }
+    var place = 0
+    loop {
+      if ((place < 12) == false) { break }
+      var best = 0
+      bin = 1
+      loop {
+        if ((bin < 256) == false) { break }
+        if (i32.load(power.ptr as ref, ((bin) * 4) as u32) > i32.load(power.ptr as ref, ((best) * 4) as u32)) {
+          best = bin
+        }
+        bin = bin + 1
+        continue
+      }
+      digest = mix(digest, best)
+      digest = mix(digest, i32.load(power.ptr as ref, ((best) * 4) as u32))
+      i32.store(power.ptr as ref, 0, ((best) * 4) as u32)
+      place = place + 1
+      continue
+    }
+    instrument = instrument + 1
+    continue
+  }
+  digest
+}

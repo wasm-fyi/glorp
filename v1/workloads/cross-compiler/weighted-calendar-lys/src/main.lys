@@ -1,0 +1,85 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Stable sort, binary-search predecessor index, DP and optimal job reconstruction.
+val start = bytes(1536 as u32)
+val finish = bytes(1536 as u32)
+val reward = bytes(1536 as u32)
+val prev = bytes(1536 as u32)
+val optimum = bytes(1540 as u32)
+val take = bytes(1536 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var calendar = 0
+  loop {
+    if ((calendar < 60) == false) { break }
+    var i = 0
+    loop {
+      if ((i < 384) == false) { break }
+      var s = (i * 941 + (i / 17) * 53 + calendar * 829) % 4096
+      var e = s + (i * i + calendar * 23) % 127 + 1
+      var w = (i * 127 + calendar * (i % 19)) % 281 + 1
+      var j = i
+      loop {
+        if ((j > 0 && i32.load(finish.ptr as ref, ((j - 1) * 4) as u32) > e) == false) { break }
+        i32.store(finish.ptr as ref, i32.load(finish.ptr as ref, ((j - 1) * 4) as u32), ((j) * 4) as u32)
+        i32.store(reward.ptr as ref, i32.load(reward.ptr as ref, ((j - 1) * 4) as u32), ((j) * 4) as u32)
+        i32.store(start.ptr as ref, i32.load(start.ptr as ref, ((j - 1) * 4) as u32), ((j) * 4) as u32)
+        j = j - 1
+        continue
+      }
+      i32.store(finish.ptr as ref, e, ((j) * 4) as u32)
+      i32.store(reward.ptr as ref, w, ((j) * 4) as u32)
+      i32.store(start.ptr as ref, s, ((j) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    i32.store(optimum.ptr as ref, 0, ((0) * 4) as u32)
+    i = 0
+    loop {
+      if ((i < 384) == false) { break }
+      var lo = 0
+      var hi = i
+      loop {
+        if ((lo < hi) == false) { break }
+        var mid = (lo + hi) / 2
+        if (i32.load(finish.ptr as ref, ((mid) * 4) as u32) <= i32.load(start.ptr as ref, ((i) * 4) as u32)) {
+          lo = mid + 1
+        } else {
+          hi = mid
+        }
+        continue
+      }
+      i32.store(prev.ptr as ref, lo, ((i) * 4) as u32)
+      var gain = i32.load(reward.ptr as ref, ((i) * 4) as u32) + i32.load(optimum.ptr as ref, ((lo) * 4) as u32)
+      i32.store(take.ptr as ref, 0, ((i) * 4) as u32)
+      i32.store(optimum.ptr as ref, i32.load(optimum.ptr as ref, ((i) * 4) as u32), ((i + 1) * 4) as u32)
+      if (gain > i32.load(optimum.ptr as ref, ((i) * 4) as u32)) {
+        i32.store(take.ptr as ref, 1, ((i) * 4) as u32)
+        i32.store(optimum.ptr as ref, gain, ((i + 1) * 4) as u32)
+      }
+      i = i + 1
+      continue
+    }
+    i = 384
+    digest = mix(digest, i32.load(optimum.ptr as ref, ((i) * 4) as u32))
+    loop {
+      if ((i > 0) == false) { break }
+      var j = i - 1
+      if (i32.load(take.ptr as ref, ((j) * 4) as u32) != 0) {
+        digest = mix(digest, i32.load(start.ptr as ref, ((j) * 4) as u32))
+        digest = mix(digest, i32.load(finish.ptr as ref, ((j) * 4) as u32))
+        i = i32.load(prev.ptr as ref, ((j) * 4) as u32)
+      } else {
+        i = j
+      }
+      continue
+    }
+    calendar = calendar + 1
+    continue
+  }
+  digest
+}

@@ -1,0 +1,76 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Extracts an industrial floor obstruction skyline using linked interval events and a bounded height multiset.
+global mut head_at: Array<i32> = Array::<i32>::new(513);
+global mut next_event: Array<i32> = Array::<i32>::new(1537);
+global mut height_of: Array<i32> = Array::<i32>::new(1537);
+global mut population: Array<i32> = Array::<i32>::new(257);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut facility = 0;
+  while (facility < 30) {
+    let mut x = 0;
+    while (x <= 512) {
+      head_at.set(x, 0);
+      x = x + 1;
+    }
+    let mut elevation = 0;
+    while (elevation <= 256) {
+      population.set(elevation, 0);
+      elevation = elevation + 1;
+    }
+    let mut item = 0;
+    while (item < 768) {
+      let mut left = (item * 131 + (item / 29) * 17 + facility * 67) % 512;
+      let mut right = left + 2 + (item * 17 + facility * 23) % 57;
+      if (right > 512) {
+        right = 512;
+      }
+      elevation = 1 + (item * 31 + (item / 17) * 7 + facility * 43) % 256;
+      let mut open_edge = item * 2 + 1;
+      let mut close_edge = open_edge + 1;
+      next_event.set(open_edge, head_at[left]);
+      height_of.set(open_edge, elevation);
+      head_at.set(left, open_edge);
+      next_event.set(close_edge, head_at[right]);
+      height_of.set(close_edge, elevation);
+      head_at.set(right, close_edge);
+      item = item + 1;
+    }
+    x = 0;
+    let mut peak = 0;
+    let mut previous = 0;
+    let mut filled_area = 0;
+    while (x <= 512) {
+      let mut event_id = head_at[x];
+      while (event_id > 0) {
+        elevation = height_of[event_id];
+        if (event_id % 2 == 1) {
+          population.set(elevation, population[elevation] + 1);
+          if (elevation > peak) {
+            peak = elevation;
+          }
+        } else {
+          population.set(elevation, population[elevation] - 1);
+        }
+        event_id = next_event[event_id];
+      }
+      while (peak > 0 && population[peak] == 0) {
+        peak = peak - 1;
+      }
+      if (peak != previous) {
+        digest = mix(digest, x);
+        digest = mix(digest, peak);
+        previous = peak;
+      }
+      filled_area = filled_area + peak;
+      x = x + 1;
+    }
+    digest = mix(digest, filled_area);
+    facility = facility + 1;
+  }
+  return digest;
+}

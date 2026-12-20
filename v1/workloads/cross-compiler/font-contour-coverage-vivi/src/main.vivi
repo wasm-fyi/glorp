@@ -1,0 +1,113 @@
+// Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 48 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let glyph: i32 = fixture.index
+      let vertex: i32 = 0
+      while vertex < 20 {
+        let x: i32 = (18 + (((vertex * 37) + (glyph * 17)) % 29))
+        let y: i32 = (8 + (((vertex * 73) + (glyph * 23)) % 112))
+        if (vertex % 10) >= 5 {
+          x = (102 - x)
+        }
+        mem_store_i32(1048580 + 4 * (vertex), x)
+        mem_store_i32(1048660 + 4 * (vertex), y)
+        vertex = (vertex + 1)
+      }
+      let row: i32 = 0
+      while row < 64 {
+        let col: i32 = 0
+        while col < 64 {
+          mem_store_i32(1048820 + 4 * (col), 0)
+          col = (col + 1)
+        }
+        let subpixel: i32 = 0
+        while subpixel < 2 {
+          let position: i32 = ((2 * row) + subpixel)
+          let n: i32 = 0
+          vertex = 0
+          while vertex < 20 {
+            let next_vertex: i32 = (vertex + 1)
+            if (vertex % 10) == 9 {
+              next_vertex = (vertex - 9)
+            }
+            let low: i32 = vertex
+            let high: i32 = next_vertex
+            if mem_load_i32(1048660 + 4 * (low)) > mem_load_i32(1048660 + 4 * (high)) {
+              low = next_vertex
+              high = vertex
+            }
+            let y_low: i32 = mem_load_i32(1048660 + 4 * (low))
+            let y_high: i32 = mem_load_i32(1048660 + 4 * (high))
+            if (position >= y_low and position < y_high) {
+              let x_low: i32 = mem_load_i32(1048580 + 4 * (low))
+              let x_high: i32 = mem_load_i32(1048580 + 4 * (high))
+              let dy: i32 = (y_high - y_low)
+              let numerator: i32 = ((x_low * (y_high - position)) + (x_high * (position - y_low)))
+              let crossing: i32 = (numerator / dy)
+              let slot: i32 = n
+              let moving: i32 = 1
+              while (slot > 0 and moving > 0) {
+                if mem_load_i32(1048740 + 4 * ((slot - 1))) > crossing {
+                  mem_store_i32(1048740 + 4 * (slot), mem_load_i32(1048740 + 4 * ((slot - 1))))
+                  slot = (slot - 1)
+                } else {
+                  moving = 0
+                }
+              }
+              mem_store_i32(1048740 + 4 * (slot), crossing)
+              n = (n + 1)
+            }
+            vertex = (vertex + 1)
+          }
+          let pair_index: i32 = 0
+          while (pair_index + 1) < n {
+            let px: i32 = mem_load_i32(1048740 + 4 * (pair_index))
+            let stop: i32 = mem_load_i32(1048740 + 4 * ((pair_index + 1)))
+            while px < stop {
+              col = (px / 2)
+              mem_store_i32(1048820 + 4 * (col), (mem_load_i32(1048820 + 4 * (col)) + 1))
+              px = (px + 1)
+            }
+            pair_index = (pair_index + 2)
+          }
+          subpixel = (subpixel + 1)
+        }
+        col = 0
+        while col < 64 {
+          digest = mix(digest, mem_load_i32(1048820 + 4 * (col)))
+          col = (col + 1)
+        }
+        row = (row + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

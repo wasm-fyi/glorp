@@ -1,0 +1,71 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Lays out variable-width paragraphs using cubic raggedness, break penalties and line reconstruction.
+val word_width = bytes(1536 as u32)
+val break_fee = bytes(1536 as u32)
+val plan_cost = bytes(1540 as u32)
+val line_stop = bytes(1536 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var document = 0
+  loop {
+    if ((document < 40) == false) { break }
+    var words = 300 + (document * 47) % 85
+    var margin = 92 + document % 41
+    var pos = 0
+    loop {
+      if ((pos < words) == false) { break }
+      i32.store(word_width.ptr as ref, 2 + (pos * 13 + document * 7 + (pos / 11) * 19) % 19, ((pos) * 4) as u32)
+      i32.store(break_fee.ptr as ref, (pos * 19 + document * 17) % 79, ((pos) * 4) as u32)
+      pos = pos + 1
+      continue
+    }
+    i32.store(plan_cost.ptr as ref, 0, ((words) * 4) as u32)
+    pos = words
+    loop {
+      if ((pos > 0) == false) { break }
+      pos = pos - 1
+      var width = 0
+      var best = 100000000
+      var best_end = pos + 1
+      var next_pos = pos
+      loop {
+        if ((next_pos < words && width <= margin) == false) { break }
+        width = width + i32.load(word_width.ptr as ref, ((next_pos) * 4) as u32)
+        if (width <= margin) {
+          var remaining = margin - width
+          var fee = i32.load(plan_cost.ptr as ref, ((next_pos + 1) * 4) as u32)
+          if (next_pos + 1 < words) {
+            fee = fee + remaining * remaining * remaining + i32.load(break_fee.ptr as ref, ((next_pos) * 4) as u32)
+          }
+          if (fee < best) {
+            best = fee
+            best_end = next_pos + 1
+          }
+        }
+        width = width + 2
+        next_pos = next_pos + 1
+        continue
+      }
+      i32.store(plan_cost.ptr as ref, best, ((pos) * 4) as u32)
+      i32.store(line_stop.ptr as ref, best_end, ((pos) * 4) as u32)
+      continue
+    }
+    digest = mix(digest, i32.load(plan_cost.ptr as ref, ((0) * 4) as u32))
+    pos = 0
+    loop {
+      if ((pos < words) == false) { break }
+      var next_pos = i32.load(line_stop.ptr as ref, ((pos) * 4) as u32)
+      digest = mix(digest, next_pos - pos)
+      pos = next_pos
+      continue
+    }
+    document = document + 1
+    continue
+  }
+  digest
+}

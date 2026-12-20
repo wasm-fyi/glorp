@@ -1,0 +1,149 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Selects a 16-color palette with weighted mixture splitting and remaps pixels by nearest color.
+val pixels = bytes(16384 as u32)
+val weights = bytes(2048 as u32)
+val group_lo = bytes(64 as u32)
+val group_hi = bytes(64 as u32)
+val palette = bytes(64 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var frame = 0
+  loop {
+    if ((frame < 28) == false) { break }
+    var index = 0
+    loop {
+      if ((index < 512) == false) { break }
+      i32.store(weights.ptr as ref, 0, ((index) * 4) as u32)
+      index = index + 1
+      continue
+    }
+    index = 0
+    loop {
+      if ((index < 4096) == false) { break }
+      var x = index % 64
+      var y = index / 64
+      var r = (x / 9 + y / 15 + frame * 31 + index % 5) % 8
+      var g = (y / 6 + x / 11 + frame * 17 + index % 7) % 8
+      var b = (x / 11 + y / 13 + frame * 13 + index % 3) % 8
+      var packed = r * 64 + g * 8 + b
+      i32.store(pixels.ptr as ref, packed, ((index) * 4) as u32)
+      i32.store(weights.ptr as ref, i32.load(weights.ptr as ref, ((packed) * 4) as u32) + 1, ((packed) * 4) as u32)
+      index = index + 1
+      continue
+    }
+    i32.store(group_lo.ptr as ref, 0, ((0) * 4) as u32)
+    i32.store(group_hi.ptr as ref, 511, ((0) * 4) as u32)
+    var groups = 1
+    loop {
+      if ((groups < 16) == false) { break }
+      var selected = 0
+      var best = 0
+      var group_id = 0
+      loop {
+        if ((group_id < groups) == false) { break }
+        var lo = i32.load(group_lo.ptr as ref, ((group_id) * 4) as u32)
+        var hi = i32.load(group_hi.ptr as ref, ((group_id) * 4) as u32)
+        var count = 0
+        var color = lo
+        loop {
+          if ((color <= hi) == false) { break }
+          count = count + i32.load(weights.ptr as ref, ((color) * 4) as u32)
+          color = color + 1
+          continue
+        }
+        var cost = count * (hi - lo)
+        if (cost > best) {
+          best = cost
+          selected = group_id
+        }
+        group_id = group_id + 1
+        continue
+      }
+      var lo = i32.load(group_lo.ptr as ref, ((selected) * 4) as u32)
+      var hi = i32.load(group_hi.ptr as ref, ((selected) * 4) as u32)
+      var count = 0
+      var color = lo
+      loop {
+        if ((color <= hi) == false) { break }
+        count = count + i32.load(weights.ptr as ref, ((color) * 4) as u32)
+        color = color + 1
+        continue
+      }
+      color = lo
+      var left_count = i32.load(weights.ptr as ref, ((color) * 4) as u32)
+      loop {
+        if ((2 * left_count < count && color < hi - 1) == false) { break }
+        color = color + 1
+        left_count = left_count + i32.load(weights.ptr as ref, ((color) * 4) as u32)
+        continue
+      }
+      i32.store(group_hi.ptr as ref, color, ((selected) * 4) as u32)
+      i32.store(group_lo.ptr as ref, color + 1, ((groups) * 4) as u32)
+      i32.store(group_hi.ptr as ref, hi, ((groups) * 4) as u32)
+      groups = groups + 1
+      continue
+    }
+    var group_id = 0
+    loop {
+      if ((group_id < groups) == false) { break }
+      var color = i32.load(group_lo.ptr as ref, ((group_id) * 4) as u32)
+      var count = 0
+      var sr = 0
+      var sg = 0
+      var sb = 0
+      loop {
+        if ((color <= i32.load(group_hi.ptr as ref, ((group_id) * 4) as u32)) == false) { break }
+        var weight = i32.load(weights.ptr as ref, ((color) * 4) as u32)
+        count = count + weight
+        sr = sr + weight * (color / 64)
+        sg = sg + weight * ((color / 8) % 8)
+        sb = sb + weight * (color % 8)
+        color = color + 1
+        continue
+      }
+      i32.store(palette.ptr as ref, 0, ((group_id) * 4) as u32)
+      if (count > 0) {
+        i32.store(palette.ptr as ref, (sr / count) * 64 + (sg / count) * 8 + sb / count, ((group_id) * 4) as u32)
+      }
+      digest = mix(digest, i32.load(palette.ptr as ref, ((group_id) * 4) as u32))
+      group_id = group_id + 1
+      continue
+    }
+    index = 0
+    loop {
+      if ((index < 4096) == false) { break }
+      var color = i32.load(pixels.ptr as ref, ((index) * 4) as u32)
+      var r = color / 64
+      var g = (color / 8) % 8
+      var b = color % 8
+      var distance = 1000
+      var nearest = 0
+      group_id = 0
+      loop {
+        if ((group_id < groups) == false) { break }
+        color = i32.load(palette.ptr as ref, ((group_id) * 4) as u32)
+        var dr = r - color / 64
+        var dg = g - (color / 8) % 8
+        var db = b - color % 8
+        var error_value = dr * dr * 2 + dg * dg * 3 + db * db
+        if (error_value < distance) {
+          distance = error_value
+          nearest = group_id
+        }
+        group_id = group_id + 1
+        continue
+      }
+      digest = mix(digest, nearest)
+      index = index + 1
+      continue
+    }
+    frame = frame + 1
+    continue
+  }
+  digest
+}

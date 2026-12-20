@@ -1,0 +1,150 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Finds strongly connected package dependency groups using iterative post-order traversal and a compressed transpose.
+const inputs_base: u32 = 0;
+const rev_start_base: u32 = 8192;
+const reverse_next_base: u32 = 10244;
+const reverse_edge_base: u32 = 12296;
+const visited_base: u32 = 20488;
+const component_label_base: u32 = 22536;
+const vertex_stack_base: u32 = 24584;
+const edge_stack_base: u32 = 26632;
+const finish_order_base: u32 = 28680;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut repository: i32 = 0;
+  loop {
+    if (!(repository < 24)) { break };
+    local mut vertex: i32 = 0;
+    loop {
+      if (!(vertex <= 512)) { break };
+      scratch_cell(rev_start_base, vertex).* = 0;
+      vertex = vertex + 1;
+    };
+    vertex = 0;
+    loop {
+      if (!(vertex < 512)) { break };
+      scratch_cell(visited_base, vertex).* = 0;
+      scratch_cell(component_label_base, vertex).* = 0;
+      local mut j: i32 = 0;
+      loop {
+        if (!(j < 4)) { break };
+        local mut target: i32 = (vertex / 32) * 32 + (vertex * (j + 3) + j * 17 + repository * 11) % 32;
+        if (j == 3 && vertex < 480 && (vertex + repository) % 19 == 0) {
+          target = target + 32;
+        };
+        scratch_cell(inputs_base, vertex * 4 + j).* = target;
+        scratch_cell(rev_start_base, target + 1).* = scratch_cell(rev_start_base, target + 1).* + 1;
+        j = j + 1;
+      };
+      vertex = vertex + 1;
+    };
+    vertex = 0;
+    loop {
+      if (!(vertex < 512)) { break };
+      scratch_cell(rev_start_base, vertex + 1).* = scratch_cell(rev_start_base, vertex + 1).* + scratch_cell(rev_start_base, vertex).*;
+      scratch_cell(reverse_next_base, vertex).* = scratch_cell(rev_start_base, vertex).*;
+      vertex = vertex + 1;
+    };
+    local mut edge: i32 = 0;
+    loop {
+      if (!(edge < 2048)) { break };
+      local mut target: i32 = scratch_cell(inputs_base, edge).*;
+      local mut slot: i32 = scratch_cell(reverse_next_base, target).*;
+      scratch_cell(reverse_edge_base, slot).* = edge / 4;
+      scratch_cell(reverse_next_base, target).* = slot + 1;
+      edge = edge + 1;
+    };
+    local mut finished: i32 = 0;
+    local mut root: i32 = 0;
+    loop {
+      if (!(root < 512)) { break };
+      if (scratch_cell(visited_base, root).* == 0) {
+        scratch_cell(visited_base, root).* = 1;
+        scratch_cell(vertex_stack_base, 0).* = root;
+        scratch_cell(edge_stack_base, 0).* = 0;
+        local mut depth: i32 = 1;
+        loop {
+          if (!(depth > 0)) { break };
+          vertex = scratch_cell(vertex_stack_base, depth - 1).*;
+          local mut probe: i32 = scratch_cell(edge_stack_base, depth - 1).*;
+          if (probe == 4) {
+            scratch_cell(finish_order_base, finished).* = vertex;
+            finished = finished + 1;
+            depth = depth - 1;
+          } else {
+            scratch_cell(edge_stack_base, depth - 1).* = probe + 1;
+            local mut target: i32 = scratch_cell(inputs_base, vertex * 4 + probe).*;
+            if (scratch_cell(visited_base, target).* == 0) {
+              scratch_cell(visited_base, target).* = 1;
+              scratch_cell(vertex_stack_base, depth).* = target;
+              scratch_cell(edge_stack_base, depth).* = 0;
+              depth = depth + 1;
+            };
+          };
+        };
+      };
+      root = root + 1;
+    };
+    local mut group: i32 = 1;
+    loop {
+      if (!(finished > 0)) { break };
+      finished = finished - 1;
+      root = scratch_cell(finish_order_base, finished).*;
+      if (scratch_cell(component_label_base, root).* == 0) {
+        scratch_cell(component_label_base, root).* = group;
+        scratch_cell(vertex_stack_base, 0).* = root;
+        local mut depth: i32 = 1;
+        local mut size: i32 = 0;
+        local mut smallest: i32 = root;
+        loop {
+          if (!(depth > 0)) { break };
+          depth = depth - 1;
+          vertex = scratch_cell(vertex_stack_base, depth).*;
+          size = size + 1;
+          if (vertex < smallest) {
+            smallest = vertex;
+          };
+          edge = scratch_cell(rev_start_base, vertex).*;
+          local mut limit: i32 = scratch_cell(rev_start_base, vertex + 1).*;
+          loop {
+            if (!(edge < limit)) { break };
+            local mut target: i32 = scratch_cell(reverse_edge_base, edge).*;
+            if (scratch_cell(component_label_base, target).* == 0) {
+              scratch_cell(component_label_base, target).* = group;
+              scratch_cell(vertex_stack_base, depth).* = target;
+              depth = depth + 1;
+            };
+            edge = edge + 1;
+          };
+        };
+        scratch_cell(component_label_base, smallest).* = 512 + size * 1024;
+        group = group + 1;
+      };
+    };
+    vertex = 0;
+    loop {
+      if (!(vertex < 512)) { break };
+      if (scratch_cell(component_label_base, vertex).* > 512) {
+        local mut encoded: i32 = scratch_cell(component_label_base, vertex).*;
+        digest = mix(digest, vertex);
+        digest = mix(digest, encoded / 1024);
+      };
+      vertex = vertex + 1;
+    };
+    repository = repository + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

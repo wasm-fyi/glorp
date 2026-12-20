@@ -1,0 +1,36 @@
+{
+  "name": "point-grid-radius-search-motoko",
+  "description": "Uses a bucketed planar index to answer density and nearest-distance queries for survey point clouds.",
+  "category": "Cross-Compiler Suites",
+  "language": "Motoko",
+  "compiler": "moc 2.3.1 + Binaryen 130",
+  "backend_family": "motoko-moc",
+  "backend_kind": "direct",
+  "intermediate_representation": "motoko-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "point-grid-radius-search",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Motoko runtime system",
+    "version": "2.3.1",
+    "repository": "https://github.com/caffeinelabs/motoko",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mo",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "11515737"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

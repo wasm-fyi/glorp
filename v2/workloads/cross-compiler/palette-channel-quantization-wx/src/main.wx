@@ -1,0 +1,145 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Selects a 16-color palette with weighted mixture splitting and remaps pixels by nearest color.
+const pixels_base: u32 = 0;
+const weights_base: u32 = 16384;
+const group_lo_base: u32 = 18432;
+const group_hi_base: u32 = 18496;
+const palette_base: u32 = 18560;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut frame: i32 = 0;
+  loop {
+    if (!(frame < 28)) { break };
+    local mut index: i32 = 0;
+    loop {
+      if (!(index < 512)) { break };
+      scratch_cell(weights_base, index).* = 0;
+      index = index + 1;
+    };
+    index = 0;
+    loop {
+      if (!(index < 4096)) { break };
+      local mut x: i32 = index % 64;
+      local mut y: i32 = index / 64;
+      local mut r: i32 = (x / 9 + y / 15 + frame * 31 + index % 5) % 8;
+      local mut g: i32 = (y / 6 + x / 11 + frame * 17 + index % 7) % 8;
+      local mut b: i32 = (x / 11 + y / 13 + frame * 13 + index % 3) % 8;
+      local mut packed: i32 = r * 64 + g * 8 + b;
+      scratch_cell(pixels_base, index).* = packed;
+      scratch_cell(weights_base, packed).* = scratch_cell(weights_base, packed).* + 1;
+      index = index + 1;
+    };
+    scratch_cell(group_lo_base, 0).* = 0;
+    scratch_cell(group_hi_base, 0).* = 511;
+    local mut groups: i32 = 1;
+    loop {
+      if (!(groups < 16)) { break };
+      local mut selected: i32 = 0;
+      local mut best: i32 = 0;
+      local mut group_id: i32 = 0;
+      loop {
+        if (!(group_id < groups)) { break };
+        local mut lo: i32 = scratch_cell(group_lo_base, group_id).*;
+        local mut hi: i32 = scratch_cell(group_hi_base, group_id).*;
+        local mut count: i32 = 0;
+        local mut color: i32 = lo;
+        loop {
+          if (!(color <= hi)) { break };
+          count = count + scratch_cell(weights_base, color).*;
+          color = color + 1;
+        };
+        local mut cost: i32 = count * (hi - lo);
+        if (cost > best) {
+          best = cost;
+          selected = group_id;
+        };
+        group_id = group_id + 1;
+      };
+      local mut lo: i32 = scratch_cell(group_lo_base, selected).*;
+      local mut hi: i32 = scratch_cell(group_hi_base, selected).*;
+      local mut count: i32 = 0;
+      local mut color: i32 = lo;
+      loop {
+        if (!(color <= hi)) { break };
+        count = count + scratch_cell(weights_base, color).*;
+        color = color + 1;
+      };
+      color = lo;
+      local mut left_count: i32 = scratch_cell(weights_base, color).*;
+      loop {
+        if (!(2 * left_count < count && color < hi - 1)) { break };
+        color = color + 1;
+        left_count = left_count + scratch_cell(weights_base, color).*;
+      };
+      scratch_cell(group_hi_base, selected).* = color;
+      scratch_cell(group_lo_base, groups).* = color + 1;
+      scratch_cell(group_hi_base, groups).* = hi;
+      groups = groups + 1;
+    };
+    local mut group_id: i32 = 0;
+    loop {
+      if (!(group_id < groups)) { break };
+      local mut color: i32 = scratch_cell(group_lo_base, group_id).*;
+      local mut count: i32 = 0;
+      local mut sr: i32 = 0;
+      local mut sg: i32 = 0;
+      local mut sb: i32 = 0;
+      loop {
+        if (!(color <= scratch_cell(group_hi_base, group_id).*)) { break };
+        local mut weight: i32 = scratch_cell(weights_base, color).*;
+        count = count + weight;
+        sr = sr + weight * (color / 64);
+        sg = sg + weight * ((color / 8) % 8);
+        sb = sb + weight * (color % 8);
+        color = color + 1;
+      };
+      scratch_cell(palette_base, group_id).* = 0;
+      if (count > 0) {
+        scratch_cell(palette_base, group_id).* = (sr / count) * 64 + (sg / count) * 8 + sb / count;
+      };
+      digest = mix(digest, scratch_cell(palette_base, group_id).*);
+      group_id = group_id + 1;
+    };
+    index = 0;
+    loop {
+      if (!(index < 4096)) { break };
+      local mut color: i32 = scratch_cell(pixels_base, index).*;
+      local mut r: i32 = color / 64;
+      local mut g: i32 = (color / 8) % 8;
+      local mut b: i32 = color % 8;
+      local mut distance: i32 = 1000;
+      local mut nearest: i32 = 0;
+      group_id = 0;
+      loop {
+        if (!(group_id < groups)) { break };
+        color = scratch_cell(palette_base, group_id).*;
+        local mut dr: i32 = r - color / 64;
+        local mut dg: i32 = g - (color / 8) % 8;
+        local mut db: i32 = b - color % 8;
+        local mut error_value: i32 = dr * dr * 2 + dg * dg * 3 + db * db;
+        if (error_value < distance) {
+          distance = error_value;
+          nearest = group_id;
+        };
+        group_id = group_id + 1;
+      };
+      digest = mix(digest, nearest);
+      index = index + 1;
+    };
+    frame = frame + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

@@ -1,0 +1,99 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Flood-fills the air around a voxel part to distinguish exposed surfaces from sealed cavities.
+val voxels = bytes(55296 as u32)
+val accessible = bytes(55296 as u32)
+val queue = bytes(55296 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var part = 0
+  loop {
+    if ((part < 24) == false) { break }
+    var cell = 0
+    loop {
+      if ((cell < 13824) == false) { break }
+      var x = cell % 24
+      var y = (cell / 24) % 24
+      var z = cell / 576
+      var ax = x - 11
+      var ay = y - 11
+      var az = z - 11
+      var radius = ax * ax + ay * ay + az * az
+      var shell = 0
+      if (radius >= 31 + part % 11 && radius < 88 + part % 21) {
+        shell = 1
+      }
+      if ((x * 31 + y * 19 + z * 37 + part * 13) % 97 < 5 && radius < 133) {
+        shell = 1
+      }
+      if ((x + part) % 7 == 0 && (y + 2 * part) % 5 == 0) {
+        shell = 0
+      }
+      i32.store(voxels.ptr as ref, shell, ((cell) * 4) as u32)
+      i32.store(accessible.ptr as ref, 0, ((cell) * 4) as u32)
+      cell = cell + 1
+      continue
+    }
+    var read_index = 0
+    var write_index = 1
+    i32.store(accessible.ptr as ref, 1, ((0) * 4) as u32)
+    i32.store(queue.ptr as ref, 0, ((0) * 4) as u32)
+    var sides = 0
+    loop {
+      if ((read_index < write_index) == false) { break }
+      cell = i32.load(queue.ptr as ref, ((read_index) * 4) as u32)
+      var x = cell % 24
+      var y = (cell / 24) % 24
+      var z = cell / 576
+      var direction = 0
+      loop {
+        if ((direction < 6) == false) { break }
+        var neighbor = cell
+        if (direction == 0 && x > 0) {
+          neighbor = cell - 1
+        } else if (direction == 1 && x < 23) {
+          neighbor = cell + 1
+        } else if (direction == 2 && y > 0) {
+          neighbor = cell - 24
+        } else if (direction == 3 && y < 23) {
+          neighbor = cell + 24
+        } else if (direction == 4 && z > 0) {
+          neighbor = cell - 576
+        } else if (direction == 5 && z < 23) {
+          neighbor = cell + 576
+        }
+        if (i32.load(voxels.ptr as ref, ((neighbor) * 4) as u32) == 1) {
+          sides = sides + 1
+        } else if (i32.load(accessible.ptr as ref, ((neighbor) * 4) as u32) == 0) {
+          i32.store(accessible.ptr as ref, 1, ((neighbor) * 4) as u32)
+          i32.store(queue.ptr as ref, neighbor, ((write_index) * 4) as u32)
+          write_index = write_index + 1
+        }
+        direction = direction + 1
+        continue
+      }
+      read_index = read_index + 1
+      continue
+    }
+    var enclosed = 0
+    cell = 0
+    loop {
+      if ((cell < 13824) == false) { break }
+      if (i32.load(voxels.ptr as ref, ((cell) * 4) as u32) == 0 && i32.load(accessible.ptr as ref, ((cell) * 4) as u32) == 0) {
+        enclosed = enclosed + 1
+      }
+      cell = cell + 1
+      continue
+    }
+    digest = mix(digest, sides)
+    digest = mix(digest, write_index)
+    digest = mix(digest, enclosed)
+    part = part + 1
+    continue
+  }
+  digest
+}

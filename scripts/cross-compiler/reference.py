@@ -665,6 +665,470 @@ def road_boundary_hull():
         yield abs(sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(hull, hull[1:] + hull[:1])))
 
 
+def elevation_water_retention():
+    width, height = 56, 32
+    for storm in range(16):
+        terrain = [30 + (37 * x + 19 * y + 31 * storm) % 35
+                   + (19 * (x // 7) * (y // 5) + 13 * storm) % 107
+                   for y in range(height) for x in range(width)]
+        levels = [1000] * len(terrain)
+        queue = []
+        for cell, land in enumerate(terrain):
+            y, x = divmod(cell, width)
+            if x in (0, width - 1) or y in (0, height - 1):
+                levels[cell] = land
+                heappush(queue, (land, cell))
+        while queue:
+            spill, cell = heappop(queue)
+            if spill != levels[cell]:
+                continue
+            y, x = divmod(cell, width)
+            for i, j in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                if 0 <= i < width and 0 <= j < height:
+                    adjacent = j * width + i
+                    proposal = max(spill, terrain[adjacent])
+                    if proposal < levels[adjacent]:
+                        levels[adjacent] = proposal
+                        heappush(queue, (proposal, adjacent))
+        yield from (level - land for level, land in zip(levels, terrain))
+
+
+def catalog_heavy_hitters():
+    from collections import Counter
+    for market in range(24):
+        exact = Counter()
+        for order in range(19200):
+            channel = (31 * order + 9 * (order // 41) + 11 * market) % 89
+            if channel < 35:
+                sku = (11 * market + 79 * (channel % 3)) % 8192
+            elif channel < 51:
+                sku = (13 * market + 7 * (channel % 5)) % 8192
+            else:
+                sku = (83 * order + 31 * (order // 91) + 37 * market) % 8192
+            exact[sku] += 1
+        for sku, count in sorted(exact.items()):
+            if count > 1200:
+                yield sku
+                yield count
+        yield market
+
+
+def multiplex_walsh_spectrum():
+    def walsh(values):
+        if len(values) == 1:
+            return values
+        even = walsh(values[::2])
+        odd = walsh(values[1::2])
+        return [out for a, b in zip(even, odd) for out in (a + b, a - b)]
+
+    for instrument in range(32):
+        power = [0] * 256
+        for frame in range(24):
+            carriers = [((37 * instrument + 11 * frame + 53 * lane) % 256, 13 + lane ** 2 + frame % 7)
+                        for lane in range(1, 9)]
+            noise = [(31 * sample + 13 * instrument + 17 * frame) % 61 - 30
+                     for sample in range(256)]
+            coefficients = walsh(noise)
+            for bin_id, amplitude in carriers:
+                coefficients[bin_id] += 256 * amplitude
+            for bin_id, coefficient in enumerate(coefficients):
+                power[bin_id] += abs(coefficient)
+        for bin_id in sorted(range(256), key=lambda bin_id: (-power[bin_id], bin_id))[:12]:
+            yield bin_id
+            yield power[bin_id]
+
+
+def spares_package_planning():
+    for center in range(28):
+        plans = {0: (0, ())}
+        for pack_kind in range(5):
+            size = 11 + (23 * pack_kind + 7 * center) % 43
+            fee = size * (4 + pack_kind) + (31 * center + 19 * pack_kind) % 53
+            stock = 6 + (17 * center + 23 * pack_kind) % 12
+            expanded = {}
+            for units, (cost, purchase) in plans.items():
+                for count in range(min(stock, (768 - units) // size) + 1):
+                    target = units + size * count
+                    candidate = (cost + count * fee, (count,) + purchase)
+                    if target not in expanded or candidate < expanded[target]:
+                        expanded[target] = candidate
+            plans = expanded
+        for index in range(80):
+            requested = 60 + (17 * index + 13 * center) % 654
+            found = min((plans[units][0] + 13 * (units - requested), units)
+                        for units in range(requested, requested + 25) if units in plans)
+            yield from found
+            yield from plans[found[1]][1]
+
+
+def paragraph_line_breaking():
+    for document in range(40):
+        count = 300 + 47 * document % 85
+        margin = 92 + document % 41
+        words = [2 + (13 * pos + 7 * document + 19 * (pos // 11)) % 19 for pos in range(count)]
+        fees = [(19 * pos + 17 * document) % 79 for pos in range(count)]
+
+        @lru_cache(None)
+        def solve(start):
+            if start == count:
+                return 0, ()
+            width = -2
+            best = (100_000_000, ())
+            for stop in range(start, count):
+                width += 2 + words[stop]
+                if width > margin:
+                    break
+                rest, plan = solve(stop + 1)
+                score = rest + ((margin - width) ** 3 + fees[stop] if stop + 1 < count else 0)
+                if score < best[0]:
+                    best = score, (stop + 1 - start,) + plan
+            return best
+
+        cost, lines = solve(0)
+        yield cost
+        yield from lines
+
+
+def dependency_cycle_index():
+    for repository in range(24):
+        graph = []
+        for vertex in range(512):
+            graph.append([(vertex // 32) * 32 + (vertex * (j + 3) + 17 * j + 11 * repository) % 32
+                          + (32 if j == 3 and vertex < 480 and (vertex + repository) % 19 == 0 else 0)
+                          for j in range(4)])
+
+        stack = []
+        active = set()
+        discovery = {}
+        groups = []
+
+        def visit(vertex):
+            discovery[vertex] = low = len(discovery)
+            stack.append(vertex)
+            active.add(vertex)
+            for neighbor in graph[vertex]:
+                if neighbor not in discovery:
+                    reachable = visit(neighbor)
+                    low = min(low, reachable)
+                elif neighbor in active:
+                    low = min(low, discovery[neighbor])
+            if low == discovery[vertex]:
+                component = []
+                while True:
+                    last = stack.pop()
+                    active.remove(last)
+                    component.append(last)
+                    if last == vertex:
+                        break
+                groups.append((min(component), len(component)))
+            return low
+
+        for vertex in range(512):
+            if vertex not in discovery:
+                visit(vertex)
+        for first, size in sorted(groups):
+            yield first
+            yield size
+
+
+def snapshot_merge_reconcile():
+    for shard in range(32):
+        state = {}
+        for replica in range(3):
+            key = 0
+            for index in range(1024):
+                key += (29 * index + 13 * shard + 7 * replica) % 4
+                revision = 1 + (17 * key + 37 * index + 13 * shard + 23 * replica) % 213
+                entry = (13 * key + 19 * index + 31 * replica) % 107
+                if (key + 7 * replica + index) % 11 == 0:
+                    entry = 0
+                if key not in state or revision >= state[key][0]:
+                    state[key] = revision, entry
+        for key, (revision, entry) in sorted(state.items()):
+            if entry:
+                yield key
+                yield 113 * revision + entry
+        yield shard
+
+
+def point_grid_radius_search():
+    for survey in range(28):
+        points = [((109 * point + 43 * (point // 37) * survey + 71 * survey) % 1024,
+                   (157 * point + 31 * (point // 19) + 37 * survey) % 1024)
+                  for point in range(1, 2049)]
+        for request in range(160):
+            x = (71 * request + 37 * (request // 11) * survey + 17 * survey) % 1024
+            y = (193 * request + 47 * (request // 17) + 53 * survey) % 1024
+            threshold = (14 + (13 * request + 17 * survey) % 119) ** 2
+            matching = [d for a, b in points if (d := (x - a) ** 2 + (y - b) ** 2) <= threshold]
+            yield len(matching)
+            yield min(matching, default=threshold + 1)
+
+
+def facility_skyline_envelope():
+    for facility in range(30):
+        obstruction = [0] * 513
+        for item in range(768):
+            left = (131 * item + 17 * (item // 29) + 67 * facility) % 512
+            right = min(512, left + 2 + (17 * item + 23 * facility) % 57)
+            height = 1 + (31 * item + 7 * (item // 17) + 43 * facility) % 256
+            for x in range(left, right):
+                obstruction[x] = max(obstruction[x], height)
+        last = 0
+        for x, height in enumerate(obstruction):
+            if height != last:
+                yield x
+                yield height
+            last = height
+        yield sum(obstruction)
+
+
+def kinematic_trajectory_resample():
+    from bisect import bisect_right
+    from itertools import accumulate
+
+    def quot(value, divisor):
+        return value // divisor if value >= 0 else -(-value // divisor)
+
+    for shaft in range(36):
+        time = list(accumulate(4 + (41 * point + 29 * shaft + 11 * (point // 17)) % 17 for point in range(192)))
+        position = [2048 + value for value in accumulate((17 * point + 31 * shaft + 7 * (point // 23)) % 71 - 30
+                                                         for point in range(192))]
+        changes = [b - a for a, b in zip(position, position[1:])]
+        intervals = [b - a for a, b in zip(time, time[1:])]
+        tangents = [0]
+        for left, right, elapsed, next_elapsed in zip(changes, changes[1:], intervals, intervals[1:]):
+            limit = 2 * min(abs(quot(64 * left, elapsed)), abs(quot(64 * right, next_elapsed)))
+            guess = quot(64 * (left + right), elapsed + next_elapsed) if left * right > 0 else 0
+            tangents.append(max(-limit, min(limit, guess)))
+        tangents.append(0)
+        filtered = position[0]
+        rate = 0
+        for tick in range(time[0], time[-1], 3):
+            i = bisect_right(time, tick) - 1
+            elapsed = intervals[i]
+            t = 64 * (tick - time[i]) // elapsed
+            square = t ** 2 // 64
+            cube = square * t // 64
+            coefficients = (64 - 3 * square + 2 * cube, t - 2 * square + cube,
+                            3 * square - 2 * cube, cube - square)
+            values = (position[i], quot(tangents[i] * elapsed, 64),
+                      position[i + 1], quot(tangents[i + 1] * elapsed, 64))
+            sample = quot(sum(a * b for a, b in zip(coefficients, values)), 64)
+            new_filtered = quot(3 * filtered + sample, 4)
+            new_rate = new_filtered - filtered
+            yield 8192 + 2 * new_filtered + new_rate - rate
+            filtered, rate = new_filtered, new_rate
+
+
+def mesh_polygon_clip():
+    from fractions import Fraction
+    for tile in range(28):
+        for triangle in range(576):
+            polygon = [((173 * triangle + (triangle // 17) * i * 31 + 13 * tile + 137 * i) % 384,
+                        (131 * triangle + (triangle // 19) * i * 17 + 43 * tile + 163 * i) % 384)
+                       for i in range(3)]
+            for axis, cutoff, sign in ((0, 64, 1), (1, 64, 1), (0, 320, -1), (1, 320, -1)):
+                edge = []
+                for a, b in zip(polygon[-1:] + polygon[:-1], polygon):
+                    inside_a = sign * (a[axis] - cutoff) >= 0
+                    inside_b = sign * (b[axis] - cutoff) >= 0
+                    if inside_a != inside_b:
+                        orthogonal = 1 - axis
+                        ratio = Fraction(cutoff - a[axis], b[axis] - a[axis])
+                        value = a[orthogonal] + int(ratio * (b[orthogonal] - a[orthogonal]))
+                        edge.append((cutoff, value) if axis == 0 else (value, cutoff))
+                    if inside_b:
+                        edge.append(b)
+                polygon = edge
+            yield len(polygon)
+            yield abs(sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(polygon, polygon[1:] + polygon[:1])))
+
+
+def crew_skill_cover():
+    for project in range(48):
+        scores = {0: 0}
+        for worker in range(57):
+            skills = (53 * worker + 31 * project + 173 * (worker // 11)) % 512
+            charge = 31 + (71 * worker + 13 * project + 19 * (worker // 5)) % 877
+            for covered, cost in list(scores.items()):
+                merged = covered | skills
+                scores[merged] = min(scores.get(merged, 20000), cost + charge)
+        for need in range(512):
+            yield min((cost for mask, cost in scores.items() if mask & need == need), default=20000)
+
+
+def exchange_call_auction():
+    for auction in range(32):
+        orders = [((37 * order + 31 * (order // 17) + 41 * auction) % 2,
+                   60 + (59 * order + 73 * (order // 37) * auction + 19 * auction) % 137,
+                   1 + (71 * order + 31 * auction + 37 * (order // 13)) % 105)
+                  for order in range(1536)]
+        candidates = []
+        for limit in range(256):
+            ask = sum(shares for side, price, shares in orders if not side and price <= limit)
+            bid = sum(shares for side, price, shares in orders if side and price >= limit)
+            candidates.append((-min(ask, bid), abs(ask - bid), abs(limit - (119 + auction % 16)), limit))
+        negative, _, _, clearing = min(candidates)
+        matches = [-negative, -negative]
+        yield clearing
+        yield -negative
+        for order, (side, price, shares) in enumerate(orders):
+            eligible = price >= clearing if side else price <= clearing
+            if eligible and matches[side]:
+                filled = min(matches[side], shares)
+                matches[side] -= filled
+                yield order
+                yield filled
+
+
+def constraint_color_batching():
+    from itertools import count
+    for scene in range(32):
+        slots = [set() for _ in range(1536)]
+        for edge in range(1536):
+            first = (71 * edge + 47 * (edge // 11) + 29 * scene) % 1536
+            second = (first + 1 + (31 * edge + 17 * scene) % 53) % 1536
+            conflicts = slots[first] | slots[second]
+            selected = next(color for color in count() if color not in conflicts)
+            slots[first].add(selected)
+            slots[second].add(selected)
+            yield selected
+
+
+def telemetry_range_envelope():
+    for station in range(28):
+        samples = [(113 * pos + 73 * (pos // 31) + 19 * station) % 2048 for pos in range(2048)]
+        for operation in range(4096):
+            if operation % 3 == 0:
+                pos = (73 * operation + 19 * station) % 2048
+                samples[pos] = (29 * operation + 131 * station + 337 * (operation // 13)) % 2048
+            else:
+                left = (79 * operation + 89 * station + 189 * (operation // 17)) % 1976
+                window = samples[left:left + 2 + (13 * operation + 17 * station) % 71]
+                yield max(window)
+                yield min(window)
+
+
+def palette_channel_quantization():
+    from collections import Counter
+    from itertools import accumulate
+
+    def rgb(value):
+        return value // 64, value // 8 % 8, value % 8
+
+    for frame in range(28):
+        image = []
+        for index in range(4096):
+            y, x = divmod(index, 64)
+            r = (x // 9 + y // 15 + 31 * frame + index % 5) % 8
+            g = (y // 6 + x // 11 + 17 * frame + index % 7) % 8
+            b = (x // 11 + y // 13 + 13 * frame + index % 3) % 8
+            image.append(64 * r + 8 * g + b)
+        hits = Counter(image)
+        running = [0] + list(accumulate(hits[i] for i in range(512)))
+        groups = [(0, 511)]
+        while len(groups) < 16:
+            group = max(range(len(groups)), key=lambda i: (running[groups[i][1] + 1] - running[groups[i][0]])
+                        * (groups[i][1] - groups[i][0]))
+            lo, hi = groups[group]
+            threshold = running[hi + 1] - running[lo]
+            cut = next((value for value in range(lo, hi - 1)
+                        if 2 * (running[value + 1] - running[lo]) >= threshold), hi - 1)
+            groups[group] = lo, cut
+            groups.append((cut + 1, hi))
+        palette = []
+        for lo, hi in groups:
+            included = [rgb(value) for value in range(lo, hi + 1) for _ in range(hits[value])]
+            averages = tuple(sum(channel) // len(included) for channel in zip(*included)) if included else (0, 0, 0)
+            palette.append(averages)
+            yield 64 * averages[0] + 8 * averages[1] + averages[2]
+        lookup = []
+        for value in range(512):
+            channels = rgb(value)
+            lookup.append(min(range(16), key=lambda i: sum(weight * (a - b) ** 2
+                                                           for weight, a, b in zip((2, 3, 1), channels, palette[i]))))
+        yield from (lookup[pixel] for pixel in image)
+
+
+def packet_gap_reassembly():
+    for stream in range(32):
+        delivered = 0
+        duplicates = 0
+        available = set()
+        for fragment in ((73 * item + 31 * stream) % 256 for item in range(256)):
+            start = 16 * fragment
+            end = min(4096, start + 16 + (17 * fragment + 13 * stream) % 27)
+            new = set(range(start, end))
+            duplicates += len(available & new)
+            available |= new
+            previous = delivered
+            while delivered in available:
+                yield (193 * delivered + 173 * (delivered // 19) + 13 * stream) % 251
+                delivered += 1
+            yield delivered - previous
+        yield delivered
+        yield duplicates
+
+
+def voxel_interior_surface():
+    for part in range(24):
+        occupied = set()
+        for z in range(24):
+            for y in range(24):
+                for x in range(24):
+                    radius = (x - 11) ** 2 + (y - 11) ** 2 + (z - 11) ** 2
+                    shell = 31 + part % 11 <= radius < 88 + part % 21
+                    noisy = (31 * x + 19 * y + 37 * z + 13 * part) % 97 < 5 and radius < 133
+                    channel = (x + part) % 7 == 0 and (y + 2 * part) % 5 == 0
+                    if (shell or noisy) and not channel:
+                        occupied.add((x, y, z))
+        exterior = {(0, 0, 0)}
+        queue = [(0, 0, 0)]
+        boundary = 0
+        for x, y, z in queue:
+            for point in ((x - 1, y, z), (x + 1, y, z), (x, y - 1, z),
+                          (x, y + 1, z), (x, y, z - 1), (x, y, z + 1)):
+                if point in occupied:
+                    boundary += 1
+                elif point not in exterior and all(0 <= axis < 24 for axis in point):
+                    exterior.add(point)
+                    queue.append(point)
+        yield boundary
+        yield len(exterior)
+        yield 24 ** 3 - len(exterior) - len(occupied)
+
+
+def fleet_charge_planning():
+    for route in range(32):
+        cap = 30 + route % 11
+        energy = [2 + (17 * i + 11 * route + 23 * (i // 9)) % 13 for i in range(192)]
+        prices = [3 + (31 * i + 23 * route + 17 * (i // 11)) % 113 for i in range(192)]
+        best = [0] + [1_000_000] * cap
+        for consumption, price in zip(energy, prices):
+            cost = 1_000_000
+            next_best = [1_000_000] * (cap + 1)
+            for current in range(cap + 1):
+                cost = min(cost + price, best[current])
+                if current >= consumption:
+                    next_best[current - consumption] = cost
+            best = next_best
+        yield min(best)
+
+
+def render_pass_dependencies():
+    for scene in range(32):
+        ready = [0]
+        elapsed = lambda i: 1 + (19 * i + 31 * (i // 17) + 13 * scene) % 57
+        for pass_id in range(1, 1024):
+            count = 1 + (31 * pass_id + 11 * scene) % 3
+            requirements = [(pass_id * (19 + j) + scene * (13 + 19 * j)
+                             + 11 * (pass_id // 31)) % pass_id for j in range(count)]
+            ready.append(max(ready[producer] + elapsed(producer) for producer in requirements))
+        yield from ready
+        yield len(ready)
+
+
 if __name__ == '__main__':
     import sys
     sys.setrecursionlimit(4000)
@@ -674,5 +1138,10 @@ if __name__ == '__main__':
               sensor_viterbi, room_sweep_allocation, tile_haar_denoise, inventory_quantiles,
               timetable_min_plus, label_collation_trie, antenna_beam_calibration, font_contour_coverage,
               sparse_normal_projection, scan_adaptive_threshold, floorplan_box_sweep, device_bin_assignment,
-              rainflow_fatigue, telemetry_rice_coder, rolling_origin_regression, road_boundary_hull)
+              rainflow_fatigue, telemetry_rice_coder, rolling_origin_regression, road_boundary_hull,
+              elevation_water_retention, catalog_heavy_hitters, multiplex_walsh_spectrum, spares_package_planning,
+              paragraph_line_breaking, dependency_cycle_index, snapshot_merge_reconcile, point_grid_radius_search,
+              facility_skyline_envelope, kinematic_trajectory_resample, mesh_polygon_clip, crew_skill_cover,
+              exchange_call_auction, constraint_color_batching, telemetry_range_envelope, palette_channel_quantization,
+              packet_gap_reassembly, voxel_interior_surface, fleet_charge_planning, render_pass_dependencies)
     print(json.dumps({fn.__name__.replace('_', '-'): str(checksum(fn())) for fn in models}, indent=2))

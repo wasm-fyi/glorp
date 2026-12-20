@@ -1,0 +1,101 @@
+// Stable radix ordering and parcel weight reconciliation across 24 distribution centers.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 24 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let depot: i32 = fixture.index
+      let i: i32 = 0
+      while i < 2048 {
+        let destination: i32 = ((((i * i) + (depot * 13)) + ((i / 19) * 17)) % 113)
+        let service: i32 = ((((i * 13) + (depot * 7)) + (i / 37)) % 6)
+        mem_store_i32(1048580 + 4 * (i), ((128 * service) + destination))
+        mem_store_i32(1056772 + 4 * (i), (((((i * 31) + ((i / 13) * 17)) + (depot * 13)) % 983) + 17))
+        i = (i + 1)
+      }
+      let radix: i32 = 1
+      while radix <= 32 {
+        let bucket: i32 = 0
+        while bucket < 32 {
+          mem_store_i32(1081348 + 4 * (bucket), 0)
+          bucket = (bucket + 1)
+        }
+        i = 0
+        while i < 2048 {
+          let pass_key: i32 = mem_load_i32(1048580 + 4 * (i))
+          bucket = ((pass_key / radix) % 32)
+          mem_store_i32(1081348 + 4 * (bucket), (mem_load_i32(1081348 + 4 * (bucket)) + 1))
+          i = (i + 1)
+        }
+        bucket = 0
+        let offset: i32 = 0
+        while bucket < 32 {
+          let count: i32 = mem_load_i32(1081348 + 4 * (bucket))
+          mem_store_i32(1081348 + 4 * (bucket), offset)
+          offset = (offset + count)
+          bucket = (bucket + 1)
+        }
+        i = 0
+        while i < 2048 {
+          let pass_key_2: i32 = mem_load_i32(1048580 + 4 * (i))
+          bucket = ((pass_key_2 / radix) % 32)
+          offset = mem_load_i32(1081348 + 4 * (bucket))
+          mem_store_i32(1064964 + 4 * (offset), mem_load_i32(1048580 + 4 * (i)))
+          mem_store_i32(1073156 + 4 * (offset), mem_load_i32(1056772 + 4 * (i)))
+          mem_store_i32(1081348 + 4 * (bucket), (offset + 1))
+          i = (i + 1)
+        }
+        i = 0
+        while i < 2048 {
+          mem_store_i32(1048580 + 4 * (i), mem_load_i32(1064964 + 4 * (i)))
+          mem_store_i32(1056772 + 4 * (i), mem_load_i32(1073156 + 4 * (i)))
+          i = (i + 1)
+        }
+        radix = (radix * 32)
+      }
+      let weight: i32 = 0
+      let prev: i32 = mem_load_i32(1048580 + 4 * (0))
+      i = 0
+      while i < 2048 {
+        let key: i32 = mem_load_i32(1048580 + 4 * (i))
+        if key != prev {
+          digest = mix(digest, prev)
+          digest = mix(digest, weight)
+          weight = 0
+          prev = key
+        }
+        weight = (weight + mem_load_i32(1056772 + 4 * (i)))
+        digest = mix(digest, mem_load_i32(1056772 + 4 * (i)))
+        i = (i + 1)
+      }
+      digest = mix(digest, prev)
+      digest = mix(digest, weight)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

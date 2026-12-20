@@ -1,0 +1,85 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Schedules conflicting simulation constraints into independent update batches using greedy incidence coloring.
+incident: ptr i32 = 0
+incidence_next: ptr i32 = 1536
+incidence_item: ptr i32 = 4608
+forbidden: ptr i32 = 7680
+batch_color: ptr i32 = 7808
+benchmark: fn () i32 {
+  digest: i32 = 0
+  scene: i32 = 0
+  node_id: i32 = 0
+  color: i32 = 0
+  edge: i32 = 0
+  first: i32 = 0
+  second: i32 = 0
+  side_id: i32 = 0
+  item: i32 = 0
+  prev: i32 = 0
+  base: i32 = 0
+  digest = 17
+  scene = 0
+  loop {
+    if ((scene < 32) == 0) break
+    node_id = 0
+    loop {
+      if ((node_id < 1536) == 0) break
+      incident[node_id] = 0
+      node_id = node_id + 1
+    }
+    color = 0
+    loop {
+      if ((color < 128) == 0) break
+      forbidden[color] = 0
+      color = color + 1
+    }
+    edge = 0
+    loop {
+      if ((edge < 1536) == 0) break
+      first = (edge * 71 + (edge / 11) * 47 + scene * 29) % 1536
+      second = (first + 1 + (edge * 31 + scene * 17) % 53) % 1536
+      side_id = 0
+      loop {
+        if ((side_id < 2) == 0) break
+        node_id = first
+        if (side_id == 1) {
+          node_id = second
+        }
+        item = incident[node_id]
+        loop {
+          if ((item > 0) == 0) break
+          prev = incidence_item[item - 1]
+          color = batch_color[prev]
+          forbidden[color] = edge + 1
+          item = incidence_next[item - 1]
+        }
+        side_id = side_id + 1
+      }
+      color = 0
+      loop {
+        if ((forbidden[color] == edge + 1) == 0) break
+        color = color + 1
+      }
+      batch_color[edge] = color
+      base = 2 * edge
+      incidence_item[base] = edge
+      incidence_item[base + 1] = edge
+      incidence_next[base] = incident[first]
+      incidence_next[base + 1] = incident[second]
+      incident[first] = base + 1
+      incident[second] = base + 2
+      digest = mix(digest, color)
+      edge = edge + 1
+    }
+    scene = scene + 1
+  }
+  return digest
+}
+
+export benchmark

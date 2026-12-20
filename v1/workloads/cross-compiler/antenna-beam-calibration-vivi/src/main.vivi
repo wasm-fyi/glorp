@@ -1,0 +1,85 @@
+// Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 20 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let sweep_group: i32 = fixture.index
+      let cell: i32 = 0
+      while cell < 288 {
+        mem_store_i32(1049732 + 4 * (cell), (900 + ((((cell * 193) + ((cell / 19) * 37)) + (sweep_group * 79)) % 2800)))
+        mem_store_i32(1050884 + 4 * (cell), (15 + (((cell * 11) + sweep_group) % 8)))
+        mem_store_i32(1048580 + 4 * (cell), 0)
+        cell = (cell + 1)
+      }
+      let pass_id: i32 = 0
+      while pass_id < 40 {
+        cell = 0
+        while cell < 288 {
+          let residual: i32 = (32 * mem_load_i32(1049732 + 4 * (cell)))
+          if (cell % 24) > 0 {
+            residual = (residual + (2 * mem_load_i32(1048580 + 4 * ((cell - 1)))))
+          }
+          if (cell % 24) < 23 {
+            residual = (residual + mem_load_i32(1048580 + 4 * ((cell + 1))))
+          }
+          if cell >= 24 {
+            residual = (residual + (3 * mem_load_i32(1048580 + 4 * ((cell - 24)))))
+          }
+          if cell < 264 {
+            residual = (residual + (2 * mem_load_i32(1048580 + 4 * ((cell + 24)))))
+          }
+          let coefficient: i32 = mem_load_i32(1050884 + 4 * (cell))
+          mem_store_i32(1048580 + 4 * (cell), (residual / coefficient))
+          cell = (cell + 1)
+        }
+        pass_id = (pass_id + 1)
+      }
+      cell = 0
+      while cell < 288 {
+        let residual_2: i32 = (32 * mem_load_i32(1049732 + 4 * (cell)))
+        if (cell % 24) > 0 {
+          residual_2 = (residual_2 + (2 * mem_load_i32(1048580 + 4 * ((cell - 1)))))
+        }
+        if (cell % 24) < 23 {
+          residual_2 = (residual_2 + mem_load_i32(1048580 + 4 * ((cell + 1))))
+        }
+        if cell >= 24 {
+          residual_2 = (residual_2 + (3 * mem_load_i32(1048580 + 4 * ((cell - 24)))))
+        }
+        if cell < 264 {
+          residual_2 = (residual_2 + (2 * mem_load_i32(1048580 + 4 * ((cell + 24)))))
+        }
+        digest = mix(digest, mem_load_i32(1048580 + 4 * (cell)))
+        digest = mix(digest, ((residual_2 - (mem_load_i32(1050884 + 4 * (cell)) * mem_load_i32(1048580 + 4 * (cell)))) + 256))
+        cell = (cell + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

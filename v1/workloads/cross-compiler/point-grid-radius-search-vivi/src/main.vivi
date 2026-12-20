@@ -1,0 +1,101 @@
+// Uses a bucketed planar index to answer density and nearest-distance queries for survey point clouds.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 28 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let survey: i32 = fixture.index
+      let slot: i32 = 0
+      while slot < 256 {
+        mem_store_i32(1048580 + 4 * (slot), 0)
+        slot = (slot + 1)
+      }
+      let entity_id: i32 = 1
+      while entity_id <= 2048 {
+        let x: i32 = ((((entity_id * 109) + (((entity_id / 37) * survey) * 43)) + (survey * 71)) % 1024)
+        let y: i32 = ((((entity_id * 157) + ((entity_id / 19) * 31)) + (survey * 37)) % 1024)
+        slot = (((y / 64) * 16) + (x / 64))
+        mem_store_i32(1057800 + 4 * (entity_id), x)
+        mem_store_i32(1065996 + 4 * (entity_id), y)
+        mem_store_i32(1049604 + 4 * (entity_id), mem_load_i32(1048580 + 4 * (slot)))
+        mem_store_i32(1048580 + 4 * (slot), entity_id)
+        entity_id = (entity_id + 1)
+      }
+      let request: i32 = 0
+      while request < 160 {
+        let x_2: i32 = ((((request * 71) + (((request / 11) * survey) * 37)) + (survey * 17)) % 1024)
+        let y_2: i32 = ((((request * 193) + ((request / 17) * 47)) + (survey * 53)) % 1024)
+        let radius: i32 = (14 + (((request * 13) + (survey * 17)) % 119))
+        let cutoff: i32 = (radius * radius)
+        let closest: i32 = (cutoff + 1)
+        let count: i32 = 0
+        let low_y: i32 = 0
+        let high_y: i32 = 15
+        let low_x: i32 = 0
+        let high_x: i32 = 15
+        if x_2 >= radius {
+          low_x = ((x_2 - radius) / 64)
+        }
+        if y_2 >= radius {
+          low_y = ((y_2 - radius) / 64)
+        }
+        if (x_2 + radius) < 1024 {
+          high_x = ((x_2 + radius) / 64)
+        }
+        if (y_2 + radius) < 1024 {
+          high_y = ((y_2 + radius) / 64)
+        }
+        let box_y: i32 = low_y
+        while box_y <= high_y {
+          let box_x: i32 = low_x
+          while box_x <= high_x {
+            entity_id = mem_load_i32(1048580 + 4 * (((16 * box_y) + box_x)))
+            while entity_id > 0 {
+              let dx: i32 = (x_2 - mem_load_i32(1057800 + 4 * (entity_id)))
+              let dy: i32 = (y_2 - mem_load_i32(1065996 + 4 * (entity_id)))
+              let distance: i32 = ((dx * dx) + (dy * dy))
+              if distance <= cutoff {
+                count = (count + 1)
+                if distance < closest {
+                  closest = distance
+                }
+              }
+              entity_id = mem_load_i32(1049604 + 4 * (entity_id))
+            }
+            box_x = (box_x + 1)
+          }
+          box_y = (box_y + 1)
+        }
+        digest = mix(digest, count)
+        digest = mix(digest, closest)
+        request = (request + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

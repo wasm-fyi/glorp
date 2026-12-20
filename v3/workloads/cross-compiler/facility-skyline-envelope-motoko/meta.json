@@ -1,0 +1,36 @@
+{
+  "name": "facility-skyline-envelope-motoko",
+  "description": "Extracts an industrial floor obstruction skyline using linked interval events and a bounded height multiset.",
+  "category": "Cross-Compiler Suites",
+  "language": "Motoko",
+  "compiler": "moc 2.3.1 + Binaryen 130",
+  "backend_family": "motoko-moc",
+  "backend_kind": "direct",
+  "intermediate_representation": "motoko-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "facility-skyline-envelope",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Motoko runtime system",
+    "version": "2.3.1",
+    "repository": "https://github.com/caffeinelabs/motoko",
+    "license": "Apache-2.0"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "memory64"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.mo",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "4207302"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

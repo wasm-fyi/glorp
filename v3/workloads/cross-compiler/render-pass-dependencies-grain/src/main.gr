@@ -1,0 +1,79 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Resolves render-pass prerequisites into execution order and computes the resource graph critical path.
+let consumers = Array.make(3072, 0)
+let edge_next = Array.make(3072, 0)
+let head_out = Array.make(1024, 0)
+let indegree = Array.make(1024, 0)
+let earliest = Array.make(1024, 0)
+let durations = Array.make(1024, 0)
+let pending = Array.make(1024, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut scene = 0
+  while (scene < 32) {
+    let mut pass_id = 0
+    while (pass_id < 1024) {
+      Array.set(pass_id, 0, head_out)
+      Array.set(pass_id, 0, indegree)
+      Array.set(pass_id, 0, earliest)
+      Array.set(pass_id, 1 + (pass_id * 19 + quot(pass_id, 17) * 31 + scene * 13) % 57, durations)
+      pass_id = pass_id + 1
+    }
+    let mut edge = 0
+    pass_id = 1
+    while (pass_id < 1024) {
+      let mut count = 1 + (pass_id * 31 + scene * 11) % 3
+      let mut j = 0
+      while (j < count) {
+        let mut producer = (pass_id * (19 + j) + scene * (13 + j * 19) + quot(pass_id, 31) * 11) % pass_id
+        Array.set(edge, pass_id, consumers)
+        Array.set(edge, head_out[producer], edge_next)
+        Array.set(producer, edge + 1, head_out)
+        Array.set(pass_id, indegree[pass_id] + 1, indegree)
+        edge = edge + 1
+        j = j + 1
+      }
+      pass_id = pass_id + 1
+    }
+    let mut read_index = 0
+    let mut write_index = 1
+    Array.set(0, 0, pending)
+    while (read_index < write_index) {
+      pass_id = pending[read_index]
+      edge = head_out[pass_id]
+      let mut finish = earliest[pass_id] + durations[pass_id]
+      while (edge > 0) {
+        let mut consumer = consumers[edge - 1]
+        if (finish > earliest[consumer]) {
+          Array.set(consumer, finish, earliest)
+        }
+        Array.set(consumer, indegree[consumer] - 1, indegree)
+        if (indegree[consumer] == 0) {
+          Array.set(write_index, consumer, pending)
+          write_index = write_index + 1
+        }
+        edge = edge_next[edge - 1]
+      }
+      read_index = read_index + 1
+    }
+    pass_id = 0
+    while (pass_id < 1024) {
+      digest = mix(digest, earliest[pass_id])
+      pass_id = pass_id + 1
+    }
+    digest = mix(digest, write_index)
+    scene = scene + 1
+  }
+  return digest
+}

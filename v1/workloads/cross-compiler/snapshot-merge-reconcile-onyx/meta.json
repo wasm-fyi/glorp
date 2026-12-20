@@ -1,0 +1,33 @@
+{
+  "name": "snapshot-merge-reconcile-onyx",
+  "description": "Reconciles three ordered catalog replicas using revision precedence, deletion tombstones and streamed checksums.",
+  "category": "Cross-Compiler Suites",
+  "language": "Onyx",
+  "compiler": "onyx v2611-beta",
+  "backend_family": "onyx-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "onyx-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "snapshot-merge-reconcile",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.onyx",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12336132"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,112 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Sobel gradients, non-maximum suppression and orientation histograms.
+val pixels = bytes(49152 as u32)
+val gradient = bytes(49152 as u32)
+val orientation = bytes(49152 as u32)
+val histogram = bytes(768 as u32)
+fun absolute(x: i32): i32 = {
+  if (x < 0) { -x } else { x }
+}
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var frame = 0
+  loop {
+    if ((frame < 14) == false) { break }
+    var i = 0
+    loop {
+      if ((i < 12288) == false) { break }
+      var x = i % 128
+      var y = i / 128
+      i32.store(pixels.ptr as ref, (x * x + y * 9 + frame * 21 + (x / 23) * (y / 14) * 71) % 256, ((i) * 4) as u32)
+      i32.store(gradient.ptr as ref, 0, ((i) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    i = 0
+    loop {
+      if ((i < 192) == false) { break }
+      i32.store(histogram.ptr as ref, 0, ((i) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    var y = 1
+    loop {
+      if ((y < 95) == false) { break }
+      var x = 1
+      loop {
+        if ((x < 127) == false) { break }
+        var p = y * 128 + x
+        var a = i32.load(pixels.ptr as ref, ((p - 129) * 4) as u32)
+        var b = i32.load(pixels.ptr as ref, ((p - 128) * 4) as u32)
+        var c = i32.load(pixels.ptr as ref, ((p - 127) * 4) as u32)
+        var d = i32.load(pixels.ptr as ref, ((p - 1) * 4) as u32)
+        var f = i32.load(pixels.ptr as ref, ((p + 1) * 4) as u32)
+        var g = i32.load(pixels.ptr as ref, ((p + 127) * 4) as u32)
+        var h = i32.load(pixels.ptr as ref, ((p + 128) * 4) as u32)
+        var j = i32.load(pixels.ptr as ref, ((p + 129) * 4) as u32)
+        var gx = c + 2 * f + j - a - 2 * d - g
+        var gy = g + 2 * h + j - a - 2 * b - c
+        var ax = absolute(gx)
+        var ay = absolute(gy)
+        var dir = 0
+        if (ay * 2 < ax) {
+          dir = 0
+        } else if (ax * 2 < ay) {
+          dir = 1
+        } else if (gx * gy >= 0) {
+          dir = 2
+        } else {
+          dir = 3
+        }
+        i32.store(orientation.ptr as ref, dir, ((p) * 4) as u32)
+        i32.store(gradient.ptr as ref, ax + ay, ((p) * 4) as u32)
+        x = x + 1
+        continue
+      }
+      y = y + 1
+      continue
+    }
+    y = 1
+    loop {
+      if ((y < 95) == false) { break }
+      var x = 1
+      loop {
+        if ((x < 127) == false) { break }
+        var p = y * 128 + x
+        var dir = i32.load(orientation.ptr as ref, ((p) * 4) as u32)
+        var offset = 1
+        if (dir == 1) {
+          offset = 128
+        } else if (dir == 2) {
+          offset = 129
+        } else if (dir == 3) {
+          offset = 127
+        }
+        var weight = i32.load(gradient.ptr as ref, ((p) * 4) as u32)
+        if (weight > i32.load(gradient.ptr as ref, ((p - offset) * 4) as u32) && weight >= i32.load(gradient.ptr as ref, ((p + offset) * 4) as u32)) {
+          var bin = ((y / 16) * 8 + x / 16) * 4 + dir
+          i32.store(histogram.ptr as ref, i32.load(histogram.ptr as ref, ((bin) * 4) as u32) + weight, ((bin) * 4) as u32)
+        }
+        x = x + 1
+        continue
+      }
+      y = y + 1
+      continue
+    }
+    i = 0
+    loop {
+      if ((i < 192) == false) { break }
+      digest = mix(digest, i32.load(histogram.ptr as ref, ((i) * 4) as u32))
+      i = i + 1
+      continue
+    }
+    frame = frame + 1
+    continue
+  }
+  digest
+}

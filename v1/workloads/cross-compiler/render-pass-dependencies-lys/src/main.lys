@@ -1,0 +1,87 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Resolves render-pass prerequisites into execution order and computes the resource graph critical path.
+val consumers = bytes(12288 as u32)
+val edge_next = bytes(12288 as u32)
+val head_out = bytes(4096 as u32)
+val indegree = bytes(4096 as u32)
+val earliest = bytes(4096 as u32)
+val durations = bytes(4096 as u32)
+val pending = bytes(4096 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var scene = 0
+  loop {
+    if ((scene < 32) == false) { break }
+    var pass_id = 0
+    loop {
+      if ((pass_id < 1024) == false) { break }
+      i32.store(head_out.ptr as ref, 0, ((pass_id) * 4) as u32)
+      i32.store(indegree.ptr as ref, 0, ((pass_id) * 4) as u32)
+      i32.store(earliest.ptr as ref, 0, ((pass_id) * 4) as u32)
+      i32.store(durations.ptr as ref, 1 + (pass_id * 19 + (pass_id / 17) * 31 + scene * 13) % 57, ((pass_id) * 4) as u32)
+      pass_id = pass_id + 1
+      continue
+    }
+    var edge = 0
+    pass_id = 1
+    loop {
+      if ((pass_id < 1024) == false) { break }
+      var count = 1 + (pass_id * 31 + scene * 11) % 3
+      var j = 0
+      loop {
+        if ((j < count) == false) { break }
+        var producer = (pass_id * (19 + j) + scene * (13 + j * 19) + (pass_id / 31) * 11) % pass_id
+        i32.store(consumers.ptr as ref, pass_id, ((edge) * 4) as u32)
+        i32.store(edge_next.ptr as ref, i32.load(head_out.ptr as ref, ((producer) * 4) as u32), ((edge) * 4) as u32)
+        i32.store(head_out.ptr as ref, edge + 1, ((producer) * 4) as u32)
+        i32.store(indegree.ptr as ref, i32.load(indegree.ptr as ref, ((pass_id) * 4) as u32) + 1, ((pass_id) * 4) as u32)
+        edge = edge + 1
+        j = j + 1
+        continue
+      }
+      pass_id = pass_id + 1
+      continue
+    }
+    var read_index = 0
+    var write_index = 1
+    i32.store(pending.ptr as ref, 0, ((0) * 4) as u32)
+    loop {
+      if ((read_index < write_index) == false) { break }
+      pass_id = i32.load(pending.ptr as ref, ((read_index) * 4) as u32)
+      edge = i32.load(head_out.ptr as ref, ((pass_id) * 4) as u32)
+      var finish = i32.load(earliest.ptr as ref, ((pass_id) * 4) as u32) + i32.load(durations.ptr as ref, ((pass_id) * 4) as u32)
+      loop {
+        if ((edge > 0) == false) { break }
+        var consumer = i32.load(consumers.ptr as ref, ((edge - 1) * 4) as u32)
+        if (finish > i32.load(earliest.ptr as ref, ((consumer) * 4) as u32)) {
+          i32.store(earliest.ptr as ref, finish, ((consumer) * 4) as u32)
+        }
+        i32.store(indegree.ptr as ref, i32.load(indegree.ptr as ref, ((consumer) * 4) as u32) - 1, ((consumer) * 4) as u32)
+        if (i32.load(indegree.ptr as ref, ((consumer) * 4) as u32) == 0) {
+          i32.store(pending.ptr as ref, consumer, ((write_index) * 4) as u32)
+          write_index = write_index + 1
+        }
+        edge = i32.load(edge_next.ptr as ref, ((edge - 1) * 4) as u32)
+        continue
+      }
+      read_index = read_index + 1
+      continue
+    }
+    pass_id = 0
+    loop {
+      if ((pass_id < 1024) == false) { break }
+      digest = mix(digest, i32.load(earliest.ptr as ref, ((pass_id) * 4) as u32))
+      pass_id = pass_id + 1
+      continue
+    }
+    digest = mix(digest, write_index)
+    scene = scene + 1
+    continue
+  }
+  digest
+}

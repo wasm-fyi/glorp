@@ -1,0 +1,103 @@
+// Applies sparse normal equations with row weights and regularization to successive reconstruction frames.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 18 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let frame: i32 = fixture.index
+      let row: i32 = 0
+      let used: i32 = 0
+      while row < 640 {
+        mem_store_i32(1089540 + 4 * (row), used)
+        let count: i32 = (2 + (((row * 19) + (frame * 11)) % 7))
+        let entry: i32 = 0
+        while entry < count {
+          mem_store_i32(1048580 + 4 * (used), ((((row * 17) + ((entry * entry) * 23)) + (frame * 7)) % 512))
+          mem_store_i32(1069060 + 4 * (used), (1 + ((((row * 13) + (entry * 29)) + frame) % 11)))
+          used = (used + 1)
+          entry = (entry + 1)
+        }
+        mem_store_i32(1092104 + 4 * (row), 0)
+        row = (row + 1)
+      }
+      mem_store_i32(1089540 + 4 * (640), used)
+      let column: i32 = 0
+      while column < 512 {
+        mem_store_i32(1094664 + 4 * (column), (((column * 97) + (frame * 19)) % 251))
+        mem_store_i32(1096712 + 4 * (column), 0)
+        column = (column + 1)
+      }
+      let iteration: i32 = 0
+      while iteration < 24 {
+        row = 0
+        while row < 640 {
+          let entry_2: i32 = mem_load_i32(1089540 + 4 * (row))
+          let end_row: i32 = mem_load_i32(1089540 + 4 * ((row + 1)))
+          let s: i32 = 0
+          while entry_2 < end_row {
+            column = mem_load_i32(1048580 + 4 * (entry_2))
+            s = (s + (mem_load_i32(1069060 + 4 * (entry_2)) * mem_load_i32(1094664 + 4 * (column))))
+            entry_2 = (entry_2 + 1)
+          }
+          mem_store_i32(1092104 + 4 * (row), (s * (1 + (row % 5))))
+          row = (row + 1)
+        }
+        row = 0
+        while row < 640 {
+          let entry_3: i32 = mem_load_i32(1089540 + 4 * (row))
+          let end_row_2: i32 = mem_load_i32(1089540 + 4 * ((row + 1)))
+          while entry_3 < end_row_2 {
+            column = mem_load_i32(1048580 + 4 * (entry_3))
+            mem_store_i32(1096712 + 4 * (column), (mem_load_i32(1096712 + 4 * (column)) + (mem_load_i32(1069060 + 4 * (entry_3)) * mem_load_i32(1092104 + 4 * (row)))))
+            entry_3 = (entry_3 + 1)
+          }
+          row = (row + 1)
+        }
+        column = 0
+        while column < 512 {
+          let corrected: i32 = (mem_load_i32(1096712 + 4 * (column)) + (97 * mem_load_i32(1094664 + 4 * (column))))
+          mem_store_i32(1094664 + 4 * (column), (((corrected / 37) + (column * 17)) % 251))
+          mem_store_i32(1096712 + 4 * (column), 0)
+          column = (column + 1)
+        }
+        iteration = (iteration + 1)
+      }
+      column = 0
+      while column < 512 {
+        digest = mix(digest, mem_load_i32(1094664 + 4 * (column)))
+        column = (column + 1)
+      }
+      row = 0
+      while row < 640 {
+        digest = mix(digest, mem_load_i32(1092104 + 4 * (row)))
+        row = (row + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

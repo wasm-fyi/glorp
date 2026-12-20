@@ -1,0 +1,67 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Lays out variable-width paragraphs using cubic raggedness, break penalties and line reconstruction.
+let word_width = Array.make(384, 0)
+let break_fee = Array.make(384, 0)
+let plan_cost = Array.make(385, 0)
+let line_stop = Array.make(384, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut document = 0
+  while (document < 40) {
+    let mut words = 300 + (document * 47) % 85
+    let mut margin = 92 + document % 41
+    let mut pos = 0
+    while (pos < words) {
+      Array.set(pos, 2 + (pos * 13 + document * 7 + quot(pos, 11) * 19) % 19, word_width)
+      Array.set(pos, (pos * 19 + document * 17) % 79, break_fee)
+      pos = pos + 1
+    }
+    Array.set(words, 0, plan_cost)
+    pos = words
+    while (pos > 0) {
+      pos = pos - 1
+      let mut width = 0
+      let mut best = 100000000
+      let mut best_end = pos + 1
+      let mut next_pos = pos
+      while (next_pos < words && width <= margin) {
+        width = width + word_width[next_pos]
+        if (width <= margin) {
+          let mut remaining = margin - width
+          let mut fee = plan_cost[next_pos + 1]
+          if (next_pos + 1 < words) {
+            fee = fee + remaining * remaining * remaining + break_fee[next_pos]
+          }
+          if (fee < best) {
+            best = fee
+            best_end = next_pos + 1
+          }
+        }
+        width = width + 2
+        next_pos = next_pos + 1
+      }
+      Array.set(pos, best, plan_cost)
+      Array.set(pos, best_end, line_stop)
+    }
+    digest = mix(digest, plan_cost[0])
+    pos = 0
+    while (pos < words) {
+      let mut next_pos = line_stop[pos]
+      digest = mix(digest, next_pos - pos)
+      pos = next_pos
+    }
+    document = document + 1
+  }
+  return digest
+}

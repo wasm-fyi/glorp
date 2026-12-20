@@ -1,0 +1,107 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking.
+let ask_at = Array.make(256, 0)
+let bid_at = Array.make(256, 0)
+let limit_price = Array.make(1536, 0)
+let quantity = Array.make(1536, 0)
+let side = Array.make(1536, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut auction = 0
+  while (auction < 32) {
+    let mut price = 0
+    while (price < 256) {
+      Array.set(price, 0, ask_at)
+      Array.set(price, 0, bid_at)
+      price = price + 1
+    }
+    let mut order = 0
+    let mut total_buy = 0
+    while (order < 1536) {
+      let mut direction = (order * 37 + quot(order, 17) * 31 + auction * 41) % 2
+      let mut price = 60 + (order * 59 + quot(order, 37) * auction * 73 + auction * 19) % 137
+      let mut shares = 1 + (order * 71 + auction * 31 + quot(order, 13) * 37) % 105
+      Array.set(order, price, limit_price)
+      Array.set(order, shares, quantity)
+      Array.set(order, direction, side)
+      if (direction == 0) {
+        Array.set(price, ask_at[price] + shares, ask_at)
+      } else {
+        Array.set(price, bid_at[price] + shares, bid_at)
+        total_buy = total_buy + shares
+      }
+      order = order + 1
+    }
+    price = 0
+    let mut open_sell = 0
+    let mut open_buy = total_buy
+    let mut best_count = 0
+    let mut imbalance = 1000000
+    let mut proximity = 1000000
+    let mut clearing = 0
+    while (price < 256) {
+      open_sell = open_sell + ask_at[price]
+      let mut count = open_sell
+      if (open_buy < count) {
+        count = open_buy
+      }
+      let mut diff = open_buy - open_sell
+      if (diff < 0) {
+        diff = 0 - diff
+      }
+      let mut distance = price - (119 + auction % 16)
+      if (distance < 0) {
+        distance = 0 - distance
+      }
+      if (count > best_count || (count == best_count && diff < imbalance) || (count == best_count && diff == imbalance && distance < proximity)) {
+        best_count = count
+        imbalance = diff
+        proximity = distance
+        clearing = price
+      }
+      open_buy = open_buy - bid_at[price]
+      price = price + 1
+    }
+    digest = mix(digest, clearing)
+    digest = mix(digest, best_count)
+    let mut remaining_buy = best_count
+    let mut remaining_sell = best_count
+    order = 0
+    while (order < 1536) {
+      let mut filled = 0
+      let mut shares = quantity[order]
+      if (side[order] == 0 && limit_price[order] <= clearing) {
+        filled = remaining_sell
+        if (shares < filled) {
+          filled = shares
+        }
+        remaining_sell = remaining_sell - filled
+      }
+      if (side[order] == 1 && limit_price[order] >= clearing) {
+        filled = remaining_buy
+        if (shares < filled) {
+          filled = shares
+        }
+        remaining_buy = remaining_buy - filled
+      }
+      if (filled > 0) {
+        digest = mix(digest, order)
+        digest = mix(digest, filled)
+      }
+      order = order + 1
+    }
+    auction = auction + 1
+  }
+  return digest
+}

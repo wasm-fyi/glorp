@@ -1,0 +1,34 @@
+{
+  "name": "fleet-charge-planning-wado",
+  "description": "Plans minimum-cost fleet charging with next-cheaper station indexes and a hard battery capacity.",
+  "category": "Cross-Compiler Suites",
+  "language": "Wado",
+  "compiler": "wado 0.0.55 + Binaryen 130",
+  "backend_family": "wado-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "wado-hir / wado-wir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "fleet-charge-planning",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Wado standard library",
+    "version": "0.0.55",
+    "repository": "https://github.com/wado-lang/wado",
+    "license": "MIT"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wado",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2321287"
+  ],
+  "license": "MIT"
+}

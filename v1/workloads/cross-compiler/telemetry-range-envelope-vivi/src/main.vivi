@@ -1,0 +1,112 @@
+// Maintains segment-tree minima and maxima for streaming sensor corrections and interval alarm queries.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 28 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let station: i32 = fixture.index
+      let pos: i32 = 0
+      while pos < 2048 {
+        let value: i32 = ((((pos * 113) + ((pos / 31) * 73)) + (station * 19)) % 2048)
+        mem_store_i32(1048580 + 4 * ((pos + 2048)), value)
+        mem_store_i32(1064964 + 4 * ((pos + 2048)), value)
+        pos = (pos + 1)
+      }
+      pos = 2047
+      while pos > 0 {
+        let lo: i32 = mem_load_i32(1048580 + 4 * ((2 * pos)))
+        let hi: i32 = mem_load_i32(1064964 + 4 * ((2 * pos)))
+        if mem_load_i32(1048580 + 4 * (((2 * pos) + 1))) < lo {
+          lo = mem_load_i32(1048580 + 4 * (((2 * pos) + 1)))
+        }
+        if mem_load_i32(1064964 + 4 * (((2 * pos) + 1))) > hi {
+          hi = mem_load_i32(1064964 + 4 * (((2 * pos) + 1)))
+        }
+        mem_store_i32(1048580 + 4 * (pos), lo)
+        mem_store_i32(1064964 + 4 * (pos), hi)
+        pos = (pos - 1)
+      }
+      let operation: i32 = 0
+      while operation < 4096 {
+        if (operation % 3) == 0 {
+          pos = (2048 + (((operation * 73) + (station * 19)) % 2048))
+          let value_2: i32 = ((((operation * 29) + (station * 131)) + ((operation / 13) * 337)) % 2048)
+          mem_store_i32(1048580 + 4 * (pos), value_2)
+          mem_store_i32(1064964 + 4 * (pos), value_2)
+          pos = (pos / 2)
+          while pos > 0 {
+            let lo_2: i32 = mem_load_i32(1048580 + 4 * ((2 * pos)))
+            let hi_2: i32 = mem_load_i32(1064964 + 4 * ((2 * pos)))
+            if mem_load_i32(1048580 + 4 * (((2 * pos) + 1))) < lo_2 {
+              lo_2 = mem_load_i32(1048580 + 4 * (((2 * pos) + 1)))
+            }
+            if mem_load_i32(1064964 + 4 * (((2 * pos) + 1))) > hi_2 {
+              hi_2 = mem_load_i32(1064964 + 4 * (((2 * pos) + 1)))
+            }
+            mem_store_i32(1048580 + 4 * (pos), lo_2)
+            mem_store_i32(1064964 + 4 * (pos), hi_2)
+            pos = (pos / 2)
+          }
+        } else {
+          let left: i32 = ((((operation * 79) + (station * 89)) + ((operation / 17) * 189)) % 1976)
+          let right: i32 = ((left + 2) + (((operation * 13) + (station * 17)) % 71))
+          left = (left + 2048)
+          right = (right + 2048)
+          let low: i32 = 2048
+          let high: i32 = 0
+          while left < right {
+            if (left % 2) == 1 {
+              if mem_load_i32(1048580 + 4 * (left)) < low {
+                low = mem_load_i32(1048580 + 4 * (left))
+              }
+              if mem_load_i32(1064964 + 4 * (left)) > high {
+                high = mem_load_i32(1064964 + 4 * (left))
+              }
+              left = (left + 1)
+            }
+            if (right % 2) == 1 {
+              right = (right - 1)
+              if mem_load_i32(1048580 + 4 * (right)) < low {
+                low = mem_load_i32(1048580 + 4 * (right))
+              }
+              if mem_load_i32(1064964 + 4 * (right)) > high {
+                high = mem_load_i32(1064964 + 4 * (right))
+              }
+            }
+            left = (left / 2)
+            right = (right / 2)
+          }
+          digest = mix(digest, high)
+          digest = mix(digest, low)
+        }
+        operation = (operation + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

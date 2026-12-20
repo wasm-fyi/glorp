@@ -1,0 +1,103 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Reconciles three ordered catalog replicas using revision precedence, deletion tombstones and streamed checksums.
+keys: ptr i32 = 0
+clocks: ptr i32 = 3072
+entries: ptr i32 = 6144
+heads: ptr i32 = 9216
+benchmark: fn () i32 {
+  digest: i32 = 0
+  shard: i32 = 0
+  replica: i32 = 0
+  key: i32 = 0
+  index: i32 = 0
+  offset: i32 = 0
+  pending: i32 = 0
+  cursor: i32 = 0
+  winning_clock: i32 = 0
+  winning_value: i32 = 0
+  reading: i32 = 0
+  digest = 17
+  shard = 0
+  loop {
+    if ((shard < 32) == 0) break
+    replica = 0
+    loop {
+      if ((replica < 3) == 0) break
+      heads[replica] = 0
+      key = 0
+      index = 0
+      loop {
+        if ((index < 1024) == 0) break
+        key = key + (index * 29 + shard * 13 + replica * 7) % 4
+        offset = replica * 1024 + index
+        keys[offset] = key
+        clocks[offset] = 1 + (key * 17 + index * 37 + shard * 13 + replica * 23) % 213
+        entries[offset] = (key * 13 + index * 19 + replica * 31) % 107
+        if ((key + replica * 7 + index) % 11 == 0) {
+          entries[offset] = 0
+        }
+        index = index + 1
+      }
+      replica = replica + 1
+    }
+    pending = 1
+    loop {
+      if ((pending > 0) == 0) break
+      key = 8192
+      replica = 0
+      loop {
+        if ((replica < 3) == 0) break
+        cursor = heads[replica]
+        if (cursor < 1024) {
+          offset = replica * 1024 + cursor
+          if (keys[offset] < key) {
+            key = keys[offset]
+          }
+        }
+        replica = replica + 1
+      }
+      if (key == 8192) {
+        pending = 0
+      } else {
+        winning_clock = 0
+        winning_value = 0
+        replica = 0
+        loop {
+          if ((replica < 3) == 0) break
+          cursor = heads[replica]
+          reading = 1
+          loop {
+            if ((cursor < 1024 and reading > 0) == 0) break
+            offset = replica * 1024 + cursor
+            if (keys[offset] == key) {
+              if (clocks[offset] >= winning_clock) {
+                winning_clock = clocks[offset]
+                winning_value = entries[offset]
+              }
+              cursor = cursor + 1
+            } else {
+              reading = 0
+            }
+          }
+          heads[replica] = cursor
+          replica = replica + 1
+        }
+        if (winning_value > 0) {
+          digest = mix(digest, key)
+          digest = mix(digest, winning_clock * 113 + winning_value)
+        }
+      }
+    }
+    digest = mix(digest, shard)
+    shard = shard + 1
+  }
+  return digest
+}
+
+export benchmark

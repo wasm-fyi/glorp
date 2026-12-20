@@ -1,0 +1,93 @@
+// Builds compressed adjacency for eight site crawls and computes fixed-point link rank.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 8 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let crawl: i32 = fixture.index
+      let page: i32 = 0
+      let used: i32 = 0
+      while page < 768 {
+        mem_store_i32(1048580 + 4 * (page), used)
+        let degree: i32 = ((((page * 7) + (page / 11)) + (crawl * 3)) % 10)
+        let j: i32 = 0
+        while j < degree {
+          let neighbor: i32 = (((((page * 13) + ((j * j) * 31)) + (j * (crawl + 47))) + (crawl * 11)) % 768)
+          if j < 3 {
+            neighbor = (((page / 24) * 24) + ((((page * 7) + (j * 5)) + crawl) % 24))
+          }
+          mem_store_i32(1051656 + 4 * (used), neighbor)
+          used = (used + 1)
+          j = (j + 1)
+        }
+        mem_store_i32(1079304 + 4 * (page), 10000)
+        page = (page + 1)
+      }
+      mem_store_i32(1048580 + 4 * (768), used)
+      let round: i32 = 0
+      while round < 36 {
+        let dangling: i32 = 0
+        page = 0
+        while page < 768 {
+          mem_store_i32(1082376 + 4 * (page), 0)
+          page = (page + 1)
+        }
+        page = 0
+        while page < 768 {
+          let j_2: i32 = mem_load_i32(1048580 + 4 * (page))
+          let edge_end: i32 = mem_load_i32(1048580 + 4 * ((page + 1)))
+          if j_2 == edge_end {
+            dangling = (dangling + mem_load_i32(1079304 + 4 * (page)))
+          } else {
+            let current_rank: i32 = mem_load_i32(1079304 + 4 * (page))
+            let share: i32 = (current_rank / (edge_end - j_2))
+            while j_2 < edge_end {
+              let neighbor_2: i32 = mem_load_i32(1051656 + 4 * (j_2))
+              mem_store_i32(1082376 + 4 * (neighbor_2), (mem_load_i32(1082376 + 4 * (neighbor_2)) + share))
+              j_2 = (j_2 + 1)
+            }
+          }
+          page = (page + 1)
+        }
+        page = 0
+        while page < 768 {
+          mem_store_i32(1079304 + 4 * (page), (1300 + (((mem_load_i32(1082376 + 4 * (page)) + (dangling / 768)) * 87) / 100)))
+          page = (page + 1)
+        }
+        digest = mix(digest, dangling)
+        round = (round + 1)
+      }
+      page = 0
+      while page < 768 {
+        digest = mix(digest, mem_load_i32(1079304 + 4 * (page)))
+        page = (page + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

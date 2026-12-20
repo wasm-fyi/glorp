@@ -1,0 +1,80 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Reassembles overlapping out-of-order byte ranges with contiguous delivery and duplicate tracking.
+const received_base: u32 = 0;
+const payload_bytes_base: u32 = 16384;
+const burst_order_base: u32 = 32768;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut stream_id: i32 = 0;
+  loop {
+    if (!(stream_id < 32)) { break };
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 4096)) { break };
+      scratch_cell(received_base, pos).* = 0;
+      scratch_cell(payload_bytes_base, pos).* = 0;
+      pos = pos + 1;
+    };
+    local mut item: i32 = 0;
+    loop {
+      if (!(item < 256)) { break };
+      scratch_cell(burst_order_base, item).* = (73 * item + stream_id * 31) % 256;
+      item = item + 1;
+    };
+    item = 0;
+    local mut delivered: i32 = 0;
+    local mut duplicates: i32 = 0;
+    loop {
+      if (!(item < 256)) { break };
+      local mut fragment: i32 = scratch_cell(burst_order_base, item).*;
+      local mut base: i32 = fragment * 16;
+      local mut size: i32 = 16 + (fragment * 17 + stream_id * 13) % 27;
+      if (base + size > 4096) {
+        size = 4096 - base;
+      };
+      local mut local_pos: i32 = 0;
+      loop {
+        if (!(local_pos < size)) { break };
+        pos = base + local_pos;
+        if (scratch_cell(received_base, pos).* == 1) {
+          duplicates = duplicates + 1;
+        } else {
+          scratch_cell(received_base, pos).* = 1;
+          scratch_cell(payload_bytes_base, pos).* = (pos * 193 + (pos / 19) * 173 + stream_id * 13) % 251;
+        };
+        local_pos = local_pos + 1;
+      };
+      local mut open_stream: i32 = 1;
+      local mut flushed: i32 = 0;
+      loop {
+        if (!(delivered < 4096 && open_stream > 0)) { break };
+        if (scratch_cell(received_base, delivered).* == 1) {
+          digest = mix(digest, scratch_cell(payload_bytes_base, delivered).*);
+          delivered = delivered + 1;
+          flushed = flushed + 1;
+        } else {
+          open_stream = 0;
+        };
+      };
+      digest = mix(digest, flushed);
+      item = item + 1;
+    };
+    digest = mix(digest, delivered);
+    digest = mix(digest, duplicates);
+    stream_id = stream_id + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

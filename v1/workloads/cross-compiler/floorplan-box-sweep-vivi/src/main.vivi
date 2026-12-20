@@ -1,0 +1,99 @@
+// Counts intersecting service zones in building plans with bucketed start events and an active box set.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 24 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let floor_id: i32 = fixture.index
+      let x: i32 = 0
+      while x < 256 {
+        mem_store_i32(1048580 + 4 * (x), 0)
+        x = (x + 1)
+      }
+      let box: i32 = 1
+      while box <= 1024 {
+        x = ((((box * 37) + (floor_id * 43)) + ((box / 13) * 17)) % 256)
+        let y: i32 = ((((box * 79) + (floor_id * 11)) + ((box % 17) * 7)) % 512)
+        mem_store_i32(1053704 + 4 * (box), ((x + 2) + (((box * 13) + floor_id) % 35)))
+        mem_store_i32(1061904 + 4 * (box), y)
+        mem_store_i32(1057804 + 4 * (box), ((y + 2) + (((box * 11) + (floor_id * 17)) % 50)))
+        mem_store_i32(1049604 + 4 * (box), mem_load_i32(1048580 + 4 * (x)))
+        mem_store_i32(1048580 + 4 * (x), box)
+        box = (box + 1)
+      }
+      let active_count: i32 = 0
+      x = 0
+      while x < 256 {
+        let old: i32 = 0
+        let kept: i32 = 0
+        while old < active_count {
+          box = mem_load_i32(1066004 + 4 * (old))
+          if mem_load_i32(1053704 + 4 * (box)) > x {
+            mem_store_i32(1066004 + 4 * (kept), box)
+            kept = (kept + 1)
+          }
+          old = (old + 1)
+        }
+        active_count = kept
+        box = mem_load_i32(1048580 + 4 * (x))
+        while box > 0 {
+          let overlaps: i32 = 0
+          let covered: i32 = 0
+          let i: i32 = 0
+          while i < active_count {
+            let other: i32 = mem_load_i32(1066004 + 4 * (i))
+            let y_lo: i32 = mem_load_i32(1061904 + 4 * (box))
+            let y_hi: i32 = mem_load_i32(1057804 + 4 * (box))
+            if mem_load_i32(1061904 + 4 * (other)) > y_lo {
+              y_lo = mem_load_i32(1061904 + 4 * (other))
+            }
+            if mem_load_i32(1057804 + 4 * (other)) < y_hi {
+              y_hi = mem_load_i32(1057804 + 4 * (other))
+            }
+            if y_lo < y_hi {
+              overlaps = (overlaps + 1)
+              let right: i32 = mem_load_i32(1053704 + 4 * (box))
+              if mem_load_i32(1053704 + 4 * (other)) < right {
+                right = mem_load_i32(1053704 + 4 * (other))
+              }
+              covered = (covered + ((right - x) * (y_hi - y_lo)))
+            }
+            i = (i + 1)
+          }
+          digest = mix(digest, overlaps)
+          digest = mix(digest, covered)
+          mem_store_i32(1066004 + 4 * (active_count), box)
+          active_count = (active_count + 1)
+          box = mem_load_i32(1049604 + 4 * (box))
+        }
+        x = (x + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

@@ -1,0 +1,119 @@
+// Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 24 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let record_id: i32 = fixture.index
+      let offset: i32 = 0
+      let previous: i32 = 1024
+      let i: i32 = 0
+      while i < 1536 {
+        let sample: i32 = ((960 + ((i / 48) * 7)) + ((i % 48) * (1 + ((record_id + (i / 193)) % 5))))
+        sample = (sample + (((i * 11) + (record_id * 31)) % (3 + ((i / 128) % 17))))
+        let delta: i32 = (sample - previous)
+        let code: i32 = (2 * delta)
+        if delta < 0 {
+          code = ((0 - (2 * delta)) - 1)
+        }
+        mem_store_i32(1048580 + 4 * (i), sample)
+        mem_store_i32(1054724 + 4 * (i), code)
+        previous = sample
+        i = (i + 1)
+      }
+      let base: i32 = 0
+      while base < 1536 {
+        let sum: i32 = 0
+        i = base
+        while i < (base + 48) {
+          sum = (sum + mem_load_i32(1054724 + 4 * (i)))
+          i = (i + 1)
+        }
+        let divisor: i32 = 1
+        while (divisor * 96) < sum {
+          divisor = (divisor * 2)
+        }
+        mem_store_i32(1060868 + 4 * (offset), divisor)
+        offset = (offset + 1)
+        i = base
+        while i < (base + 48) {
+          let code_2: i32 = mem_load_i32(1054724 + 4 * (i))
+          let prefix: i32 = (code_2 / divisor)
+          while prefix > 0 {
+            mem_store_i32(1060868 + 4 * (offset), 0)
+            offset = (offset + 1)
+            prefix = (prefix - 1)
+          }
+          mem_store_i32(1060868 + 4 * (offset), 1)
+          offset = (offset + 1)
+          let remain: i32 = (code_2 % divisor)
+          let weight: i32 = 1
+          while weight < divisor {
+            mem_store_i32(1060868 + 4 * (offset), ((remain / weight) % 2))
+            offset = (offset + 1)
+            weight = (weight * 2)
+          }
+          i = (i + 1)
+        }
+        base = (base + 48)
+      }
+      digest = mix(digest, offset)
+      previous = 1024
+      offset = 0
+      base = 0
+      while base < 1536 {
+        let divisor_2: i32 = mem_load_i32(1060868 + 4 * (offset))
+        offset = (offset + 1)
+        i = base
+        while i < (base + 48) {
+          let code_3: i32 = 0
+          while mem_load_i32(1060868 + 4 * (offset)) == 0 {
+            code_3 = (code_3 + divisor_2)
+            offset = (offset + 1)
+          }
+          offset = (offset + 1)
+          let weight_2: i32 = 1
+          while weight_2 < divisor_2 {
+            code_3 = (code_3 + (weight_2 * mem_load_i32(1060868 + 4 * (offset))))
+            offset = (offset + 1)
+            weight_2 = (weight_2 * 2)
+          }
+          let delta_2: i32 = (code_3 / 2)
+          if (code_3 % 2) > 0 {
+            delta_2 = ((0 - delta_2) - 1)
+          }
+          previous = (previous + delta_2)
+          digest = mix(digest, (previous + mem_load_i32(1048580 + 4 * (i))))
+          i = (i + 1)
+        }
+        base = (base + 48)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

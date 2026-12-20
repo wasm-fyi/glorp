@@ -1,0 +1,80 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Plans minimum-cost fleet charging with next-cheaper station indexes and a hard battery capacity.
+const energy_base: u32 = 0;
+const price_base: u32 = 768;
+const cheaper_base: u32 = 1540;
+const station_stack_base: u32 = 2312;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut route: i32 = 0;
+  loop {
+    if (!(route < 32)) { break };
+    local mut i: i32 = 0;
+    local mut capacity: i32 = 30 + route % 11;
+    loop {
+      if (!(i < 192)) { break };
+      scratch_cell(energy_base, i).* = 2 + (i * 17 + route * 11 + (i / 9) * 23) % 13;
+      scratch_cell(price_base, i).* = 3 + (i * 31 + route * 23 + (i / 11) * 17) % 113;
+      i = i + 1;
+    };
+    scratch_cell(price_base, 192).* = 0;
+    scratch_cell(station_stack_base, 0).* = 192;
+    local mut used: i32 = 1;
+    i = 192;
+    loop {
+      if (!(i > 0)) { break };
+      i = i - 1;
+      local mut dropping: i32 = 1;
+      loop {
+        if (!(used > 0 && dropping > 0)) { break };
+        local mut ahead: i32 = scratch_cell(station_stack_base, used - 1).*;
+        if (scratch_cell(price_base, ahead).* >= scratch_cell(price_base, i).*) {
+          used = used - 1;
+        } else {
+          dropping = 0;
+        };
+      };
+      scratch_cell(cheaper_base, i).* = scratch_cell(station_stack_base, used - 1).*;
+      scratch_cell(station_stack_base, used).* = i;
+      used = used + 1;
+    };
+    local mut stored: i32 = 0;
+    local mut expense: i32 = 0;
+    i = 0;
+    loop {
+      if (!(i < 192)) { break };
+      local mut desired: i32 = 0;
+      local mut j: i32 = i;
+      loop {
+        if (!(j < scratch_cell(cheaper_base, i).* && desired < capacity)) { break };
+        desired = desired + scratch_cell(energy_base, j).*;
+        j = j + 1;
+      };
+      if (desired > capacity) {
+        desired = capacity;
+      };
+      if (desired > stored) {
+        expense = expense + (desired - stored) * scratch_cell(price_base, i).*;
+        stored = desired;
+      };
+      stored = stored - scratch_cell(energy_base, i).*;
+      i = i + 1;
+    };
+    digest = mix(digest, expense);
+    route = route + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

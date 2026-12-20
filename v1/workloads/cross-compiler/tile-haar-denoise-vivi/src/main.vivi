@@ -1,0 +1,124 @@
+// Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 28 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let tile: i32 = fixture.index
+      let pos: i32 = 0
+      while pos < 4096 {
+        let y: i32 = (pos / 64)
+        let x: i32 = (pos % 64)
+        mem_store_i32(1048580 + 4 * (pos), ((((((x * 13) + (y * 17)) + (((x / 9) * (y / 13)) * 71)) + (tile * 19)) % 257) + ((((x * y) * 31) + tile) % 23)))
+        pos = (pos + 1)
+      }
+      let span: i32 = 64
+      while span > 8 {
+        let axis: i32 = 0
+        while axis < 2 {
+          let scan: i32 = 0
+          while scan < span {
+            let starting: i32 = (scan * 64)
+            let stride: i32 = 1
+            if axis == 1 {
+              starting = scan
+              stride = 64
+            }
+            let pair: i32 = 0
+            let half: i32 = (span / 2)
+            while pair < half {
+              let p: i32 = (starting + ((pair * 2) * stride))
+              let a: i32 = mem_load_i32(1048580 + 4 * (p))
+              let d: i32 = (mem_load_i32(1048580 + 4 * ((p + stride))) - a)
+              mem_store_i32(1064964 + 4 * (pair), (a + (d / 2)))
+              mem_store_i32(1064964 + 4 * ((pair + half)), d)
+              pair = (pair + 1)
+            }
+            let pixel: i32 = 0
+            while pixel < span {
+              mem_store_i32(1048580 + 4 * ((starting + (pixel * stride))), mem_load_i32(1064964 + 4 * (pixel)))
+              pixel = (pixel + 1)
+            }
+            scan = (scan + 1)
+          }
+          axis = (axis + 1)
+        }
+        span = (span / 2)
+      }
+      pos = 0
+      while pos < 4096 {
+        if ((pos / 64) >= 8 or (pos % 64) >= 8) {
+          let detail: i32 = mem_load_i32(1048580 + 4 * (pos))
+          if (detail > (-13) and detail < 13) {
+            mem_store_i32(1048580 + 4 * (pos), 0)
+          }
+        }
+        pos = (pos + 1)
+      }
+      span = 16
+      while span <= 64 {
+        let axis_2: i32 = 0
+        while axis_2 < 2 {
+          let scan_2: i32 = 0
+          while scan_2 < span {
+            let starting_2: i32 = scan_2
+            let stride_2: i32 = 64
+            if axis_2 == 1 {
+              starting_2 = (scan_2 * 64)
+              stride_2 = 1
+            }
+            let pair_2: i32 = 0
+            let half_2: i32 = (span / 2)
+            while pair_2 < half_2 {
+              let avg: i32 = mem_load_i32(1048580 + 4 * ((starting_2 + (pair_2 * stride_2))))
+              let d_2: i32 = mem_load_i32(1048580 + 4 * ((starting_2 + ((pair_2 + half_2) * stride_2))))
+              let a_2: i32 = (avg - (d_2 / 2))
+              mem_store_i32(1064964 + 4 * ((2 * pair_2)), a_2)
+              mem_store_i32(1064964 + 4 * (((2 * pair_2) + 1)), (a_2 + d_2))
+              pair_2 = (pair_2 + 1)
+            }
+            let pixel_2: i32 = 0
+            while pixel_2 < span {
+              mem_store_i32(1048580 + 4 * ((starting_2 + (pixel_2 * stride_2))), mem_load_i32(1064964 + 4 * (pixel_2)))
+              pixel_2 = (pixel_2 + 1)
+            }
+            scan_2 = (scan_2 + 1)
+          }
+          axis_2 = (axis_2 + 1)
+        }
+        span = (span * 2)
+      }
+      pos = 0
+      while pos < 4096 {
+        digest = mix(digest, (mem_load_i32(1048580 + 4 * (pos)) + 1024))
+        pos = (pos + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

@@ -1,0 +1,80 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Lays out variable-width paragraphs using cubic raggedness, break penalties and line reconstruction.
+word_width: ptr i32 = 0
+break_fee: ptr i32 = 384
+plan_cost: ptr i32 = 768
+line_stop: ptr i32 = 1153
+benchmark: fn () i32 {
+  digest: i32 = 0
+  document: i32 = 0
+  words: i32 = 0
+  margin: i32 = 0
+  pos: i32 = 0
+  width: i32 = 0
+  best: i32 = 0
+  best_end: i32 = 0
+  next_pos: i32 = 0
+  remaining: i32 = 0
+  fee: i32 = 0
+  digest = 17
+  document = 0
+  loop {
+    if ((document < 40) == 0) break
+    words = 300 + (document * 47) % 85
+    margin = 92 + document % 41
+    pos = 0
+    loop {
+      if ((pos < words) == 0) break
+      word_width[pos] = 2 + (pos * 13 + document * 7 + (pos / 11) * 19) % 19
+      break_fee[pos] = (pos * 19 + document * 17) % 79
+      pos = pos + 1
+    }
+    plan_cost[words] = 0
+    pos = words
+    loop {
+      if ((pos > 0) == 0) break
+      pos = pos - 1
+      width = 0
+      best = 100000000
+      best_end = pos + 1
+      next_pos = pos
+      loop {
+        if ((next_pos < words and width <= margin) == 0) break
+        width = width + word_width[next_pos]
+        if (width <= margin) {
+          remaining = margin - width
+          fee = plan_cost[next_pos + 1]
+          if (next_pos + 1 < words) {
+            fee = fee + remaining * remaining * remaining + break_fee[next_pos]
+          }
+          if (fee < best) {
+            best = fee
+            best_end = next_pos + 1
+          }
+        }
+        width = width + 2
+        next_pos = next_pos + 1
+      }
+      plan_cost[pos] = best
+      line_stop[pos] = best_end
+    }
+    digest = mix(digest, plan_cost[0])
+    pos = 0
+    loop {
+      if ((pos < words) == 0) break
+      next_pos = line_stop[pos]
+      digest = mix(digest, next_pos - pos)
+      pos = next_pos
+    }
+    document = document + 1
+  }
+  return digest
+}
+
+export benchmark

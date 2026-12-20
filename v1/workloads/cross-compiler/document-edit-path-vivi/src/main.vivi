@@ -1,0 +1,99 @@
+// Weighted edit distance and edit-script reconstruction for document revisions.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 12 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let revision: i32 = fixture.index
+      let i: i32 = 0
+      while i < 320 {
+        mem_store_i32(1048580 + 4 * (i), (((((i / 7) * 8191) + (i * 131)) + (revision * (i % 43))) % 79))
+        i = (i + 1)
+      }
+      let j: i32 = 0
+      while j < 301 {
+        mem_store_i32(1049860 + 4 * (j), mem_load_i32(1048580 + 4 * ((j + ((j / 63) * 3)))))
+        if ((j + revision) % 11) == 0 {
+          mem_store_i32(1049860 + 4 * (j), ((mem_load_i32(1049860 + 4 * (j)) + j) % 79))
+        }
+        j = (j + 1)
+      }
+      i = 0
+      while i <= 320 {
+        mem_store_i32(1051064 + 4 * ((i * 302)), (i * 3))
+        mem_store_i32(1440116 + 4 * ((i * 302)), 1)
+        i = (i + 1)
+      }
+      j = 0
+      while j <= 301 {
+        mem_store_i32(1051064 + 4 * (j), (j * 4))
+        mem_store_i32(1440116 + 4 * (j), 2)
+        j = (j + 1)
+      }
+      i = 1
+      while i <= 320 {
+        j = 1
+        while j <= 301 {
+          let cell: i32 = ((i * 302) + j)
+          let subCost: i32 = 6
+          if mem_load_i32(1048580 + 4 * ((i - 1))) == mem_load_i32(1049860 + 4 * ((j - 1))) {
+            subCost = 0
+          }
+          let best: i32 = (mem_load_i32(1051064 + 4 * ((cell - 303))) + subCost)
+          let move: i32 = 0
+          if (mem_load_i32(1051064 + 4 * ((cell - 302))) + 3) < best {
+            best = (mem_load_i32(1051064 + 4 * ((cell - 302))) + 3)
+            move = 1
+          }
+          if (mem_load_i32(1051064 + 4 * ((cell - 1))) + 4) < best {
+            best = (mem_load_i32(1051064 + 4 * ((cell - 1))) + 4)
+            move = 2
+          }
+          mem_store_i32(1051064 + 4 * (cell), best)
+          mem_store_i32(1440116 + 4 * (cell), move)
+          j = (j + 1)
+        }
+        i = (i + 1)
+      }
+      i = 320
+      j = 301
+      digest = mix(digest, mem_load_i32(1051064 + 4 * (((i * 302) + j))))
+      while (i != 0 or j != 0) {
+        let move_2: i32 = mem_load_i32(1440116 + 4 * (((i * 302) + j)))
+        digest = mix(digest, move_2)
+        if move_2 != 2 {
+          i = (i - 1)
+        }
+        if move_2 != 1 {
+          j = (j - 1)
+        }
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

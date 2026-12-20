@@ -1,0 +1,102 @@
+// Union-find labeling of islands in tiled categorical terrain with per-region bounds.
+fn root(x: i32) -> i32 {
+  let node: i32 = x
+  while mem_load_i32(1048580 + 4 * (node)) != node {
+    mem_store_i32(1048580 + 4 * (node), mem_load_i32(1048580 + 4 * (mem_load_i32(1048580 + 4 * (node)))))
+    node = mem_load_i32(1048580 + 4 * (node))
+  }
+  return node
+}
+fn merge(first: i32, second: i32) -> i32 {
+  let a: i32 = root(first)
+  let b: i32 = root(second)
+  if a != b {
+    if (mem_load_i32(1086980 + 4 * (b)) > mem_load_i32(1086980 + 4 * (a)) or (mem_load_i32(1086980 + 4 * (b)) == mem_load_i32(1086980 + 4 * (a)) and b < a)) {
+      let temp: i32 = a
+      a = b
+      b = temp
+    }
+    mem_store_i32(1048580 + 4 * (b), a)
+    mem_store_i32(1086980 + 4 * (a), (mem_load_i32(1086980 + 4 * (a)) + mem_load_i32(1086980 + 4 * (b))))
+    if mem_load_i32(1125380 + 4 * (b)) < mem_load_i32(1125380 + 4 * (a)) {
+      mem_store_i32(1125380 + 4 * (a), mem_load_i32(1125380 + 4 * (b)))
+    }
+    if mem_load_i32(1163780 + 4 * (b)) > mem_load_i32(1163780 + 4 * (a)) {
+      mem_store_i32(1163780 + 4 * (a), mem_load_i32(1163780 + 4 * (b)))
+    }
+  }
+  return 0
+}
+fn land(p: i32, season: i32) -> i32 {
+  let x: i32 = (p % 120)
+  let y: i32 = (p / 120)
+  return ((((((x / 9) * (y / 7)) * 5) + ((((x * 79) + (y * 43)) + (season * 37)) % 53)) % 37) / 17)
+}
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 30 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let season: i32 = fixture.index
+      let p: i32 = 0
+      while p < 9600 {
+        mem_store_i32(1048580 + 4 * (p), p)
+        mem_store_i32(1086980 + 4 * (p), 1)
+        mem_store_i32(1125380 + 4 * (p), p)
+        mem_store_i32(1163780 + 4 * (p), p)
+        p = (p + 1)
+      }
+      p = 0
+      while p < 9600 {
+        let h: i32 = land(p, season)
+        if h != 0 {
+          if ((p % 120) != 0 and land((p - 1), season) == h) {
+            merge(p, (p - 1))
+          }
+          if (p >= 120 and land((p - 120), season) == h) {
+            merge(p, (p - 120))
+          }
+        }
+        p = (p + 1)
+      }
+      p = 0
+      while p < 9600 {
+        if land(p, season) != 0 {
+          let r: i32 = root(p)
+          if p == mem_load_i32(1125380 + 4 * (r)) {
+            digest = mix(digest, p)
+            digest = mix(digest, mem_load_i32(1086980 + 4 * (r)))
+            digest = mix(digest, mem_load_i32(1163780 + 4 * (r)))
+          }
+        }
+        p = (p + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

@@ -1,0 +1,115 @@
+// Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 24 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let day: i32 = fixture.index
+      let minute: i32 = 0
+      while minute < 720 {
+        mem_store_i32(1056772 + 4 * (minute), 0)
+        minute = (minute + 1)
+      }
+      let event_id: i32 = 1
+      while event_id < 2048 {
+        let start: i32 = (((event_id * 101) + (((event_id % 17) * day) * 13)) % 720)
+        if (event_id % 5) < 2 {
+          start = (220 + (event_id % 96))
+        }
+        mem_store_i32(1059652 + 4 * (event_id), mem_load_i32(1056772 + 4 * (start)))
+        mem_store_i32(1056772 + 4 * (start), event_id)
+        mem_store_i32(1067844 + 4 * (event_id), ((start + 5) + (((event_id * 19) + (day * 11)) % 125)))
+        event_id = (event_id + 1)
+      }
+      let used: i32 = 0
+      let peak: i32 = 0
+      minute = 0
+      while minute < 720 {
+        let removing: i32 = 1
+        while removing > 0 {
+          if used == 0 {
+            removing = 0
+          } else {
+            if mem_load_i32(1048580 + 4 * (0)) > minute {
+              removing = 0
+            } else {
+              used = (used - 1)
+              let replacement: i32 = mem_load_i32(1048580 + 4 * (used))
+              let slot: i32 = 0
+              let fixing: i32 = 1
+              while fixing > 0 {
+                let child: i32 = ((2 * slot) + 1)
+                if child >= used {
+                  fixing = 0
+                } else {
+                  if (child + 1) < used {
+                    if mem_load_i32(1048580 + 4 * ((child + 1))) < mem_load_i32(1048580 + 4 * (child)) {
+                      child = (child + 1)
+                    }
+                  }
+                  if mem_load_i32(1048580 + 4 * (child)) >= replacement {
+                    fixing = 0
+                  } else {
+                    mem_store_i32(1048580 + 4 * (slot), mem_load_i32(1048580 + 4 * (child)))
+                    slot = child
+                  }
+                }
+              }
+              mem_store_i32(1048580 + 4 * (slot), replacement)
+            }
+          }
+        }
+        event_id = mem_load_i32(1056772 + 4 * (minute))
+        while event_id > 0 {
+          let release: i32 = mem_load_i32(1067844 + 4 * (event_id))
+          let slot_2: i32 = used
+          let fixing_2: i32 = 1
+          while (slot_2 > 0 and fixing_2 > 0) {
+            let parent: i32 = ((slot_2 - 1) / 2)
+            if mem_load_i32(1048580 + 4 * (parent)) <= release {
+              fixing_2 = 0
+            } else {
+              mem_store_i32(1048580 + 4 * (slot_2), mem_load_i32(1048580 + 4 * (parent)))
+              slot_2 = parent
+            }
+          }
+          mem_store_i32(1048580 + 4 * (slot_2), release)
+          used = (used + 1)
+          if used > peak {
+            peak = used
+          }
+          event_id = mem_load_i32(1059652 + 4 * (event_id))
+        }
+        digest = mix(digest, used)
+        minute = (minute + 1)
+      }
+      digest = mix(digest, peak)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

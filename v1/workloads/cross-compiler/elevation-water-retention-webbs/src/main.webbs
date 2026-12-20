@@ -1,0 +1,146 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Computes fill levels and stormwater storage for tiled terrain with a boundary-seeded priority flood.
+heights: ptr i32 = 0
+levels: ptr i32 = 1792
+heap_cell: ptr i32 = 3584
+heap_level: ptr i32 = 5376
+benchmark: fn () i32 {
+  digest: i32 = 0
+  storm: i32 = 0
+  used: i32 = 0
+  cell: i32 = 0
+  x: i32 = 0
+  y: i32 = 0
+  height: i32 = 0
+  slot: i32 = 0
+  sorting: i32 = 0
+  parent: i32 = 0
+  replacement: i32 = 0
+  priority: i32 = 0
+  child: i32 = 0
+  direction: i32 = 0
+  neighbor: i32 = 0
+  cap: i32 = 0
+  digest = 17
+  storm = 0
+  loop {
+    if ((storm < 16) == 0) break
+    used = 0
+    cell = 0
+    loop {
+      if ((cell < 1792) == 0) break
+      x = cell % 56
+      y = cell / 56
+      height = 30 + (x * 37 + y * 19 + storm * 31) % 35
+      height = height + ((x / 7) * (y / 5) * 19 + storm * 13) % 107
+      heights[cell] = height
+      levels[cell] = 0
+      if (x == 0 or x == 55 or y == 0 or y == 31) {
+        levels[cell] = height
+        slot = used
+        sorting = 1
+        loop {
+          if ((slot > 0 and sorting > 0) == 0) break
+          parent = (slot - 1) / 2
+          if (heap_level[parent] > height) {
+            heap_level[slot] = heap_level[parent]
+            heap_cell[slot] = heap_cell[parent]
+            slot = parent
+          } else {
+            sorting = 0
+          }
+        }
+        heap_level[slot] = height
+        heap_cell[slot] = cell
+        used = used + 1
+      }
+      cell = cell + 1
+    }
+    loop {
+      if ((used > 0) == 0) break
+      cell = heap_cell[0]
+      height = heap_level[0]
+      used = used - 1
+      replacement = heap_cell[used]
+      priority = heap_level[used]
+      slot = 0
+      sorting = 1
+      loop {
+        if ((sorting > 0) == 0) break
+        child = slot * 2 + 1
+        if (child >= used) {
+          sorting = 0
+        } else {
+          if (child + 1 < used) {
+            if (heap_level[child + 1] < heap_level[child]) {
+              child = child + 1
+            }
+          }
+          if (heap_level[child] < priority) {
+            heap_level[slot] = heap_level[child]
+            heap_cell[slot] = heap_cell[child]
+            slot = child
+          } else {
+            sorting = 0
+          }
+        }
+      }
+      heap_level[slot] = priority
+      heap_cell[slot] = replacement
+      direction = 0
+      loop {
+        if ((direction < 4) == 0) break
+        neighbor = cell
+        if (direction == 0 and cell % 56 > 0) {
+          neighbor = cell - 1
+        } else if (direction == 1 and cell % 56 < 55) {
+          neighbor = cell + 1
+        } else if (direction == 2 and cell >= 56) {
+          neighbor = cell - 56
+        } else if (direction == 3 and cell < 1736) {
+          neighbor = cell + 56
+        }
+        if (levels[neighbor] == 0) {
+          cap = heights[neighbor]
+          if (cap < height) {
+            cap = height
+          }
+          levels[neighbor] = cap
+          slot = used
+          sorting = 1
+          loop {
+            if ((slot > 0 and sorting > 0) == 0) break
+            parent = (slot - 1) / 2
+            if (heap_level[parent] > cap) {
+              heap_level[slot] = heap_level[parent]
+              heap_cell[slot] = heap_cell[parent]
+              slot = parent
+            } else {
+              sorting = 0
+            }
+          }
+          heap_level[slot] = cap
+          heap_cell[slot] = neighbor
+          used = used + 1
+        }
+        direction = direction + 1
+      }
+    }
+    cell = 0
+    loop {
+      if ((cell < 1792) == 0) break
+      digest = mix(digest, levels[cell] - heights[cell])
+      cell = cell + 1
+    }
+    storm = storm + 1
+  }
+  return digest
+}
+
+export benchmark

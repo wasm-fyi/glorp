@@ -1,0 +1,98 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Weighted edit distance and edit-script reconstruction for document revisions.
+val left = bytes(1280 as u32)
+val right = bytes(1204 as u32)
+val score = bytes(389052 as u32)
+val step = bytes(389052 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var revision = 0
+  loop {
+    if ((revision < 12) == false) { break }
+    var i = 0
+    loop {
+      if ((i < 320) == false) { break }
+      i32.store(left.ptr as ref, ((i / 7) * 8191 + i * 131 + revision * (i % 43)) % 79, ((i) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    var j = 0
+    loop {
+      if ((j < 301) == false) { break }
+      i32.store(right.ptr as ref, i32.load(left.ptr as ref, ((j + (j / 63) * 3) * 4) as u32), ((j) * 4) as u32)
+      if ((j + revision) % 11 == 0) {
+        i32.store(right.ptr as ref, (i32.load(right.ptr as ref, ((j) * 4) as u32) + j) % 79, ((j) * 4) as u32)
+      }
+      j = j + 1
+      continue
+    }
+    i = 0
+    loop {
+      if ((i <= 320) == false) { break }
+      i32.store(score.ptr as ref, i * 3, ((i * 302) * 4) as u32)
+      i32.store(step.ptr as ref, 1, ((i * 302) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    j = 0
+    loop {
+      if ((j <= 301) == false) { break }
+      i32.store(score.ptr as ref, j * 4, ((j) * 4) as u32)
+      i32.store(step.ptr as ref, 2, ((j) * 4) as u32)
+      j = j + 1
+      continue
+    }
+    i = 1
+    loop {
+      if ((i <= 320) == false) { break }
+      j = 1
+      loop {
+        if ((j <= 301) == false) { break }
+        var cell = i * 302 + j
+        var subCost = 6
+        if (i32.load(left.ptr as ref, ((i - 1) * 4) as u32) == i32.load(right.ptr as ref, ((j - 1) * 4) as u32)) {
+          subCost = 0
+        }
+        var best = i32.load(score.ptr as ref, ((cell - 303) * 4) as u32) + subCost
+        var move = 0
+        if (i32.load(score.ptr as ref, ((cell - 302) * 4) as u32) + 3 < best) {
+          best = i32.load(score.ptr as ref, ((cell - 302) * 4) as u32) + 3
+          move = 1
+        }
+        if (i32.load(score.ptr as ref, ((cell - 1) * 4) as u32) + 4 < best) {
+          best = i32.load(score.ptr as ref, ((cell - 1) * 4) as u32) + 4
+          move = 2
+        }
+        i32.store(score.ptr as ref, best, ((cell) * 4) as u32)
+        i32.store(step.ptr as ref, move, ((cell) * 4) as u32)
+        j = j + 1
+        continue
+      }
+      i = i + 1
+      continue
+    }
+    i = 320
+    j = 301
+    digest = mix(digest, i32.load(score.ptr as ref, ((i * 302 + j) * 4) as u32))
+    loop {
+      if ((i != 0 || j != 0) == false) { break }
+      var move = i32.load(step.ptr as ref, ((i * 302 + j) * 4) as u32)
+      digest = mix(digest, move)
+      if (move != 2) {
+        i = i - 1
+      }
+      if (move != 1) {
+        j = j - 1
+      }
+      continue
+    }
+    revision = revision + 1
+    continue
+  }
+  digest
+}

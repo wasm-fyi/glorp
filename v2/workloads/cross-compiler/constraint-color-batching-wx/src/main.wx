@@ -1,0 +1,79 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Schedules conflicting simulation constraints into independent update batches using greedy incidence coloring.
+const incident_base: u32 = 0;
+const incidence_next_base: u32 = 6144;
+const incidence_item_base: u32 = 18432;
+const forbidden_base: u32 = 30720;
+const batch_color_base: u32 = 31232;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut scene: i32 = 0;
+  loop {
+    if (!(scene < 32)) { break };
+    local mut node_id: i32 = 0;
+    loop {
+      if (!(node_id < 1536)) { break };
+      scratch_cell(incident_base, node_id).* = 0;
+      node_id = node_id + 1;
+    };
+    local mut color: i32 = 0;
+    loop {
+      if (!(color < 128)) { break };
+      scratch_cell(forbidden_base, color).* = 0;
+      color = color + 1;
+    };
+    local mut edge: i32 = 0;
+    loop {
+      if (!(edge < 1536)) { break };
+      local mut first: i32 = (edge * 71 + (edge / 11) * 47 + scene * 29) % 1536;
+      local mut second: i32 = (first + 1 + (edge * 31 + scene * 17) % 53) % 1536;
+      local mut side_id: i32 = 0;
+      loop {
+        if (!(side_id < 2)) { break };
+        node_id = first;
+        if (side_id == 1) {
+          node_id = second;
+        };
+        local mut item: i32 = scratch_cell(incident_base, node_id).*;
+        loop {
+          if (!(item > 0)) { break };
+          local mut prev: i32 = scratch_cell(incidence_item_base, item - 1).*;
+          color = scratch_cell(batch_color_base, prev).*;
+          scratch_cell(forbidden_base, color).* = edge + 1;
+          item = scratch_cell(incidence_next_base, item - 1).*;
+        };
+        side_id = side_id + 1;
+      };
+      color = 0;
+      loop {
+        if (!(scratch_cell(forbidden_base, color).* == edge + 1)) { break };
+        color = color + 1;
+      };
+      scratch_cell(batch_color_base, edge).* = color;
+      local mut base: i32 = 2 * edge;
+      scratch_cell(incidence_item_base, base).* = edge;
+      scratch_cell(incidence_item_base, base + 1).* = edge;
+      scratch_cell(incidence_next_base, base).* = scratch_cell(incident_base, first).*;
+      scratch_cell(incidence_next_base, base + 1).* = scratch_cell(incident_base, second).*;
+      scratch_cell(incident_base, first).* = base + 1;
+      scratch_cell(incident_base, second).* = base + 2;
+      digest = mix(digest, color);
+      edge = edge + 1;
+    };
+    scene = scene + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

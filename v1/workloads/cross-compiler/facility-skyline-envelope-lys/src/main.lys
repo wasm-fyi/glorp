@@ -1,0 +1,91 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Extracts an industrial floor obstruction skyline using linked interval events and a bounded height multiset.
+val head_at = bytes(2052 as u32)
+val next_event = bytes(6148 as u32)
+val height_of = bytes(6148 as u32)
+val population = bytes(1028 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var facility = 0
+  loop {
+    if ((facility < 30) == false) { break }
+    var x = 0
+    loop {
+      if ((x <= 512) == false) { break }
+      i32.store(head_at.ptr as ref, 0, ((x) * 4) as u32)
+      x = x + 1
+      continue
+    }
+    var elevation = 0
+    loop {
+      if ((elevation <= 256) == false) { break }
+      i32.store(population.ptr as ref, 0, ((elevation) * 4) as u32)
+      elevation = elevation + 1
+      continue
+    }
+    var item = 0
+    loop {
+      if ((item < 768) == false) { break }
+      var left = (item * 131 + (item / 29) * 17 + facility * 67) % 512
+      var right = left + 2 + (item * 17 + facility * 23) % 57
+      if (right > 512) {
+        right = 512
+      }
+      elevation = 1 + (item * 31 + (item / 17) * 7 + facility * 43) % 256
+      var open_edge = item * 2 + 1
+      var close_edge = open_edge + 1
+      i32.store(next_event.ptr as ref, i32.load(head_at.ptr as ref, ((left) * 4) as u32), ((open_edge) * 4) as u32)
+      i32.store(height_of.ptr as ref, elevation, ((open_edge) * 4) as u32)
+      i32.store(head_at.ptr as ref, open_edge, ((left) * 4) as u32)
+      i32.store(next_event.ptr as ref, i32.load(head_at.ptr as ref, ((right) * 4) as u32), ((close_edge) * 4) as u32)
+      i32.store(height_of.ptr as ref, elevation, ((close_edge) * 4) as u32)
+      i32.store(head_at.ptr as ref, close_edge, ((right) * 4) as u32)
+      item = item + 1
+      continue
+    }
+    x = 0
+    var peak = 0
+    var previous = 0
+    var filled_area = 0
+    loop {
+      if ((x <= 512) == false) { break }
+      var event_id = i32.load(head_at.ptr as ref, ((x) * 4) as u32)
+      loop {
+        if ((event_id > 0) == false) { break }
+        elevation = i32.load(height_of.ptr as ref, ((event_id) * 4) as u32)
+        if (event_id % 2 == 1) {
+          i32.store(population.ptr as ref, i32.load(population.ptr as ref, ((elevation) * 4) as u32) + 1, ((elevation) * 4) as u32)
+          if (elevation > peak) {
+            peak = elevation
+          }
+        } else {
+          i32.store(population.ptr as ref, i32.load(population.ptr as ref, ((elevation) * 4) as u32) - 1, ((elevation) * 4) as u32)
+        }
+        event_id = i32.load(next_event.ptr as ref, ((event_id) * 4) as u32)
+        continue
+      }
+      loop {
+        if ((peak > 0 && i32.load(population.ptr as ref, ((peak) * 4) as u32) == 0) == false) { break }
+        peak = peak - 1
+        continue
+      }
+      if (peak != previous) {
+        digest = mix(digest, x)
+        digest = mix(digest, peak)
+        previous = peak
+      }
+      filled_area = filled_area + peak
+      x = x + 1
+      continue
+    }
+    digest = mix(digest, filled_area)
+    facility = facility + 1
+    continue
+  }
+  digest
+}

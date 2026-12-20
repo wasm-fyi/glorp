@@ -1,0 +1,117 @@
+// Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 32 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let auction: i32 = fixture.index
+      let price: i32 = 0
+      while price < 256 {
+        mem_store_i32(1048580 + 4 * (price), 0)
+        mem_store_i32(1049604 + 4 * (price), 0)
+        price = (price + 1)
+      }
+      let order: i32 = 0
+      let total_buy: i32 = 0
+      while order < 1536 {
+        let direction: i32 = ((((order * 37) + ((order / 17) * 31)) + (auction * 41)) % 2)
+        let price_2: i32 = (60 + ((((order * 59) + (((order / 37) * auction) * 73)) + (auction * 19)) % 137))
+        let shares: i32 = (1 + ((((order * 71) + (auction * 31)) + ((order / 13) * 37)) % 105))
+        mem_store_i32(1050628 + 4 * (order), price_2)
+        mem_store_i32(1056772 + 4 * (order), shares)
+        mem_store_i32(1062916 + 4 * (order), direction)
+        if direction == 0 {
+          mem_store_i32(1048580 + 4 * (price_2), (mem_load_i32(1048580 + 4 * (price_2)) + shares))
+        } else {
+          mem_store_i32(1049604 + 4 * (price_2), (mem_load_i32(1049604 + 4 * (price_2)) + shares))
+          total_buy = (total_buy + shares)
+        }
+        order = (order + 1)
+      }
+      price = 0
+      let open_sell: i32 = 0
+      let open_buy: i32 = total_buy
+      let best_count: i32 = 0
+      let imbalance: i32 = 1000000
+      let proximity: i32 = 1000000
+      let clearing: i32 = 0
+      while price < 256 {
+        open_sell = (open_sell + mem_load_i32(1048580 + 4 * (price)))
+        let count: i32 = open_sell
+        if open_buy < count {
+          count = open_buy
+        }
+        let diff: i32 = (open_buy - open_sell)
+        if diff < 0 {
+          diff = (0 - diff)
+        }
+        let distance: i32 = (price - (119 + (auction % 16)))
+        if distance < 0 {
+          distance = (0 - distance)
+        }
+        if (count > best_count or (count == best_count and diff < imbalance) or (count == best_count and diff == imbalance and distance < proximity)) {
+          best_count = count
+          imbalance = diff
+          proximity = distance
+          clearing = price
+        }
+        open_buy = (open_buy - mem_load_i32(1049604 + 4 * (price)))
+        price = (price + 1)
+      }
+      digest = mix(digest, clearing)
+      digest = mix(digest, best_count)
+      let remaining_buy: i32 = best_count
+      let remaining_sell: i32 = best_count
+      order = 0
+      while order < 1536 {
+        let filled: i32 = 0
+        let shares_2: i32 = mem_load_i32(1056772 + 4 * (order))
+        if (mem_load_i32(1062916 + 4 * (order)) == 0 and mem_load_i32(1050628 + 4 * (order)) <= clearing) {
+          filled = remaining_sell
+          if shares_2 < filled {
+            filled = shares_2
+          }
+          remaining_sell = (remaining_sell - filled)
+        }
+        if (mem_load_i32(1062916 + 4 * (order)) == 1 and mem_load_i32(1050628 + 4 * (order)) >= clearing) {
+          filled = remaining_buy
+          if shares_2 < filled {
+            filled = shares_2
+          }
+          remaining_buy = (remaining_buy - filled)
+        }
+        if filled > 0 {
+          digest = mix(digest, order)
+          digest = mix(digest, filled)
+        }
+        order = (order + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

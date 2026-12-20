@@ -1,0 +1,91 @@
+// Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 16 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let session: i32 = fixture.index
+      let state: i32 = 0
+      while state < 8 {
+        mem_store_i32(1048580 + 4 * (state), (((state + session) % 8) * 17))
+        state = (state + 1)
+      }
+      let tick: i32 = 0
+      while tick < 1536 {
+        let hidden: i32 = ((((tick / 21) + session) + ((tick / 93) * 5)) % 8)
+        let observed: i32 = ((((hidden * 13) + 5) + (((tick * 19) + (session * 7)) % 11)) % 37)
+        if (tick % 19) < 3 {
+          observed = (((tick * 31) + (session * 13)) % 37)
+        }
+        state = 0
+        while state < 8 {
+          let emission: i32 = (observed - (((state * 13) + 10) % 37))
+          let choice: i32 = 0
+          let best: i32 = 10000000
+          let prior: i32 = 0
+          while prior < 8 {
+            let change: i32 = (((8 + state) - prior) % 8)
+            let cost: i32 = ((mem_load_i32(1048580 + 4 * (prior)) + (change * change)) + 3)
+            if change == 7 {
+              cost = (mem_load_i32(1048580 + 4 * (prior)) + 6)
+            }
+            if cost < best {
+              best = cost
+              choice = prior
+            }
+            prior = (prior + 1)
+          }
+          mem_store_i32(1048612 + 4 * (state), (best + (emission * emission)))
+          mem_store_i32(1048644 + 4 * (((tick * 8) + state)), choice)
+          state = (state + 1)
+        }
+        state = 0
+        while state < 8 {
+          mem_store_i32(1048580 + 4 * (state), mem_load_i32(1048612 + 4 * (state)))
+          state = (state + 1)
+        }
+        tick = (tick + 1)
+      }
+      let best_state: i32 = 0
+      state = 1
+      while state < 8 {
+        if mem_load_i32(1048580 + 4 * (state)) < mem_load_i32(1048580 + 4 * (best_state)) {
+          best_state = state
+        }
+        state = (state + 1)
+      }
+      digest = mix(digest, mem_load_i32(1048580 + 4 * (best_state)))
+      while tick > 0 {
+        tick = (tick - 1)
+        digest = mix(digest, best_state)
+        best_state = mem_load_i32(1048644 + 4 * (((tick * 8) + best_state)))
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

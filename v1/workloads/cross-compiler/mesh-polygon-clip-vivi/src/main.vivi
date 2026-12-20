@@ -1,0 +1,111 @@
+// Clips survey mesh triangles to map tiles and accumulates conserved signed polygon area.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 28 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let tile: i32 = fixture.index
+      let triangle: i32 = 0
+      while triangle < 576 {
+        let i: i32 = 0
+        while i < 3 {
+          mem_store_i32(1048580 + 4 * (i), (((((triangle * 173) + (((triangle / 17) * i) * 31)) + (tile * 13)) + (i * 137)) % 384))
+          mem_store_i32(1048628 + 4 * (i), (((((triangle * 131) + (((triangle / 19) * i) * 17)) + (tile * 43)) + (i * 163)) % 384))
+          i = (i + 1)
+        }
+        let count: i32 = 3
+        let boundary: i32 = 0
+        while (boundary < 4 and count > 0) {
+          let clips: i32 = 0
+          let axis: i32 = (boundary % 2)
+          let cutoff: i32 = 64
+          let direction: i32 = 1
+          if boundary > 1 {
+            cutoff = 320
+            direction = (-1)
+          }
+          i = 0
+          while i < count {
+            let prior: i32 = (((i + count) - 1) % count)
+            let a: i32 = mem_load_i32(1048580 + 4 * (prior))
+            let b: i32 = mem_load_i32(1048580 + 4 * (i))
+            let av: i32 = mem_load_i32(1048628 + 4 * (prior))
+            let bv: i32 = mem_load_i32(1048628 + 4 * (i))
+            if axis == 1 {
+              a = mem_load_i32(1048628 + 4 * (prior))
+              b = mem_load_i32(1048628 + 4 * (i))
+              av = mem_load_i32(1048580 + 4 * (prior))
+              bv = mem_load_i32(1048580 + 4 * (i))
+            }
+            let low: i32 = ((a - cutoff) * direction)
+            let high: i32 = ((b - cutoff) * direction)
+            if ((low < 0 and high >= 0) or (low >= 0 and high < 0)) {
+              let other: i32 = (av + (((bv - av) * (cutoff - a)) / (b - a)))
+              if axis == 0 {
+                mem_store_i32(1048676 + 4 * (clips), cutoff)
+                mem_store_i32(1048724 + 4 * (clips), other)
+              } else {
+                mem_store_i32(1048676 + 4 * (clips), other)
+                mem_store_i32(1048724 + 4 * (clips), cutoff)
+              }
+              clips = (clips + 1)
+            }
+            if high >= 0 {
+              mem_store_i32(1048676 + 4 * (clips), mem_load_i32(1048580 + 4 * (i)))
+              mem_store_i32(1048724 + 4 * (clips), mem_load_i32(1048628 + 4 * (i)))
+              clips = (clips + 1)
+            }
+            i = (i + 1)
+          }
+          i = 0
+          while i < clips {
+            mem_store_i32(1048580 + 4 * (i), mem_load_i32(1048676 + 4 * (i)))
+            mem_store_i32(1048628 + 4 * (i), mem_load_i32(1048724 + 4 * (i)))
+            i = (i + 1)
+          }
+          count = clips
+          boundary = (boundary + 1)
+        }
+        let signed_area: i32 = 0
+        i = 0
+        while i < count {
+          let next_point: i32 = ((i + 1) % count)
+          signed_area = ((signed_area + (mem_load_i32(1048580 + 4 * (i)) * mem_load_i32(1048628 + 4 * (next_point)))) - (mem_load_i32(1048580 + 4 * (next_point)) * mem_load_i32(1048628 + 4 * (i))))
+          i = (i + 1)
+        }
+        if signed_area < 0 {
+          signed_area = (0 - signed_area)
+        }
+        digest = mix(digest, count)
+        digest = mix(digest, signed_area)
+        triangle = (triangle + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

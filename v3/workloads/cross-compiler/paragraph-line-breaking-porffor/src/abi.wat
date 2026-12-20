@@ -1,0 +1,10 @@
+(module
+  (import "porffor" "m" (func $init (result f64 i32)))
+  (import "porffor" "compilerChecksum" (func $checksum (param f64 i32 f64 i32) (result f64 i32)))
+  (func $initialize (call $init) (drop) (drop))
+  (start $initialize)
+  (func (export "benchmark") (result i32)
+    (call $checksum (f64.const 0) (i32.const 0) (f64.const 0) (i32.const 0))
+    (drop)
+    (i32.trunc_f64_s))
+)

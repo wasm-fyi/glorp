@@ -1,0 +1,78 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Schedules conflicting simulation constraints into independent update batches using greedy incidence coloring.
+val incident = bytes(6144 as u32)
+val incidence_next = bytes(12288 as u32)
+val incidence_item = bytes(12288 as u32)
+val forbidden = bytes(512 as u32)
+val batch_color = bytes(6144 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var scene = 0
+  loop {
+    if ((scene < 32) == false) { break }
+    var node_id = 0
+    loop {
+      if ((node_id < 1536) == false) { break }
+      i32.store(incident.ptr as ref, 0, ((node_id) * 4) as u32)
+      node_id = node_id + 1
+      continue
+    }
+    var color = 0
+    loop {
+      if ((color < 128) == false) { break }
+      i32.store(forbidden.ptr as ref, 0, ((color) * 4) as u32)
+      color = color + 1
+      continue
+    }
+    var edge = 0
+    loop {
+      if ((edge < 1536) == false) { break }
+      var first = (edge * 71 + (edge / 11) * 47 + scene * 29) % 1536
+      var second = (first + 1 + (edge * 31 + scene * 17) % 53) % 1536
+      var side_id = 0
+      loop {
+        if ((side_id < 2) == false) { break }
+        node_id = first
+        if (side_id == 1) {
+          node_id = second
+        }
+        var item = i32.load(incident.ptr as ref, ((node_id) * 4) as u32)
+        loop {
+          if ((item > 0) == false) { break }
+          var prev = i32.load(incidence_item.ptr as ref, ((item - 1) * 4) as u32)
+          color = i32.load(batch_color.ptr as ref, ((prev) * 4) as u32)
+          i32.store(forbidden.ptr as ref, edge + 1, ((color) * 4) as u32)
+          item = i32.load(incidence_next.ptr as ref, ((item - 1) * 4) as u32)
+          continue
+        }
+        side_id = side_id + 1
+        continue
+      }
+      color = 0
+      loop {
+        if ((i32.load(forbidden.ptr as ref, ((color) * 4) as u32) == edge + 1) == false) { break }
+        color = color + 1
+        continue
+      }
+      i32.store(batch_color.ptr as ref, color, ((edge) * 4) as u32)
+      var base = 2 * edge
+      i32.store(incidence_item.ptr as ref, edge, ((base) * 4) as u32)
+      i32.store(incidence_item.ptr as ref, edge, ((base + 1) * 4) as u32)
+      i32.store(incidence_next.ptr as ref, i32.load(incident.ptr as ref, ((first) * 4) as u32), ((base) * 4) as u32)
+      i32.store(incidence_next.ptr as ref, i32.load(incident.ptr as ref, ((second) * 4) as u32), ((base + 1) * 4) as u32)
+      i32.store(incident.ptr as ref, base + 1, ((first) * 4) as u32)
+      i32.store(incident.ptr as ref, base + 2, ((second) * 4) as u32)
+      digest = mix(digest, color)
+      edge = edge + 1
+      continue
+    }
+    scene = scene + 1
+    continue
+  }
+  digest
+}

@@ -1,0 +1,114 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking.
+const ask_at_base: u32 = 0;
+const bid_at_base: u32 = 1024;
+const limit_price_base: u32 = 2048;
+const quantity_base: u32 = 8192;
+const side_base: u32 = 14336;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut auction: i32 = 0;
+  loop {
+    if (!(auction < 32)) { break };
+    local mut price: i32 = 0;
+    loop {
+      if (!(price < 256)) { break };
+      scratch_cell(ask_at_base, price).* = 0;
+      scratch_cell(bid_at_base, price).* = 0;
+      price = price + 1;
+    };
+    local mut order: i32 = 0;
+    local mut total_buy: i32 = 0;
+    loop {
+      if (!(order < 1536)) { break };
+      local mut direction: i32 = (order * 37 + (order / 17) * 31 + auction * 41) % 2;
+      local mut price: i32 = 60 + (order * 59 + (order / 37) * auction * 73 + auction * 19) % 137;
+      local mut shares: i32 = 1 + (order * 71 + auction * 31 + (order / 13) * 37) % 105;
+      scratch_cell(limit_price_base, order).* = price;
+      scratch_cell(quantity_base, order).* = shares;
+      scratch_cell(side_base, order).* = direction;
+      if (direction == 0) {
+        scratch_cell(ask_at_base, price).* = scratch_cell(ask_at_base, price).* + shares;
+      } else {
+        scratch_cell(bid_at_base, price).* = scratch_cell(bid_at_base, price).* + shares;
+        total_buy = total_buy + shares;
+      };
+      order = order + 1;
+    };
+    price = 0;
+    local mut open_sell: i32 = 0;
+    local mut open_buy: i32 = total_buy;
+    local mut best_count: i32 = 0;
+    local mut imbalance: i32 = 1000000;
+    local mut proximity: i32 = 1000000;
+    local mut clearing: i32 = 0;
+    loop {
+      if (!(price < 256)) { break };
+      open_sell = open_sell + scratch_cell(ask_at_base, price).*;
+      local mut count: i32 = open_sell;
+      if (open_buy < count) {
+        count = open_buy;
+      };
+      local mut diff: i32 = open_buy - open_sell;
+      if (diff < 0) {
+        diff = 0 - diff;
+      };
+      local mut distance: i32 = price - (119 + auction % 16);
+      if (distance < 0) {
+        distance = 0 - distance;
+      };
+      if (count > best_count || (count == best_count && diff < imbalance) || (count == best_count && diff == imbalance && distance < proximity)) {
+        best_count = count;
+        imbalance = diff;
+        proximity = distance;
+        clearing = price;
+      };
+      open_buy = open_buy - scratch_cell(bid_at_base, price).*;
+      price = price + 1;
+    };
+    digest = mix(digest, clearing);
+    digest = mix(digest, best_count);
+    local mut remaining_buy: i32 = best_count;
+    local mut remaining_sell: i32 = best_count;
+    order = 0;
+    loop {
+      if (!(order < 1536)) { break };
+      local mut filled: i32 = 0;
+      local mut shares: i32 = scratch_cell(quantity_base, order).*;
+      if (scratch_cell(side_base, order).* == 0 && scratch_cell(limit_price_base, order).* <= clearing) {
+        filled = remaining_sell;
+        if (shares < filled) {
+          filled = shares;
+        };
+        remaining_sell = remaining_sell - filled;
+      };
+      if (scratch_cell(side_base, order).* == 1 && scratch_cell(limit_price_base, order).* >= clearing) {
+        filled = remaining_buy;
+        if (shares < filled) {
+          filled = shares;
+        };
+        remaining_buy = remaining_buy - filled;
+      };
+      if (filled > 0) {
+        digest = mix(digest, order);
+        digest = mix(digest, filled);
+      };
+      order = order + 1;
+    };
+    auction = auction + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

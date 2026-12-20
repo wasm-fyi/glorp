@@ -1,0 +1,85 @@
+package runtime.vars
+link_options :: Link_Options.{}
+
+// Fold benchmark outputs in the same order as the independent model.
+mix :: (digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Reconciles three ordered catalog replicas using revision precedence, deletion tombstones and streamed checksums.
+keys: [3072]i32;
+clocks: [3072]i32;
+entries: [3072]i32;
+heads: [3]i32;
+#export "benchmark" benchmark
+benchmark :: () -> i32 {
+  digest := 17;
+  shard := 0;
+  while (shard < 32) {
+    replica := 0;
+    while (replica < 3) {
+      heads[replica] = 0;
+      key := 0;
+      index := 0;
+      while (index < 1024) {
+        key = key + (index * 29 + shard * 13 + replica * 7) % 4;
+        offset := replica * 1024 + index;
+        keys[offset] = key;
+        clocks[offset] = 1 + (key * 17 + index * 37 + shard * 13 + replica * 23) % 213;
+        entries[offset] = (key * 13 + index * 19 + replica * 31) % 107;
+        if ((key + replica * 7 + index) % 11 == 0) {
+          entries[offset] = 0;
+        }
+        index = index + 1;
+      }
+      replica = replica + 1;
+    }
+    pending := 1;
+    while (pending > 0) {
+      key := 8192;
+      replica = 0;
+      while (replica < 3) {
+        cursor := heads[replica];
+        if (cursor < 1024) {
+          offset := replica * 1024 + cursor;
+          if (keys[offset] < key) {
+            key = keys[offset];
+          }
+        }
+        replica = replica + 1;
+      }
+      if (key == 8192) {
+        pending = 0;
+      } else {
+        winning_clock := 0;
+        winning_value := 0;
+        replica = 0;
+        while (replica < 3) {
+          cursor := heads[replica];
+          reading := 1;
+          while (cursor < 1024 && reading > 0) {
+            offset := replica * 1024 + cursor;
+            if (keys[offset] == key) {
+              if (clocks[offset] >= winning_clock) {
+                winning_clock = clocks[offset];
+                winning_value = entries[offset];
+              }
+              cursor = cursor + 1;
+            } else {
+              reading = 0;
+            }
+          }
+          heads[replica] = cursor;
+          replica = replica + 1;
+        }
+        if (winning_value > 0) {
+          digest = mix(digest, key);
+          digest = mix(digest, winning_clock * 113 + winning_value);
+        }
+      }
+    }
+    digest = mix(digest, shard);
+    shard = shard + 1;
+  }
+  return digest;
+}

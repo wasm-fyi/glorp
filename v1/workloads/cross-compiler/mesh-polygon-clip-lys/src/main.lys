@@ -1,0 +1,108 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Clips survey mesh triangles to map tiles and accumulates conserved signed polygon area.
+val x_points = bytes(48 as u32)
+val y_points = bytes(48 as u32)
+val next_x = bytes(48 as u32)
+val next_y = bytes(48 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var tile = 0
+  loop {
+    if ((tile < 28) == false) { break }
+    var triangle = 0
+    loop {
+      if ((triangle < 576) == false) { break }
+      var i = 0
+      loop {
+        if ((i < 3) == false) { break }
+        i32.store(x_points.ptr as ref, (triangle * 173 + (triangle / 17) * i * 31 + tile * 13 + i * 137) % 384, ((i) * 4) as u32)
+        i32.store(y_points.ptr as ref, (triangle * 131 + (triangle / 19) * i * 17 + tile * 43 + i * 163) % 384, ((i) * 4) as u32)
+        i = i + 1
+        continue
+      }
+      var count = 3
+      var boundary = 0
+      loop {
+        if ((boundary < 4 && count > 0) == false) { break }
+        var clips = 0
+        var axis = boundary % 2
+        var cutoff = 64
+        var direction = 1
+        if (boundary > 1) {
+          cutoff = 320
+          direction = -1
+        }
+        i = 0
+        loop {
+          if ((i < count) == false) { break }
+          var prior = (i + count - 1) % count
+          var a = i32.load(x_points.ptr as ref, ((prior) * 4) as u32)
+          var b = i32.load(x_points.ptr as ref, ((i) * 4) as u32)
+          var av = i32.load(y_points.ptr as ref, ((prior) * 4) as u32)
+          var bv = i32.load(y_points.ptr as ref, ((i) * 4) as u32)
+          if (axis == 1) {
+            a = i32.load(y_points.ptr as ref, ((prior) * 4) as u32)
+            b = i32.load(y_points.ptr as ref, ((i) * 4) as u32)
+            av = i32.load(x_points.ptr as ref, ((prior) * 4) as u32)
+            bv = i32.load(x_points.ptr as ref, ((i) * 4) as u32)
+          }
+          var low = (a - cutoff) * direction
+          var high = (b - cutoff) * direction
+          if ((low < 0 && high >= 0) || (low >= 0 && high < 0)) {
+            var other = av + (bv - av) * (cutoff - a) / (b - a)
+            if (axis == 0) {
+              i32.store(next_x.ptr as ref, cutoff, ((clips) * 4) as u32)
+              i32.store(next_y.ptr as ref, other, ((clips) * 4) as u32)
+            } else {
+              i32.store(next_x.ptr as ref, other, ((clips) * 4) as u32)
+              i32.store(next_y.ptr as ref, cutoff, ((clips) * 4) as u32)
+            }
+            clips = clips + 1
+          }
+          if (high >= 0) {
+            i32.store(next_x.ptr as ref, i32.load(x_points.ptr as ref, ((i) * 4) as u32), ((clips) * 4) as u32)
+            i32.store(next_y.ptr as ref, i32.load(y_points.ptr as ref, ((i) * 4) as u32), ((clips) * 4) as u32)
+            clips = clips + 1
+          }
+          i = i + 1
+          continue
+        }
+        i = 0
+        loop {
+          if ((i < clips) == false) { break }
+          i32.store(x_points.ptr as ref, i32.load(next_x.ptr as ref, ((i) * 4) as u32), ((i) * 4) as u32)
+          i32.store(y_points.ptr as ref, i32.load(next_y.ptr as ref, ((i) * 4) as u32), ((i) * 4) as u32)
+          i = i + 1
+          continue
+        }
+        count = clips
+        boundary = boundary + 1
+        continue
+      }
+      var signed_area = 0
+      i = 0
+      loop {
+        if ((i < count) == false) { break }
+        var next_point = (i + 1) % count
+        signed_area = signed_area + i32.load(x_points.ptr as ref, ((i) * 4) as u32) * i32.load(y_points.ptr as ref, ((next_point) * 4) as u32) - i32.load(x_points.ptr as ref, ((next_point) * 4) as u32) * i32.load(y_points.ptr as ref, ((i) * 4) as u32)
+        i = i + 1
+        continue
+      }
+      if (signed_area < 0) {
+        signed_area = 0 - signed_area
+      }
+      digest = mix(digest, count)
+      digest = mix(digest, signed_area)
+      triangle = triangle + 1
+      continue
+    }
+    tile = tile + 1
+    continue
+  }
+  digest
+}

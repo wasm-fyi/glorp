@@ -1,0 +1,36 @@
+{
+  "name": "antenna-beam-calibration-vivi",
+  "description": "Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks.",
+  "category": "Cross-Compiler Suites",
+  "language": "Vivi",
+  "compiler": "vivi e48c19b0933c2c51d02f70cb6bc8879ee6f367db + Binaryen 130",
+  "backend_family": "vivi-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "vivi-ast / soa-layout",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "antenna-beam-calibration",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.vivi",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15206869"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

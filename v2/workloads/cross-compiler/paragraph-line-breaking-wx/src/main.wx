@@ -1,0 +1,74 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Lays out variable-width paragraphs using cubic raggedness, break penalties and line reconstruction.
+const word_width_base: u32 = 0;
+const break_fee_base: u32 = 1536;
+const plan_cost_base: u32 = 3072;
+const line_stop_base: u32 = 4612;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut document: i32 = 0;
+  loop {
+    if (!(document < 40)) { break };
+    local mut words: i32 = 300 + (document * 47) % 85;
+    local mut margin: i32 = 92 + document % 41;
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < words)) { break };
+      scratch_cell(word_width_base, pos).* = 2 + (pos * 13 + document * 7 + (pos / 11) * 19) % 19;
+      scratch_cell(break_fee_base, pos).* = (pos * 19 + document * 17) % 79;
+      pos = pos + 1;
+    };
+    scratch_cell(plan_cost_base, words).* = 0;
+    pos = words;
+    loop {
+      if (!(pos > 0)) { break };
+      pos = pos - 1;
+      local mut width: i32 = 0;
+      local mut best: i32 = 100000000;
+      local mut best_end: i32 = pos + 1;
+      local mut next_pos: i32 = pos;
+      loop {
+        if (!(next_pos < words && width <= margin)) { break };
+        width = width + scratch_cell(word_width_base, next_pos).*;
+        if (width <= margin) {
+          local mut remaining: i32 = margin - width;
+          local mut fee: i32 = scratch_cell(plan_cost_base, next_pos + 1).*;
+          if (next_pos + 1 < words) {
+            fee = fee + remaining * remaining * remaining + scratch_cell(break_fee_base, next_pos).*;
+          };
+          if (fee < best) {
+            best = fee;
+            best_end = next_pos + 1;
+          };
+        };
+        width = width + 2;
+        next_pos = next_pos + 1;
+      };
+      scratch_cell(plan_cost_base, pos).* = best;
+      scratch_cell(line_stop_base, pos).* = best_end;
+    };
+    digest = mix(digest, scratch_cell(plan_cost_base, 0).*);
+    pos = 0;
+    loop {
+      if (!(pos < words)) { break };
+      local mut next_pos: i32 = scratch_cell(line_stop_base, pos).*;
+      digest = mix(digest, next_pos - pos);
+      pos = next_pos;
+    };
+    document = document + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

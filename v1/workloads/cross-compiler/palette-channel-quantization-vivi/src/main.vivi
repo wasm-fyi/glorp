@@ -1,0 +1,141 @@
+// Selects a 16-color palette with weighted mixture splitting and remaps pixels by nearest color.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 28 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let frame: i32 = fixture.index
+      let index: i32 = 0
+      while index < 512 {
+        mem_store_i32(1064964 + 4 * (index), 0)
+        index = (index + 1)
+      }
+      index = 0
+      while index < 4096 {
+        let x: i32 = (index % 64)
+        let y: i32 = (index / 64)
+        let r: i32 = (((((x / 9) + (y / 15)) + (frame * 31)) + (index % 5)) % 8)
+        let g: i32 = (((((y / 6) + (x / 11)) + (frame * 17)) + (index % 7)) % 8)
+        let b: i32 = (((((x / 11) + (y / 13)) + (frame * 13)) + (index % 3)) % 8)
+        let packed: i32 = (((r * 64) + (g * 8)) + b)
+        mem_store_i32(1048580 + 4 * (index), packed)
+        mem_store_i32(1064964 + 4 * (packed), (mem_load_i32(1064964 + 4 * (packed)) + 1))
+        index = (index + 1)
+      }
+      mem_store_i32(1067012 + 4 * (0), 0)
+      mem_store_i32(1067076 + 4 * (0), 511)
+      let groups: i32 = 1
+      while groups < 16 {
+        let selected: i32 = 0
+        let best: i32 = 0
+        let group_id: i32 = 0
+        while group_id < groups {
+          let lo: i32 = mem_load_i32(1067012 + 4 * (group_id))
+          let hi: i32 = mem_load_i32(1067076 + 4 * (group_id))
+          let count: i32 = 0
+          let color: i32 = lo
+          while color <= hi {
+            count = (count + mem_load_i32(1064964 + 4 * (color)))
+            color = (color + 1)
+          }
+          let cost: i32 = (count * (hi - lo))
+          if cost > best {
+            best = cost
+            selected = group_id
+          }
+          group_id = (group_id + 1)
+        }
+        let lo_2: i32 = mem_load_i32(1067012 + 4 * (selected))
+        let hi_2: i32 = mem_load_i32(1067076 + 4 * (selected))
+        let count_2: i32 = 0
+        let color_2: i32 = lo_2
+        while color_2 <= hi_2 {
+          count_2 = (count_2 + mem_load_i32(1064964 + 4 * (color_2)))
+          color_2 = (color_2 + 1)
+        }
+        color_2 = lo_2
+        let left_count: i32 = mem_load_i32(1064964 + 4 * (color_2))
+        while ((2 * left_count) < count_2 and color_2 < (hi_2 - 1)) {
+          color_2 = (color_2 + 1)
+          left_count = (left_count + mem_load_i32(1064964 + 4 * (color_2)))
+        }
+        mem_store_i32(1067076 + 4 * (selected), color_2)
+        mem_store_i32(1067012 + 4 * (groups), (color_2 + 1))
+        mem_store_i32(1067076 + 4 * (groups), hi_2)
+        groups = (groups + 1)
+      }
+      let group_id_2: i32 = 0
+      while group_id_2 < groups {
+        let color_3: i32 = mem_load_i32(1067012 + 4 * (group_id_2))
+        let count_3: i32 = 0
+        let sr: i32 = 0
+        let sg: i32 = 0
+        let sb: i32 = 0
+        while color_3 <= mem_load_i32(1067076 + 4 * (group_id_2)) {
+          let weight: i32 = mem_load_i32(1064964 + 4 * (color_3))
+          count_3 = (count_3 + weight)
+          sr = (sr + (weight * (color_3 / 64)))
+          sg = (sg + (weight * ((color_3 / 8) % 8)))
+          sb = (sb + (weight * (color_3 % 8)))
+          color_3 = (color_3 + 1)
+        }
+        mem_store_i32(1067140 + 4 * (group_id_2), 0)
+        if count_3 > 0 {
+          mem_store_i32(1067140 + 4 * (group_id_2), ((((sr / count_3) * 64) + ((sg / count_3) * 8)) + (sb / count_3)))
+        }
+        digest = mix(digest, mem_load_i32(1067140 + 4 * (group_id_2)))
+        group_id_2 = (group_id_2 + 1)
+      }
+      index = 0
+      while index < 4096 {
+        let color_4: i32 = mem_load_i32(1048580 + 4 * (index))
+        let r_2: i32 = (color_4 / 64)
+        let g_2: i32 = ((color_4 / 8) % 8)
+        let b_2: i32 = (color_4 % 8)
+        let distance: i32 = 1000
+        let nearest: i32 = 0
+        group_id_2 = 0
+        while group_id_2 < groups {
+          color_4 = mem_load_i32(1067140 + 4 * (group_id_2))
+          let dr: i32 = (r_2 - (color_4 / 64))
+          let dg: i32 = (g_2 - ((color_4 / 8) % 8))
+          let db: i32 = (b_2 - (color_4 % 8))
+          let error_value: i32 = ((((dr * dr) * 2) + ((dg * dg) * 3)) + (db * db))
+          if error_value < distance {
+            distance = error_value
+            nearest = group_id_2
+          }
+          group_id_2 = (group_id_2 + 1)
+        }
+        digest = mix(digest, nearest)
+        index = (index + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

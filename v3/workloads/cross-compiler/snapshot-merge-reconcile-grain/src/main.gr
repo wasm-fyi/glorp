@@ -1,0 +1,88 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Reconciles three ordered catalog replicas using revision precedence, deletion tombstones and streamed checksums.
+let keys = Array.make(3072, 0)
+let clocks = Array.make(3072, 0)
+let entries = Array.make(3072, 0)
+let heads = Array.make(3, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut shard = 0
+  while (shard < 32) {
+    let mut replica = 0
+    while (replica < 3) {
+      Array.set(replica, 0, heads)
+      let mut key = 0
+      let mut index = 0
+      while (index < 1024) {
+        key = key + (index * 29 + shard * 13 + replica * 7) % 4
+        let mut offset = replica * 1024 + index
+        Array.set(offset, key, keys)
+        Array.set(offset, 1 + (key * 17 + index * 37 + shard * 13 + replica * 23) % 213, clocks)
+        Array.set(offset, (key * 13 + index * 19 + replica * 31) % 107, entries)
+        if ((key + replica * 7 + index) % 11 == 0) {
+          Array.set(offset, 0, entries)
+        }
+        index = index + 1
+      }
+      replica = replica + 1
+    }
+    let mut pending = 1
+    while (pending > 0) {
+      let mut key = 8192
+      replica = 0
+      while (replica < 3) {
+        let mut cursor = heads[replica]
+        if (cursor < 1024) {
+          let mut offset = replica * 1024 + cursor
+          if (keys[offset] < key) {
+            key = keys[offset]
+          }
+        }
+        replica = replica + 1
+      }
+      if (key == 8192) {
+        pending = 0
+      } else {
+        let mut winning_clock = 0
+        let mut winning_value = 0
+        replica = 0
+        while (replica < 3) {
+          let mut cursor = heads[replica]
+          let mut reading = 1
+          while (cursor < 1024 && reading > 0) {
+            let mut offset = replica * 1024 + cursor
+            if (keys[offset] == key) {
+              if (clocks[offset] >= winning_clock) {
+                winning_clock = clocks[offset]
+                winning_value = entries[offset]
+              }
+              cursor = cursor + 1
+            } else {
+              reading = 0
+            }
+          }
+          Array.set(replica, cursor, heads)
+          replica = replica + 1
+        }
+        if (winning_value > 0) {
+          digest = mix(digest, key)
+          digest = mix(digest, winning_clock * 113 + winning_value)
+        }
+      }
+    }
+    digest = mix(digest, shard)
+    shard = shard + 1
+  }
+  return digest
+}

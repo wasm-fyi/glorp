@@ -1,0 +1,99 @@
+// Reconciles three ordered catalog replicas using revision precedence, deletion tombstones and streamed checksums.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 32 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let shard: i32 = fixture.index
+      let replica: i32 = 0
+      while replica < 3 {
+        mem_store_i32(1085444 + 4 * (replica), 0)
+        let key: i32 = 0
+        let index: i32 = 0
+        while index < 1024 {
+          key = (key + ((((index * 29) + (shard * 13)) + (replica * 7)) % 4))
+          let offset: i32 = ((replica * 1024) + index)
+          mem_store_i32(1048580 + 4 * (offset), key)
+          mem_store_i32(1060868 + 4 * (offset), (1 + (((((key * 17) + (index * 37)) + (shard * 13)) + (replica * 23)) % 213)))
+          mem_store_i32(1073156 + 4 * (offset), ((((key * 13) + (index * 19)) + (replica * 31)) % 107))
+          if (((key + (replica * 7)) + index) % 11) == 0 {
+            mem_store_i32(1073156 + 4 * (offset), 0)
+          }
+          index = (index + 1)
+        }
+        replica = (replica + 1)
+      }
+      let pending: i32 = 1
+      while pending > 0 {
+        let key_2: i32 = 8192
+        replica = 0
+        while replica < 3 {
+          let cursor: i32 = mem_load_i32(1085444 + 4 * (replica))
+          if cursor < 1024 {
+            let offset_2: i32 = ((replica * 1024) + cursor)
+            if mem_load_i32(1048580 + 4 * (offset_2)) < key_2 {
+              key_2 = mem_load_i32(1048580 + 4 * (offset_2))
+            }
+          }
+          replica = (replica + 1)
+        }
+        if key_2 == 8192 {
+          pending = 0
+        } else {
+          let winning_clock: i32 = 0
+          let winning_value: i32 = 0
+          replica = 0
+          while replica < 3 {
+            let cursor_2: i32 = mem_load_i32(1085444 + 4 * (replica))
+            let reading: i32 = 1
+            while (cursor_2 < 1024 and reading > 0) {
+              let offset_3: i32 = ((replica * 1024) + cursor_2)
+              if mem_load_i32(1048580 + 4 * (offset_3)) == key_2 {
+                if mem_load_i32(1060868 + 4 * (offset_3)) >= winning_clock {
+                  winning_clock = mem_load_i32(1060868 + 4 * (offset_3))
+                  winning_value = mem_load_i32(1073156 + 4 * (offset_3))
+                }
+                cursor_2 = (cursor_2 + 1)
+              } else {
+                reading = 0
+              }
+            }
+            mem_store_i32(1085444 + 4 * (replica), cursor_2)
+            replica = (replica + 1)
+          }
+          if winning_value > 0 {
+            digest = mix(digest, key_2)
+            digest = mix(digest, ((winning_clock * 113) + winning_value))
+          }
+        }
+      }
+      digest = mix(digest, shard)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

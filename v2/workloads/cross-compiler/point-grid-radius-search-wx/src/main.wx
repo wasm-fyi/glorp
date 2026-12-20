@@ -1,0 +1,99 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Uses a bucketed planar index to answer density and nearest-distance queries for survey point clouds.
+const buckets_base: u32 = 0;
+const next_point_base: u32 = 1024;
+const point_x_base: u32 = 9220;
+const point_y_base: u32 = 17416;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut survey: i32 = 0;
+  loop {
+    if (!(survey < 28)) { break };
+    local mut slot: i32 = 0;
+    loop {
+      if (!(slot < 256)) { break };
+      scratch_cell(buckets_base, slot).* = 0;
+      slot = slot + 1;
+    };
+    local mut entity_id: i32 = 1;
+    loop {
+      if (!(entity_id <= 2048)) { break };
+      local mut x: i32 = (entity_id * 109 + (entity_id / 37) * survey * 43 + survey * 71) % 1024;
+      local mut y: i32 = (entity_id * 157 + (entity_id / 19) * 31 + survey * 37) % 1024;
+      slot = (y / 64) * 16 + x / 64;
+      scratch_cell(point_x_base, entity_id).* = x;
+      scratch_cell(point_y_base, entity_id).* = y;
+      scratch_cell(next_point_base, entity_id).* = scratch_cell(buckets_base, slot).*;
+      scratch_cell(buckets_base, slot).* = entity_id;
+      entity_id = entity_id + 1;
+    };
+    local mut request: i32 = 0;
+    loop {
+      if (!(request < 160)) { break };
+      local mut x: i32 = (request * 71 + (request / 11) * survey * 37 + survey * 17) % 1024;
+      local mut y: i32 = (request * 193 + (request / 17) * 47 + survey * 53) % 1024;
+      local mut radius: i32 = 14 + (request * 13 + survey * 17) % 119;
+      local mut cutoff: i32 = radius * radius;
+      local mut closest: i32 = cutoff + 1;
+      local mut count: i32 = 0;
+      local mut low_y: i32 = 0;
+      local mut high_y: i32 = 15;
+      local mut low_x: i32 = 0;
+      local mut high_x: i32 = 15;
+      if (x >= radius) {
+        low_x = (x - radius) / 64;
+      };
+      if (y >= radius) {
+        low_y = (y - radius) / 64;
+      };
+      if (x + radius < 1024) {
+        high_x = (x + radius) / 64;
+      };
+      if (y + radius < 1024) {
+        high_y = (y + radius) / 64;
+      };
+      local mut box_y: i32 = low_y;
+      loop {
+        if (!(box_y <= high_y)) { break };
+        local mut box_x: i32 = low_x;
+        loop {
+          if (!(box_x <= high_x)) { break };
+          entity_id = scratch_cell(buckets_base, 16 * box_y + box_x).*;
+          loop {
+            if (!(entity_id > 0)) { break };
+            local mut dx: i32 = x - scratch_cell(point_x_base, entity_id).*;
+            local mut dy: i32 = y - scratch_cell(point_y_base, entity_id).*;
+            local mut distance: i32 = dx * dx + dy * dy;
+            if (distance <= cutoff) {
+              count = count + 1;
+              if (distance < closest) {
+                closest = distance;
+              };
+            };
+            entity_id = scratch_cell(next_point_base, entity_id).*;
+          };
+          box_x = box_x + 1;
+        };
+        box_y = box_y + 1;
+      };
+      digest = mix(digest, count);
+      digest = mix(digest, closest);
+      request = request + 1;
+    };
+    survey = survey + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

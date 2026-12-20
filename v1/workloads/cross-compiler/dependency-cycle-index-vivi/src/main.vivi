@@ -1,0 +1,142 @@
+// Finds strongly connected package dependency groups using iterative post-order traversal and a compressed transpose.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 24 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let repository: i32 = fixture.index
+      let vertex: i32 = 0
+      while vertex <= 512 {
+        mem_store_i32(1056772 + 4 * (vertex), 0)
+        vertex = (vertex + 1)
+      }
+      vertex = 0
+      while vertex < 512 {
+        mem_store_i32(1069068 + 4 * (vertex), 0)
+        mem_store_i32(1071116 + 4 * (vertex), 0)
+        let j: i32 = 0
+        while j < 4 {
+          let target: i32 = (((vertex / 32) * 32) + ((((vertex * (j + 3)) + (j * 17)) + (repository * 11)) % 32))
+          if (j == 3 and vertex < 480 and ((vertex + repository) % 19) == 0) {
+            target = (target + 32)
+          }
+          mem_store_i32(1048580 + 4 * (((vertex * 4) + j)), target)
+          mem_store_i32(1056772 + 4 * ((target + 1)), (mem_load_i32(1056772 + 4 * ((target + 1))) + 1))
+          j = (j + 1)
+        }
+        vertex = (vertex + 1)
+      }
+      vertex = 0
+      while vertex < 512 {
+        mem_store_i32(1056772 + 4 * ((vertex + 1)), (mem_load_i32(1056772 + 4 * ((vertex + 1))) + mem_load_i32(1056772 + 4 * (vertex))))
+        mem_store_i32(1058824 + 4 * (vertex), mem_load_i32(1056772 + 4 * (vertex)))
+        vertex = (vertex + 1)
+      }
+      let edge: i32 = 0
+      while edge < 2048 {
+        let target_2: i32 = mem_load_i32(1048580 + 4 * (edge))
+        let slot: i32 = mem_load_i32(1058824 + 4 * (target_2))
+        mem_store_i32(1060876 + 4 * (slot), (edge / 4))
+        mem_store_i32(1058824 + 4 * (target_2), (slot + 1))
+        edge = (edge + 1)
+      }
+      let finished: i32 = 0
+      let root: i32 = 0
+      while root < 512 {
+        if mem_load_i32(1069068 + 4 * (root)) == 0 {
+          mem_store_i32(1069068 + 4 * (root), 1)
+          mem_store_i32(1073164 + 4 * (0), root)
+          mem_store_i32(1075212 + 4 * (0), 0)
+          let depth: i32 = 1
+          while depth > 0 {
+            vertex = mem_load_i32(1073164 + 4 * ((depth - 1)))
+            let probe: i32 = mem_load_i32(1075212 + 4 * ((depth - 1)))
+            if probe == 4 {
+              mem_store_i32(1077260 + 4 * (finished), vertex)
+              finished = (finished + 1)
+              depth = (depth - 1)
+            } else {
+              mem_store_i32(1075212 + 4 * ((depth - 1)), (probe + 1))
+              let target_3: i32 = mem_load_i32(1048580 + 4 * (((vertex * 4) + probe)))
+              if mem_load_i32(1069068 + 4 * (target_3)) == 0 {
+                mem_store_i32(1069068 + 4 * (target_3), 1)
+                mem_store_i32(1073164 + 4 * (depth), target_3)
+                mem_store_i32(1075212 + 4 * (depth), 0)
+                depth = (depth + 1)
+              }
+            }
+          }
+        }
+        root = (root + 1)
+      }
+      let group: i32 = 1
+      while finished > 0 {
+        finished = (finished - 1)
+        root = mem_load_i32(1077260 + 4 * (finished))
+        if mem_load_i32(1071116 + 4 * (root)) == 0 {
+          mem_store_i32(1071116 + 4 * (root), group)
+          mem_store_i32(1073164 + 4 * (0), root)
+          let depth_2: i32 = 1
+          let size: i32 = 0
+          let smallest: i32 = root
+          while depth_2 > 0 {
+            depth_2 = (depth_2 - 1)
+            vertex = mem_load_i32(1073164 + 4 * (depth_2))
+            size = (size + 1)
+            if vertex < smallest {
+              smallest = vertex
+            }
+            edge = mem_load_i32(1056772 + 4 * (vertex))
+            let limit: i32 = mem_load_i32(1056772 + 4 * ((vertex + 1)))
+            while edge < limit {
+              let target_4: i32 = mem_load_i32(1060876 + 4 * (edge))
+              if mem_load_i32(1071116 + 4 * (target_4)) == 0 {
+                mem_store_i32(1071116 + 4 * (target_4), group)
+                mem_store_i32(1073164 + 4 * (depth_2), target_4)
+                depth_2 = (depth_2 + 1)
+              }
+              edge = (edge + 1)
+            }
+          }
+          mem_store_i32(1071116 + 4 * (smallest), (512 + (size * 1024)))
+          group = (group + 1)
+        }
+      }
+      vertex = 0
+      while vertex < 512 {
+        if mem_load_i32(1071116 + 4 * (vertex)) > 512 {
+          let encoded: i32 = mem_load_i32(1071116 + 4 * (vertex))
+          digest = mix(digest, vertex)
+          digest = mix(digest, (encoded / 1024))
+        }
+        vertex = (vertex + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

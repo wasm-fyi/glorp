@@ -1,0 +1,101 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Finds minimum-cost maintenance crews for required skill masks using snapshot dynamic programming.
+const optimal_base: u32 = 0;
+const next_cost_base: u32 = 2048;
+const merged_map_base: u32 = 4096;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut project: i32 = 0;
+  loop {
+    if (!(project < 48)) { break };
+    local mut subset: i32 = 0;
+    loop {
+      if (!(subset < 512)) { break };
+      scratch_cell(optimal_base, subset).* = 20000;
+      subset = subset + 1;
+    };
+    scratch_cell(optimal_base, 0).* = 0;
+    local mut worker: i32 = 0;
+    loop {
+      if (!(worker < 57)) { break };
+      local mut skills: i32 = (worker * 53 + project * 31 + (worker / 11) * 173) % 512;
+      local mut charge: i32 = 31 + (worker * 71 + project * 13 + (worker / 5) * 19) % 877;
+      subset = 0;
+      loop {
+        if (!(subset < 512)) { break };
+        scratch_cell(next_cost_base, subset).* = scratch_cell(optimal_base, subset).*;
+        subset = subset + 1;
+      };
+      scratch_cell(merged_map_base, 0).* = skills;
+      local mut stride: i32 = 1;
+      loop {
+        if (!(stride < 512)) { break };
+        local mut added: i32 = 0;
+        if ((skills / stride) % 2 == 0) {
+          added = stride;
+        };
+        subset = 0;
+        loop {
+          if (!(subset < stride)) { break };
+          scratch_cell(merged_map_base, subset + stride).* = scratch_cell(merged_map_base, subset).* + added;
+          subset = subset + 1;
+        };
+        stride = stride * 2;
+      };
+      subset = 0;
+      loop {
+        if (!(subset < 512)) { break };
+        local mut merged: i32 = scratch_cell(merged_map_base, subset).*;
+        local mut quote: i32 = scratch_cell(optimal_base, subset).* + charge;
+        if (quote < scratch_cell(next_cost_base, merged).*) {
+          scratch_cell(next_cost_base, merged).* = quote;
+        };
+        subset = subset + 1;
+      };
+      subset = 0;
+      loop {
+        if (!(subset < 512)) { break };
+        scratch_cell(optimal_base, subset).* = scratch_cell(next_cost_base, subset).*;
+        subset = subset + 1;
+      };
+      worker = worker + 1;
+    };
+    local mut bit: i32 = 1;
+    loop {
+      if (!(bit < 512)) { break };
+      subset = 0;
+      loop {
+        if (!(subset < 512)) { break };
+        if ((subset / bit) % 2 == 0) {
+          local mut bigger: i32 = subset + bit;
+          if (scratch_cell(optimal_base, bigger).* < scratch_cell(optimal_base, subset).*) {
+            scratch_cell(optimal_base, subset).* = scratch_cell(optimal_base, bigger).*;
+          };
+        };
+        subset = subset + 1;
+      };
+      bit = bit * 2;
+    };
+    subset = 0;
+    loop {
+      if (!(subset < 512)) { break };
+      digest = mix(digest, scratch_cell(optimal_base, subset).*);
+      subset = subset + 1;
+    };
+    project = project + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

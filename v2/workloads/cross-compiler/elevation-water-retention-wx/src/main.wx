@@ -1,0 +1,135 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Computes fill levels and stormwater storage for tiled terrain with a boundary-seeded priority flood.
+const heights_base: u32 = 0;
+const levels_base: u32 = 7168;
+const heap_cell_base: u32 = 14336;
+const heap_level_base: u32 = 21504;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut storm: i32 = 0;
+  loop {
+    if (!(storm < 16)) { break };
+    local mut used: i32 = 0;
+    local mut cell: i32 = 0;
+    loop {
+      if (!(cell < 1792)) { break };
+      local mut x: i32 = cell % 56;
+      local mut y: i32 = cell / 56;
+      local mut height: i32 = 30 + (x * 37 + y * 19 + storm * 31) % 35;
+      height = height + ((x / 7) * (y / 5) * 19 + storm * 13) % 107;
+      scratch_cell(heights_base, cell).* = height;
+      scratch_cell(levels_base, cell).* = 0;
+      if (x == 0 || x == 55 || y == 0 || y == 31) {
+        scratch_cell(levels_base, cell).* = height;
+        local mut slot: i32 = used;
+        local mut sorting: i32 = 1;
+        loop {
+          if (!(slot > 0 && sorting > 0)) { break };
+          local mut parent: i32 = (slot - 1) / 2;
+          if (scratch_cell(heap_level_base, parent).* > height) {
+            scratch_cell(heap_level_base, slot).* = scratch_cell(heap_level_base, parent).*;
+            scratch_cell(heap_cell_base, slot).* = scratch_cell(heap_cell_base, parent).*;
+            slot = parent;
+          } else {
+            sorting = 0;
+          };
+        };
+        scratch_cell(heap_level_base, slot).* = height;
+        scratch_cell(heap_cell_base, slot).* = cell;
+        used = used + 1;
+      };
+      cell = cell + 1;
+    };
+    loop {
+      if (!(used > 0)) { break };
+      cell = scratch_cell(heap_cell_base, 0).*;
+      local mut height: i32 = scratch_cell(heap_level_base, 0).*;
+      used = used - 1;
+      local mut replacement: i32 = scratch_cell(heap_cell_base, used).*;
+      local mut priority: i32 = scratch_cell(heap_level_base, used).*;
+      local mut slot: i32 = 0;
+      local mut sorting: i32 = 1;
+      loop {
+        if (!(sorting > 0)) { break };
+        local mut child: i32 = slot * 2 + 1;
+        if (child >= used) {
+          sorting = 0;
+        } else {
+          if (child + 1 < used) {
+            if (scratch_cell(heap_level_base, child + 1).* < scratch_cell(heap_level_base, child).*) {
+              child = child + 1;
+            };
+          };
+          if (scratch_cell(heap_level_base, child).* < priority) {
+            scratch_cell(heap_level_base, slot).* = scratch_cell(heap_level_base, child).*;
+            scratch_cell(heap_cell_base, slot).* = scratch_cell(heap_cell_base, child).*;
+            slot = child;
+          } else {
+            sorting = 0;
+          };
+        };
+      };
+      scratch_cell(heap_level_base, slot).* = priority;
+      scratch_cell(heap_cell_base, slot).* = replacement;
+      local mut direction: i32 = 0;
+      loop {
+        if (!(direction < 4)) { break };
+        local mut neighbor: i32 = cell;
+        if (direction == 0 && cell % 56 > 0) {
+          neighbor = cell - 1;
+        } else if (direction == 1 && cell % 56 < 55) {
+          neighbor = cell + 1;
+        } else if (direction == 2 && cell >= 56) {
+          neighbor = cell - 56;
+        } else if (direction == 3 && cell < 1736) {
+          neighbor = cell + 56;
+        };
+        if (scratch_cell(levels_base, neighbor).* == 0) {
+          local mut cap: i32 = scratch_cell(heights_base, neighbor).*;
+          if (cap < height) {
+            cap = height;
+          };
+          scratch_cell(levels_base, neighbor).* = cap;
+          slot = used;
+          sorting = 1;
+          loop {
+            if (!(slot > 0 && sorting > 0)) { break };
+            local mut parent: i32 = (slot - 1) / 2;
+            if (scratch_cell(heap_level_base, parent).* > cap) {
+              scratch_cell(heap_level_base, slot).* = scratch_cell(heap_level_base, parent).*;
+              scratch_cell(heap_cell_base, slot).* = scratch_cell(heap_cell_base, parent).*;
+              slot = parent;
+            } else {
+              sorting = 0;
+            };
+          };
+          scratch_cell(heap_level_base, slot).* = cap;
+          scratch_cell(heap_cell_base, slot).* = neighbor;
+          used = used + 1;
+        };
+        direction = direction + 1;
+      };
+    };
+    cell = 0;
+    loop {
+      if (!(cell < 1792)) { break };
+      digest = mix(digest, scratch_cell(levels_base, cell).* - scratch_cell(heights_base, cell).*);
+      cell = cell + 1;
+    };
+    storm = storm + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

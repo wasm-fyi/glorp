@@ -1,0 +1,124 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Selects a 16-color palette with weighted mixture splitting and remaps pixels by nearest color.
+global mut pixels: Array<i32> = Array::<i32>::new(4096);
+global mut weights: Array<i32> = Array::<i32>::new(512);
+global mut group_lo: Array<i32> = Array::<i32>::new(16);
+global mut group_hi: Array<i32> = Array::<i32>::new(16);
+global mut palette: Array<i32> = Array::<i32>::new(16);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut frame = 0;
+  while (frame < 28) {
+    let mut index = 0;
+    while (index < 512) {
+      weights.set(index, 0);
+      index = index + 1;
+    }
+    index = 0;
+    while (index < 4096) {
+      let mut x = index % 64;
+      let mut y = index / 64;
+      let mut r = (x / 9 + y / 15 + frame * 31 + index % 5) % 8;
+      let mut g = (y / 6 + x / 11 + frame * 17 + index % 7) % 8;
+      let mut b = (x / 11 + y / 13 + frame * 13 + index % 3) % 8;
+      let mut packed = r * 64 + g * 8 + b;
+      pixels.set(index, packed);
+      weights.set(packed, weights[packed] + 1);
+      index = index + 1;
+    }
+    group_lo.set(0, 0);
+    group_hi.set(0, 511);
+    let mut groups = 1;
+    while (groups < 16) {
+      let mut selected = 0;
+      let mut best = 0;
+      let mut group_id = 0;
+      while (group_id < groups) {
+        let mut lo = group_lo[group_id];
+        let mut hi = group_hi[group_id];
+        let mut count = 0;
+        let mut color = lo;
+        while (color <= hi) {
+          count = count + weights[color];
+          color = color + 1;
+        }
+        let mut cost = count * (hi - lo);
+        if (cost > best) {
+          best = cost;
+          selected = group_id;
+        }
+        group_id = group_id + 1;
+      }
+      let mut lo = group_lo[selected];
+      let mut hi = group_hi[selected];
+      let mut count = 0;
+      let mut color = lo;
+      while (color <= hi) {
+        count = count + weights[color];
+        color = color + 1;
+      }
+      color = lo;
+      let mut left_count = weights[color];
+      while (2 * left_count < count && color < hi - 1) {
+        color = color + 1;
+        left_count = left_count + weights[color];
+      }
+      group_hi.set(selected, color);
+      group_lo.set(groups, color + 1);
+      group_hi.set(groups, hi);
+      groups = groups + 1;
+    }
+    let mut group_id = 0;
+    while (group_id < groups) {
+      let mut color = group_lo[group_id];
+      let mut count = 0;
+      let mut sr = 0;
+      let mut sg = 0;
+      let mut sb = 0;
+      while (color <= group_hi[group_id]) {
+        let mut weight = weights[color];
+        count = count + weight;
+        sr = sr + weight * (color / 64);
+        sg = sg + weight * ((color / 8) % 8);
+        sb = sb + weight * (color % 8);
+        color = color + 1;
+      }
+      palette.set(group_id, 0);
+      if (count > 0) {
+        palette.set(group_id, (sr / count) * 64 + (sg / count) * 8 + sb / count);
+      }
+      digest = mix(digest, palette[group_id]);
+      group_id = group_id + 1;
+    }
+    index = 0;
+    while (index < 4096) {
+      let mut color = pixels[index];
+      let mut r = color / 64;
+      let mut g = (color / 8) % 8;
+      let mut b = color % 8;
+      let mut distance = 1000;
+      let mut nearest = 0;
+      group_id = 0;
+      while (group_id < groups) {
+        color = palette[group_id];
+        let mut dr = r - color / 64;
+        let mut dg = g - (color / 8) % 8;
+        let mut db = b - color % 8;
+        let mut error_value = dr * dr * 2 + dg * dg * 3 + db * db;
+        if (error_value < distance) {
+          distance = error_value;
+          nearest = group_id;
+        }
+        group_id = group_id + 1;
+      }
+      digest = mix(digest, nearest);
+      index = index + 1;
+    }
+    frame = frame + 1;
+  }
+  return digest;
+}

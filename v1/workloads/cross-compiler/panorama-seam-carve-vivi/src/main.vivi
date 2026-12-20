@@ -1,0 +1,128 @@
+// Removes six minimum-energy vertical seams from each of eight grayscale panoramas.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 8 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let frame: i32 = fixture.index
+      let y: i32 = 0
+      while y < 64 {
+        let x: i32 = 0
+        while x < 80 {
+          mem_store_i32(1048580 + 4 * (((y * 80) + x)), ((((((x * x) + (y * 31)) + ((x * y) * 3)) + (((x / 11) * (y / 9)) * 17)) + (frame * (101 + x))) % 256))
+          x = (x + 1)
+        }
+        y = (y + 1)
+      }
+      let width: i32 = 80
+      while width > 74 {
+        y = 0
+        while y < 64 {
+          let x_2: i32 = 0
+          while x_2 < width {
+            let p: i32 = ((y * 80) + x_2)
+            let l: i32 = p
+            let r: i32 = p
+            let u: i32 = p
+            let d: i32 = p
+            if x_2 > 0 {
+              l = (p - 1)
+            }
+            if (x_2 + 1) < width {
+              r = (p + 1)
+            }
+            if y > 0 {
+              u = (p - 80)
+            }
+            if y < 63 {
+              d = (p + 80)
+            }
+            let gx: i32 = (mem_load_i32(1048580 + 4 * (r)) - mem_load_i32(1048580 + 4 * (l)))
+            let gy: i32 = (mem_load_i32(1048580 + 4 * (d)) - mem_load_i32(1048580 + 4 * (u)))
+            let energy: i32 = ((gx * gx) + (gy * gy))
+            let parent: i32 = x_2
+            if y > 0 {
+              if x_2 > 0 {
+                parent = (x_2 - 1)
+              }
+              if mem_load_i32(1069060 + 4 * (u)) < mem_load_i32(1069060 + 4 * ((((y * 80) - 80) + parent))) {
+                parent = x_2
+              }
+              if (x_2 + 1) < width {
+                if mem_load_i32(1069060 + 4 * ((u + 1))) < mem_load_i32(1069060 + 4 * ((((y * 80) - 80) + parent))) {
+                  parent = (x_2 + 1)
+                }
+              }
+              energy = (energy + mem_load_i32(1069060 + 4 * ((((y * 80) - 80) + parent))))
+            }
+            mem_store_i32(1069060 + 4 * (p), energy)
+            mem_store_i32(1089540 + 4 * (p), parent)
+            x_2 = (x_2 + 1)
+          }
+          y = (y + 1)
+        }
+        let best: i32 = 0
+        let candidate: i32 = 1
+        while candidate < width {
+          if mem_load_i32(1069060 + 4 * ((5040 + candidate))) < mem_load_i32(1069060 + 4 * ((5040 + best))) {
+            best = candidate
+          }
+          candidate = (candidate + 1)
+        }
+        digest = mix(digest, (mem_load_i32(1069060 + 4 * ((5040 + best))) % 16777213))
+        y = 64
+        while y > 0 {
+          y = (y - 1)
+          mem_store_i32(1110020 + 4 * (y), best)
+          best = mem_load_i32(1089540 + 4 * (((y * 80) + best)))
+        }
+        y = 0
+        while y < 64 {
+          let x_3: i32 = mem_load_i32(1110020 + 4 * (y))
+          digest = mix(digest, x_3)
+          while (x_3 + 1) < width {
+            mem_store_i32(1048580 + 4 * (((y * 80) + x_3)), mem_load_i32(1048580 + 4 * ((((y * 80) + x_3) + 1))))
+            x_3 = (x_3 + 1)
+          }
+          y = (y + 1)
+        }
+        width = (width - 1)
+      }
+      y = 0
+      while y < 64 {
+        let x_4: i32 = 0
+        while x_4 < width {
+          digest = mix(digest, mem_load_i32(1048580 + 4 * (((y * 80) + x_4))))
+          x_4 = (x_4 + 1)
+        }
+        y = (y + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

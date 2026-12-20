@@ -1,0 +1,98 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Uses a bucketed planar index to answer density and nearest-distance queries for survey point clouds.
+val buckets = bytes(1024 as u32)
+val next_point = bytes(8196 as u32)
+val point_x = bytes(8196 as u32)
+val point_y = bytes(8196 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var survey = 0
+  loop {
+    if ((survey < 28) == false) { break }
+    var slot = 0
+    loop {
+      if ((slot < 256) == false) { break }
+      i32.store(buckets.ptr as ref, 0, ((slot) * 4) as u32)
+      slot = slot + 1
+      continue
+    }
+    var entity_id = 1
+    loop {
+      if ((entity_id <= 2048) == false) { break }
+      var x = (entity_id * 109 + (entity_id / 37) * survey * 43 + survey * 71) % 1024
+      var y = (entity_id * 157 + (entity_id / 19) * 31 + survey * 37) % 1024
+      slot = (y / 64) * 16 + x / 64
+      i32.store(point_x.ptr as ref, x, ((entity_id) * 4) as u32)
+      i32.store(point_y.ptr as ref, y, ((entity_id) * 4) as u32)
+      i32.store(next_point.ptr as ref, i32.load(buckets.ptr as ref, ((slot) * 4) as u32), ((entity_id) * 4) as u32)
+      i32.store(buckets.ptr as ref, entity_id, ((slot) * 4) as u32)
+      entity_id = entity_id + 1
+      continue
+    }
+    var request = 0
+    loop {
+      if ((request < 160) == false) { break }
+      var x = (request * 71 + (request / 11) * survey * 37 + survey * 17) % 1024
+      var y = (request * 193 + (request / 17) * 47 + survey * 53) % 1024
+      var radius = 14 + (request * 13 + survey * 17) % 119
+      var cutoff = radius * radius
+      var closest = cutoff + 1
+      var count = 0
+      var low_y = 0
+      var high_y = 15
+      var low_x = 0
+      var high_x = 15
+      if (x >= radius) {
+        low_x = (x - radius) / 64
+      }
+      if (y >= radius) {
+        low_y = (y - radius) / 64
+      }
+      if (x + radius < 1024) {
+        high_x = (x + radius) / 64
+      }
+      if (y + radius < 1024) {
+        high_y = (y + radius) / 64
+      }
+      var box_y = low_y
+      loop {
+        if ((box_y <= high_y) == false) { break }
+        var box_x = low_x
+        loop {
+          if ((box_x <= high_x) == false) { break }
+          entity_id = i32.load(buckets.ptr as ref, ((16 * box_y + box_x) * 4) as u32)
+          loop {
+            if ((entity_id > 0) == false) { break }
+            var dx = x - i32.load(point_x.ptr as ref, ((entity_id) * 4) as u32)
+            var dy = y - i32.load(point_y.ptr as ref, ((entity_id) * 4) as u32)
+            var distance = dx * dx + dy * dy
+            if (distance <= cutoff) {
+              count = count + 1
+              if (distance < closest) {
+                closest = distance
+              }
+            }
+            entity_id = i32.load(next_point.ptr as ref, ((entity_id) * 4) as u32)
+            continue
+          }
+          box_x = box_x + 1
+          continue
+        }
+        box_y = box_y + 1
+        continue
+      }
+      digest = mix(digest, count)
+      digest = mix(digest, closest)
+      request = request + 1
+      continue
+    }
+    survey = survey + 1
+    continue
+  }
+  digest
+}

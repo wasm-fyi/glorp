@@ -1,0 +1,78 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Plans minimum-cost fleet charging with next-cheaper station indexes and a hard battery capacity.
+val energy = bytes(768 as u32)
+val price = bytes(772 as u32)
+val cheaper = bytes(772 as u32)
+val station_stack = bytes(772 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var route = 0
+  loop {
+    if ((route < 32) == false) { break }
+    var i = 0
+    var capacity = 30 + route % 11
+    loop {
+      if ((i < 192) == false) { break }
+      i32.store(energy.ptr as ref, 2 + (i * 17 + route * 11 + (i / 9) * 23) % 13, ((i) * 4) as u32)
+      i32.store(price.ptr as ref, 3 + (i * 31 + route * 23 + (i / 11) * 17) % 113, ((i) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    i32.store(price.ptr as ref, 0, ((192) * 4) as u32)
+    i32.store(station_stack.ptr as ref, 192, ((0) * 4) as u32)
+    var used = 1
+    i = 192
+    loop {
+      if ((i > 0) == false) { break }
+      i = i - 1
+      var dropping = 1
+      loop {
+        if ((used > 0 && dropping > 0) == false) { break }
+        var ahead = i32.load(station_stack.ptr as ref, ((used - 1) * 4) as u32)
+        if (i32.load(price.ptr as ref, ((ahead) * 4) as u32) >= i32.load(price.ptr as ref, ((i) * 4) as u32)) {
+          used = used - 1
+        } else {
+          dropping = 0
+        }
+        continue
+      }
+      i32.store(cheaper.ptr as ref, i32.load(station_stack.ptr as ref, ((used - 1) * 4) as u32), ((i) * 4) as u32)
+      i32.store(station_stack.ptr as ref, i, ((used) * 4) as u32)
+      used = used + 1
+      continue
+    }
+    var stored = 0
+    var expense = 0
+    i = 0
+    loop {
+      if ((i < 192) == false) { break }
+      var desired = 0
+      var j = i
+      loop {
+        if ((j < i32.load(cheaper.ptr as ref, ((i) * 4) as u32) && desired < capacity) == false) { break }
+        desired = desired + i32.load(energy.ptr as ref, ((j) * 4) as u32)
+        j = j + 1
+        continue
+      }
+      if (desired > capacity) {
+        desired = capacity
+      }
+      if (desired > stored) {
+        expense = expense + (desired - stored) * i32.load(price.ptr as ref, ((i) * 4) as u32)
+        stored = desired
+      }
+      stored = stored - i32.load(energy.ptr as ref, ((i) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    digest = mix(digest, expense)
+    route = route + 1
+    continue
+  }
+  digest
+}

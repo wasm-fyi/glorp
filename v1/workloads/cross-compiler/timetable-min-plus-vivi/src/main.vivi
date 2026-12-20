@@ -1,0 +1,78 @@
+// Computes minimum interchange costs for every pair of stops across commuter timetable snapshots.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 16 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let snapshot: i32 = fixture.index
+      let pos: i32 = 0
+      while pos < 4096 {
+        let origin: i32 = (pos / 64)
+        let destination: i32 = (pos % 64)
+        let weight: i32 = 8192
+        if origin == destination {
+          weight = 0
+        } else {
+          if ((((origin * 17) + (destination * 31)) + (snapshot * 13)) % 97) < 10 {
+            weight = (1 + (((pos * 29) + (snapshot * 43)) % 149))
+          } else {
+            if destination == ((origin + 1) % 64) {
+              weight = (8 + ((origin + snapshot) % 23))
+            }
+          }
+        }
+        mem_store_i32(1048580 + 4 * (pos), weight)
+        pos = (pos + 1)
+      }
+      let via: i32 = 0
+      while via < 64 {
+        let origin_2: i32 = 0
+        while origin_2 < 64 {
+          let first_leg: i32 = mem_load_i32(1048580 + 4 * (((origin_2 * 64) + via)))
+          let destination_2: i32 = 0
+          while destination_2 < 64 {
+            pos = ((origin_2 * 64) + destination_2)
+            let cost: i32 = (first_leg + mem_load_i32(1048580 + 4 * (((via * 64) + destination_2))))
+            if cost < mem_load_i32(1048580 + 4 * (pos)) {
+              mem_store_i32(1048580 + 4 * (pos), cost)
+            }
+            destination_2 = (destination_2 + 1)
+          }
+          origin_2 = (origin_2 + 1)
+        }
+        via = (via + 1)
+      }
+      pos = 0
+      while pos < 4096 {
+        digest = mix(digest, mem_load_i32(1048580 + 4 * (pos)))
+        pos = (pos + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

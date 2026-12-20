@@ -1,0 +1,83 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Extracts an industrial floor obstruction skyline using linked interval events and a bounded height multiset.
+let head_at = Array.make(513, 0)
+let next_event = Array.make(1537, 0)
+let height_of = Array.make(1537, 0)
+let population = Array.make(257, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut facility = 0
+  while (facility < 30) {
+    let mut x = 0
+    while (x <= 512) {
+      Array.set(x, 0, head_at)
+      x = x + 1
+    }
+    let mut elevation = 0
+    while (elevation <= 256) {
+      Array.set(elevation, 0, population)
+      elevation = elevation + 1
+    }
+    let mut item = 0
+    while (item < 768) {
+      let mut left = (item * 131 + quot(item, 29) * 17 + facility * 67) % 512
+      let mut right = left + 2 + (item * 17 + facility * 23) % 57
+      if (right > 512) {
+        right = 512
+      }
+      elevation = 1 + (item * 31 + quot(item, 17) * 7 + facility * 43) % 256
+      let mut open_edge = item * 2 + 1
+      let mut close_edge = open_edge + 1
+      Array.set(open_edge, head_at[left], next_event)
+      Array.set(open_edge, elevation, height_of)
+      Array.set(left, open_edge, head_at)
+      Array.set(close_edge, head_at[right], next_event)
+      Array.set(close_edge, elevation, height_of)
+      Array.set(right, close_edge, head_at)
+      item = item + 1
+    }
+    x = 0
+    let mut peak = 0
+    let mut previous = 0
+    let mut filled_area = 0
+    while (x <= 512) {
+      let mut event_id = head_at[x]
+      while (event_id > 0) {
+        elevation = height_of[event_id]
+        if (event_id % 2 == 1) {
+          Array.set(elevation, population[elevation] + 1, population)
+          if (elevation > peak) {
+            peak = elevation
+          }
+        } else {
+          Array.set(elevation, population[elevation] - 1, population)
+        }
+        event_id = next_event[event_id]
+      }
+      while (peak > 0 && population[peak] == 0) {
+        peak = peak - 1
+      }
+      if (peak != previous) {
+        digest = mix(digest, x)
+        digest = mix(digest, peak)
+        previous = peak
+      }
+      filled_area = filled_area + peak
+      x = x + 1
+    }
+    digest = mix(digest, filled_area)
+    facility = facility + 1
+  }
+  return digest
+}

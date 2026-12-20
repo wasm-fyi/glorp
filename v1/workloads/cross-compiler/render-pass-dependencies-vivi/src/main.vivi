@@ -1,0 +1,87 @@
+// Resolves render-pass prerequisites into execution order and computes the resource graph critical path.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 32 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let scene: i32 = fixture.index
+      let pass_id: i32 = 0
+      while pass_id < 1024 {
+        mem_store_i32(1073156 + 4 * (pass_id), 0)
+        mem_store_i32(1077252 + 4 * (pass_id), 0)
+        mem_store_i32(1081348 + 4 * (pass_id), 0)
+        mem_store_i32(1085444 + 4 * (pass_id), (1 + ((((pass_id * 19) + ((pass_id / 17) * 31)) + (scene * 13)) % 57)))
+        pass_id = (pass_id + 1)
+      }
+      let edge: i32 = 0
+      pass_id = 1
+      while pass_id < 1024 {
+        let count: i32 = (1 + (((pass_id * 31) + (scene * 11)) % 3))
+        let j: i32 = 0
+        while j < count {
+          let producer: i32 = ((((pass_id * (19 + j)) + (scene * (13 + (j * 19)))) + ((pass_id / 31) * 11)) % pass_id)
+          mem_store_i32(1048580 + 4 * (edge), pass_id)
+          mem_store_i32(1060868 + 4 * (edge), mem_load_i32(1073156 + 4 * (producer)))
+          mem_store_i32(1073156 + 4 * (producer), (edge + 1))
+          mem_store_i32(1077252 + 4 * (pass_id), (mem_load_i32(1077252 + 4 * (pass_id)) + 1))
+          edge = (edge + 1)
+          j = (j + 1)
+        }
+        pass_id = (pass_id + 1)
+      }
+      let read_index: i32 = 0
+      let write_index: i32 = 1
+      mem_store_i32(1089540 + 4 * (0), 0)
+      while read_index < write_index {
+        pass_id = mem_load_i32(1089540 + 4 * (read_index))
+        edge = mem_load_i32(1073156 + 4 * (pass_id))
+        let finish: i32 = (mem_load_i32(1081348 + 4 * (pass_id)) + mem_load_i32(1085444 + 4 * (pass_id)))
+        while edge > 0 {
+          let consumer: i32 = mem_load_i32(1048580 + 4 * ((edge - 1)))
+          if finish > mem_load_i32(1081348 + 4 * (consumer)) {
+            mem_store_i32(1081348 + 4 * (consumer), finish)
+          }
+          mem_store_i32(1077252 + 4 * (consumer), (mem_load_i32(1077252 + 4 * (consumer)) - 1))
+          if mem_load_i32(1077252 + 4 * (consumer)) == 0 {
+            mem_store_i32(1089540 + 4 * (write_index), consumer)
+            write_index = (write_index + 1)
+          }
+          edge = mem_load_i32(1060868 + 4 * ((edge - 1)))
+        }
+        read_index = (read_index + 1)
+      }
+      pass_id = 0
+      while pass_id < 1024 {
+        digest = mix(digest, mem_load_i32(1081348 + 4 * (pass_id)))
+        pass_id = (pass_id + 1)
+      }
+      digest = mix(digest, write_index)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

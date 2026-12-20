@@ -1,0 +1,86 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Plans minimum-cost fleet charging with next-cheaper station indexes and a hard battery capacity.
+energy: ptr i32 = 0
+price: ptr i32 = 192
+cheaper: ptr i32 = 385
+station_stack: ptr i32 = 578
+benchmark: fn () i32 {
+  digest: i32 = 0
+  route: i32 = 0
+  i: i32 = 0
+  capacity: i32 = 0
+  used: i32 = 0
+  dropping: i32 = 0
+  ahead: i32 = 0
+  stored: i32 = 0
+  expense: i32 = 0
+  desired: i32 = 0
+  j: i32 = 0
+  digest = 17
+  route = 0
+  loop {
+    if ((route < 32) == 0) break
+    i = 0
+    capacity = 30 + route % 11
+    loop {
+      if ((i < 192) == 0) break
+      energy[i] = 2 + (i * 17 + route * 11 + (i / 9) * 23) % 13
+      price[i] = 3 + (i * 31 + route * 23 + (i / 11) * 17) % 113
+      i = i + 1
+    }
+    price[192] = 0
+    station_stack[0] = 192
+    used = 1
+    i = 192
+    loop {
+      if ((i > 0) == 0) break
+      i = i - 1
+      dropping = 1
+      loop {
+        if ((used > 0 and dropping > 0) == 0) break
+        ahead = station_stack[used - 1]
+        if (price[ahead] >= price[i]) {
+          used = used - 1
+        } else {
+          dropping = 0
+        }
+      }
+      cheaper[i] = station_stack[used - 1]
+      station_stack[used] = i
+      used = used + 1
+    }
+    stored = 0
+    expense = 0
+    i = 0
+    loop {
+      if ((i < 192) == 0) break
+      desired = 0
+      j = i
+      loop {
+        if ((j < cheaper[i] and desired < capacity) == 0) break
+        desired = desired + energy[j]
+        j = j + 1
+      }
+      if (desired > capacity) {
+        desired = capacity
+      }
+      if (desired > stored) {
+        expense = expense + (desired - stored) * price[i]
+        stored = desired
+      }
+      stored = stored - energy[i]
+      i = i + 1
+    }
+    digest = mix(digest, expense)
+    route = route + 1
+  }
+  return digest
+}
+
+export benchmark

@@ -1,0 +1,104 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Decodes multiplexed instrument channels and ranks dominant Walsh coefficients over synchronized sample blocks.
+let sample_block = Array.make(256, 0)
+let power = Array.make(256, 0)
+let walsh_sign = Array.make(65536, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut code = 0
+  while (code < 256) {
+    Array.set(code * 256, 1, walsh_sign)
+    let mut pos = 1
+    while (pos < 256) {
+      let mut prev = quot(pos, 2)
+      let mut half = quot(code, 2)
+      let mut sign = walsh_sign[half * 256 + prev]
+      if (pos % 2 == 1 && code % 2 == 1) {
+        sign = 0 - sign
+      }
+      Array.set(code * 256 + pos, sign, walsh_sign)
+      pos = pos + 1
+    }
+    code = code + 1
+  }
+  let mut instrument = 0
+  while (instrument < 32) {
+    let mut bin = 0
+    while (bin < 256) {
+      Array.set(bin, 0, power)
+      bin = bin + 1
+    }
+    let mut frame = 0
+    while (frame < 24) {
+      let mut sample = 0
+      while (sample < 256) {
+        let mut carriers = 0
+        let mut lane = 1
+        while (lane <= 8) {
+          let mut speaker = (instrument * 37 + frame * 11 + lane * 53) % 256
+          let mut code_sign = walsh_sign[speaker * 256 + sample]
+          carriers = carriers + code_sign * (13 + lane * lane + frame % 7)
+          lane = lane + 1
+        }
+        Array.set(sample, carriers + (sample * 31 + instrument * 13 + frame * 17) % 61 - 30, sample_block)
+        sample = sample + 1
+      }
+      let mut stride = 1
+      while (stride < 256) {
+        let mut group = 0
+        while (group < 256) {
+          let mut item = 0
+          while (item < stride) {
+            let mut left = group + item
+            let mut right = left + stride
+            let mut a = sample_block[left]
+            let mut b = sample_block[right]
+            Array.set(left, a + b, sample_block)
+            Array.set(right, a - b, sample_block)
+            item = item + 1
+          }
+          group = group + stride * 2
+        }
+        stride = stride * 2
+      }
+      bin = 0
+      while (bin < 256) {
+        let mut coefficient = sample_block[bin]
+        if (coefficient < 0) {
+          coefficient = 0 - coefficient
+        }
+        Array.set(bin, power[bin] + coefficient, power)
+        bin = bin + 1
+      }
+      frame = frame + 1
+    }
+    let mut place = 0
+    while (place < 12) {
+      let mut best = 0
+      bin = 1
+      while (bin < 256) {
+        if (power[bin] > power[best]) {
+          best = bin
+        }
+        bin = bin + 1
+      }
+      digest = mix(digest, best)
+      digest = mix(digest, power[best])
+      Array.set(best, 0, power)
+      place = place + 1
+    }
+    instrument = instrument + 1
+  }
+  return digest
+}

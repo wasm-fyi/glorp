@@ -1,0 +1,109 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Clips survey mesh triangles to map tiles and accumulates conserved signed polygon area.
+const x_points_base: u32 = 0;
+const y_points_base: u32 = 48;
+const next_x_base: u32 = 96;
+const next_y_base: u32 = 144;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut tile: i32 = 0;
+  loop {
+    if (!(tile < 28)) { break };
+    local mut triangle: i32 = 0;
+    loop {
+      if (!(triangle < 576)) { break };
+      local mut i: i32 = 0;
+      loop {
+        if (!(i < 3)) { break };
+        scratch_cell(x_points_base, i).* = (triangle * 173 + (triangle / 17) * i * 31 + tile * 13 + i * 137) % 384;
+        scratch_cell(y_points_base, i).* = (triangle * 131 + (triangle / 19) * i * 17 + tile * 43 + i * 163) % 384;
+        i = i + 1;
+      };
+      local mut count: i32 = 3;
+      local mut boundary: i32 = 0;
+      loop {
+        if (!(boundary < 4 && count > 0)) { break };
+        local mut clips: i32 = 0;
+        local mut axis: i32 = boundary % 2;
+        local mut cutoff: i32 = 64;
+        local mut direction: i32 = 1;
+        if (boundary > 1) {
+          cutoff = 320;
+          direction = -1;
+        };
+        i = 0;
+        loop {
+          if (!(i < count)) { break };
+          local mut prior: i32 = (i + count - 1) % count;
+          local mut a: i32 = scratch_cell(x_points_base, prior).*;
+          local mut b: i32 = scratch_cell(x_points_base, i).*;
+          local mut av: i32 = scratch_cell(y_points_base, prior).*;
+          local mut bv: i32 = scratch_cell(y_points_base, i).*;
+          if (axis == 1) {
+            a = scratch_cell(y_points_base, prior).*;
+            b = scratch_cell(y_points_base, i).*;
+            av = scratch_cell(x_points_base, prior).*;
+            bv = scratch_cell(x_points_base, i).*;
+          };
+          local mut low: i32 = (a - cutoff) * direction;
+          local mut high: i32 = (b - cutoff) * direction;
+          if ((low < 0 && high >= 0) || (low >= 0 && high < 0)) {
+            local mut other: i32 = av + (bv - av) * (cutoff - a) / (b - a);
+            if (axis == 0) {
+              scratch_cell(next_x_base, clips).* = cutoff;
+              scratch_cell(next_y_base, clips).* = other;
+            } else {
+              scratch_cell(next_x_base, clips).* = other;
+              scratch_cell(next_y_base, clips).* = cutoff;
+            };
+            clips = clips + 1;
+          };
+          if (high >= 0) {
+            scratch_cell(next_x_base, clips).* = scratch_cell(x_points_base, i).*;
+            scratch_cell(next_y_base, clips).* = scratch_cell(y_points_base, i).*;
+            clips = clips + 1;
+          };
+          i = i + 1;
+        };
+        i = 0;
+        loop {
+          if (!(i < clips)) { break };
+          scratch_cell(x_points_base, i).* = scratch_cell(next_x_base, i).*;
+          scratch_cell(y_points_base, i).* = scratch_cell(next_y_base, i).*;
+          i = i + 1;
+        };
+        count = clips;
+        boundary = boundary + 1;
+      };
+      local mut signed_area: i32 = 0;
+      i = 0;
+      loop {
+        if (!(i < count)) { break };
+        local mut next_point: i32 = (i + 1) % count;
+        signed_area = signed_area + scratch_cell(x_points_base, i).* * scratch_cell(y_points_base, next_point).* - scratch_cell(x_points_base, next_point).* * scratch_cell(y_points_base, i).*;
+        i = i + 1;
+      };
+      if (signed_area < 0) {
+        signed_area = 0 - signed_area;
+      };
+      digest = mix(digest, count);
+      digest = mix(digest, signed_area);
+      triangle = triangle + 1;
+    };
+    tile = tile + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

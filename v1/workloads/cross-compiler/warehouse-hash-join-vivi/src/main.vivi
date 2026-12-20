@@ -1,0 +1,79 @@
+// Build-side chaining and grouped fact/dimension aggregation with duplicate keys.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 18 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let week: i32 = fixture.index
+      let i: i32 = 0
+      while i < 1024 {
+        mem_store_i32(1048580 + 4 * (i), (-1))
+        i = (i + 1)
+      }
+      i = 0
+      while i < 96 {
+        mem_store_i32(1089540 + 4 * (i), 0)
+        mem_store_i32(1089924 + 4 * (i), 0)
+        i = (i + 1)
+      }
+      i = 0
+      while i < 3072 {
+        let key: i32 = ((((i * 853) + ((i / 9) * 149)) + (week * 67)) % 2707)
+        let slot: i32 = ((key * 677) % 1024)
+        mem_store_i32(1064964 + 4 * (i), key)
+        mem_store_i32(1077252 + 4 * (i), ((((i * 557) + (week * 17)) % 1909) + 1))
+        mem_store_i32(1052676 + 4 * (i), mem_load_i32(1048580 + 4 * (slot)))
+        mem_store_i32(1048580 + 4 * (slot), i)
+        i = (i + 1)
+      }
+      i = 0
+      while i < 8192 {
+        let key_2: i32 = ((((i * 619) + ((i / 21) * 411)) + (week * 107)) % 3019)
+        let quantity: i32 = (((i * 17) % 23) + 1)
+        let record: i32 = mem_load_i32(1048580 + 4 * (((key_2 * 677) % 1024)))
+        let region: i32 = ((i / 63) % 12)
+        while record >= 0 {
+          if mem_load_i32(1064964 + 4 * (record)) == key_2 {
+            let group: i32 = ((region * 8) + (((record * 11) + week) % 8))
+            mem_store_i32(1089540 + 4 * (group), (mem_load_i32(1089540 + 4 * (group)) + (mem_load_i32(1077252 + 4 * (record)) * quantity)))
+            mem_store_i32(1089924 + 4 * (group), (mem_load_i32(1089924 + 4 * (group)) + 1))
+          }
+          record = mem_load_i32(1052676 + 4 * (record))
+        }
+        i = (i + 1)
+      }
+      i = 0
+      while i < 96 {
+        digest = mix(digest, mem_load_i32(1089540 + 4 * (i)))
+        digest = mix(digest, mem_load_i32(1089924 + 4 * (i)))
+        i = (i + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

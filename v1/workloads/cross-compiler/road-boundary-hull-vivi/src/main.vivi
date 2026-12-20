@@ -1,0 +1,97 @@
+// Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 26 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let parcel: i32 = fixture.index
+      let x: i32 = 0
+      while x < 1024 {
+        mem_store_i32(1054724 + 4 * (x), 0)
+        x = (x + 1)
+      }
+      let point: i32 = 1
+      while point <= 768 {
+        x = (((point * 89) + (parcel * 31)) % 1024)
+        mem_store_i32(1058820 + 4 * (point), mem_load_i32(1054724 + 4 * (x)))
+        mem_store_i32(1054724 + 4 * (x), point)
+        point = (point + 1)
+      }
+      x = 0
+      point = 0
+      while x < 1024 {
+        let candidate: i32 = mem_load_i32(1054724 + 4 * (x))
+        if candidate > 0 {
+          mem_store_i32(1048580 + 4 * (point), x)
+          mem_store_i32(1051652 + 4 * (point), ((((candidate * 83) + ((candidate / 17) * 59)) + (parcel * 23)) % 1024))
+          point = (point + 1)
+        }
+        x = (x + 1)
+      }
+      let used: i32 = 0
+      let pass_id: i32 = 0
+      while pass_id < 2 {
+        let c: i32 = 0
+        let threshold: i32 = used
+        while c < point {
+          let i: i32 = c
+          if pass_id > 0 {
+            i = ((point - c) - 1)
+          }
+          let dropping: i32 = 1
+          while (used >= (threshold + 2) and dropping > 0) {
+            let a: i32 = mem_load_i32(1061896 + 4 * ((used - 2)))
+            let b: i32 = mem_load_i32(1061896 + 4 * ((used - 1)))
+            let turn: i32 = (((mem_load_i32(1048580 + 4 * (b)) - mem_load_i32(1048580 + 4 * (a))) * (mem_load_i32(1051652 + 4 * (i)) - mem_load_i32(1051652 + 4 * (a)))) - ((mem_load_i32(1051652 + 4 * (b)) - mem_load_i32(1051652 + 4 * (a))) * (mem_load_i32(1048580 + 4 * (i)) - mem_load_i32(1048580 + 4 * (a)))))
+            if turn <= 0 {
+              used = (used - 1)
+            } else {
+              dropping = 0
+            }
+          }
+          mem_store_i32(1061896 + 4 * (used), i)
+          used = (used + 1)
+          c = (c + 1)
+        }
+        used = (used - 1)
+        pass_id = (pass_id + 1)
+      }
+      let i_2: i32 = 0
+      let area2: i32 = 0
+      while i_2 < used {
+        let current: i32 = mem_load_i32(1061896 + 4 * (i_2))
+        let successor: i32 = mem_load_i32(1061896 + 4 * (((i_2 + 1) % used)))
+        area2 = ((area2 + (mem_load_i32(1048580 + 4 * (current)) * mem_load_i32(1051652 + 4 * (successor)))) - (mem_load_i32(1051652 + 4 * (current)) * mem_load_i32(1048580 + 4 * (successor))))
+        i_2 = (i_2 + 1)
+      }
+      digest = mix(digest, used)
+      digest = mix(digest, area2)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

@@ -1,0 +1,96 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Reconciles three ordered catalog replicas using revision precedence, deletion tombstones and streamed checksums.
+val keys = bytes(12288 as u32)
+val clocks = bytes(12288 as u32)
+val entries = bytes(12288 as u32)
+val heads = bytes(12 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var shard = 0
+  loop {
+    if ((shard < 32) == false) { break }
+    var replica = 0
+    loop {
+      if ((replica < 3) == false) { break }
+      i32.store(heads.ptr as ref, 0, ((replica) * 4) as u32)
+      var key = 0
+      var index = 0
+      loop {
+        if ((index < 1024) == false) { break }
+        key = key + (index * 29 + shard * 13 + replica * 7) % 4
+        var offset = replica * 1024 + index
+        i32.store(keys.ptr as ref, key, ((offset) * 4) as u32)
+        i32.store(clocks.ptr as ref, 1 + (key * 17 + index * 37 + shard * 13 + replica * 23) % 213, ((offset) * 4) as u32)
+        i32.store(entries.ptr as ref, (key * 13 + index * 19 + replica * 31) % 107, ((offset) * 4) as u32)
+        if ((key + replica * 7 + index) % 11 == 0) {
+          i32.store(entries.ptr as ref, 0, ((offset) * 4) as u32)
+        }
+        index = index + 1
+        continue
+      }
+      replica = replica + 1
+      continue
+    }
+    var pending = 1
+    loop {
+      if ((pending > 0) == false) { break }
+      var key = 8192
+      replica = 0
+      loop {
+        if ((replica < 3) == false) { break }
+        var cursor = i32.load(heads.ptr as ref, ((replica) * 4) as u32)
+        if (cursor < 1024) {
+          var offset = replica * 1024 + cursor
+          if (i32.load(keys.ptr as ref, ((offset) * 4) as u32) < key) {
+            key = i32.load(keys.ptr as ref, ((offset) * 4) as u32)
+          }
+        }
+        replica = replica + 1
+        continue
+      }
+      if (key == 8192) {
+        pending = 0
+      } else {
+        var winning_clock = 0
+        var winning_value = 0
+        replica = 0
+        loop {
+          if ((replica < 3) == false) { break }
+          var cursor = i32.load(heads.ptr as ref, ((replica) * 4) as u32)
+          var reading = 1
+          loop {
+            if ((cursor < 1024 && reading > 0) == false) { break }
+            var offset = replica * 1024 + cursor
+            if (i32.load(keys.ptr as ref, ((offset) * 4) as u32) == key) {
+              if (i32.load(clocks.ptr as ref, ((offset) * 4) as u32) >= winning_clock) {
+                winning_clock = i32.load(clocks.ptr as ref, ((offset) * 4) as u32)
+                winning_value = i32.load(entries.ptr as ref, ((offset) * 4) as u32)
+              }
+              cursor = cursor + 1
+            } else {
+              reading = 0
+            }
+            continue
+          }
+          i32.store(heads.ptr as ref, cursor, ((replica) * 4) as u32)
+          replica = replica + 1
+          continue
+        }
+        if (winning_value > 0) {
+          digest = mix(digest, key)
+          digest = mix(digest, winning_clock * 113 + winning_value)
+        }
+      }
+      continue
+    }
+    digest = mix(digest, shard)
+    shard = shard + 1
+    continue
+  }
+  digest
+}

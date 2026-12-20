@@ -1,0 +1,38 @@
+{
+  "name": "catalog-heavy-hitters-ocaml",
+  "description": "Detects heavy-selling catalog items with a bounded Misra-Gries candidate set and an exact reconciliation pass.",
+  "category": "Cross-Compiler Suites",
+  "language": "OCaml",
+  "compiler": "OCaml 5.5.1 + wasm_of_ocaml 6.5.0 + Binaryen 130",
+  "backend_family": "wasm_of_ocaml",
+  "backend_kind": "direct",
+  "intermediate_representation": "ocaml-bytecode / jsoo-ir",
+  "runtime_model": "wasm-gc+linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "catalog-heavy-hitters",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Wasm_of_ocaml runtime and OCaml standard library",
+    "version": "6.5.0 / 5.5.1",
+    "repository": "https://github.com/ocsigen/js_of_ocaml",
+    "license": "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "gc",
+    "exceptions",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.ml",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12773682"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

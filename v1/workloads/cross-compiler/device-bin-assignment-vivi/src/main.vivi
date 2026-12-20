@@ -1,0 +1,112 @@
+// Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 22 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let shift_id: i32 = fixture.index
+      let row: i32 = 0
+      while row <= 64 {
+        mem_store_i32(1066000 + 4 * (row), 0)
+        mem_store_i32(1065480 + 4 * (row), 0)
+        mem_store_i32(1065740 + 4 * (row), 0)
+        let col: i32 = 1
+        while col <= 64 {
+          let distance: i32 = (row - col)
+          let congestion: i32 = ((((row * 19) + (col * 31)) + (shift_id * 13)) % 103)
+          mem_store_i32(1048580 + 4 * (((row * 65) + col)), (((distance * distance) + congestion) + (((row * col) + shift_id) % 127)))
+          col = (col + 1)
+        }
+        row = (row + 1)
+      }
+      row = 1
+      while row <= 64 {
+        mem_store_i32(1066000 + 4 * (0), row)
+        let cursor: i32 = 0
+        let col_2: i32 = 0
+        while col_2 <= 64 {
+          mem_store_i32(1066780 + 4 * (col_2), 0)
+          mem_store_i32(1066520 + 4 * (col_2), 1000000)
+          col_2 = (col_2 + 1)
+        }
+        let searching: i32 = 1
+        while searching > 0 {
+          mem_store_i32(1066780 + 4 * (cursor), 1)
+          let candidate_row: i32 = mem_load_i32(1066000 + 4 * (cursor))
+          let increment: i32 = 1000000
+          let next_cursor: i32 = 0
+          col_2 = 1
+          while col_2 <= 64 {
+            if mem_load_i32(1066780 + 4 * (col_2)) == 0 {
+              let reduced: i32 = ((mem_load_i32(1048580 + 4 * (((candidate_row * 65) + col_2))) - mem_load_i32(1065480 + 4 * (candidate_row))) - mem_load_i32(1065740 + 4 * (col_2)))
+              if reduced < mem_load_i32(1066520 + 4 * (col_2)) {
+                mem_store_i32(1066520 + 4 * (col_2), reduced)
+                mem_store_i32(1066260 + 4 * (col_2), cursor)
+              }
+              if mem_load_i32(1066520 + 4 * (col_2)) < increment {
+                increment = mem_load_i32(1066520 + 4 * (col_2))
+                next_cursor = col_2
+              }
+            }
+            col_2 = (col_2 + 1)
+          }
+          col_2 = 0
+          while col_2 <= 64 {
+            if mem_load_i32(1066780 + 4 * (col_2)) > 0 {
+              let assigned_row: i32 = mem_load_i32(1066000 + 4 * (col_2))
+              mem_store_i32(1065480 + 4 * (assigned_row), (mem_load_i32(1065480 + 4 * (assigned_row)) + increment))
+              mem_store_i32(1065740 + 4 * (col_2), (mem_load_i32(1065740 + 4 * (col_2)) - increment))
+            } else {
+              mem_store_i32(1066520 + 4 * (col_2), (mem_load_i32(1066520 + 4 * (col_2)) - increment))
+            }
+            col_2 = (col_2 + 1)
+          }
+          cursor = next_cursor
+          if mem_load_i32(1066000 + 4 * (cursor)) == 0 {
+            searching = 0
+          }
+        }
+        while cursor > 0 {
+          let previous_col: i32 = mem_load_i32(1066260 + 4 * (cursor))
+          mem_store_i32(1066000 + 4 * (cursor), mem_load_i32(1066000 + 4 * (previous_col)))
+          cursor = previous_col
+        }
+        row = (row + 1)
+      }
+      let col_3: i32 = 1
+      let total: i32 = 0
+      while col_3 <= 64 {
+        row = mem_load_i32(1066000 + 4 * (col_3))
+        total = (total + mem_load_i32(1048580 + 4 * (((row * 65) + col_3))))
+        col_3 = (col_3 + 1)
+      }
+      digest = mix(digest, total)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

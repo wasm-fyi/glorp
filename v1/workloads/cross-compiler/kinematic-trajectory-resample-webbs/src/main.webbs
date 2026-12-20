@@ -1,0 +1,122 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Resamples irregular encoder readings using monotone cubic interpolation and tracks acceleration changes.
+timestamps: ptr i32 = 0
+positions: ptr i32 = 192
+tangent: ptr i32 = 384
+benchmark: fn () i32 {
+  digest: i32 = 0
+  shaft: i32 = 0
+  tick: i32 = 0
+  value: i32 = 0
+  point: i32 = 0
+  speed: i32 = 0
+  left: i32 = 0
+  right: i32 = 0
+  dtl: i32 = 0
+  dtr: i32 = 0
+  low: i32 = 0
+  high: i32 = 0
+  span: i32 = 0
+  filtered: i32 = 0
+  previous: i32 = 0
+  last_slope: i32 = 0
+  interval: i32 = 0
+  offset: i32 = 0
+  t2: i32 = 0
+  t3: i32 = 0
+  a: i32 = 0
+  b: i32 = 0
+  c: i32 = 0
+  d: i32 = 0
+  left_slope: i32 = 0
+  right_slope: i32 = 0
+  slope: i32 = 0
+  acceleration: i32 = 0
+  digest = 17
+  shaft = 0
+  loop {
+    if ((shaft < 36) == 0) break
+    tick = 0
+    value = 2048
+    point = 0
+    loop {
+      if ((point < 192) == 0) break
+      tick = tick + 4 + (point * 41 + shaft * 29 + (point / 17) * 11) % 17
+      speed = (point * 17 + shaft * 31 + (point / 23) * 7) % 71 - 30
+      value = value + speed
+      timestamps[point] = tick
+      positions[point] = value
+      tangent[point] = 0
+      point = point + 1
+    }
+    point = 1
+    loop {
+      if ((point < 191) == 0) break
+      left = positions[point] - positions[point - 1]
+      right = positions[point + 1] - positions[point]
+      if (left * right > 0) {
+        dtl = timestamps[point] - timestamps[point - 1]
+        dtr = timestamps[point + 1] - timestamps[point]
+        tangent[point] = (left + right) * 64 / (dtl + dtr)
+        low = left * 64 / dtl
+        high = right * 64 / dtr
+        if (low < 0) {
+          low = 0 - low
+        }
+        if (high < 0) {
+          high = 0 - high
+        }
+        if (high < low) {
+          low = high
+        }
+        if (tangent[point] > 2 * low) {
+          tangent[point] = 2 * low
+        }
+        if (tangent[point] < 0 - 2 * low) {
+          tangent[point] = 0 - 2 * low
+        }
+      }
+      point = point + 1
+    }
+    span = 0
+    filtered = positions[0]
+    previous = positions[0]
+    last_slope = 0
+    tick = timestamps[0]
+    loop {
+      if ((tick < timestamps[191]) == 0) break
+      loop {
+        if ((timestamps[span + 1] <= tick) == 0) break
+        span = span + 1
+      }
+      interval = timestamps[span + 1] - timestamps[span]
+      offset = (tick - timestamps[span]) * 64 / interval
+      t2 = offset * offset / 64
+      t3 = t2 * offset / 64
+      a = 2 * t3 - 3 * t2 + 64
+      b = t3 - 2 * t2 + offset
+      c = 3 * t2 - 2 * t3
+      d = t3 - t2
+      left_slope = tangent[span] * interval / 64
+      right_slope = tangent[span + 1] * interval / 64
+      value = (a * positions[span] + b * left_slope + c * positions[span + 1] + d * right_slope) / 64
+      filtered = (3 * filtered + value) / 4
+      slope = filtered - previous
+      acceleration = slope - last_slope
+      digest = mix(digest, 8192 + filtered * 2 + acceleration)
+      previous = filtered
+      last_slope = slope
+      tick = tick + 3
+    }
+    shaft = shaft + 1
+  }
+  return digest
+}
+
+export benchmark

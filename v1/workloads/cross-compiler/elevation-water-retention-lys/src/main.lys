@@ -1,0 +1,135 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Computes fill levels and stormwater storage for tiled terrain with a boundary-seeded priority flood.
+val heights = bytes(7168 as u32)
+val levels = bytes(7168 as u32)
+val heap_cell = bytes(7168 as u32)
+val heap_level = bytes(7168 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var storm = 0
+  loop {
+    if ((storm < 16) == false) { break }
+    var used = 0
+    var cell = 0
+    loop {
+      if ((cell < 1792) == false) { break }
+      var x = cell % 56
+      var y = cell / 56
+      var height = 30 + (x * 37 + y * 19 + storm * 31) % 35
+      height = height + ((x / 7) * (y / 5) * 19 + storm * 13) % 107
+      i32.store(heights.ptr as ref, height, ((cell) * 4) as u32)
+      i32.store(levels.ptr as ref, 0, ((cell) * 4) as u32)
+      if (x == 0 || x == 55 || y == 0 || y == 31) {
+        i32.store(levels.ptr as ref, height, ((cell) * 4) as u32)
+        var slot = used
+        var sorting = 1
+        loop {
+          if ((slot > 0 && sorting > 0) == false) { break }
+          var parent = (slot - 1) / 2
+          if (i32.load(heap_level.ptr as ref, ((parent) * 4) as u32) > height) {
+            i32.store(heap_level.ptr as ref, i32.load(heap_level.ptr as ref, ((parent) * 4) as u32), ((slot) * 4) as u32)
+            i32.store(heap_cell.ptr as ref, i32.load(heap_cell.ptr as ref, ((parent) * 4) as u32), ((slot) * 4) as u32)
+            slot = parent
+          } else {
+            sorting = 0
+          }
+          continue
+        }
+        i32.store(heap_level.ptr as ref, height, ((slot) * 4) as u32)
+        i32.store(heap_cell.ptr as ref, cell, ((slot) * 4) as u32)
+        used = used + 1
+      }
+      cell = cell + 1
+      continue
+    }
+    loop {
+      if ((used > 0) == false) { break }
+      cell = i32.load(heap_cell.ptr as ref, ((0) * 4) as u32)
+      var height = i32.load(heap_level.ptr as ref, ((0) * 4) as u32)
+      used = used - 1
+      var replacement = i32.load(heap_cell.ptr as ref, ((used) * 4) as u32)
+      var priority = i32.load(heap_level.ptr as ref, ((used) * 4) as u32)
+      var slot = 0
+      var sorting = 1
+      loop {
+        if ((sorting > 0) == false) { break }
+        var child = slot * 2 + 1
+        if (child >= used) {
+          sorting = 0
+        } else {
+          if (child + 1 < used) {
+            if (i32.load(heap_level.ptr as ref, ((child + 1) * 4) as u32) < i32.load(heap_level.ptr as ref, ((child) * 4) as u32)) {
+              child = child + 1
+            }
+          }
+          if (i32.load(heap_level.ptr as ref, ((child) * 4) as u32) < priority) {
+            i32.store(heap_level.ptr as ref, i32.load(heap_level.ptr as ref, ((child) * 4) as u32), ((slot) * 4) as u32)
+            i32.store(heap_cell.ptr as ref, i32.load(heap_cell.ptr as ref, ((child) * 4) as u32), ((slot) * 4) as u32)
+            slot = child
+          } else {
+            sorting = 0
+          }
+        }
+        continue
+      }
+      i32.store(heap_level.ptr as ref, priority, ((slot) * 4) as u32)
+      i32.store(heap_cell.ptr as ref, replacement, ((slot) * 4) as u32)
+      var direction = 0
+      loop {
+        if ((direction < 4) == false) { break }
+        var neighbor = cell
+        if (direction == 0 && cell % 56 > 0) {
+          neighbor = cell - 1
+        } else if (direction == 1 && cell % 56 < 55) {
+          neighbor = cell + 1
+        } else if (direction == 2 && cell >= 56) {
+          neighbor = cell - 56
+        } else if (direction == 3 && cell < 1736) {
+          neighbor = cell + 56
+        }
+        if (i32.load(levels.ptr as ref, ((neighbor) * 4) as u32) == 0) {
+          var cap = i32.load(heights.ptr as ref, ((neighbor) * 4) as u32)
+          if (cap < height) {
+            cap = height
+          }
+          i32.store(levels.ptr as ref, cap, ((neighbor) * 4) as u32)
+          slot = used
+          sorting = 1
+          loop {
+            if ((slot > 0 && sorting > 0) == false) { break }
+            var parent = (slot - 1) / 2
+            if (i32.load(heap_level.ptr as ref, ((parent) * 4) as u32) > cap) {
+              i32.store(heap_level.ptr as ref, i32.load(heap_level.ptr as ref, ((parent) * 4) as u32), ((slot) * 4) as u32)
+              i32.store(heap_cell.ptr as ref, i32.load(heap_cell.ptr as ref, ((parent) * 4) as u32), ((slot) * 4) as u32)
+              slot = parent
+            } else {
+              sorting = 0
+            }
+            continue
+          }
+          i32.store(heap_level.ptr as ref, cap, ((slot) * 4) as u32)
+          i32.store(heap_cell.ptr as ref, neighbor, ((slot) * 4) as u32)
+          used = used + 1
+        }
+        direction = direction + 1
+        continue
+      }
+      continue
+    }
+    cell = 0
+    loop {
+      if ((cell < 1792) == false) { break }
+      digest = mix(digest, i32.load(levels.ptr as ref, ((cell) * 4) as u32) - i32.load(heights.ptr as ref, ((cell) * 4) as u32))
+      cell = cell + 1
+      continue
+    }
+    storm = storm + 1
+    continue
+  }
+  digest
+}

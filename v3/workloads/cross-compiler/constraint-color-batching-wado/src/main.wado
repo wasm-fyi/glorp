@@ -1,0 +1,63 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Schedules conflicting simulation constraints into independent update batches using greedy incidence coloring.
+global mut incident: Array<i32> = Array::<i32>::new(1536);
+global mut incidence_next: Array<i32> = Array::<i32>::new(3072);
+global mut incidence_item: Array<i32> = Array::<i32>::new(3072);
+global mut forbidden: Array<i32> = Array::<i32>::new(128);
+global mut batch_color: Array<i32> = Array::<i32>::new(1536);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut scene = 0;
+  while (scene < 32) {
+    let mut node_id = 0;
+    while (node_id < 1536) {
+      incident.set(node_id, 0);
+      node_id = node_id + 1;
+    }
+    let mut color = 0;
+    while (color < 128) {
+      forbidden.set(color, 0);
+      color = color + 1;
+    }
+    let mut edge = 0;
+    while (edge < 1536) {
+      let mut first = (edge * 71 + (edge / 11) * 47 + scene * 29) % 1536;
+      let mut second = (first + 1 + (edge * 31 + scene * 17) % 53) % 1536;
+      let mut side_id = 0;
+      while (side_id < 2) {
+        node_id = first;
+        if (side_id == 1) {
+          node_id = second;
+        }
+        let mut item = incident[node_id];
+        while (item > 0) {
+          let mut prev = incidence_item[item - 1];
+          color = batch_color[prev];
+          forbidden.set(color, edge + 1);
+          item = incidence_next[item - 1];
+        }
+        side_id = side_id + 1;
+      }
+      color = 0;
+      while (forbidden[color] == edge + 1) {
+        color = color + 1;
+      }
+      batch_color.set(edge, color);
+      let mut base = 2 * edge;
+      incidence_item.set(base, edge);
+      incidence_item.set(base + 1, edge);
+      incidence_next.set(base, incident[first]);
+      incidence_next.set(base + 1, incident[second]);
+      incident.set(first, base + 1);
+      incident.set(second, base + 2);
+      digest = mix(digest, color);
+      edge = edge + 1;
+    }
+    scene = scene + 1;
+  }
+  return digest;
+}

@@ -1,0 +1,80 @@
+// Schedules conflicting simulation constraints into independent update batches using greedy incidence coloring.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 32 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let scene: i32 = fixture.index
+      let node_id: i32 = 0
+      while node_id < 1536 {
+        mem_store_i32(1048580 + 4 * (node_id), 0)
+        node_id = (node_id + 1)
+      }
+      let color: i32 = 0
+      while color < 128 {
+        mem_store_i32(1079300 + 4 * (color), 0)
+        color = (color + 1)
+      }
+      let edge: i32 = 0
+      while edge < 1536 {
+        let first: i32 = ((((edge * 71) + ((edge / 11) * 47)) + (scene * 29)) % 1536)
+        let second: i32 = (((first + 1) + (((edge * 31) + (scene * 17)) % 53)) % 1536)
+        let side_id: i32 = 0
+        while side_id < 2 {
+          node_id = first
+          if side_id == 1 {
+            node_id = second
+          }
+          let item: i32 = mem_load_i32(1048580 + 4 * (node_id))
+          while item > 0 {
+            let prev: i32 = mem_load_i32(1067012 + 4 * ((item - 1)))
+            color = mem_load_i32(1079812 + 4 * (prev))
+            mem_store_i32(1079300 + 4 * (color), (edge + 1))
+            item = mem_load_i32(1054724 + 4 * ((item - 1)))
+          }
+          side_id = (side_id + 1)
+        }
+        color = 0
+        while mem_load_i32(1079300 + 4 * (color)) == (edge + 1) {
+          color = (color + 1)
+        }
+        mem_store_i32(1079812 + 4 * (edge), color)
+        let base: i32 = (2 * edge)
+        mem_store_i32(1067012 + 4 * (base), edge)
+        mem_store_i32(1067012 + 4 * ((base + 1)), edge)
+        mem_store_i32(1054724 + 4 * (base), mem_load_i32(1048580 + 4 * (first)))
+        mem_store_i32(1054724 + 4 * ((base + 1)), mem_load_i32(1048580 + 4 * (second)))
+        mem_store_i32(1048580 + 4 * (first), (base + 1))
+        mem_store_i32(1048580 + 4 * (second), (base + 2))
+        digest = mix(digest, color)
+        edge = (edge + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

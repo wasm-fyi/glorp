@@ -1,0 +1,101 @@
+// Finds minimum shipping cost across spare-part package types with stock limits and demand bands.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 28 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let center: i32 = fixture.index
+      let demand: i32 = 0
+      while demand <= 768 {
+        mem_store_i32(1048580 + 4 * (demand), 999999)
+        demand = (demand + 1)
+      }
+      mem_store_i32(1048580 + 4 * (0), 0)
+      let pack_kind: i32 = 0
+      while pack_kind < 5 {
+        let units: i32 = (11 + (((pack_kind * 23) + (center * 7)) % 43))
+        let postage: i32 = ((units * (4 + pack_kind)) + (((center * 31) + (pack_kind * 19)) % 53))
+        let stock: i32 = (6 + (((center * 17) + (pack_kind * 23)) % 12))
+        demand = 0
+        while demand <= 768 {
+          let count: i32 = 0
+          let balance: i32 = demand
+          let best: i32 = 999999
+          let best_count: i32 = 0
+          while (balance >= 0 and count <= stock) {
+            let proposed: i32 = (mem_load_i32(1048580 + 4 * (balance)) + (count * postage))
+            if proposed < best {
+              best = proposed
+              best_count = count
+            }
+            balance = (balance - units)
+            count = (count + 1)
+          }
+          mem_store_i32(1051656 + 4 * (demand), best)
+          mem_store_i32(1054732 + 4 * (((pack_kind * 769) + demand)), best_count)
+          demand = (demand + 1)
+        }
+        demand = 0
+        while demand <= 768 {
+          mem_store_i32(1048580 + 4 * (demand), mem_load_i32(1051656 + 4 * (demand)))
+          demand = (demand + 1)
+        }
+        pack_kind = (pack_kind + 1)
+      }
+      let index: i32 = 0
+      while index < 80 {
+        demand = (60 + (((index * 17) + (center * 13)) % 654))
+        let candidate: i32 = demand
+        let chosen: i32 = demand
+        let min_cost: i32 = 999999
+        while candidate <= (demand + 24) {
+          let fee: i32 = (mem_load_i32(1048580 + 4 * (candidate)) + (13 * (candidate - demand)))
+          if fee < min_cost {
+            min_cost = fee
+            chosen = candidate
+          }
+          candidate = (candidate + 1)
+        }
+        digest = mix(digest, min_cost)
+        digest = mix(digest, chosen)
+        if min_cost < 999999 {
+          pack_kind = 5
+          while pack_kind > 0 {
+            pack_kind = (pack_kind - 1)
+            let count_2: i32 = mem_load_i32(1054732 + 4 * (((pack_kind * 769) + chosen)))
+            digest = mix(digest, count_2)
+            let units_2: i32 = (11 + (((pack_kind * 23) + (center * 7)) % 43))
+            chosen = (chosen - (count_2 * units_2))
+          }
+        }
+        index = (index + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

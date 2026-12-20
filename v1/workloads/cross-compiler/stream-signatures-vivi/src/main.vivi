@@ -1,0 +1,110 @@
+// Aho-Corasick matching over symbol streams with inherited suffix matches.
+fn symbol(word: i32, offset: i32, dictionary: i32) -> i32 {
+  return (((((word / (offset + 1)) * 37) + ((word % (offset + 3)) * 53)) + (offset * dictionary)) % 16)
+}
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 16 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let dictionary: i32 = fixture.index
+      let i: i32 = 0
+      while i < 16384 {
+        mem_store_i32(1048580 + 4 * (i), 0)
+        i = (i + 1)
+      }
+      i = 0
+      while i < 1024 {
+        mem_store_i32(1114116 + 4 * (i), 0)
+        mem_store_i32(1118212 + 4 * (i), 0)
+        i = (i + 1)
+      }
+      let nodes: i32 = 1
+      let word: i32 = 0
+      while word < 96 {
+        let length: i32 = (2 + ((word + dictionary) % 8))
+        let pos: i32 = 0
+        let state: i32 = 0
+        while pos < length {
+          let key: i32 = ((state * 16) + symbol(word, pos, dictionary))
+          if mem_load_i32(1048580 + 4 * (key)) == 0 {
+            mem_store_i32(1048580 + 4 * (key), nodes)
+            nodes = (nodes + 1)
+          }
+          state = mem_load_i32(1048580 + 4 * (key))
+          pos = (pos + 1)
+        }
+        mem_store_i32(1118212 + 4 * (state), ((mem_load_i32(1118212 + 4 * (state)) + word) + 1))
+        word = (word + 1)
+      }
+      let queue_head: i32 = 0
+      let written: i32 = 0
+      i = 0
+      while i < 16 {
+        if mem_load_i32(1048580 + 4 * (i)) != 0 {
+          mem_store_i32(1122308 + 4 * (written), mem_load_i32(1048580 + 4 * (i)))
+          written = (written + 1)
+        }
+        i = (i + 1)
+      }
+      while queue_head < written {
+        let node: i32 = mem_load_i32(1122308 + 4 * (queue_head))
+        queue_head = (queue_head + 1)
+        i = 0
+        while i < 16 {
+          let slot: i32 = ((node * 16) + i)
+          let next: i32 = mem_load_i32(1048580 + 4 * (slot))
+          let fallback: i32 = mem_load_i32(1048580 + 4 * (((mem_load_i32(1114116 + 4 * (node)) * 16) + i)))
+          if next == 0 {
+            mem_store_i32(1048580 + 4 * (slot), fallback)
+          } else {
+            mem_store_i32(1114116 + 4 * (next), fallback)
+            mem_store_i32(1118212 + 4 * (next), (mem_load_i32(1118212 + 4 * (next)) + mem_load_i32(1118212 + 4 * (fallback))))
+            mem_store_i32(1122308 + 4 * (written), next)
+            written = (written + 1)
+          }
+          i = (i + 1)
+        }
+      }
+      let state_2: i32 = 0
+      i = 0
+      while i < 16384 {
+        let slot_2: i32 = (i % 29)
+        let word_2: i32 = ((((i / 29) * 37) + (dictionary * 13)) % 96)
+        let ch: i32 = ((((i * 893) + ((i / 7) * 71)) / 13) % 16)
+        if slot_2 < (2 + ((word_2 + dictionary) % 8)) {
+          ch = symbol(word_2, slot_2, dictionary)
+        }
+        state_2 = mem_load_i32(1048580 + 4 * (((state_2 * 16) + ch)))
+        digest = mix(digest, mem_load_i32(1118212 + 4 * (state_2)))
+        i = (i + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

@@ -1,0 +1,124 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Decodes multiplexed instrument channels and ranks dominant Walsh coefficients over synchronized sample blocks.
+sample_block: ptr i32 = 0
+power: ptr i32 = 256
+benchmark: fn () i32 {
+  digest: i32 = 0
+  instrument: i32 = 0
+  bin: i32 = 0
+  frame: i32 = 0
+  sample: i32 = 0
+  carriers: i32 = 0
+  lane: i32 = 0
+  speaker: i32 = 0
+  code_sign: i32 = 0
+  address: i32 = 0
+  stride: i32 = 0
+  group: i32 = 0
+  item: i32 = 0
+  left: i32 = 0
+  right: i32 = 0
+  a: i32 = 0
+  b: i32 = 0
+  coefficient: i32 = 0
+  place: i32 = 0
+  best: i32 = 0
+  digest = 17
+  instrument = 0
+  loop {
+    if ((instrument < 32) == 0) break
+    bin = 0
+    loop {
+      if ((bin < 256) == 0) break
+      power[bin] = 0
+      bin = bin + 1
+    }
+    frame = 0
+    loop {
+      if ((frame < 24) == 0) break
+      sample = 0
+      loop {
+        if ((sample < 256) == 0) break
+        carriers = 0
+        lane = 1
+        loop {
+          if ((lane <= 8) == 0) break
+          speaker = (instrument * 37 + frame * 11 + lane * 53) % 256
+          code_sign = 1
+          address = sample
+          loop {
+            if ((address > 0 and speaker > 0) == 0) break
+            if (address % 2 == 1 and speaker % 2 == 1) {
+              code_sign = 0 - code_sign
+            }
+            address = address / 2
+            speaker = speaker / 2
+          }
+          carriers = carriers + code_sign * (13 + lane * lane + frame % 7)
+          lane = lane + 1
+        }
+        sample_block[sample] = carriers + (sample * 31 + instrument * 13 + frame * 17) % 61 - 30
+        sample = sample + 1
+      }
+      stride = 1
+      loop {
+        if ((stride < 256) == 0) break
+        group = 0
+        loop {
+          if ((group < 256) == 0) break
+          item = 0
+          loop {
+            if ((item < stride) == 0) break
+            left = group + item
+            right = left + stride
+            a = sample_block[left]
+            b = sample_block[right]
+            sample_block[left] = a + b
+            sample_block[right] = a - b
+            item = item + 1
+          }
+          group = group + stride * 2
+        }
+        stride = stride * 2
+      }
+      bin = 0
+      loop {
+        if ((bin < 256) == 0) break
+        coefficient = sample_block[bin]
+        if (coefficient < 0) {
+          coefficient = 0 - coefficient
+        }
+        power[bin] = power[bin] + coefficient
+        bin = bin + 1
+      }
+      frame = frame + 1
+    }
+    place = 0
+    loop {
+      if ((place < 12) == 0) break
+      best = 0
+      bin = 1
+      loop {
+        if ((bin < 256) == 0) break
+        if (power[bin] > power[best]) {
+          best = bin
+        }
+        bin = bin + 1
+      }
+      digest = mix(digest, best)
+      digest = mix(digest, power[best])
+      power[best] = 0
+      place = place + 1
+    }
+    instrument = instrument + 1
+  }
+  return digest
+}
+
+export benchmark

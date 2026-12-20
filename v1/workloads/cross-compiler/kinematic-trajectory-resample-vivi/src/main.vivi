@@ -1,0 +1,104 @@
+// Resamples irregular encoder readings using monotone cubic interpolation and tracks acceleration changes.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 36 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let shaft: i32 = fixture.index
+      let tick: i32 = 0
+      let value: i32 = 2048
+      let point: i32 = 0
+      while point < 192 {
+        tick = ((tick + 4) + ((((point * 41) + (shaft * 29)) + ((point / 17) * 11)) % 17))
+        let speed: i32 = (((((point * 17) + (shaft * 31)) + ((point / 23) * 7)) % 71) - 30)
+        value = (value + speed)
+        mem_store_i32(1048580 + 4 * (point), tick)
+        mem_store_i32(1049348 + 4 * (point), value)
+        mem_store_i32(1050116 + 4 * (point), 0)
+        point = (point + 1)
+      }
+      point = 1
+      while point < 191 {
+        let left: i32 = (mem_load_i32(1049348 + 4 * (point)) - mem_load_i32(1049348 + 4 * ((point - 1))))
+        let right: i32 = (mem_load_i32(1049348 + 4 * ((point + 1))) - mem_load_i32(1049348 + 4 * (point)))
+        if (left * right) > 0 {
+          let dtl: i32 = (mem_load_i32(1048580 + 4 * (point)) - mem_load_i32(1048580 + 4 * ((point - 1))))
+          let dtr: i32 = (mem_load_i32(1048580 + 4 * ((point + 1))) - mem_load_i32(1048580 + 4 * (point)))
+          mem_store_i32(1050116 + 4 * (point), (((left + right) * 64) / (dtl + dtr)))
+          let low: i32 = ((left * 64) / dtl)
+          let high: i32 = ((right * 64) / dtr)
+          if low < 0 {
+            low = (0 - low)
+          }
+          if high < 0 {
+            high = (0 - high)
+          }
+          if high < low {
+            low = high
+          }
+          if mem_load_i32(1050116 + 4 * (point)) > (2 * low) {
+            mem_store_i32(1050116 + 4 * (point), (2 * low))
+          }
+          if mem_load_i32(1050116 + 4 * (point)) < (0 - (2 * low)) {
+            mem_store_i32(1050116 + 4 * (point), (0 - (2 * low)))
+          }
+        }
+        point = (point + 1)
+      }
+      let span: i32 = 0
+      let filtered: i32 = mem_load_i32(1049348 + 4 * (0))
+      let previous: i32 = mem_load_i32(1049348 + 4 * (0))
+      let last_slope: i32 = 0
+      tick = mem_load_i32(1048580 + 4 * (0))
+      while tick < mem_load_i32(1048580 + 4 * (191)) {
+        while mem_load_i32(1048580 + 4 * ((span + 1))) <= tick {
+          span = (span + 1)
+        }
+        let interval: i32 = (mem_load_i32(1048580 + 4 * ((span + 1))) - mem_load_i32(1048580 + 4 * (span)))
+        let offset: i32 = (((tick - mem_load_i32(1048580 + 4 * (span))) * 64) / interval)
+        let t2: i32 = ((offset * offset) / 64)
+        let t3: i32 = ((t2 * offset) / 64)
+        let a: i32 = (((2 * t3) - (3 * t2)) + 64)
+        let b: i32 = ((t3 - (2 * t2)) + offset)
+        let c: i32 = ((3 * t2) - (2 * t3))
+        let d: i32 = (t3 - t2)
+        let left_slope: i32 = ((mem_load_i32(1050116 + 4 * (span)) * interval) / 64)
+        let right_slope: i32 = ((mem_load_i32(1050116 + 4 * ((span + 1))) * interval) / 64)
+        value = (((((a * mem_load_i32(1049348 + 4 * (span))) + (b * left_slope)) + (c * mem_load_i32(1049348 + 4 * ((span + 1))))) + (d * right_slope)) / 64)
+        filtered = (((3 * filtered) + value) / 4)
+        let slope: i32 = (filtered - previous)
+        let acceleration: i32 = (slope - last_slope)
+        digest = mix(digest, ((8192 + (filtered * 2)) + acceleration))
+        previous = filtered
+        last_slope = slope
+        tick = (tick + 3)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

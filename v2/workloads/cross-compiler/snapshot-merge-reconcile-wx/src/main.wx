@@ -1,0 +1,97 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Reconciles three ordered catalog replicas using revision precedence, deletion tombstones and streamed checksums.
+const keys_base: u32 = 0;
+const clocks_base: u32 = 12288;
+const entries_base: u32 = 24576;
+const heads_base: u32 = 36864;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut shard: i32 = 0;
+  loop {
+    if (!(shard < 32)) { break };
+    local mut replica: i32 = 0;
+    loop {
+      if (!(replica < 3)) { break };
+      scratch_cell(heads_base, replica).* = 0;
+      local mut key: i32 = 0;
+      local mut index: i32 = 0;
+      loop {
+        if (!(index < 1024)) { break };
+        key = key + (index * 29 + shard * 13 + replica * 7) % 4;
+        local mut offset: i32 = replica * 1024 + index;
+        scratch_cell(keys_base, offset).* = key;
+        scratch_cell(clocks_base, offset).* = 1 + (key * 17 + index * 37 + shard * 13 + replica * 23) % 213;
+        scratch_cell(entries_base, offset).* = (key * 13 + index * 19 + replica * 31) % 107;
+        if ((key + replica * 7 + index) % 11 == 0) {
+          scratch_cell(entries_base, offset).* = 0;
+        };
+        index = index + 1;
+      };
+      replica = replica + 1;
+    };
+    local mut pending: i32 = 1;
+    loop {
+      if (!(pending > 0)) { break };
+      local mut key: i32 = 8192;
+      replica = 0;
+      loop {
+        if (!(replica < 3)) { break };
+        local mut cursor: i32 = scratch_cell(heads_base, replica).*;
+        if (cursor < 1024) {
+          local mut offset: i32 = replica * 1024 + cursor;
+          if (scratch_cell(keys_base, offset).* < key) {
+            key = scratch_cell(keys_base, offset).*;
+          };
+        };
+        replica = replica + 1;
+      };
+      if (key == 8192) {
+        pending = 0;
+      } else {
+        local mut winning_clock: i32 = 0;
+        local mut winning_value: i32 = 0;
+        replica = 0;
+        loop {
+          if (!(replica < 3)) { break };
+          local mut cursor: i32 = scratch_cell(heads_base, replica).*;
+          local mut reading: i32 = 1;
+          loop {
+            if (!(cursor < 1024 && reading > 0)) { break };
+            local mut offset: i32 = replica * 1024 + cursor;
+            if (scratch_cell(keys_base, offset).* == key) {
+              if (scratch_cell(clocks_base, offset).* >= winning_clock) {
+                winning_clock = scratch_cell(clocks_base, offset).*;
+                winning_value = scratch_cell(entries_base, offset).*;
+              };
+              cursor = cursor + 1;
+            } else {
+              reading = 0;
+            };
+          };
+          scratch_cell(heads_base, replica).* = cursor;
+          replica = replica + 1;
+        };
+        if (winning_value > 0) {
+          digest = mix(digest, key);
+          digest = mix(digest, winning_clock * 113 + winning_value);
+        };
+      };
+    };
+    digest = mix(digest, shard);
+    shard = shard + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

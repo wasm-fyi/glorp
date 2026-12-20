@@ -1,0 +1,100 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Finds minimum shipping cost across spare-part package types with stock limits and demand bands.
+const optimal_base: u32 = 0;
+const pending_cost_base: u32 = 3076;
+const picks_base: u32 = 6152;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut center: i32 = 0;
+  loop {
+    if (!(center < 28)) { break };
+    local mut demand: i32 = 0;
+    loop {
+      if (!(demand <= 768)) { break };
+      scratch_cell(optimal_base, demand).* = 999999;
+      demand = demand + 1;
+    };
+    scratch_cell(optimal_base, 0).* = 0;
+    local mut pack_kind: i32 = 0;
+    loop {
+      if (!(pack_kind < 5)) { break };
+      local mut units: i32 = 11 + (pack_kind * 23 + center * 7) % 43;
+      local mut postage: i32 = units * (4 + pack_kind) + (center * 31 + pack_kind * 19) % 53;
+      local mut stock: i32 = 6 + (center * 17 + pack_kind * 23) % 12;
+      demand = 0;
+      loop {
+        if (!(demand <= 768)) { break };
+        local mut count: i32 = 0;
+        local mut balance: i32 = demand;
+        local mut best: i32 = 999999;
+        local mut best_count: i32 = 0;
+        loop {
+          if (!(balance >= 0 && count <= stock)) { break };
+          local mut proposed: i32 = scratch_cell(optimal_base, balance).* + count * postage;
+          if (proposed < best) {
+            best = proposed;
+            best_count = count;
+          };
+          balance = balance - units;
+          count = count + 1;
+        };
+        scratch_cell(pending_cost_base, demand).* = best;
+        scratch_cell(picks_base, pack_kind * 769 + demand).* = best_count;
+        demand = demand + 1;
+      };
+      demand = 0;
+      loop {
+        if (!(demand <= 768)) { break };
+        scratch_cell(optimal_base, demand).* = scratch_cell(pending_cost_base, demand).*;
+        demand = demand + 1;
+      };
+      pack_kind = pack_kind + 1;
+    };
+    local mut index: i32 = 0;
+    loop {
+      if (!(index < 80)) { break };
+      demand = 60 + (index * 17 + center * 13) % 654;
+      local mut candidate: i32 = demand;
+      local mut chosen: i32 = demand;
+      local mut min_cost: i32 = 999999;
+      loop {
+        if (!(candidate <= demand + 24)) { break };
+        local mut fee: i32 = scratch_cell(optimal_base, candidate).* + 13 * (candidate - demand);
+        if (fee < min_cost) {
+          min_cost = fee;
+          chosen = candidate;
+        };
+        candidate = candidate + 1;
+      };
+      digest = mix(digest, min_cost);
+      digest = mix(digest, chosen);
+      if (min_cost < 999999) {
+        pack_kind = 5;
+        loop {
+          if (!(pack_kind > 0)) { break };
+          pack_kind = pack_kind - 1;
+          local mut count: i32 = scratch_cell(picks_base, pack_kind * 769 + chosen).*;
+          digest = mix(digest, count);
+          local mut units: i32 = 11 + (pack_kind * 23 + center * 7) % 43;
+          chosen = chosen - count * units;
+        };
+      };
+      index = index + 1;
+    };
+    center = center + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

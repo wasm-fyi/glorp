@@ -1,0 +1,107 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Maintains segment-tree minima and maxima for streaming sensor corrections and interval alarm queries.
+const floor_tree_base: u32 = 0;
+const ceil_tree_base: u32 = 16384;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut station: i32 = 0;
+  loop {
+    if (!(station < 28)) { break };
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 2048)) { break };
+      local mut value: i32 = (pos * 113 + (pos / 31) * 73 + station * 19) % 2048;
+      scratch_cell(floor_tree_base, pos + 2048).* = value;
+      scratch_cell(ceil_tree_base, pos + 2048).* = value;
+      pos = pos + 1;
+    };
+    pos = 2047;
+    loop {
+      if (!(pos > 0)) { break };
+      local mut lo: i32 = scratch_cell(floor_tree_base, 2 * pos).*;
+      local mut hi: i32 = scratch_cell(ceil_tree_base, 2 * pos).*;
+      if (scratch_cell(floor_tree_base, 2 * pos + 1).* < lo) {
+        lo = scratch_cell(floor_tree_base, 2 * pos + 1).*;
+      };
+      if (scratch_cell(ceil_tree_base, 2 * pos + 1).* > hi) {
+        hi = scratch_cell(ceil_tree_base, 2 * pos + 1).*;
+      };
+      scratch_cell(floor_tree_base, pos).* = lo;
+      scratch_cell(ceil_tree_base, pos).* = hi;
+      pos = pos - 1;
+    };
+    local mut operation: i32 = 0;
+    loop {
+      if (!(operation < 4096)) { break };
+      if (operation % 3 == 0) {
+        pos = 2048 + (operation * 73 + station * 19) % 2048;
+        local mut value: i32 = (operation * 29 + station * 131 + (operation / 13) * 337) % 2048;
+        scratch_cell(floor_tree_base, pos).* = value;
+        scratch_cell(ceil_tree_base, pos).* = value;
+        pos = pos / 2;
+        loop {
+          if (!(pos > 0)) { break };
+          local mut lo: i32 = scratch_cell(floor_tree_base, 2 * pos).*;
+          local mut hi: i32 = scratch_cell(ceil_tree_base, 2 * pos).*;
+          if (scratch_cell(floor_tree_base, 2 * pos + 1).* < lo) {
+            lo = scratch_cell(floor_tree_base, 2 * pos + 1).*;
+          };
+          if (scratch_cell(ceil_tree_base, 2 * pos + 1).* > hi) {
+            hi = scratch_cell(ceil_tree_base, 2 * pos + 1).*;
+          };
+          scratch_cell(floor_tree_base, pos).* = lo;
+          scratch_cell(ceil_tree_base, pos).* = hi;
+          pos = pos / 2;
+        };
+      } else {
+        local mut left: i32 = (operation * 79 + station * 89 + (operation / 17) * 189) % 1976;
+        local mut right: i32 = left + 2 + (operation * 13 + station * 17) % 71;
+        left = left + 2048;
+        right = right + 2048;
+        local mut low: i32 = 2048;
+        local mut high: i32 = 0;
+        loop {
+          if (!(left < right)) { break };
+          if (left % 2 == 1) {
+            if (scratch_cell(floor_tree_base, left).* < low) {
+              low = scratch_cell(floor_tree_base, left).*;
+            };
+            if (scratch_cell(ceil_tree_base, left).* > high) {
+              high = scratch_cell(ceil_tree_base, left).*;
+            };
+            left = left + 1;
+          };
+          if (right % 2 == 1) {
+            right = right - 1;
+            if (scratch_cell(floor_tree_base, right).* < low) {
+              low = scratch_cell(floor_tree_base, right).*;
+            };
+            if (scratch_cell(ceil_tree_base, right).* > high) {
+              high = scratch_cell(ceil_tree_base, right).*;
+            };
+          };
+          left = left / 2;
+          right = right / 2;
+        };
+        digest = mix(digest, high);
+        digest = mix(digest, low);
+      };
+      operation = operation + 1;
+    };
+    station = station + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

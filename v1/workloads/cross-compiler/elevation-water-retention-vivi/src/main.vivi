@@ -1,0 +1,142 @@
+// Computes fill levels and stormwater storage for tiled terrain with a boundary-seeded priority flood.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 16 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let storm: i32 = fixture.index
+      let used: i32 = 0
+      let cell: i32 = 0
+      while cell < 1792 {
+        let x: i32 = (cell % 56)
+        let y: i32 = (cell / 56)
+        let height: i32 = (30 + ((((x * 37) + (y * 19)) + (storm * 31)) % 35))
+        height = (height + (((((x / 7) * (y / 5)) * 19) + (storm * 13)) % 107))
+        mem_store_i32(1048580 + 4 * (cell), height)
+        mem_store_i32(1055748 + 4 * (cell), 0)
+        if (x == 0 or x == 55 or y == 0 or y == 31) {
+          mem_store_i32(1055748 + 4 * (cell), height)
+          let slot: i32 = used
+          let sorting: i32 = 1
+          while (slot > 0 and sorting > 0) {
+            let parent: i32 = ((slot - 1) / 2)
+            if mem_load_i32(1070084 + 4 * (parent)) > height {
+              mem_store_i32(1070084 + 4 * (slot), mem_load_i32(1070084 + 4 * (parent)))
+              mem_store_i32(1062916 + 4 * (slot), mem_load_i32(1062916 + 4 * (parent)))
+              slot = parent
+            } else {
+              sorting = 0
+            }
+          }
+          mem_store_i32(1070084 + 4 * (slot), height)
+          mem_store_i32(1062916 + 4 * (slot), cell)
+          used = (used + 1)
+        }
+        cell = (cell + 1)
+      }
+      while used > 0 {
+        cell = mem_load_i32(1062916 + 4 * (0))
+        let height_2: i32 = mem_load_i32(1070084 + 4 * (0))
+        used = (used - 1)
+        let replacement: i32 = mem_load_i32(1062916 + 4 * (used))
+        let priority: i32 = mem_load_i32(1070084 + 4 * (used))
+        let slot_2: i32 = 0
+        let sorting_2: i32 = 1
+        while sorting_2 > 0 {
+          let child: i32 = ((slot_2 * 2) + 1)
+          if child >= used {
+            sorting_2 = 0
+          } else {
+            if (child + 1) < used {
+              if mem_load_i32(1070084 + 4 * ((child + 1))) < mem_load_i32(1070084 + 4 * (child)) {
+                child = (child + 1)
+              }
+            }
+            if mem_load_i32(1070084 + 4 * (child)) < priority {
+              mem_store_i32(1070084 + 4 * (slot_2), mem_load_i32(1070084 + 4 * (child)))
+              mem_store_i32(1062916 + 4 * (slot_2), mem_load_i32(1062916 + 4 * (child)))
+              slot_2 = child
+            } else {
+              sorting_2 = 0
+            }
+          }
+        }
+        mem_store_i32(1070084 + 4 * (slot_2), priority)
+        mem_store_i32(1062916 + 4 * (slot_2), replacement)
+        let direction: i32 = 0
+        while direction < 4 {
+          let neighbor: i32 = cell
+          if (direction == 0 and (cell % 56) > 0) {
+            neighbor = (cell - 1)
+          } else {
+            if (direction == 1 and (cell % 56) < 55) {
+              neighbor = (cell + 1)
+            } else {
+              if (direction == 2 and cell >= 56) {
+                neighbor = (cell - 56)
+              } else {
+                if (direction == 3 and cell < 1736) {
+                  neighbor = (cell + 56)
+                }
+              }
+            }
+          }
+          if mem_load_i32(1055748 + 4 * (neighbor)) == 0 {
+            let cap: i32 = mem_load_i32(1048580 + 4 * (neighbor))
+            if cap < height_2 {
+              cap = height_2
+            }
+            mem_store_i32(1055748 + 4 * (neighbor), cap)
+            slot_2 = used
+            sorting_2 = 1
+            while (slot_2 > 0 and sorting_2 > 0) {
+              let parent_2: i32 = ((slot_2 - 1) / 2)
+              if mem_load_i32(1070084 + 4 * (parent_2)) > cap {
+                mem_store_i32(1070084 + 4 * (slot_2), mem_load_i32(1070084 + 4 * (parent_2)))
+                mem_store_i32(1062916 + 4 * (slot_2), mem_load_i32(1062916 + 4 * (parent_2)))
+                slot_2 = parent_2
+              } else {
+                sorting_2 = 0
+              }
+            }
+            mem_store_i32(1070084 + 4 * (slot_2), cap)
+            mem_store_i32(1062916 + 4 * (slot_2), neighbor)
+            used = (used + 1)
+          }
+          direction = (direction + 1)
+        }
+      }
+      cell = 0
+      while cell < 1792 {
+        digest = mix(digest, (mem_load_i32(1055748 + 4 * (cell)) - mem_load_i32(1048580 + 4 * (cell))))
+        cell = (cell + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

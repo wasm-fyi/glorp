@@ -1,0 +1,136 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Finds strongly connected package dependency groups using iterative post-order traversal and a compressed transpose.
+let inputs = Array.make(2048, 0)
+let rev_start = Array.make(513, 0)
+let reverse_next = Array.make(513, 0)
+let reverse_edge = Array.make(2048, 0)
+let visited = Array.make(512, 0)
+let component_label = Array.make(512, 0)
+let vertex_stack = Array.make(512, 0)
+let edge_stack = Array.make(512, 0)
+let finish_order = Array.make(512, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut repository = 0
+  while (repository < 24) {
+    let mut vertex = 0
+    while (vertex <= 512) {
+      Array.set(vertex, 0, rev_start)
+      vertex = vertex + 1
+    }
+    vertex = 0
+    while (vertex < 512) {
+      Array.set(vertex, 0, visited)
+      Array.set(vertex, 0, component_label)
+      let mut j = 0
+      while (j < 4) {
+        let mut target = quot(vertex, 32) * 32 + (vertex * (j + 3) + j * 17 + repository * 11) % 32
+        if (j == 3 && vertex < 480 && (vertex + repository) % 19 == 0) {
+          target = target + 32
+        }
+        Array.set(vertex * 4 + j, target, inputs)
+        Array.set(target + 1, rev_start[target + 1] + 1, rev_start)
+        j = j + 1
+      }
+      vertex = vertex + 1
+    }
+    vertex = 0
+    while (vertex < 512) {
+      Array.set(vertex + 1, rev_start[vertex + 1] + rev_start[vertex], rev_start)
+      Array.set(vertex, rev_start[vertex], reverse_next)
+      vertex = vertex + 1
+    }
+    let mut edge = 0
+    while (edge < 2048) {
+      let mut target = inputs[edge]
+      let mut slot = reverse_next[target]
+      Array.set(slot, quot(edge, 4), reverse_edge)
+      Array.set(target, slot + 1, reverse_next)
+      edge = edge + 1
+    }
+    let mut finished = 0
+    let mut root = 0
+    while (root < 512) {
+      if (visited[root] == 0) {
+        Array.set(root, 1, visited)
+        Array.set(0, root, vertex_stack)
+        Array.set(0, 0, edge_stack)
+        let mut depth = 1
+        while (depth > 0) {
+          vertex = vertex_stack[depth - 1]
+          let mut probe = edge_stack[depth - 1]
+          if (probe == 4) {
+            Array.set(finished, vertex, finish_order)
+            finished = finished + 1
+            depth = depth - 1
+          } else {
+            Array.set(depth - 1, probe + 1, edge_stack)
+            let mut target = inputs[vertex * 4 + probe]
+            if (visited[target] == 0) {
+              Array.set(target, 1, visited)
+              Array.set(depth, target, vertex_stack)
+              Array.set(depth, 0, edge_stack)
+              depth = depth + 1
+            }
+          }
+        }
+      }
+      root = root + 1
+    }
+    let mut group = 1
+    while (finished > 0) {
+      finished = finished - 1
+      root = finish_order[finished]
+      if (component_label[root] == 0) {
+        Array.set(root, group, component_label)
+        Array.set(0, root, vertex_stack)
+        let mut depth = 1
+        let mut size = 0
+        let mut smallest = root
+        while (depth > 0) {
+          depth = depth - 1
+          vertex = vertex_stack[depth]
+          size = size + 1
+          if (vertex < smallest) {
+            smallest = vertex
+          }
+          edge = rev_start[vertex]
+          let mut limit = rev_start[vertex + 1]
+          while (edge < limit) {
+            let mut target = reverse_edge[edge]
+            if (component_label[target] == 0) {
+              Array.set(target, group, component_label)
+              Array.set(depth, target, vertex_stack)
+              depth = depth + 1
+            }
+            edge = edge + 1
+          }
+        }
+        Array.set(smallest, 512 + size * 1024, component_label)
+        group = group + 1
+      }
+    }
+    vertex = 0
+    while (vertex < 512) {
+      if (component_label[vertex] > 512) {
+        let mut encoded = component_label[vertex]
+        digest = mix(digest, vertex)
+        digest = mix(digest, quot(encoded, 1024))
+      }
+      vertex = vertex + 1
+    }
+    repository = repository + 1
+  }
+  return digest
+}

@@ -1,0 +1,84 @@
+// Reassembles overlapping out-of-order byte ranges with contiguous delivery and duplicate tracking.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 32 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let stream_id: i32 = fixture.index
+      let pos: i32 = 0
+      while pos < 4096 {
+        mem_store_i32(1048580 + 4 * (pos), 0)
+        mem_store_i32(1064964 + 4 * (pos), 0)
+        pos = (pos + 1)
+      }
+      let item: i32 = 0
+      while item < 256 {
+        mem_store_i32(1081348 + 4 * (item), (((73 * item) + (stream_id * 31)) % 256))
+        item = (item + 1)
+      }
+      item = 0
+      let delivered: i32 = 0
+      let duplicates: i32 = 0
+      while item < 256 {
+        let fragment: i32 = mem_load_i32(1081348 + 4 * (item))
+        let base: i32 = (fragment * 16)
+        let size: i32 = (16 + (((fragment * 17) + (stream_id * 13)) % 27))
+        if (base + size) > 4096 {
+          size = (4096 - base)
+        }
+        let local_pos: i32 = 0
+        while local_pos < size {
+          pos = (base + local_pos)
+          if mem_load_i32(1048580 + 4 * (pos)) == 1 {
+            duplicates = (duplicates + 1)
+          } else {
+            mem_store_i32(1048580 + 4 * (pos), 1)
+            mem_store_i32(1064964 + 4 * (pos), ((((pos * 193) + ((pos / 19) * 173)) + (stream_id * 13)) % 251))
+          }
+          local_pos = (local_pos + 1)
+        }
+        let open_stream: i32 = 1
+        let flushed: i32 = 0
+        while (delivered < 4096 and open_stream > 0) {
+          if mem_load_i32(1048580 + 4 * (delivered)) == 1 {
+            digest = mix(digest, mem_load_i32(1064964 + 4 * (delivered)))
+            delivered = (delivered + 1)
+            flushed = (flushed + 1)
+          } else {
+            open_stream = 0
+          }
+        }
+        digest = mix(digest, flushed)
+        item = (item + 1)
+      }
+      digest = mix(digest, delivered)
+      digest = mix(digest, duplicates)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

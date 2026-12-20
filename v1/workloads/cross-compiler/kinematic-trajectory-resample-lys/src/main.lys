@@ -1,0 +1,96 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Resamples irregular encoder readings using monotone cubic interpolation and tracks acceleration changes.
+val timestamps = bytes(768 as u32)
+val positions = bytes(768 as u32)
+val tangent = bytes(768 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var shaft = 0
+  loop {
+    if ((shaft < 36) == false) { break }
+    var tick = 0
+    var value = 2048
+    var point = 0
+    loop {
+      if ((point < 192) == false) { break }
+      tick = tick + 4 + (point * 41 + shaft * 29 + (point / 17) * 11) % 17
+      var speed = (point * 17 + shaft * 31 + (point / 23) * 7) % 71 - 30
+      value = value + speed
+      i32.store(timestamps.ptr as ref, tick, ((point) * 4) as u32)
+      i32.store(positions.ptr as ref, value, ((point) * 4) as u32)
+      i32.store(tangent.ptr as ref, 0, ((point) * 4) as u32)
+      point = point + 1
+      continue
+    }
+    point = 1
+    loop {
+      if ((point < 191) == false) { break }
+      var left = i32.load(positions.ptr as ref, ((point) * 4) as u32) - i32.load(positions.ptr as ref, ((point - 1) * 4) as u32)
+      var right = i32.load(positions.ptr as ref, ((point + 1) * 4) as u32) - i32.load(positions.ptr as ref, ((point) * 4) as u32)
+      if (left * right > 0) {
+        var dtl = i32.load(timestamps.ptr as ref, ((point) * 4) as u32) - i32.load(timestamps.ptr as ref, ((point - 1) * 4) as u32)
+        var dtr = i32.load(timestamps.ptr as ref, ((point + 1) * 4) as u32) - i32.load(timestamps.ptr as ref, ((point) * 4) as u32)
+        i32.store(tangent.ptr as ref, (left + right) * 64 / (dtl + dtr), ((point) * 4) as u32)
+        var low = left * 64 / dtl
+        var high = right * 64 / dtr
+        if (low < 0) {
+          low = 0 - low
+        }
+        if (high < 0) {
+          high = 0 - high
+        }
+        if (high < low) {
+          low = high
+        }
+        if (i32.load(tangent.ptr as ref, ((point) * 4) as u32) > 2 * low) {
+          i32.store(tangent.ptr as ref, 2 * low, ((point) * 4) as u32)
+        }
+        if (i32.load(tangent.ptr as ref, ((point) * 4) as u32) < 0 - 2 * low) {
+          i32.store(tangent.ptr as ref, 0 - 2 * low, ((point) * 4) as u32)
+        }
+      }
+      point = point + 1
+      continue
+    }
+    var span = 0
+    var filtered = i32.load(positions.ptr as ref, ((0) * 4) as u32)
+    var previous = i32.load(positions.ptr as ref, ((0) * 4) as u32)
+    var last_slope = 0
+    tick = i32.load(timestamps.ptr as ref, ((0) * 4) as u32)
+    loop {
+      if ((tick < i32.load(timestamps.ptr as ref, ((191) * 4) as u32)) == false) { break }
+      loop {
+        if ((i32.load(timestamps.ptr as ref, ((span + 1) * 4) as u32) <= tick) == false) { break }
+        span = span + 1
+        continue
+      }
+      var interval = i32.load(timestamps.ptr as ref, ((span + 1) * 4) as u32) - i32.load(timestamps.ptr as ref, ((span) * 4) as u32)
+      var offset = (tick - i32.load(timestamps.ptr as ref, ((span) * 4) as u32)) * 64 / interval
+      var t2 = offset * offset / 64
+      var t3 = t2 * offset / 64
+      var a = 2 * t3 - 3 * t2 + 64
+      var b = t3 - 2 * t2 + offset
+      var c = 3 * t2 - 2 * t3
+      var d = t3 - t2
+      var left_slope = i32.load(tangent.ptr as ref, ((span) * 4) as u32) * interval / 64
+      var right_slope = i32.load(tangent.ptr as ref, ((span + 1) * 4) as u32) * interval / 64
+      value = (a * i32.load(positions.ptr as ref, ((span) * 4) as u32) + b * left_slope + c * i32.load(positions.ptr as ref, ((span + 1) * 4) as u32) + d * right_slope) / 64
+      filtered = (3 * filtered + value) / 4
+      var slope = filtered - previous
+      var acceleration = slope - last_slope
+      digest = mix(digest, 8192 + filtered * 2 + acceleration)
+      previous = filtered
+      last_slope = slope
+      tick = tick + 3
+      continue
+    }
+    shaft = shaft + 1
+    continue
+  }
+  digest
+}
