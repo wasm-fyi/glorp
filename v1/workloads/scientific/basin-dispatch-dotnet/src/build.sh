@@ -28,7 +28,7 @@ for source, dest in [(base, overlay), (base / "bin", overlay / "bin")]:
 OVERLAY
 "$WASI_SDK33/bin/clang" --target=wasm32-unknown-wasip2 -O2 \
     -I"$native/include/mono-2.0" -c checksum-native.c -o checksum-native.o
-dotnet publish -c Release -p:PathMap="$PWD=/glorp" -p:DebugType=None -p:UsingWasiRuntimeWorkload=true -p:WasmBuildNative=true \
+dotnet publish -c Release -p:SourceRevisionId=7cd40c3e5c82bbc6190b793cdbd13dd971598320 -p:PathMap="$PWD=/glorp" -p:DebugType=None -p:UsingWasiRuntimeWorkload=true -p:WasmBuildNative=true \
     -p:WASI_SDK_PATH="$PWD/sdk/" -p:WasmSingleFileBundle=true -p:InvariantGlobalization=true > publish.log 2>&1
 mkdir -p isolated
 wasm-tools component unbundle obj/Release/net11.0/wasi-wasm/wasm/for-publish/BasinDispatch.wasm \
