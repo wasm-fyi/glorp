@@ -1,0 +1,79 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Advances a two-material heat exchanger with a conservative stencil, inlet conditions and buffered time steps.
+let temperatures = Array.make(2304, 0)
+let next_temperature = Array.make(2304, 0)
+let conductivity = Array.make(2304, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut experiment = 0
+  while (experiment < 18) {
+    let mut cell = 0
+    while (cell < 2304) {
+      let mut x = cell % 48
+      let mut y = quot(cell, 48)
+      Array.set(cell, 1150 + (x * 19 + y * 31 + experiment * 37) % 630, temperatures)
+      Array.set(cell, 1 + (quot(x, 7) * quot(y, 5) + experiment) % 4, conductivity)
+      cell = cell + 1
+    }
+    let mut tick = 0
+    while (tick < 32) {
+      cell = 0
+      while (cell < 2304) {
+        let mut x = cell % 48
+        let mut y = quot(cell, 48)
+        let mut here = temperatures[cell]
+        let mut update = 0
+        if (x > 0) {
+          let mut conduct = conductivity[cell] + conductivity[cell - 1]
+          update = update + conduct * (temperatures[cell - 1] - here)
+        } else {
+          update = update + 3 * (500 - here)
+        }
+        if (x < 47) {
+          let mut conduct = conductivity[cell] + conductivity[cell + 1]
+          update = update + conduct * (temperatures[cell + 1] - here)
+        } else {
+          update = update + 3 * (800 - here)
+        }
+        if (y > 0) {
+          let mut conduct = conductivity[cell] + conductivity[cell - 48]
+          update = update + conduct * (temperatures[cell - 48] - here)
+        } else {
+          update = update + 2 * (3200 + (tick * experiment + x * 31) % 440 - here)
+        }
+        if (y < 47) {
+          let mut conduct = conductivity[cell] + conductivity[cell + 48]
+          update = update + conduct * (temperatures[cell + 48] - here)
+        } else {
+          update = update + 2 * (2940 + (x * experiment + tick * 17) % 390 - here)
+        }
+        Array.set(cell, here + quot(update, 40), next_temperature)
+        cell = cell + 1
+      }
+      cell = 0
+      while (cell < 2304) {
+        Array.set(cell, next_temperature[cell], temperatures)
+        cell = cell + 1
+      }
+      tick = tick + 1
+    }
+    cell = 0
+    while (cell < 2304) {
+      digest = mix(digest, temperatures[cell])
+      cell = cell + 1
+    }
+    experiment = experiment + 1
+  }
+  return digest
+}

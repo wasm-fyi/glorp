@@ -1,0 +1,105 @@
+// Builds two image mip levels and evaluates subpixel bilinear samples along deterministic camera paths.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 28 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let mip_case: i32 = fixture.index
+      let pos: i32 = 0
+      while pos < 4096 {
+        let x: i32 = (pos % 64)
+        let y: i32 = (pos / 64)
+        mem_store_i32(1048580 + 4 * (pos), (((((x * 73) + (y * 43)) + (mip_case * 29)) + (((x / 9) * (y / 5)) * 67)) % 256))
+        pos = (pos + 1)
+      }
+      pos = 0
+      while pos < 1024 {
+        let base: i32 = (((pos / 32) * 128) + ((pos % 32) * 2))
+        mem_store_i32(1064964 + 4 * (pos), (((((mem_load_i32(1048580 + 4 * (base)) + mem_load_i32(1048580 + 4 * ((base + 1)))) + mem_load_i32(1048580 + 4 * ((base + 64)))) + mem_load_i32(1048580 + 4 * ((base + 65)))) + 2) / 4))
+        pos = (pos + 1)
+      }
+      pos = 0
+      while pos < 256 {
+        let base_2: i32 = (((pos / 16) * 64) + ((pos % 16) * 2))
+        mem_store_i32(1069060 + 4 * (pos), (((((mem_load_i32(1064964 + 4 * (base_2)) + mem_load_i32(1064964 + 4 * ((base_2 + 1)))) + mem_load_i32(1064964 + 4 * ((base_2 + 32)))) + mem_load_i32(1064964 + 4 * ((base_2 + 33)))) + 2) / 4))
+        pos = (pos + 1)
+      }
+      let sample: i32 = 0
+      while sample < 8192 {
+        let x_fp: i32 = ((((sample * (97 + (mip_case % 11))) + ((sample / 37) * 71)) + (mip_case * 19)) % 4096)
+        let y_fp: i32 = ((((sample * (59 + (mip_case % 17))) + ((sample / 23) * 131)) + (mip_case * 37)) % 4096)
+        let level: i32 = ((((sample * 13) + (mip_case * 7)) + ((sample / 89) * 31)) % 3)
+        let band: i32 = 64
+        if level == 1 {
+          band = 32
+        } else {
+          if level == 2 {
+            band = 16
+          }
+        }
+        let scale: i32 = (64 / band)
+        x_fp = (x_fp / scale)
+        y_fp = (y_fp / scale)
+        let x_2: i32 = (x_fp / 64)
+        let y_2: i32 = (y_fp / 64)
+        let xf: i32 = (x_fp % 64)
+        let yf: i32 = (y_fp % 64)
+        let r: i32 = ((x_2 + 1) % band)
+        let b: i32 = ((y_2 + 1) % band)
+        let a00: i32 = 0
+        let a01: i32 = 0
+        let a10: i32 = 0
+        let a11: i32 = 0
+        if level == 0 {
+          a00 = mem_load_i32(1048580 + 4 * (((y_2 * band) + x_2)))
+          a01 = mem_load_i32(1048580 + 4 * (((y_2 * band) + r)))
+          a10 = mem_load_i32(1048580 + 4 * (((b * band) + x_2)))
+          a11 = mem_load_i32(1048580 + 4 * (((b * band) + r)))
+        } else {
+          if level == 1 {
+            a00 = mem_load_i32(1064964 + 4 * (((y_2 * band) + x_2)))
+            a01 = mem_load_i32(1064964 + 4 * (((y_2 * band) + r)))
+            a10 = mem_load_i32(1064964 + 4 * (((b * band) + x_2)))
+            a11 = mem_load_i32(1064964 + 4 * (((b * band) + r)))
+          } else {
+            a00 = mem_load_i32(1069060 + 4 * (((y_2 * band) + x_2)))
+            a01 = mem_load_i32(1069060 + 4 * (((y_2 * band) + r)))
+            a10 = mem_load_i32(1069060 + 4 * (((b * band) + x_2)))
+            a11 = mem_load_i32(1069060 + 4 * (((b * band) + r)))
+          }
+        }
+        let top: i32 = ((a00 * (64 - xf)) + (a01 * xf))
+        let bottom: i32 = ((a10 * (64 - xf)) + (a11 * xf))
+        let value: i32 = ((((top * (64 - yf)) + (bottom * yf)) + 2048) / 4096)
+        digest = mix(digest, value)
+        sample = (sample + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

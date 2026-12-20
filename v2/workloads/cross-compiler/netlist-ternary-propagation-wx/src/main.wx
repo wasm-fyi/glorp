@@ -1,0 +1,96 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Propagates ternary test patterns across combinational netlists and records changed outputs at successive vectors.
+const node_a_base: u32 = 0;
+const node_b_base: u32 = 3072;
+const gate_kind_base: u32 = 6144;
+const levels_base: u32 = 9216;
+const previous_base: u32 = 12288;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut board: i32 = 0;
+  loop {
+    if (!(board < 24)) { break };
+    local mut node_id: i32 = 0;
+    loop {
+      if (!(node_id < 768)) { break };
+      scratch_cell(previous_base, node_id).* = 2;
+      if (node_id >= 32) {
+        scratch_cell(node_a_base, node_id).* = (node_id * 17 + (node_id / 31) * 73 + board * 19) % node_id;
+        scratch_cell(node_b_base, node_id).* = (node_id * 71 + (node_id / 17) * 31 + board * 43) % node_id;
+        scratch_cell(gate_kind_base, node_id).* = (node_id * 17 + board * 13) % 5;
+      };
+      node_id = node_id + 1;
+    };
+    local mut pattern: i32 = 0;
+    loop {
+      if (!(pattern < 96)) { break };
+      node_id = 0;
+      loop {
+        if (!(node_id < 32)) { break };
+        local mut seed: i32 = (node_id * 13 + pattern * (31 + node_id % 7) + board * 19) % 43;
+        scratch_cell(levels_base, node_id).* = seed % 2;
+        if (seed < 7) {
+          scratch_cell(levels_base, node_id).* = 2;
+        };
+        node_id = node_id + 1;
+      };
+      loop {
+        if (!(node_id < 768)) { break };
+        local mut i: i32 = scratch_cell(node_a_base, node_id).*;
+        local mut j: i32 = scratch_cell(node_b_base, node_id).*;
+        local mut a: i32 = scratch_cell(levels_base, i).*;
+        local mut b: i32 = scratch_cell(levels_base, j).*;
+        local mut op: i32 = scratch_cell(gate_kind_base, node_id).*;
+        local mut value: i32 = 2;
+        if (op == 0) {
+          if (a == 0 || b == 0) {
+            value = 0;
+          } else if (a == 1 && b == 1) {
+            value = 1;
+          };
+        } else if (op == 1) {
+          if (a == 1 || b == 1) {
+            value = 1;
+          } else if (a == 0 && b == 0) {
+            value = 0;
+          };
+        } else if (op == 2) {
+          if (a < 2 && b < 2) {
+            value = (a + b) % 2;
+          };
+        } else if (op == 3) {
+          if (a < 2) {
+            value = 1 - a;
+          };
+        } else {
+          if (a == b) {
+            value = a;
+          };
+        };
+        scratch_cell(levels_base, node_id).* = value;
+        if (node_id >= 704 && value != scratch_cell(previous_base, node_id).*) {
+          digest = mix(digest, node_id * 3 + value);
+        };
+        scratch_cell(previous_base, node_id).* = value;
+        node_id = node_id + 1;
+      };
+      digest = mix(digest, pattern);
+      pattern = pattern + 1;
+    };
+    board = board + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

@@ -1,0 +1,87 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Advances a two-material heat exchanger with a conservative stencil, inlet conditions and buffered time steps.
+const temperatures_base: u32 = 0;
+const next_temperature_base: u32 = 9216;
+const conductivity_base: u32 = 18432;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut experiment: i32 = 0;
+  loop {
+    if (!(experiment < 18)) { break };
+    local mut cell: i32 = 0;
+    loop {
+      if (!(cell < 2304)) { break };
+      local mut x: i32 = cell % 48;
+      local mut y: i32 = cell / 48;
+      scratch_cell(temperatures_base, cell).* = 1150 + (x * 19 + y * 31 + experiment * 37) % 630;
+      scratch_cell(conductivity_base, cell).* = 1 + ((x / 7) * (y / 5) + experiment) % 4;
+      cell = cell + 1;
+    };
+    local mut tick: i32 = 0;
+    loop {
+      if (!(tick < 32)) { break };
+      cell = 0;
+      loop {
+        if (!(cell < 2304)) { break };
+        local mut x: i32 = cell % 48;
+        local mut y: i32 = cell / 48;
+        local mut here: i32 = scratch_cell(temperatures_base, cell).*;
+        local mut update: i32 = 0;
+        if (x > 0) {
+          local mut conduct: i32 = scratch_cell(conductivity_base, cell).* + scratch_cell(conductivity_base, cell - 1).*;
+          update = update + conduct * (scratch_cell(temperatures_base, cell - 1).* - here);
+        } else {
+          update = update + 3 * (500 - here);
+        };
+        if (x < 47) {
+          local mut conduct: i32 = scratch_cell(conductivity_base, cell).* + scratch_cell(conductivity_base, cell + 1).*;
+          update = update + conduct * (scratch_cell(temperatures_base, cell + 1).* - here);
+        } else {
+          update = update + 3 * (800 - here);
+        };
+        if (y > 0) {
+          local mut conduct: i32 = scratch_cell(conductivity_base, cell).* + scratch_cell(conductivity_base, cell - 48).*;
+          update = update + conduct * (scratch_cell(temperatures_base, cell - 48).* - here);
+        } else {
+          update = update + 2 * (3200 + (tick * experiment + x * 31) % 440 - here);
+        };
+        if (y < 47) {
+          local mut conduct: i32 = scratch_cell(conductivity_base, cell).* + scratch_cell(conductivity_base, cell + 48).*;
+          update = update + conduct * (scratch_cell(temperatures_base, cell + 48).* - here);
+        } else {
+          update = update + 2 * (2940 + (x * experiment + tick * 17) % 390 - here);
+        };
+        scratch_cell(next_temperature_base, cell).* = here + update / 40;
+        cell = cell + 1;
+      };
+      cell = 0;
+      loop {
+        if (!(cell < 2304)) { break };
+        scratch_cell(temperatures_base, cell).* = scratch_cell(next_temperature_base, cell).*;
+        cell = cell + 1;
+      };
+      tick = tick + 1;
+    };
+    cell = 0;
+    loop {
+      if (!(cell < 2304)) { break };
+      digest = mix(digest, scratch_cell(temperatures_base, cell).*);
+      cell = cell + 1;
+    };
+    experiment = experiment + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

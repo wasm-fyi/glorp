@@ -1,0 +1,106 @@
+// Merges independently sorted log runs with a stable tournament tree and aggregates equal timestamp buckets.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 24 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let day: i32 = fixture.index
+      let run_id: i32 = 0
+      while run_id < 16 {
+        let timestamp: i32 = (((run_id * 19) + (day * 13)) % 59)
+        let index: i32 = 0
+        while index < 256 {
+          timestamp = (timestamp + (((((run_id * 37) + (index * 97)) + (day * 71)) + ((index / 19) * 13)) % 9))
+          let offset: i32 = ((run_id * 256) + index)
+          mem_store_i32(1048580 + 4 * (offset), timestamp)
+          mem_store_i32(1064964 + 4 * (offset), (((((run_id * 19) + (index * 23)) + (day * 17)) % 101) + 1))
+          index = (index + 1)
+        }
+        mem_store_i32(1081348 + 4 * (run_id), 0)
+        mem_store_i32(1081412 + 4 * ((16 + run_id)), run_id)
+        run_id = (run_id + 1)
+      }
+      let node_id: i32 = 15
+      while node_id > 0 {
+        let left: i32 = mem_load_i32(1081412 + 4 * ((2 * node_id)))
+        let right: i32 = mem_load_i32(1081412 + 4 * (((2 * node_id) + 1)))
+        let candidate: i32 = right
+        if mem_load_i32(1048580 + 4 * ((256 * left))) <= mem_load_i32(1048580 + 4 * ((256 * right))) {
+          candidate = left
+        }
+        mem_store_i32(1081412 + 4 * (node_id), candidate)
+        node_id = (node_id - 1)
+      }
+      let last_key: i32 = 16384
+      let quantity: i32 = 0
+      let input_count: i32 = 0
+      while input_count < 4096 {
+        run_id = mem_load_i32(1081412 + 4 * (1))
+        let cursor: i32 = mem_load_i32(1081348 + 4 * (run_id))
+        let offset_2: i32 = ((run_id * 256) + cursor)
+        let key: i32 = mem_load_i32(1048580 + 4 * (offset_2))
+        if key != last_key {
+          if quantity > 0 {
+            digest = mix(digest, last_key)
+            digest = mix(digest, quantity)
+          }
+          last_key = key
+          quantity = 0
+        }
+        quantity = (quantity + mem_load_i32(1064964 + 4 * (offset_2)))
+        digest = mix(digest, run_id)
+        mem_store_i32(1081348 + 4 * (run_id), (cursor + 1))
+        node_id = ((16 + run_id) / 2)
+        while node_id > 0 {
+          let left_2: i32 = mem_load_i32(1081412 + 4 * ((2 * node_id)))
+          let right_2: i32 = mem_load_i32(1081412 + 4 * (((2 * node_id) + 1)))
+          let left_key: i32 = 16384
+          let right_key: i32 = 16384
+          let front: i32 = mem_load_i32(1081348 + 4 * (left_2))
+          if front < 256 {
+            left_key = mem_load_i32(1048580 + 4 * (((256 * left_2) + front)))
+          }
+          front = mem_load_i32(1081348 + 4 * (right_2))
+          if front < 256 {
+            right_key = mem_load_i32(1048580 + 4 * (((256 * right_2) + front)))
+          }
+          let candidate_2: i32 = right_2
+          if left_key <= right_key {
+            candidate_2 = left_2
+          }
+          mem_store_i32(1081412 + 4 * (node_id), candidate_2)
+          node_id = (node_id / 2)
+        }
+        input_count = (input_count + 1)
+      }
+      digest = mix(digest, last_key)
+      digest = mix(digest, quantity)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

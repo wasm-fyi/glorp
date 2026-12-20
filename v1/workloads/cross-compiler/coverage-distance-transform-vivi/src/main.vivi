@@ -1,0 +1,129 @@
+// Computes exact nearest-hub squared distances with separable one-dimensional lower envelopes.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 22 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let district: i32 = fixture.index
+      let x: i32 = 0
+      while x < 3072 {
+        mem_store_i32(1048580 + 4 * (x), 16384)
+        if ((((x * 97) + ((x / 29) * 43)) + (17 * district)) % 199) < 4 {
+          mem_store_i32(1048580 + 4 * (x), 0)
+        }
+        x = (x + 1)
+      }
+      let axis: i32 = 0
+      while axis < 2 {
+        let lines: i32 = 48
+        let span: i32 = 64
+        let stride: i32 = 1
+        if axis == 1 {
+          lines = 64
+          span = 48
+          stride = 64
+        }
+        let line_id: i32 = 0
+        while line_id < lines {
+          let origin: i32 = (line_id * 64)
+          if axis == 1 {
+            origin = line_id
+          }
+          let size: i32 = 1
+          mem_store_i32(1085444 + 4 * (0), 0)
+          mem_store_i32(1085700 + 4 * (0), (-16384))
+          let pos: i32 = 1
+          while pos < span {
+            let p: i32 = (origin + (pos * stride))
+            let current: i32 = mem_load_i32(1048580 + 4 * (p))
+            if axis == 1 {
+              current = mem_load_i32(1060868 + 4 * (p))
+            }
+            let start_at: i32 = 0
+            let searching: i32 = 1
+            while searching > 0 {
+              let prior: i32 = mem_load_i32(1085444 + 4 * ((size - 1)))
+              let q: i32 = (origin + (prior * stride))
+              let previous: i32 = mem_load_i32(1048580 + 4 * (q))
+              if axis == 1 {
+                previous = mem_load_i32(1060868 + 4 * (q))
+              }
+              let numerator: i32 = (((current + (pos * pos)) - previous) - (prior * prior))
+              let denominator: i32 = (2 * (pos - prior))
+              start_at = (numerator / denominator)
+              if (numerator > 0 and (numerator % denominator) > 0) {
+                start_at = (start_at + 1)
+              }
+              if start_at > mem_load_i32(1085700 + 4 * ((size - 1))) {
+                searching = 0
+              } else {
+                size = (size - 1)
+              }
+            }
+            mem_store_i32(1085444 + 4 * (size), pos)
+            mem_store_i32(1085700 + 4 * (size), start_at)
+            size = (size + 1)
+            pos = (pos + 1)
+          }
+          let v: i32 = 0
+          pos = 0
+          while pos < span {
+            let next_id: i32 = (v + 1)
+            let choosing: i32 = 1
+            while (next_id < size and choosing > 0) {
+              if mem_load_i32(1085700 + 4 * (next_id)) <= pos {
+                v = next_id
+                next_id = (next_id + 1)
+              } else {
+                choosing = 0
+              }
+            }
+            let source_id: i32 = mem_load_i32(1085444 + 4 * (v))
+            let delta: i32 = (pos - source_id)
+            let q_2: i32 = (origin + (source_id * stride))
+            let p_2: i32 = (origin + (pos * stride))
+            if axis == 0 {
+              mem_store_i32(1060868 + 4 * (p_2), (mem_load_i32(1048580 + 4 * (q_2)) + (delta * delta)))
+            } else {
+              mem_store_i32(1073156 + 4 * (p_2), (mem_load_i32(1060868 + 4 * (q_2)) + (delta * delta)))
+            }
+            pos = (pos + 1)
+          }
+          line_id = (line_id + 1)
+        }
+        axis = (axis + 1)
+      }
+      x = 0
+      while x < 3072 {
+        digest = mix(digest, mem_load_i32(1073156 + 4 * (x)))
+        x = (x + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

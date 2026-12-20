@@ -1,0 +1,70 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Expands dependent purchase demand through a multi-tier bill of materials with lot rounding and stock offsets.
+const required_base: u32 = 0;
+const stock_base: u32 = 2048;
+const ordered_base: u32 = 4096;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut forecast: i32 = 0;
+  loop {
+    if (!(forecast < 40)) { break };
+    local mut item: i32 = 0;
+    loop {
+      if (!(item < 512)) { break };
+      scratch_cell(required_base, item).* = 0;
+      if (item > 463) {
+        scratch_cell(required_base, item).* = 20 + (item * 71 + forecast * 31) % 127;
+      };
+      scratch_cell(stock_base, item).* = (item * 31 + (item / 19) * 17 + forecast * 43) % 93;
+      scratch_cell(ordered_base, item).* = 0;
+      item = item + 1;
+    };
+    item = 512;
+    loop {
+      if (!(item > 0)) { break };
+      item = item - 1;
+      local mut missing: i32 = scratch_cell(required_base, item).* - scratch_cell(stock_base, item).*;
+      if (missing > 0) {
+        local mut lot: i32 = 3 + (item * 13 + forecast * 11) % 41;
+        local mut amount: i32 = ((missing + lot - 1) / lot) * lot;
+        scratch_cell(ordered_base, item).* = amount % 1000003;
+        if (item > 0) {
+          local mut requirement: i32 = 0;
+          local mut count: i32 = 1 + (item * 97 + forecast * 31) % 5;
+          loop {
+            if (!(requirement < count)) { break };
+            local mut component_id: i32 = (item * (17 + requirement * 31) + forecast * 19 + (item / 11) * 7) % item;
+            local mut units: i32 = 1 + (item * 31 + requirement * 7 + forecast) % 5;
+            local mut projected: i32 = scratch_cell(required_base, component_id).* + amount * units;
+            if (projected > 8000000) {
+              projected = 8000000;
+            };
+            scratch_cell(required_base, component_id).* = projected;
+            requirement = requirement + 1;
+          };
+        };
+      };
+    };
+    item = 0;
+    loop {
+      if (!(item < 512)) { break };
+      digest = mix(digest, scratch_cell(ordered_base, item).*);
+      item = item + 1;
+    };
+    forecast = forecast + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

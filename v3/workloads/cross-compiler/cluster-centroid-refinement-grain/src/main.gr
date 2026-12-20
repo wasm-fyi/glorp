@@ -1,0 +1,106 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Refines three-dimensional point clusters with fixed-point Lloyd iterations and stable empty-cluster handling.
+let coordinates_x = Array.make(1024, 0)
+let coordinates_y = Array.make(1024, 0)
+let coordinates_z = Array.make(1024, 0)
+let centroid_x = Array.make(12, 0)
+let centroid_y = Array.make(12, 0)
+let centroid_z = Array.make(12, 0)
+let accum_x = Array.make(12, 0)
+let accum_y = Array.make(12, 0)
+let accum_z = Array.make(12, 0)
+let cluster_count = Array.make(12, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut survey = 0
+  while (survey < 22) {
+    let mut point = 0
+    while (point < 1024) {
+      let mut motif = (point * 113 + survey * 17) % 12
+      Array.set(point, motif * 31 + (point * 97 + quot(point, 17) * 71 + survey * 13) % 97, coordinates_x)
+      Array.set(point, motif * 23 + (point * 113 + quot(point, 13) * 31 + survey * 37) % 113, coordinates_y)
+      Array.set(point, (motif * 29 + quot(point, 31) * 17) % 200 + (point * 29 + survey * 31) % 107, coordinates_z)
+      point = point + 1
+    }
+    let mut cluster = 0
+    while (cluster < 12) {
+      point = (cluster * 59 + survey * 11) % 1024
+      Array.set(cluster, coordinates_x[point], centroid_x)
+      Array.set(cluster, coordinates_y[point], centroid_y)
+      Array.set(cluster, coordinates_z[point], centroid_z)
+      cluster = cluster + 1
+    }
+    let mut iteration = 0
+    while (iteration < 14) {
+      cluster = 0
+      while (cluster < 12) {
+        Array.set(cluster, 0, accum_x)
+        Array.set(cluster, 0, accum_y)
+        Array.set(cluster, 0, accum_z)
+        Array.set(cluster, 0, cluster_count)
+        cluster = cluster + 1
+      }
+      let mut residual = 0
+      point = 0
+      while (point < 1024) {
+        let mut x = coordinates_x[point]
+        let mut y = coordinates_y[point]
+        let mut z = coordinates_z[point]
+        let mut best = 1000000
+        let mut winner = 0
+        cluster = 0
+        while (cluster < 12) {
+          let mut dx = x - centroid_x[cluster]
+          let mut dy = y - centroid_y[cluster]
+          let mut dz = z - centroid_z[cluster]
+          let mut distance = dx * dx + dy * dy + dz * dz
+          if (distance < best) {
+            best = distance
+            winner = cluster
+          }
+          cluster = cluster + 1
+        }
+        Array.set(winner, accum_x[winner] + x, accum_x)
+        Array.set(winner, accum_y[winner] + y, accum_y)
+        Array.set(winner, accum_z[winner] + z, accum_z)
+        Array.set(winner, cluster_count[winner] + 1, cluster_count)
+        residual = residual + best
+        point = point + 1
+      }
+      cluster = 0
+      while (cluster < 12) {
+        let mut count = cluster_count[cluster]
+        if (count > 0) {
+          let mut x_sum = accum_x[cluster]
+          let mut y_sum = accum_y[cluster]
+          let mut z_sum = accum_z[cluster]
+          Array.set(cluster, quot(x_sum, count), centroid_x)
+          Array.set(cluster, quot(y_sum, count), centroid_y)
+          Array.set(cluster, quot(z_sum, count), centroid_z)
+        }
+        cluster = cluster + 1
+      }
+      digest = mix(digest, residual)
+      iteration = iteration + 1
+    }
+    cluster = 0
+    while (cluster < 12) {
+      digest = mix(digest, centroid_x[cluster] * 11 + centroid_y[cluster] * 17 + centroid_z[cluster] * 23)
+      digest = mix(digest, cluster_count[cluster])
+      cluster = cluster + 1
+    }
+    survey = survey + 1
+  }
+  return digest
+}

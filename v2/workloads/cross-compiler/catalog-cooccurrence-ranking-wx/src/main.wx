@@ -1,0 +1,95 @@
+#[memory_limits{ min_pages: 2, max_pages: 2 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds an item co-occurrence index for basket data and selects top related items for each stocked product.
+const cooccurrence_base: u32 = 0;
+const basket_base: u32 = 65536;
+const priority_base: u32 = 65584;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut period: i32 = 0;
+  loop {
+    if (!(period < 22)) { break };
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 16384)) { break };
+      scratch_cell(cooccurrence_base, pos).* = 0;
+      pos = pos + 1;
+    };
+    local mut transaction: i32 = 0;
+    loop {
+      if (!(transaction < 640)) { break };
+      local mut count: i32 = 4 + (transaction * 19 + period * 31) % 9;
+      local mut item: i32 = 0;
+      loop {
+        if (!(item < count)) { break };
+        local mut family: i32 = (transaction * 71 + (transaction / 17) * 13 + period * 41) % 16;
+        scratch_cell(basket_base, item).* = family * 8 + (transaction * (7 + item) + (item / 3) * 13 + period * 19) % 8;
+        if (item % 4 == 0) {
+          scratch_cell(basket_base, item).* = (transaction * 97 + item * 71 + period * 19) % 128;
+        };
+        item = item + 1;
+      };
+      item = 0;
+      loop {
+        if (!(item < count)) { break };
+        local mut first: i32 = scratch_cell(basket_base, item).*;
+        local mut next: i32 = item + 1;
+        loop {
+          if (!(next < count)) { break };
+          local mut second: i32 = scratch_cell(basket_base, next).*;
+          if (first != second) {
+            pos = first * 128 + second;
+            scratch_cell(cooccurrence_base, pos).* = scratch_cell(cooccurrence_base, pos).* + 1;
+            pos = second * 128 + first;
+            scratch_cell(cooccurrence_base, pos).* = scratch_cell(cooccurrence_base, pos).* + 1;
+          };
+          next = next + 1;
+        };
+        item = item + 1;
+      };
+      transaction = transaction + 1;
+    };
+    local mut sku: i32 = 0;
+    loop {
+      if (!(sku < 128)) { break };
+      local mut other: i32 = 0;
+      loop {
+        if (!(other < 128)) { break };
+        scratch_cell(priority_base, other).* = scratch_cell(cooccurrence_base, sku * 128 + other).*;
+        other = other + 1;
+      };
+      local mut index: i32 = 0;
+      loop {
+        if (!(index < 6)) { break };
+        local mut selected: i32 = 0;
+        other = 1;
+        loop {
+          if (!(other < 128)) { break };
+          if (scratch_cell(priority_base, other).* > scratch_cell(priority_base, selected).*) {
+            selected = other;
+          };
+          other = other + 1;
+        };
+        digest = mix(digest, selected);
+        digest = mix(digest, scratch_cell(priority_base, selected).*);
+        scratch_cell(priority_base, selected).* = -1;
+        index = index + 1;
+      };
+      sku = sku + 1;
+    };
+    period = period + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

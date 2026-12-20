@@ -1,0 +1,76 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Expands dependent purchase demand through a multi-tier bill of materials with lot rounding and stock offsets.
+required: ptr i32 = 0
+stock: ptr i32 = 512
+ordered: ptr i32 = 1024
+benchmark: fn () i32 {
+  digest: i32 = 0
+  forecast: i32 = 0
+  item: i32 = 0
+  missing: i32 = 0
+  lot: i32 = 0
+  amount: i32 = 0
+  requirement: i32 = 0
+  count: i32 = 0
+  component_id: i32 = 0
+  units: i32 = 0
+  projected: i32 = 0
+  digest = 17
+  forecast = 0
+  loop {
+    if ((forecast < 40) == 0) break
+    item = 0
+    loop {
+      if ((item < 512) == 0) break
+      required[item] = 0
+      if (item > 463) {
+        required[item] = 20 + (item * 71 + forecast * 31) % 127
+      }
+      stock[item] = (item * 31 + (item / 19) * 17 + forecast * 43) % 93
+      ordered[item] = 0
+      item = item + 1
+    }
+    item = 512
+    loop {
+      if ((item > 0) == 0) break
+      item = item - 1
+      missing = required[item] - stock[item]
+      if (missing > 0) {
+        lot = 3 + (item * 13 + forecast * 11) % 41
+        amount = ((missing + lot - 1) / lot) * lot
+        ordered[item] = amount % 1000003
+        if (item > 0) {
+          requirement = 0
+          count = 1 + (item * 97 + forecast * 31) % 5
+          loop {
+            if ((requirement < count) == 0) break
+            component_id = (item * (17 + requirement * 31) + forecast * 19 + (item / 11) * 7) % item
+            units = 1 + (item * 31 + requirement * 7 + forecast) % 5
+            projected = required[component_id] + amount * units
+            if (projected > 8000000) {
+              projected = 8000000
+            }
+            required[component_id] = projected
+            requirement = requirement + 1
+          }
+        }
+      }
+    }
+    item = 0
+    loop {
+      if ((item < 512) == 0) break
+      digest = mix(digest, ordered[item])
+      item = item + 1
+    }
+    forecast = forecast + 1
+  }
+  return digest
+}
+
+export benchmark

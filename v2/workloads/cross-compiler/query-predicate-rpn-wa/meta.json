@@ -1,0 +1,33 @@
+{
+  "name": "query-predicate-rpn-wa",
+  "description": "Interprets signed comparisons and nullable three-valued predicates over batched observation records.",
+  "category": "Cross-Compiler Suites",
+  "language": "Wa",
+  "compiler": "wa v1.8.0",
+  "backend_family": "wa-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "wa-ssa / wat",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "query-predicate-rpn",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Wa runtime and compiler-provided WAT",
+    "version": "1.8.0",
+    "repository": "https://github.com/wa-lang/wa",
+    "license": "AGPL-3.0-only AND MIT"
+  },
+  "wasm_version": "2.0",
+  "features": [
+    "multi-value"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.wa",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9663694"
+  ],
+  "license": "MIT"
+}

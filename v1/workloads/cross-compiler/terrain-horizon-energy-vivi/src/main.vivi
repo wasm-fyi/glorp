@@ -1,0 +1,86 @@
+// Computes directional terrain shadows and direct solar exposure from integer horizon envelopes.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 24 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let latitude: i32 = fixture.index
+      let pos: i32 = 0
+      while pos < 3072 {
+        let x: i32 = (pos % 64)
+        let y: i32 = (pos / 64)
+        mem_store_i32(1048580 + 4 * (pos), ((45 + (((((x / 5) * (y / 7)) * 19) + (latitude * 53)) % 173)) + ((((x * 31) + (y * 13)) + (latitude * 37)) % 57)))
+        mem_store_i32(1060868 + 4 * (pos), 0)
+        pos = (pos + 1)
+      }
+      let direction: i32 = 0
+      while direction < 4 {
+        let slope: i32 = (3 + (((direction * 13) + (latitude * 19)) % 27))
+        let lines: i32 = 48
+        let steps: i32 = 64
+        if direction > 1 {
+          lines = 64
+          steps = 48
+        }
+        let line_id: i32 = 0
+        while line_id < lines {
+          let step_id: i32 = 0
+          let skyline: i32 = 0
+          while step_id < steps {
+            pos = ((line_id * 64) + step_id)
+            if direction == 1 {
+              pos = (((line_id * 64) + 63) - step_id)
+            } else {
+              if direction == 2 {
+                pos = ((64 * step_id) + line_id)
+              } else {
+                if direction == 3 {
+                  pos = ((64 * (47 - step_id)) + line_id)
+                }
+              }
+            }
+            let projection: i32 = ((mem_load_i32(1048580 + 4 * (pos)) * 16) + (slope * step_id))
+            if projection >= skyline {
+              mem_store_i32(1060868 + 4 * (pos), ((mem_load_i32(1060868 + 4 * (pos)) + 20) + slope))
+              skyline = projection
+            }
+            step_id = (step_id + 1)
+          }
+          line_id = (line_id + 1)
+        }
+        direction = (direction + 1)
+      }
+      pos = 0
+      while pos < 3072 {
+        digest = mix(digest, mem_load_i32(1060868 + 4 * (pos)))
+        pos = (pos + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

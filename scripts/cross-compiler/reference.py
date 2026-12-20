@@ -1129,6 +1129,611 @@ def render_pass_dependencies():
         yield len(ready)
 
 
+def fabric_spanning_tree():
+    for district in range(24):
+        graph = [[] for _ in range(512)]
+        for edge in range(1, 3073):
+            a = (31 * edge + 71 * (edge // 19) + 43 * district) % 512
+            b = (a + 1 + (173 * edge + 13 * district) % 511) % 512
+            if edge <= 512:
+                a, b = edge - 1, edge % 512
+            w = 1 + (97 * edge + 29 * (edge // 37) + 137 * district) % 256
+            graph[a].append((w, b))
+            graph[b].append((w, a))
+        selected = {0}
+        queue = list(graph[0])
+        from heapq import heapify
+        heapify(queue)
+        total = 0
+        while queue and len(selected) < 512:
+            weight, vertex = heappop(queue)
+            if vertex in selected:
+                continue
+            selected.add(vertex)
+            total += weight
+            for edge in graph[vertex]:
+                if edge[1] not in selected:
+                    heappush(queue, edge)
+        yield total
+        yield len(selected) - 1
+
+
+def query_predicate_rpn():
+    def and3(a, b):
+        return False if a is False or b is False else None if a is None or b is None else True
+
+    def or3(a, b):
+        return True if a is True or b is True else None if a is None or b is None else False
+
+    operations = (and3, or3)
+    for query in range(42):
+        matches = missing = 0
+        for row in range(4096):
+            operands = []
+            for field in range(4):
+                sample = (row * (53 + 11 * field) + 17 * (row // 19) + 23 * query) % 251
+                blank = (row * (31 + 4 * field) + 13 * query) % 37 <= 4
+                operands.append(None if blank else sample > 61 + (11 * query + 31 * field) % 119)
+            a, b, c, d = operands
+            verdict = operations[(query // 2) % 2](operations[query % 2](a, b), operations[1 - query % 2](c, d))
+            if verdict is not None:
+                verdict = not verdict
+            if query % 2 == 0:
+                if verdict is not None:
+                    verdict = not verdict
+            elif verdict is None:
+                verdict = False
+            if verdict:
+                matches += 1
+                yield row
+            elif verdict is None:
+                missing += 1
+        yield matches
+        yield missing
+
+
+def audio_polyphase_decimation():
+    def quot(value, divisor):
+        return value // divisor if value >= 0 else -(-value // divisor)
+
+    taps = []
+    for i in range(32):
+        span = min(i, 31 - i)
+        taps.append(span * (span + 1) * (-1 if span % 6 < 3 and span < 12 else 1))
+    for track in range(30):
+        signal = [0] * 32
+        for i in range(4096):
+            p = i * (31 + track % 11) % 1024
+            o = (i * (47 + track % 13) + 17 * (i // 79)) % 576
+            signal.append(31 * (min(p, 1023 - p) - 256) + 13 * (min(o, 575 - o) - 144)
+                          + (157 * i + 13 * track) % 89)
+        for i in range(32, len(signal), 4):
+            sample = quot(sum(tap * signal[i - j] for j, tap in enumerate(taps)), 256)
+            if abs(sample) > 16000:
+                sign = 1 if sample > 0 else -1
+                sample = sign * (16000 + (abs(sample) - 16000) // 4)
+            yield 65536 + sample
+
+
+def terrain_horizon_energy():
+    for latitude in range(24):
+        terrain = [[45 + (19 * (x // 5) * (y // 7) + 53 * latitude) % 173
+                    + (31 * x + 13 * y + 37 * latitude) % 57 for x in range(64)] for y in range(48)]
+        exposed = [[0] * 64 for _ in range(48)]
+        for direction, (dx, dy) in enumerate(((1, 0), (-1, 0), (0, 1), (0, -1))):
+            slope = 3 + (13 * direction + 19 * latitude) % 27
+            for y, row in enumerate(terrain):
+                for x, elevation in enumerate(row):
+                    a, b = x - dx, y - dy
+                    distance = 1
+                    while 0 <= a < 64 and 0 <= b < 48:
+                        if 16 * (terrain[b][a] - elevation) > slope * distance:
+                            break
+                        a, b = a - dx, b - dy
+                        distance += 1
+                    else:
+                        exposed[y][x] += 20 + slope
+        for row in exposed:
+            yield from row
+
+
+def associative_cache_writeback():
+    for trace in range(32):
+        tags = [[None] * 4 for _ in range(64)]
+        dirty = [[False] * 4 for _ in range(64)]
+        trees = [[0, 0, 0] for _ in range(64)]
+        misses = flushes = 0
+        for request in range(12288):
+            row, col = divmod(request, 192)
+            block = (row % 12) * 193 + (col // 24) * 31 + 17 * trace
+            if col % 7 < 3:
+                block = (97 * row + 83 * col + 61 * trace) % 4096
+            tag, set_id = divmod(block, 64)
+            line_tags, line_dirty, tree = tags[set_id], dirty[set_id], trees[set_id]
+            if tag in line_tags:
+                chosen = line_tags.index(tag)
+            else:
+                misses += 1
+                branch = tree[0]
+                chosen = line_tags.index(None) if None in line_tags else 2 * branch + tree[branch + 1]
+                flushes += line_dirty[chosen]
+                line_tags[chosen] = tag
+                line_dirty[chosen] = False
+            line_dirty[chosen] |= (row + 3 * col + trace) % 13 < 4
+            branch, leaf = divmod(chosen, 2)
+            tree[0] = 1 - branch
+            tree[branch + 1] = 1 - leaf
+            if request % 199 == 0:
+                yield misses
+                yield flushes
+        yield misses
+        yield flushes
+
+
+def radar_training_window_detect():
+    from itertools import groupby
+    for sweep in range(32):
+        for beam in range(70):
+            peak = (29 * beam + 43 * sweep) % 539 + 15
+            spectrum = [12 + (131 * bucket + 71 * beam + 13 * (bucket // 17) * sweep) % 83
+                        + (340 - 26 * abs(bucket - peak) if abs(bucket - peak) < 8 else 0)
+                        + (72 if (19 * bucket + 17 * beam + 13 * sweep) % 113 < 3 else 0)
+                        for bucket in range(576)]
+            def detected(bucket):
+                training = spectrum[bucket - 15:bucket - 2] + spectrum[bucket + 3:bucket + 16]
+                return 26 * spectrum[bucket] > 3 * sum(training)
+            for shown, interval in groupby(range(15, 561), key=detected):
+                if shown:
+                    best = max(interval, key=spectrum.__getitem__)
+                    yield best
+                    yield spectrum[best]
+            yield beam
+
+
+def columnar_run_merge():
+    from itertools import groupby
+    for day in range(24):
+        rows = []
+        for run_id in range(16):
+            timestamp = (19 * run_id + 13 * day) % 59
+            for index in range(256):
+                timestamp += (37 * run_id + 97 * index + 71 * day + 13 * (index // 19)) % 9
+                rows.append((timestamp, run_id, index, (19 * run_id + 23 * index + 17 * day) % 101 + 1))
+        for timestamp, complete in groupby(sorted(rows), key=lambda entry: entry[0]):
+            quantity = 0
+            for _, run_id, _, amount in complete:
+                yield run_id
+                quantity += amount
+            yield timestamp
+            yield quantity
+
+
+def coverage_distance_transform():
+    for district in range(22):
+        hubs = [divmod(cell, 64) for cell in range(3072)
+                if (97 * cell + 43 * (cell // 29) + 17 * district) % 199 < 4]
+        for y in range(48):
+            for x in range(64):
+                yield min((x - hx) ** 2 + (y - hy) ** 2 for hy, hx in hubs)
+
+
+def heat_exchanger_diffusion():
+    from itertools import product
+    geometry = list(product(range(48), repeat=2))
+    for experiment in range(18):
+        state = {(y, x): 1150 + (19 * x + 31 * y + 37 * experiment) % 630 for y, x in geometry}
+        material = {(y, x): 1 + ((x // 7) * (y // 5) + experiment) % 4 for y, x in geometry}
+        neighbors = {cell: [(i, j) for i, j in ((cell[0] - 1, cell[1]), (cell[0] + 1, cell[1]),
+                                                (cell[0], cell[1] - 1), (cell[0], cell[1] + 1))
+                            if (i, j) in state] for cell in geometry}
+        for tick in range(32):
+            pending = {}
+            for y, x in geometry:
+                key = y, x
+                here = state[key]
+                flux = sum((material[key] + material[v]) * (state[v] - here) for v in neighbors[key])
+                if x == 0:
+                    flux += 3 * (500 - here)
+                if x == 47:
+                    flux += 3 * (800 - here)
+                if y == 0:
+                    flux += 2 * (3200 + (tick * experiment + 31 * x) % 440 - here)
+                if y == 47:
+                    flux += 2 * (2940 + (x * experiment + 17 * tick) % 390 - here)
+                pending[key] = here + (flux // 40 if flux >= 0 else -(-flux // 40))
+            state = pending
+        yield from (state[key] for key in geometry)
+
+
+def texture_mip_sampler():
+    for frame in range(28):
+        texture = [[(73 * x + 43 * y + 29 * frame + 67 * (x // 9) * (y // 5)) % 256
+                    for x in range(64)] for y in range(64)]
+        levels = [texture]
+        for size in (32, 16):
+            texture = [[(sum(texture[y + dy][x + dx] for dx in (0, 1) for dy in (0, 1)) + 2) // 4
+                        for x in range(0, 2 * size, 2)] for y in range(0, 2 * size, 2)]
+            levels.append(texture)
+        for sample in range(8192):
+            level = (13 * sample + 7 * frame + 31 * (sample // 89)) % 3
+            texture = levels[level]
+            side = len(texture)
+            coordinate_x = (sample * (97 + frame % 11) + 71 * (sample // 37) + 19 * frame) % 4096
+            coordinate_y = (sample * (59 + frame % 17) + 131 * (sample // 23) + 37 * frame) % 4096
+            x, xf = divmod(coordinate_x >> level, 64)
+            y, yf = divmod(coordinate_y >> level, 64)
+            wx, wy = (64 - xf, xf), (64 - yf, yf)
+            interpolated = sum(texture[(y + dy) % side][(x + dx) % side] * wx[dx] * wy[dy]
+                               for dx in (0, 1) for dy in (0, 1))
+            yield (interpolated + 2048) // 4096
+
+
+def work_stealing_scheduler():
+    for execution in range(28):
+        queues = [deque() for _ in range(8)]
+        next_task = 1
+        starts = stolen = 0
+        ready = [0] * 8
+        occupied = [0] * 8
+        for tick in range(2048):
+            if tick % 11 == 0 and next_task < 900:
+                queues[(71 * tick + 13 * execution) % 8].append(next_task)
+                next_task += 1
+            for worker, work in enumerate(queues):
+                if tick < ready[worker]:
+                    continue
+                if work:
+                    job = work.pop()
+                else:
+                    candidates = [queues[(worker + i) % 8] for i in range(1, 8)]
+                    victim = next((queue for queue in candidates if len(queue) > 1), None)
+                    if victim is None:
+                        continue
+                    job = victim.popleft()
+                    stolen += 1
+                duration = 1 + (71 * job + 37 * execution) % 19
+                ready[worker] = tick + duration
+                occupied[worker] += duration
+                starts += 1
+                if (31 * job + execution) % 7 < 3 and next_task < 898:
+                    work.extend((next_task, next_task + 1))
+                    next_task += 2
+        yield starts
+        yield stolen
+        yield from occupied
+
+
+def netlist_ternary_propagation():
+    # Rows and columns are low, high and unknown.
+    tables = (
+        ((0, 0, 0), (0, 1, 2), (0, 2, 2)),
+        ((0, 1, 2), (1, 1, 1), (2, 1, 2)),
+        ((0, 1, 2), (1, 0, 2), (2, 2, 2)),
+        ((1, 1, 1), (0, 0, 0), (2, 2, 2)),
+        ((0, 2, 2), (2, 1, 2), (2, 2, 2)),
+    )
+    for board in range(24):
+        wiring = [((17 * node + 73 * (node // 31) + 19 * board) % node,
+                   (71 * node + 31 * (node // 17) + 43 * board) % node,
+                   (17 * node + 13 * board) % 5) for node in range(32, 768)]
+        previous = [2] * 64
+        for pattern in range(96):
+            seed = [(13 * node + pattern * (31 + node % 7) + 19 * board) % 43 for node in range(32)]
+            values = [2 if value < 7 else value % 2 for value in seed]
+            for a, b, op in wiring:
+                values.append(tables[op][values[a]][values[b]])
+            current = values[704:]
+            for index, (old, new) in enumerate(zip(previous, current), start=704):
+                if old != new:
+                    yield 3 * index + new
+            previous = current
+            yield pattern
+
+
+def pipe_network_maxflow():
+    for network in range(25):
+        residual = [defaultdict(int) for _ in range(48)]
+
+        def connect(a, b, capacity):
+            residual[a][b] = capacity
+            residual[b][a] = 0
+
+        for node in range(1, 47):
+            if node < 13:
+                connect(0, node, 6 + (19 * node + 23 * network) % 37)
+            if node > 34:
+                connect(node, 47, 9 + (43 * node + 11 * network) % 29)
+            for target in range(node + 1, 47):
+                if (31 * node + 19 * target + 11 * network) % 83 < 11 or target == node + 1:
+                    connect(node, target, 1 + (13 * node + 29 * target + 37 * network) % 24)
+
+        def push(node, available, depth):
+            if node == 47:
+                return available
+            for target, capacity in residual[node].items():
+                if capacity > 0 and depth[target] == depth[node] + 1:
+                    sent = push(target, min(available, capacity), depth)
+                    if sent:
+                        residual[node][target] -= sent
+                        residual[target][node] += sent
+                        return sent
+            depth[node] = -1
+            return 0
+
+        total = 0
+        while True:
+            depth = [-1] * 48
+            depth[0] = 0
+            queue = [0]
+            for node in queue:
+                for target, available in residual[node].items():
+                    if available and depth[target] < 0:
+                        depth[target] = depth[node] + 1
+                        queue.append(target)
+            if depth[47] < 0:
+                break
+            while (flow := push(0, 1000, depth)) > 0:
+                total += flow
+        yield total
+
+
+def texture_atlas_placement():
+    for atlas in range(12):
+        pages = [[0] * 96 for _ in range(4)]
+        for sprite in range(120):
+            width = 5 + (71 * sprite + 19 * (sprite // 9) + 31 * atlas) % 29
+            height = 4 + (31 * sprite + 47 * (sprite // 11) + 17 * atlas) % 31
+            options = []
+            for i, page in enumerate(pages):
+                for orient, (w, h) in enumerate(((width, height), (height, width))):
+                    for x in range(0, 97 - w, 4):
+                        footprint = page[x:x + w]
+                        y = max(footprint)
+                        if (top := y + h) <= 384:
+                            options.append((top, w * y - sum(footprint), i, orient, x, y, w, h))
+            if not options:
+                yield 4
+                continue
+            top, _, page, _, x, y, width, height = min(options)
+            yield page
+            yield x
+            yield y
+            yield 64 * width + height
+            pages[page][x:x + width] = [top] * width
+        yield from map(max, pages)
+
+
+def time_window_event_join():
+    from bisect import bisect_left
+    from itertools import accumulate
+    for scenario in range(35):
+        timestamps = list(accumulate((17 * item + 23 * scenario + 31 * (item // 19)) % 9 for item in range(3072)))
+        streams = [[] for _ in range(96)]
+        for item, timestamp in enumerate(timestamps):
+            streams[(119 * item + 61 * scenario + 31 * (item // 13)) % 96].append(
+                (timestamp, 2 + (97 * item + 23 * scenario) % 193))
+        indexed = [(tuple(t for t, _ in stream), [0] + list(accumulate(a for _, a in stream))) for stream in streams]
+        query_time = 0
+        for query in range(2048):
+            query_time += (29 * query + 47 * scenario + 13 * (query // 17)) % 13
+            code = (71 * query + 41 * (query // 9) + 131 * scenario) % 96
+            times, sums = indexed[code]
+            lo, hi = bisect_left(times, query_time - 35), bisect_right(times, query_time + 15)
+            yield hi - lo
+            yield sums[hi] - sums[lo]
+
+
+def document_suffix_index():
+    for document in range(26):
+        stream = bytes((31 * pos + 19 * (pos // 13) + document * (pos % 37)) % 8 for pos in range(1440))
+        for query in range(512):
+            origin = (71 * query + 29 * document) % 1384
+            length = 3 + (31 * query + 21 * document) % 53
+            pattern = bytearray(stream[origin:origin + length])
+            if query % 3 == 0:
+                middle = length // 2
+                pattern[middle] = (pattern[middle] + 3) % 8
+            lo, hi = 0, length + 1
+            while hi - lo > 1:
+                mid = (lo + hi) // 2
+                if pattern[:mid] in stream:
+                    lo = mid
+                else:
+                    hi = mid
+            yield lo
+
+
+def catalog_cooccurrence_ranking():
+    from collections import Counter
+    from itertools import combinations
+    for period in range(22):
+        neighbors = [Counter() for _ in range(128)]
+        for transaction in range(640):
+            family = (71 * transaction + 13 * (transaction // 17) + 41 * period) % 16
+            size = 4 + (19 * transaction + 31 * period) % 9
+            basket = [(97 * transaction + 71 * item + 19 * period) % 128 if item % 4 == 0
+                      else family * 8 + (transaction * (7 + item) + 13 * (item // 3) + 19 * period) % 8
+                      for item in range(size)]
+            for a, b in combinations(basket, 2):
+                if a != b:
+                    neighbors[a][b] += 1
+                    neighbors[b][a] += 1
+        for pairs in neighbors:
+            for item in sorted(range(128), key=lambda item: (-pairs[item], item))[:6]:
+                yield item
+                yield pairs[item]
+
+
+def subpixel_depth_raster():
+    def determinant(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    for render in range(16):
+        buffer = {}
+        for triangle in range(160):
+            x0 = (97 * triangle + 59 * render) % 190
+            y0 = (43 * triangle + 71 * render) % 190
+            a = x0, y0, 32 + (71 * triangle + 31 * render) % 919
+            b = (x0 + 3 + (31 * triangle + 17 * render) % 34,
+                 y0 + (83 * triangle + 13 * render) % 39, 32 + (59 * triangle + 53 * render) % 919)
+            c = (x0 + (71 * triangle + 19 * render) % 37,
+                 y0 + 3 + (59 * triangle + 29 * render) % 32, 32 + (131 * triangle + 13 * render) % 919)
+            area = determinant(a, b, c)
+            if not area:
+                continue
+            vertices = (a, b, c)
+            sign = 1 if area > 0 else -1
+            for y in range(y0 // 4, min(48, (max(v[1] for v in vertices) - 2) // 4 + 1)):
+                for x in range(x0 // 4, min(48, (max(v[0] for v in vertices) - 2) // 4 + 1)):
+                    point = 4 * x + 2, 4 * y + 2
+                    weights = [sign * determinant(u, v, point) for u, v in ((b, c), (c, a), (a, b))]
+                    if min(weights) >= 0:
+                        depth = sum(vertex[2] * weight for vertex, weight in zip(vertices, weights)) // abs(area)
+                        index = y * 48 + x
+                        if index not in buffer or depth < buffer[index][0]:
+                            buffer[index] = depth, 1 + (31 * triangle + 17 * render) % 79
+        for index, (depth, material) in sorted(buffer.items()):
+            yield index
+            yield material * 1024 + depth
+
+
+def video_block_motion_search():
+    for pair in range(18):
+        first = [[(97 * x + 131 * y + 43 * (x // 9) * (y // 7) + 19 * pair) % 256
+                  for x in range(64)] for y in range(48)]
+        second = [[(first[(y + 3 * (y // 17) - pair % 7 - 1) % 48]
+                          [(x + 2 * (x // 21) - pair % 5 - 1) % 64]
+                    + (17 * (64 * y + x) + 19 * pair) % 7) % 256
+                   for x in range(64)] for y in range(48)]
+        for y in range(4, 36, 8):
+            for x in range(4, 52, 8):
+                target = [row[x:x + 8] for row in second[y:y + 8]]
+                scores = []
+                for dy in range(-4, 5):
+                    for dx in range(-4, 5):
+                        patch = [row[x + dx:x + dx + 8] for row in first[y + dy:y + dy + 8]]
+                        sad = sum(abs(a - b) for src, dst in zip(patch, target) for a, b in zip(src, dst))
+                        scores.append(17 * sad + dx * dx + dy * dy)
+                index = min(range(81), key=scores.__getitem__)
+                yield index
+                yield scores[index]
+
+
+def morphological_mask_cleanup():
+    domain = {(x, y) for x in range(64) for y in range(64)}
+    plus = ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1))
+    for frame in range(25):
+        mask = {(x, y) for x, y in domain
+                if (((x // 9) * (y // 7) + frame * (y // 11) + 3 * x + 5 * y) % 47 < 18
+                    or ((x + y + frame) % 16 < 10 and (x + 3 * y + frame) % 37 < 25))
+                != ((13 * x + 19 * y + 17 * frame) % 61 < 4)}
+        for phase in range(4):
+            aggregation = all if phase in (0, 3) else any
+            mask = {(x, y) for x, y in domain if aggregation((x + dx, y + dy) in mask for dx, dy in plus)}
+        for y in range(64):
+            row = [(x, y) in mask for x in range(64)]
+            runs = sum(current and not prev for current, prev in zip(row, [False, *row]))
+            yield 65 * runs + sum(row)
+
+
+def cluster_centroid_refinement():
+    for survey in range(22):
+        points = []
+        for index in range(1024):
+            mode = (113 * index + 17 * survey) % 12
+            points.append((31 * mode + (97 * index + 71 * (index // 17) + 13 * survey) % 97,
+                           23 * mode + (113 * index + 31 * (index // 13) + 37 * survey) % 113,
+                           (29 * mode + 17 * (index // 31)) % 200 + (29 * index + 31 * survey) % 107))
+        centroids = [points[(59 * cluster + 11 * survey) % 1024] for cluster in range(12)]
+        for _ in range(14):
+            clusters = [[] for _ in centroids]
+            error = 0
+            for point in points:
+                distances = [sum((a - b) ** 2 for a, b in zip(point, center)) for center in centroids]
+                group = min(range(12), key=distances.__getitem__)
+                clusters[group].append(point)
+                error += distances[group]
+            centroids = [tuple(sum(axis) // len(points) for axis in zip(*points)) if points else old
+                         for points, old in zip(clusters, centroids)]
+            yield error
+        for (x, y, z), points in zip(centroids, clusters):
+            yield 11 * x + 17 * y + 23 * z
+            yield len(points)
+
+
+def decision_forest_inference():
+    for scenario in range(22):
+        trees = []
+        for tree in range(24):
+            nodes = [((19 * tree + 31 * node + 13 * scenario) % 16,
+                      80 + (97 * (tree * 31 + node) + 83 * scenario + 31 * ((tree * 31 + node) // 17)) % 364,
+                      (71 * tree + 59 * node + 43 * scenario) % 2)
+                     for node in range(31)]
+            leaves = [(13 * (tree * 32 + leaf) + 17 * ((tree * 32 + leaf) // 19) + 19 * scenario) % 8
+                      for leaf in range(32)]
+            trees.append((nodes, leaves, 1 + tree % 4))
+        for observation in range(1024):
+            values = [None if (31 * observation + 37 * field + 23 * scenario) % 43 < 8 else
+                      (observation * (13 + 17 * field) + 31 * scenario + 19 * (observation // 23)) % 512
+                      for field in range(16)]
+            votes = [0] * 8
+            for nodes, leaves, weight in trees:
+                node = 0
+                for _ in range(5):
+                    field, threshold, missing = nodes[node]
+                    direction = missing if values[field] is None else values[field] > threshold
+                    node = 2 * node + 1 + direction
+                votes[leaves[node - 31]] += weight
+            winner = max(range(8), key=votes.__getitem__)
+            yield 128 * winner + votes[winner]
+
+
+def supply_bill_materials():
+    for forecast in range(40):
+        required = {item:20 + (71 * item + 31 * forecast) % 127 for item in range(464, 512)}
+        purchased = [0] * 512
+        for item in reversed(range(512)):
+            missing = required.get(item, 0) - (31 * item + 17 * (item // 19) + 43 * forecast) % 93
+            if missing <= 0:
+                continue
+            lot_size = 3 + (13 * item + 11 * forecast) % 41
+            shipment = missing + (-missing % lot_size)
+            purchased[item] = shipment % 1_000_003
+            if item:
+                for requirement in range(1 + (97 * item + 31 * forecast) % 5):
+                    component = (item * (17 + 31 * requirement) + 19 * forecast + 7 * (item // 11)) % item
+                    quantity = (1 + (31 * item + 7 * requirement + forecast) % 5) * shipment
+                    required[component] = min(8_000_000, required.get(component, 0) + quantity)
+        yield from purchased
+
+
+def warehouse_pick_route():
+    for wave in range(18):
+        points = [((31 * item + 71 * (item // 9) + 17 * wave) % 171,
+                   (19 * item + 97 * (item // 11) + 31 * wave) % 147)
+                  for item in range(88)]
+        distances = [[abs(ax - bx) + abs(ay - by) for bx, by in points] for ax, ay in points]
+        route = [0]
+        unused = set(range(1, 88))
+        while unused:
+            target = min(unused, key=lambda item: (distances[route[-1]][item], item))
+            route.append(target)
+            unused.remove(target)
+
+        def saving(i, j):
+            a, b, c, d = route[i], route[i + 1], route[j], route[(j + 1) % 88]
+            return distances[a][b] + distances[c][d] - distances[a][c] - distances[b][d]
+
+        for _ in range(64):
+            swap = next(((i + 1, j + 1) for i in range(86) for j in range(i + 2, 88) if saving(i, j) > 0), None)
+            if swap is None:
+                break
+            lo, hi = swap
+            route[lo:hi] = reversed(route[lo:hi])
+        yield from route
+        yield sum(distances[a][b] for a, b in zip(route, route[1:] + route[:1]))
+
+
 if __name__ == '__main__':
     import sys
     sys.setrecursionlimit(4000)
@@ -1143,5 +1748,11 @@ if __name__ == '__main__':
               paragraph_line_breaking, dependency_cycle_index, snapshot_merge_reconcile, point_grid_radius_search,
               facility_skyline_envelope, kinematic_trajectory_resample, mesh_polygon_clip, crew_skill_cover,
               exchange_call_auction, constraint_color_batching, telemetry_range_envelope, palette_channel_quantization,
-              packet_gap_reassembly, voxel_interior_surface, fleet_charge_planning, render_pass_dependencies)
+              packet_gap_reassembly, voxel_interior_surface, fleet_charge_planning, render_pass_dependencies,
+              fabric_spanning_tree, query_predicate_rpn, audio_polyphase_decimation, terrain_horizon_energy,
+              associative_cache_writeback, radar_training_window_detect, columnar_run_merge, coverage_distance_transform,
+              heat_exchanger_diffusion, texture_mip_sampler, work_stealing_scheduler, netlist_ternary_propagation,
+              pipe_network_maxflow, texture_atlas_placement, time_window_event_join, document_suffix_index,
+              catalog_cooccurrence_ranking, subpixel_depth_raster, video_block_motion_search, morphological_mask_cleanup,
+              cluster_centroid_refinement, decision_forest_inference, supply_bill_materials, warehouse_pick_route)
     print(json.dumps({fn.__name__.replace('_', '-'): str(checksum(fn())) for fn in models}, indent=2))

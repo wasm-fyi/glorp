@@ -1,0 +1,77 @@
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Searches displaced block candidates with a sum-of-absolute-differences cost and motion tie-breaking.
+const first_frame: i32[] = 0;
+const second_frame: i32[] = 12288;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let pair_id: i32 = 0;
+  while (pair_id < 18) {
+    let sample: i32 = 0;
+    while (sample < 3072) {
+      let y: i32 = sample / 64;
+      let x: i32 = sample % 64;
+      first_frame[sample] = (x * 97 + y * 131 + (x / 9) * (y / 7) * 43 + pair_id * 19) % 256;
+      sample = sample + 1;
+    }
+    sample = 0;
+    while (sample < 3072) {
+      let y: i32 = sample / 64;
+      let x: i32 = sample % 64;
+      let sx: i32 = (x + 64 + (x / 21) * 2 - pair_id % 5 - 1) % 64;
+      let sy: i32 = (y + 48 + (y / 17) * 3 - pair_id % 7 - 1) % 48;
+      second_frame[sample] = (first_frame[sy * 64 + sx] + (sample * 17 + pair_id * 19) % 7) % 256;
+      sample = sample + 1;
+    }
+    let y: i32 = 4;
+    while (y < 36) {
+      let x: i32 = 4;
+      while (x < 52) {
+        let vertical: i32 = 0;
+        let winner: i32 = 100000;
+        let mv: i32 = 0;
+        while (vertical < 9) {
+          let horizontal: i32 = 0;
+          while (horizontal < 9) {
+            let fx: i32 = x + horizontal - 4;
+            let fy: i32 = y + vertical - 4;
+            let error_value: i32 = 0;
+            let j: i32 = 0;
+            while (j < 8) {
+              let i: i32 = 0;
+              while (i < 8) {
+                let diff: i32 = first_frame[(fy + j) * 64 + fx + i] - second_frame[(y + j) * 64 + x + i];
+                if (diff < 0) {
+                  diff = 0 - diff;
+                }
+                error_value = error_value + diff;
+                i = i + 1;
+              }
+              j = j + 1;
+            }
+            let dx: i32 = horizontal - 4;
+            let dy: i32 = vertical - 4;
+            error_value = error_value * 17 + dx * dx + dy * dy;
+            if (error_value < winner) {
+              winner = error_value;
+              mv = 9 * vertical + horizontal;
+            }
+            horizontal = horizontal + 1;
+          }
+          vertical = vertical + 1;
+        }
+        digest = mix(digest, mv);
+        digest = mix(digest, winner);
+        x = x + 8;
+      }
+      y = y + 8;
+    }
+    pair_id = pair_id + 1;
+  }
+  return digest;
+}

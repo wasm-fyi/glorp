@@ -1,0 +1,120 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Packs sprite rectangles into texture pages by skyline search with rotation and contact-based tie-breaking.
+val columns = bytes(1536 as u32)
+val bounds = bytes(16 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var atlas = 0
+  loop {
+    if ((atlas < 12) == false) { break }
+    var x = 0
+    loop {
+      if ((x < 384) == false) { break }
+      i32.store(columns.ptr as ref, 0, ((x) * 4) as u32)
+      x = x + 1
+      continue
+    }
+    var page = 0
+    loop {
+      if ((page < 4) == false) { break }
+      i32.store(bounds.ptr as ref, 0, ((page) * 4) as u32)
+      page = page + 1
+      continue
+    }
+    var sprite = 0
+    loop {
+      if ((sprite < 120) == false) { break }
+      var natural_w = 5 + (sprite * 71 + (sprite / 9) * 19 + atlas * 31) % 29
+      var natural_h = 4 + (sprite * 31 + (sprite / 11) * 47 + atlas * 17) % 31
+      var winner_page = 4
+      var winner_x = 0
+      var winner_y = 0
+      var winner_w = 0
+      var winner_h = 0
+      var best = 999999
+      var contact = 999999
+      page = 0
+      loop {
+        if ((page < 4) == false) { break }
+        var rotate = 0
+        loop {
+          if ((rotate < 2) == false) { break }
+          var width = natural_w
+          var height = natural_h
+          if (rotate == 1) {
+            width = natural_h
+            height = natural_w
+          }
+          x = 0
+          loop {
+            if ((x + width <= 96) == false) { break }
+            var base = page * 96 + x
+            var y = 0
+            var sum = 0
+            var col = 0
+            loop {
+              if ((col < width) == false) { break }
+              var level = i32.load(columns.ptr as ref, ((base + col) * 4) as u32)
+              if (level > y) {
+                y = level
+              }
+              sum = sum + level
+              col = col + 1
+              continue
+            }
+            var top = y + height
+            var gap = width * y - sum
+            if (top <= 384 && (top < best || (top == best && gap < contact))) {
+              best = top
+              contact = gap
+              winner_page = page
+              winner_x = x
+              winner_y = y
+              winner_w = width
+              winner_h = height
+            }
+            x = x + 4
+            continue
+          }
+          rotate = rotate + 1
+          continue
+        }
+        page = page + 1
+        continue
+      }
+      digest = mix(digest, winner_page)
+      if (winner_page < 4) {
+        digest = mix(digest, winner_x)
+        digest = mix(digest, winner_y)
+        digest = mix(digest, winner_w * 64 + winner_h)
+        var col = 0
+        loop {
+          if ((col < winner_w) == false) { break }
+          i32.store(columns.ptr as ref, best, ((winner_page * 96 + winner_x + col) * 4) as u32)
+          col = col + 1
+          continue
+        }
+        if (best > i32.load(bounds.ptr as ref, ((winner_page) * 4) as u32)) {
+          i32.store(bounds.ptr as ref, best, ((winner_page) * 4) as u32)
+        }
+      }
+      sprite = sprite + 1
+      continue
+    }
+    page = 0
+    loop {
+      if ((page < 4) == false) { break }
+      digest = mix(digest, i32.load(bounds.ptr as ref, ((page) * 4) as u32))
+      page = page + 1
+      continue
+    }
+    atlas = atlas + 1
+    continue
+  }
+  digest
+}

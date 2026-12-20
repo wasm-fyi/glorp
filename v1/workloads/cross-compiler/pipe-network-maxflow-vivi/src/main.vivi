@@ -1,0 +1,109 @@
+// Resolves bounded municipal pipe throughput with residual augmenting paths and saturated outlet accounting.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 25 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let network: i32 = fixture.index
+      let i: i32 = 0
+      while i < 2304 {
+        mem_store_i32(1048580 + 4 * (i), 0)
+        i = (i + 1)
+      }
+      let node_id: i32 = 1
+      while node_id < 47 {
+        if node_id < 13 {
+          mem_store_i32(1048580 + 4 * (node_id), (6 + (((node_id * 19) + (network * 23)) % 37)))
+        }
+        if node_id > 34 {
+          mem_store_i32(1048580 + 4 * (((node_id * 48) + 47)), (9 + (((node_id * 43) + (network * 11)) % 29)))
+        }
+        let target: i32 = (node_id + 1)
+        while target < 47 {
+          if (((((node_id * 31) + (target * 19)) + (network * 11)) % 83) < 11 or target == (node_id + 1)) {
+            mem_store_i32(1048580 + 4 * (((node_id * 48) + target)), (1 + ((((node_id * 13) + (target * 29)) + (network * 37)) % 24)))
+          }
+          target = (target + 1)
+        }
+        node_id = (node_id + 1)
+      }
+      let total: i32 = 0
+      let searching: i32 = 1
+      while searching > 0 {
+        i = 0
+        while i < 48 {
+          mem_store_i32(1057988 + 4 * (i), (-1))
+          i = (i + 1)
+        }
+        mem_store_i32(1057988 + 4 * (0), 0)
+        mem_store_i32(1057796 + 4 * (0), 0)
+        let read_index: i32 = 0
+        let write_index: i32 = 1
+        while (read_index < write_index and mem_load_i32(1057988 + 4 * (47)) < 0) {
+          node_id = mem_load_i32(1057796 + 4 * (read_index))
+          let target_2: i32 = 0
+          while target_2 < 48 {
+            if (mem_load_i32(1057988 + 4 * (target_2)) < 0 and mem_load_i32(1048580 + 4 * (((node_id * 48) + target_2))) > 0) {
+              mem_store_i32(1057988 + 4 * (target_2), node_id)
+              mem_store_i32(1057796 + 4 * (write_index), target_2)
+              write_index = (write_index + 1)
+            }
+            target_2 = (target_2 + 1)
+          }
+          read_index = (read_index + 1)
+        }
+        if mem_load_i32(1057988 + 4 * (47)) < 0 {
+          searching = 0
+        } else {
+          let water: i32 = 1000
+          node_id = 47
+          while node_id > 0 {
+            let from_id: i32 = mem_load_i32(1057988 + 4 * (node_id))
+            let capacity: i32 = mem_load_i32(1048580 + 4 * (((from_id * 48) + node_id)))
+            if capacity < water {
+              water = capacity
+            }
+            node_id = from_id
+          }
+          node_id = 47
+          while node_id > 0 {
+            let from_id_2: i32 = mem_load_i32(1057988 + 4 * (node_id))
+            let forward_index: i32 = ((from_id_2 * 48) + node_id)
+            let reverse_index: i32 = ((node_id * 48) + from_id_2)
+            mem_store_i32(1048580 + 4 * (forward_index), (mem_load_i32(1048580 + 4 * (forward_index)) - water))
+            mem_store_i32(1048580 + 4 * (reverse_index), (mem_load_i32(1048580 + 4 * (reverse_index)) + water))
+            node_id = from_id_2
+          }
+          total = (total + water)
+        }
+      }
+      digest = mix(digest, total)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

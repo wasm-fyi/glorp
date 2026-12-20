@@ -1,0 +1,116 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Merges independently sorted log runs with a stable tournament tree and aggregates equal timestamp buckets.
+run_key: ptr i32 = 0
+run_amount: ptr i32 = 4096
+cursors: ptr i32 = 8192
+winners: ptr i32 = 8208
+benchmark: fn () i32 {
+  digest: i32 = 0
+  day: i32 = 0
+  run_id: i32 = 0
+  timestamp: i32 = 0
+  index: i32 = 0
+  offset: i32 = 0
+  node_id: i32 = 0
+  left: i32 = 0
+  right: i32 = 0
+  candidate: i32 = 0
+  last_key: i32 = 0
+  quantity: i32 = 0
+  input_count: i32 = 0
+  cursor: i32 = 0
+  key: i32 = 0
+  left_key: i32 = 0
+  right_key: i32 = 0
+  front: i32 = 0
+  digest = 17
+  day = 0
+  loop {
+    if ((day < 24) == 0) break
+    run_id = 0
+    loop {
+      if ((run_id < 16) == 0) break
+      timestamp = (run_id * 19 + day * 13) % 59
+      index = 0
+      loop {
+        if ((index < 256) == 0) break
+        timestamp = timestamp + (run_id * 37 + index * 97 + day * 71 + (index / 19) * 13) % 9
+        offset = run_id * 256 + index
+        run_key[offset] = timestamp
+        run_amount[offset] = (run_id * 19 + index * 23 + day * 17) % 101 + 1
+        index = index + 1
+      }
+      cursors[run_id] = 0
+      winners[16 + run_id] = run_id
+      run_id = run_id + 1
+    }
+    node_id = 15
+    loop {
+      if ((node_id > 0) == 0) break
+      left = winners[2 * node_id]
+      right = winners[2 * node_id + 1]
+      candidate = right
+      if (run_key[256 * left] <= run_key[256 * right]) {
+        candidate = left
+      }
+      winners[node_id] = candidate
+      node_id = node_id - 1
+    }
+    last_key = 16384
+    quantity = 0
+    input_count = 0
+    loop {
+      if ((input_count < 4096) == 0) break
+      run_id = winners[1]
+      cursor = cursors[run_id]
+      offset = run_id * 256 + cursor
+      key = run_key[offset]
+      if (key != last_key) {
+        if (quantity > 0) {
+          digest = mix(digest, last_key)
+          digest = mix(digest, quantity)
+        }
+        last_key = key
+        quantity = 0
+      }
+      quantity = quantity + run_amount[offset]
+      digest = mix(digest, run_id)
+      cursors[run_id] = cursor + 1
+      node_id = (16 + run_id) / 2
+      loop {
+        if ((node_id > 0) == 0) break
+        left = winners[2 * node_id]
+        right = winners[2 * node_id + 1]
+        left_key = 16384
+        right_key = 16384
+        front = cursors[left]
+        if (front < 256) {
+          left_key = run_key[256 * left + front]
+        }
+        front = cursors[right]
+        if (front < 256) {
+          right_key = run_key[256 * right + front]
+        }
+        candidate = right
+        if (left_key <= right_key) {
+          candidate = left
+        }
+        winners[node_id] = candidate
+        node_id = node_id / 2
+      }
+      input_count = input_count + 1
+    }
+    digest = mix(digest, last_key)
+    digest = mix(digest, quantity)
+    day = day + 1
+  }
+  return digest
+}
+
+export benchmark

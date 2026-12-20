@@ -1,0 +1,109 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Resolves bounded municipal pipe throughput with residual augmenting paths and saturated outlet accounting.
+const residual_base: u32 = 0;
+const queue_base: u32 = 9216;
+const parent_node_base: u32 = 9408;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut network: i32 = 0;
+  loop {
+    if (!(network < 25)) { break };
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 2304)) { break };
+      scratch_cell(residual_base, i).* = 0;
+      i = i + 1;
+    };
+    local mut node_id: i32 = 1;
+    loop {
+      if (!(node_id < 47)) { break };
+      if (node_id < 13) {
+        scratch_cell(residual_base, node_id).* = 6 + (node_id * 19 + network * 23) % 37;
+      };
+      if (node_id > 34) {
+        scratch_cell(residual_base, node_id * 48 + 47).* = 9 + (node_id * 43 + network * 11) % 29;
+      };
+      local mut target: i32 = node_id + 1;
+      loop {
+        if (!(target < 47)) { break };
+        if ((node_id * 31 + target * 19 + network * 11) % 83 < 11 || target == node_id + 1) {
+          scratch_cell(residual_base, node_id * 48 + target).* = 1 + (node_id * 13 + target * 29 + network * 37) % 24;
+        };
+        target = target + 1;
+      };
+      node_id = node_id + 1;
+    };
+    local mut total: i32 = 0;
+    local mut searching: i32 = 1;
+    loop {
+      if (!(searching > 0)) { break };
+      i = 0;
+      loop {
+        if (!(i < 48)) { break };
+        scratch_cell(parent_node_base, i).* = -1;
+        i = i + 1;
+      };
+      scratch_cell(parent_node_base, 0).* = 0;
+      scratch_cell(queue_base, 0).* = 0;
+      local mut read_index: i32 = 0;
+      local mut write_index: i32 = 1;
+      loop {
+        if (!(read_index < write_index && scratch_cell(parent_node_base, 47).* < 0)) { break };
+        node_id = scratch_cell(queue_base, read_index).*;
+        local mut target: i32 = 0;
+        loop {
+          if (!(target < 48)) { break };
+          if (scratch_cell(parent_node_base, target).* < 0 && scratch_cell(residual_base, node_id * 48 + target).* > 0) {
+            scratch_cell(parent_node_base, target).* = node_id;
+            scratch_cell(queue_base, write_index).* = target;
+            write_index = write_index + 1;
+          };
+          target = target + 1;
+        };
+        read_index = read_index + 1;
+      };
+      if (scratch_cell(parent_node_base, 47).* < 0) {
+        searching = 0;
+      } else {
+        local mut water: i32 = 1000;
+        node_id = 47;
+        loop {
+          if (!(node_id > 0)) { break };
+          local mut from_id: i32 = scratch_cell(parent_node_base, node_id).*;
+          local mut capacity: i32 = scratch_cell(residual_base, from_id * 48 + node_id).*;
+          if (capacity < water) {
+            water = capacity;
+          };
+          node_id = from_id;
+        };
+        node_id = 47;
+        loop {
+          if (!(node_id > 0)) { break };
+          local mut from_id: i32 = scratch_cell(parent_node_base, node_id).*;
+          local mut forward_index: i32 = from_id * 48 + node_id;
+          local mut reverse_index: i32 = node_id * 48 + from_id;
+          scratch_cell(residual_base, forward_index).* = scratch_cell(residual_base, forward_index).* - water;
+          scratch_cell(residual_base, reverse_index).* = scratch_cell(residual_base, reverse_index).* + water;
+          node_id = from_id;
+        };
+        total = total + water;
+      };
+    };
+    digest = mix(digest, total);
+    network = network + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

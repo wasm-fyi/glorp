@@ -1,0 +1,113 @@
+#[memory_limits{ min_pages: 2, max_pages: 2 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds a suffix automaton for symbolized document blocks and checks streaming substring membership.
+const trans_base: u32 = 0;
+const links_base: u32 = 98304;
+const lengths_base: u32 = 110592;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut document: i32 = 0;
+  loop {
+    if (!(document < 26)) { break };
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 24576)) { break };
+      scratch_cell(trans_base, i).* = 0;
+      i = i + 1;
+    };
+    scratch_cell(links_base, 1).* = 0;
+    scratch_cell(lengths_base, 1).* = 0;
+    local mut used: i32 = 2;
+    local mut last: i32 = 1;
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 1440)) { break };
+      local mut symbol: i32 = (pos * 31 + (pos / 13) * 19 + document * (pos % 37)) % 8;
+      local mut fresh: i32 = used;
+      used = used + 1;
+      scratch_cell(lengths_base, fresh).* = scratch_cell(lengths_base, last).* + 1;
+      local mut cursor: i32 = last;
+      local mut updating: i32 = 1;
+      loop {
+        if (!(cursor > 0 && updating > 0)) { break };
+        local mut edge: i32 = 8 * cursor + symbol;
+        if (scratch_cell(trans_base, edge).* == 0) {
+          scratch_cell(trans_base, edge).* = fresh;
+          cursor = scratch_cell(links_base, cursor).*;
+        } else {
+          updating = 0;
+        };
+      };
+      if (cursor == 0) {
+        scratch_cell(links_base, fresh).* = 1;
+      } else {
+        local mut target: i32 = scratch_cell(trans_base, 8 * cursor + symbol).*;
+        if (scratch_cell(lengths_base, cursor).* + 1 == scratch_cell(lengths_base, target).*) {
+          scratch_cell(links_base, fresh).* = target;
+        } else {
+          local mut copy: i32 = used;
+          used = used + 1;
+          scratch_cell(lengths_base, copy).* = scratch_cell(lengths_base, cursor).* + 1;
+          scratch_cell(links_base, copy).* = scratch_cell(links_base, target).*;
+          i = 0;
+          loop {
+            if (!(i < 8)) { break };
+            scratch_cell(trans_base, 8 * copy + i).* = scratch_cell(trans_base, 8 * target + i).*;
+            i = i + 1;
+          };
+          updating = 1;
+          loop {
+            if (!(cursor > 0 && updating > 0)) { break };
+            local mut edge: i32 = 8 * cursor + symbol;
+            if (scratch_cell(trans_base, edge).* == target) {
+              scratch_cell(trans_base, edge).* = copy;
+              cursor = scratch_cell(links_base, cursor).*;
+            } else {
+              updating = 0;
+            };
+          };
+          scratch_cell(links_base, target).* = copy;
+          scratch_cell(links_base, fresh).* = copy;
+        };
+      };
+      last = fresh;
+      pos = pos + 1;
+    };
+    local mut query_id: i32 = 0;
+    loop {
+      if (!(query_id < 512)) { break };
+      local mut origin: i32 = (query_id * 71 + document * 29) % 1384;
+      local mut size: i32 = 3 + (query_id * 31 + document * 21) % 53;
+      local mut state: i32 = 1;
+      local mut matched: i32 = 0;
+      loop {
+        if (!(matched < size && state > 0)) { break };
+        pos = origin + matched;
+        local mut symbol: i32 = (pos * 31 + (pos / 13) * 19 + document * (pos % 37)) % 8;
+        if (query_id % 3 == 0 && matched == size / 2) {
+          symbol = (symbol + 3) % 8;
+        };
+        state = scratch_cell(trans_base, 8 * state + symbol).*;
+        if (state > 0) {
+          matched = matched + 1;
+        };
+      };
+      digest = mix(digest, matched);
+      query_id = query_id + 1;
+    };
+    document = document + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

@@ -1,0 +1,33 @@
+{
+  "name": "associative-cache-writeback-onyx",
+  "description": "Replays tiled memory traffic through a four-way write-back cache with per-set tree pseudo-LRU.",
+  "category": "Cross-Compiler Suites",
+  "language": "Onyx",
+  "compiler": "onyx v2611-beta",
+  "backend_family": "onyx-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "onyx-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "associative-cache-writeback",
+  "complexity": "medium",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.onyx",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9830096"
+  ],
+  "license": "MIT"
+}

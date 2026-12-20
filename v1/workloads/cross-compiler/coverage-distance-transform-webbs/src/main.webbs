@@ -1,0 +1,150 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Computes exact nearest-hub squared distances with separable one-dimensional lower envelopes.
+base_map: ptr i32 = 0
+horizontal: ptr i32 = 3072
+result_map: ptr i32 = 6144
+ridge: ptr i32 = 9216
+boundary: ptr i32 = 9280
+benchmark: fn () i32 {
+  digest: i32 = 0
+  district: i32 = 0
+  x: i32 = 0
+  axis: i32 = 0
+  lines: i32 = 0
+  span: i32 = 0
+  stride: i32 = 0
+  line_id: i32 = 0
+  origin: i32 = 0
+  size: i32 = 0
+  pos: i32 = 0
+  p: i32 = 0
+  current: i32 = 0
+  start_at: i32 = 0
+  searching: i32 = 0
+  prior: i32 = 0
+  q: i32 = 0
+  previous: i32 = 0
+  numerator: i32 = 0
+  denominator: i32 = 0
+  v: i32 = 0
+  next_id: i32 = 0
+  choosing: i32 = 0
+  source_id: i32 = 0
+  delta: i32 = 0
+  digest = 17
+  district = 0
+  loop {
+    if ((district < 22) == 0) break
+    x = 0
+    loop {
+      if ((x < 3072) == 0) break
+      base_map[x] = 16384
+      if ((x * 97 + (x / 29) * 43 + 17 * district) % 199 < 4) {
+        base_map[x] = 0
+      }
+      x = x + 1
+    }
+    axis = 0
+    loop {
+      if ((axis < 2) == 0) break
+      lines = 48
+      span = 64
+      stride = 1
+      if (axis == 1) {
+        lines = 64
+        span = 48
+        stride = 64
+      }
+      line_id = 0
+      loop {
+        if ((line_id < lines) == 0) break
+        origin = line_id * 64
+        if (axis == 1) {
+          origin = line_id
+        }
+        size = 1
+        ridge[0] = 0
+        boundary[0] = -16384
+        pos = 1
+        loop {
+          if ((pos < span) == 0) break
+          p = origin + pos * stride
+          current = base_map[p]
+          if (axis == 1) {
+            current = horizontal[p]
+          }
+          start_at = 0
+          searching = 1
+          loop {
+            if ((searching > 0) == 0) break
+            prior = ridge[size - 1]
+            q = origin + prior * stride
+            previous = base_map[q]
+            if (axis == 1) {
+              previous = horizontal[q]
+            }
+            numerator = current + pos * pos - previous - prior * prior
+            denominator = 2 * (pos - prior)
+            start_at = numerator / denominator
+            if (numerator > 0 and numerator % denominator > 0) {
+              start_at = start_at + 1
+            }
+            if (start_at > boundary[size - 1]) {
+              searching = 0
+            } else {
+              size = size - 1
+            }
+          }
+          ridge[size] = pos
+          boundary[size] = start_at
+          size = size + 1
+          pos = pos + 1
+        }
+        v = 0
+        pos = 0
+        loop {
+          if ((pos < span) == 0) break
+          next_id = v + 1
+          choosing = 1
+          loop {
+            if ((next_id < size and choosing > 0) == 0) break
+            if (boundary[next_id] <= pos) {
+              v = next_id
+              next_id = next_id + 1
+            } else {
+              choosing = 0
+            }
+          }
+          source_id = ridge[v]
+          delta = pos - source_id
+          q = origin + source_id * stride
+          p = origin + pos * stride
+          if (axis == 0) {
+            horizontal[p] = base_map[q] + delta * delta
+          } else {
+            result_map[p] = horizontal[q] + delta * delta
+          }
+          pos = pos + 1
+        }
+        line_id = line_id + 1
+      }
+      axis = axis + 1
+    }
+    x = 0
+    loop {
+      if ((x < 3072) == 0) break
+      digest = mix(digest, result_map[x])
+      x = x + 1
+    }
+    district = district + 1
+  }
+  return digest
+}
+
+export benchmark

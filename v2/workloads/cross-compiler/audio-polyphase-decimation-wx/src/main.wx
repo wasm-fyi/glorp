@@ -1,0 +1,83 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Decimates multi-channel recording segments with an integer polyphase FIR and a soft output limiter.
+const signal_block_base: u32 = 0;
+const filter_tap_base: u32 = 16512;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut track: i32 = 0;
+  loop {
+    if (!(track < 30)) { break };
+    local mut slot: i32 = 0;
+    loop {
+      if (!(slot < 32)) { break };
+      local mut distance: i32 = slot;
+      if (slot >= 16) {
+        distance = 31 - slot;
+      };
+      local mut coefficient: i32 = distance * (distance + 1);
+      if (distance % 6 < 3 && distance < 12) {
+        coefficient = 0 - coefficient;
+      };
+      scratch_cell(filter_tap_base, slot).* = coefficient;
+      scratch_cell(signal_block_base, slot).* = 0;
+      slot = slot + 1;
+    };
+    local mut i: i32 = 0;
+    loop {
+      if (!(i < 4096)) { break };
+      local mut phase: i32 = (i * (31 + track % 11)) % 1024;
+      if (phase >= 512) {
+        phase = 1023 - phase;
+      };
+      local mut overtone: i32 = (i * (47 + track % 13) + (i / 79) * 17) % 576;
+      if (overtone >= 288) {
+        overtone = 575 - overtone;
+      };
+      scratch_cell(signal_block_base, i + 32).* = (phase - 256) * 31 + (overtone - 144) * 13 + (i * 157 + track * 13) % 89;
+      i = i + 1;
+    };
+    local mut current: i32 = 0;
+    loop {
+      if (!(current < 4096)) { break };
+      local mut phase: i32 = 0;
+      local mut filtered: i32 = 0;
+      loop {
+        if (!(phase < 4)) { break };
+        slot = phase;
+        local mut partial: i32 = 0;
+        loop {
+          if (!(slot < 32)) { break };
+          partial = partial + scratch_cell(filter_tap_base, slot).* * scratch_cell(signal_block_base, current + 32 - slot).*;
+          slot = slot + 4;
+        };
+        filtered = filtered + partial;
+        phase = phase + 1;
+      };
+      local mut sample: i32 = filtered / 256;
+      if (sample > 16000) {
+        local mut excess: i32 = sample - 16000;
+        sample = 16000 + excess / 4;
+      } else if (sample < -16000) {
+        local mut excess: i32 = sample + 16000;
+        sample = -16000 + excess / 4;
+      };
+      digest = mix(digest, sample + 65536);
+      current = current + 4;
+    };
+    track = track + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

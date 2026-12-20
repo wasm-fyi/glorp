@@ -1,0 +1,126 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds warehouse picking tours using nearest-neighbor seeding and bounded first-improvement two-opt.
+const coordinates_x_base: u32 = 0;
+const coordinates_y_base: u32 = 352;
+const distance_map_base: u32 = 704;
+const order_ids_base: u32 = 31680;
+const picked_base: u32 = 32032;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut wave: i32 = 0;
+  loop {
+    if (!(wave < 18)) { break };
+    local mut item: i32 = 0;
+    loop {
+      if (!(item < 88)) { break };
+      scratch_cell(coordinates_x_base, item).* = (item * 31 + (item / 9) * 71 + wave * 17) % 171;
+      scratch_cell(coordinates_y_base, item).* = (item * 19 + (item / 11) * 97 + wave * 31) % 147;
+      scratch_cell(picked_base, item).* = 0;
+      item = item + 1;
+    };
+    item = 0;
+    loop {
+      if (!(item < 88)) { break };
+      local mut other: i32 = 0;
+      loop {
+        if (!(other < 88)) { break };
+        local mut dx: i32 = scratch_cell(coordinates_x_base, item).* - scratch_cell(coordinates_x_base, other).*;
+        local mut dy: i32 = scratch_cell(coordinates_y_base, item).* - scratch_cell(coordinates_y_base, other).*;
+        if (dx < 0) {
+          dx = 0 - dx;
+        };
+        if (dy < 0) {
+          dy = 0 - dy;
+        };
+        scratch_cell(distance_map_base, item * 88 + other).* = dx + dy;
+        other = other + 1;
+      };
+      item = item + 1;
+    };
+    local mut current: i32 = 0;
+    scratch_cell(order_ids_base, 0).* = current;
+    scratch_cell(picked_base, current).* = 1;
+    local mut pos: i32 = 1;
+    loop {
+      if (!(pos < 88)) { break };
+      local mut selected: i32 = 0;
+      local mut best: i32 = 1000;
+      item = 0;
+      loop {
+        if (!(item < 88)) { break };
+        local mut distance: i32 = scratch_cell(distance_map_base, current * 88 + item).*;
+        if (scratch_cell(picked_base, item).* == 0 && distance < best) {
+          selected = item;
+          best = distance;
+        };
+        item = item + 1;
+      };
+      scratch_cell(order_ids_base, pos).* = selected;
+      scratch_cell(picked_base, selected).* = 1;
+      current = selected;
+      pos = pos + 1;
+    };
+    local mut iteration: i32 = 0;
+    local mut improving: i32 = 1;
+    loop {
+      if (!(iteration < 64 && improving > 0)) { break };
+      improving = 0;
+      local mut left: i32 = 0;
+      loop {
+        if (!(left < 86 && improving == 0)) { break };
+        local mut a: i32 = scratch_cell(order_ids_base, left).*;
+        local mut b: i32 = scratch_cell(order_ids_base, left + 1).*;
+        local mut right: i32 = left + 2;
+        loop {
+          if (!(right < 88 && improving == 0)) { break };
+          local mut c: i32 = scratch_cell(order_ids_base, right).*;
+          local mut d: i32 = scratch_cell(order_ids_base, (right + 1) % 88).*;
+          local mut old_cost: i32 = scratch_cell(distance_map_base, a * 88 + b).* + scratch_cell(distance_map_base, c * 88 + d).*;
+          local mut new_cost: i32 = scratch_cell(distance_map_base, a * 88 + c).* + scratch_cell(distance_map_base, b * 88 + d).*;
+          if (new_cost < old_cost) {
+            local mut lo: i32 = left + 1;
+            local mut hi: i32 = right;
+            loop {
+              if (!(lo < hi)) { break };
+              local mut swap: i32 = scratch_cell(order_ids_base, lo).*;
+              scratch_cell(order_ids_base, lo).* = scratch_cell(order_ids_base, hi).*;
+              scratch_cell(order_ids_base, hi).* = swap;
+              lo = lo + 1;
+              hi = hi - 1;
+            };
+            improving = 1;
+          };
+          right = right + 1;
+        };
+        left = left + 1;
+      };
+      iteration = iteration + 1;
+    };
+    pos = 0;
+    local mut total: i32 = 0;
+    loop {
+      if (!(pos < 88)) { break };
+      local mut a: i32 = scratch_cell(order_ids_base, pos).*;
+      local mut b: i32 = scratch_cell(order_ids_base, (pos + 1) % 88).*;
+      total = total + scratch_cell(distance_map_base, a * 88 + b).*;
+      digest = mix(digest, a);
+      pos = pos + 1;
+    };
+    digest = mix(digest, total);
+    wave = wave + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

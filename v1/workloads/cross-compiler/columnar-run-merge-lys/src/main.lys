@@ -1,0 +1,101 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Merges independently sorted log runs with a stable tournament tree and aggregates equal timestamp buckets.
+val run_key = bytes(16384 as u32)
+val run_amount = bytes(16384 as u32)
+val cursors = bytes(64 as u32)
+val winners = bytes(128 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var day = 0
+  loop {
+    if ((day < 24) == false) { break }
+    var run_id = 0
+    loop {
+      if ((run_id < 16) == false) { break }
+      var timestamp = (run_id * 19 + day * 13) % 59
+      var index = 0
+      loop {
+        if ((index < 256) == false) { break }
+        timestamp = timestamp + (run_id * 37 + index * 97 + day * 71 + (index / 19) * 13) % 9
+        var offset = run_id * 256 + index
+        i32.store(run_key.ptr as ref, timestamp, ((offset) * 4) as u32)
+        i32.store(run_amount.ptr as ref, (run_id * 19 + index * 23 + day * 17) % 101 + 1, ((offset) * 4) as u32)
+        index = index + 1
+        continue
+      }
+      i32.store(cursors.ptr as ref, 0, ((run_id) * 4) as u32)
+      i32.store(winners.ptr as ref, run_id, ((16 + run_id) * 4) as u32)
+      run_id = run_id + 1
+      continue
+    }
+    var node_id = 15
+    loop {
+      if ((node_id > 0) == false) { break }
+      var left = i32.load(winners.ptr as ref, ((2 * node_id) * 4) as u32)
+      var right = i32.load(winners.ptr as ref, ((2 * node_id + 1) * 4) as u32)
+      var candidate = right
+      if (i32.load(run_key.ptr as ref, ((256 * left) * 4) as u32) <= i32.load(run_key.ptr as ref, ((256 * right) * 4) as u32)) {
+        candidate = left
+      }
+      i32.store(winners.ptr as ref, candidate, ((node_id) * 4) as u32)
+      node_id = node_id - 1
+      continue
+    }
+    var last_key = 16384
+    var quantity = 0
+    var input_count = 0
+    loop {
+      if ((input_count < 4096) == false) { break }
+      run_id = i32.load(winners.ptr as ref, ((1) * 4) as u32)
+      var cursor = i32.load(cursors.ptr as ref, ((run_id) * 4) as u32)
+      var offset = run_id * 256 + cursor
+      var key = i32.load(run_key.ptr as ref, ((offset) * 4) as u32)
+      if (key != last_key) {
+        if (quantity > 0) {
+          digest = mix(digest, last_key)
+          digest = mix(digest, quantity)
+        }
+        last_key = key
+        quantity = 0
+      }
+      quantity = quantity + i32.load(run_amount.ptr as ref, ((offset) * 4) as u32)
+      digest = mix(digest, run_id)
+      i32.store(cursors.ptr as ref, cursor + 1, ((run_id) * 4) as u32)
+      node_id = (16 + run_id) / 2
+      loop {
+        if ((node_id > 0) == false) { break }
+        var left = i32.load(winners.ptr as ref, ((2 * node_id) * 4) as u32)
+        var right = i32.load(winners.ptr as ref, ((2 * node_id + 1) * 4) as u32)
+        var left_key = 16384
+        var right_key = 16384
+        var front = i32.load(cursors.ptr as ref, ((left) * 4) as u32)
+        if (front < 256) {
+          left_key = i32.load(run_key.ptr as ref, ((256 * left + front) * 4) as u32)
+        }
+        front = i32.load(cursors.ptr as ref, ((right) * 4) as u32)
+        if (front < 256) {
+          right_key = i32.load(run_key.ptr as ref, ((256 * right + front) * 4) as u32)
+        }
+        var candidate = right
+        if (left_key <= right_key) {
+          candidate = left
+        }
+        i32.store(winners.ptr as ref, candidate, ((node_id) * 4) as u32)
+        node_id = node_id / 2
+        continue
+      }
+      input_count = input_count + 1
+      continue
+    }
+    digest = mix(digest, last_key)
+    digest = mix(digest, quantity)
+    day = day + 1
+    continue
+  }
+  digest
+}

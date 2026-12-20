@@ -1,0 +1,37 @@
+{
+  "name": "warehouse-pick-route-grain",
+  "description": "Builds warehouse picking tours using nearest-neighbor seeding and bounded first-improvement two-opt.",
+  "category": "Cross-Compiler Suites",
+  "language": "Grain",
+  "compiler": "grain 0.7.3 + Binaryen 130",
+  "backend_family": "grain-binaryen",
+  "backend_kind": "binaryen",
+  "intermediate_representation": "binaryen-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "warehouse-pick-route",
+  "complexity": "medium",
+  "upstream": {
+    "name": "Grain standard library",
+    "version": "0.7.3",
+    "repository": "https://github.com/grain-lang/grain",
+    "license": "LGPL-3.0-or-later"
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "tail-call",
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.gr",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1308257"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

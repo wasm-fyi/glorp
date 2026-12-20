@@ -1,0 +1,137 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Packs sprite rectangles into texture pages by skyline search with rotation and contact-based tie-breaking.
+columns: ptr i32 = 0
+bounds: ptr i32 = 384
+benchmark: fn () i32 {
+  digest: i32 = 0
+  atlas: i32 = 0
+  x: i32 = 0
+  page: i32 = 0
+  sprite: i32 = 0
+  natural_w: i32 = 0
+  natural_h: i32 = 0
+  winner_page: i32 = 0
+  winner_x: i32 = 0
+  winner_y: i32 = 0
+  winner_w: i32 = 0
+  winner_h: i32 = 0
+  best: i32 = 0
+  contact: i32 = 0
+  rotate: i32 = 0
+  width: i32 = 0
+  height: i32 = 0
+  base: i32 = 0
+  y: i32 = 0
+  sum: i32 = 0
+  col: i32 = 0
+  level: i32 = 0
+  top: i32 = 0
+  gap: i32 = 0
+  digest = 17
+  atlas = 0
+  loop {
+    if ((atlas < 12) == 0) break
+    x = 0
+    loop {
+      if ((x < 384) == 0) break
+      columns[x] = 0
+      x = x + 1
+    }
+    page = 0
+    loop {
+      if ((page < 4) == 0) break
+      bounds[page] = 0
+      page = page + 1
+    }
+    sprite = 0
+    loop {
+      if ((sprite < 120) == 0) break
+      natural_w = 5 + (sprite * 71 + (sprite / 9) * 19 + atlas * 31) % 29
+      natural_h = 4 + (sprite * 31 + (sprite / 11) * 47 + atlas * 17) % 31
+      winner_page = 4
+      winner_x = 0
+      winner_y = 0
+      winner_w = 0
+      winner_h = 0
+      best = 999999
+      contact = 999999
+      page = 0
+      loop {
+        if ((page < 4) == 0) break
+        rotate = 0
+        loop {
+          if ((rotate < 2) == 0) break
+          width = natural_w
+          height = natural_h
+          if (rotate == 1) {
+            width = natural_h
+            height = natural_w
+          }
+          x = 0
+          loop {
+            if ((x + width <= 96) == 0) break
+            base = page * 96 + x
+            y = 0
+            sum = 0
+            col = 0
+            loop {
+              if ((col < width) == 0) break
+              level = columns[base + col]
+              if (level > y) {
+                y = level
+              }
+              sum = sum + level
+              col = col + 1
+            }
+            top = y + height
+            gap = width * y - sum
+            if (top <= 384 and (top < best or (top == best and gap < contact))) {
+              best = top
+              contact = gap
+              winner_page = page
+              winner_x = x
+              winner_y = y
+              winner_w = width
+              winner_h = height
+            }
+            x = x + 4
+          }
+          rotate = rotate + 1
+        }
+        page = page + 1
+      }
+      digest = mix(digest, winner_page)
+      if (winner_page < 4) {
+        digest = mix(digest, winner_x)
+        digest = mix(digest, winner_y)
+        digest = mix(digest, winner_w * 64 + winner_h)
+        col = 0
+        loop {
+          if ((col < winner_w) == 0) break
+          columns[winner_page * 96 + winner_x + col] = best
+          col = col + 1
+        }
+        if (best > bounds[winner_page]) {
+          bounds[winner_page] = best
+        }
+      }
+      sprite = sprite + 1
+    }
+    page = 0
+    loop {
+      if ((page < 4) == 0) break
+      digest = mix(digest, bounds[page])
+      page = page + 1
+    }
+    atlas = atlas + 1
+  }
+  return digest
+}
+
+export benchmark

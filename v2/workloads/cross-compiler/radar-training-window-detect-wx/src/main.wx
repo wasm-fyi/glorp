@@ -1,0 +1,81 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Scans phased-array range spectra with rolling guard-cell CFAR estimates and local peak consolidation.
+const spectral_base: u32 = 0;
+const prefix_sum_base: u32 = 2304;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut sweep: i32 = 0;
+  loop {
+    if (!(sweep < 32)) { break };
+    local mut beam: i32 = 0;
+    loop {
+      if (!(beam < 70)) { break };
+      scratch_cell(prefix_sum_base, 0).* = 0;
+      local mut bucket: i32 = 0;
+      loop {
+        if (!(bucket < 576)) { break };
+        local mut energy: i32 = 12 + (bucket * 131 + beam * 71 + (bucket / 17) * sweep * 13) % 83;
+        local mut peak: i32 = (beam * 29 + sweep * 43) % 539 + 15;
+        local mut offset: i32 = bucket - peak;
+        if (offset < 0) {
+          offset = 0 - offset;
+        };
+        if (offset < 8) {
+          energy = energy + 340 - offset * 26;
+        };
+        if ((bucket * 19 + beam * 17 + sweep * 13) % 113 < 3) {
+          energy = energy + 72;
+        };
+        scratch_cell(spectral_base, bucket).* = energy;
+        scratch_cell(prefix_sum_base, bucket + 1).* = scratch_cell(prefix_sum_base, bucket).* + energy;
+        bucket = bucket + 1;
+      };
+      bucket = 15;
+      local mut in_cluster: i32 = 0;
+      local mut cluster_peak: i32 = 0;
+      local mut cluster_energy: i32 = 0;
+      loop {
+        if (!(bucket < 561)) { break };
+        local mut window_sum: i32 = scratch_cell(prefix_sum_base, bucket - 2).* - scratch_cell(prefix_sum_base, bucket - 15).*;
+        window_sum = window_sum + scratch_cell(prefix_sum_base, bucket + 16).* - scratch_cell(prefix_sum_base, bucket + 3).*;
+        local mut energy: i32 = scratch_cell(spectral_base, bucket).*;
+        local mut signal_bin: i32 = 0;
+        if (energy * 26 > window_sum * 3) {
+          signal_bin = 1;
+          if (in_cluster == 0 || energy > cluster_energy) {
+            cluster_peak = bucket;
+            cluster_energy = energy;
+          };
+          in_cluster = 1;
+        };
+        if (signal_bin == 0 && in_cluster == 1) {
+          digest = mix(digest, cluster_peak);
+          digest = mix(digest, cluster_energy);
+          in_cluster = 0;
+        };
+        bucket = bucket + 1;
+      };
+      if (in_cluster == 1) {
+        digest = mix(digest, cluster_peak);
+        digest = mix(digest, cluster_energy);
+      };
+      digest = mix(digest, beam);
+      beam = beam + 1;
+    };
+    sweep = sweep + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

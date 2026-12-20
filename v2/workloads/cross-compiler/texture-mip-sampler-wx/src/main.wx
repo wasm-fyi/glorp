@@ -1,0 +1,96 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds two image mip levels and evaluates subpixel bilinear samples along deterministic camera paths.
+const texels_base: u32 = 0;
+const mip_one_base: u32 = 16384;
+const mip_two_base: u32 = 20480;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut mip_case: i32 = 0;
+  loop {
+    if (!(mip_case < 28)) { break };
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 4096)) { break };
+      local mut x: i32 = pos % 64;
+      local mut y: i32 = pos / 64;
+      scratch_cell(texels_base, pos).* = (x * 73 + y * 43 + mip_case * 29 + (x / 9) * (y / 5) * 67) % 256;
+      pos = pos + 1;
+    };
+    pos = 0;
+    loop {
+      if (!(pos < 1024)) { break };
+      local mut base: i32 = (pos / 32) * 128 + (pos % 32) * 2;
+      scratch_cell(mip_one_base, pos).* = (scratch_cell(texels_base, base).* + scratch_cell(texels_base, base + 1).* + scratch_cell(texels_base, base + 64).* + scratch_cell(texels_base, base + 65).* + 2) / 4;
+      pos = pos + 1;
+    };
+    pos = 0;
+    loop {
+      if (!(pos < 256)) { break };
+      local mut base: i32 = (pos / 16) * 64 + (pos % 16) * 2;
+      scratch_cell(mip_two_base, pos).* = (scratch_cell(mip_one_base, base).* + scratch_cell(mip_one_base, base + 1).* + scratch_cell(mip_one_base, base + 32).* + scratch_cell(mip_one_base, base + 33).* + 2) / 4;
+      pos = pos + 1;
+    };
+    local mut sample: i32 = 0;
+    loop {
+      if (!(sample < 8192)) { break };
+      local mut x_fp: i32 = (sample * (97 + mip_case % 11) + (sample / 37) * 71 + mip_case * 19) % 4096;
+      local mut y_fp: i32 = (sample * (59 + mip_case % 17) + (sample / 23) * 131 + mip_case * 37) % 4096;
+      local mut level: i32 = (sample * 13 + mip_case * 7 + (sample / 89) * 31) % 3;
+      local mut band: i32 = 64;
+      if (level == 1) {
+        band = 32;
+      } else if (level == 2) {
+        band = 16;
+      };
+      local mut scale: i32 = 64 / band;
+      x_fp = x_fp / scale;
+      y_fp = y_fp / scale;
+      local mut x: i32 = x_fp / 64;
+      local mut y: i32 = y_fp / 64;
+      local mut xf: i32 = x_fp % 64;
+      local mut yf: i32 = y_fp % 64;
+      local mut r: i32 = (x + 1) % band;
+      local mut b: i32 = (y + 1) % band;
+      local mut a00: i32 = 0;
+      local mut a01: i32 = 0;
+      local mut a10: i32 = 0;
+      local mut a11: i32 = 0;
+      if (level == 0) {
+        a00 = scratch_cell(texels_base, y * band + x).*;
+        a01 = scratch_cell(texels_base, y * band + r).*;
+        a10 = scratch_cell(texels_base, b * band + x).*;
+        a11 = scratch_cell(texels_base, b * band + r).*;
+      } else if (level == 1) {
+        a00 = scratch_cell(mip_one_base, y * band + x).*;
+        a01 = scratch_cell(mip_one_base, y * band + r).*;
+        a10 = scratch_cell(mip_one_base, b * band + x).*;
+        a11 = scratch_cell(mip_one_base, b * band + r).*;
+      } else {
+        a00 = scratch_cell(mip_two_base, y * band + x).*;
+        a01 = scratch_cell(mip_two_base, y * band + r).*;
+        a10 = scratch_cell(mip_two_base, b * band + x).*;
+        a11 = scratch_cell(mip_two_base, b * band + r).*;
+      };
+      local mut top: i32 = a00 * (64 - xf) + a01 * xf;
+      local mut bottom: i32 = a10 * (64 - xf) + a11 * xf;
+      local mut value: i32 = (top * (64 - yf) + bottom * yf + 2048) / 4096;
+      digest = mix(digest, value);
+      sample = sample + 1;
+    };
+    mip_case = mip_case + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

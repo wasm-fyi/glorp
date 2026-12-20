@@ -1,0 +1,103 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Merges independently sorted log runs with a stable tournament tree and aggregates equal timestamp buckets.
+const run_key_base: u32 = 0;
+const run_amount_base: u32 = 16384;
+const cursors_base: u32 = 32768;
+const winners_base: u32 = 32832;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut day: i32 = 0;
+  loop {
+    if (!(day < 24)) { break };
+    local mut run_id: i32 = 0;
+    loop {
+      if (!(run_id < 16)) { break };
+      local mut timestamp: i32 = (run_id * 19 + day * 13) % 59;
+      local mut index: i32 = 0;
+      loop {
+        if (!(index < 256)) { break };
+        timestamp = timestamp + (run_id * 37 + index * 97 + day * 71 + (index / 19) * 13) % 9;
+        local mut offset: i32 = run_id * 256 + index;
+        scratch_cell(run_key_base, offset).* = timestamp;
+        scratch_cell(run_amount_base, offset).* = (run_id * 19 + index * 23 + day * 17) % 101 + 1;
+        index = index + 1;
+      };
+      scratch_cell(cursors_base, run_id).* = 0;
+      scratch_cell(winners_base, 16 + run_id).* = run_id;
+      run_id = run_id + 1;
+    };
+    local mut node_id: i32 = 15;
+    loop {
+      if (!(node_id > 0)) { break };
+      local mut left: i32 = scratch_cell(winners_base, 2 * node_id).*;
+      local mut right: i32 = scratch_cell(winners_base, 2 * node_id + 1).*;
+      local mut candidate: i32 = right;
+      if (scratch_cell(run_key_base, 256 * left).* <= scratch_cell(run_key_base, 256 * right).*) {
+        candidate = left;
+      };
+      scratch_cell(winners_base, node_id).* = candidate;
+      node_id = node_id - 1;
+    };
+    local mut last_key: i32 = 16384;
+    local mut quantity: i32 = 0;
+    local mut input_count: i32 = 0;
+    loop {
+      if (!(input_count < 4096)) { break };
+      run_id = scratch_cell(winners_base, 1).*;
+      local mut cursor: i32 = scratch_cell(cursors_base, run_id).*;
+      local mut offset: i32 = run_id * 256 + cursor;
+      local mut key: i32 = scratch_cell(run_key_base, offset).*;
+      if (key != last_key) {
+        if (quantity > 0) {
+          digest = mix(digest, last_key);
+          digest = mix(digest, quantity);
+        };
+        last_key = key;
+        quantity = 0;
+      };
+      quantity = quantity + scratch_cell(run_amount_base, offset).*;
+      digest = mix(digest, run_id);
+      scratch_cell(cursors_base, run_id).* = cursor + 1;
+      node_id = (16 + run_id) / 2;
+      loop {
+        if (!(node_id > 0)) { break };
+        local mut left: i32 = scratch_cell(winners_base, 2 * node_id).*;
+        local mut right: i32 = scratch_cell(winners_base, 2 * node_id + 1).*;
+        local mut left_key: i32 = 16384;
+        local mut right_key: i32 = 16384;
+        local mut front: i32 = scratch_cell(cursors_base, left).*;
+        if (front < 256) {
+          left_key = scratch_cell(run_key_base, 256 * left + front).*;
+        };
+        front = scratch_cell(cursors_base, right).*;
+        if (front < 256) {
+          right_key = scratch_cell(run_key_base, 256 * right + front).*;
+        };
+        local mut candidate: i32 = right;
+        if (left_key <= right_key) {
+          candidate = left;
+        };
+        scratch_cell(winners_base, node_id).* = candidate;
+        node_id = node_id / 2;
+      };
+      input_count = input_count + 1;
+    };
+    digest = mix(digest, last_key);
+    digest = mix(digest, quantity);
+    day = day + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

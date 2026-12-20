@@ -1,0 +1,146 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds warehouse picking tours using nearest-neighbor seeding and bounded first-improvement two-opt.
+coordinates_x: ptr i32 = 0
+coordinates_y: ptr i32 = 88
+distance_map: ptr i32 = 176
+order_ids: ptr i32 = 7920
+picked: ptr i32 = 8008
+benchmark: fn () i32 {
+  digest: i32 = 0
+  wave: i32 = 0
+  item: i32 = 0
+  other: i32 = 0
+  dx: i32 = 0
+  dy: i32 = 0
+  current: i32 = 0
+  pos: i32 = 0
+  selected: i32 = 0
+  best: i32 = 0
+  distance: i32 = 0
+  iteration: i32 = 0
+  improving: i32 = 0
+  left: i32 = 0
+  a: i32 = 0
+  b: i32 = 0
+  right: i32 = 0
+  c: i32 = 0
+  d: i32 = 0
+  old_cost: i32 = 0
+  new_cost: i32 = 0
+  lo: i32 = 0
+  hi: i32 = 0
+  swap: i32 = 0
+  total: i32 = 0
+  digest = 17
+  wave = 0
+  loop {
+    if ((wave < 18) == 0) break
+    item = 0
+    loop {
+      if ((item < 88) == 0) break
+      coordinates_x[item] = (item * 31 + (item / 9) * 71 + wave * 17) % 171
+      coordinates_y[item] = (item * 19 + (item / 11) * 97 + wave * 31) % 147
+      picked[item] = 0
+      item = item + 1
+    }
+    item = 0
+    loop {
+      if ((item < 88) == 0) break
+      other = 0
+      loop {
+        if ((other < 88) == 0) break
+        dx = coordinates_x[item] - coordinates_x[other]
+        dy = coordinates_y[item] - coordinates_y[other]
+        if (dx < 0) {
+          dx = 0 - dx
+        }
+        if (dy < 0) {
+          dy = 0 - dy
+        }
+        distance_map[item * 88 + other] = dx + dy
+        other = other + 1
+      }
+      item = item + 1
+    }
+    current = 0
+    order_ids[0] = current
+    picked[current] = 1
+    pos = 1
+    loop {
+      if ((pos < 88) == 0) break
+      selected = 0
+      best = 1000
+      item = 0
+      loop {
+        if ((item < 88) == 0) break
+        distance = distance_map[current * 88 + item]
+        if (picked[item] == 0 and distance < best) {
+          selected = item
+          best = distance
+        }
+        item = item + 1
+      }
+      order_ids[pos] = selected
+      picked[selected] = 1
+      current = selected
+      pos = pos + 1
+    }
+    iteration = 0
+    improving = 1
+    loop {
+      if ((iteration < 64 and improving > 0) == 0) break
+      improving = 0
+      left = 0
+      loop {
+        if ((left < 86 and improving == 0) == 0) break
+        a = order_ids[left]
+        b = order_ids[left + 1]
+        right = left + 2
+        loop {
+          if ((right < 88 and improving == 0) == 0) break
+          c = order_ids[right]
+          d = order_ids[(right + 1) % 88]
+          old_cost = distance_map[a * 88 + b] + distance_map[c * 88 + d]
+          new_cost = distance_map[a * 88 + c] + distance_map[b * 88 + d]
+          if (new_cost < old_cost) {
+            lo = left + 1
+            hi = right
+            loop {
+              if ((lo < hi) == 0) break
+              swap = order_ids[lo]
+              order_ids[lo] = order_ids[hi]
+              order_ids[hi] = swap
+              lo = lo + 1
+              hi = hi - 1
+            }
+            improving = 1
+          }
+          right = right + 1
+        }
+        left = left + 1
+      }
+      iteration = iteration + 1
+    }
+    pos = 0
+    total = 0
+    loop {
+      if ((pos < 88) == 0) break
+      a = order_ids[pos]
+      b = order_ids[(pos + 1) % 88]
+      total = total + distance_map[a * 88 + b]
+      digest = mix(digest, a)
+      pos = pos + 1
+    }
+    digest = mix(digest, total)
+    wave = wave + 1
+  }
+  return digest
+}
+
+export benchmark

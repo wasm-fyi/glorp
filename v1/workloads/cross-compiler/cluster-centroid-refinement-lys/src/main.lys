@@ -1,0 +1,118 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Refines three-dimensional point clusters with fixed-point Lloyd iterations and stable empty-cluster handling.
+val coordinates_x = bytes(4096 as u32)
+val coordinates_y = bytes(4096 as u32)
+val coordinates_z = bytes(4096 as u32)
+val centroid_x = bytes(48 as u32)
+val centroid_y = bytes(48 as u32)
+val centroid_z = bytes(48 as u32)
+val accum_x = bytes(48 as u32)
+val accum_y = bytes(48 as u32)
+val accum_z = bytes(48 as u32)
+val cluster_count = bytes(48 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var survey = 0
+  loop {
+    if ((survey < 22) == false) { break }
+    var point = 0
+    loop {
+      if ((point < 1024) == false) { break }
+      var motif = (point * 113 + survey * 17) % 12
+      i32.store(coordinates_x.ptr as ref, motif * 31 + (point * 97 + (point / 17) * 71 + survey * 13) % 97, ((point) * 4) as u32)
+      i32.store(coordinates_y.ptr as ref, motif * 23 + (point * 113 + (point / 13) * 31 + survey * 37) % 113, ((point) * 4) as u32)
+      i32.store(coordinates_z.ptr as ref, (motif * 29 + (point / 31) * 17) % 200 + (point * 29 + survey * 31) % 107, ((point) * 4) as u32)
+      point = point + 1
+      continue
+    }
+    var cluster = 0
+    loop {
+      if ((cluster < 12) == false) { break }
+      point = (cluster * 59 + survey * 11) % 1024
+      i32.store(centroid_x.ptr as ref, i32.load(coordinates_x.ptr as ref, ((point) * 4) as u32), ((cluster) * 4) as u32)
+      i32.store(centroid_y.ptr as ref, i32.load(coordinates_y.ptr as ref, ((point) * 4) as u32), ((cluster) * 4) as u32)
+      i32.store(centroid_z.ptr as ref, i32.load(coordinates_z.ptr as ref, ((point) * 4) as u32), ((cluster) * 4) as u32)
+      cluster = cluster + 1
+      continue
+    }
+    var iteration = 0
+    loop {
+      if ((iteration < 14) == false) { break }
+      cluster = 0
+      loop {
+        if ((cluster < 12) == false) { break }
+        i32.store(accum_x.ptr as ref, 0, ((cluster) * 4) as u32)
+        i32.store(accum_y.ptr as ref, 0, ((cluster) * 4) as u32)
+        i32.store(accum_z.ptr as ref, 0, ((cluster) * 4) as u32)
+        i32.store(cluster_count.ptr as ref, 0, ((cluster) * 4) as u32)
+        cluster = cluster + 1
+        continue
+      }
+      var residual = 0
+      point = 0
+      loop {
+        if ((point < 1024) == false) { break }
+        var x = i32.load(coordinates_x.ptr as ref, ((point) * 4) as u32)
+        var y = i32.load(coordinates_y.ptr as ref, ((point) * 4) as u32)
+        var z = i32.load(coordinates_z.ptr as ref, ((point) * 4) as u32)
+        var best = 1000000
+        var winner = 0
+        cluster = 0
+        loop {
+          if ((cluster < 12) == false) { break }
+          var dx = x - i32.load(centroid_x.ptr as ref, ((cluster) * 4) as u32)
+          var dy = y - i32.load(centroid_y.ptr as ref, ((cluster) * 4) as u32)
+          var dz = z - i32.load(centroid_z.ptr as ref, ((cluster) * 4) as u32)
+          var distance = dx * dx + dy * dy + dz * dz
+          if (distance < best) {
+            best = distance
+            winner = cluster
+          }
+          cluster = cluster + 1
+          continue
+        }
+        i32.store(accum_x.ptr as ref, i32.load(accum_x.ptr as ref, ((winner) * 4) as u32) + x, ((winner) * 4) as u32)
+        i32.store(accum_y.ptr as ref, i32.load(accum_y.ptr as ref, ((winner) * 4) as u32) + y, ((winner) * 4) as u32)
+        i32.store(accum_z.ptr as ref, i32.load(accum_z.ptr as ref, ((winner) * 4) as u32) + z, ((winner) * 4) as u32)
+        i32.store(cluster_count.ptr as ref, i32.load(cluster_count.ptr as ref, ((winner) * 4) as u32) + 1, ((winner) * 4) as u32)
+        residual = residual + best
+        point = point + 1
+        continue
+      }
+      cluster = 0
+      loop {
+        if ((cluster < 12) == false) { break }
+        var count = i32.load(cluster_count.ptr as ref, ((cluster) * 4) as u32)
+        if (count > 0) {
+          var x_sum = i32.load(accum_x.ptr as ref, ((cluster) * 4) as u32)
+          var y_sum = i32.load(accum_y.ptr as ref, ((cluster) * 4) as u32)
+          var z_sum = i32.load(accum_z.ptr as ref, ((cluster) * 4) as u32)
+          i32.store(centroid_x.ptr as ref, x_sum / count, ((cluster) * 4) as u32)
+          i32.store(centroid_y.ptr as ref, y_sum / count, ((cluster) * 4) as u32)
+          i32.store(centroid_z.ptr as ref, z_sum / count, ((cluster) * 4) as u32)
+        }
+        cluster = cluster + 1
+        continue
+      }
+      digest = mix(digest, residual)
+      iteration = iteration + 1
+      continue
+    }
+    cluster = 0
+    loop {
+      if ((cluster < 12) == false) { break }
+      digest = mix(digest, i32.load(centroid_x.ptr as ref, ((cluster) * 4) as u32) * 11 + i32.load(centroid_y.ptr as ref, ((cluster) * 4) as u32) * 17 + i32.load(centroid_z.ptr as ref, ((cluster) * 4) as u32) * 23)
+      digest = mix(digest, i32.load(cluster_count.ptr as ref, ((cluster) * 4) as u32))
+      cluster = cluster + 1
+      continue
+    }
+    survey = survey + 1
+    continue
+  }
+  digest
+}

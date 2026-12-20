@@ -1,0 +1,108 @@
+export const memory: Memory = { initial: 1 };
+
+// Fold benchmark outputs in the same order as the independent model.
+function mix(digest: i32, value: i32): i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds warehouse picking tours using nearest-neighbor seeding and bounded first-improvement two-opt.
+const coordinates_x: i32[] = 0;
+const coordinates_y: i32[] = 352;
+const distance_map: i32[] = 704;
+const order_ids: i32[] = 31680;
+const picked: i32[] = 32032;
+export function benchmark(): i32 {
+  let digest: i32 = 17;
+  let wave: i32 = 0;
+  while (wave < 18) {
+    let item: i32 = 0;
+    while (item < 88) {
+      coordinates_x[item] = (item * 31 + (item / 9) * 71 + wave * 17) % 171;
+      coordinates_y[item] = (item * 19 + (item / 11) * 97 + wave * 31) % 147;
+      picked[item] = 0;
+      item = item + 1;
+    }
+    item = 0;
+    while (item < 88) {
+      let other: i32 = 0;
+      while (other < 88) {
+        let dx: i32 = coordinates_x[item] - coordinates_x[other];
+        let dy: i32 = coordinates_y[item] - coordinates_y[other];
+        if (dx < 0) {
+          dx = 0 - dx;
+        }
+        if (dy < 0) {
+          dy = 0 - dy;
+        }
+        distance_map[item * 88 + other] = dx + dy;
+        other = other + 1;
+      }
+      item = item + 1;
+    }
+    let current: i32 = 0;
+    order_ids[0] = current;
+    picked[current] = 1;
+    let pos: i32 = 1;
+    while (pos < 88) {
+      let selected: i32 = 0;
+      let best: i32 = 1000;
+      item = 0;
+      while (item < 88) {
+        let distance: i32 = distance_map[current * 88 + item];
+        if (picked[item] == 0 && distance < best) {
+          selected = item;
+          best = distance;
+        }
+        item = item + 1;
+      }
+      order_ids[pos] = selected;
+      picked[selected] = 1;
+      current = selected;
+      pos = pos + 1;
+    }
+    let iteration: i32 = 0;
+    let improving: i32 = 1;
+    while (iteration < 64 && improving > 0) {
+      improving = 0;
+      let left: i32 = 0;
+      while (left < 86 && improving == 0) {
+        let a: i32 = order_ids[left];
+        let b: i32 = order_ids[left + 1];
+        let right: i32 = left + 2;
+        while (right < 88 && improving == 0) {
+          let c: i32 = order_ids[right];
+          let d: i32 = order_ids[(right + 1) % 88];
+          let old_cost: i32 = distance_map[a * 88 + b] + distance_map[c * 88 + d];
+          let new_cost: i32 = distance_map[a * 88 + c] + distance_map[b * 88 + d];
+          if (new_cost < old_cost) {
+            let lo: i32 = left + 1;
+            let hi: i32 = right;
+            while (lo < hi) {
+              let swap: i32 = order_ids[lo];
+              order_ids[lo] = order_ids[hi];
+              order_ids[hi] = swap;
+              lo = lo + 1;
+              hi = hi - 1;
+            }
+            improving = 1;
+          }
+          right = right + 1;
+        }
+        left = left + 1;
+      }
+      iteration = iteration + 1;
+    }
+    pos = 0;
+    let total: i32 = 0;
+    while (pos < 88) {
+      let a: i32 = order_ids[pos];
+      let b: i32 = order_ids[(pos + 1) % 88];
+      total = total + distance_map[a * 88 + b];
+      digest = mix(digest, a);
+      pos = pos + 1;
+    }
+    digest = mix(digest, total);
+    wave = wave + 1;
+  }
+  return digest;
+}

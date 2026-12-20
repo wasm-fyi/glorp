@@ -1,0 +1,76 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Joins observations across timestamp streams with a sliding keyed window and independent value sums.
+let timestamps = Array.make(3072, 0)
+let codes = Array.make(3072, 0)
+let amounts = Array.make(3072, 0)
+let active = Array.make(96, 0)
+let total_value = Array.make(96, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut scenario = 0
+  while (scenario < 35) {
+    let mut key = 0
+    while (key < 96) {
+      Array.set(key, 0, active)
+      Array.set(key, 0, total_value)
+      key = key + 1
+    }
+    let mut sensor_time = 0
+    let mut item = 0
+    while (item < 3072) {
+      sensor_time = sensor_time + (item * 17 + scenario * 23 + quot(item, 19) * 31) % 9
+      Array.set(item, sensor_time, timestamps)
+      Array.set(item, (item * 119 + scenario * 61 + quot(item, 13) * 31) % 96, codes)
+      Array.set(item, 2 + (item * 97 + scenario * 23) % 193, amounts)
+      item = item + 1
+    }
+    let mut lower = 0
+    let mut upper = 0
+    let mut query_time = 0
+    let mut query_id = 0
+    while (query_id < 2048) {
+      query_time = query_time + (query_id * 29 + scenario * 47 + quot(query_id, 17) * 13) % 13
+      let mut until = query_time + 15
+      let mut after = query_time - 35
+      let mut adding = 1
+      while (upper < 3072 && adding > 0) {
+        if (timestamps[upper] <= until) {
+          key = codes[upper]
+          Array.set(key, active[key] + 1, active)
+          Array.set(key, total_value[key] + amounts[upper], total_value)
+          upper = upper + 1
+        } else {
+          adding = 0
+        }
+      }
+      let mut removing = 1
+      while (lower < upper && removing > 0) {
+        if (timestamps[lower] < after) {
+          key = codes[lower]
+          Array.set(key, active[key] - 1, active)
+          Array.set(key, total_value[key] - amounts[lower], total_value)
+          lower = lower + 1
+        } else {
+          removing = 0
+        }
+      }
+      key = (query_id * 71 + quot(query_id, 9) * 41 + scenario * 131) % 96
+      digest = mix(digest, active[key])
+      digest = mix(digest, total_value[key])
+      query_id = query_id + 1
+    }
+    scenario = scenario + 1
+  }
+  return digest
+}

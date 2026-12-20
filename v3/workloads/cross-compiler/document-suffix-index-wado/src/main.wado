@@ -1,0 +1,96 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds a suffix automaton for symbolized document blocks and checks streaming substring membership.
+global mut trans: Array<i32> = Array::<i32>::new(24576);
+global mut links: Array<i32> = Array::<i32>::new(3072);
+global mut lengths: Array<i32> = Array::<i32>::new(3072);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut document = 0;
+  while (document < 26) {
+    let mut i = 0;
+    while (i < 24576) {
+      trans.set(i, 0);
+      i = i + 1;
+    }
+    links.set(1, 0);
+    lengths.set(1, 0);
+    let mut used = 2;
+    let mut last = 1;
+    let mut pos = 0;
+    while (pos < 1440) {
+      let mut symbol = (pos * 31 + (pos / 13) * 19 + document * (pos % 37)) % 8;
+      let mut fresh = used;
+      used = used + 1;
+      lengths.set(fresh, lengths[last] + 1);
+      let mut cursor = last;
+      let mut updating = 1;
+      while (cursor > 0 && updating > 0) {
+        let mut edge = 8 * cursor + symbol;
+        if (trans[edge] == 0) {
+          trans.set(edge, fresh);
+          cursor = links[cursor];
+        } else {
+          updating = 0;
+        }
+      }
+      if (cursor == 0) {
+        links.set(fresh, 1);
+      } else {
+        let mut target = trans[8 * cursor + symbol];
+        if (lengths[cursor] + 1 == lengths[target]) {
+          links.set(fresh, target);
+        } else {
+          let mut copy = used;
+          used = used + 1;
+          lengths.set(copy, lengths[cursor] + 1);
+          links.set(copy, links[target]);
+          i = 0;
+          while (i < 8) {
+            trans.set(8 * copy + i, trans[8 * target + i]);
+            i = i + 1;
+          }
+          updating = 1;
+          while (cursor > 0 && updating > 0) {
+            let mut edge = 8 * cursor + symbol;
+            if (trans[edge] == target) {
+              trans.set(edge, copy);
+              cursor = links[cursor];
+            } else {
+              updating = 0;
+            }
+          }
+          links.set(target, copy);
+          links.set(fresh, copy);
+        }
+      }
+      last = fresh;
+      pos = pos + 1;
+    }
+    let mut query_id = 0;
+    while (query_id < 512) {
+      let mut origin = (query_id * 71 + document * 29) % 1384;
+      let mut size = 3 + (query_id * 31 + document * 21) % 53;
+      let mut state = 1;
+      let mut matched = 0;
+      while (matched < size && state > 0) {
+        pos = origin + matched;
+        let mut symbol = (pos * 31 + (pos / 13) * 19 + document * (pos % 37)) % 8;
+        if (query_id % 3 == 0 && matched == size / 2) {
+          symbol = (symbol + 3) % 8;
+        }
+        state = trans[8 * state + symbol];
+        if (state > 0) {
+          matched = matched + 1;
+        }
+      }
+      digest = mix(digest, matched);
+      query_id = query_id + 1;
+    }
+    document = document + 1;
+  }
+  return digest;
+}

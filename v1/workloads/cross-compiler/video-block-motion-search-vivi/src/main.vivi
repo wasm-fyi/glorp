@@ -1,0 +1,95 @@
+// Searches displaced block candidates with a sum-of-absolute-differences cost and motion tie-breaking.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 18 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let pair_id: i32 = fixture.index
+      let sample: i32 = 0
+      while sample < 3072 {
+        let y: i32 = (sample / 64)
+        let x: i32 = (sample % 64)
+        mem_store_i32(1048580 + 4 * (sample), (((((x * 97) + (y * 131)) + (((x / 9) * (y / 7)) * 43)) + (pair_id * 19)) % 256))
+        sample = (sample + 1)
+      }
+      sample = 0
+      while sample < 3072 {
+        let y_2: i32 = (sample / 64)
+        let x_2: i32 = (sample % 64)
+        let sx: i32 = (((((x_2 + 64) + ((x_2 / 21) * 2)) - (pair_id % 5)) - 1) % 64)
+        let sy: i32 = (((((y_2 + 48) + ((y_2 / 17) * 3)) - (pair_id % 7)) - 1) % 48)
+        mem_store_i32(1060868 + 4 * (sample), ((mem_load_i32(1048580 + 4 * (((sy * 64) + sx))) + (((sample * 17) + (pair_id * 19)) % 7)) % 256))
+        sample = (sample + 1)
+      }
+      let y_3: i32 = 4
+      while y_3 < 36 {
+        let x_3: i32 = 4
+        while x_3 < 52 {
+          let vertical: i32 = 0
+          let winner: i32 = 100000
+          let mv: i32 = 0
+          while vertical < 9 {
+            let horizontal: i32 = 0
+            while horizontal < 9 {
+              let fx: i32 = ((x_3 + horizontal) - 4)
+              let fy: i32 = ((y_3 + vertical) - 4)
+              let error_value: i32 = 0
+              let j: i32 = 0
+              while j < 8 {
+                let i: i32 = 0
+                while i < 8 {
+                  let diff: i32 = (mem_load_i32(1048580 + 4 * (((((fy + j) * 64) + fx) + i))) - mem_load_i32(1060868 + 4 * (((((y_3 + j) * 64) + x_3) + i))))
+                  if diff < 0 {
+                    diff = (0 - diff)
+                  }
+                  error_value = (error_value + diff)
+                  i = (i + 1)
+                }
+                j = (j + 1)
+              }
+              let dx: i32 = (horizontal - 4)
+              let dy: i32 = (vertical - 4)
+              error_value = (((error_value * 17) + (dx * dx)) + (dy * dy))
+              if error_value < winner {
+                winner = error_value
+                mv = ((9 * vertical) + horizontal)
+              }
+              horizontal = (horizontal + 1)
+            }
+            vertical = (vertical + 1)
+          }
+          digest = mix(digest, mv)
+          digest = mix(digest, winner)
+          x_3 = (x_3 + 8)
+        }
+        y_3 = (y_3 + 8)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

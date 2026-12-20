@@ -1,0 +1,111 @@
+// Replays tiled memory traffic through a four-way write-back cache with per-set tree pseudo-LRU.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 32 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let trace_id: i32 = fixture.index
+      let line: i32 = 0
+      while line < 256 {
+        mem_store_i32(1048580 + 4 * (line), (-1))
+        mem_store_i32(1049604 + 4 * (line), 0)
+        line = (line + 1)
+      }
+      let set_id: i32 = 0
+      while set_id < 64 {
+        mem_store_i32(1050628 + 4 * (set_id), 0)
+        set_id = (set_id + 1)
+      }
+      let misses: i32 = 0
+      let flushes: i32 = 0
+      let request: i32 = 0
+      while request < 12288 {
+        let row: i32 = (request / 192)
+        let col: i32 = (request % 192)
+        let address: i32 = (((((row % 12) * 193) + ((col / 24) * 31)) + (trace_id * 17)) * 64)
+        if (col % 7) < 3 {
+          address = (((((row * 97) + (col * 83)) + (trace_id * 61)) % 4096) * 64)
+        }
+        let block: i32 = (address / 64)
+        set_id = (block % 64)
+        let tag: i32 = (block / 64)
+        let based: i32 = (4 * set_id)
+        let selected: i32 = 4
+        let way: i32 = 0
+        while way < 4 {
+          if mem_load_i32(1048580 + 4 * ((based + way))) == tag {
+            selected = way
+          }
+          way = (way + 1)
+        }
+        let state: i32 = mem_load_i32(1050628 + 4 * (set_id))
+        let root_bit: i32 = (state % 2)
+        let left_bit: i32 = ((state / 2) % 2)
+        let right_bit: i32 = (state / 4)
+        if selected == 4 {
+          misses = (misses + 1)
+          selected = left_bit
+          if root_bit == 1 {
+            selected = (2 + right_bit)
+          }
+          way = 4
+          while way > 0 {
+            way = (way - 1)
+            if mem_load_i32(1048580 + 4 * ((based + way))) < 0 {
+              selected = way
+            }
+          }
+          line = (based + selected)
+          flushes = (flushes + mem_load_i32(1049604 + 4 * (line)))
+          mem_store_i32(1048580 + 4 * (line), tag)
+          mem_store_i32(1049604 + 4 * (line), 0)
+        }
+        line = (based + selected)
+        if (((row + (3 * col)) + trace_id) % 13) < 4 {
+          mem_store_i32(1049604 + 4 * (line), 1)
+        }
+        if selected < 2 {
+          root_bit = 1
+          left_bit = (1 - selected)
+        } else {
+          root_bit = 0
+          right_bit = (3 - selected)
+        }
+        mem_store_i32(1050628 + 4 * (set_id), ((root_bit + (2 * left_bit)) + (4 * right_bit)))
+        if (request % 199) == 0 {
+          digest = mix(digest, misses)
+          digest = mix(digest, flushes)
+        }
+        request = (request + 1)
+      }
+      digest = mix(digest, misses)
+      digest = mix(digest, flushes)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

@@ -1,0 +1,111 @@
+// Refines three-dimensional point clusters with fixed-point Lloyd iterations and stable empty-cluster handling.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 22 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let survey: i32 = fixture.index
+      let point: i32 = 0
+      while point < 1024 {
+        let motif: i32 = (((point * 113) + (survey * 17)) % 12)
+        mem_store_i32(1048580 + 4 * (point), ((motif * 31) + ((((point * 97) + ((point / 17) * 71)) + (survey * 13)) % 97)))
+        mem_store_i32(1052676 + 4 * (point), ((motif * 23) + ((((point * 113) + ((point / 13) * 31)) + (survey * 37)) % 113)))
+        mem_store_i32(1056772 + 4 * (point), ((((motif * 29) + ((point / 31) * 17)) % 200) + (((point * 29) + (survey * 31)) % 107)))
+        point = (point + 1)
+      }
+      let cluster: i32 = 0
+      while cluster < 12 {
+        point = (((cluster * 59) + (survey * 11)) % 1024)
+        mem_store_i32(1060868 + 4 * (cluster), mem_load_i32(1048580 + 4 * (point)))
+        mem_store_i32(1060916 + 4 * (cluster), mem_load_i32(1052676 + 4 * (point)))
+        mem_store_i32(1060964 + 4 * (cluster), mem_load_i32(1056772 + 4 * (point)))
+        cluster = (cluster + 1)
+      }
+      let iteration: i32 = 0
+      while iteration < 14 {
+        cluster = 0
+        while cluster < 12 {
+          mem_store_i32(1061012 + 4 * (cluster), 0)
+          mem_store_i32(1061060 + 4 * (cluster), 0)
+          mem_store_i32(1061108 + 4 * (cluster), 0)
+          mem_store_i32(1061156 + 4 * (cluster), 0)
+          cluster = (cluster + 1)
+        }
+        let residual: i32 = 0
+        point = 0
+        while point < 1024 {
+          let x: i32 = mem_load_i32(1048580 + 4 * (point))
+          let y: i32 = mem_load_i32(1052676 + 4 * (point))
+          let z: i32 = mem_load_i32(1056772 + 4 * (point))
+          let best: i32 = 1000000
+          let winner: i32 = 0
+          cluster = 0
+          while cluster < 12 {
+            let dx: i32 = (x - mem_load_i32(1060868 + 4 * (cluster)))
+            let dy: i32 = (y - mem_load_i32(1060916 + 4 * (cluster)))
+            let dz: i32 = (z - mem_load_i32(1060964 + 4 * (cluster)))
+            let distance: i32 = (((dx * dx) + (dy * dy)) + (dz * dz))
+            if distance < best {
+              best = distance
+              winner = cluster
+            }
+            cluster = (cluster + 1)
+          }
+          mem_store_i32(1061012 + 4 * (winner), (mem_load_i32(1061012 + 4 * (winner)) + x))
+          mem_store_i32(1061060 + 4 * (winner), (mem_load_i32(1061060 + 4 * (winner)) + y))
+          mem_store_i32(1061108 + 4 * (winner), (mem_load_i32(1061108 + 4 * (winner)) + z))
+          mem_store_i32(1061156 + 4 * (winner), (mem_load_i32(1061156 + 4 * (winner)) + 1))
+          residual = (residual + best)
+          point = (point + 1)
+        }
+        cluster = 0
+        while cluster < 12 {
+          let count: i32 = mem_load_i32(1061156 + 4 * (cluster))
+          if count > 0 {
+            let x_sum: i32 = mem_load_i32(1061012 + 4 * (cluster))
+            let y_sum: i32 = mem_load_i32(1061060 + 4 * (cluster))
+            let z_sum: i32 = mem_load_i32(1061108 + 4 * (cluster))
+            mem_store_i32(1060868 + 4 * (cluster), (x_sum / count))
+            mem_store_i32(1060916 + 4 * (cluster), (y_sum / count))
+            mem_store_i32(1060964 + 4 * (cluster), (z_sum / count))
+          }
+          cluster = (cluster + 1)
+        }
+        digest = mix(digest, residual)
+        iteration = (iteration + 1)
+      }
+      cluster = 0
+      while cluster < 12 {
+        digest = mix(digest, (((mem_load_i32(1060868 + 4 * (cluster)) * 11) + (mem_load_i32(1060916 + 4 * (cluster)) * 17)) + (mem_load_i32(1060964 + 4 * (cluster)) * 23)))
+        digest = mix(digest, mem_load_i32(1061156 + 4 * (cluster)))
+        cluster = (cluster + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

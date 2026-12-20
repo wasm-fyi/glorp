@@ -1,0 +1,115 @@
+// Builds a suffix automaton for symbolized document blocks and checks streaming substring membership.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 26 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let document: i32 = fixture.index
+      let i: i32 = 0
+      while i < 24576 {
+        mem_store_i32(1048580 + 4 * (i), 0)
+        i = (i + 1)
+      }
+      mem_store_i32(1146884 + 4 * (1), 0)
+      mem_store_i32(1159172 + 4 * (1), 0)
+      let used: i32 = 2
+      let last: i32 = 1
+      let pos: i32 = 0
+      while pos < 1440 {
+        let symbol: i32 = ((((pos * 31) + ((pos / 13) * 19)) + (document * (pos % 37))) % 8)
+        let fresh: i32 = used
+        used = (used + 1)
+        mem_store_i32(1159172 + 4 * (fresh), (mem_load_i32(1159172 + 4 * (last)) + 1))
+        let cursor: i32 = last
+        let updating: i32 = 1
+        while (cursor > 0 and updating > 0) {
+          let edge: i32 = ((8 * cursor) + symbol)
+          if mem_load_i32(1048580 + 4 * (edge)) == 0 {
+            mem_store_i32(1048580 + 4 * (edge), fresh)
+            cursor = mem_load_i32(1146884 + 4 * (cursor))
+          } else {
+            updating = 0
+          }
+        }
+        if cursor == 0 {
+          mem_store_i32(1146884 + 4 * (fresh), 1)
+        } else {
+          let target: i32 = mem_load_i32(1048580 + 4 * (((8 * cursor) + symbol)))
+          if (mem_load_i32(1159172 + 4 * (cursor)) + 1) == mem_load_i32(1159172 + 4 * (target)) {
+            mem_store_i32(1146884 + 4 * (fresh), target)
+          } else {
+            let copy: i32 = used
+            used = (used + 1)
+            mem_store_i32(1159172 + 4 * (copy), (mem_load_i32(1159172 + 4 * (cursor)) + 1))
+            mem_store_i32(1146884 + 4 * (copy), mem_load_i32(1146884 + 4 * (target)))
+            i = 0
+            while i < 8 {
+              mem_store_i32(1048580 + 4 * (((8 * copy) + i)), mem_load_i32(1048580 + 4 * (((8 * target) + i))))
+              i = (i + 1)
+            }
+            updating = 1
+            while (cursor > 0 and updating > 0) {
+              let edge_2: i32 = ((8 * cursor) + symbol)
+              if mem_load_i32(1048580 + 4 * (edge_2)) == target {
+                mem_store_i32(1048580 + 4 * (edge_2), copy)
+                cursor = mem_load_i32(1146884 + 4 * (cursor))
+              } else {
+                updating = 0
+              }
+            }
+            mem_store_i32(1146884 + 4 * (target), copy)
+            mem_store_i32(1146884 + 4 * (fresh), copy)
+          }
+        }
+        last = fresh
+        pos = (pos + 1)
+      }
+      let query_id: i32 = 0
+      while query_id < 512 {
+        let origin: i32 = (((query_id * 71) + (document * 29)) % 1384)
+        let size: i32 = (3 + (((query_id * 31) + (document * 21)) % 53))
+        let state: i32 = 1
+        let matched: i32 = 0
+        while (matched < size and state > 0) {
+          pos = (origin + matched)
+          let symbol_2: i32 = ((((pos * 31) + ((pos / 13) * 19)) + (document * (pos % 37))) % 8)
+          if ((query_id % 3) == 0 and matched == (size / 2)) {
+            symbol_2 = ((symbol_2 + 3) % 8)
+          }
+          state = mem_load_i32(1048580 + 4 * (((8 * state) + symbol_2)))
+          if state > 0 {
+            matched = (matched + 1)
+          }
+        }
+        digest = mix(digest, matched)
+        query_id = (query_id + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

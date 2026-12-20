@@ -1,0 +1,75 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Computes directional terrain shadows and direct solar exposure from integer horizon envelopes.
+val ground = bytes(12288 as u32)
+val exposed = bytes(12288 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var latitude = 0
+  loop {
+    if ((latitude < 24) == false) { break }
+    var pos = 0
+    loop {
+      if ((pos < 3072) == false) { break }
+      var x = pos % 64
+      var y = pos / 64
+      i32.store(ground.ptr as ref, 45 + ((x / 5) * (y / 7) * 19 + latitude * 53) % 173 + (x * 31 + y * 13 + latitude * 37) % 57, ((pos) * 4) as u32)
+      i32.store(exposed.ptr as ref, 0, ((pos) * 4) as u32)
+      pos = pos + 1
+      continue
+    }
+    var direction = 0
+    loop {
+      if ((direction < 4) == false) { break }
+      var slope = 3 + (direction * 13 + latitude * 19) % 27
+      var lines = 48
+      var steps = 64
+      if (direction > 1) {
+        lines = 64
+        steps = 48
+      }
+      var line_id = 0
+      loop {
+        if ((line_id < lines) == false) { break }
+        var step_id = 0
+        var skyline = 0
+        loop {
+          if ((step_id < steps) == false) { break }
+          pos = line_id * 64 + step_id
+          if (direction == 1) {
+            pos = line_id * 64 + 63 - step_id
+          } else if (direction == 2) {
+            pos = 64 * step_id + line_id
+          } else if (direction == 3) {
+            pos = 64 * (47 - step_id) + line_id
+          }
+          var projection = i32.load(ground.ptr as ref, ((pos) * 4) as u32) * 16 + slope * step_id
+          if (projection >= skyline) {
+            i32.store(exposed.ptr as ref, i32.load(exposed.ptr as ref, ((pos) * 4) as u32) + 20 + slope, ((pos) * 4) as u32)
+            skyline = projection
+          }
+          step_id = step_id + 1
+          continue
+        }
+        line_id = line_id + 1
+        continue
+      }
+      direction = direction + 1
+      continue
+    }
+    pos = 0
+    loop {
+      if ((pos < 3072) == false) { break }
+      digest = mix(digest, i32.load(exposed.ptr as ref, ((pos) * 4) as u32))
+      pos = pos + 1
+      continue
+    }
+    latitude = latitude + 1
+    continue
+  }
+  digest
+}

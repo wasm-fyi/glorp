@@ -1,0 +1,79 @@
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: int, value: int) => int {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds an item co-occurrence index for basket data and selects top related items for each stocked product.
+global cooccurrence: [16384]int
+global basket: [12]int
+global priority: [128]int
+#wa:export benchmark
+func benchmark() => int {
+  var digest = 17
+  var period = 0
+  for (period < 22) {
+    var pos = 0
+    for (pos < 16384) {
+      cooccurrence[pos] = 0
+      pos = pos + 1
+    }
+    var transaction = 0
+    for (transaction < 640) {
+      var count = 4 + (transaction * 19 + period * 31) % 9
+      var item = 0
+      for (item < count) {
+        var family = (transaction * 71 + (transaction / 17) * 13 + period * 41) % 16
+        basket[item] = family * 8 + (transaction * (7 + item) + (item / 3) * 13 + period * 19) % 8
+        if (item % 4 == 0) {
+          basket[item] = (transaction * 97 + item * 71 + period * 19) % 128
+        }
+        item = item + 1
+      }
+      item = 0
+      for (item < count) {
+        var first = basket[item]
+        var next = item + 1
+        for (next < count) {
+          var second = basket[next]
+          if (first != second) {
+            pos = first * 128 + second
+            cooccurrence[pos] = cooccurrence[pos] + 1
+            pos = second * 128 + first
+            cooccurrence[pos] = cooccurrence[pos] + 1
+          }
+          next = next + 1
+        }
+        item = item + 1
+      }
+      transaction = transaction + 1
+    }
+    var sku = 0
+    for (sku < 128) {
+      var other = 0
+      for (other < 128) {
+        priority[other] = cooccurrence[sku * 128 + other]
+        other = other + 1
+      }
+      var index = 0
+      for (index < 6) {
+        var selected = 0
+        other = 1
+        for (other < 128) {
+          if (priority[other] > priority[selected]) {
+            selected = other
+          }
+          other = other + 1
+        }
+        digest = mix(digest, selected)
+        digest = mix(digest, priority[selected])
+        priority[selected] = -1
+        index = index + 1
+      }
+      sku = sku + 1
+    }
+    period = period + 1
+  }
+  return digest
+}
+
+func main() {}

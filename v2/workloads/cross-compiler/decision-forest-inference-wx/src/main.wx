@@ -1,0 +1,103 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Executes a fixed-point decision forest over equipment readings with missing-value routing and class aggregation.
+const feature_id_base: u32 = 0;
+const thresholds_base: u32 = 2976;
+const missing_direction_base: u32 = 5952;
+const leaf_class_base: u32 = 8928;
+const sensors_base: u32 = 12000;
+const scores_base: u32 = 12064;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut scenario: i32 = 0;
+  loop {
+    if (!(scenario < 22)) { break };
+    local mut tree: i32 = 0;
+    loop {
+      if (!(tree < 24)) { break };
+      local mut node_id: i32 = 0;
+      loop {
+        if (!(node_id < 31)) { break };
+        local mut index: i32 = tree * 31 + node_id;
+        scratch_cell(feature_id_base, index).* = (tree * 19 + node_id * 31 + scenario * 13) % 16;
+        scratch_cell(thresholds_base, index).* = 80 + (index * 97 + scenario * 83 + (index / 17) * 31) % 364;
+        scratch_cell(missing_direction_base, index).* = (tree * 71 + node_id * 59 + scenario * 43) % 2;
+        node_id = node_id + 1;
+      };
+      local mut leaf: i32 = 0;
+      loop {
+        if (!(leaf < 32)) { break };
+        local mut index: i32 = tree * 32 + leaf;
+        scratch_cell(leaf_class_base, index).* = (index * 13 + (index / 19) * 17 + scenario * 19) % 8;
+        leaf = leaf + 1;
+      };
+      tree = tree + 1;
+    };
+    local mut observation: i32 = 0;
+    loop {
+      if (!(observation < 1024)) { break };
+      local mut field: i32 = 0;
+      loop {
+        if (!(field < 16)) { break };
+        scratch_cell(sensors_base, field).* = (observation * (13 + field * 17) + scenario * 31 + (observation / 23) * 19) % 512;
+        if ((observation * 31 + field * 37 + scenario * 23) % 43 < 8) {
+          scratch_cell(sensors_base, field).* = -1;
+        };
+        field = field + 1;
+      };
+      local mut class_id: i32 = 0;
+      loop {
+        if (!(class_id < 8)) { break };
+        scratch_cell(scores_base, class_id).* = 0;
+        class_id = class_id + 1;
+      };
+      tree = 0;
+      loop {
+        if (!(tree < 24)) { break };
+        local mut node_id: i32 = 0;
+        loop {
+          if (!(node_id < 31)) { break };
+          local mut index: i32 = tree * 31 + node_id;
+          field = scratch_cell(feature_id_base, index).*;
+          local mut value: i32 = scratch_cell(sensors_base, field).*;
+          local mut direction: i32 = scratch_cell(missing_direction_base, index).*;
+          if (value >= 0) {
+            direction = 0;
+            if (value > scratch_cell(thresholds_base, index).*) {
+              direction = 1;
+            };
+          };
+          node_id = 2 * node_id + direction + 1;
+        };
+        class_id = scratch_cell(leaf_class_base, tree * 32 + node_id - 31).*;
+        scratch_cell(scores_base, class_id).* = scratch_cell(scores_base, class_id).* + 1 + tree % 4;
+        tree = tree + 1;
+      };
+      local mut predicted: i32 = 0;
+      class_id = 1;
+      loop {
+        if (!(class_id < 8)) { break };
+        if (scratch_cell(scores_base, class_id).* > scratch_cell(scores_base, predicted).*) {
+          predicted = class_id;
+        };
+        class_id = class_id + 1;
+      };
+      digest = mix(digest, predicted * 128 + scratch_cell(scores_base, predicted).*);
+      observation = observation + 1;
+    };
+    scenario = scenario + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

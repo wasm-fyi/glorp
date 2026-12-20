@@ -1,0 +1,90 @@
+// Decimates multi-channel recording segments with an integer polyphase FIR and a soft output limiter.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 30 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let track: i32 = fixture.index
+      let slot: i32 = 0
+      while slot < 32 {
+        let distance: i32 = slot
+        if slot >= 16 {
+          distance = (31 - slot)
+        }
+        let coefficient: i32 = (distance * (distance + 1))
+        if ((distance % 6) < 3 and distance < 12) {
+          coefficient = (0 - coefficient)
+        }
+        mem_store_i32(1065092 + 4 * (slot), coefficient)
+        mem_store_i32(1048580 + 4 * (slot), 0)
+        slot = (slot + 1)
+      }
+      let i: i32 = 0
+      while i < 4096 {
+        let phase: i32 = ((i * (31 + (track % 11))) % 1024)
+        if phase >= 512 {
+          phase = (1023 - phase)
+        }
+        let overtone: i32 = (((i * (47 + (track % 13))) + ((i / 79) * 17)) % 576)
+        if overtone >= 288 {
+          overtone = (575 - overtone)
+        }
+        mem_store_i32(1048580 + 4 * ((i + 32)), ((((phase - 256) * 31) + ((overtone - 144) * 13)) + (((i * 157) + (track * 13)) % 89)))
+        i = (i + 1)
+      }
+      let current: i32 = 0
+      while current < 4096 {
+        let phase_2: i32 = 0
+        let filtered: i32 = 0
+        while phase_2 < 4 {
+          slot = phase_2
+          let partial: i32 = 0
+          while slot < 32 {
+            partial = (partial + (mem_load_i32(1065092 + 4 * (slot)) * mem_load_i32(1048580 + 4 * (((current + 32) - slot)))))
+            slot = (slot + 4)
+          }
+          filtered = (filtered + partial)
+          phase_2 = (phase_2 + 1)
+        }
+        let sample: i32 = (filtered / 256)
+        if sample > 16000 {
+          let excess: i32 = (sample - 16000)
+          sample = (16000 + (excess / 4))
+        } else {
+          if sample < (-16000) {
+            let excess_2: i32 = (sample + 16000)
+            sample = ((-16000) + (excess_2 / 4))
+          }
+        }
+        digest = mix(digest, (sample + 65536))
+        current = (current + 4)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

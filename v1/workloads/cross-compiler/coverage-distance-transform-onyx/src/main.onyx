@@ -1,0 +1,116 @@
+package runtime.vars
+link_options :: Link_Options.{}
+
+// Fold benchmark outputs in the same order as the independent model.
+mix :: (digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Computes exact nearest-hub squared distances with separable one-dimensional lower envelopes.
+base_map: [3072]i32;
+horizontal: [3072]i32;
+result_map: [3072]i32;
+ridge: [64]i32;
+boundary: [64]i32;
+#export "benchmark" benchmark
+benchmark :: () -> i32 {
+  digest := 17;
+  district := 0;
+  while (district < 22) {
+    x := 0;
+    while (x < 3072) {
+      base_map[x] = 16384;
+      if ((x * 97 + (x / 29) * 43 + 17 * district) % 199 < 4) {
+        base_map[x] = 0;
+      }
+      x = x + 1;
+    }
+    axis := 0;
+    while (axis < 2) {
+      lines := 48;
+      span := 64;
+      stride := 1;
+      if (axis == 1) {
+        lines = 64;
+        span = 48;
+        stride = 64;
+      }
+      line_id := 0;
+      while (line_id < lines) {
+        origin := line_id * 64;
+        if (axis == 1) {
+          origin = line_id;
+        }
+        size := 1;
+        ridge[0] = 0;
+        boundary[0] = -16384;
+        pos := 1;
+        while (pos < span) {
+          p := origin + pos * stride;
+          current := base_map[p];
+          if (axis == 1) {
+            current = horizontal[p];
+          }
+          start_at := 0;
+          searching := 1;
+          while (searching > 0) {
+            prior := ridge[size - 1];
+            q := origin + prior * stride;
+            previous := base_map[q];
+            if (axis == 1) {
+              previous = horizontal[q];
+            }
+            numerator := current + pos * pos - previous - prior * prior;
+            denominator := 2 * (pos - prior);
+            start_at = numerator / denominator;
+            if (numerator > 0 && numerator % denominator > 0) {
+              start_at = start_at + 1;
+            }
+            if (start_at > boundary[size - 1]) {
+              searching = 0;
+            } else {
+              size = size - 1;
+            }
+          }
+          ridge[size] = pos;
+          boundary[size] = start_at;
+          size = size + 1;
+          pos = pos + 1;
+        }
+        v := 0;
+        pos = 0;
+        while (pos < span) {
+          next_id := v + 1;
+          choosing := 1;
+          while (next_id < size && choosing > 0) {
+            if (boundary[next_id] <= pos) {
+              v = next_id;
+              next_id = next_id + 1;
+            } else {
+              choosing = 0;
+            }
+          }
+          source_id := ridge[v];
+          delta := pos - source_id;
+          q := origin + source_id * stride;
+          p := origin + pos * stride;
+          if (axis == 0) {
+            horizontal[p] = base_map[q] + delta * delta;
+          } else {
+            result_map[p] = horizontal[q] + delta * delta;
+          }
+          pos = pos + 1;
+        }
+        line_id = line_id + 1;
+      }
+      axis = axis + 1;
+    }
+    x = 0;
+    while (x < 3072) {
+      digest = mix(digest, result_map[x]);
+      x = x + 1;
+    }
+    district = district + 1;
+  }
+  return digest;
+}

@@ -1,0 +1,77 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Scans phased-array range spectra with rolling guard-cell CFAR estimates and local peak consolidation.
+val spectral = bytes(2304 as u32)
+val prefix_sum = bytes(2308 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var sweep = 0
+  loop {
+    if ((sweep < 32) == false) { break }
+    var beam = 0
+    loop {
+      if ((beam < 70) == false) { break }
+      i32.store(prefix_sum.ptr as ref, 0, ((0) * 4) as u32)
+      var bucket = 0
+      loop {
+        if ((bucket < 576) == false) { break }
+        var energy = 12 + (bucket * 131 + beam * 71 + (bucket / 17) * sweep * 13) % 83
+        var peak = (beam * 29 + sweep * 43) % 539 + 15
+        var offset = bucket - peak
+        if (offset < 0) {
+          offset = 0 - offset
+        }
+        if (offset < 8) {
+          energy = energy + 340 - offset * 26
+        }
+        if ((bucket * 19 + beam * 17 + sweep * 13) % 113 < 3) {
+          energy = energy + 72
+        }
+        i32.store(spectral.ptr as ref, energy, ((bucket) * 4) as u32)
+        i32.store(prefix_sum.ptr as ref, i32.load(prefix_sum.ptr as ref, ((bucket) * 4) as u32) + energy, ((bucket + 1) * 4) as u32)
+        bucket = bucket + 1
+        continue
+      }
+      bucket = 15
+      var in_cluster = 0
+      var cluster_peak = 0
+      var cluster_energy = 0
+      loop {
+        if ((bucket < 561) == false) { break }
+        var window_sum = i32.load(prefix_sum.ptr as ref, ((bucket - 2) * 4) as u32) - i32.load(prefix_sum.ptr as ref, ((bucket - 15) * 4) as u32)
+        window_sum = window_sum + i32.load(prefix_sum.ptr as ref, ((bucket + 16) * 4) as u32) - i32.load(prefix_sum.ptr as ref, ((bucket + 3) * 4) as u32)
+        var energy = i32.load(spectral.ptr as ref, ((bucket) * 4) as u32)
+        var signal_bin = 0
+        if (energy * 26 > window_sum * 3) {
+          signal_bin = 1
+          if (in_cluster == 0 || energy > cluster_energy) {
+            cluster_peak = bucket
+            cluster_energy = energy
+          }
+          in_cluster = 1
+        }
+        if (signal_bin == 0 && in_cluster == 1) {
+          digest = mix(digest, cluster_peak)
+          digest = mix(digest, cluster_energy)
+          in_cluster = 0
+        }
+        bucket = bucket + 1
+        continue
+      }
+      if (in_cluster == 1) {
+        digest = mix(digest, cluster_peak)
+        digest = mix(digest, cluster_energy)
+      }
+      digest = mix(digest, beam)
+      beam = beam + 1
+      continue
+    }
+    sweep = sweep + 1
+    continue
+  }
+  digest
+}

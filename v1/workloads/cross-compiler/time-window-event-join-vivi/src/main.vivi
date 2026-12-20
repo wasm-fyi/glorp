@@ -1,0 +1,86 @@
+// Joins observations across timestamp streams with a sliding keyed window and independent value sums.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 35 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let scenario: i32 = fixture.index
+      let key: i32 = 0
+      while key < 96 {
+        mem_store_i32(1085444 + 4 * (key), 0)
+        mem_store_i32(1085828 + 4 * (key), 0)
+        key = (key + 1)
+      }
+      let sensor_time: i32 = 0
+      let item: i32 = 0
+      while item < 3072 {
+        sensor_time = (sensor_time + ((((item * 17) + (scenario * 23)) + ((item / 19) * 31)) % 9))
+        mem_store_i32(1048580 + 4 * (item), sensor_time)
+        mem_store_i32(1060868 + 4 * (item), ((((item * 119) + (scenario * 61)) + ((item / 13) * 31)) % 96))
+        mem_store_i32(1073156 + 4 * (item), (2 + (((item * 97) + (scenario * 23)) % 193)))
+        item = (item + 1)
+      }
+      let lower: i32 = 0
+      let upper: i32 = 0
+      let query_time: i32 = 0
+      let query_id: i32 = 0
+      while query_id < 2048 {
+        query_time = (query_time + ((((query_id * 29) + (scenario * 47)) + ((query_id / 17) * 13)) % 13))
+        let until: i32 = (query_time + 15)
+        let after: i32 = (query_time - 35)
+        let adding: i32 = 1
+        while (upper < 3072 and adding > 0) {
+          if mem_load_i32(1048580 + 4 * (upper)) <= until {
+            key = mem_load_i32(1060868 + 4 * (upper))
+            mem_store_i32(1085444 + 4 * (key), (mem_load_i32(1085444 + 4 * (key)) + 1))
+            mem_store_i32(1085828 + 4 * (key), (mem_load_i32(1085828 + 4 * (key)) + mem_load_i32(1073156 + 4 * (upper))))
+            upper = (upper + 1)
+          } else {
+            adding = 0
+          }
+        }
+        let removing: i32 = 1
+        while (lower < upper and removing > 0) {
+          if mem_load_i32(1048580 + 4 * (lower)) < after {
+            key = mem_load_i32(1060868 + 4 * (lower))
+            mem_store_i32(1085444 + 4 * (key), (mem_load_i32(1085444 + 4 * (key)) - 1))
+            mem_store_i32(1085828 + 4 * (key), (mem_load_i32(1085828 + 4 * (key)) - mem_load_i32(1073156 + 4 * (lower))))
+            lower = (lower + 1)
+          } else {
+            removing = 0
+          }
+        }
+        key = ((((query_id * 71) + ((query_id / 9) * 41)) + (scenario * 131)) % 96)
+        digest = mix(digest, mem_load_i32(1085444 + 4 * (key)))
+        digest = mix(digest, mem_load_i32(1085828 + 4 * (key)))
+        query_id = (query_id + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

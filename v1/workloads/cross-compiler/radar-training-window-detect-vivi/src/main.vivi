@@ -1,0 +1,88 @@
+// Scans phased-array range spectra with rolling guard-cell CFAR estimates and local peak consolidation.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 32 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let sweep: i32 = fixture.index
+      let beam: i32 = 0
+      while beam < 70 {
+        mem_store_i32(1050884 + 4 * (0), 0)
+        let bucket: i32 = 0
+        while bucket < 576 {
+          let energy: i32 = (12 + ((((bucket * 131) + (beam * 71)) + (((bucket / 17) * sweep) * 13)) % 83))
+          let peak: i32 = ((((beam * 29) + (sweep * 43)) % 539) + 15)
+          let offset: i32 = (bucket - peak)
+          if offset < 0 {
+            offset = (0 - offset)
+          }
+          if offset < 8 {
+            energy = ((energy + 340) - (offset * 26))
+          }
+          if ((((bucket * 19) + (beam * 17)) + (sweep * 13)) % 113) < 3 {
+            energy = (energy + 72)
+          }
+          mem_store_i32(1048580 + 4 * (bucket), energy)
+          mem_store_i32(1050884 + 4 * ((bucket + 1)), (mem_load_i32(1050884 + 4 * (bucket)) + energy))
+          bucket = (bucket + 1)
+        }
+        bucket = 15
+        let in_cluster: i32 = 0
+        let cluster_peak: i32 = 0
+        let cluster_energy: i32 = 0
+        while bucket < 561 {
+          let window_sum: i32 = (mem_load_i32(1050884 + 4 * ((bucket - 2))) - mem_load_i32(1050884 + 4 * ((bucket - 15))))
+          window_sum = ((window_sum + mem_load_i32(1050884 + 4 * ((bucket + 16)))) - mem_load_i32(1050884 + 4 * ((bucket + 3))))
+          let energy_2: i32 = mem_load_i32(1048580 + 4 * (bucket))
+          let signal_bin: i32 = 0
+          if (energy_2 * 26) > (window_sum * 3) {
+            signal_bin = 1
+            if (in_cluster == 0 or energy_2 > cluster_energy) {
+              cluster_peak = bucket
+              cluster_energy = energy_2
+            }
+            in_cluster = 1
+          }
+          if (signal_bin == 0 and in_cluster == 1) {
+            digest = mix(digest, cluster_peak)
+            digest = mix(digest, cluster_energy)
+            in_cluster = 0
+          }
+          bucket = (bucket + 1)
+        }
+        if in_cluster == 1 {
+          digest = mix(digest, cluster_peak)
+          digest = mix(digest, cluster_energy)
+        }
+        digest = mix(digest, beam)
+        beam = (beam + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

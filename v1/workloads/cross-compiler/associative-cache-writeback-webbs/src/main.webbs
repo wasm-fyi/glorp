@@ -1,0 +1,121 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Replays tiled memory traffic through a four-way write-back cache with per-set tree pseudo-LRU.
+tags: ptr i32 = 0
+dirty: ptr i32 = 256
+ages: ptr i32 = 512
+benchmark: fn () i32 {
+  digest: i32 = 0
+  trace_id: i32 = 0
+  line: i32 = 0
+  set_id: i32 = 0
+  misses: i32 = 0
+  flushes: i32 = 0
+  request: i32 = 0
+  row: i32 = 0
+  col: i32 = 0
+  address: i32 = 0
+  block: i32 = 0
+  tag: i32 = 0
+  based: i32 = 0
+  selected: i32 = 0
+  way: i32 = 0
+  state: i32 = 0
+  root_bit: i32 = 0
+  left_bit: i32 = 0
+  right_bit: i32 = 0
+  digest = 17
+  trace_id = 0
+  loop {
+    if ((trace_id < 32) == 0) break
+    line = 0
+    loop {
+      if ((line < 256) == 0) break
+      tags[line] = -1
+      dirty[line] = 0
+      line = line + 1
+    }
+    set_id = 0
+    loop {
+      if ((set_id < 64) == 0) break
+      ages[set_id] = 0
+      set_id = set_id + 1
+    }
+    misses = 0
+    flushes = 0
+    request = 0
+    loop {
+      if ((request < 12288) == 0) break
+      row = request / 192
+      col = request % 192
+      address = ((row % 12) * 193 + (col / 24) * 31 + trace_id * 17) * 64
+      if (col % 7 < 3) {
+        address = ((row * 97 + col * 83 + trace_id * 61) % 4096) * 64
+      }
+      block = address / 64
+      set_id = block % 64
+      tag = block / 64
+      based = 4 * set_id
+      selected = 4
+      way = 0
+      loop {
+        if ((way < 4) == 0) break
+        if (tags[based + way] == tag) {
+          selected = way
+        }
+        way = way + 1
+      }
+      state = ages[set_id]
+      root_bit = state % 2
+      left_bit = (state / 2) % 2
+      right_bit = state / 4
+      if (selected == 4) {
+        misses = misses + 1
+        selected = left_bit
+        if (root_bit == 1) {
+          selected = 2 + right_bit
+        }
+        way = 4
+        loop {
+          if ((way > 0) == 0) break
+          way = way - 1
+          if (tags[based + way] < 0) {
+            selected = way
+          }
+        }
+        line = based + selected
+        flushes = flushes + dirty[line]
+        tags[line] = tag
+        dirty[line] = 0
+      }
+      line = based + selected
+      if ((row + 3 * col + trace_id) % 13 < 4) {
+        dirty[line] = 1
+      }
+      if (selected < 2) {
+        root_bit = 1
+        left_bit = 1 - selected
+      } else {
+        root_bit = 0
+        right_bit = 3 - selected
+      }
+      ages[set_id] = root_bit + 2 * left_bit + 4 * right_bit
+      if (request % 199 == 0) {
+        digest = mix(digest, misses)
+        digest = mix(digest, flushes)
+      }
+      request = request + 1
+    }
+    digest = mix(digest, misses)
+    digest = mix(digest, flushes)
+    trace_id = trace_id + 1
+  }
+  return digest
+}
+
+export benchmark

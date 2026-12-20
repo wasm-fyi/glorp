@@ -1,0 +1,100 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Replays a dynamically expanding job stream across worker deques with bounded work stealing and deterministic placement.
+const heads_base: u32 = 0;
+const tails_base: u32 = 32;
+const task_ids_base: u32 = 64;
+const completed_base: u32 = 32832;
+const busy_until_base: u32 = 32864;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut execution: i32 = 0;
+  loop {
+    if (!(execution < 28)) { break };
+    local mut worker: i32 = 0;
+    loop {
+      if (!(worker < 8)) { break };
+      scratch_cell(heads_base, worker).* = 0;
+      scratch_cell(tails_base, worker).* = 0;
+      scratch_cell(completed_base, worker).* = 0;
+      scratch_cell(busy_until_base, worker).* = 0;
+      worker = worker + 1;
+    };
+    local mut next_task: i32 = 1;
+    local mut tick_index: i32 = 0;
+    local mut total: i32 = 0;
+    local mut stolen: i32 = 0;
+    loop {
+      if (!(tick_index < 2048)) { break };
+      if (tick_index % 11 == 0 && next_task < 900) {
+        worker = (tick_index * 71 + execution * 13) % 8;
+        local mut tail_pos: i32 = scratch_cell(tails_base, worker).*;
+        scratch_cell(task_ids_base, worker * 1024 + tail_pos).* = next_task;
+        scratch_cell(tails_base, worker).* = tail_pos + 1;
+        next_task = next_task + 1;
+      };
+      worker = 0;
+      loop {
+        if (!(worker < 8)) { break };
+        if (tick_index >= scratch_cell(busy_until_base, worker).*) {
+          local mut job: i32 = 0;
+          if (scratch_cell(heads_base, worker).* < scratch_cell(tails_base, worker).*) {
+            local mut tail_pos: i32 = scratch_cell(tails_base, worker).* - 1;
+            job = scratch_cell(task_ids_base, worker * 1024 + tail_pos).*;
+            scratch_cell(tails_base, worker).* = tail_pos;
+          } else {
+            local mut offset: i32 = 1;
+            loop {
+              if (!(offset < 8 && job == 0)) { break };
+              local mut victim: i32 = (worker + offset) % 8;
+              if (scratch_cell(tails_base, victim).* - scratch_cell(heads_base, victim).* > 1) {
+                local mut head_pos: i32 = scratch_cell(heads_base, victim).*;
+                job = scratch_cell(task_ids_base, victim * 1024 + head_pos).*;
+                scratch_cell(heads_base, victim).* = head_pos + 1;
+                stolen = stolen + 1;
+              };
+              offset = offset + 1;
+            };
+          };
+          if (job > 0) {
+            local mut duration: i32 = 1 + (job * 71 + execution * 37) % 19;
+            scratch_cell(busy_until_base, worker).* = tick_index + duration;
+            if ((job * 31 + execution) % 7 < 3 && next_task < 898) {
+              local mut tail_pos: i32 = scratch_cell(tails_base, worker).*;
+              scratch_cell(task_ids_base, worker * 1024 + tail_pos).* = next_task;
+              scratch_cell(task_ids_base, worker * 1024 + tail_pos + 1).* = next_task + 1;
+              scratch_cell(tails_base, worker).* = tail_pos + 2;
+              next_task = next_task + 2;
+            };
+            scratch_cell(completed_base, worker).* = scratch_cell(completed_base, worker).* + duration;
+            total = total + 1;
+          };
+        };
+        worker = worker + 1;
+      };
+      tick_index = tick_index + 1;
+    };
+    digest = mix(digest, total);
+    digest = mix(digest, stolen);
+    worker = 0;
+    loop {
+      if (!(worker < 8)) { break };
+      digest = mix(digest, scratch_cell(completed_base, worker).*);
+      worker = worker + 1;
+    };
+    execution = execution + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

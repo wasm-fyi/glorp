@@ -1,0 +1,107 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Replays tiled memory traffic through a four-way write-back cache with per-set tree pseudo-LRU.
+const tags_base: u32 = 0;
+const dirty_base: u32 = 1024;
+const ages_base: u32 = 2048;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut trace_id: i32 = 0;
+  loop {
+    if (!(trace_id < 32)) { break };
+    local mut line: i32 = 0;
+    loop {
+      if (!(line < 256)) { break };
+      scratch_cell(tags_base, line).* = -1;
+      scratch_cell(dirty_base, line).* = 0;
+      line = line + 1;
+    };
+    local mut set_id: i32 = 0;
+    loop {
+      if (!(set_id < 64)) { break };
+      scratch_cell(ages_base, set_id).* = 0;
+      set_id = set_id + 1;
+    };
+    local mut misses: i32 = 0;
+    local mut flushes: i32 = 0;
+    local mut request: i32 = 0;
+    loop {
+      if (!(request < 12288)) { break };
+      local mut row: i32 = request / 192;
+      local mut col: i32 = request % 192;
+      local mut address: i32 = ((row % 12) * 193 + (col / 24) * 31 + trace_id * 17) * 64;
+      if (col % 7 < 3) {
+        address = ((row * 97 + col * 83 + trace_id * 61) % 4096) * 64;
+      };
+      local mut cache_block: i32 = address / 64;
+      set_id = cache_block % 64;
+      local mut tag: i32 = cache_block / 64;
+      local mut based: i32 = 4 * set_id;
+      local mut selected: i32 = 4;
+      local mut way: i32 = 0;
+      loop {
+        if (!(way < 4)) { break };
+        if (scratch_cell(tags_base, based + way).* == tag) {
+          selected = way;
+        };
+        way = way + 1;
+      };
+      local mut state: i32 = scratch_cell(ages_base, set_id).*;
+      local mut root_bit: i32 = state % 2;
+      local mut left_bit: i32 = (state / 2) % 2;
+      local mut right_bit: i32 = state / 4;
+      if (selected == 4) {
+        misses = misses + 1;
+        selected = left_bit;
+        if (root_bit == 1) {
+          selected = 2 + right_bit;
+        };
+        way = 4;
+        loop {
+          if (!(way > 0)) { break };
+          way = way - 1;
+          if (scratch_cell(tags_base, based + way).* < 0) {
+            selected = way;
+          };
+        };
+        line = based + selected;
+        flushes = flushes + scratch_cell(dirty_base, line).*;
+        scratch_cell(tags_base, line).* = tag;
+        scratch_cell(dirty_base, line).* = 0;
+      };
+      line = based + selected;
+      if ((row + 3 * col + trace_id) % 13 < 4) {
+        scratch_cell(dirty_base, line).* = 1;
+      };
+      if (selected < 2) {
+        root_bit = 1;
+        left_bit = 1 - selected;
+      } else {
+        root_bit = 0;
+        right_bit = 3 - selected;
+      };
+      scratch_cell(ages_base, set_id).* = root_bit + 2 * left_bit + 4 * right_bit;
+      if (request % 199 == 0) {
+        digest = mix(digest, misses);
+        digest = mix(digest, flushes);
+      };
+      request = request + 1;
+    };
+    digest = mix(digest, misses);
+    digest = mix(digest, flushes);
+    trace_id = trace_id + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

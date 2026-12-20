@@ -1,0 +1,63 @@
+module Workload
+from "array" include Array
+from "int32" include Int32
+use Int32.{ (/) }
+
+let quot = (a, b) => Int32.toNumber(Int32.fromNumber(a) / Int32.fromNumber(b))
+
+// Fold benchmark outputs in the same order as the independent model.
+let mix = (digest, value) => {
+  return (digest * 31 + value) % 16777213
+}
+
+// Expands dependent purchase demand through a multi-tier bill of materials with lot rounding and stock offsets.
+let required = Array.make(512, 0)
+let stock = Array.make(512, 0)
+let ordered = Array.make(512, 0)
+provide let grainChecksum = () => {
+  let mut digest = 17
+  let mut forecast = 0
+  while (forecast < 40) {
+    let mut item = 0
+    while (item < 512) {
+      Array.set(item, 0, required)
+      if (item > 463) {
+        Array.set(item, 20 + (item * 71 + forecast * 31) % 127, required)
+      }
+      Array.set(item, (item * 31 + quot(item, 19) * 17 + forecast * 43) % 93, stock)
+      Array.set(item, 0, ordered)
+      item = item + 1
+    }
+    item = 512
+    while (item > 0) {
+      item = item - 1
+      let mut missing = required[item] - stock[item]
+      if (missing > 0) {
+        let mut lot = 3 + (item * 13 + forecast * 11) % 41
+        let mut amount = quot(missing + lot - 1, lot) * lot
+        Array.set(item, amount % 1000003, ordered)
+        if (item > 0) {
+          let mut requirement = 0
+          let mut count = 1 + (item * 97 + forecast * 31) % 5
+          while (requirement < count) {
+            let mut component_id = (item * (17 + requirement * 31) + forecast * 19 + quot(item, 11) * 7) % item
+            let mut units = 1 + (item * 31 + requirement * 7 + forecast) % 5
+            let mut projected = required[component_id] + amount * units
+            if (projected > 8000000) {
+              projected = 8000000
+            }
+            Array.set(component_id, projected, required)
+            requirement = requirement + 1
+          }
+        }
+      }
+    }
+    item = 0
+    while (item < 512) {
+      digest = mix(digest, ordered[item])
+      item = item + 1
+    }
+    forecast = forecast + 1
+  }
+  return digest
+}

@@ -1,0 +1,114 @@
+default_memory 1 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds two image mip levels and evaluates subpixel bilinear samples along deterministic camera paths.
+texels: ptr i32 = 0
+mip_one: ptr i32 = 4096
+mip_two: ptr i32 = 5120
+benchmark: fn () i32 {
+  digest: i32 = 0
+  mip_case: i32 = 0
+  pos: i32 = 0
+  x: i32 = 0
+  y: i32 = 0
+  base: i32 = 0
+  sample: i32 = 0
+  x_fp: i32 = 0
+  y_fp: i32 = 0
+  level: i32 = 0
+  band: i32 = 0
+  scale: i32 = 0
+  xf: i32 = 0
+  yf: i32 = 0
+  r: i32 = 0
+  b: i32 = 0
+  a00: i32 = 0
+  a01: i32 = 0
+  a10: i32 = 0
+  a11: i32 = 0
+  top: i32 = 0
+  bottom: i32 = 0
+  value: i32 = 0
+  digest = 17
+  mip_case = 0
+  loop {
+    if ((mip_case < 28) == 0) break
+    pos = 0
+    loop {
+      if ((pos < 4096) == 0) break
+      x = pos % 64
+      y = pos / 64
+      texels[pos] = (x * 73 + y * 43 + mip_case * 29 + (x / 9) * (y / 5) * 67) % 256
+      pos = pos + 1
+    }
+    pos = 0
+    loop {
+      if ((pos < 1024) == 0) break
+      base = (pos / 32) * 128 + (pos % 32) * 2
+      mip_one[pos] = (texels[base] + texels[base + 1] + texels[base + 64] + texels[base + 65] + 2) / 4
+      pos = pos + 1
+    }
+    pos = 0
+    loop {
+      if ((pos < 256) == 0) break
+      base = (pos / 16) * 64 + (pos % 16) * 2
+      mip_two[pos] = (mip_one[base] + mip_one[base + 1] + mip_one[base + 32] + mip_one[base + 33] + 2) / 4
+      pos = pos + 1
+    }
+    sample = 0
+    loop {
+      if ((sample < 8192) == 0) break
+      x_fp = (sample * (97 + mip_case % 11) + (sample / 37) * 71 + mip_case * 19) % 4096
+      y_fp = (sample * (59 + mip_case % 17) + (sample / 23) * 131 + mip_case * 37) % 4096
+      level = (sample * 13 + mip_case * 7 + (sample / 89) * 31) % 3
+      band = 64
+      if (level == 1) {
+        band = 32
+      } else if (level == 2) {
+        band = 16
+      }
+      scale = 64 / band
+      x_fp = x_fp / scale
+      y_fp = y_fp / scale
+      x = x_fp / 64
+      y = y_fp / 64
+      xf = x_fp % 64
+      yf = y_fp % 64
+      r = (x + 1) % band
+      b = (y + 1) % band
+      a00 = 0
+      a01 = 0
+      a10 = 0
+      a11 = 0
+      if (level == 0) {
+        a00 = texels[y * band + x]
+        a01 = texels[y * band + r]
+        a10 = texels[b * band + x]
+        a11 = texels[b * band + r]
+      } else if (level == 1) {
+        a00 = mip_one[y * band + x]
+        a01 = mip_one[y * band + r]
+        a10 = mip_one[b * band + x]
+        a11 = mip_one[b * band + r]
+      } else {
+        a00 = mip_two[y * band + x]
+        a01 = mip_two[y * band + r]
+        a10 = mip_two[b * band + x]
+        a11 = mip_two[b * band + r]
+      }
+      top = a00 * (64 - xf) + a01 * xf
+      bottom = a10 * (64 - xf) + a11 * xf
+      value = (top * (64 - yf) + bottom * yf + 2048) / 4096
+      digest = mix(digest, value)
+      sample = sample + 1
+    }
+    mip_case = mip_case + 1
+  }
+  return digest
+}
+
+export benchmark

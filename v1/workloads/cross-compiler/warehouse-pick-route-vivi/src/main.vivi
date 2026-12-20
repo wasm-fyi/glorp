@@ -1,0 +1,123 @@
+// Builds warehouse picking tours using nearest-neighbor seeding and bounded first-improvement two-opt.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 18 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let wave: i32 = fixture.index
+      let item: i32 = 0
+      while item < 88 {
+        mem_store_i32(1048580 + 4 * (item), ((((item * 31) + ((item / 9) * 71)) + (wave * 17)) % 171))
+        mem_store_i32(1048932 + 4 * (item), ((((item * 19) + ((item / 11) * 97)) + (wave * 31)) % 147))
+        mem_store_i32(1080612 + 4 * (item), 0)
+        item = (item + 1)
+      }
+      item = 0
+      while item < 88 {
+        let other: i32 = 0
+        while other < 88 {
+          let dx: i32 = (mem_load_i32(1048580 + 4 * (item)) - mem_load_i32(1048580 + 4 * (other)))
+          let dy: i32 = (mem_load_i32(1048932 + 4 * (item)) - mem_load_i32(1048932 + 4 * (other)))
+          if dx < 0 {
+            dx = (0 - dx)
+          }
+          if dy < 0 {
+            dy = (0 - dy)
+          }
+          mem_store_i32(1049284 + 4 * (((item * 88) + other)), (dx + dy))
+          other = (other + 1)
+        }
+        item = (item + 1)
+      }
+      let current: i32 = 0
+      mem_store_i32(1080260 + 4 * (0), current)
+      mem_store_i32(1080612 + 4 * (current), 1)
+      let pos: i32 = 1
+      while pos < 88 {
+        let selected: i32 = 0
+        let best: i32 = 1000
+        item = 0
+        while item < 88 {
+          let distance: i32 = mem_load_i32(1049284 + 4 * (((current * 88) + item)))
+          if (mem_load_i32(1080612 + 4 * (item)) == 0 and distance < best) {
+            selected = item
+            best = distance
+          }
+          item = (item + 1)
+        }
+        mem_store_i32(1080260 + 4 * (pos), selected)
+        mem_store_i32(1080612 + 4 * (selected), 1)
+        current = selected
+        pos = (pos + 1)
+      }
+      let iteration: i32 = 0
+      let improving: i32 = 1
+      while (iteration < 64 and improving > 0) {
+        improving = 0
+        let left: i32 = 0
+        while (left < 86 and improving == 0) {
+          let a: i32 = mem_load_i32(1080260 + 4 * (left))
+          let b: i32 = mem_load_i32(1080260 + 4 * ((left + 1)))
+          let right: i32 = (left + 2)
+          while (right < 88 and improving == 0) {
+            let c: i32 = mem_load_i32(1080260 + 4 * (right))
+            let d: i32 = mem_load_i32(1080260 + 4 * (((right + 1) % 88)))
+            let old_cost: i32 = (mem_load_i32(1049284 + 4 * (((a * 88) + b))) + mem_load_i32(1049284 + 4 * (((c * 88) + d))))
+            let new_cost: i32 = (mem_load_i32(1049284 + 4 * (((a * 88) + c))) + mem_load_i32(1049284 + 4 * (((b * 88) + d))))
+            if new_cost < old_cost {
+              let lo: i32 = (left + 1)
+              let hi: i32 = right
+              while lo < hi {
+                let swap: i32 = mem_load_i32(1080260 + 4 * (lo))
+                mem_store_i32(1080260 + 4 * (lo), mem_load_i32(1080260 + 4 * (hi)))
+                mem_store_i32(1080260 + 4 * (hi), swap)
+                lo = (lo + 1)
+                hi = (hi - 1)
+              }
+              improving = 1
+            }
+            right = (right + 1)
+          }
+          left = (left + 1)
+        }
+        iteration = (iteration + 1)
+      }
+      pos = 0
+      let total: i32 = 0
+      while pos < 88 {
+        let a_2: i32 = mem_load_i32(1080260 + 4 * (pos))
+        let b_2: i32 = mem_load_i32(1080260 + 4 * (((pos + 1) % 88)))
+        total = (total + mem_load_i32(1049284 + 4 * (((a_2 * 88) + b_2))))
+        digest = mix(digest, a_2)
+        pos = (pos + 1)
+      }
+      digest = mix(digest, total)
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

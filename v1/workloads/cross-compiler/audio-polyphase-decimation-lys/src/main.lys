@@ -1,0 +1,81 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Decimates multi-channel recording segments with an integer polyphase FIR and a soft output limiter.
+val signal_block = bytes(16512 as u32)
+val filter_tap = bytes(128 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var track = 0
+  loop {
+    if ((track < 30) == false) { break }
+    var slot = 0
+    loop {
+      if ((slot < 32) == false) { break }
+      var distance = slot
+      if (slot >= 16) {
+        distance = 31 - slot
+      }
+      var coefficient = distance * (distance + 1)
+      if (distance % 6 < 3 && distance < 12) {
+        coefficient = 0 - coefficient
+      }
+      i32.store(filter_tap.ptr as ref, coefficient, ((slot) * 4) as u32)
+      i32.store(signal_block.ptr as ref, 0, ((slot) * 4) as u32)
+      slot = slot + 1
+      continue
+    }
+    var i = 0
+    loop {
+      if ((i < 4096) == false) { break }
+      var phase = (i * (31 + track % 11)) % 1024
+      if (phase >= 512) {
+        phase = 1023 - phase
+      }
+      var overtone = (i * (47 + track % 13) + (i / 79) * 17) % 576
+      if (overtone >= 288) {
+        overtone = 575 - overtone
+      }
+      i32.store(signal_block.ptr as ref, (phase - 256) * 31 + (overtone - 144) * 13 + (i * 157 + track * 13) % 89, ((i + 32) * 4) as u32)
+      i = i + 1
+      continue
+    }
+    var current = 0
+    loop {
+      if ((current < 4096) == false) { break }
+      var phase = 0
+      var filtered = 0
+      loop {
+        if ((phase < 4) == false) { break }
+        slot = phase
+        var partial = 0
+        loop {
+          if ((slot < 32) == false) { break }
+          partial = partial + i32.load(filter_tap.ptr as ref, ((slot) * 4) as u32) * i32.load(signal_block.ptr as ref, ((current + 32 - slot) * 4) as u32)
+          slot = slot + 4
+          continue
+        }
+        filtered = filtered + partial
+        phase = phase + 1
+        continue
+      }
+      var sample = filtered / 256
+      if (sample > 16000) {
+        var excess = sample - 16000
+        sample = 16000 + excess / 4
+      } else if (sample < -16000) {
+        var excess = sample + 16000
+        sample = -16000 + excess / 4
+      }
+      digest = mix(digest, sample + 65536)
+      current = current + 4
+      continue
+    }
+    track = track + 1
+    continue
+  }
+  digest
+}

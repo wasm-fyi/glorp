@@ -1,0 +1,117 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Refines three-dimensional point clusters with fixed-point Lloyd iterations and stable empty-cluster handling.
+const coordinates_x_base: u32 = 0;
+const coordinates_y_base: u32 = 4096;
+const coordinates_z_base: u32 = 8192;
+const centroid_x_base: u32 = 12288;
+const centroid_y_base: u32 = 12336;
+const centroid_z_base: u32 = 12384;
+const accum_x_base: u32 = 12432;
+const accum_y_base: u32 = 12480;
+const accum_z_base: u32 = 12528;
+const cluster_count_base: u32 = 12576;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut survey: i32 = 0;
+  loop {
+    if (!(survey < 22)) { break };
+    local mut point: i32 = 0;
+    loop {
+      if (!(point < 1024)) { break };
+      local mut motif: i32 = (point * 113 + survey * 17) % 12;
+      scratch_cell(coordinates_x_base, point).* = motif * 31 + (point * 97 + (point / 17) * 71 + survey * 13) % 97;
+      scratch_cell(coordinates_y_base, point).* = motif * 23 + (point * 113 + (point / 13) * 31 + survey * 37) % 113;
+      scratch_cell(coordinates_z_base, point).* = (motif * 29 + (point / 31) * 17) % 200 + (point * 29 + survey * 31) % 107;
+      point = point + 1;
+    };
+    local mut cluster: i32 = 0;
+    loop {
+      if (!(cluster < 12)) { break };
+      point = (cluster * 59 + survey * 11) % 1024;
+      scratch_cell(centroid_x_base, cluster).* = scratch_cell(coordinates_x_base, point).*;
+      scratch_cell(centroid_y_base, cluster).* = scratch_cell(coordinates_y_base, point).*;
+      scratch_cell(centroid_z_base, cluster).* = scratch_cell(coordinates_z_base, point).*;
+      cluster = cluster + 1;
+    };
+    local mut iteration: i32 = 0;
+    loop {
+      if (!(iteration < 14)) { break };
+      cluster = 0;
+      loop {
+        if (!(cluster < 12)) { break };
+        scratch_cell(accum_x_base, cluster).* = 0;
+        scratch_cell(accum_y_base, cluster).* = 0;
+        scratch_cell(accum_z_base, cluster).* = 0;
+        scratch_cell(cluster_count_base, cluster).* = 0;
+        cluster = cluster + 1;
+      };
+      local mut residual: i32 = 0;
+      point = 0;
+      loop {
+        if (!(point < 1024)) { break };
+        local mut x: i32 = scratch_cell(coordinates_x_base, point).*;
+        local mut y: i32 = scratch_cell(coordinates_y_base, point).*;
+        local mut z: i32 = scratch_cell(coordinates_z_base, point).*;
+        local mut best: i32 = 1000000;
+        local mut winner: i32 = 0;
+        cluster = 0;
+        loop {
+          if (!(cluster < 12)) { break };
+          local mut dx: i32 = x - scratch_cell(centroid_x_base, cluster).*;
+          local mut dy: i32 = y - scratch_cell(centroid_y_base, cluster).*;
+          local mut dz: i32 = z - scratch_cell(centroid_z_base, cluster).*;
+          local mut distance: i32 = dx * dx + dy * dy + dz * dz;
+          if (distance < best) {
+            best = distance;
+            winner = cluster;
+          };
+          cluster = cluster + 1;
+        };
+        scratch_cell(accum_x_base, winner).* = scratch_cell(accum_x_base, winner).* + x;
+        scratch_cell(accum_y_base, winner).* = scratch_cell(accum_y_base, winner).* + y;
+        scratch_cell(accum_z_base, winner).* = scratch_cell(accum_z_base, winner).* + z;
+        scratch_cell(cluster_count_base, winner).* = scratch_cell(cluster_count_base, winner).* + 1;
+        residual = residual + best;
+        point = point + 1;
+      };
+      cluster = 0;
+      loop {
+        if (!(cluster < 12)) { break };
+        local mut count: i32 = scratch_cell(cluster_count_base, cluster).*;
+        if (count > 0) {
+          local mut x_sum: i32 = scratch_cell(accum_x_base, cluster).*;
+          local mut y_sum: i32 = scratch_cell(accum_y_base, cluster).*;
+          local mut z_sum: i32 = scratch_cell(accum_z_base, cluster).*;
+          scratch_cell(centroid_x_base, cluster).* = x_sum / count;
+          scratch_cell(centroid_y_base, cluster).* = y_sum / count;
+          scratch_cell(centroid_z_base, cluster).* = z_sum / count;
+        };
+        cluster = cluster + 1;
+      };
+      digest = mix(digest, residual);
+      iteration = iteration + 1;
+    };
+    cluster = 0;
+    loop {
+      if (!(cluster < 12)) { break };
+      digest = mix(digest, scratch_cell(centroid_x_base, cluster).* * 11 + scratch_cell(centroid_y_base, cluster).* * 17 + scratch_cell(centroid_z_base, cluster).* * 23);
+      digest = mix(digest, scratch_cell(cluster_count_base, cluster).*);
+      cluster = cluster + 1;
+    };
+    survey = survey + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

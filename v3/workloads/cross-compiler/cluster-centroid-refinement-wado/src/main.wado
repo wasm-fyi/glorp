@@ -1,0 +1,99 @@
+// Fold benchmark outputs in the same order as the independent model.
+fn mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Refines three-dimensional point clusters with fixed-point Lloyd iterations and stable empty-cluster handling.
+global mut coordinates_x: Array<i32> = Array::<i32>::new(1024);
+global mut coordinates_y: Array<i32> = Array::<i32>::new(1024);
+global mut coordinates_z: Array<i32> = Array::<i32>::new(1024);
+global mut centroid_x: Array<i32> = Array::<i32>::new(12);
+global mut centroid_y: Array<i32> = Array::<i32>::new(12);
+global mut centroid_z: Array<i32> = Array::<i32>::new(12);
+global mut accum_x: Array<i32> = Array::<i32>::new(12);
+global mut accum_y: Array<i32> = Array::<i32>::new(12);
+global mut accum_z: Array<i32> = Array::<i32>::new(12);
+global mut cluster_count: Array<i32> = Array::<i32>::new(12);
+export fn benchmark() -> i32 {
+  let mut digest = 17;
+  let mut survey = 0;
+  while (survey < 22) {
+    let mut point = 0;
+    while (point < 1024) {
+      let mut motif = (point * 113 + survey * 17) % 12;
+      coordinates_x.set(point, motif * 31 + (point * 97 + (point / 17) * 71 + survey * 13) % 97);
+      coordinates_y.set(point, motif * 23 + (point * 113 + (point / 13) * 31 + survey * 37) % 113);
+      coordinates_z.set(point, (motif * 29 + (point / 31) * 17) % 200 + (point * 29 + survey * 31) % 107);
+      point = point + 1;
+    }
+    let mut cluster = 0;
+    while (cluster < 12) {
+      point = (cluster * 59 + survey * 11) % 1024;
+      centroid_x.set(cluster, coordinates_x[point]);
+      centroid_y.set(cluster, coordinates_y[point]);
+      centroid_z.set(cluster, coordinates_z[point]);
+      cluster = cluster + 1;
+    }
+    let mut iteration = 0;
+    while (iteration < 14) {
+      cluster = 0;
+      while (cluster < 12) {
+        accum_x.set(cluster, 0);
+        accum_y.set(cluster, 0);
+        accum_z.set(cluster, 0);
+        cluster_count.set(cluster, 0);
+        cluster = cluster + 1;
+      }
+      let mut residual = 0;
+      point = 0;
+      while (point < 1024) {
+        let mut x = coordinates_x[point];
+        let mut y = coordinates_y[point];
+        let mut z = coordinates_z[point];
+        let mut best = 1000000;
+        let mut winner = 0;
+        cluster = 0;
+        while (cluster < 12) {
+          let mut dx = x - centroid_x[cluster];
+          let mut dy = y - centroid_y[cluster];
+          let mut dz = z - centroid_z[cluster];
+          let mut distance = dx * dx + dy * dy + dz * dz;
+          if (distance < best) {
+            best = distance;
+            winner = cluster;
+          }
+          cluster = cluster + 1;
+        }
+        accum_x.set(winner, accum_x[winner] + x);
+        accum_y.set(winner, accum_y[winner] + y);
+        accum_z.set(winner, accum_z[winner] + z);
+        cluster_count.set(winner, cluster_count[winner] + 1);
+        residual = residual + best;
+        point = point + 1;
+      }
+      cluster = 0;
+      while (cluster < 12) {
+        let mut count = cluster_count[cluster];
+        if (count > 0) {
+          let mut x_sum = accum_x[cluster];
+          let mut y_sum = accum_y[cluster];
+          let mut z_sum = accum_z[cluster];
+          centroid_x.set(cluster, x_sum / count);
+          centroid_y.set(cluster, y_sum / count);
+          centroid_z.set(cluster, z_sum / count);
+        }
+        cluster = cluster + 1;
+      }
+      digest = mix(digest, residual);
+      iteration = iteration + 1;
+    }
+    cluster = 0;
+    while (cluster < 12) {
+      digest = mix(digest, centroid_x[cluster] * 11 + centroid_y[cluster] * 17 + centroid_z[cluster] * 23);
+      digest = mix(digest, cluster_count[cluster]);
+      cluster = cluster + 1;
+    }
+    survey = survey + 1;
+  }
+  return digest;
+}

@@ -1,0 +1,84 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Joins observations across timestamp streams with a sliding keyed window and independent value sums.
+const timestamps_base: u32 = 0;
+const codes_base: u32 = 12288;
+const amounts_base: u32 = 24576;
+const active_base: u32 = 36864;
+const total_value_base: u32 = 37248;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut scenario: i32 = 0;
+  loop {
+    if (!(scenario < 35)) { break };
+    local mut key: i32 = 0;
+    loop {
+      if (!(key < 96)) { break };
+      scratch_cell(active_base, key).* = 0;
+      scratch_cell(total_value_base, key).* = 0;
+      key = key + 1;
+    };
+    local mut sensor_time: i32 = 0;
+    local mut item: i32 = 0;
+    loop {
+      if (!(item < 3072)) { break };
+      sensor_time = sensor_time + (item * 17 + scenario * 23 + (item / 19) * 31) % 9;
+      scratch_cell(timestamps_base, item).* = sensor_time;
+      scratch_cell(codes_base, item).* = (item * 119 + scenario * 61 + (item / 13) * 31) % 96;
+      scratch_cell(amounts_base, item).* = 2 + (item * 97 + scenario * 23) % 193;
+      item = item + 1;
+    };
+    local mut lower: i32 = 0;
+    local mut upper: i32 = 0;
+    local mut query_time: i32 = 0;
+    local mut query_id: i32 = 0;
+    loop {
+      if (!(query_id < 2048)) { break };
+      query_time = query_time + (query_id * 29 + scenario * 47 + (query_id / 17) * 13) % 13;
+      local mut until: i32 = query_time + 15;
+      local mut after: i32 = query_time - 35;
+      local mut adding: i32 = 1;
+      loop {
+        if (!(upper < 3072 && adding > 0)) { break };
+        if (scratch_cell(timestamps_base, upper).* <= until) {
+          key = scratch_cell(codes_base, upper).*;
+          scratch_cell(active_base, key).* = scratch_cell(active_base, key).* + 1;
+          scratch_cell(total_value_base, key).* = scratch_cell(total_value_base, key).* + scratch_cell(amounts_base, upper).*;
+          upper = upper + 1;
+        } else {
+          adding = 0;
+        };
+      };
+      local mut removing: i32 = 1;
+      loop {
+        if (!(lower < upper && removing > 0)) { break };
+        if (scratch_cell(timestamps_base, lower).* < after) {
+          key = scratch_cell(codes_base, lower).*;
+          scratch_cell(active_base, key).* = scratch_cell(active_base, key).* - 1;
+          scratch_cell(total_value_base, key).* = scratch_cell(total_value_base, key).* - scratch_cell(amounts_base, lower).*;
+          lower = lower + 1;
+        } else {
+          removing = 0;
+        };
+      };
+      key = (query_id * 71 + (query_id / 9) * 41 + scenario * 131) % 96;
+      digest = mix(digest, scratch_cell(active_base, key).*);
+      digest = mix(digest, scratch_cell(total_value_base, key).*);
+      query_id = query_id + 1;
+    };
+    scenario = scenario + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

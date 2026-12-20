@@ -1,0 +1,10 @@
+build:
+    lys src/main.lys -o lys-output
+    wasm-tools strip --all lys-output.wasm -o out.wasm
+    rm -f lys-output.wasm lys-output.js
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm lys-output.wasm lys-output.js

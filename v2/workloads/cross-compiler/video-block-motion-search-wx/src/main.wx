@@ -1,0 +1,93 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Searches displaced block candidates with a sum-of-absolute-differences cost and motion tie-breaking.
+const first_frame_base: u32 = 0;
+const second_frame_base: u32 = 12288;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut pair_id: i32 = 0;
+  loop {
+    if (!(pair_id < 18)) { break };
+    local mut sample: i32 = 0;
+    loop {
+      if (!(sample < 3072)) { break };
+      local mut y: i32 = sample / 64;
+      local mut x: i32 = sample % 64;
+      scratch_cell(first_frame_base, sample).* = (x * 97 + y * 131 + (x / 9) * (y / 7) * 43 + pair_id * 19) % 256;
+      sample = sample + 1;
+    };
+    sample = 0;
+    loop {
+      if (!(sample < 3072)) { break };
+      local mut y: i32 = sample / 64;
+      local mut x: i32 = sample % 64;
+      local mut sx: i32 = (x + 64 + (x / 21) * 2 - pair_id % 5 - 1) % 64;
+      local mut sy: i32 = (y + 48 + (y / 17) * 3 - pair_id % 7 - 1) % 48;
+      scratch_cell(second_frame_base, sample).* = (scratch_cell(first_frame_base, sy * 64 + sx).* + (sample * 17 + pair_id * 19) % 7) % 256;
+      sample = sample + 1;
+    };
+    local mut y: i32 = 4;
+    loop {
+      if (!(y < 36)) { break };
+      local mut x: i32 = 4;
+      loop {
+        if (!(x < 52)) { break };
+        local mut vertical: i32 = 0;
+        local mut winner: i32 = 100000;
+        local mut mv: i32 = 0;
+        loop {
+          if (!(vertical < 9)) { break };
+          local mut horizontal: i32 = 0;
+          loop {
+            if (!(horizontal < 9)) { break };
+            local mut fx: i32 = x + horizontal - 4;
+            local mut fy: i32 = y + vertical - 4;
+            local mut error_value: i32 = 0;
+            local mut j: i32 = 0;
+            loop {
+              if (!(j < 8)) { break };
+              local mut i: i32 = 0;
+              loop {
+                if (!(i < 8)) { break };
+                local mut diff: i32 = scratch_cell(first_frame_base, (fy + j) * 64 + fx + i).* - scratch_cell(second_frame_base, (y + j) * 64 + x + i).*;
+                if (diff < 0) {
+                  diff = 0 - diff;
+                };
+                error_value = error_value + diff;
+                i = i + 1;
+              };
+              j = j + 1;
+            };
+            local mut dx: i32 = horizontal - 4;
+            local mut dy: i32 = vertical - 4;
+            error_value = error_value * 17 + dx * dx + dy * dy;
+            if (error_value < winner) {
+              winner = error_value;
+              mv = 9 * vertical + horizontal;
+            };
+            horizontal = horizontal + 1;
+          };
+          vertical = vertical + 1;
+        };
+        digest = mix(digest, mv);
+        digest = mix(digest, winner);
+        x = x + 8;
+      };
+      y = y + 8;
+    };
+    pair_id = pair_id + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

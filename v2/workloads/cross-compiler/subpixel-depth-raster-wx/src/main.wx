@@ -1,0 +1,95 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Rasterizes projected triangles at pixel centers using integer edges and interpolated depth.
+const depth_base: u32 = 0;
+const materials_base: u32 = 9216;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut render_id: i32 = 0;
+  loop {
+    if (!(render_id < 16)) { break };
+    local mut cell: i32 = 0;
+    loop {
+      if (!(cell < 2304)) { break };
+      scratch_cell(depth_base, cell).* = 65536;
+      scratch_cell(materials_base, cell).* = 0;
+      cell = cell + 1;
+    };
+    local mut triangle: i32 = 0;
+    loop {
+      if (!(triangle < 160)) { break };
+      local mut x0: i32 = (triangle * 97 + render_id * 59) % 190;
+      local mut x1: i32 = x0 + 3 + (triangle * 31 + render_id * 17) % 34;
+      local mut x2: i32 = x0 + (triangle * 71 + render_id * 19) % 37;
+      local mut y0: i32 = (triangle * 43 + render_id * 71) % 190;
+      local mut y1: i32 = y0 + (triangle * 83 + render_id * 13) % 39;
+      local mut y2: i32 = y0 + 3 + (triangle * 59 + render_id * 29) % 32;
+      local mut z0: i32 = 32 + (triangle * 71 + render_id * 31) % 919;
+      local mut z1: i32 = 32 + (triangle * 59 + render_id * 53) % 919;
+      local mut z2: i32 = 32 + (triangle * 131 + render_id * 13) % 919;
+      local mut right: i32 = x1;
+      if (x2 > right) {
+        right = x2;
+      };
+      local mut bottom: i32 = y1;
+      if (y2 > bottom) {
+        bottom = y2;
+      };
+      local mut area: i32 = (x1 - x0) * (y2 - y0) - (y1 - y0) * (x2 - x0);
+      if (area != 0) {
+        local mut direction: i32 = 1;
+        if (area < 0) {
+          area = 0 - area;
+          direction = -1;
+        };
+        local mut y: i32 = y0 / 4;
+        loop {
+          if (!(y < 48 && y * 4 + 2 <= bottom)) { break };
+          local mut x: i32 = x0 / 4;
+          loop {
+            if (!(x < 48 && x * 4 + 2 <= right)) { break };
+            local mut test_x: i32 = x * 4 + 2;
+            local mut test_y: i32 = y * 4 + 2;
+            local mut w0: i32 = ((x2 - x1) * (test_y - y1) - (y2 - y1) * (test_x - x1)) * direction;
+            local mut w1: i32 = ((x0 - x2) * (test_y - y2) - (y0 - y2) * (test_x - x2)) * direction;
+            local mut w2: i32 = area - w0 - w1;
+            if (w0 >= 0 && w1 >= 0 && w2 >= 0) {
+              cell = y * 48 + x;
+              local mut estimated: i32 = (w0 * z0 + w1 * z1 + w2 * z2) / area;
+              if (estimated < scratch_cell(depth_base, cell).*) {
+                scratch_cell(depth_base, cell).* = estimated;
+                scratch_cell(materials_base, cell).* = 1 + (triangle * 31 + render_id * 17) % 79;
+              };
+            };
+            x = x + 1;
+          };
+          y = y + 1;
+        };
+      };
+      triangle = triangle + 1;
+    };
+    cell = 0;
+    loop {
+      if (!(cell < 2304)) { break };
+      if (scratch_cell(materials_base, cell).* > 0) {
+        digest = mix(digest, cell);
+        digest = mix(digest, scratch_cell(materials_base, cell).* * 1024 + scratch_cell(depth_base, cell).*);
+      };
+      cell = cell + 1;
+    };
+    render_id = render_id + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

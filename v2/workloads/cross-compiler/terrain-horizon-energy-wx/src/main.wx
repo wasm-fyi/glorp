@@ -1,0 +1,77 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Computes directional terrain shadows and direct solar exposure from integer horizon envelopes.
+const ground_base: u32 = 0;
+const exposed_base: u32 = 12288;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut latitude: i32 = 0;
+  loop {
+    if (!(latitude < 24)) { break };
+    local mut pos: i32 = 0;
+    loop {
+      if (!(pos < 3072)) { break };
+      local mut x: i32 = pos % 64;
+      local mut y: i32 = pos / 64;
+      scratch_cell(ground_base, pos).* = 45 + ((x / 5) * (y / 7) * 19 + latitude * 53) % 173 + (x * 31 + y * 13 + latitude * 37) % 57;
+      scratch_cell(exposed_base, pos).* = 0;
+      pos = pos + 1;
+    };
+    local mut direction: i32 = 0;
+    loop {
+      if (!(direction < 4)) { break };
+      local mut slope: i32 = 3 + (direction * 13 + latitude * 19) % 27;
+      local mut lines: i32 = 48;
+      local mut steps: i32 = 64;
+      if (direction > 1) {
+        lines = 64;
+        steps = 48;
+      };
+      local mut line_id: i32 = 0;
+      loop {
+        if (!(line_id < lines)) { break };
+        local mut step_id: i32 = 0;
+        local mut skyline: i32 = 0;
+        loop {
+          if (!(step_id < steps)) { break };
+          pos = line_id * 64 + step_id;
+          if (direction == 1) {
+            pos = line_id * 64 + 63 - step_id;
+          } else if (direction == 2) {
+            pos = 64 * step_id + line_id;
+          } else if (direction == 3) {
+            pos = 64 * (47 - step_id) + line_id;
+          };
+          local mut projection: i32 = scratch_cell(ground_base, pos).* * 16 + slope * step_id;
+          if (projection >= skyline) {
+            scratch_cell(exposed_base, pos).* = scratch_cell(exposed_base, pos).* + 20 + slope;
+            skyline = projection;
+          };
+          step_id = step_id + 1;
+        };
+        line_id = line_id + 1;
+      };
+      direction = direction + 1;
+    };
+    pos = 0;
+    loop {
+      if (!(pos < 3072)) { break };
+      digest = mix(digest, scratch_cell(exposed_base, pos).*);
+      pos = pos + 1;
+    };
+    latitude = latitude + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

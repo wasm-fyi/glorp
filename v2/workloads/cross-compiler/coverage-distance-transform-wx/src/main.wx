@@ -1,0 +1,130 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Computes exact nearest-hub squared distances with separable one-dimensional lower envelopes.
+const base_map_base: u32 = 0;
+const horizontal_base: u32 = 12288;
+const result_map_base: u32 = 24576;
+const ridge_base: u32 = 36864;
+const boundary_base: u32 = 37120;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut district: i32 = 0;
+  loop {
+    if (!(district < 22)) { break };
+    local mut x: i32 = 0;
+    loop {
+      if (!(x < 3072)) { break };
+      scratch_cell(base_map_base, x).* = 16384;
+      if ((x * 97 + (x / 29) * 43 + 17 * district) % 199 < 4) {
+        scratch_cell(base_map_base, x).* = 0;
+      };
+      x = x + 1;
+    };
+    local mut axis: i32 = 0;
+    loop {
+      if (!(axis < 2)) { break };
+      local mut lines: i32 = 48;
+      local mut span: i32 = 64;
+      local mut stride: i32 = 1;
+      if (axis == 1) {
+        lines = 64;
+        span = 48;
+        stride = 64;
+      };
+      local mut line_id: i32 = 0;
+      loop {
+        if (!(line_id < lines)) { break };
+        local mut origin: i32 = line_id * 64;
+        if (axis == 1) {
+          origin = line_id;
+        };
+        local mut size: i32 = 1;
+        scratch_cell(ridge_base, 0).* = 0;
+        scratch_cell(boundary_base, 0).* = -16384;
+        local mut pos: i32 = 1;
+        loop {
+          if (!(pos < span)) { break };
+          local mut p: i32 = origin + pos * stride;
+          local mut current: i32 = scratch_cell(base_map_base, p).*;
+          if (axis == 1) {
+            current = scratch_cell(horizontal_base, p).*;
+          };
+          local mut start_at: i32 = 0;
+          local mut searching: i32 = 1;
+          loop {
+            if (!(searching > 0)) { break };
+            local mut prior: i32 = scratch_cell(ridge_base, size - 1).*;
+            local mut q: i32 = origin + prior * stride;
+            local mut previous: i32 = scratch_cell(base_map_base, q).*;
+            if (axis == 1) {
+              previous = scratch_cell(horizontal_base, q).*;
+            };
+            local mut numerator: i32 = current + pos * pos - previous - prior * prior;
+            local mut denominator: i32 = 2 * (pos - prior);
+            start_at = numerator / denominator;
+            if (numerator > 0 && numerator % denominator > 0) {
+              start_at = start_at + 1;
+            };
+            if (start_at > scratch_cell(boundary_base, size - 1).*) {
+              searching = 0;
+            } else {
+              size = size - 1;
+            };
+          };
+          scratch_cell(ridge_base, size).* = pos;
+          scratch_cell(boundary_base, size).* = start_at;
+          size = size + 1;
+          pos = pos + 1;
+        };
+        local mut v: i32 = 0;
+        pos = 0;
+        loop {
+          if (!(pos < span)) { break };
+          local mut next_id: i32 = v + 1;
+          local mut choosing: i32 = 1;
+          loop {
+            if (!(next_id < size && choosing > 0)) { break };
+            if (scratch_cell(boundary_base, next_id).* <= pos) {
+              v = next_id;
+              next_id = next_id + 1;
+            } else {
+              choosing = 0;
+            };
+          };
+          local mut source_id: i32 = scratch_cell(ridge_base, v).*;
+          local mut delta: i32 = pos - source_id;
+          local mut q: i32 = origin + source_id * stride;
+          local mut p: i32 = origin + pos * stride;
+          if (axis == 0) {
+            scratch_cell(horizontal_base, p).* = scratch_cell(base_map_base, q).* + delta * delta;
+          } else {
+            scratch_cell(result_map_base, p).* = scratch_cell(horizontal_base, q).* + delta * delta;
+          };
+          pos = pos + 1;
+        };
+        line_id = line_id + 1;
+      };
+      axis = axis + 1;
+    };
+    x = 0;
+    loop {
+      if (!(x < 3072)) { break };
+      digest = mix(digest, scratch_cell(result_map_base, x).*);
+      x = x + 1;
+    };
+    district = district + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

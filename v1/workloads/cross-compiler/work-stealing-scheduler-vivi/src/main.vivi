@@ -1,0 +1,102 @@
+// Replays a dynamically expanding job stream across worker deques with bounded work stealing and deterministic placement.
+
+// The fixture jobs run in entity order and reuse a fixed, disjoint scratch region.
+component FixtureJob {
+    index: i32
+}
+
+global digest: i32 = 17
+
+fn mix(current: i32, value: i32) -> i32 {
+    return (current * 31 + value) % 16777213
+}
+
+system Schedule {
+    let index: i32 = 0
+    while index < 28 {
+        spawn { FixtureJob { index: index } }
+        index = index + 1
+    }
+}
+
+system RunFixtures {
+    query { read FixtureJob }
+    each(fixture: FixtureJob) {
+      let execution: i32 = fixture.index
+      let worker: i32 = 0
+      while worker < 8 {
+        mem_store_i32(1048580 + 4 * (worker), 0)
+        mem_store_i32(1048612 + 4 * (worker), 0)
+        mem_store_i32(1081412 + 4 * (worker), 0)
+        mem_store_i32(1081444 + 4 * (worker), 0)
+        worker = (worker + 1)
+      }
+      let next_task: i32 = 1
+      let tick_index: i32 = 0
+      let total: i32 = 0
+      let stolen: i32 = 0
+      while tick_index < 2048 {
+        if ((tick_index % 11) == 0 and next_task < 900) {
+          worker = (((tick_index * 71) + (execution * 13)) % 8)
+          let tail_pos: i32 = mem_load_i32(1048612 + 4 * (worker))
+          mem_store_i32(1048644 + 4 * (((worker * 1024) + tail_pos)), next_task)
+          mem_store_i32(1048612 + 4 * (worker), (tail_pos + 1))
+          next_task = (next_task + 1)
+        }
+        worker = 0
+        while worker < 8 {
+          if tick_index >= mem_load_i32(1081444 + 4 * (worker)) {
+            let job: i32 = 0
+            if mem_load_i32(1048580 + 4 * (worker)) < mem_load_i32(1048612 + 4 * (worker)) {
+              let tail_pos_2: i32 = (mem_load_i32(1048612 + 4 * (worker)) - 1)
+              job = mem_load_i32(1048644 + 4 * (((worker * 1024) + tail_pos_2)))
+              mem_store_i32(1048612 + 4 * (worker), tail_pos_2)
+            } else {
+              let offset: i32 = 1
+              while (offset < 8 and job == 0) {
+                let victim: i32 = ((worker + offset) % 8)
+                if (mem_load_i32(1048612 + 4 * (victim)) - mem_load_i32(1048580 + 4 * (victim))) > 1 {
+                  let head_pos: i32 = mem_load_i32(1048580 + 4 * (victim))
+                  job = mem_load_i32(1048644 + 4 * (((victim * 1024) + head_pos)))
+                  mem_store_i32(1048580 + 4 * (victim), (head_pos + 1))
+                  stolen = (stolen + 1)
+                }
+                offset = (offset + 1)
+              }
+            }
+            if job > 0 {
+              let duration: i32 = (1 + (((job * 71) + (execution * 37)) % 19))
+              mem_store_i32(1081444 + 4 * (worker), (tick_index + duration))
+              if ((((job * 31) + execution) % 7) < 3 and next_task < 898) {
+                let tail_pos_3: i32 = mem_load_i32(1048612 + 4 * (worker))
+                mem_store_i32(1048644 + 4 * (((worker * 1024) + tail_pos_3)), next_task)
+                mem_store_i32(1048644 + 4 * ((((worker * 1024) + tail_pos_3) + 1)), (next_task + 1))
+                mem_store_i32(1048612 + 4 * (worker), (tail_pos_3 + 2))
+                next_task = (next_task + 2)
+              }
+              mem_store_i32(1081412 + 4 * (worker), (mem_load_i32(1081412 + 4 * (worker)) + duration))
+              total = (total + 1)
+            }
+          }
+          worker = (worker + 1)
+        }
+        tick_index = (tick_index + 1)
+      }
+      digest = mix(digest, total)
+      digest = mix(digest, stolen)
+      worker = 0
+      while worker < 8 {
+        digest = mix(digest, mem_load_i32(1081412 + 4 * (worker)))
+        worker = (worker + 1)
+      }
+    }
+}
+
+system WriteResult {
+    mem_store_i32(1048576, digest)
+}
+
+world CorpusFixture {
+    init { Schedule }
+    systems { RunFixtures, WriteResult }
+}

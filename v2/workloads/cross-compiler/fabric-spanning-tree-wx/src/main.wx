@@ -1,0 +1,98 @@
+#[memory_limits{ min_pages: 1, max_pages: 1 }]
+memory scratch: u32;
+
+func scratch_cell(base: u32, index: i32) -> scratch::*i32 {
+  RawPtr::<scratch, i32>::from_addr(base + transmute::<i32, u32>(index) * 4).as_ptr()
+}
+
+// Fold benchmark outputs in the same order as the independent model.
+func mix(digest: i32, value: i32) -> i32 {
+  return (digest * 31 + value) % 16777213;
+}
+
+// Builds a minimum-cost fiber network from bucketed survey links with path-compressed disjoint sets.
+const head_weight_base: u32 = 0;
+const next_edge_base: u32 = 1028;
+const from_node_base: u32 = 13320;
+const to_node_base: u32 = 25612;
+const leader_base: u32 = 37904;
+const size_group_base: u32 = 39952;
+func benchmark() -> i32 {
+  local mut digest: i32 = 17;
+  local mut district: i32 = 0;
+  loop {
+    if (!(district < 24)) { break };
+    local mut weight: i32 = 0;
+    loop {
+      if (!(weight < 257)) { break };
+      scratch_cell(head_weight_base, weight).* = 0;
+      weight = weight + 1;
+    };
+    local mut node_id: i32 = 0;
+    loop {
+      if (!(node_id < 512)) { break };
+      scratch_cell(leader_base, node_id).* = node_id;
+      scratch_cell(size_group_base, node_id).* = 1;
+      node_id = node_id + 1;
+    };
+    local mut edge: i32 = 1;
+    loop {
+      if (!(edge <= 3072)) { break };
+      local mut from_id: i32 = (edge * 31 + (edge / 19) * 71 + district * 43) % 512;
+      local mut to_id: i32 = (from_id + 1 + (edge * 173 + district * 13) % 511) % 512;
+      weight = 1 + (edge * 97 + (edge / 37) * 29 + district * 137) % 256;
+      if (edge <= 512) {
+        from_id = edge - 1;
+        to_id = edge % 512;
+      };
+      scratch_cell(from_node_base, edge).* = from_id;
+      scratch_cell(to_node_base, edge).* = to_id;
+      scratch_cell(next_edge_base, edge).* = scratch_cell(head_weight_base, weight).*;
+      scratch_cell(head_weight_base, weight).* = edge;
+      edge = edge + 1;
+    };
+    local mut connected: i32 = 0;
+    local mut total: i32 = 0;
+    weight = 1;
+    loop {
+      if (!(weight < 257 && connected < 511)) { break };
+      edge = scratch_cell(head_weight_base, weight).*;
+      loop {
+        if (!(edge > 0 && connected < 511)) { break };
+        local mut a: i32 = scratch_cell(from_node_base, edge).*;
+        local mut b: i32 = scratch_cell(to_node_base, edge).*;
+        loop {
+          if (!(scratch_cell(leader_base, a).* != a)) { break };
+          local mut prior: i32 = scratch_cell(leader_base, a).*;
+          scratch_cell(leader_base, a).* = scratch_cell(leader_base, prior).*;
+          a = scratch_cell(leader_base, a).*;
+        };
+        loop {
+          if (!(scratch_cell(leader_base, b).* != b)) { break };
+          local mut prior: i32 = scratch_cell(leader_base, b).*;
+          scratch_cell(leader_base, b).* = scratch_cell(leader_base, prior).*;
+          b = scratch_cell(leader_base, b).*;
+        };
+        if (a != b) {
+          if (scratch_cell(size_group_base, a).* < scratch_cell(size_group_base, b).*) {
+            local mut swap: i32 = a;
+            a = b;
+            b = swap;
+          };
+          scratch_cell(leader_base, b).* = a;
+          scratch_cell(size_group_base, a).* = scratch_cell(size_group_base, a).* + scratch_cell(size_group_base, b).*;
+          connected = connected + 1;
+          total = total + weight;
+        };
+        edge = scratch_cell(next_edge_base, edge).*;
+      };
+      weight = weight + 1;
+    };
+    digest = mix(digest, total);
+    digest = mix(digest, connected);
+    district = district + 1;
+  };
+  return digest;
+}
+
+export { benchmark }

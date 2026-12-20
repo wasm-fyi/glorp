@@ -1,0 +1,126 @@
+default_memory 2 void
+
+// Fold benchmark outputs in the same order as the independent model.
+mix: fn (digest: i32, value: i32) i32 {
+  return (digest * 31 + value) % 16777213
+}
+
+// Builds a suffix automaton for symbolized document blocks and checks streaming substring membership.
+trans: ptr i32 = 0
+links: ptr i32 = 24576
+lengths: ptr i32 = 27648
+benchmark: fn () i32 {
+  digest: i32 = 0
+  document: i32 = 0
+  i: i32 = 0
+  used: i32 = 0
+  last: i32 = 0
+  pos: i32 = 0
+  symbol: i32 = 0
+  fresh: i32 = 0
+  cursor: i32 = 0
+  updating: i32 = 0
+  edge: i32 = 0
+  target: i32 = 0
+  copy: i32 = 0
+  query_id: i32 = 0
+  origin: i32 = 0
+  size: i32 = 0
+  state: i32 = 0
+  matched: i32 = 0
+  digest = 17
+  document = 0
+  loop {
+    if ((document < 26) == 0) break
+    i = 0
+    loop {
+      if ((i < 24576) == 0) break
+      trans[i] = 0
+      i = i + 1
+    }
+    links[1] = 0
+    lengths[1] = 0
+    used = 2
+    last = 1
+    pos = 0
+    loop {
+      if ((pos < 1440) == 0) break
+      symbol = (pos * 31 + (pos / 13) * 19 + document * (pos % 37)) % 8
+      fresh = used
+      used = used + 1
+      lengths[fresh] = lengths[last] + 1
+      cursor = last
+      updating = 1
+      loop {
+        if ((cursor > 0 and updating > 0) == 0) break
+        edge = 8 * cursor + symbol
+        if (trans[edge] == 0) {
+          trans[edge] = fresh
+          cursor = links[cursor]
+        } else {
+          updating = 0
+        }
+      }
+      if (cursor == 0) {
+        links[fresh] = 1
+      } else {
+        target = trans[8 * cursor + symbol]
+        if (lengths[cursor] + 1 == lengths[target]) {
+          links[fresh] = target
+        } else {
+          copy = used
+          used = used + 1
+          lengths[copy] = lengths[cursor] + 1
+          links[copy] = links[target]
+          i = 0
+          loop {
+            if ((i < 8) == 0) break
+            trans[8 * copy + i] = trans[8 * target + i]
+            i = i + 1
+          }
+          updating = 1
+          loop {
+            if ((cursor > 0 and updating > 0) == 0) break
+            edge = 8 * cursor + symbol
+            if (trans[edge] == target) {
+              trans[edge] = copy
+              cursor = links[cursor]
+            } else {
+              updating = 0
+            }
+          }
+          links[target] = copy
+          links[fresh] = copy
+        }
+      }
+      last = fresh
+      pos = pos + 1
+    }
+    query_id = 0
+    loop {
+      if ((query_id < 512) == 0) break
+      origin = (query_id * 71 + document * 29) % 1384
+      size = 3 + (query_id * 31 + document * 21) % 53
+      state = 1
+      matched = 0
+      loop {
+        if ((matched < size and state > 0) == 0) break
+        pos = origin + matched
+        symbol = (pos * 31 + (pos / 13) * 19 + document * (pos % 37)) % 8
+        if (query_id % 3 == 0 and matched == size / 2) {
+          symbol = (symbol + 3) % 8
+        }
+        state = trans[8 * state + symbol]
+        if (state > 0) {
+          matched = matched + 1
+        }
+      }
+      digest = mix(digest, matched)
+      query_id = query_id + 1
+    }
+    document = document + 1
+  }
+  return digest
+}
+
+export benchmark

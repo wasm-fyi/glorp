@@ -1,0 +1,98 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Interprets signed comparisons and nullable three-valued predicates over batched observation records.
+val instructions = bytes(36 as u32)
+val stack_state = bytes(36 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var query_id = 0
+  loop {
+    if ((query_id < 42) == false) { break }
+    i32.store(instructions.ptr as ref, 0, ((0) * 4) as u32)
+    i32.store(instructions.ptr as ref, 1, ((1) * 4) as u32)
+    i32.store(instructions.ptr as ref, 4 + query_id % 2, ((2) * 4) as u32)
+    i32.store(instructions.ptr as ref, 2, ((3) * 4) as u32)
+    i32.store(instructions.ptr as ref, 3, ((4) * 4) as u32)
+    i32.store(instructions.ptr as ref, 5 - query_id % 2, ((5) * 4) as u32)
+    i32.store(instructions.ptr as ref, 4 + (query_id / 2) % 2, ((6) * 4) as u32)
+    i32.store(instructions.ptr as ref, 6, ((7) * 4) as u32)
+    i32.store(instructions.ptr as ref, 6 + query_id % 2, ((8) * 4) as u32)
+    var row = 0
+    var matches = 0
+    var nulls = 0
+    loop {
+      if ((row < 4096) == false) { break }
+      var index = 0
+      var depth = 0
+      loop {
+        if ((index < 9) == false) { break }
+        var opcode = i32.load(instructions.ptr as ref, ((index) * 4) as u32)
+        if (opcode < 4) {
+          var sample = (row * (53 + opcode * 11) + (row / 19) * 17 + query_id * 23) % 251
+          var missing = (row * (31 + opcode * 4) + query_id * 13) % 37
+          var limit = 61 + (query_id * 11 + opcode * 31) % 119
+          var value = 2
+          if (missing > 4) {
+            value = 0
+            if (sample > limit) {
+              value = 1
+            }
+          }
+          i32.store(stack_state.ptr as ref, value, ((depth) * 4) as u32)
+          depth = depth + 1
+        } else if (opcode < 6) {
+          var left = i32.load(stack_state.ptr as ref, ((depth - 2) * 4) as u32)
+          var right = i32.load(stack_state.ptr as ref, ((depth - 1) * 4) as u32)
+          var value = 2
+          if (opcode == 4) {
+            if (left == 0 || right == 0) {
+              value = 0
+            } else if (left == 1 && right == 1) {
+              value = 1
+            }
+          } else {
+            if (left == 1 || right == 1) {
+              value = 1
+            } else if (left == 0 && right == 0) {
+              value = 0
+            }
+          }
+          depth = depth - 1
+          i32.store(stack_state.ptr as ref, value, ((depth - 1) * 4) as u32)
+        } else if (opcode == 6) {
+          var value = i32.load(stack_state.ptr as ref, ((depth - 1) * 4) as u32)
+          if (value < 2) {
+            i32.store(stack_state.ptr as ref, 1 - value, ((depth - 1) * 4) as u32)
+          }
+        } else {
+          var value = i32.load(stack_state.ptr as ref, ((depth - 1) * 4) as u32)
+          if (value == 2) {
+            i32.store(stack_state.ptr as ref, 0, ((depth - 1) * 4) as u32)
+          }
+        }
+        var observed = i32.load(stack_state.ptr as ref, ((0) * 4) as u32)
+        if (index == 8) {
+          if (observed == 1) {
+            matches = matches + 1
+            digest = mix(digest, row)
+          } else if (observed == 2) {
+            nulls = nulls + 1
+          }
+        }
+        index = index + 1
+        continue
+      }
+      row = row + 1
+      continue
+    }
+    digest = mix(digest, matches)
+    digest = mix(digest, nulls)
+    query_id = query_id + 1
+    continue
+  }
+  digest
+}

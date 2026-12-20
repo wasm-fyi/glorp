@@ -1,0 +1,82 @@
+// Fold benchmark outputs in the same order as the independent model.
+fun mix(digest: i32, value: i32): i32 = {
+  (digest * 31 + value) % 16777213
+}
+
+// Joins observations across timestamp streams with a sliding keyed window and independent value sums.
+val timestamps = bytes(12288 as u32)
+val codes = bytes(12288 as u32)
+val amounts = bytes(12288 as u32)
+val active = bytes(384 as u32)
+val total_value = bytes(384 as u32)
+#[export]
+fun benchmark(): i32 = {
+  var digest = 17
+  var scenario = 0
+  loop {
+    if ((scenario < 35) == false) { break }
+    var key = 0
+    loop {
+      if ((key < 96) == false) { break }
+      i32.store(active.ptr as ref, 0, ((key) * 4) as u32)
+      i32.store(total_value.ptr as ref, 0, ((key) * 4) as u32)
+      key = key + 1
+      continue
+    }
+    var sensor_time = 0
+    var item = 0
+    loop {
+      if ((item < 3072) == false) { break }
+      sensor_time = sensor_time + (item * 17 + scenario * 23 + (item / 19) * 31) % 9
+      i32.store(timestamps.ptr as ref, sensor_time, ((item) * 4) as u32)
+      i32.store(codes.ptr as ref, (item * 119 + scenario * 61 + (item / 13) * 31) % 96, ((item) * 4) as u32)
+      i32.store(amounts.ptr as ref, 2 + (item * 97 + scenario * 23) % 193, ((item) * 4) as u32)
+      item = item + 1
+      continue
+    }
+    var lower = 0
+    var upper = 0
+    var query_time = 0
+    var query_id = 0
+    loop {
+      if ((query_id < 2048) == false) { break }
+      query_time = query_time + (query_id * 29 + scenario * 47 + (query_id / 17) * 13) % 13
+      var until = query_time + 15
+      var after = query_time - 35
+      var adding = 1
+      loop {
+        if ((upper < 3072 && adding > 0) == false) { break }
+        if (i32.load(timestamps.ptr as ref, ((upper) * 4) as u32) <= until) {
+          key = i32.load(codes.ptr as ref, ((upper) * 4) as u32)
+          i32.store(active.ptr as ref, i32.load(active.ptr as ref, ((key) * 4) as u32) + 1, ((key) * 4) as u32)
+          i32.store(total_value.ptr as ref, i32.load(total_value.ptr as ref, ((key) * 4) as u32) + i32.load(amounts.ptr as ref, ((upper) * 4) as u32), ((key) * 4) as u32)
+          upper = upper + 1
+        } else {
+          adding = 0
+        }
+        continue
+      }
+      var removing = 1
+      loop {
+        if ((lower < upper && removing > 0) == false) { break }
+        if (i32.load(timestamps.ptr as ref, ((lower) * 4) as u32) < after) {
+          key = i32.load(codes.ptr as ref, ((lower) * 4) as u32)
+          i32.store(active.ptr as ref, i32.load(active.ptr as ref, ((key) * 4) as u32) - 1, ((key) * 4) as u32)
+          i32.store(total_value.ptr as ref, i32.load(total_value.ptr as ref, ((key) * 4) as u32) - i32.load(amounts.ptr as ref, ((lower) * 4) as u32), ((key) * 4) as u32)
+          lower = lower + 1
+        } else {
+          removing = 0
+        }
+        continue
+      }
+      key = (query_id * 71 + (query_id / 9) * 41 + scenario * 131) % 96
+      digest = mix(digest, i32.load(active.ptr as ref, ((key) * 4) as u32))
+      digest = mix(digest, i32.load(total_value.ptr as ref, ((key) * 4) as u32))
+      query_id = query_id + 1
+      continue
+    }
+    scenario = scenario + 1
+    continue
+  }
+  digest
+}
