@@ -210,6 +210,8 @@ Every port uses the same deterministic fixture and a checksum computed independe
 
 The [published coverage report](coverage-report.json) contains the per-tier and combined distributions and full opcode-pair inventory.
 
+The report also includes opcode frequencies in function bodies and the byte sizes of code, data and custom section payloads. For a structural diversity check, it fingerprints each function's opcode sequence and compares the resulting multisets across modules. The fingerprints ignore instruction operands and function order. They can surface modules worth reviewing for duplication, including modules whose constants and data differ.
+
 ## Language Matrix
 
 The table records the workload counts across all tiers. The [expansion inventory](scripts/tier-expansion-inventory.mjs) tracks the original cohort and additions by tier, language, and complexity.

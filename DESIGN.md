@@ -1,25 +1,25 @@
 # glorp — Real-World WebAssembly Benchmark Corpus
 
-**glorp** is a large-scale (~3,000 workloads), real-world WebAssembly benchmark corpus compatible with [`wasm.fyi`](https://wasm.fyi) schema 2, split across three strict WebAssembly specification tiers:
+**glorp** is a real-world WebAssembly benchmark corpus compatible with [`wasm.fyi`](https://wasm.fyi) schema 2, with three strict WebAssembly specification tiers. The [README](README.md) records the current tier sizes.
 
-- **`v1/` (~1,000 workloads)** — Pure **Wasm 1.0 (MVP)** (`wasm-tools validate --features=wasm1`)
-- **`v2/` (~1,000 workloads)** — **Wasm 2.0** (`wasm-tools validate --features=wasm2`, strictly rejected under `wasm1`)
-- **`v3/` (~1,000 workloads)** — **Wasm 3.0** (`wasm-tools validate --features=wasm3`, strictly rejected under `wasm2`)
+- **`v1/`** — Pure **Wasm 1.0 (MVP)** (`wasm-tools validate --features=wasm1`)
+- **`v2/`** — **Wasm 2.0** (`wasm-tools validate --features=wasm2`, strictly rejected under `wasm1`)
+- **`v3/`** — **Wasm 3.0** (`wasm-tools validate --features=wasm3`, strictly rejected under `wasm2`)
 
 ## Architecture & Invariants
 
 1. **Full-Project Workloads:** Every workload lives in `v{1,2,3}/workloads/<category>/<name>/` as a complete, self-contained project with native build configuration (`Makefile`, `Cargo.toml`, `build.zig`, `moon.mod`+`moon.pkg`, `asconfig.json`+`package.json`, `go.mod`, etc.), `src/` source tree, `meta.json`, `justfile`, and deterministic `out.wasm`.
 2. **Zero Imports, Core ABI:** Every workload uses `abi: "core"` and `imports: "none"`. Inputs are deterministically embedded or procedurally synthesized inside the module. The exported entry point (`benchmark` by default) returns an exact `u32` or `u64` checksum verifying the full computed output.
-3. **Pure & Idempotent:** Calling the exported entry point twice in the same WebAssembly instance must return the exact same checksum with zero unbounded memory growth or one-shot global corruption.
+3. **Pure & Idempotent:** Calling the exported entry point twice in the same WebAssembly instance must return the exact same checksum and leave the instance usable for subsequent calls. The optional memory probe checks linear-memory page counts after warm-up. [Verification details](VERIFICATION.md)
 4. **Dual-Oracle Determinism:** Every binary is verified against BOTH **V8 (`d8`)** and **Wasmtime (`wasmtime`)** executing the exported entry point twice in a single instance. Both engines must agree bit-for-bit on call 1, call 2, and `meta.json`'s `expected`.
-5. **100% Spec Coverage:** Each tier collectively exercises 100% of the instructions and runtime features in its WebAssembly specification version, continuously audited by `scripts/coverage-report.mjs`.
-6. **Zero Overlap & Rich Complexity Distribution:** All ~3,000 workloads are indexed in `workloads.jsonl` and `BLUEPRINT.md` by `(tier, category, name, algorithm, data_structure, language, compiler, complexity, feature_profile)`. Complexity spans four tiers:
+5. **100% Spec Coverage:** Each tier contains the canonical opcode set audited by `scripts/coverage-report.mjs`. The published counts measure static opcode presence.
+6. **Fixtures and Complexity.** The [workload registry](workloads.jsonl) records the project, producer and feature metadata. Matched compiler ports share a fixture and checksum. Complexity describes the application scope and its working algorithms.
    - `lightweight`: Crisp, focused real-world parsers/codecs/kernels & spec-corner stress tests (1–6 KB wasm)
    - `medium`: Full single-domain algorithms, codecs, solvers, DSP pipelines, indexes (6–40 KB wasm)
    - `heavy`: Large multi-module engines, compilers, VMs, physics/rendering/crypto pipelines (40–150 KB wasm)
    - `mega`: Absurdly complex, multi-file application suites (full SQL engines, scripting VMs, CPU emulators, full compression/crypto/graphics/ML/solver engines, 150 KB–1+ MB wasm)
 
-## Categories (28 Domains)
+## Categories
 
 | # | Slug | Human Category |
 |---|------|---------------|
@@ -52,23 +52,16 @@
 | 27 | `bioinformatics` | Bioinformatics & Genomics |
 | 28 | `finance` | Quantitative Finance & Ledgers |
 | 29 | `wasm-runtime` | Wasm-Native, GC & Runtime Stress |
+| 30 | `compiler-stress` | Compiler Stress |
+| 31 | `cross-compiler` | Cross-Compiler Suites |
+| 32 | `dataprocessing` | Data Processing & Pipelines |
+| 33 | `ecs` | Entity Component Systems |
 
-## Toolchain Matrix
+## Producers and Coverage
 
-| Language | Compiler | Tiers | Notes |
-|----------|----------|-------|-------|
-| C | `clang` (LLVM 22/20/18) | v1, v2, v3 | `-O2`/`-O3`/`-Os`/`-Oz`, wasm32 & wasm64, SIMD, relaxed-simd, tail-call, exceptions |
-| C++ | `clang++` (LLVM 22/20) | v1, v2, v3 | Freestanding C++20/23 templates, zero-import core |
-| Rust | `rustc` / `cargo` (rustup + `wasm-ld`) | v1, v2, v3 | `#![no_std]` + `alloc`/arena, LTO & non-LTO, opt-level 2/3/s/z |
-| Zig | `zig` 0.17.1 | v1, v2, v3 | `wasm32-freestanding` (v1/v2) & `wasm64-freestanding` (v3), ReleaseFast/Small/Safe |
-| AssemblyScript | `asc` 0.28.21 | v1, v2, v3 | Binaryen native codegen, stub runtime, SIMD/relaxed-SIMD |
-| MoonBit | `moon` | v2, v3 | `--target wasm` (v2 linear memory) & `--target wasm-gc` (v3 real WasmGC!) |
-| TinyGo | `tinygo` 0.41.1 (Go 1.26) | v1, v2 | `-target=wasm-unknown -scheduler=none -gc=leaking` |
-| Odin | `odin` | v1, v2 | Freestanding `js_wasm32` / `freestanding_wasm32` |
-| C3 | `c3c` | v1, v2, v3 | Freestanding `wasm32` / `wasm64` |
-| Nim | `nim` -> `clang` | v1, v2 | `--os:standalone --mm:arc/none` compiled to wasm32 via clang |
-| D | `ldc2` (`-betterC`) | v1, v2 | `-mtriple=wasm32-unknown-unknown-wasm` |
-| WAT | `wasm-tools parse` / `wat2wasm` | v1, v2, v3 | Exact spec corners, full GC/exnref/tail-call/multi-memory/memory64/relaxed-simd/branch-hinting |
+The [language table](README.md#languages) gives the current counts and binary sizes per language. The [toolchain inventory](docs/TOOLCHAINS.md) documents compiler pins, tier validation and core ABI adaptations. The [blueprint](BLUEPRINT.md) tracks producer families and independently modeled cross-compiler groups.
+
+The coverage report records code, data and custom section payload sizes and static instruction frequencies. Its opcode sequence fingerprints ignore immediates and function ordering to surface workloads with the same instruction shape. Fingerprints describe the emitted modules and can group different algorithms with similar code. They do not establish semantic equivalence or measured dynamic coverage.
 
 ## Quick Commands
 

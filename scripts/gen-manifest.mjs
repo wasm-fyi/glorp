@@ -112,6 +112,7 @@ function collectTier(tier) {
         ...(meta.additional_backend_families && { additional_backend_families: meta.additional_backend_families }),
         ...(meta.cross_compiler_group && { cross_compiler_group: meta.cross_compiler_group }),
         ...(meta.derived_from_workload && { derived_from_workload: meta.derived_from_workload }),
+        ...(meta.minimum_code_bytes && { minimum_code_bytes: meta.minimum_code_bytes }),
         upstream: meta.upstream || {
           name: 'glorp',
           version: '1.0.0',

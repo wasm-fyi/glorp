@@ -271,6 +271,16 @@ export async function verifyWorkload(workloadDir, { recordExpected = false, memo
   const bytes = fs.readFileSync(wasmPath);
   let oracle;
   try {
+    if ('minimum_code_bytes' in meta) {
+      const minimum = meta.minimum_code_bytes;
+      if (!Number.isSafeInteger(minimum) || minimum < 1) {
+        return fail('minimum_code_bytes must be a positive integer');
+      }
+      const codeBytes = coreSections(bytes).find(section => section.id === 10)?.data.length ?? 0;
+      if (codeBytes < minimum) {
+        return fail(`code section has ${codeBytes} bytes, expected at least ${minimum}`);
+      }
+    }
     validateArgs(args);
     oracle = await runOracles(wasmPath, bytes, tier, exportName, args, memoryCalls);
   } catch (error) {
