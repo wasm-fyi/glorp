@@ -1,0 +1,26 @@
+name: CI submission access
+description: Request approval for a public repository to submit signed Glorp results to wasm.fyi.
+title: "CI submission request: owner/repository"
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: Public GitHub repository
+      description: Enter the owner and repository that will call the reusable workflow.
+      placeholder: owner/repository
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: wasm.fyi adapter
+      placeholder: wazero
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Submission agreement
+      options:
+        - label: I maintain this repository and understand that the run report and attestation will be publicly retrievable.
+          required: true

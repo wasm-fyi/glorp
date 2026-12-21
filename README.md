@@ -84,6 +84,8 @@ The corpus includes 7,444 ports across 180 cross-compiler groups, 101 Vivi workl
 
 ## Build & usage
 
+To run the corpus from GitHub Actions and submit signed correctness results, see [CI submissions](docs/CI-SUBMISSIONS.md).
+
 Requires `just`, `node`, `wasm-tools`, `wasmtime`, and `d8` (V8). Build recipes use the [pinned producer toolchains](docs/TOOLCHAINS.md).
 
 ```sh
