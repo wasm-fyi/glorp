@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "reason": "Make Blasius shooting converge before hashing and make Relaxed SIMD results independent of host instruction selection.",
+  "files": {
+    "v1/workloads/fluids/blasius-boundary-layer-ode/meta.json": "a4e42ecb789a2d32850a8d0d8ce5c1983a8646617b2d3502f42415a3eca13b9a",
+    "v1/workloads/fluids/blasius-boundary-layer-ode/out.wasm": "4b84051a8afb0420f2879e62bb26376f8e0cfb4736b13bc1bb408c1578f9682d",
+    "v1/workloads/fluids/blasius-boundary-layer-ode/src/blasius.cpp": "32471ee1ceb631ce111d9ef4b643538542a7c9f019fa8c83b3696e1ebdfa594c",
+    "v1/workloads/fluids/blasius-boundary-layer-ode/src/blasius.hpp": "5122b36af9f0e0dbed5c6038a43fa2c991c0c34a78619f676f3678ac224c176a",
+    "v1/workloads/fluids/blasius-boundary-layer-ode/src/main.cpp": "f21895dc46f60982f241aec4241a7616f0ef2c735bd86c4a7efbc442ca8a0b2c",
+    "v3/workloads/compression/bc7-mode-search-simd/out.wasm": "aea6e8e679090ff265c552460529806e886e696062507f001ed326a8a9336521",
+    "v3/workloads/compression/bc7-mode-search-simd/src/bc7_simd.cpp": "d95916f059349e82f1a9160bbf8ed2c1e12849af1332308aacb0b577cf915e34",
+    "v3/workloads/compression/turbopfor-relaxed-pack/out.wasm": "3712b30efdd3a2ffddc1a88c6d546a391643aff71258c847e03d6af1699740cd",
+    "v3/workloads/compression/turbopfor-relaxed-pack/src/pfor_rsimd.c": "ddf178b7d86351b7a34fe5653b8211c9ba4714c7c860f549ba14672e78960d5c",
+    "v3/workloads/fluids/blasius-boundary-layer-ode-wasm64/meta.json": "100b7a9f2f286884fd837b44bfa6ab3b3b1c2aff5e68674957a0871676555cde",
+    "v3/workloads/fluids/blasius-boundary-layer-ode-wasm64/out.wasm": "eed4df15eb456633047a6ae9c90bfc68b3001a910e6cc538af99ed80661511d5",
+    "v3/workloads/fluids/blasius-boundary-layer-ode-wasm64/src/blasius.cpp": "32471ee1ceb631ce111d9ef4b643538542a7c9f019fa8c83b3696e1ebdfa594c",
+    "v3/workloads/fluids/blasius-boundary-layer-ode-wasm64/src/blasius.hpp": "5122b36af9f0e0dbed5c6038a43fa2c991c0c34a78619f676f3678ac224c176a",
+    "v3/workloads/fluids/blasius-boundary-layer-ode-wasm64/src/main.cpp": "f21895dc46f60982f241aec4241a7616f0ef2c735bd86c4a7efbc442ca8a0b2c",
+    "v3/workloads/graphics2d/skia-graphite-tile-v3/out.wasm": "e98200c821f61f606aefab34cfcf496aaddc8aa4a6f8c6215bddf8ac124662ed",
+    "v3/workloads/graphics2d/skia-graphite-tile-v3/src/path_raster.cpp": "5ea5763887a347e23e1504daeacc46243942fd5d47b95eab4152ecad8e36a128",
+    "v3/workloads/graphics2d/skia-graphite-tile-v3/src/tile_compositor.cpp": "c619c32dcba86f92af449009544b540bf1b9e3c3d26ec83e25cf5089750a28a9",
+    "v3/workloads/indexing/e2lsh-gaussian-bucket/out.wasm": "301fb38be25488727c9da6ccae6f7302648f2338a410c3e1a458ca127d6a186d",
+    "v3/workloads/indexing/e2lsh-gaussian-bucket/src/e2lsh.c": "663f660099ac9b3329261cce20510f800fbaaa7f11701d37895a200c854cfcbf",
+    "v3/workloads/indexing/qmx-simd-posting-idx/out.wasm": "fb97416882e6eec0e9ccd00589e39560f06938050763bea640746a5ef89bbf18",
+    "v3/workloads/indexing/qmx-simd-posting-idx/src/qmx_codec.ts": "f5394c2ca484078445d0cb502fac205a7500ae9d9a92d5e1d6fc536f5730386c",
+    "v3/workloads/ml/wordpiece-maxmatch-tok/out.wasm": "a61daac39d4445e4d13664acb0324439e3ed50035a0066a9fe8b7e59b177edea",
+    "v3/workloads/ml/wordpiece-maxmatch-tok/src/tokenizer.c": "014aa3edddae1beca6e994f27004ea40f47ce6b97ac774e5dab139501789623a",
+    "v3/workloads/serialization/mysql-binlog-row-wire/meta.json": "2a56247fc1f07713d238d09f70659123b40cb1549320b4ec79fd9bf6b6f60acc",
+    "v3/workloads/serialization/mysql-binlog-row-wire/out.wasm": "cbfdc34c24f54f99e00b0ee820e19906672d99110bb3a1816d53d0bf3048f56c",
+    "v3/workloads/serialization/mysql-binlog-row-wire/src/simd_scan.c": "02311f827c6ae62f234e01239ffeb4024048297a8322822281de366b3bccdef3",
+    "v3/workloads/video/rdoq-trellis-quantization/out.wasm": "22f5d2c0584d245a2f675c5aecabf5975fe1da8787edb5ec46d5376f0093a854",
+    "v3/workloads/video/rdoq-trellis-quantization/src/rdoq_rsimd.c": "cd85541390961e754f5ec6fcd39267ee35b843b24cdb59b7530470f6f40b78e4"
+  },
+  "memory": {
+    "schema": 1,
+    "scope": "selection",
+    "platform": "darwin-arm64",
+    "tools": {
+      "d8": "V8 version 16.2.67",
+      "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+      "wasm-tools": "wasm-tools 1.260.0"
+    },
+    "wasmtime_deterministic_profile": true,
+    "calls_per_instance": 20,
+    "memory_probe": {
+      "warmup_calls": 4,
+      "measured_calls": 16,
+      "modules_with_memory": 10
+    },
+    "total": {
+      "passed": 10,
+      "failed": 0
+    },
+    "tiers": {
+      "v1": {
+        "passed": 1,
+        "failed": 0
+      },
+      "v2": {
+        "passed": 0,
+        "failed": 0
+      },
+      "v3": {
+        "passed": 9,
+        "failed": 0
+      }
+    },
+    "passed_inventory_sha256": "dc7d80648afcccc3f1bed94ffd86021597f2c19265ae96afcb1f7d1c9c42abb5",
+    "compiler_declarations": {
+      "llvm-clang": {
+        "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp)": 1,
+        "clang++ 23.1.7 (wasm32, -O3 -std=c++20 -msimd128 -mrelaxed-simd -mextended-const -mbulk-memory)": 1,
+        "nim 2.4.4 (-d:release -d:danger --mm:none) -> clang 18.1.8 (wasm32, -O3 -msimd128 -mrelaxed-simd -mbulk-memory) + wasm-merge (branch-hinting)": 1,
+        "clang++ 23.1.7 (--target=wasm64 -std=c++20 -Os -mcpu=mvp) / native wasm64 target": 1,
+        "clang++ 23.1.7 (wasm32, -std=c++20 -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const) + wasm-merge (multi-memory)": 1,
+        "clang 23.1.7 (wasm32, -Oz -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const) + wasm-merge (branch-hinting)": 1,
+        "clang 23.1.7 (wasm32, -O3 -mtail-call -msimd128 -mrelaxed-simd -mextended-const)": 1,
+        "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mextended-const -mbulk-memory) + wasm-merge": 1,
+        "nim 2.4.4 (-d:release --opt:speed --mm:none) -> clang 23.1.7 (-mrelaxed-simd) + wasm-merge (exceptions, typed-function-references)": 1
+      },
+      "binaryen-asc": {
+        "asc 0.28.21 (asc-optimize-stub +simd +relaxed-simd +bulk-memory +sign-extension +nontrapping-f2i +reference-types +multi-value)": 1
+      }
+    },
+    "failures": []
+  },
+  "rebuilds": [
+    {
+      "directory": "v1/workloads/fluids/blasius-boundary-layer-ode",
+      "sha256": "4b84051a8afb0420f2879e62bb26376f8e0cfb4736b13bc1bb408c1578f9682d",
+      "passed": true
+    },
+    {
+      "directory": "v3/workloads/compression/bc7-mode-search-simd",
+      "sha256": "aea6e8e679090ff265c552460529806e886e696062507f001ed326a8a9336521",
+      "passed": true
+    },
+    {
+      "directory": "v3/workloads/compression/turbopfor-relaxed-pack",
+      "sha256": "3712b30efdd3a2ffddc1a88c6d546a391643aff71258c847e03d6af1699740cd",
+      "passed": true
+    },
+    {
+      "directory": "v3/workloads/fluids/blasius-boundary-layer-ode-wasm64",
+      "sha256": "eed4df15eb456633047a6ae9c90bfc68b3001a910e6cc538af99ed80661511d5",
+      "passed": true
+    },
+    {
+      "directory": "v3/workloads/graphics2d/skia-graphite-tile-v3",
+      "sha256": "e98200c821f61f606aefab34cfcf496aaddc8aa4a6f8c6215bddf8ac124662ed",
+      "passed": true
+    },
+    {
+      "directory": "v3/workloads/indexing/e2lsh-gaussian-bucket",
+      "sha256": "301fb38be25488727c9da6ccae6f7302648f2338a410c3e1a458ca127d6a186d",
+      "passed": true
+    },
+    {
+      "directory": "v3/workloads/indexing/qmx-simd-posting-idx",
+      "sha256": "fb97416882e6eec0e9ccd00589e39560f06938050763bea640746a5ef89bbf18",
+      "passed": true
+    },
+    {
+      "directory": "v3/workloads/ml/wordpiece-maxmatch-tok",
+      "sha256": "a61daac39d4445e4d13664acb0324439e3ed50035a0066a9fe8b7e59b177edea",
+      "passed": true
+    },
+    {
+      "directory": "v3/workloads/serialization/mysql-binlog-row-wire",
+      "sha256": "cbfdc34c24f54f99e00b0ee820e19906672d99110bb3a1816d53d0bf3048f56c",
+      "passed": true
+    },
+    {
+      "directory": "v3/workloads/video/rdoq-trellis-quantization",
+      "sha256": "22f5d2c0584d245a2f675c5aecabf5975fe1da8787edb5ec46d5376f0093a854",
+      "passed": true
+    }
+  ],
+  "linux_memory": {
+    "schema": 1,
+    "scope": "selection",
+    "platform": "linux-x64",
+    "tools": {
+      "d8": "V8 version 16.2.67",
+      "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+      "wasm-tools": "wasm-tools 1.260.0 (3c92a0566 2026-09-30)"
+    },
+    "wasmtime_deterministic_profile": true,
+    "calls_per_instance": 20,
+    "memory_probe": {
+      "warmup_calls": 4,
+      "measured_calls": 16,
+      "modules_with_memory": 10
+    },
+    "total": {
+      "passed": 10,
+      "failed": 0
+    },
+    "tiers": {
+      "v1": {
+        "passed": 1,
+        "failed": 0
+      },
+      "v2": {
+        "passed": 0,
+        "failed": 0
+      },
+      "v3": {
+        "passed": 9,
+        "failed": 0
+      }
+    },
+    "passed_inventory_sha256": "dc7d80648afcccc3f1bed94ffd86021597f2c19265ae96afcb1f7d1c9c42abb5",
+    "compiler_declarations": {
+      "llvm-clang": {
+        "clang++ 23.1.7 (--target=wasm32 -std=c++20 -Os -mcpu=mvp)": 1,
+        "clang++ 23.1.7 (wasm32, -O3 -std=c++20 -msimd128 -mrelaxed-simd -mextended-const -mbulk-memory)": 1,
+        "nim 2.4.4 (-d:release -d:danger --mm:none) -> clang 18.1.8 (wasm32, -O3 -msimd128 -mrelaxed-simd -mbulk-memory) + wasm-merge (branch-hinting)": 1,
+        "clang++ 23.1.7 (--target=wasm64 -std=c++20 -Os -mcpu=mvp) / native wasm64 target": 1,
+        "clang++ 23.1.7 (wasm32, -std=c++20 -O2 -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const) + wasm-merge (multi-memory)": 1,
+        "clang 23.1.7 (wasm32, -Oz -msimd128 -mrelaxed-simd -mbulk-memory -mextended-const) + wasm-merge (branch-hinting)": 1,
+        "clang 23.1.7 (wasm32, -O3 -mtail-call -msimd128 -mrelaxed-simd -mextended-const)": 1,
+        "clang 23.1.7 (wasm32, -O3 -msimd128 -mrelaxed-simd -mextended-const -mbulk-memory) + wasm-merge": 1,
+        "nim 2.4.4 (-d:release --opt:speed --mm:none) -> clang 23.1.7 (-mrelaxed-simd) + wasm-merge (exceptions, typed-function-references)": 1
+      },
+      "binaryen-asc": {
+        "asc 0.28.21 (asc-optimize-stub +simd +relaxed-simd +bulk-memory +sign-extension +nontrapping-f2i +reference-types +multi-value)": 1
+      }
+    },
+    "failures": []
+  },
+  "linux_corpus": {
+    "platform": "linux-x64",
+    "tools": {
+      "d8": "V8 version 16.2.67",
+      "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+      "wasm-tools": "wasm-tools 1.260.0 (3c92a0566 2026-09-30)"
+    },
+    "full_run": {
+      "scope": "all",
+      "calls_per_instance": 2,
+      "total": {
+        "passed": 13026,
+        "failed": 8
+      },
+      "passed_inventory_sha256": "0f2027fac07922bb38860a913c1a12bf941d5bd090213a6c281c8e0c4c552491",
+      "failed_workloads": [
+        "v3/workloads/compression/bc7-mode-search-simd",
+        "v3/workloads/compression/turbopfor-relaxed-pack",
+        "v3/workloads/graphics2d/skia-graphite-tile-v3",
+        "v3/workloads/indexing/e2lsh-gaussian-bucket",
+        "v3/workloads/indexing/qmx-simd-posting-idx",
+        "v3/workloads/ml/wordpiece-maxmatch-tok",
+        "v3/workloads/serialization/mysql-binlog-row-wire",
+        "v3/workloads/video/rdoq-trellis-quantization"
+      ]
+    },
+    "rechecks": {
+      "scope": "selection",
+      "calls_per_instance": 2,
+      "total": {
+        "passed": 8,
+        "failed": 0
+      },
+      "passed_inventory_sha256": "b8ec0c4fec62960fe62475cba33620086a39ca1d2adc3648ec9955fe9c48123d"
+    },
+    "deterministic_relaxed_simd": {
+      "scope": "selection",
+      "calls_per_instance": 2,
+      "total": {
+        "passed": 481,
+        "failed": 0
+      },
+      "passed_inventory_sha256": "9e020d5b9319aac3be4915c4c111b65a3db8e7421fba441685da10e78da655cd"
+    }
+  },
+  "deterministic_profile": {
+    "macos_wasm1_wasm2": {
+      "platform": "darwin-arm64",
+      "tools": {
+        "d8": "V8 version 16.2.67",
+        "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+        "wasm-tools": "wasm-tools 1.260.0"
+      },
+      "atock_task": 14514,
+      "total": {
+        "passed": 8669,
+        "failed": 0
+      },
+      "passed_inventory_sha256": "29edbdbcc5bd2ad4948d0cc014071b53fe8e693fb94a8b4b0ce5b43aae3049d4"
+    },
+    "linux_wasm3": {
+      "platform": "linux-x64",
+      "tools": {
+        "d8": "V8 version 16.2.67",
+        "wasmtime": "wasmtime 46.0.1 (823d1b8f2 2026-06-24)",
+        "wasm-tools": "wasm-tools 1.260.0 (3c92a0566 2026-09-30)"
+      },
+      "atock_task": 11588,
+      "total": {
+        "passed": 4365,
+        "failed": 0
+      },
+      "passed_inventory_sha256": "c8635e69a35d23ea145a2d12171f43f9aac141c6a6424d1a6a9342e908c89695"
+    }
+  }
+}

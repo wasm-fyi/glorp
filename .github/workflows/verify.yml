@@ -69,6 +69,12 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "$EXPANSION_BASELINE"
           node scripts/audit-producer-expansion.mjs
+      - name: Verify corrected workloads with Wasmtime's deterministic profile
+        if: matrix.tier == 'v1' && matrix.verify
+        run: |
+          node -p 'require("./published-corrections.json").rebuilds.map(row => row.directory).join("\n")' > "$RUNNER_TEMP/glorp-corrections.txt"
+          node scripts/verify.mjs --targets-file "$RUNNER_TEMP/glorp-corrections.txt" \
+            -j 4 --quiet --deterministic-profile --memory-stability
       - name: Verify tier and export checksums with V8 and Wasmtime
         if: matrix.verify
         run: node scripts/verify.mjs "$TIER" -j 4 --quiet --report=ci-verification-report.json

@@ -27,6 +27,9 @@ extern "C" uint64_t benchmark(void) {
     //   f''(0) = 0.332057336215...
     //   theta  = 2 * f''(0) = 0.66411467...
     //   H      = delta* / theta = 2.591...
+    if (!isfinite(bl.residual) || !isfinite(bl.wall_shear_fpp0) ||
+        !isfinite(bl.displacement_thick) || !isfinite(bl.momentum_thick) ||
+        !isfinite(bl.shape_factor)) return 0xDEAD0006ULL;
     if (fabs(bl.residual) > 1e-10) return 0xDEAD0002ULL;
     if (fabs(bl.wall_shear_fpp0 - 0.332057336) > 1e-6) return 0xDEAD0003ULL;
     if (fabs(bl.momentum_thick - 2.0 * bl.wall_shear_fpp0) > 1e-4) return 0xDEAD0004ULL;
@@ -39,6 +42,8 @@ extern "C" uint64_t benchmark(void) {
     checksum = glorp_fnv1a64_u64(checksum, f64_bits(bl.shape_factor));
 
     for (uint32_t i = 0; i <= steps; i++) {
+        if (!isfinite(prof_f[i]) || !isfinite(prof_fp[i]) ||
+            !isfinite(prof_fpp[i])) return 0xDEAD0007ULL;
         checksum = glorp_fnv1a64_u64(checksum, f64_bits(prof_f[i]));
         checksum = glorp_fnv1a64_u64(checksum, f64_bits(prof_fp[i]));
         checksum = glorp_fnv1a64_u64(checksum, f64_bits(prof_fpp[i]));
@@ -53,16 +58,25 @@ extern "C" uint64_t benchmark(void) {
         checksum = glorp_fnv1a64_u64(checksum, f64_bits(cf));
     }
 
-    // Falkner-Skan wedge-flow family across adverse and favorable pressure gradients
-    const double betas[] = {-0.16, -0.10, 0.0, 0.25, 0.5, 1.0, 1.5};
+    // Brackets for the forward-flow roots on the fixed 600-step integration grid.
+    const struct {
+        double beta;
+        double lower_shear;
+        double upper_shear;
+    } wedge_cases[] = {
+        {-0.16, 0.19, 0.20}, {-0.10, 0.31, 0.32}, {0.0, 0.46, 0.47},
+        {0.25, 0.73, 0.74}, {0.5, 0.92, 0.93}, {1.0, 1.23, 1.24}, {1.5, 1.47, 1.48}
+    };
     double prev_shear = -1.0;
-    for (size_t i = 0; i < sizeof(betas) / sizeof(betas[0]); i++) {
-        BoundaryLayerResult fs = solve_falkner_skan_rk4(betas[i], 8.0, 600);
-        if (fabs(fs.residual) > 1e-9 || fs.wall_shear_fpp0 <= prev_shear) {
+    for (size_t i = 0; i < sizeof(wedge_cases) / sizeof(wedge_cases[0]); i++) {
+        const auto &test = wedge_cases[i];
+        double wall_shear;
+        if (!solve_falkner_skan_rk4(test.beta, 8.0, 600, test.lower_shear,
+                                  test.upper_shear, wall_shear) || wall_shear <= prev_shear) {
             return 0xDEAD0010ULL + i;
         }
-        prev_shear = fs.wall_shear_fpp0;
-        checksum = glorp_fnv1a64_u64(checksum, f64_bits(fs.wall_shear_fpp0));
+        prev_shear = wall_shear;
+        checksum = glorp_fnv1a64_u64(checksum, f64_bits(wall_shear));
     }
 
     return checksum;

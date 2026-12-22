@@ -103,28 +103,34 @@ BoundaryLayerResult solve_blasius_rk4(
     };
 }
 
-BoundaryLayerResult solve_falkner_skan_rk4(
+bool solve_falkner_skan_rk4(
     double beta,
     double eta_max,
-    uint32_t steps
+    uint32_t steps,
+    double lower_shear,
+    double upper_shear,
+    double &wall_shear
 ) {
     auto rhs = [beta](const SimilarityState &s) { return rhs_falkner_skan(s, beta); };
 
-    double s0 = (beta < 0.0) ? 0.15 : 0.60;
-    double s1 = (beta < 0.0) ? 0.35 : 1.15;
-    double r0 = integrate_rk4(s0, eta_max, steps, rhs, nullptr, nullptr, nullptr).fp - 1.0;
-    double r1 = integrate_rk4(s1, eta_max, steps, rhs, nullptr, nullptr, nullptr).fp - 1.0;
+    auto residual = [&](double shear) {
+        return integrate_rk4(shear, eta_max, steps, rhs, nullptr, nullptr, nullptr).fp - 1.0;
+    };
+    const double lower_residual = residual(lower_shear);
+    const double upper_residual = residual(upper_shear);
+    if (!isfinite(lower_residual) || !isfinite(upper_residual) ||
+        lower_residual >= 0.0 || upper_residual <= 0.0) return false;
 
-    uint32_t iter = 0;
-    for (; iter < 48; iter++) {
-        if (fabs(r1) < 1e-11 || fabs(r1 - r0) < 1e-15) break;
-        double s2 = s1 - r1 * (s1 - s0) / (r1 - r0);
-        if (s2 < 0.0) s2 = 0.5 * s1;
-        s0 = s1;
-        r0 = r1;
-        s1 = s2;
-        r1 = integrate_rk4(s1, eta_max, steps, rhs, nullptr, nullptr, nullptr).fp - 1.0;
+    for (uint32_t iter = 0; iter < 48; iter++) {
+        const double midpoint = lower_shear + 0.5 * (upper_shear - lower_shear);
+        const double error = residual(midpoint);
+        if (!isfinite(error)) return false;
+        if (fabs(error) <= 1e-11) {
+            wall_shear = midpoint;
+            return true;
+        }
+        if (error < 0.0) lower_shear = midpoint;
+        else upper_shear = midpoint;
     }
-
-    return BoundaryLayerResult{s1, 0.0, 0.0, 0.0, r1, iter};
+    return false;
 }

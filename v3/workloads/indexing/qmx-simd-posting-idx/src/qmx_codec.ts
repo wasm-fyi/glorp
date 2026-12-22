@@ -111,8 +111,7 @@ function readSelector(selBuf: usize, idx: i32): i32 {
 
 /**
  * Decode QMX stream directly into 32-bit integer registers/output buffer using
- * SIMD128 shifts/masks and Wasm 3.0 relaxed-SIMD (i8x16.relaxed_swizzle +
- * i32x4.relaxed_laneselect). Also optionally performs SIMD delta prefix-sum.
+ * SIMD128 shifts/masks and Wasm 3.0 i8x16.relaxed_swizzle for byte expansion.
  */
 export function qmxDecodeSimd(
   selBuf: usize,
@@ -124,7 +123,6 @@ export function qmxDecodeSimd(
   let outPos: i32 = 0;
   let wordIdx: i32 = 0;
 
-  const vZero = i32x4.splat(0);
   const vOnes = i32x4.splat(1);
   const vMask8 = i32x4.splat(0xff);
   const vSwz0 = v128.load(SWZ_8BIT_ROW0);
@@ -148,11 +146,11 @@ export function qmxDecodeSimd(
     wordIdx++;
 
     if (mode == 6) {
-      // Fast 16 x 8-bit decode via Wasm 3.0 i8x16.relaxed_swizzle + relaxed_laneselect
-      const r0 = i32x4.relaxed_laneselect(i8x16.relaxed_swizzle(vWord, vSwz0), vZero, vMask8);
-      const r1 = i32x4.relaxed_laneselect(i8x16.relaxed_swizzle(vWord, vSwz1), vZero, vMask8);
-      const r2 = i32x4.relaxed_laneselect(i8x16.relaxed_swizzle(vWord, vSwz2), vZero, vMask8);
-      const r3 = i32x4.relaxed_laneselect(i8x16.relaxed_swizzle(vWord, vSwz3), vZero, vMask8);
+      // Expand bytes to four rows, then mask the packed fields bit by bit.
+      const r0 = v128.and(i8x16.relaxed_swizzle(vWord, vSwz0), vMask8);
+      const r1 = v128.and(i8x16.relaxed_swizzle(vWord, vSwz1), vMask8);
+      const r2 = v128.and(i8x16.relaxed_swizzle(vWord, vSwz2), vMask8);
+      const r3 = v128.and(i8x16.relaxed_swizzle(vWord, vSwz3), vMask8);
       v128.store(outBuf + <usize>(outPos + 0) * 4, r0);
       v128.store(outBuf + <usize>(outPos + 4) * 4, r1);
       v128.store(outBuf + <usize>(outPos + 8) * 4, r2);
@@ -168,8 +166,7 @@ export function qmxDecodeSimd(
 
     let vShift = vWord;
     for (let r: i32 = 0; r < rows; r++) {
-      // Canonical 0/maskVal selection via relaxed_laneselect
-      const decoded = i32x4.relaxed_laneselect(vShift, vZero, vMask);
+      const decoded = v128.and(vShift, vMask);
       v128.store(outBuf + <usize>(outPos + r * 4) * 4, decoded);
       vShift = i32x4.shr_u(vShift, <u32>bits);
     }

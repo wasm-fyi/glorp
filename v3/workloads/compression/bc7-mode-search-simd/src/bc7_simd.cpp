@@ -100,7 +100,7 @@ SubsetFit fit_subset_pca_relaxed(const uint8_t* orig64, const uint8_t* part16,
         mean[c] = (sum[c] + (count >> 1)) / count;
     }
 
-    // Build centered pixel deltas in [-64..63] so i32x4.relaxed_dot_i8x16_i7x16_add is exact
+    // Build centered pixel deltas in [-64..63] for the quantized covariance.
     int8_t d0[16] = {0};
     int8_t d1[16] = {0};
     int8_t d2[16] = {0};
@@ -139,7 +139,12 @@ SubsetFit fit_subset_pca_relaxed(const uint8_t* orig64, const uint8_t* part16,
     v128_t zero = wasm_i32x4_splat(0);
 
     auto hsum_dot = [&](v128_t a, v128_t b) -> int32_t {
-        v128_t p = wasm_i32x4_relaxed_dot_i8x16_i7x16_add(a, b, zero);
+        // The second relaxed dot operand must have its high bit clear.
+        const auto low = wasm_v128_and(b, wasm_i8x16_splat(127));
+        const auto sign = wasm_u8x16_shr(b, 7);
+        const auto unsigned_dot = wasm_i32x4_relaxed_dot_i8x16_i7x16_add(a, low, zero);
+        const auto sign_dot = wasm_i32x4_relaxed_dot_i8x16_i7x16_add(a, sign, zero);
+        const auto p = wasm_i32x4_sub(unsigned_dot, wasm_i32x4_shl(sign_dot, 7));
         return wasm_i32x4_extract_lane(p, 0) + wasm_i32x4_extract_lane(p, 1) +
                wasm_i32x4_extract_lane(p, 2) + wasm_i32x4_extract_lane(p, 3);
     };

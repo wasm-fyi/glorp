@@ -45,8 +45,8 @@ uint64_t simd_fold_row_bitmaps(const uint8_t *present_bits, const uint8_t *null_
     }
     v128_t vp = wasm_v128_load(p16);
     v128_t vn = wasm_v128_load(n16);
-    /* Mask indicating high-bit set in (present ^ null) for relaxed laneselect */
-    v128_t lane_mask = wasm_i8x16_shl(wasm_v128_xor(vp, vn), 7);
+    /* Expand the bitmap difference to a full mask in each byte lane. */
+    v128_t lane_mask = wasm_i8x16_shr(wasm_i8x16_shl(wasm_v128_xor(vp, vn), 7), 7);
     v128_t weights = wasm_i8x16_make(3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59);
     v128_t acc = wasm_i32x4_splat((int32_t)seed);
 

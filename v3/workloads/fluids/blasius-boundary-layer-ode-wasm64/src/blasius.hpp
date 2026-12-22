@@ -26,10 +26,13 @@ BoundaryLayerResult solve_blasius_rk4(
     double *profile_fpp
 );
 
-BoundaryLayerResult solve_falkner_skan_rk4(
+bool solve_falkner_skan_rk4(
     double beta,
     double eta_max,
-    uint32_t steps
+    uint32_t steps,
+    double lower_shear,
+    double upper_shear,
+    double &wall_shear
 );
 
 #endif

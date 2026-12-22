@@ -161,10 +161,9 @@ size_t wp_tokenize_sequence(
 /// `i32x4.relaxed_dot_i8x16_i7x16_add` so relaxed-simd integer dot-product
 /// instructions are exercised in the token scoring pipeline.
 int32_t wp_pool_embedding_dot(const uint32_t *ids, size_t count) {
-    static const int8_t WEIGHTS[16] = {
-        7, -5, 11, -3, 13, -9, 5, -7, 3, 15, -11, 9, -1, 6, -4, 8
-    };
-    const v128_t vw = wasm_v128_load(WEIGHTS);
+    /* Split signed weights so each dot product uses an unsigned second operand. */
+    const v128_t positive_weights = wasm_i8x16_const(7, 0, 11, 0, 13, 0, 5, 0, 3, 15, 0, 9, 0, 6, 0, 8);
+    const v128_t negative_weights = wasm_i8x16_const(0, 5, 0, 3, 0, 9, 0, 7, 0, 0, 11, 0, 1, 0, 4, 0);
     const v128_t v_perm = wasm_i8x16_make(
         0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3
     );
@@ -174,7 +173,9 @@ int32_t wp_pool_embedding_dot(const uint32_t *ids, size_t count) {
         uint32_t x = ids[i] * 2654435761u ^ (uint32_t)(i * 17u);
         v128_t raw = wasm_i32x4_splat((int32_t)x);
         v128_t bytes = wasm_i8x16_relaxed_swizzle(raw, v_perm);
-        acc = wasm_i32x4_relaxed_dot_i8x16_i7x16_add(bytes, vw, acc);
+        acc = wasm_i32x4_relaxed_dot_i8x16_i7x16_add(bytes, positive_weights, acc);
+        v128_t negative = wasm_i32x4_relaxed_dot_i8x16_i7x16_add(bytes, negative_weights, wasm_i32x4_splat(0));
+        acc = wasm_i32x4_sub(acc, negative);
     }
     return wasm_i32x4_extract_lane(acc, 0) ^
            wasm_i32x4_extract_lane(acc, 1) ^

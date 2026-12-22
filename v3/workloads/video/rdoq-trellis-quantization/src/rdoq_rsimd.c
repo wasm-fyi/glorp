@@ -42,11 +42,11 @@ int32_t rdoq_sse8x8_rsimd(const int16_t *orig, const int16_t *recon) {
 
 /*
  * Relaxed-SIMD 8x8 SATD-like directional energy estimator for lambda/activity modulation.
- * Integer relaxed dot product is 100% deterministic across V8 & Wasmtime.
+ * Separate even and odd magnitudes so the dot weights fit in unsigned seven bits.
  */
 int32_t rdoq_activity8x8_rsimd(const int16_t *block) {
-    v128_t ones = wasm_i8x16_const(1, -1, 1, -1, 1, -1, 1, -1,
-                                   1, -1, 1, -1, 1, -1, 1, -1);
+    v128_t even = wasm_i8x16_const(1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0);
+    v128_t odd = wasm_i8x16_const(0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1);
     v128_t acc = wasm_i32x4_const(0, 0, 0, 0);
     for (int i = 0; i < 64; i += 16) {
         v128_t v0 = wasm_v128_load((const v128_t *)(block + i));
@@ -58,7 +58,9 @@ int32_t rdoq_activity8x8_rsimd(const int16_t *block) {
         v1 = wasm_i16x8_min(wasm_i16x8_max(v1, lo), hi);
         v128_t packed = wasm_i8x16_narrow_i16x8(v0, v1);
         v128_t abs_p = wasm_i8x16_abs(packed);
-        acc = wasm_i32x4_relaxed_dot_i8x16_i7x16_add(abs_p, ones, acc);
+        acc = wasm_i32x4_relaxed_dot_i8x16_i7x16_add(abs_p, even, acc);
+        v128_t odd_sum = wasm_i32x4_relaxed_dot_i8x16_i7x16_add(abs_p, odd, wasm_i32x4_splat(0));
+        acc = wasm_i32x4_sub(acc, odd_sum);
     }
     int32_t sum = wasm_i32x4_extract_lane(acc, 0) +
                   wasm_i32x4_extract_lane(acc, 1) +

@@ -181,7 +181,7 @@ void rasterize_analytic_mask(const FlatPath &fp, int origin_x, int origin_y,
     glorp_free(cells);
 }
 
-/// Wasm 3.0 `relaxed-simd` analytic SDF stroke distance-field generator.
+/// SIMD analytic SDF stroke distance-field generator.
 /// Evaluates exact unsigned distance from 4 pixel centers `(px+0.5 .. px+3.5, py+0.5)`
 /// to every polyline segment (with optional dash modulation along cumulative arc length),
 /// returning Q8.8 signed distance values in `out_q88`.
@@ -238,17 +238,15 @@ void generate_analytic_sdf_simd(const FlatPath &fp, int origin_x, int origin_y,
                 v128_t pax = wasm_f32x4_sub(v_px, wasm_f32x4_splat(s.ax));
                 v128_t pay = wasm_f32x4_sub(v_py, wasm_f32x4_splat(s.ay));
 
-                // t = clamp((pax*dx + pay*dy) * inv_len2, 0, 1) via relaxed FMA & relaxed min/max
-                v128_t dot = wasm_f32x4_relaxed_madd(
-                    pax, wasm_f32x4_splat(s.dx),
-                    wasm_f32x4_mul(pay, wasm_f32x4_splat(s.dy)));
+                // Round both products before clamping the projected coordinate.
+                v128_t dot = wasm_f32x4_add(wasm_f32x4_mul(pax, wasm_f32x4_splat(s.dx)), wasm_f32x4_mul(pay, wasm_f32x4_splat(s.dy)));
                 v128_t t = wasm_f32x4_mul(dot, wasm_f32x4_splat(s.inv_len2));
-                t = wasm_f32x4_relaxed_min(wasm_f32x4_relaxed_max(t, v_zero), v_one);
+                t = wasm_f32x4_min(wasm_f32x4_max(t, v_zero), v_one);
 
-                // rx = pax - dx*t, ry = pay - dy*t via relaxed nmadd
-                v128_t rx = wasm_f32x4_relaxed_nmadd(t, wasm_f32x4_splat(s.dx), pax);
-                v128_t ry = wasm_f32x4_relaxed_nmadd(t, wasm_f32x4_splat(s.dy), pay);
-                v128_t d2 = wasm_f32x4_relaxed_madd(rx, rx, wasm_f32x4_mul(ry, ry));
+                // Round the product before subtraction on every engine.
+                v128_t rx = wasm_f32x4_sub(pax, wasm_f32x4_mul(t, wasm_f32x4_splat(s.dx)));
+                v128_t ry = wasm_f32x4_sub(pay, wasm_f32x4_mul(t, wasm_f32x4_splat(s.dy)));
+                v128_t d2 = wasm_f32x4_add(wasm_f32x4_mul(rx, rx), wasm_f32x4_mul(ry, ry));
 
                 if (has_dash) {
                     // Penalize dash-off intervals along segment arc length
@@ -270,13 +268,13 @@ void generate_analytic_sdf_simd(const FlatPath &fp, int origin_x, int origin_y,
                     d2 = wasm_f32x4_add(d2, wasm_v128_load(pen));
                 }
 
-                best_d2 = wasm_f32x4_relaxed_min(best_d2, d2);
+                best_d2 = wasm_f32x4_min(best_d2, d2);
             }
 
             v128_t dist = wasm_f32x4_sqrt(best_d2);
-            dist = wasm_f32x4_relaxed_min(dist, v_maxd);
-            v128_t q = wasm_i32x4_relaxed_trunc_f32x4(
-                wasm_f32x4_relaxed_madd(dist, v_q88, wasm_f32x4_splat(0.5f)));
+            dist = wasm_f32x4_min(dist, v_maxd);
+            v128_t q = wasm_i32x4_trunc_sat_f32x4(
+                wasm_f32x4_add(wasm_f32x4_mul(dist, v_q88), wasm_f32x4_splat(0.5f)));
 
             int32_t ql[4];
             wasm_v128_store(ql, q);

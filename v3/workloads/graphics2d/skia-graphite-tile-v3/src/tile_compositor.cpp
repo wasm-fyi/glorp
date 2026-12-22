@@ -67,7 +67,7 @@ void DeferredRenderer::submit_path(const VectorPath &path, const Affine2D &ctm,
 }
 
 /// Evaluates paint color `(r, g, b, a)` for 4 horizontally adjacent pixels using
-/// Wasm 3.0 `relaxed-simd` linear/radial gradient interpolation.
+/// SIMD linear and radial gradient interpolation.
 static inline void eval_paint_4_simd(const PaintStyle &p, int wx, int wy,
                                      uint8_t out_rgba[16]) {
     if (p.kind == PaintKind::Solid) {
@@ -93,26 +93,25 @@ static inline void eval_paint_4_simd(const PaintStyle &p, int wx, int wy,
         float inv_l2 = 1.0f / (dx * dx + dy * dy + 1e-6f);
         v128_t rx = wasm_f32x4_sub(v_x, wasm_f32x4_splat(p.p0x));
         v128_t ry = wasm_f32x4_sub(v_y, wasm_f32x4_splat(p.p0y));
-        v128_t proj = wasm_f32x4_relaxed_madd(
-            rx, wasm_f32x4_splat(dx), wasm_f32x4_mul(ry, wasm_f32x4_splat(dy)));
+        v128_t proj = wasm_f32x4_add(wasm_f32x4_mul(rx, wasm_f32x4_splat(dx)), wasm_f32x4_mul(ry, wasm_f32x4_splat(dy)));
         t = wasm_f32x4_mul(proj, wasm_f32x4_splat(inv_l2));
     } else {
         // Radial gradient centered at (p0x, p0y) with radius p1x
         v128_t rx = wasm_f32x4_sub(v_x, wasm_f32x4_splat(p.p0x));
         v128_t ry = wasm_f32x4_sub(v_y, wasm_f32x4_splat(p.p0y));
-        v128_t r2 = wasm_f32x4_relaxed_madd(rx, rx, wasm_f32x4_mul(ry, ry));
+        v128_t r2 = wasm_f32x4_add(wasm_f32x4_mul(rx, rx), wasm_f32x4_mul(ry, ry));
         float inv_r = 1.0f / (p.p1x > 1.0f ? p.p1x : 1.0f);
         t = wasm_f32x4_mul(wasm_f32x4_sqrt(r2), wasm_f32x4_splat(inv_r));
     }
 
-    t = wasm_f32x4_relaxed_min(wasm_f32x4_relaxed_max(t, v_zero), v_one);
+    t = wasm_f32x4_min(wasm_f32x4_max(t, v_zero), v_one);
 
-    // Lerp 4 channels using relaxed FMA: c0 + (c1 - c0) * t
+    // Interpolate each channel with an explicit product and sum.
     auto lerp_chan = [&](uint8_t c0, uint8_t c1, int32_t out[4]) {
         v128_t v0 = wasm_f32x4_splat((float)c0);
         v128_t vd = wasm_f32x4_splat((float)c1 - (float)c0);
-        v128_t vf = wasm_f32x4_relaxed_madd(vd, t, wasm_f32x4_add(v0, wasm_f32x4_splat(0.5f)));
-        v128_t vi = wasm_i32x4_relaxed_trunc_f32x4(vf);
+        v128_t vf = wasm_f32x4_add(wasm_f32x4_mul(vd, t), wasm_f32x4_add(v0, wasm_f32x4_splat(0.5f)));
+        v128_t vi = wasm_i32x4_trunc_sat_f32x4(vf);
         wasm_v128_store(out, vi);
     };
 
@@ -131,7 +130,7 @@ static inline void eval_paint_4_simd(const PaintStyle &p, int wx, int wy,
 }
 
 /// Converts 4 Q8.8 SDF samples into anti-aliased 8-bit coverage values using
-/// Wasm 3.0 `relaxed-simd` analytic stroke / drop-shadow smoothstep.
+/// SIMD analytic stroke and drop-shadow smoothstep.
 static inline void sdf_to_coverage_4_simd(const int16_t sdf_q88[4],
                                           DrawKind kind,
                                           float half_width,
@@ -146,19 +145,18 @@ static inline void sdf_to_coverage_4_simd(const int16_t sdf_q88[4],
     float inv_aa = 1.0f / (aa_width > 0.25f ? aa_width : 0.25f);
 
     // Smooth linear ramp: cov = clamp(0.5 - d_signed * inv_aa, 0, 1)
-    v128_t cov = wasm_f32x4_relaxed_nmadd(d_signed, wasm_f32x4_splat(inv_aa),
-                                          wasm_f32x4_splat(0.5f));
-    cov = wasm_f32x4_relaxed_min(wasm_f32x4_relaxed_max(cov, wasm_f32x4_splat(0.0f)),
+    v128_t cov = wasm_f32x4_sub(wasm_f32x4_splat(0.5f), wasm_f32x4_mul(d_signed, wasm_f32x4_splat(inv_aa)));
+    cov = wasm_f32x4_min(wasm_f32x4_max(cov, wasm_f32x4_splat(0.0f)),
                                  wasm_f32x4_splat(1.0f));
 
     if (kind == DrawKind::SdfDropShadow) {
         // Cubic Hermite smoothstep: cov * cov * (3 - 2 * cov)
-        v128_t s = wasm_f32x4_relaxed_nmadd(cov, wasm_f32x4_splat(2.0f), wasm_f32x4_splat(3.0f));
+        v128_t s = wasm_f32x4_sub(wasm_f32x4_splat(3.0f), wasm_f32x4_mul(cov, wasm_f32x4_splat(2.0f)));
         cov = wasm_f32x4_mul(wasm_f32x4_mul(cov, cov), s);
     }
 
-    v128_t c255 = wasm_i32x4_relaxed_trunc_f32x4(
-        wasm_f32x4_relaxed_madd(cov, wasm_f32x4_splat(255.0f), wasm_f32x4_splat(0.5f)));
+    v128_t c255 = wasm_i32x4_trunc_sat_f32x4(
+        wasm_f32x4_add(wasm_f32x4_mul(cov, wasm_f32x4_splat(255.0f)), wasm_f32x4_splat(0.5f)));
     int32_t cl[4];
     wasm_v128_store(cl, c255);
     out_cov[0] = (uint8_t)cl[0];
@@ -195,7 +193,7 @@ static inline void blend_pixel(uint8_t *dst, uint8_t sr, uint8_t sg, uint8_t sb,
 }
 
 /// Wasm 3.0 `relaxed-simd` 4-pixel RGBA8 channel swizzle & tone-finish pass on a completed tile
-/// using `wasm_i8x16_relaxed_swizzle` and `wasm_i32x4_relaxed_laneselect`.
+/// using a relaxed byte swizzle and an exact bit mask for alpha.
 static void finalize_tile_pixels_simd(uint8_t *tile_rgba, uint32_t pixel_count) {
     // Identity + subtle premul-clamp pass via relaxed swizzle (indices 0..15 deterministic)
     const v128_t swiz_id = wasm_i8x16_make(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15);
@@ -205,13 +203,13 @@ static void finalize_tile_pixels_simd(uint8_t *tile_rgba, uint32_t pixel_count) 
     for (uint32_t i = 0; i < pixel_count; i += 4) {
         v128_t px = wasm_v128_load(tile_rgba + i * 4);
         v128_t sw = wasm_i8x16_relaxed_swizzle(px, swiz_id);
-        v128_t out = wasm_i32x4_relaxed_laneselect(opaque_a, sw, alpha_mask);
+        v128_t out = wasm_v128_bitselect(opaque_a, sw, alpha_mask);
         wasm_v128_store(tile_rgba + i * 4, out);
     }
 }
 
 /// Executes all 64 deferred 32x32 tiles, pulling cached R8 masks from Memory 1 ($atlas_mask)
-/// and Q8.8 SDF slices from Memory 2 ($atlas_sdf), shading with relaxed-SIMD, committing
+/// and Q8.8 SDF slices from Memory 2 ($atlas_sdf), shading with SIMD, committing
 /// each tile into Memory 2's framebuffer slab, and hashing the full composited image via XXH64.
 uint64_t DeferredRenderer::render_all_tiles(uint32_t frame_id) {
     uint8_t tile_fb[TILE_SIZE * TILE_SIZE * 4];

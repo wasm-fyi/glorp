@@ -59,7 +59,12 @@ static inline int32_t simd_relaxed_i8_dot(const int8_t *a, const int8_t *b) {
     for (int d = 0; d < E2LSH_DIM; d += 16) {
         v128_t va = wasm_v128_load(a + d);
         v128_t vb = wasm_v128_load(b + d);
-        acc = wasm_i32x4_relaxed_dot_i8x16_i7x16_add(va, vb, acc);
+        /* Reconstruct signed b as its unsigned low seven bits minus its sign bit times 128. */
+        v128_t low = wasm_v128_and(vb, wasm_i8x16_splat(127));
+        v128_t sign = wasm_u8x16_shr(vb, 7);
+        acc = wasm_i32x4_relaxed_dot_i8x16_i7x16_add(va, low, acc);
+        v128_t correction = wasm_i32x4_relaxed_dot_i8x16_i7x16_add(va, sign, wasm_i32x4_splat(0));
+        acc = wasm_i32x4_sub(acc, wasm_i32x4_shl(correction, 7));
     }
     int32_t tmp[4];
     wasm_v128_store(tmp, acc);

@@ -5,7 +5,7 @@
  * Usage:
  *   node scripts/verify.mjs <workload-dir | tier-dir | --all> [-j N] [--quiet]
  *     [--targets-file FILE]
- *     [--record-expected] [--report[=FILE]] [--memory-stability[=CALLS]]
+ *     [--record-expected] [--report[=FILE]] [--memory-stability[=CALLS]] [--deterministic-profile]
  *
  * Set GLORP_ORACLE_TIMEOUT_MS to override the 180000 ms per-engine timeout.
  *
@@ -143,7 +143,7 @@ print(JSON.stringify({ kind, checksum, before, after: pages() }));
   return JSON.parse(res.stdout.trim());
 }
 
-async function runWasmtimeOracle(wasmPath, exportName, args, retKind, tier, probe) {
+async function runWasmtimeOracle(wasmPath, exportName, args, retKind, tier, probe, deterministicProfile) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'glorp-wt-'));
   try {
     const params = args.map(a => a?.type === 'i64' ? '(param i64)' : '(param i32)').join(' ');
@@ -175,7 +175,10 @@ async function runWasmtimeOracle(wasmPath, exportName, args, retKind, tier, prob
 
     const features = 'multi-value=y,simd=y,bulk-memory=y,reference-types=y';
     const wasm3 = 'relaxed-simd=y,function-references=y,gc=y,tail-call=y,exceptions=y,multi-memory=y,memory64=y,extended-const=y,branch-hinting=y';
-    const wtArgs = ['run', '-W', tier === 'v3' ? `${features},${wasm3}` : features,
+    const options = [features];
+    if (tier === 'v3') options.push(wasm3);
+    if (deterministicProfile) options.push('nan-canonicalization=y,relaxed-simd-deterministic=y');
+    const wtArgs = ['run', '-W', options.join(','),
       '--preload', `target=${wasmPath}`, '--invoke', 'verify', watPath];
     const res = await runCheck('wasmtime', wtArgs, { timeout: ORACLE_TIMEOUT_MS });
     if (!res.ok) throw new Error(`wasmtime failed (rc=${res.code}): ${res.stderr || res.stdout}`);
@@ -204,7 +207,7 @@ function validateArgs(args) {
   }
 }
 
-async function runOracles(wasmPath, bytes, tier, exportName, args, memoryCalls) {
+async function runOracles(wasmPath, bytes, tier, exportName, args, memoryCalls, deterministicProfile) {
   const sections = coreSections(bytes);
   if (hasImports(sections)) throw new Error('non-zero imports');
   const memories = memoryCalls ? linearMemories(sections) : [];
@@ -220,7 +223,7 @@ async function runOracles(wasmPath, bytes, tier, exportName, args, memoryCalls) 
       fs.writeFileSync(wasmPath, instrumented.bytes);
     }
     const v8 = await runV8Oracle(wasmPath, exportName, args, probe);
-    const wt = await runWasmtimeOracle(wasmPath, exportName, args, v8.kind, tier, probe);
+    const wt = await runWasmtimeOracle(wasmPath, exportName, args, v8.kind, tier, probe, deterministicProfile);
     if (v8.checksum !== wt.checksum) throw new Error(`V8 vs Wasmtime mismatch: ${v8.checksum} vs ${wt.checksum}`);
     for (const [engine, result] of [['V8', v8], ['Wasmtime', wt]]) {
       if (result.after.some((pages, i) => pages !== result.before[i])) {
@@ -233,7 +236,7 @@ async function runOracles(wasmPath, bytes, tier, exportName, args, memoryCalls) 
   }
 }
 
-export async function verifyWorkload(workloadDir, { recordExpected = false, memoryCalls = 0 } = {}) {
+export async function verifyWorkload(workloadDir, { recordExpected = false, memoryCalls = 0, deterministicProfile = false } = {}) {
   const absDir = path.resolve(workloadDir);
   const relDir = path.relative(REPO_ROOT, absDir);
   const tier = inferTier(absDir);
@@ -282,7 +285,7 @@ export async function verifyWorkload(workloadDir, { recordExpected = false, memo
       }
     }
     validateArgs(args);
-    oracle = await runOracles(wasmPath, bytes, tier, exportName, args, memoryCalls);
+    oracle = await runOracles(wasmPath, bytes, tier, exportName, args, memoryCalls, deterministicProfile);
   } catch (error) {
     return fail(error.message);
   }
@@ -320,7 +323,7 @@ async function runPool(items, concurrency, worker) {
   return results;
 }
 
-async function writeReport(file, results, { memoryCalls, all }) {
+async function writeReport(file, results, { memoryCalls, all, deterministicProfile }) {
   const versions = Object.fromEntries(await Promise.all(['d8', 'wasmtime', 'wasm-tools'].map(async tool => {
     const result = await runCheck(tool === 'd8' ? D8 : tool, ['--version']);
     return [tool, result.ok ? (result.stdout || result.stderr).trim() : null];
@@ -340,6 +343,7 @@ async function writeReport(file, results, { memoryCalls, all }) {
     scope: all ? 'all' : 'selection',
     platform: `${process.platform}-${process.arch}`,
     tools: versions,
+    ...(deterministicProfile && { wasmtime_deterministic_profile: true }),
     calls_per_instance: memoryCalls ? 4 + memoryCalls : 2,
     memory_probe: memoryCalls ? { warmup_calls: 4, measured_calls: memoryCalls,
       modules_with_memory: results.filter(r => r.ok && r.memories > 0).length } : null,
@@ -355,6 +359,7 @@ async function writeReport(file, results, { memoryCalls, all }) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const argv = process.argv.slice(2);
   let recordExpected = false;
+  let deterministicProfile = false;
   let quiet = false;
   let report;
   let memoryCalls = 0;
@@ -369,6 +374,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--record-expected') recordExpected = true;
+    else if (a === '--deterministic-profile') deterministicProfile = true;
     else if (a === '--quiet' || a === '-q') quiet = true;
     else if (a === '--report') report = 'verification-report.json';
     else if (a.startsWith('--report=')) report = a.slice('--report='.length);
@@ -397,7 +403,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 
   const t0 = Date.now();
   const results = await runPool(dirs, concurrency, async (dir) => {
-    const r = await verifyWorkload(dir, { recordExpected, memoryCalls });
+    const r = await verifyWorkload(dir, { recordExpected, memoryCalls, deterministicProfile });
     if (!r.ok) console.error(`FAIL  ${r.id}  ${r.error}`);
     else if (!quiet) console.log(`PASS  ${r.id}  [${r.kind}=${r.checksum}]  (${r.bytes} B)`);
     return r;
@@ -406,6 +412,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const failed = results.length - passed;
   const elapsed = ((Date.now() - t0) / 1000).toFixed(2);
   console.log(`\nVerified ${results.length} workloads in ${elapsed}s: ${passed} passed, ${failed} failed.`);
-  if (report) await writeReport(report, results, { memoryCalls, all: targets.includes('--all') });
+  if (report) await writeReport(report, results, { memoryCalls, all: targets.includes('--all'), deterministicProfile });
   if (failed) process.exitCode = 1;
 }

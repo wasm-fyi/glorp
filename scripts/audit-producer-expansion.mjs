@@ -47,11 +47,31 @@ function git(...args) {
 const report = json('producer-expansion-report.json');
 assert.equal(report.baseline, baseline);
 const original = indexManifest(JSON.parse(git('show', `${baseline}:manifest.json`)));
-const modified = git('diff', '--name-only', '--diff-filter=CDMRTUXB', baseline, '--', ...tiers.map(tier => tier + '/workloads'));
-assert.equal(modified, '', `Published workload files changed:\n${modified}`);
+const corrections = json('published-corrections.json');
+assert.equal(corrections.schema, 1);
+assert.deepEqual(corrections.linux_memory, {
+  ...corrections.memory,
+  platform: 'linux-x64',
+  tools: { ...toolVersions, 'wasm-tools': 'wasm-tools 1.260.0 (3c92a0566 2026-09-30)' },
+}, 'Corrected workload evidence differs between macOS ARM64 and Linux x86-64');
+const correctedDirectories = new Set(corrections.rebuilds.map(({ directory }) => directory));
+const modified = git('diff', '--name-only', '--diff-filter=CDMRTUXB', baseline, '--',
+  ...tiers.map(tier => tier + '/workloads')).trim().split('\n').filter(Boolean);
+assert.deepEqual(new Set(modified), new Set(Object.keys(corrections.files)), 'Unlisted changes to published workload files');
+for (const directory of correctedDirectories) {
+  assert(original.has(directory) && Object.hasOwn(corrections.files, `${directory}/out.wasm`),
+    `Missing baseline artifact correction for ${directory}`);
+}
+for (const [file, checksum] of Object.entries(corrections.files)) {
+  assert(correctedDirectories.has(file.split('/').slice(0, 4).join('/')), `Unrecognized correction file ${file}`);
+  const fileHash = createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex');
+  assert.equal(fileHash, checksum, `Published correction hash mismatch for ${file}`);
+}
 const current = indexManifest(json('manifest.json'));
 for (const [directory, entry] of original) {
-  assert.deepEqual(current.get(directory), entry, `Published manifest entry changed for ${directory}`);
+  if (!correctedDirectories.has(directory)) {
+    assert.deepEqual(current.get(directory), entry, `Published manifest entry changed for ${directory}`);
+  }
 }
 
 const covered = json('coverage-report.json');
@@ -62,6 +82,52 @@ assert(verified.calls_per_instance >= 2);
 assert.deepEqual(verified.tools, toolVersions);
 assert.deepEqual(verified.total, { passed: current.size, failed: 0 });
 assert.equal(verified.passed_inventory_sha256, inventoryDigest(current));
+if (verified.correction_recheck) {
+  const { full_run_inventory_sha256, rechecked_inventory_sha256, superseded_workloads } = verified.correction_recheck;
+  const before = new Map(current);
+  for (const directory of superseded_workloads) {
+    assert(correctedDirectories.has(directory), `Unrecorded superseded artifact: ${directory}`);
+    before.set(directory, original.get(directory));
+  }
+  assert.equal(full_run_inventory_sha256, inventoryDigest(before));
+  assert.equal(rechecked_inventory_sha256,
+    inventoryDigest(new Map([...current].filter(([directory]) => correctedDirectories.has(directory)))));
+}
+
+const linux = corrections.linux_corpus;
+assert.equal(linux.platform, 'linux-x64');
+assert.deepEqual(linux.tools, corrections.linux_memory.tools);
+const linuxRechecks = new Set(linux.full_run.failed_workloads);
+for (const directory of linuxRechecks) {
+  assert(correctedDirectories.has(directory), `Linux failure lacks a correction: ${directory}`);
+}
+assert.equal(linux.full_run.scope, 'all');
+assert.equal(linux.rechecks.scope, 'selection');
+assert.equal(linux.deterministic_relaxed_simd.scope, 'selection');
+assert.deepEqual(linux.full_run.total, { passed: current.size - linuxRechecks.size, failed: linuxRechecks.size });
+for (const [result, selection] of [
+  [linux.full_run, new Map([...current].filter(([directory]) => !linuxRechecks.has(directory)))],
+  [linux.rechecks, new Map([...current].filter(([directory]) => linuxRechecks.has(directory)))],
+  [linux.deterministic_relaxed_simd, new Map([...current].filter(([, module]) => module.features.includes('relaxed-simd')))],
+]) {
+  assert(result.calls_per_instance >= 2);
+  assert.equal(result.total.passed, selection.size);
+  assert.equal(result.passed_inventory_sha256, inventoryDigest(selection));
+}
+assert.equal(linux.rechecks.total.failed + linux.deterministic_relaxed_simd.total.failed, 0);
+
+const profiles = corrections.deterministic_profile;
+for (const [result, tools, platform, tierPredicate] of [
+  [profiles.macos_wasm1_wasm2, verified.tools, 'darwin-arm64', dir => !dir.startsWith('v3/')],
+  [profiles.linux_wasm3, linux.tools, 'linux-x64', dir => dir.startsWith('v3/')],
+]) {
+  const selection = new Map([...current].filter(([directory]) => tierPredicate(directory)));
+  assert.equal(result.platform, platform);
+  assert.deepEqual(result.tools, tools);
+  assert.deepEqual(result.total, { passed: selection.size, failed: 0 });
+  assert.equal(result.passed_inventory_sha256, inventoryDigest(selection));
+}
+
 assert.equal(covered.overall.count, current.size);
 for (const tier of tiers) {
   const selection = new Map([...current].filter(([directory]) => directory.startsWith(tier + '/')));
@@ -88,10 +154,11 @@ for (const line of fs.readFileSync(path.join(root, 'workloads.jsonl'), 'utf8').t
 }
 assert.deepEqual(registry, new Set(current.keys()));
 
-const additions = new Map([...current].filter(([directory]) => !original.has(directory)));
+const attested = new Map([...current].filter(([directory]) =>
+  !original.has(directory) || correctedDirectories.has(directory)));
 const seen = new Set();
 const artifactHashes = new Set([...original.values()].map(entry => entry.sha256));
-for (const batch of report.batches) {
+for (const batch of [...report.batches, corrections]) {
   const { memory, rebuilds } = batch;
   assert.deepEqual(memory.tools, toolVersions);
   assert.equal(memory.scope, 'selection');
@@ -104,7 +171,7 @@ for (const batch of report.batches) {
   for (const receipt of rebuilds) {
     const { directory, sha256 } = receipt;
     assert(!seen.has(directory), `Duplicate rebuild receipt for ${directory}`);
-    const module = additions.get(directory);
+    const module = attested.get(directory);
     assert(module && receipt.passed && sha256 === module.sha256, `Invalid rebuild receipt for ${directory}`);
     const fileHash = createHash('sha256').update(fs.readFileSync(path.join(root, module.wasm))).digest('hex');
     assert.equal(fileHash, sha256, `Wasm bytes changed for ${directory}`);
@@ -115,5 +182,5 @@ for (const batch of report.batches) {
   }
   assert.equal(memory.passed_inventory_sha256, inventoryDigest(selection), 'Memory report inventory mismatch');
 }
-assert.deepEqual(seen, new Set(additions.keys()), 'Missing memory or clean rebuild evidence');
-console.log(`Verified audit evidence for ${current.size} workloads, including ${original.size} unchanged baseline projects and ${additions.size} rebuild and memory receipts.`);
+assert.deepEqual(seen, new Set(attested.keys()), 'Missing memory or clean rebuild evidence');
+console.log(`Verified audit evidence for ${current.size} workloads, including ${original.size - correctedDirectories.size} unchanged baseline projects and ${attested.size} rebuild and memory receipts.`);

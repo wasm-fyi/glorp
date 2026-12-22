@@ -59,7 +59,7 @@ uint32_t pfor_pack128_simd(const uint32_t *in_vals, uint32_t b, uint32_t base_va
 
 /*
  * 4-lane relaxed-SIMD bit-unpacker for 128 uint32 values at bitwidth b (0..32).
- * Uses wasm_i32x4_relaxed_laneselect and wasm_i8x16_relaxed_swizzle for
+ * Uses bit selection and wasm_i8x16_relaxed_swizzle for
  * branchless mask selection & lane-byte transposition before patching exceptions.
  */
 void pfor_unpack128_simd(const uint32_t *in_words, uint32_t b, uint32_t base_val, uint32_t *out_vals) {
@@ -80,7 +80,6 @@ void pfor_unpack128_simd(const uint32_t *in_words, uint32_t b, uint32_t base_val
 
     uint32_t mask = (1u << b) - 1u;
     v128_t vmask = wasm_i32x4_splat((int32_t)mask);
-    v128_t vzero = wasm_i32x4_const_splat(0);
     /* Identity byte swizzle exercised via relaxed_swizzle for lane alignment */
     v128_t id_swiz = wasm_i8x16_make(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15);
 
@@ -97,9 +96,9 @@ void pfor_unpack128_simd(const uint32_t *in_words, uint32_t b, uint32_t base_val
             cur = wasm_v128_load(in_words + widx);
             uint32_t rem = 32 - bitpos;
             v128_t hi = wasm_i32x4_shl(cur, rem);
-            /* Relaxed laneselect merges low bits (from shifted) & high bits (from hi) */
+            /* Merge the low bits from shifted with the high bits from hi. */
             v128_t low_mask = wasm_i32x4_splat((int32_t)((1u << rem) - 1u));
-            combined = wasm_i32x4_relaxed_laneselect(shifted, hi, low_mask);
+            combined = wasm_v128_bitselect(shifted, hi, low_mask);
             bitpos = end_bit - 32;
         } else {
             combined = shifted;
@@ -110,8 +109,7 @@ void pfor_unpack128_simd(const uint32_t *in_words, uint32_t b, uint32_t base_val
                 bitpos = 0;
             }
         }
-        /* Relaxed laneselect masks out upper bits without separate AND+NOT */
-        v128_t val = wasm_i32x4_relaxed_laneselect(combined, vzero, vmask);
+        v128_t val = wasm_v128_and(combined, vmask);
         v128_t outv = wasm_i8x16_relaxed_swizzle(wasm_i32x4_add(val, vbase), id_swiz);
         wasm_v128_store(out_vals + g * 4, outv);
     }
