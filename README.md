@@ -25,7 +25,7 @@ It uses **dozens of real open-source libraries** separated into specific Wasm 1.
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-headers/toolchains.svg#still">
-    <img src=".github/readme-headers/toolchains.svg" width="100%" alt="C and C++ (Clang and LLVM), Rust, Zig, AssemblyScript and Binaryen, MoonBit, Go and TinyGo, Odin, C3, Nim, D, WebAssembly Text, Virgil, Grain, Fortran, Motoko, Onyx, JavaScript (Porffor), Kotlin, Dart, OCaml (wasm_of_ocaml and Wasocaml), Java (TeaVM and J2Wasm), Wa, Wado, WX, Lys, Walt, WebBS, Vivi (ESEngine), Scala.js, V, Swift, Haskell, Free Pascal, C# (.NET AOT), and Scheme (Hoot)">
+    <img src=".github/readme-headers/toolchains.svg" width="100%" alt="C and C++ (Clang, LLVM, and c4wa), Rust, Zig (LLVM and self-hosted), AssemblyScript and Binaryen, MoonBit, Go and TinyGo, Odin, C3, Nim, D, WebAssembly Text, Virgil, Grain, Fortran, Motoko, Onyx, JavaScript (Porffor, js2, and jz), Kotlin, Dart, OCaml (wasm_of_ocaml and Wasocaml), Java (TeaVM and J2Wasm), Wa, Wado, WX, Lys, Walt, WebBS, Vivi (ESEngine), Scala.js, V, Swift, Haskell, Free Pascal, C# (.NET AOT), Scheme (Hoot), Python (Waspy), and Roc">
   </picture>
 </p>
 
