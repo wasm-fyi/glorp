@@ -1,0 +1,32 @@
+{
+  "name": "morton-3d-bvh-sort-zig-native-wasm2",
+  "description": "Encodes 3D object centroids into 30-bit Z-order Morton codes and sorts them for BVH construction.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 self-hosted Wasm backend (-fno-llvm -fno-lld -mcpu=mvp+bulk_memory+sign_ext+nontrapping_fptoint)",
+  "backend_family": "zig-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "zig-air",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "medium",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1640666630"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "tridiag-thomas-solver-roc",
+  "description": "Solves banded tridiagonal linear systems in O(n) operations using the Thomas elimination sweep.",
+  "category": "Linear Algebra & Numerical Methods",
+  "language": "Roc",
+  "compiler": "Roc 0.1.0 (--opt=dev --target=wasm32)",
+  "backend_family": "roc-dev",
+  "backend_kind": "direct",
+  "intermediate_representation": "roc-mono-ir",
+  "upstream": {
+    "name": "Roc compiler (dev backend)",
+    "version": "0.1.0",
+    "repository": "https://github.com/roc-lang/roc",
+    "license": "UPL-1.0",
+    "license_files": [
+      "Roc-LICENSE.txt"
+    ]
+  },
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "medium",
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.roc",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12668051"
+  ],
+  "license": "MIT"
+}

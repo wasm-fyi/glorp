@@ -1,0 +1,42 @@
+{
+  "name": "reservoir-spillway-operations-js2",
+  "description": "Simulates daily river-cascade dispatch under turbine ramp limits, spill events, and minimum downstream flow.",
+  "category": "Cross-Compiler Suites",
+  "language": "JavaScript",
+  "compiler": "js2 0.71.0 (a28caa8d81850dbf7c4e935010265fe8f6409f1d) + Binaryen 130 / standalone WasmGC",
+  "backend_family": "js2-wasmgc",
+  "backend_kind": "direct",
+  "intermediate_representation": "js2-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "reservoir-spillway-operations",
+  "complexity": "medium",
+  "upstream": {
+    "name": "js2 (js2wasm)",
+    "version": "0.71.0 (a28caa8d81850dbf7c4e935010265fe8f6409f1d)",
+    "repository": "https://github.com/loopdive/js2",
+    "license": "Apache-2.0 WITH LLVM-exception",
+    "license_files": [
+      "js2-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "nontrapping-fptoint",
+    "gc",
+    "function-references",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.js",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "9734386"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

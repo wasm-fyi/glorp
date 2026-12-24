@@ -1,0 +1,35 @@
+{
+  "name": "box-blur-separable-waspy",
+  "description": "Applies horizontal and vertical sliding-window box blur passes to a synthetic 64x64 8-bit image.",
+  "category": "Image Codecs & Processing",
+  "language": "Python",
+  "compiler": "Waspy 1.0.0 (e14089d40d6e922c419ee66c89209d8ad0ac8503) + Binaryen 130 / MVP lowering",
+  "backend_family": "waspy-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "waspy-ir",
+  "upstream": {
+    "name": "Waspy compiler",
+    "version": "1.0.0 (e14089d40d6e922c419ee66c89209d8ad0ac8503)",
+    "repository": "https://github.com/anistark/waspy",
+    "license": "MIT",
+    "license_files": [
+      "waspy-LICENSE.txt"
+    ]
+  },
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "lightweight",
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.py",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "15446551"
+  ],
+  "license": "MIT"
+}

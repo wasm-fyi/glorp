@@ -1,0 +1,32 @@
+{
+  "name": "fft-butterfly-radix2-c4wa",
+  "description": "Computes an in-place 256-point fixed-point radix-2 Cooley-Tukey FFT with bit-reversal permutation.",
+  "category": "Scientific Computing & Arbitrary Precision",
+  "language": "C",
+  "compiler": "c4wa 0.5 (ff7f3eddb5bbdb6e6c559de2b0d567dd6b10044e)",
+  "backend_family": "c4wa-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "c4wa-ast",
+  "upstream": {
+    "name": "c4wa compiler",
+    "version": "0.5 (ff7f3eddb5bbdb6e6c559de2b0d567dd6b10044e)",
+    "repository": "https://github.com/kign/c4wa",
+    "license": "MIT"
+  },
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "medium",
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.c",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1660798833"
+  ],
+  "license": "MIT"
+}

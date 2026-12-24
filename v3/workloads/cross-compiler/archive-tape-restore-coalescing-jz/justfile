@@ -1,0 +1,14 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    jz src/main.js -O '{"level":false,"alloc":false,"exceptions":false,"relaxedSimd":false,"tailCall":true}' -o raw.wasm
+    wasm-tools parse src/abi.wat -o abi.wasm
+    wasm-merge raw.wasm jz abi.wasm adapter --all-features --disable-custom-descriptors -o linked.wasm
+    wasm-opt linked.wasm --all-features --disable-custom-descriptors --remove-unused-module-elements -O3 -o out.wasm
+    rm -f raw.wasm abi.wasm linked.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm linked.wasm raw.wasm abi.wasm

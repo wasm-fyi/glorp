@@ -1,0 +1,32 @@
+{
+  "name": "fm-bell-operator-zig-native-wasm2",
+  "description": "Synthesizes inharmonic FM bell partials with fixed-point phase accumulators and exponential decay envelopes.",
+  "category": "Audio Synthesis & DSP",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 self-hosted Wasm backend (-fno-llvm -fno-lld -mcpu=mvp+bulk_memory+sign_ext+nontrapping_fptoint)",
+  "backend_family": "zig-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "zig-air",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "medium",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3907888127"
+  ],
+  "license": "MIT"
+}

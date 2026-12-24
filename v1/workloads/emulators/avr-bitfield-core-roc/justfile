@@ -1,0 +1,12 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    mkdir -p src/platform/targets/wasm32
+    CLANG_BIN="${CLANG:-/opt/homebrew/opt/llvm/bin/clang}"; [ -x "$CLANG_BIN" ] || CLANG_BIN=clang; "$CLANG_BIN" --target=wasm32 -mcpu=mvp -O2 -c src/platform/host.c -o src/platform/targets/wasm32/host.o
+    roc build --opt=dev --target=wasm32 --output=out.wasm src/main.roc
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm src/platform/targets/wasm32/host.o

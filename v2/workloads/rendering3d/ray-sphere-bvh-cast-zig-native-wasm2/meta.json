@@ -1,0 +1,32 @@
+{
+  "name": "ray-sphere-bvh-cast-zig-native-wasm2",
+  "description": "Traces primary rays against synthetic 3D spheres using integer fixed-point dot products and shading.",
+  "category": "3D Rendering & Ray Tracing",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 self-hosted Wasm backend (-fno-llvm -fno-lld -mcpu=mvp+bulk_memory+sign_ext+nontrapping_fptoint)",
+  "backend_family": "zig-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "zig-air",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "lightweight",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "267944452"
+  ],
+  "license": "MIT"
+}

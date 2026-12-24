@@ -1,0 +1,15 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    mkdir -p .tmp-js2
+    js2wasm src/main.js --target standalone --skip-semantic-diagnostics --no-wat --no-dts -q -o .tmp-js2
+    wasm-tools parse src/abi.wat -o abi.wasm
+    wasm-merge .tmp-js2/main.wasm js2 abi.wasm adapter --all-features --disable-custom-descriptors -o linked.wasm
+    wasm-opt linked.wasm --all-features --disable-custom-descriptors --remove-unused-module-elements -O3 -o out.wasm
+    rm -rf .tmp-js2 abi.wasm linked.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -rf out.wasm linked.wasm abi.wasm .tmp-js2

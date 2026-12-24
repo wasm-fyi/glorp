@@ -1,0 +1,40 @@
+{
+  "name": "packbits-raster-row-jz",
+  "description": "Encodes raster scanlines with PackBits literal and repeated packets and validates the decoded rows.",
+  "category": "Compression",
+  "language": "JavaScript",
+  "compiler": "jz 1.0.3 (8c483470a20fe6a89a974e91cead40f73b5c3153) + Binaryen 130 / tail-call",
+  "backend_family": "jz-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "jz-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "packbits-raster-row",
+  "complexity": "medium",
+  "upstream": {
+    "name": "jz compiler",
+    "version": "1.0.3 (8c483470a20fe6a89a974e91cead40f73b5c3153)",
+    "repository": "https://github.com/dy/jz",
+    "license": "MIT",
+    "license_files": [
+      "jz-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "nontrapping-fptoint",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.js",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "14307030"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "nbody-grid-gravity-zig-native",
+  "description": "Computes pairwise softened 2D gravitational accelerations over a 32-body cluster for multiple steps.",
+  "category": "Physics & Rigid/Soft Body Simulation",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 self-hosted Wasm backend (-fno-llvm -fno-lld -mcpu=mvp)",
+  "backend_family": "zig-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "zig-air",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "medium",
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "27124002"
+  ],
+  "license": "MIT"
+}

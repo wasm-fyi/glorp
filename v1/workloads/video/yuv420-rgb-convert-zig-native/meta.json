@@ -1,0 +1,32 @@
+{
+  "name": "yuv420-rgb-convert-zig-native",
+  "description": "Converts 4:2:0 planar YUV chroma-subsampled blocks to packed RGB8 using integer BT.601 coefficients.",
+  "category": "Video & Spectral Transforms",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 self-hosted Wasm backend (-fno-llvm -fno-lld -mcpu=mvp)",
+  "backend_family": "zig-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "zig-air",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "medium",
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "3275484738"
+  ],
+  "license": "MIT"
+}

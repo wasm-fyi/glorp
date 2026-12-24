@@ -1,0 +1,40 @@
+{
+  "name": "chacha20-stream-mac-jz",
+  "description": "ChaCha20 20-round stream cipher block encryption with keyed ARX authentication tag",
+  "category": "Cryptography & Hashing",
+  "language": "JavaScript",
+  "compiler": "jz 1.0.3 (8c483470a20fe6a89a974e91cead40f73b5c3153) + Binaryen 130 / tail-call",
+  "backend_family": "jz-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "jz-ir",
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "medium",
+  "upstream": {
+    "name": "jz compiler",
+    "version": "1.0.3 (8c483470a20fe6a89a974e91cead40f73b5c3153)",
+    "repository": "https://github.com/dy/jz",
+    "license": "MIT",
+    "license_files": [
+      "jz-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "bulk-memory",
+    "simd128",
+    "tail-call"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.js",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "1892655123"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

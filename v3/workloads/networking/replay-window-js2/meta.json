@@ -1,0 +1,42 @@
+{
+  "name": "replay-window-js2",
+  "description": "Classifies stale and replayed datagrams across sixteen channels with 16-bit sequence number wraparound.",
+  "category": "Networking",
+  "language": "JavaScript",
+  "compiler": "js2 0.71.0 (a28caa8d81850dbf7c4e935010265fe8f6409f1d) + Binaryen 130 / standalone WasmGC",
+  "backend_family": "js2-wasmgc",
+  "backend_kind": "direct",
+  "intermediate_representation": "js2-ir",
+  "runtime_model": "wasm-gc",
+  "provenance": "cross-compiler",
+  "cross_compiler_group": "replay-window",
+  "complexity": "medium",
+  "upstream": {
+    "name": "js2 (js2wasm)",
+    "version": "0.71.0 (a28caa8d81850dbf7c4e935010265fe8f6409f1d)",
+    "repository": "https://github.com/loopdive/js2",
+    "license": "Apache-2.0 WITH LLVM-exception",
+    "license_files": [
+      "js2-LICENSE.txt"
+    ]
+  },
+  "wasm_version": "3.0",
+  "features": [
+    "nontrapping-fptoint",
+    "gc",
+    "function-references",
+    "exceptions"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.js",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "6805872"
+  ],
+  "license": "MIT",
+  "additional_backend_families": [
+    "wat-handcrafted"
+  ]
+}

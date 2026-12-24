@@ -1,0 +1,35 @@
+{
+  "name": "blake2s-compress-chain-waspy",
+  "description": "Runs Blake2s G-function mixing rounds over chained message blocks and folds the resulting state words.",
+  "category": "Cryptography & Hashing",
+  "language": "Python",
+  "compiler": "Waspy 1.0.0 (e14089d40d6e922c419ee66c89209d8ad0ac8503) + Binaryen 130 / MVP lowering",
+  "backend_family": "waspy-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "waspy-ir",
+  "upstream": {
+    "name": "Waspy compiler",
+    "version": "1.0.0 (e14089d40d6e922c419ee66c89209d8ad0ac8503)",
+    "repository": "https://github.com/anistark/waspy",
+    "license": "MIT",
+    "license_files": [
+      "waspy-LICENSE.txt"
+    ]
+  },
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "medium",
+  "wasm_version": "1.0",
+  "features": [
+    "mvp"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.py",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "5702375"
+  ],
+  "license": "MIT"
+}

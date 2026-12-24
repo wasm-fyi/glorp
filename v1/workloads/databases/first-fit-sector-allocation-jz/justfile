@@ -1,0 +1,14 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    jz src/main.js --no-simd --no-relaxed-simd --no-tail-call -O '{"level":"speed","alloc":false,"exceptions":false,"simd":false,"relaxedSimd":false,"tailCall":false}' -o raw.wasm
+    wasm-tools parse src/abi.wat -o abi.wasm
+    wasm-merge raw.wasm jz abi.wasm adapter --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals --enable-multivalue -o linked.wasm
+    wasm-opt linked.wasm --enable-bulk-memory --enable-sign-ext --enable-nontrapping-float-to-int --enable-mutable-globals --enable-multivalue --llvm-memory-copy-fill-lowering --signext-lowering --llvm-nontrapping-fptoint-lowering --remove-unused-module-elements -O3 -o out.wasm
+    rm -f raw.wasm abi.wasm linked.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm linked.wasm raw.wasm abi.wasm

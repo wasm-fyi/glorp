@@ -1,0 +1,35 @@
+{
+  "name": "tumbling-window-rollup-waspy-wasm2",
+  "description": "Aggregates out-of-order event timestamps into fixed tumbling windows with min, max, and sum rollups.",
+  "category": "Data Processing & Pipelines",
+  "language": "Python",
+  "compiler": "Waspy 1.0.0 (e14089d40d6e922c419ee66c89209d8ad0ac8503)",
+  "backend_family": "waspy-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "waspy-ir",
+  "upstream": {
+    "name": "Waspy compiler",
+    "version": "1.0.0 (e14089d40d6e922c419ee66c89209d8ad0ac8503)",
+    "repository": "https://github.com/anistark/waspy",
+    "license": "MIT",
+    "license_files": [
+      "waspy-LICENSE.txt"
+    ]
+  },
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "lightweight",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.py",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "12966502"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build:
+    zig build-exe src/main.zig -target wasm32-freestanding -mcpu=mvp -fno-llvm -fno-lld -fno-entry -fstrip --export=benchmark -O ReleaseFast -femit-bin=out.wasm
+
+verify:
+    node ../../../../scripts/verify.mjs . --memory-stability
+
+clean:
+    rm -f out.wasm out.wasm.o

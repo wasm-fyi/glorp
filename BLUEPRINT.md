@@ -1,4 +1,4 @@
-# glorp Blueprint — 13,034 WebAssembly Workloads
+# glorp Blueprint — 14,703 WebAssembly Workloads
 
 The [workload registry](workloads.jsonl) lists every standalone project. The [toolchain notes](docs/TOOLCHAINS.md) record producer pins and core ABI adaptations.
 
@@ -32,14 +32,24 @@ The producer portfolios use that checkpoint's rounded mean of 157 workloads per 
 | J2Wasm | 3.0 | 182 | 0 |
 | .NET Mono AOT | 1.0 | 162 | 0 |
 | .NET Mono AOT | 2.0 | 162 | 0 |
+| js2 (js2wasm) | 3.0 | 198 | 0 |
+| jz | 1.0 | 158 | 0 |
+| jz | 2.0 | 157 | 0 |
+| jz | 3.0 | 198 | 0 |
+| Waspy | 1.0 | 158 | 0 |
+| Waspy | 2.0 | 163 | 0 |
+| Zig self-hosted | 1.0 | 158 | 0 |
+| Zig self-hosted | 2.0 | 163 | 0 |
+| Roc dev | 1.0 | 158 | 0 |
+| c4wa | 1.0 | 158 | 0 |
 
 ## Tier & Complexity Distribution
 
 | Tier | Wasm Spec | Total | Lightweight | Medium | Heavy | Mega | Other |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `v1/` | Wasm 1.0 | 4,260 | 524 | 3084 | 464 | 110 | 78 |
-| `v2/` | Wasm 2.0 | 4,409 | 532 | 3077 | 582 | 159 | 59 |
-| `v3/` | Wasm 3.0 | 4,365 | 461 | 2948 | 697 | 212 | 47 |
+| `v1/` | Wasm 1.0 | 5,050 | 673 | 3776 | 480 | 116 | 5 |
+| `v2/` | Wasm 2.0 | 4,892 | 601 | 3501 | 586 | 162 | 42 |
+| `v3/` | Wasm 3.0 | 4,761 | 461 | 3345 | 701 | 212 | 42 |
 
 Other includes legacy complexity labels and entries without a complexity field.
 
@@ -50,6 +60,7 @@ Other includes legacy complexity labels and entries without a complexity field.
 | Backend family | Kind | v1 | v2 | v3 | Total |
 |---|---|---:|---:|---:|---:|
 | `binaryen-asc` | binaryen | 216 | 178 | 48 | 442 |
+| `c4wa-native` | direct | 158 | 0 | 0 | 158 |
 | `dart2wasm-gc` | direct | 0 | 0 | 101 | 101 |
 | `fpc-native` | direct | 163 | 162 | 0 | 325 |
 | `ghc-native` | direct | 0 | 158 | 0 | 158 |
@@ -57,6 +68,8 @@ Other includes legacy complexity labels and entries without a complexity field.
 | `grain-binaryen` | binaryen | 109 | 108 | 99 | 316 |
 | `hoot-wasmgc` | direct | 0 | 0 | 182 | 182 |
 | `j2wasm-gc` | direct | 0 | 0 | 182 | 182 |
+| `js2-wasmgc` | direct | 0 | 0 | 198 | 198 |
+| `jz-native` | direct | 158 | 157 | 198 | 513 |
 | `kotlin-wasm-gc` | direct | 0 | 0 | 101 | 101 |
 | `lfortran-wasm` | direct | 115 | 0 | 0 | 115 |
 | `llvm-c3c` | llvm | 223 | 236 | 154 | 613 |
@@ -73,6 +86,7 @@ Other includes legacy complexity labels and entries without a complexity field.
 | `motoko-moc` | direct | 0 | 99 | 100 | 199 |
 | `onyx-native` | direct | 115 | 64 | 0 | 179 |
 | `porffor-native` | direct | 0 | 110 | 100 | 210 |
+| `roc-dev` | direct | 158 | 0 | 0 | 158 |
 | `scalajs-wasm-gc` | direct | 0 | 0 | 184 | 184 |
 | `teavm-wasm-gc` | direct | 0 | 0 | 101 | 101 |
 | `teavm-wasm-linear` | direct | 113 | 113 | 0 | 226 |
@@ -84,9 +98,11 @@ Other includes legacy complexity labels and entries without a complexity field.
 | `walt-native` | direct | 115 | 65 | 0 | 180 |
 | `wasm_of_ocaml` | direct | 0 | 0 | 101 | 101 |
 | `wasocaml-native` | direct | 0 | 0 | 179 | 179 |
+| `waspy-native` | direct | 158 | 163 | 0 | 321 |
 | `wat-handcrafted` | handcrafted | 22 | 31 | 80 | 133 |
 | `webbs-native` | direct | 114 | 63 | 0 | 177 |
 | `wx-native` | direct | 3 | 115 | 0 | 118 |
+| `zig-native` | direct | 158 | 163 | 0 | 321 |
 
 ## Runtime Models and Provenance
 
@@ -94,16 +110,16 @@ Runtime models describe the emitted storage types. Modules with both GC objects 
 
 | Runtime model | v1 | v2 | v3 | Total |
 |---|---:|---:|---:|---:|
-| `linear-memory` | 4259 | 4407 | 2561 | 11227 |
-| `no-managed-storage` | 1 | 2 | 1 | 4 |
-| `wasm-gc` | 0 | 0 | 1387 | 1387 |
+| `linear-memory` | 5045 | 4886 | 2755 | 12686 |
+| `no-managed-storage` | 5 | 6 | 5 | 16 |
+| `wasm-gc` | 0 | 0 | 1585 | 1585 |
 | `wasm-gc+linear-memory` | 0 | 0 | 416 | 416 |
 
 | Provenance | v1 | v2 | v3 | Total |
 |---|---:|---:|---:|---:|
 | adversarial-stress | 2 | 2 | 2 | 6 |
-| cross-compiler | 2662 | 2428 | 2354 | 7444 |
-| derived-benchmark | 1291 | 1498 | 947 | 3736 |
+| cross-compiler | 2811 | 2585 | 2714 | 8110 |
+| derived-benchmark | 1932 | 1824 | 983 | 4739 |
 | upstream-library | 305 | 481 | 1062 | 1848 |
 
 ## Cross-Compiler Groups

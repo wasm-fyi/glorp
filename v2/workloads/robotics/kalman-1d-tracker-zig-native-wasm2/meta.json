@@ -1,0 +1,32 @@
+{
+  "name": "kalman-1d-tracker-zig-native-wasm2",
+  "description": "Fuses noisy range measurements with a constant-velocity 1D integer Kalman filter predictor-corrector.",
+  "category": "Robotics, Control & SLAM",
+  "language": "Zig",
+  "compiler": "Zig 0.17.1 self-hosted Wasm backend (-fno-llvm -fno-lld -mcpu=mvp+bulk_memory+sign_ext+nontrapping_fptoint)",
+  "backend_family": "zig-native",
+  "backend_kind": "direct",
+  "intermediate_representation": "zig-air",
+  "upstream": {
+    "name": "glorp",
+    "version": "1.0.0",
+    "repository": "https://github.com/wasm-fyi/glorp",
+    "license": "MIT"
+  },
+  "runtime_model": "linear-memory",
+  "provenance": "derived-benchmark",
+  "complexity": "medium",
+  "wasm_version": "2.0",
+  "features": [
+    "bulk-memory"
+  ],
+  "abi": "core",
+  "imports": "none",
+  "source": "src/main.zig",
+  "export": "benchmark",
+  "args": [],
+  "expected": [
+    "2093055289"
+  ],
+  "license": "MIT"
+}
