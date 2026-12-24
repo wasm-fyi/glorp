@@ -128,186 +128,186 @@ Every port uses the same deterministic fixture and a checksum computed independe
 
 | Group | Fixture | Backends | Ports | Expected i32 |
 |---|---|---:|---:|---:|
-| `airfield-baggage-carousel-batching` | Assigns transit baggage to neighboring carousels using bounded lot capacity and inter-terminal exchange. | 30 | 46 | 4957920 |
-| `alpha-tile-compositor` | Composites clipped translucent views into a tile with rounded integer alpha blending. | 8 | 12 | 5638315 |
-| `antenna-beam-calibration` | Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks. | 37 | 64 | 15206869 |
-| `archive-tape-restore-coalescing` | Buckets archived file extents by tape and wraps contiguous requests into bounded restore reads. | 31 | 49 | 10772289 |
-| `ascii85-page-encoding` | Encodes drawing streams as ASCII85, including zero-group compression and incomplete final words. | 6 | 8 | 4468526 |
-| `assembly-expression-parser` | Parses nested assembly expressions into checked material costs, leaf counts and component depth. | 36 | 54 | 3211197 |
-| `associative-cache-writeback` | Replays tiled memory traffic through a four-way write-back cache with per-set tree pseudo-LRU. | 36 | 69 | 9830096 |
-| `audio-polyphase-decimation` | Decimates multi-channel recording segments with an integer polyphase FIR and a soft output limiter. | 37 | 63 | 13569174 |
-| `audio-sidechain-control` | Compresses sampled audio with a sidechain detector and separate attack and release weights. | 8 | 12 | 6280277 |
-| `bilinear-calibration` | Interpolates actuator corrections from temperature and effort calibration grids. | 8 | 12 | 6919955 |
-| `bitemporal-ledger-query` | Retrieves account balances as of independently chosen effective and publication dates using indexed version histories. | 7 | 10 | 15972572 |
-| `block-max-document-retrieval` | Evaluates ranked document queries with per-block score bounds and stable top-k ties. | 5 | 6 | 7104202 |
-| `bmp-indexed-scan` | Decodes palette-indexed BMP scanlines with stride padding and both row orientations. | 6 | 8 | 1615237 |
-| `boosted-histogram-stumps` | Trains an additive regression model by histogramming feature bins and fitting regularized decision stumps. | 8 | 12 | 13826997 |
-| `bounded-clock-cache` | Runs a write-back page cache with a rotating second-chance eviction policy. | 8 | 12 | 9027347 |
-| `burrows-wheeler-block-transform` | Sorts cyclic block rotations with prefix doubling, then emits a reversible Burrows-Wheeler block representation. | 5 | 6 | 15565669 |
-| `bytecode-dominance-frontier` | Builds dominators and dominance frontiers for branching bytecode control-flow graphs. | 5 | 6 | 5736308 |
-| `cache-invalidation-fixed-point` | Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs. | 37 | 67 | 3275427 |
-| `caption-widow-pagination` | Paginates laid-out paragraphs while enforcing minimum lines above and below page breaks. | 8 | 11 | 8940143 |
-| `catalog-cooccurrence-ranking` | Builds an item co-occurrence index for basket data and selects top related items for each stocked product. | 37 | 69 | 7939976 |
-| `catalog-heavy-hitters` | Detects heavy-selling catalog items with a bounded Misra-Gries candidate set and an exact reconciliation pass. | 36 | 60 | 12773682 |
-| `clock-drift-unwrap` | Reconstructs wrapped device clocks under skipped beacons and compares measured drift with elapsed host time. | 8 | 12 | 5072627 |
-| `cluster-centroid-refinement` | Refines three-dimensional point clusters with fixed-point Lloyd iterations and stable empty-cluster handling. | 36 | 61 | 537598 |
-| `coldchain-depot` | Allocates cooling, models spoilage and rotates 1,344 perishable inventory lots across 24 depots. | 8 | 12 | 16766765 |
-| `column-patched-bitpacking` | Encodes narrow integer data pages with block bit widths and a sparse table of full-width exceptions. | 35 | 51 | 1643518 |
-| `columnar-run-merge` | Merges independently sorted log runs with a stable tournament tree and aggregates equal timestamp buckets. | 37 | 60 | 1824725 |
-| `connection-scan-journeys` | Finds earliest transport journeys from ordered ride connections with station-specific transfer delays. | 6 | 8 | 8602352 |
-| `constellation-demodulator` | Compensates 16-QAM pilot offsets and classifies received symbols by nearest constellation point. | 8 | 12 | 11574698 |
-| `constraint-color-batching` | Schedules conflicting simulation constraints into independent update batches using greedy incidence coloring. | 37 | 70 | 7956996 |
-| `courier-depot-shift-gating` | Smooths per-depot dispatch demand under volume windows, short retry queues and hysteretic staffing limits. | 30 | 46 | 4299492 |
-| `coverage-distance-transform` | Computes exact nearest-hub squared distances with separable one-dimensional lower envelopes. | 37 | 55 | 7554899 |
-| `crew-skill-cover` | Finds minimum-cost maintenance crews for required skill masks using snapshot dynamic programming. | 37 | 70 | 11751598 |
-| `csr-sparse-matrix-product` | Computes the sparse product of two CSR matrices by accumulating, sorting, and compacting each row. | 5 | 6 | 3626449 |
-| `cusum-drift-detector` | Detects sustained instrument drift with two-sided cumulative sums and a report holdoff. | 7 | 11 | 9122958 |
-| `deadline-radio` | Schedules time-sliced radio transmissions by deadline, accounting for missed frames and preemptions. | 8 | 11 | 1638851 |
-| `decision-forest-inference` | Executes a fixed-point decision forest over equipment readings with missing-value routing and class aggregation. | 37 | 64 | 3865810 |
-| `deficit-round-robin-egress` | Schedules packet bursts with carried service credits, link capacity, and per-class deadlines. | 5 | 6 | 6602282 |
-| `dependency-cycle-index` | Finds strongly connected package dependency groups using iterative post-order traversal and a compressed transpose. | 37 | 66 | 380323 |
-| `detection-box-suppression` | Suppresses overlapping detection boxes by confidence and intersection-over-union. | 8 | 12 | 6897755 |
-| `device-bin-assignment` | Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials. | 37 | 56 | 15598919 |
-| `distance-stereo-reproject` | Reconstructs stereo depth by filling bounded scanline gaps and reprojecting valid measurements. | 8 | 12 | 1167894 |
-| `distribution-meter-window-rollup` | Reduces metered charging sessions into district tariff ledgers and reports interval deltas. | 37 | 71 | 2572803 |
-| `district-hot-water-recirculation` | Solves hot water delivery and return temperatures across a district ring with weather driven withdrawal. | 30 | 44 | 15311272 |
-| `document-edit-path` | Weighted edit distance and edit-script reconstruction for document revisions. | 36 | 52 | 594885 |
-| `document-suffix-index` | Builds a suffix automaton for symbolized document blocks and checks streaming substring membership. | 37 | 68 | 2150609 |
-| `document-window-keyword-cover` | Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates. | 37 | 69 | 4768113 |
-| `duplex-imposition` | Imposes multi-signature booklets for duplex printing with blank padding and binding orientation. | 8 | 11 | 4869997 |
-| `elevation-water-retention` | Computes fill levels and stormwater storage for tiled terrain with a boundary-seeded priority flood. | 37 | 56 | 4920025 |
-| `elevator-bank-directional-dispatch` | Assigns pickup calls across an elevator bank using route direction, car readiness and empty-travel costs. | 22 | 33 | 8204156 |
-| `exchange-call-auction` | Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking. | 34 | 62 | 9957666 |
-| `expiring-range-leases` | Grants, renews, and revokes nonoverlapping resource leases through a timer wheel. | 5 | 6 | 1941321 |
-| `fabric-spanning-tree` | Builds a minimum-cost fiber network from bucketed survey links with path-compressed disjoint sets. | 37 | 70 | 1332114 |
-| `facility-skyline-envelope` | Extracts an industrial floor obstruction skyline using linked interval events and a bounded height multiset. | 37 | 56 | 4207302 |
-| `factory-workcell` | Processes shared work orders, thermal limits and defect rework across 1,024 machines. | 8 | 12 | 15165386 |
-| `fare-zone-transfer-clearing` | Clears dated transit fare events with transfer windows, zone upgrades, daily caps, and operator settlement. | 35 | 64 | 9288410 |
-| `fenwick-latency-quantiles` | Maintains exact rolling latency ranks with a Fenwick tree and an evicting sample ring. | 2 | 3 | 5423867 |
-| `first-fit-sector-allocation` | Allocates first-fit contiguous sectors for resized and deleted records on a bounded storage volume. | 8 | 12 | 14245480 |
-| `fleet-charge-planning` | Plans minimum-cost fleet charging with next-cheaper station indexes and a hard battery capacity. | 36 | 55 | 2321287 |
-| `floorplan-box-sweep` | Counts intersecting service zones in building plans with bucketed start events and an active box set. | 37 | 69 | 4150921 |
-| `font-contour-coverage` | Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling. | 37 | 69 | 14916768 |
-| `freight-yard` | ECS freight dispatch, fuel management and inspection for 3,072 entities over 72 ticks. | 8 | 12 | 786202 |
-| `gate-local-time-resolve` | Resolves gate booking slots through daylight-saving gaps and repeated local clock minutes. | 8 | 11 | 3089187 |
-| `geofence-union-area` | Sweeps geofence rectangles to compute union area and boundary length over a raster coordinate domain. | 37 | 69 | 14096111 |
-| `graph-prereq-reduction` | Removes redundant workflow prerequisites while preserving reachability through a dependency DAG. | 8 | 11 | 1119940 |
-| `grayscale-top-hat-opening` | Uses separable window extrema to isolate bright features from a varying grayscale background. | 5 | 6 | 11951679 |
-| `greenhouse-window-shading` | Integrates moving exterior shadows across a greenhouse bay and resolves competing curtain levels. | 30 | 44 | 5353197 |
-| `heat-exchanger-diffusion` | Advances a two-material heat exchanger with a conservative stencil, inlet conditions and buffered time steps. | 37 | 69 | 11615468 |
-| `http-range-coalesce` | Normalizes bounded and suffix byte ranges and coalesces overlapping ranges for a response plan. | 8 | 12 | 14804276 |
-| `ice-rink-compressor-defrost` | Models refrigeration hysteresis and staggered defrost schedules for a series of rink compressor circuits. | 29 | 42 | 8035738 |
-| `image-edge-histogram` | Sobel gradients, non-maximum suppression and orientation histograms. | 36 | 67 | 6271460 |
-| `image-row-predictor-selection` | Evaluates five lossless image row predictors, records residual choices, and reconstructs filtered scanlines. | 36 | 55 | 2796109 |
-| `instrument-exposure-rollup` | Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors. | 37 | 69 | 8963668 |
-| `inventory-quantiles` | Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns. | 37 | 69 | 2682620 |
-| `inverted-posting-rank-select` | Updates an inverted posting bitmap and answers offset ranks and selected document positions. | 35 | 52 | 2255026 |
-| `journal-checkpoint-replay` | Replays and reverses a transaction journal to answer sparse account queries at historical checkpoints. | 8 | 12 | 6237245 |
-| `kinematic-trajectory-resample` | Resamples irregular encoder readings using monotone cubic interpolation and tracks acceleration changes. | 36 | 63 | 5927600 |
-| `label-collation-trie` | Builds a counted radix trie for inventory label collation and answers observed-prefix queries. | 37 | 68 | 2232311 |
-| `layered-rod-implicit-diffusion` | Solves a transient layered heat-conduction problem using a pre-factored tridiagonal implicit operator. | 5 | 6 | 9390913 |
-| `lead-time-reorder` | Forecasts per-part demand and schedules carton-sized replenishment orders with variable delivery lead times. | 8 | 12 | 10512257 |
-| `lifting-wavelet-image-denoise` | Applies integer 5/3 lifting to image tiles, thresholds detail coefficients, and reconstructs the image. | 4 | 5 | 12399985 |
-| `link-graph-rank` | Builds compressed adjacency for eight site crawls and computes fixed-point link rank. | 37 | 69 | 16428596 |
-| `lot-expiry-dispatch` | Dispatches lots of perishable inventory by nearest expiry and reconciles spoilage and unfilled orders. | 8 | 12 | 6569794 |
-| `lsm-range-tombstone-compaction` | Compacts point versions and overlapping range tombstones into a visible sorted key index. | 6 | 8 | 3898605 |
-| `marching-squares-contour-lines` | Extracts ordered contour segments from a gridded height field with explicit saddle resolution. | 5 | 7 | 16314862 |
-| `mesh-polygon-clip` | Clips survey mesh triangles to map tiles and accumulates conserved signed polygon area. | 37 | 68 | 6307497 |
-| `microgrid-dispatch` | Distributed microgrid dispatch with critical-load priority, intermittent generation and battery storage on 32 buses. | 8 | 12 | 13331689 |
-| `midi-note-lifecycle` | Decodes standard MIDI tracks with variable-length deltas and running status to measure note lifetimes and polyphony. | 6 | 8 | 15308010 |
-| `minimax-marker-watershed` | Segments a raster into catchment regions by marker-directed minimax flooding and counts region boundaries. | 5 | 6 | 4893575 |
-| `monotone-meter-fit` | Fits ordered calibration measurements with weighted isotonic regression using pool-adjacent-violators. | 8 | 11 | 10565208 |
-| `morphological-mask-cleanup` | Removes speckle and bridges small gaps in binary coverage masks with alternating cross stencils. | 37 | 69 | 10302093 |
-| `multiplex-walsh-spectrum` | Decodes multiplexed instrument channels and ranks dominant Walsh coefficients over synchronized sample blocks. | 36 | 68 | 11760850 |
-| `music-voicing-path-selection` | Chooses playable four-part chord voicings with phrase anchors, hand-span limits, and smooth movement. | 26 | 44 | 8736405 |
-| `netlist-ternary-propagation` | Propagates ternary test patterns across combinational netlists and records changed outputs at successive vectors. | 35 | 52 | 7424540 |
-| `orchard-irrigation-timing` | Integrates water usage and threshold driven valve duty in a multi-zone orchard across varying soil retention. | 30 | 44 | 12816469 |
-| `packbits-raster-row` | Encodes raster scanlines with PackBits literal and repeated packets and validates the decoded rows. | 8 | 12 | 14307030 |
-| `packet-gap-reassembly` | Reassembles overlapping out-of-order byte ranges with contiguous delivery and duplicate tracking. | 37 | 69 | 11879918 |
-| `paint-harmonic-repair` | Reconstructs damaged spots in scanned artwork with repeated discrete Laplace updates. | 8 | 12 | 7931242 |
-| `palette-channel-quantization` | Selects a 16-color palette with weighted mixture splitting and remaps pixels by nearest color. | 36 | 65 | 2772867 |
-| `panorama-seam-carve` | Removes six minimum-energy vertical seams from each of eight grayscale panoramas. | 36 | 54 | 16592726 |
-| `paragraph-line-breaking` | Lays out variable-width paragraphs using cubic raggedness, break penalties and line reconstruction. | 36 | 54 | 2600377 |
-| `parcel-radix-dispatch` | Stable radix ordering and parcel weight reconciliation across 24 distribution centers. | 37 | 69 | 6929285 |
-| `pareto-resource-selection` | Extracts nondominated capacity options across cost, latency and energy using an ordered dominance index. | 36 | 60 | 16728275 |
-| `piano-damper-release-energy` | Tracks string envelope decay and sympathetically coupled dampers through repeated pedal changes. | 28 | 42 | 5761707 |
-| `pigment-separation-halftone` | Applies serpentine quantization and diffuses neighboring pigment errors across coarse scanned graphics. | 30 | 44 | 9278641 |
-| `pipe-network-maxflow` | Resolves bounded municipal pipe throughput with residual augmenting paths and saturated outlet accounting. | 37 | 69 | 8520427 |
-| `point-grid-radius-search` | Uses a bucketed planar index to answer density and nearest-distance queries for survey point clouds. | 37 | 69 | 11515737 |
-| `polygon-mask-scanline` | Fills overlapping concave polygons with an even-odd scanline rasterizer and blends coverage into a luma tile. | 8 | 12 | 16743899 |
-| `preemptive-ticket-dispatch` | Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion. | 36 | 63 | 1035902 |
-| `print-farm-job-routing` | Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages. | 37 | 67 | 7815621 |
-| `publisher-serial-pagination-reserve` | Allocates recurring journal advertisements to fixed page sections while balancing late editorial reservations. | 30 | 44 | 130242 |
-| `quadtree-dirty-tile` | Tracks invalidated quadtree ancestors when editing tiles across consecutive frames. | 8 | 12 | 13184415 |
-| `query-predicate-rpn` | Interprets signed comparisons and nullable three-valued predicates over batched observation records. | 35 | 51 | 9663694 |
-| `radar-training-window-detect` | Scans phased-array range spectra with rolling guard-cell CFAR estimates and local peak consolidation. | 36 | 55 | 3098276 |
-| `railway-siding-block-occupation` | Simulates priority train reservations across ordered track blocks with time based siding release and clearances. | 28 | 42 | 3648755 |
-| `rainflow-fatigue` | Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting. | 36 | 68 | 6996821 |
-| `rc-grid-transient` | Simulates transient voltages in a resistor-capacitor grid with alternating supply levels. | 7 | 11 | 9469010 |
-| `render-pass-dependencies` | Resolves render-pass prerequisites into execution order and computes the resource graph critical path. | 36 | 62 | 15220303 |
-| `replay-window` | Classifies stale and replayed datagrams across sixteen channels with 16-bit sequence number wraparound. | 8 | 12 | 6805872 |
-| `reservoir-network` | Models staged runoff, evaporation, gate release and overflow for 1,536 connected reservoirs. | 8 | 12 | 15333603 |
-| `reservoir-spillway-operations` | Simulates daily river-cascade dispatch under turbine ramp limits, spill events, and minimum downstream flow. | 36 | 63 | 9734386 |
-| `road-boundary-hull` | Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points. | 36 | 68 | 7768492 |
-| `robot-arm-waypoint-follow` | Tracks planar waypoints with a three-link arm using discrete coordinate descent and joint-motion costs. | 36 | 50 | 10467829 |
-| `robust-camera-offset` | Estimates camera translation from sparse feature correspondences with bounded-consensus scoring and a robust refinement. | 35 | 53 | 6684527 |
-| `robust-slope-calibration` | Calibrates noisy instrument readings by estimating median pairwise slopes and a robust intercept. | 7 | 10 | 12559095 |
-| `rolling-median-deglitch` | Repairs short sensor impulses using two-level rolling histograms and median-centered deviation thresholds. | 35 | 65 | 12773132 |
-| `rolling-origin-regression` | Fits rolling fixed-point sensor calibration lines, predicting each incoming sample before updating the window. | 36 | 54 | 16753724 |
-| `room-sweep-allocation` | Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times. | 36 | 68 | 1421701 |
-| `rotating-magazine-tool-wear` | Dispatches milling jobs across a rotating tool magazine and accounts for wear dependent tool retirement. | 28 | 41 | 12093274 |
-| `route-grid` | Dijkstra routing over a directed cost grid with intermittent blocked roads. | 33 | 57 | 11601025 |
-| `route-prefix-longest-match` | Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix. | 36 | 66 | 2083863 |
-| `run-length-component-labeling` | Groups four-connected foreground regions using row runs and union-find. | 4 | 5 | 15105052 |
-| `scan-adaptive-threshold` | Binarizes unevenly illuminated document scans using integral sums, local variances and row run lengths. | 36 | 65 | 12315165 |
-| `scene-aabb-ray-candidates` | Builds a static bounding-volume tree and enumerates candidate occluders for fixed-point visibility rays. | 35 | 53 | 2501505 |
-| `schroeder-audio` | Processes a synthesized audio track using two comb filters and an all-pass diffuser. | 8 | 12 | 5343638 |
-| `sensor-alarm-hysteresis` | Classifies sampled equipment alarms with filtered readings, asymmetric thresholds and persistence timers. | 35 | 61 | 8939569 |
-| `sensor-viterbi` | Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback. | 36 | 62 | 15284368 |
-| `sliding-counting-filter` | Tracks duplicate sensor sessions with three counting-filter projections and an exact active-window audit. | 36 | 68 | 5077513 |
-| `slotted-page-vacuum` | Vacuums variable-width page records in place while keeping logical slot IDs stable. | 4 | 5 | 16216302 |
-| `snapshot-merge-reconcile` | Reconciles three ordered catalog replicas using revision precedence, deletion tombstones and streamed checksums. | 36 | 59 | 12336132 |
-| `snowmelt-degree-day` | Simulates seasonal snow water equivalent and soil thaw with per-basin degree-day melt. | 8 | 12 | 13283960 |
-| `spares-package-planning` | Finds minimum shipping cost across spare-part package types with stock limits and demand bands. | 36 | 55 | 9927376 |
-| `sparse-bandwidth-reorder` | Reorders sparse mesh rows with degree-sorted breadth-first passes and measures the resulting matrix bandwidth. | 36 | 64 | 11774147 |
-| `sparse-compatibility-match` | Assigns compatible jobs to sparse slots using augmenting paths for maximum cardinality. | 7 | 11 | 15705033 |
-| `sparse-normal-projection` | Applies sparse normal equations with row weights and regularization to successive reconstruction frames. | 36 | 62 | 4733366 |
-| `spatial-dbscan-grid` | Clusters scattered spatial observations with a grid-indexed DBSCAN neighborhood search. | 5 | 6 | 10300777 |
-| `stereo-lookahead-peak-limiter` | Uses a monotone lookahead deque and a shared stereo envelope to limit transient peaks. | 5 | 7 | 2433159 |
-| `stream-signatures` | Aho-Corasick matching over symbol streams with inherited suffix matches. | 33 | 59 | 5966995 |
-| `streetlight-branch-energy-limits` | Runs neighborhood streetlight dimming with feeder caps, illumination constraints and temporally smoothed readings. | 27 | 41 | 4995269 |
-| `subpixel-depth-raster` | Rasterizes projected triangles at pixel centers using integer edges and interpolated depth. | 36 | 62 | 15745267 |
-| `subtitle-track-resolution` | Resolves overlapping subtitle cues by track priority and start time and records actual caption transitions. | 8 | 12 | 12695949 |
-| `supply-bill-materials` | Expands dependent purchase demand through a multi-tier bill of materials with lot rounding and stock offsets. | 36 | 62 | 4854377 |
-| `survey-polyline-decimation` | Simplifies dense survey tracks by recursive splitting with an L1-scaled point-to-line error bound. | 35 | 61 | 10221755 |
-| `telemetry-lzss` | Greedy LZSS over a 256-byte window with 4..31 byte overlapping matches. | 36 | 55 | 6290221 |
-| `telemetry-prefix-code` | Builds a deterministic Huffman tree for telemetry symbols and traverses its emitted prefix codes. | 36 | 68 | 4582700 |
-| `telemetry-range-envelope` | Maintains segment-tree minima and maxima for streaming sensor corrections and interval alarm queries. | 36 | 54 | 9866161 |
-| `telemetry-rice-coder` | Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples. | 35 | 52 | 13888947 |
-| `tempo-map-render` | Renders MIDI event timestamps from piecewise tempo changes with exact fractional-microsecond carry. | 7 | 10 | 6668743 |
-| `terrain-components` | Union-find labeling of islands in tiled categorical terrain with per-region bounds. | 34 | 50 | 3652409 |
-| `terrain-horizon-energy` | Computes directional terrain shadows and direct solar exposure from integer horizon envelopes. | 36 | 62 | 3743522 |
-| `texture-atlas-placement` | Packs sprite rectangles into texture pages by skyline search with rotation and contact-based tie-breaking. | 35 | 67 | 13267812 |
-| `texture-mip-sampler` | Builds two image mip levels and evaluates subpixel bilinear samples along deterministic camera paths. | 35 | 52 | 7263953 |
-| `thermal-scan-adaptive-gain` | Calibrates thermal scanlines and routes masked hotspots through a separate gain curve before summing energy by sensor band. | 34 | 56 | 14791227 |
-| `tile-haar-denoise` | Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images. | 36 | 55 | 6929992 |
-| `tiled-matrix-accumulation` | Multiplies signed sensor calibration matrices in blocked order and folds row totals and extrema. | 36 | 68 | 15184663 |
-| `time-window-event-join` | Joins observations across timestamp streams with a sliding keyed window and independent value sums. | 36 | 68 | 11740400 |
-| `timetable-min-plus` | Computes minimum interchange costs for every pair of stops across commuter timetable snapshots. | 36 | 54 | 3515217 |
-| `transit-headway` | Schedules 384 commuter trains across 288 stations with shared passenger queues, capacity and platform headways. | 8 | 12 | 632512 |
-| `triangle-downsample` | Downsamples telemetry charts using the largest triangle across adjacent sample buckets. | 7 | 10 | 4301576 |
-| `video-block-motion-search` | Searches displaced block candidates with a sum-of-absolute-differences cost and motion tie-breaking. | 36 | 55 | 4096406 |
-| `vision-convolution-inference` | Runs a quantized vision layer with grouped convolution, bias, activation and spatial max pooling. | 36 | 55 | 1540948 |
-| `voxel-interior-surface` | Flood-fills the air around a voxel part to distinguish exposed surfaces from sealed cavities. | 36 | 61 | 15014893 |
-| `warehouse-elevator-pallet-repacking` | Reconciles pallet mass against bay axle limits and moves overflow stock through a neighboring consolidation lane. | 28 | 42 | 13033082 |
-| `warehouse-hash-join` | Build-side chaining and grouped fact/dimension aggregation with duplicate keys. | 35 | 66 | 15999026 |
-| `warehouse-pick-route` | Builds warehouse picking tours using nearest-neighbor seeding and bounded first-improvement two-opt. | 36 | 61 | 1308257 |
-| `warp-sensor-track` | Aligns sensor traces with bounded dynamic time warping and a penalty for skipped samples. | 8 | 12 | 7891242 |
-| `wave-pcm-window-meter` | Parses stereo WAVE chunks and reports windowed PCM peak and RMS levels. | 6 | 8 | 12057781 |
-| `wayfinding-label-placement` | Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding. | 36 | 64 | 652941 |
-| `weighted-calendar` | Stable sort, binary-search predecessor index, DP and optimal job reconstruction. | 35 | 53 | 10363262 |
-| `weighted-keyframe-interpolator` | Interpolates joint tracks with cubic Hermite keyframes and signed tangents. | 8 | 12 | 9956791 |
-| `work-stealing-scheduler` | Replays a dynamically expanding job stream across worker deques with bounded work stealing and deterministic placement. | 36 | 62 | 12152040 |
+| `airfield-baggage-carousel-batching` | Assigns transit baggage to neighboring carousels using bounded lot capacity and inter-terminal exchange. | 32 | 50 | 4957920 |
+| `alpha-tile-compositor` | Composites clipped translucent views into a tile with rounded integer alpha blending. | 10 | 16 | 5638315 |
+| `antenna-beam-calibration` | Solves twenty diagonally dominant calibration systems with fixed-point Gauss-Seidel sweeps and residual checks. | 39 | 68 | 15206869 |
+| `archive-tape-restore-coalescing` | Buckets archived file extents by tape and wraps contiguous requests into bounded restore reads. | 33 | 51 | 10772289 |
+| `ascii85-page-encoding` | Encodes drawing streams as ASCII85, including zero-group compression and incomplete final words. | 8 | 12 | 4468526 |
+| `assembly-expression-parser` | Parses nested assembly expressions into checked material costs, leaf counts and component depth. | 38 | 58 | 3211197 |
+| `associative-cache-writeback` | Replays tiled memory traffic through a four-way write-back cache with per-set tree pseudo-LRU. | 38 | 73 | 9830096 |
+| `audio-polyphase-decimation` | Decimates multi-channel recording segments with an integer polyphase FIR and a soft output limiter. | 39 | 67 | 13569174 |
+| `audio-sidechain-control` | Compresses sampled audio with a sidechain detector and separate attack and release weights. | 10 | 16 | 6280277 |
+| `bilinear-calibration` | Interpolates actuator corrections from temperature and effort calibration grids. | 10 | 16 | 6919955 |
+| `bitemporal-ledger-query` | Retrieves account balances as of independently chosen effective and publication dates using indexed version histories. | 9 | 14 | 15972572 |
+| `block-max-document-retrieval` | Evaluates ranked document queries with per-block score bounds and stable top-k ties. | 7 | 10 | 7104202 |
+| `bmp-indexed-scan` | Decodes palette-indexed BMP scanlines with stride padding and both row orientations. | 8 | 12 | 1615237 |
+| `boosted-histogram-stumps` | Trains an additive regression model by histogramming feature bins and fitting regularized decision stumps. | 10 | 16 | 13826997 |
+| `bounded-clock-cache` | Runs a write-back page cache with a rotating second-chance eviction policy. | 10 | 16 | 9027347 |
+| `burrows-wheeler-block-transform` | Sorts cyclic block rotations with prefix doubling, then emits a reversible Burrows-Wheeler block representation. | 7 | 10 | 15565669 |
+| `bytecode-dominance-frontier` | Builds dominators and dominance frontiers for branching bytecode control-flow graphs. | 7 | 10 | 5736308 |
+| `cache-invalidation-fixed-point` | Expands overlapping build-cache invalidations through layered package dependencies, then schedules dirty outputs. | 39 | 71 | 3275427 |
+| `caption-widow-pagination` | Paginates laid-out paragraphs while enforcing minimum lines above and below page breaks. | 10 | 15 | 8940143 |
+| `catalog-cooccurrence-ranking` | Builds an item co-occurrence index for basket data and selects top related items for each stocked product. | 39 | 73 | 7939976 |
+| `catalog-heavy-hitters` | Detects heavy-selling catalog items with a bounded Misra-Gries candidate set and an exact reconciliation pass. | 38 | 64 | 12773682 |
+| `clock-drift-unwrap` | Reconstructs wrapped device clocks under skipped beacons and compares measured drift with elapsed host time. | 10 | 16 | 5072627 |
+| `cluster-centroid-refinement` | Refines three-dimensional point clusters with fixed-point Lloyd iterations and stable empty-cluster handling. | 38 | 65 | 537598 |
+| `coldchain-depot` | Allocates cooling, models spoilage and rotates 1,344 perishable inventory lots across 24 depots. | 10 | 16 | 16766765 |
+| `column-patched-bitpacking` | Encodes narrow integer data pages with block bit widths and a sparse table of full-width exceptions. | 37 | 55 | 1643518 |
+| `columnar-run-merge` | Merges independently sorted log runs with a stable tournament tree and aggregates equal timestamp buckets. | 39 | 63 | 1824725 |
+| `connection-scan-journeys` | Finds earliest transport journeys from ordered ride connections with station-specific transfer delays. | 8 | 12 | 8602352 |
+| `constellation-demodulator` | Compensates 16-QAM pilot offsets and classifies received symbols by nearest constellation point. | 10 | 16 | 11574698 |
+| `constraint-color-batching` | Schedules conflicting simulation constraints into independent update batches using greedy incidence coloring. | 39 | 73 | 7956996 |
+| `courier-depot-shift-gating` | Smooths per-depot dispatch demand under volume windows, short retry queues and hysteretic staffing limits. | 32 | 50 | 4299492 |
+| `coverage-distance-transform` | Computes exact nearest-hub squared distances with separable one-dimensional lower envelopes. | 39 | 59 | 7554899 |
+| `crew-skill-cover` | Finds minimum-cost maintenance crews for required skill masks using snapshot dynamic programming. | 39 | 73 | 11751598 |
+| `csr-sparse-matrix-product` | Computes the sparse product of two CSR matrices by accumulating, sorting, and compacting each row. | 7 | 10 | 3626449 |
+| `cusum-drift-detector` | Detects sustained instrument drift with two-sided cumulative sums and a report holdoff. | 9 | 15 | 9122958 |
+| `deadline-radio` | Schedules time-sliced radio transmissions by deadline, accounting for missed frames and preemptions. | 10 | 15 | 1638851 |
+| `decision-forest-inference` | Executes a fixed-point decision forest over equipment readings with missing-value routing and class aggregation. | 39 | 67 | 3865810 |
+| `deficit-round-robin-egress` | Schedules packet bursts with carried service credits, link capacity, and per-class deadlines. | 7 | 10 | 6602282 |
+| `dependency-cycle-index` | Finds strongly connected package dependency groups using iterative post-order traversal and a compressed transpose. | 39 | 69 | 380323 |
+| `detection-box-suppression` | Suppresses overlapping detection boxes by confidence and intersection-over-union. | 10 | 16 | 6897755 |
+| `device-bin-assignment` | Solves minimum-cost device-to-dock assignment with successive shortest augmenting paths and dual potentials. | 39 | 59 | 15598919 |
+| `distance-stereo-reproject` | Reconstructs stereo depth by filling bounded scanline gaps and reprojecting valid measurements. | 10 | 16 | 1167894 |
+| `distribution-meter-window-rollup` | Reduces metered charging sessions into district tariff ledgers and reports interval deltas. | 39 | 75 | 2572803 |
+| `district-hot-water-recirculation` | Solves hot water delivery and return temperatures across a district ring with weather driven withdrawal. | 32 | 48 | 15311272 |
+| `document-edit-path` | Weighted edit distance and edit-script reconstruction for document revisions. | 38 | 56 | 594885 |
+| `document-suffix-index` | Builds a suffix automaton for symbolized document blocks and checks streaming substring membership. | 39 | 71 | 2150609 |
+| `document-window-keyword-cover` | Locates shortest keyword-multiset windows in classified document blocks with streaming frequency updates. | 39 | 72 | 4768113 |
+| `duplex-imposition` | Imposes multi-signature booklets for duplex printing with blank padding and binding orientation. | 10 | 15 | 4869997 |
+| `elevation-water-retention` | Computes fill levels and stormwater storage for tiled terrain with a boundary-seeded priority flood. | 39 | 59 | 4920025 |
+| `elevator-bank-directional-dispatch` | Assigns pickup calls across an elevator bank using route direction, car readiness and empty-travel costs. | 24 | 37 | 8204156 |
+| `exchange-call-auction` | Reconciles order books through a call auction with volume, imbalance and midpoint tie-breaking. | 36 | 66 | 9957666 |
+| `expiring-range-leases` | Grants, renews, and revokes nonoverlapping resource leases through a timer wheel. | 7 | 10 | 1941321 |
+| `fabric-spanning-tree` | Builds a minimum-cost fiber network from bucketed survey links with path-compressed disjoint sets. | 39 | 73 | 1332114 |
+| `facility-skyline-envelope` | Extracts an industrial floor obstruction skyline using linked interval events and a bounded height multiset. | 39 | 59 | 4207302 |
+| `factory-workcell` | Processes shared work orders, thermal limits and defect rework across 1,024 machines. | 10 | 16 | 15165386 |
+| `fare-zone-transfer-clearing` | Clears dated transit fare events with transfer windows, zone upgrades, daily caps, and operator settlement. | 37 | 68 | 9288410 |
+| `fenwick-latency-quantiles` | Maintains exact rolling latency ranks with a Fenwick tree and an evicting sample ring. | 4 | 7 | 5423867 |
+| `first-fit-sector-allocation` | Allocates first-fit contiguous sectors for resized and deleted records on a bounded storage volume. | 10 | 16 | 14245480 |
+| `fleet-charge-planning` | Plans minimum-cost fleet charging with next-cheaper station indexes and a hard battery capacity. | 38 | 59 | 2321287 |
+| `floorplan-box-sweep` | Counts intersecting service zones in building plans with bucketed start events and an active box set. | 39 | 72 | 4150921 |
+| `font-contour-coverage` | Rasterizes deterministic polygonal glyph outlines with scanline edge intersections and even-odd supersampling. | 39 | 73 | 14916768 |
+| `freight-yard` | ECS freight dispatch, fuel management and inspection for 3,072 entities over 72 ticks. | 10 | 16 | 786202 |
+| `gate-local-time-resolve` | Resolves gate booking slots through daylight-saving gaps and repeated local clock minutes. | 10 | 15 | 3089187 |
+| `geofence-union-area` | Sweeps geofence rectangles to compute union area and boundary length over a raster coordinate domain. | 39 | 73 | 14096111 |
+| `graph-prereq-reduction` | Removes redundant workflow prerequisites while preserving reachability through a dependency DAG. | 10 | 14 | 1119940 |
+| `grayscale-top-hat-opening` | Uses separable window extrema to isolate bright features from a varying grayscale background. | 7 | 10 | 11951679 |
+| `greenhouse-window-shading` | Integrates moving exterior shadows across a greenhouse bay and resolves competing curtain levels. | 32 | 48 | 5353197 |
+| `heat-exchanger-diffusion` | Advances a two-material heat exchanger with a conservative stencil, inlet conditions and buffered time steps. | 39 | 73 | 11615468 |
+| `http-range-coalesce` | Normalizes bounded and suffix byte ranges and coalesces overlapping ranges for a response plan. | 10 | 16 | 14804276 |
+| `ice-rink-compressor-defrost` | Models refrigeration hysteresis and staggered defrost schedules for a series of rink compressor circuits. | 31 | 46 | 8035738 |
+| `image-edge-histogram` | Sobel gradients, non-maximum suppression and orientation histograms. | 38 | 71 | 6271460 |
+| `image-row-predictor-selection` | Evaluates five lossless image row predictors, records residual choices, and reconstructs filtered scanlines. | 38 | 59 | 2796109 |
+| `instrument-exposure-rollup` | Accumulates optical exposure and saturation counts over masked tiles from a bank of inspection sensors. | 39 | 73 | 8963668 |
+| `inventory-quantiles` | Uses a Fenwick histogram to track stock price percentiles during alternating batched restocks and markdowns. | 39 | 72 | 2682620 |
+| `inverted-posting-rank-select` | Updates an inverted posting bitmap and answers offset ranks and selected document positions. | 37 | 56 | 2255026 |
+| `journal-checkpoint-replay` | Replays and reverses a transaction journal to answer sparse account queries at historical checkpoints. | 10 | 16 | 6237245 |
+| `kinematic-trajectory-resample` | Resamples irregular encoder readings using monotone cubic interpolation and tracks acceleration changes. | 38 | 67 | 5927600 |
+| `label-collation-trie` | Builds a counted radix trie for inventory label collation and answers observed-prefix queries. | 39 | 71 | 2232311 |
+| `layered-rod-implicit-diffusion` | Solves a transient layered heat-conduction problem using a pre-factored tridiagonal implicit operator. | 7 | 10 | 9390913 |
+| `lead-time-reorder` | Forecasts per-part demand and schedules carton-sized replenishment orders with variable delivery lead times. | 10 | 16 | 10512257 |
+| `lifting-wavelet-image-denoise` | Applies integer 5/3 lifting to image tiles, thresholds detail coefficients, and reconstructs the image. | 6 | 9 | 12399985 |
+| `link-graph-rank` | Builds compressed adjacency for eight site crawls and computes fixed-point link rank. | 39 | 72 | 16428596 |
+| `lot-expiry-dispatch` | Dispatches lots of perishable inventory by nearest expiry and reconciles spoilage and unfilled orders. | 10 | 16 | 6569794 |
+| `lsm-range-tombstone-compaction` | Compacts point versions and overlapping range tombstones into a visible sorted key index. | 8 | 12 | 3898605 |
+| `marching-squares-contour-lines` | Extracts ordered contour segments from a gridded height field with explicit saddle resolution. | 7 | 11 | 16314862 |
+| `mesh-polygon-clip` | Clips survey mesh triangles to map tiles and accumulates conserved signed polygon area. | 39 | 72 | 6307497 |
+| `microgrid-dispatch` | Distributed microgrid dispatch with critical-load priority, intermittent generation and battery storage on 32 buses. | 10 | 16 | 13331689 |
+| `midi-note-lifecycle` | Decodes standard MIDI tracks with variable-length deltas and running status to measure note lifetimes and polyphony. | 8 | 12 | 15308010 |
+| `minimax-marker-watershed` | Segments a raster into catchment regions by marker-directed minimax flooding and counts region boundaries. | 7 | 10 | 4893575 |
+| `monotone-meter-fit` | Fits ordered calibration measurements with weighted isotonic regression using pool-adjacent-violators. | 10 | 15 | 10565208 |
+| `morphological-mask-cleanup` | Removes speckle and bridges small gaps in binary coverage masks with alternating cross stencils. | 39 | 73 | 10302093 |
+| `multiplex-walsh-spectrum` | Decodes multiplexed instrument channels and ranks dominant Walsh coefficients over synchronized sample blocks. | 38 | 72 | 11760850 |
+| `music-voicing-path-selection` | Chooses playable four-part chord voicings with phrase anchors, hand-span limits, and smooth movement. | 28 | 48 | 8736405 |
+| `netlist-ternary-propagation` | Propagates ternary test patterns across combinational netlists and records changed outputs at successive vectors. | 37 | 56 | 7424540 |
+| `orchard-irrigation-timing` | Integrates water usage and threshold driven valve duty in a multi-zone orchard across varying soil retention. | 32 | 48 | 12816469 |
+| `packbits-raster-row` | Encodes raster scanlines with PackBits literal and repeated packets and validates the decoded rows. | 10 | 16 | 14307030 |
+| `packet-gap-reassembly` | Reassembles overlapping out-of-order byte ranges with contiguous delivery and duplicate tracking. | 39 | 73 | 11879918 |
+| `paint-harmonic-repair` | Reconstructs damaged spots in scanned artwork with repeated discrete Laplace updates. | 10 | 16 | 7931242 |
+| `palette-channel-quantization` | Selects a 16-color palette with weighted mixture splitting and remaps pixels by nearest color. | 38 | 69 | 2772867 |
+| `panorama-seam-carve` | Removes six minimum-energy vertical seams from each of eight grayscale panoramas. | 38 | 58 | 16592726 |
+| `paragraph-line-breaking` | Lays out variable-width paragraphs using cubic raggedness, break penalties and line reconstruction. | 38 | 58 | 2600377 |
+| `parcel-radix-dispatch` | Stable radix ordering and parcel weight reconciliation across 24 distribution centers. | 39 | 72 | 6929285 |
+| `pareto-resource-selection` | Extracts nondominated capacity options across cost, latency and energy using an ordered dominance index. | 38 | 63 | 16728275 |
+| `piano-damper-release-energy` | Tracks string envelope decay and sympathetically coupled dampers through repeated pedal changes. | 30 | 46 | 5761707 |
+| `pigment-separation-halftone` | Applies serpentine quantization and diffuses neighboring pigment errors across coarse scanned graphics. | 32 | 48 | 9278641 |
+| `pipe-network-maxflow` | Resolves bounded municipal pipe throughput with residual augmenting paths and saturated outlet accounting. | 39 | 72 | 8520427 |
+| `point-grid-radius-search` | Uses a bucketed planar index to answer density and nearest-distance queries for survey point clouds. | 39 | 72 | 11515737 |
+| `polygon-mask-scanline` | Fills overlapping concave polygons with an even-odd scanline rasterizer and blends coverage into a luma tile. | 10 | 16 | 16743899 |
+| `preemptive-ticket-dispatch` | Simulates priority-ordered processing with time-sliced service, arrivals, and aging promotion. | 38 | 66 | 1035902 |
+| `print-farm-job-routing` | Routes mixed document batches through a print farm with deadline queues, paper changes and recurring service outages. | 39 | 71 | 7815621 |
+| `publisher-serial-pagination-reserve` | Allocates recurring journal advertisements to fixed page sections while balancing late editorial reservations. | 32 | 48 | 130242 |
+| `quadtree-dirty-tile` | Tracks invalidated quadtree ancestors when editing tiles across consecutive frames. | 10 | 16 | 13184415 |
+| `query-predicate-rpn` | Interprets signed comparisons and nullable three-valued predicates over batched observation records. | 37 | 55 | 9663694 |
+| `radar-training-window-detect` | Scans phased-array range spectra with rolling guard-cell CFAR estimates and local peak consolidation. | 38 | 59 | 3098276 |
+| `railway-siding-block-occupation` | Simulates priority train reservations across ordered track blocks with time based siding release and clearances. | 30 | 46 | 3648755 |
+| `rainflow-fatigue` | Extracts reversals from noisy strain gauge traces and applies four-point rainflow fatigue counting. | 38 | 72 | 6996821 |
+| `rc-grid-transient` | Simulates transient voltages in a resistor-capacitor grid with alternating supply levels. | 9 | 15 | 9469010 |
+| `render-pass-dependencies` | Resolves render-pass prerequisites into execution order and computes the resource graph critical path. | 38 | 65 | 15220303 |
+| `replay-window` | Classifies stale and replayed datagrams across sixteen channels with 16-bit sequence number wraparound. | 10 | 16 | 6805872 |
+| `reservoir-network` | Models staged runoff, evaporation, gate release and overflow for 1,536 connected reservoirs. | 10 | 16 | 15333603 |
+| `reservoir-spillway-operations` | Simulates daily river-cascade dispatch under turbine ramp limits, spill events, and minimum downstream flow. | 38 | 67 | 9734386 |
+| `road-boundary-hull` | Constructs convex parcel boundaries using an integer monotone-chain hull over bucket-sorted survey points. | 38 | 72 | 7768492 |
+| `robot-arm-waypoint-follow` | Tracks planar waypoints with a three-link arm using discrete coordinate descent and joint-motion costs. | 38 | 54 | 10467829 |
+| `robust-camera-offset` | Estimates camera translation from sparse feature correspondences with bounded-consensus scoring and a robust refinement. | 37 | 57 | 6684527 |
+| `robust-slope-calibration` | Calibrates noisy instrument readings by estimating median pairwise slopes and a robust intercept. | 9 | 14 | 12559095 |
+| `rolling-median-deglitch` | Repairs short sensor impulses using two-level rolling histograms and median-centered deviation thresholds. | 37 | 69 | 12773132 |
+| `rolling-origin-regression` | Fits rolling fixed-point sensor calibration lines, predicting each incoming sample before updating the window. | 38 | 58 | 16753724 |
+| `room-sweep-allocation` | Assigns rooms to recurring meeting intervals using start-time buckets and a binary heap of release times. | 38 | 71 | 1421701 |
+| `rotating-magazine-tool-wear` | Dispatches milling jobs across a rotating tool magazine and accounts for wear dependent tool retirement. | 30 | 45 | 12093274 |
+| `route-grid` | Dijkstra routing over a directed cost grid with intermittent blocked roads. | 35 | 61 | 11601025 |
+| `route-prefix-longest-match` | Indexes deterministic gateway prefix tables and resolves destination addresses to the longest installed prefix. | 38 | 69 | 2083863 |
+| `run-length-component-labeling` | Groups four-connected foreground regions using row runs and union-find. | 6 | 9 | 15105052 |
+| `scan-adaptive-threshold` | Binarizes unevenly illuminated document scans using integral sums, local variances and row run lengths. | 38 | 69 | 12315165 |
+| `scene-aabb-ray-candidates` | Builds a static bounding-volume tree and enumerates candidate occluders for fixed-point visibility rays. | 37 | 56 | 2501505 |
+| `schroeder-audio` | Processes a synthesized audio track using two comb filters and an all-pass diffuser. | 10 | 16 | 5343638 |
+| `sensor-alarm-hysteresis` | Classifies sampled equipment alarms with filtered readings, asymmetric thresholds and persistence timers. | 37 | 65 | 8939569 |
+| `sensor-viterbi` | Decodes noisy equipment telemetry using an eight-state hidden Markov model and full Viterbi traceback. | 38 | 66 | 15284368 |
+| `sliding-counting-filter` | Tracks duplicate sensor sessions with three counting-filter projections and an exact active-window audit. | 38 | 72 | 5077513 |
+| `slotted-page-vacuum` | Vacuums variable-width page records in place while keeping logical slot IDs stable. | 6 | 9 | 16216302 |
+| `snapshot-merge-reconcile` | Reconciles three ordered catalog replicas using revision precedence, deletion tombstones and streamed checksums. | 38 | 63 | 12336132 |
+| `snowmelt-degree-day` | Simulates seasonal snow water equivalent and soil thaw with per-basin degree-day melt. | 10 | 16 | 13283960 |
+| `spares-package-planning` | Finds minimum shipping cost across spare-part package types with stock limits and demand bands. | 38 | 59 | 9927376 |
+| `sparse-bandwidth-reorder` | Reorders sparse mesh rows with degree-sorted breadth-first passes and measures the resulting matrix bandwidth. | 38 | 67 | 11774147 |
+| `sparse-compatibility-match` | Assigns compatible jobs to sparse slots using augmenting paths for maximum cardinality. | 9 | 15 | 15705033 |
+| `sparse-normal-projection` | Applies sparse normal equations with row weights and regularization to successive reconstruction frames. | 38 | 65 | 4733366 |
+| `spatial-dbscan-grid` | Clusters scattered spatial observations with a grid-indexed DBSCAN neighborhood search. | 7 | 10 | 10300777 |
+| `stereo-lookahead-peak-limiter` | Uses a monotone lookahead deque and a shared stereo envelope to limit transient peaks. | 7 | 11 | 2433159 |
+| `stream-signatures` | Aho-Corasick matching over symbol streams with inherited suffix matches. | 35 | 62 | 5966995 |
+| `streetlight-branch-energy-limits` | Runs neighborhood streetlight dimming with feeder caps, illumination constraints and temporally smoothed readings. | 29 | 45 | 4995269 |
+| `subpixel-depth-raster` | Rasterizes projected triangles at pixel centers using integer edges and interpolated depth. | 38 | 66 | 15745267 |
+| `subtitle-track-resolution` | Resolves overlapping subtitle cues by track priority and start time and records actual caption transitions. | 10 | 16 | 12695949 |
+| `supply-bill-materials` | Expands dependent purchase demand through a multi-tier bill of materials with lot rounding and stock offsets. | 38 | 66 | 4854377 |
+| `survey-polyline-decimation` | Simplifies dense survey tracks by recursive splitting with an L1-scaled point-to-line error bound. | 37 | 65 | 10221755 |
+| `telemetry-lzss` | Greedy LZSS over a 256-byte window with 4..31 byte overlapping matches. | 38 | 59 | 6290221 |
+| `telemetry-prefix-code` | Builds a deterministic Huffman tree for telemetry symbols and traverses its emitted prefix codes. | 38 | 72 | 4582700 |
+| `telemetry-range-envelope` | Maintains segment-tree minima and maxima for streaming sensor corrections and interval alarm queries. | 38 | 58 | 9866161 |
+| `telemetry-rice-coder` | Compresses bounded sensor residuals with block-adaptive Rice coding and verifies decoded samples. | 37 | 56 | 13888947 |
+| `tempo-map-render` | Renders MIDI event timestamps from piecewise tempo changes with exact fractional-microsecond carry. | 9 | 14 | 6668743 |
+| `terrain-components` | Union-find labeling of islands in tiled categorical terrain with per-region bounds. | 36 | 53 | 3652409 |
+| `terrain-horizon-energy` | Computes directional terrain shadows and direct solar exposure from integer horizon envelopes. | 38 | 65 | 3743522 |
+| `texture-atlas-placement` | Packs sprite rectangles into texture pages by skyline search with rotation and contact-based tie-breaking. | 37 | 70 | 13267812 |
+| `texture-mip-sampler` | Builds two image mip levels and evaluates subpixel bilinear samples along deterministic camera paths. | 37 | 55 | 7263953 |
+| `thermal-scan-adaptive-gain` | Calibrates thermal scanlines and routes masked hotspots through a separate gain curve before summing energy by sensor band. | 36 | 59 | 14791227 |
+| `tile-haar-denoise` | Performs three levels of reversible integer Haar lifting and hard-threshold denoising on tiled scanner images. | 38 | 58 | 6929992 |
+| `tiled-matrix-accumulation` | Multiplies signed sensor calibration matrices in blocked order and folds row totals and extrema. | 38 | 71 | 15184663 |
+| `time-window-event-join` | Joins observations across timestamp streams with a sliding keyed window and independent value sums. | 38 | 70 | 11740400 |
+| `timetable-min-plus` | Computes minimum interchange costs for every pair of stops across commuter timetable snapshots. | 38 | 57 | 3515217 |
+| `transit-headway` | Schedules 384 commuter trains across 288 stations with shared passenger queues, capacity and platform headways. | 10 | 15 | 632512 |
+| `triangle-downsample` | Downsamples telemetry charts using the largest triangle across adjacent sample buckets. | 9 | 13 | 4301576 |
+| `video-block-motion-search` | Searches displaced block candidates with a sum-of-absolute-differences cost and motion tie-breaking. | 38 | 58 | 4096406 |
+| `vision-convolution-inference` | Runs a quantized vision layer with grouped convolution, bias, activation and spatial max pooling. | 38 | 58 | 1540948 |
+| `voxel-interior-surface` | Flood-fills the air around a voxel part to distinguish exposed surfaces from sealed cavities. | 38 | 63 | 15014893 |
+| `warehouse-elevator-pallet-repacking` | Reconciles pallet mass against bay axle limits and moves overflow stock through a neighboring consolidation lane. | 30 | 45 | 13033082 |
+| `warehouse-hash-join` | Build-side chaining and grouped fact/dimension aggregation with duplicate keys. | 37 | 69 | 15999026 |
+| `warehouse-pick-route` | Builds warehouse picking tours using nearest-neighbor seeding and bounded first-improvement two-opt. | 38 | 64 | 1308257 |
+| `warp-sensor-track` | Aligns sensor traces with bounded dynamic time warping and a penalty for skipped samples. | 10 | 15 | 7891242 |
+| `wave-pcm-window-meter` | Parses stereo WAVE chunks and reports windowed PCM peak and RMS levels. | 8 | 12 | 12057781 |
+| `wayfinding-label-placement` | Places map labels at candidate anchors while scoring overlap, viewport clipping and crowding. | 38 | 67 | 652941 |
+| `weighted-calendar` | Stable sort, binary-search predecessor index, DP and optimal job reconstruction. | 37 | 56 | 10363262 |
+| `weighted-keyframe-interpolator` | Interpolates joint tracks with cubic Hermite keyframes and signed tangents. | 10 | 15 | 9956791 |
+| `work-stealing-scheduler` | Replays a dynamically expanding job stream across worker deques with bounded work stealing and deterministic placement. | 38 | 65 | 12152040 |
 
 ## Compiler Stress
 
